@@ -1,0 +1,82 @@
+/* MOTION: small and theatrical. Every animation here is switched off by 00-engine.css under Calmer motion (html[data-calm])
+   and prefers-reduced-motion; at rest everything is already in its final place, so nothing is lost. */
+/* the curtain rises once a visit */
+html[data-curtain="rising"] .curtain{animation:rk-rise 1.45s cubic-bezier(.62,0,.22,1) .15s both}
+html[data-curtain="rising"] .curtain-r{animation-delay:.22s}
+@keyframes rk-rise{0%{transform:translateY(0) scaleY(1)}12%{transform:translateY(0) scaleY(1.01)}100%{transform:translateY(calc(-100% + 15px)) scaleY(1)}}
+html[data-curtain="rising"] .mast::before,html[data-curtain="rising"] .mast::after,html[data-curtain="rising"] .proscenium::after{animation:rk-houselights 1.6s ease-out both}
+@keyframes rk-houselights{0%{opacity:.2}60%{opacity:.2}100%{opacity:1}}
+/* the doorbell: the bell jumps on its spring, the push glows */
+html[data-bell] .bell .bell-b{animation:rk-ring .7s ease-out;transform-box:fill-box;transform-origin:50% 0}
+html[data-bell] .bell .bell-spring{animation:rk-spring .7s ease-out;transform-box:fill-box;transform-origin:50% 0}
+html[data-bell] .bell::after{animation:rk-ripple .7s ease-out}
+html[data-bell] .proscenium{filter:brightness(1.12) saturate(1.1)}
+@keyframes rk-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
+@keyframes rk-spring{0%,100%{transform:scaleY(1)}20%{transform:scaleY(1.35)}45%{transform:scaleY(.8)}70%{transform:scaleY(1.12)}}
+@keyframes rk-ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
+/* the lights flicker when the lighting changes: brighter and harder arrives */
+html[data-flicker] body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#fffdf4;animation:rk-flicker 1s steps(1,end) both}
+@keyframes rk-flicker{0%{opacity:0}8%{opacity:.75}16%{opacity:0}26%{opacity:.35}30%{opacity:0}44%{opacity:.9}52%{opacity:.1}64%{opacity:.6}100%{opacity:0}}
+html[data-flicker] .proscenium{animation:rk-stageflick 1s steps(1,end)}
+@keyframes rk-stageflick{0%,30%,60%{filter:brightness(.4)}15%,45%,100%{filter:brightness(1.3)}}
+/* each page arrives like a turned programme leaf */
+.view{animation:rk-leaf .38s ease-out both}
+@keyframes rk-leaf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* the red thread draws itself, then the cards are pinned along it */
+.chain::before,.through::before{animation:rk-thread 1.8s cubic-bezier(.4,0,.2,1) .1s both}
+@keyframes rk-thread{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.chain-item{animation:rk-pin .5s cubic-bezier(.3,1.4,.5,1) both}
+.chain-item:nth-child(2){animation-delay:.25s}.chain-item:nth-child(3){animation-delay:.5s}.chain-item:nth-child(4){animation-delay:.75s}.chain-item:nth-child(5){animation-delay:1s}.chain-item:nth-child(6){animation-delay:1.25s}.chain-item:nth-child(n+7){animation-delay:1.5s}
+@keyframes rk-pin{from{opacity:0;transform:translateX(-10px) rotate(-2deg)}to{opacity:1;transform:none}}
+/* the photograph turns over: there is only pencil on the back */
+.art-photo .ph-back{opacity:0}
+.art-photo .ph-turn{transform-box:fill-box;transform-origin:50% 50%}
+.photo-bar .btn:hover .ph-turn,.photo-bar .btn[aria-pressed="true"] .ph-turn,.photo-show:hover .ph-turn,.photo-show:focus-visible .ph-turn{animation:rk-turn 1.3s ease-in-out}
+.photo-bar .btn:hover .ph-front,.photo-bar .btn[aria-pressed="true"] .ph-front,.photo-show:hover .ph-front,.photo-show:focus-visible .ph-front{animation:rk-front 1.3s steps(1,end)}
+.photo-bar .btn:hover .ph-back,.photo-bar .btn[aria-pressed="true"] .ph-back,.photo-show:hover .ph-back,.photo-show:focus-visible .ph-back{animation:rk-back 1.3s steps(1,end)}
+@keyframes rk-turn{0%,100%{transform:scaleX(1)}25%{transform:scaleX(0)}50%{transform:scaleX(1)}75%{transform:scaleX(0)}}
+@keyframes rk-front{0%{opacity:1}25%{opacity:0}75%{opacity:1}}
+@keyframes rk-back{0%{opacity:0}25%{opacity:1}75%{opacity:0}}
+/* the ring catches the light */
+.ring-tok .glint,.sil .glint{transform-box:fill-box;transform-origin:50% 50%}
+.ring-tok:hover .glint,.ring-tok[aria-pressed="true"] .glint{animation:rk-twinkle 1.4s ease-in-out infinite}
+@keyframes rk-twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
+/* hover life on the mounts: the frame swings on its nail, and each prop does its one thing */
+:is(.pc-main:hover,.pc-main:focus-visible) .mount,.mount.big:hover{animation:rk-sway 1.8s ease-in-out}
+@keyframes rk-sway{0%,100%{transform:rotate(0)}20%{transform:rotate(2.4deg)}45%{transform:rotate(-1.8deg)}70%{transform:rotate(.9deg)}}
+.sil :is(.p-glass,.p-tumbler,.p-case,.p-tray,.p-ring,.ph-card,.plume,.lid){transform-box:fill-box}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .p-glass{transform-origin:50% 100%;animation:rk-toast 1.4s ease-in-out}
+@keyframes rk-toast{0%,100%{transform:none}35%,60%{transform:translate(-1px,-3px) rotate(-8deg)}}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .plume{transform-origin:0% 100%;animation:rk-plume 1.8s ease-in-out}
+@keyframes rk-plume{0%,100%{transform:none}30%{transform:rotate(-6deg)}65%{transform:rotate(3deg)}}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .glint{animation:rk-twinkle 1.2s ease-in-out 2}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .lid{transform-origin:100% 100%;animation:rk-lid 1.4s ease-in-out}
+@keyframes rk-lid{0%,100%{transform:none}30%,55%{transform:rotate(-62deg)}}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .p-tumbler{transform-origin:100% 100%;animation:rk-drink 1.6s ease-in-out}
+@keyframes rk-drink{0%,100%{transform:none}40%,60%{transform:translate(2px,-4px) rotate(22deg)}}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .ph-card{transform-origin:50% 50%;animation:rk-turn 1.6s ease-in-out}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .sil .ph-front{animation:rk-front 1.6s steps(1,end)}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .sil .ph-back{animation:rk-back 1.6s steps(1,end)}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .p-tray{transform-origin:80% 50%;animation:rk-tray 1.4s ease-in-out}
+@keyframes rk-tray{0%,100%{transform:none}25%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}}
+:is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .eva-cut{animation:rk-march 1.2s linear infinite}
+@keyframes rk-march{to{stroke-dashoffset:-11.2}}
+/* Edna peeks: in, a look round, a tilt of the head */
+.edna-peek.in .ep-head{transform-box:fill-box;transform-origin:100% 100%;animation:rk-peek 2.6s ease-in-out .5s both}
+@keyframes rk-peek{0%{transform:translateX(14px)}25%{transform:translateX(0)}45%{transform:rotate(-6deg)}65%{transform:rotate(-6deg)}85%,100%{transform:rotate(0)}}
+/* the telephone shivers on the sideboard, and on the button */
+html:has(#phone-ring:not([hidden])) .mast::after{animation:rk-shiver .1s linear infinite}
+.phone-ring:not([hidden]){animation:rk-call 1.2s ease-in-out infinite}
+.phone-ring::after{animation:rk-shiver .1s linear infinite}
+@keyframes rk-shiver{0%,100%{translate:0 0}25%{translate:-1px 0}75%{translate:1px 0}}
+@keyframes rk-call{0%,100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.55),0 0 0 0 var(--red)}50%{box-shadow:0 12px 30px -8px rgba(0,0,0,.55),0 0 0 8px transparent}}
+/* small kindnesses */
+.btn.lens:hover .ic{transform:rotate(-14deg) scale(1.15)}
+.btn.keep[aria-pressed="true"] .pin-head{animation:rk-pop .4s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rk-pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.door:hover::before{animation:rk-bob .6s ease-in-out}
+@keyframes rk-bob{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-4deg)}}
+.lamp::after{animation:rk-flame 3.2s ease-in-out infinite alternate}
+@keyframes rk-flame{0%{opacity:.6;transform:scale(.95)}50%{opacity:1}100%{opacity:.75;transform:scale(1.05)}}
+details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
+@keyframes rk-unfold{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

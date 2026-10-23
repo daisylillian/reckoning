@@ -1,0 +1,49 @@
+const HELP=[
+{id:"what",title:"What Reckoning is",body:[
+"A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around how you actually get marks: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
+"Nothing here replaces your copy of the play. Use the guide to decide what to look at, then look at it in your edition."]},
+{id:"closer",title:"Look closer",body:[
+"Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
+"At the bottom is the Stretch layer: two rival readings (always labelled as readings), a word to zoom in on, and a question to argue about. Start with the quick notes and add the Stretch layer when you want more."]},
+{id:"keep",title:"Keep a line, and My work",body:[
+"Tap the pin to keep a quotation or a term in My work, like pinning something into the Inspector’s notebook.",
+"My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
+"If you clear your browser data, your work goes too, so export now and then."]},
+{id:"quotes",title:"About the quotations",body:[
+"The play is still in copyright, so Reckoning does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
+"Some fragments appear in your teacher’s notes. A few are marked ‘check’: they are well-known lines written from memory, so check the wording against your class edition before you use them in a mock or exam. If you cannot remember a line exactly, describe the moment accurately and explain it. Never invent a quotation.",
+"Stage directions are marked as such. Remember that a director chooses how to stage them."]},
+{id:"readings",title:"Readings and facts",body:[
+"When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the play supports it, and say which is stronger.",
+"Facts about the exam (what the objectives are worth, how many marks) come from the AQA information in your teacher’s notes. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
+{id:"light",title:"Two lightings, and a third",body:[
+"The page begins in ‘Pink and intimate’ light: warm, soft, a little too comfortable. After the first doorbell ring it changes to ‘Brighter and harder’, with stark paper white, ink and one red. You can change it yourself in Settings.",
+"A third option, Black-out, is a night-time version for dark rooms. If your device is set to dark mode, the page can follow it.",
+"The page also gets a little colder as you move through the acts. That is deliberate."]},
+{id:"calm",title:"Calmer motion, and sound",body:[
+"The page has small animations: a curtain rising, a lamp flicker, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
+"Sound is off by default. If you switch it on, you will hear a doorbell and a telephone made by your browser. No audio files are used."]},
+{id:"thread",title:"The red thread",body:[
+"The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
+{id:"games",title:"Games",body:[
+"Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
+"They are short on purpose. Use them for retrieval, not as a substitute for reading the play."]},
+{id:"test",title:"I have a test soon",body:[
+"A route for when time is short: choose ten minutes, thirty minutes, the night before, or the morning of. Each gives you a short plan, a Do now bank to answer without notes, and a few lines to say out loud."]},
+{id:"edna",title:"Edna’s list",body:[
+"Somewhere in the house Edna keeps a list of secrets. Some are words to type, some are things to tap, hold or give back, and one only happens after everything else has been found. Each reveals something true about a real line in the play.",
+"If you are stuck, each secret has a hint."]},
+{id:"write",title:"Write the essay",body:[
+"Six steps: read the question, take a stance, pick three moments, look closer, write it, stretch it. Each has a worked example on a real past question, and the models show the same question answered at four levels, with notes on what would lift each one.",
+"The models are teaching illustrations, not AQA-marked scripts. Use them to see what changes between levels, then write your own."]},
+{id:"care",title:"A note on the play’s subject",body:[
+"The play deals with a death by suicide, with a pregnant woman refused help and with coercion. You do not have to write about it in more detail than the question needs. If anything in the play or the guide weighs on you, speak to a teacher or someone you trust."]}
+];
+
+const ABOUT={
+title:"About Reckoning",
+body:[
+"Reckoning was made for Year 11 pupils preparing for AQA GCSE English Literature Paper 2. It draws on department notes about the play, its contexts, its language and stagecraft, and the AQA exam.",
+"Interpretations are labelled as interpretations. Context points are the ones that change how a line reads. The model answers are written as teaching illustrations.",
+"Spell it: Priestley, Birling, Goole, Croft."]
+};

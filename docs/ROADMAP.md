@@ -1,0 +1,29 @@
+# Roadmap
+
+## Phase 0: first pass (this set of work)
+- [x] Engine copied from Commonplace and generalised from poems to one play: routing, Settings, Show levels, Recall, Present, search, Look closer (`QUOTES[].ex`), Keep with undo, My work (`rk-` keys), folding sections, Next step, Test soon, planner, Your trail, games, classroom boards, How to use
+- [x] Views for the play: title page, play and acts, chain of events (two orders), people, ideas, context, quotations, steps, exam room, past questions, decoder, models, games, notebook, classroom, teachers, help, Edna’s list
+- [x] Secrets engine (typed words, doorbell, ring, photograph, telephone, corner, taps, visits, looks, morning and evening)
+- [x] Real content integrated: every constant rendered (timeline, debates, mix-ups, levels, examiners, frames, lenses, practice, model essay, glossary, Test soon plans); mechanics hold-eva, props-all and the Morning setting
+- [x] Sample content in the schema, a neutral base look, checks and CI
+- [ ] Real content in `src/content/` (written separately): the bank of 50–70 quotations, eight people, four acts and the chain, five ideas, context, exam files, six steps, glossary, games, secrets
+- [ ] The real look: “An evening in 1912, seen from 1945” (below), in `src/styles/` and `src/art/`
+- [ ] Daisy checks every `src:"check"` quotation against her class edition
+- [ ] Publish to the test link, then live after Daisy says yes
+
+## The look (brief for `src/styles/` and `src/art/`)
+- Two lightings replace light and dark: **Pink and intimate** (port, champagne, blush pink, Art Nouveau sage, gaslight gold) and **Brighter and harder** (stark paper white, ink near-black, one Labour-poster red). Tokens on `:root`; `prefers-color-scheme: dark` maps to a **Black-out** (1945 night) variant or to Brighter and harder; `data-theme` overrides. The first doorbell ring switches lighting with a brief flicker (engine hook: `data-flicker`). The page cools as acts progress (`data-act`).
+- Characters as cut-paper Edwardian silhouettes (black on cream oval mounts, each with its prop; Eva only as an empty mount with a question mark; Edna with a tray) in `ART.person`.
+- Masthead as a proscenium with a curtain that rises once (`data-curtain`).
+- A red thread through the chain of events, stitched between silhouettes.
+- Art Nouveau tile borders (inline SVG patterns), 1945 poster headings (heavy slab or grotesque, sentence or title case), typewritten police case-notes cards (monospace), a handwritten notebook margin (script). Google Fonts only.
+- Icons: a drawn lens for Look closer, a pin into the Inspector’s notebook for Keep.
+- Motion kind and small; all of it off under Calmer motion and `prefers-reduced-motion`. Optional sound (Settings → Sound, off by default): the engine already synthesises the doorbell and the telephone with WebAudio.
+- Phone first: 390px, no horizontal scroll, 16px gutters.
+- Do not copy Hereafter’s or Commonplace’s look (no woodcut or folio, navy cloth, dot grid, red margin, crayon emblems, ✳ or ☞).
+
+## Later
+- Self-assessment ticks (`U.self`), plans (`U.plan`) and a Resources shelf, if wanted.
+- Printable organisers and teacher printables.
+- Voice (reading aloud) if Daisy asks for it.
+- A second guide on the same engine, if wanted: the engine already reads one play from `src/content/`.

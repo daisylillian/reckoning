@@ -1,0 +1,46 @@
+/* ENGINE CSS: rules the engine needs to work. The look layer may restyle everything else, but must keep these behaviours.
+   Show levels, Recall, Present, calm motion, hidden elements, folding panels, dialogs, screen-reader text. */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Show: data-d="2" appears from Useful, data-d="3" only at Stretch */
+html[data-show="1"] [data-d="2"],html[data-show="1"] [data-d="3"],html[data-show="2"] [data-d="3"]{display:none!important}
+/* Recall: covered answers and hidden key words, tap to show (Classroom and Test soon cover answers whatever Recall says: .cover.force) */
+html[data-recall] .cover:not(.shown) .cover-in,.cover.force:not(.shown) .cover-in{visibility:hidden}
+html[data-recall] .cover:not(.shown),.cover.force:not(.shown){cursor:pointer;background:var(--cover,#999);border-radius:4px;display:inline-block;min-width:4em;min-height:1.2em}
+html[data-recall] .kw:not(.shown){color:transparent;background:var(--cover,#999);border-radius:3px;cursor:pointer;user-select:none}
+.cover.shown .cover-in{visibility:visible}
+/* Present: larger text for the board */
+html[data-present]{font-size:125%}
+html[data-present] main{max-width:min(1400px,100%)}
+/* sizes and clear reading */
+html[data-size="s"]{font-size:90%}html[data-size="l"]{font-size:112%}html[data-size="xl"]{font-size:125%}
+html[data-present][data-size="l"]{font-size:135%}
+html[data-read="clear"] body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.01em;line-height:1.75}
+/* calmer motion, and the system setting */
+html[data-calm] *,html[data-calm] *::before,html[data-calm] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* folding panels */
+details.panel>summary{cursor:pointer;list-style:none}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary .ph3::after{content:"";display:inline-block;width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:.6em;transition:transform .2s}
+details.panel[open]>summary .ph3::after{transform:rotate(-135deg)}
+/* dialogs, overlay, ruler, toast */
+dialog{max-width:min(860px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.overlay{position:fixed;inset:0;pointer-events:none;z-index:90;background:var(--ov);opacity:var(--ov-a);mix-blend-mode:multiply}
+.ruler{position:fixed;left:0;right:0;height:46px;pointer-events:none;z-index:89;background:linear-gradient(rgba(0,0,0,.5),transparent 20%,transparent 80%,rgba(0,0,0,.5))}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;max-width:calc(100vw - 32px)}
+/* the doorbell flash and the lighting flicker are looks' hooks: html[data-bell], html[data-flicker], html[data-curtain=rising|up], html[data-act=1|2|3] */
+/* nested folds inside a panel (debates, frames, practice groups, plans) */
+details.fold{margin:8px 0;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,transparent)}
+details.fold>summary{cursor:pointer;padding:10px 12px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";display:inline-block;width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:.6em;vertical-align:.1em}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>.fold-body{padding:2px 12px 12px}
+/* a held element (Edna’s list: hold the empty frame) must not select text or open a menu on touch */
+[data-hold]{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.path{display:inline-flex;flex-wrap:wrap;gap:.1em .3em}.path>.pw+.pw::before{content:"→ ";opacity:.6}
+.path.big .pw{display:inline-flex;flex-direction:column;align-items:flex-start}.path.big .pw+.pw::before{content:none}
+.slot{font-style:italic;opacity:.85}

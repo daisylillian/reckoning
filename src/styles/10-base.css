@@ -1,0 +1,38 @@
+/* BASE: type, buttons, forms, focus */
+html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.62;overflow-wrap:break-word;overflow-x:clip;transition:background-color 1.4s ease,color .4s;font-optical-sizing:auto}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
+p{margin:0 0 .8em}ul,ol{padding-left:1.3em;margin:0 0 .8em}
+a{color:var(--port)}
+b,strong{font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+img,svg{max-width:100%}
+::selection{background:var(--hl);color:var(--ink)}
+.mono{font-family:var(--f-type);font-size:.88em;letter-spacing:.01em}
+.note{color:var(--muted);font-size:.94em}
+.lab{font-family:var(--f-ui);font-size:.86em;color:var(--muted)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
+kbd{font-family:var(--f-type)}
+/* buttons: printed card stock, a poster red for the main one */
+.btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.92rem;font-weight:600;line-height:1.2;border:1.5px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:var(--round);padding:7px 15px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:7px;text-align:left}
+.btn:hover,.tog:hover,.x:hover{border-color:var(--ink);background:color-mix(in oklab,var(--card),var(--blush) 40%)}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:4px 12px;min-height:34px;font-size:.86rem}
+.btn.pri,.tog[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.pri:hover{background:color-mix(in oklab,var(--pri),#000 14%);border-color:color-mix(in oklab,var(--pri),#000 14%)}
+.btn[disabled],.opt[disabled]{opacity:.5;cursor:default;transform:none}
+.link{background:none;border:0;padding:0;color:var(--port);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;font:inherit;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+/* forms: a fountain-pen line on good paper */
+.ta,.inp,select,input[type=date],input[type=text],input[type=search]{width:100%;border:1.5px solid var(--rule-2);background:var(--card);border-radius:var(--radius);padding:9px 11px;min-height:42px;color:var(--ink)}
+.ta{font-family:var(--f-hand);font-size:1.08rem;line-height:1.7;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.7em - 1px),var(--index-rule) calc(1.7em - 1px) 1.7em);background-attachment:local;background-position:0 9px}
+.ta::placeholder,.inp::placeholder{color:var(--muted);opacity:.85}
+input[type=range]{width:100%;accent-color:var(--pri)}
+input[type=checkbox],input[type=radio]{accent-color:var(--pri);width:1.1em;height:1.1em}
+.qf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.qf-f{display:flex;flex-direction:column;gap:3px;min-width:140px;flex:1}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-head);font-stretch:85%;background:color-mix(in oklab,var(--card),var(--blush) 35%)}
+hr{border:0;height:12px;margin:18px 0;background:var(--gilt);-webkit-mask:var(--art-border) center/48px 12px repeat-x;mask:var(--art-border) center/48px 12px repeat-x;opacity:calc(.3 + .5 * var(--orn))}

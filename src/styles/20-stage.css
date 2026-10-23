@@ -1,0 +1,93 @@
+/* THE STAGE: the masthead is a proscenium arch. Behind it, the Birlings' dining room in cut paper (src/art/20-scenery.js):
+   striped wallpaper, a window (Birling and Co. at dusk; in the black-out, a moon, searchlights and a ship going down),
+   a lamp, the table, the sideboard with the decanter that drains act by act, the telephone, the door. Once the bell has
+   rung (Brighter and harder, Black-out) someone is standing in the doorway. The curtain rises once a visit. */
+.mast{position:relative;z-index:30;background:var(--frame);padding:10px 10px 0;isolation:isolate}
+.mast::before,.mast::after,.proscenium::before,.proscenium::after{content:"";position:absolute;pointer-events:none;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.proscenium{position:relative;display:block;height:var(--stage-h);border-radius:48% 48% 0 0/calc(var(--stage-h) * .26) calc(var(--stage-h) * .26) 0 0;overflow:hidden;box-shadow:0 0 0 2px var(--fringe),0 0 0 5px var(--frame),0 0 0 6px color-mix(in oklab,var(--fringe),transparent 50%);
+ background-image:
+  linear-gradient(90deg,var(--velvet-d),var(--velvet) 1.6%,var(--velvet-l) 2.4%,var(--velvet-d) 4%,transparent 4.1%,transparent 95.9%,var(--velvet-d) 96%,var(--velvet-l) 97.6%,var(--velvet) 98.4%,var(--velvet-d)),
+  radial-gradient(circle at calc(50% - 130 * var(--u)) calc(52 * var(--u)),var(--glow),transparent calc(78 * var(--u))),
+  radial-gradient(circle at calc(50% - 10 * var(--u)) calc(96 * var(--u)),var(--glow),transparent calc(46 * var(--u))),
+  radial-gradient(circle at calc(50% - 435 * var(--u)) calc(150 * var(--u)),var(--glow),transparent calc(60 * var(--u))),
+  linear-gradient(var(--doorlight),var(--doorlight)),
+  linear-gradient(var(--sky-1),var(--sky-2)),
+  linear-gradient(to bottom,transparent calc(103 * var(--u)),var(--wainscot) 0),
+  repeating-linear-gradient(90deg,var(--wall) 0 calc(12 * var(--u)),var(--wall-2) 0 calc(24 * var(--u)));
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,calc(96 * var(--u)) calc(120 * var(--u)),calc(108 * var(--u)) calc(90 * var(--u)),100% 100%,100% 100%;
+ background-position:0 0,0 0,0 0,0 0,calc(50% + 408 * var(--u)) calc(46 * var(--u)),calc(50% - 240 * var(--u)) calc(25 * var(--u)),0 0,0 0;
+ background-repeat:no-repeat;transition:filter .6s}
+/* the view through the window */
+.proscenium::before{inset:0;z-index:0;background:var(--view);-webkit-mask-image:var(--art-view-day);mask-image:var(--art-view-day)}
+:root[data-theme="black"] .proscenium::before,:root[data-theme="dark"] .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}}
+/* the set, and the man in the doorway once he has called */
+.proscenium::after{inset:0;z-index:1;background:var(--set);-webkit-mask-image:var(--art-set);mask-image:var(--art-set)}
+:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}}
+/* the port in the decanter (drains with --pf, set by data-act) and the telephone on the sideboard */
+.mast::before{top:10px;left:10px;right:10px;height:var(--stage-h);z-index:2;-webkit-mask-image:var(--art-port);mask-image:var(--art-port);
+ background:linear-gradient(to bottom,transparent calc((64.7 - 14.12 * var(--pf)) * 1%),var(--liquor) 0);transition:--pf 2.4s ease}
+.mast::after{top:10px;left:10px;right:10px;height:var(--stage-h);z-index:2;background:var(--set);-webkit-mask-image:var(--art-phone);mask-image:var(--art-phone)}
+/* the curtain: two halves of velvet with a gilt fringe; at rest only the pelmet shows */
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;display:block;transform:translateY(calc(-100% + 15px));
+ background:repeating-linear-gradient(90deg,var(--velvet-d) 0,var(--velvet) 7px,var(--velvet-l) 12px,var(--velvet) 17px,var(--velvet-d) 24px)}
+.curtain-l{left:0}.curtain-r{right:0}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;background:var(--fringe);-webkit-mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x;mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x}
+.curtain::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--fringe)}
+/* the bar under the stage */
+.bar{position:relative;z-index:20;background:var(--card);border-top:3px solid var(--fringe)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:var(--gilt);opacity:calc(.55 * var(--orn));-webkit-mask:var(--art-border) 0 0/48px 12px repeat-x;mask:var(--art-border) 0 0/48px 12px repeat-x;pointer-events:none}
+:root[data-theme="hard"] .bar,:root[data-theme="light"] .bar{border-bottom:3px solid var(--ink);border-top-color:var(--red)}
+.bar-in{display:flex;align-items:center;gap:10px;padding:10px var(--gutter) 8px;flex-wrap:wrap;max-width:1280px;margin:0 auto}
+.brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:400;font-size:1.7rem;line-height:1;color:var(--port);letter-spacing:.005em}
+.brand small{display:block;color:var(--muted);font-family:var(--f-type);font-size:.8rem;margin-top:3px}
+/* the bell push: brass, worn bright where thumbs go */
+.bell{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--cut);color:var(--cut);
+ background:radial-gradient(circle at 38% 32%,#fff6d8 0,#e9c56d 22%,#b4862f 58%,#7d5718 100%);box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gilt),0 3px 8px var(--shadow)}
+.bell .ic{width:24px;height:24px}
+.bell:hover{filter:brightness(1.08)}
+:root[data-theme="hard"] .bell,:root[data-theme="light"] .bell{background:#fff;color:var(--red);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+:root[data-theme="black"] .bell,:root[data-theme="dark"] .bell{box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gilt),0 0 18px rgba(233,197,109,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .bell{box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gilt),0 0 18px rgba(233,197,109,.35)}}
+.bell::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gilt);opacity:0;pointer-events:none}
+/* views: tickets on a rail (wide screens), a programme (the Menu) on phones */
+.tabs{display:none;gap:5px;flex-wrap:wrap;align-items:center}
+.ntab{border-radius:var(--radius);padding:6px 12px;min-height:38px;font-stretch:88%;position:relative}
+.ntab small{display:block;color:var(--muted);font-size:.76em;font-weight:500}
+.ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.ntab[aria-current="true"] small{color:inherit;opacity:.85}
+.tsep{width:7px;height:7px;border-radius:50%;background:var(--gilt);opacity:.7;margin:0 3px}
+.menu-btn{margin-left:auto}
+.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);border-top:1px solid var(--rule);border-bottom:4px double var(--rule-2);padding:14px var(--gutter) 16px;max-height:72vh;overflow:auto;box-shadow:0 16px 30px -10px var(--shadow);display:grid;gap:4px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.menu[hidden]{display:none}
+.menu .mg{margin-bottom:8px}.menu .mg-h{font-family:var(--f-poster);font-weight:400;font-size:1.05rem;color:var(--port);margin:0 0 6px;padding-bottom:4px;border-bottom:1px dashed var(--rule-2)}
+.menu .ntab{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);border-radius:0;background:none;padding:8px 4px;min-height:44px}
+.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink);border-radius:var(--radius);padding-left:10px}
+.tog{display:inline-flex;align-items:center;gap:6px}
+.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.78em;opacity:.7}
+.tog svg{width:1em;height:1em}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:4px var(--gutter) 12px;max-width:1280px;margin:0 auto}
+.tools .sp{flex:1}
+.seg{display:inline-flex;border-radius:var(--round);overflow:hidden;border:1.5px solid var(--rule-2);background:var(--card)}
+.seg button{border:0;border-radius:0;border-left:1.5px solid var(--rule-2);min-height:38px;padding:6px 13px}
+.seg button:first-child{border-left:0}
+.tools .grp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.showhint{display:none;font-family:var(--f-hand);color:var(--muted)}
+@media (min-width:1100px){.tabs{display:flex}.menu-btn{display:none}.showhint{display:inline;font-size:.98rem}}
+@media (max-width:640px){.tools .tog.srch span,.tools #t-present,.tools #t-recall,.tools .showhint{display:none}.tools .tog.srch kbd{display:none}.seg button{padding:6px 10px;font-size:.85rem}.tools .grp{gap:6px}.brand .wm{font-size:1.5rem}}
+.mb-now:not(:empty)::before{content:": "}
+.subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding:20px var(--gutter) 2px;max-width:1040px;margin:0 auto}
+.subnav button{border:0;background:none;border-bottom:3px solid transparent;font-family:var(--f-ui);font-weight:600;font-stretch:90%;padding:6px 2px;min-height:40px;color:var(--muted)}
+.subnav button:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
+.subnav button[aria-current="true"]{border-bottom-color:var(--red);color:var(--ink)}
+/* Settings: a little programme insert */
+.disp{position:relative}
+.disp-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(430px,calc(100vw - 32px));max-height:75vh;overflow:auto;background:var(--card);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:14px 16px;z-index:70;box-shadow:var(--lift),0 20px 40px -20px var(--shadow)}
+.dp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--rule-2);padding-bottom:8px}
+.dp-g{margin:12px 0}.dp-h{display:block;font-family:var(--f-poster);font-weight:400;color:var(--port);margin-bottom:6px}
+.disp-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:5px 0}
+.ov-sw{display:inline-flex;gap:6px}.ov-sw button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
+.menu-btn{gap:0}
+@media (max-width:430px){.menu-btn .mb-now{display:none}.bar-in{gap:8px}}

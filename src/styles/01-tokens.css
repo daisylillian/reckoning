@@ -1,0 +1,102 @@
+/* RECKONING: AN EVENING IN 1912, SEEN FROM 1945. The look layer (art guide: docs/ART.md).
+   01 tokens and lightings · 10 base · 20 stage and bar · 30 pages and panels · 40 quotations and the case file
+   50 the cast, the chain and the acts · 60 the other rooms · 90 motion. Colours only via the tokens below.
+   Three lightings: Pink and intimate (default, data-theme="pink"), Brighter and harder (data-theme="hard"),
+   Black-out (data-theme="black", or the system's dark setting when no lighting is chosen). The page cools act by act. */
+@property --pf{syntax:"<number>";inherits:true;initial-value:.85}
+@property --chill{syntax:"<percentage>";inherits:true;initial-value:0%}
+:root{
+ /* Pink and intimate: the dining room before the doorbell */
+ --paper-0:#f3e2da;--card-0:#fff8f1;--cold:#dde3e8;
+ --ink:#2a1318;--muted:#674a4f;--port:#6d1f2f;--blush:#efc8c1;--gilt:#a3772a;--gilt-ink:#7a5513;--sage:#7f9478;--sage-ink:#4a5f44;--red:#a3192b;
+ --rule:#d8bdb4;--rule-2:#b99a8f;--shadow:rgba(80,25,35,.18);
+ --pri:#6d1f2f;--pri-ink:#fff8f1;--focus:#1747b5;--good:#2b6a40;--bad:#a3192b;--cover:#cdb1ac;--hl:#f7dccd;
+ --cut:#1e0f13;--mount:#fbf2e4;--sepia:#b08a5a;--whisky:#b8862b;--liquor:#7a1428;
+ --frame:#3b1019;--wall:#b4646e;--wall-2:#a95a65;--wainscot:#7a2f3c;--sky-1:#ffd9a6;--sky-2:#e0948a;--view:#6a2a36;
+ --glow:rgba(255,222,160,.75);--doorlight:#ffe2a8;--set:#2a0a12;
+ --velvet:#7a1626;--velvet-d:#4a0b16;--velvet-l:#9c2b3c;--fringe:#d0a64e;
+ --folder:#ead6aa;--folder-2:#dcc28b;--index:#fffdf7;--index-rule:#c9d6e6;--index-top:#c0403f;
+ --note-bg:#2a1318;--note-ink:#f7eadf;--note-muted:#dcc4b8;--note-acc:#f0c36a;
+ --ticket-1:#f2c6c4;--ticket-2:#ecd9a8;--ticket-3:#c9d3dc;--ticket-e:#2a1318;--ticket-e-ink:#f7eadf;
+ --board:#24302b;--board-ink:#f1ece0;
+ --ao1:#2f5f86;--ao2:#8a2f5f;--ao3:#4f7a26;--ao4:#8a6420;
+ --th-R:#6d1f2f;--th-C:#4f6640;--th-W:#8a5a14;--th-Y:#2f5f6b;--th-H:#7a3b5f;
+ --lift:0 12px 24px -16px rgba(80,25,35,.55),0 2px 4px -2px rgba(80,25,35,.18);
+ --tilt:1;--orn:1;--radius:3px;--round:999px;
+ --chill:0%;--pf:.85;
+ --f-poster:"Alfa Slab One","Rockwell","Roboto Slab",Georgia,serif;
+ --f-head:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+ --f-ui:"Archivo","Helvetica Neue",Arial,sans-serif;
+ --f-body:"Literata",Georgia,"Times New Roman",serif;
+ --f-type:"Special Elite","Courier New",Courier,monospace;
+ --f-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
+ --gutter:16px;--stage-h:104px;--u:calc(var(--stage-h) / 170);
+ --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
+ --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
+ color-scheme:light;
+}
+/* the page cools as the acts go by, and the port goes down */
+:root[data-act="1"]{--chill:4%;--pf:.85}
+:root[data-act="2"]{--chill:16%;--pf:.52}
+:root[data-act="3"]{--chill:30%;--pf:.2}
+:root[data-act="end"]{--chill:42%;--pf:.03}
+/* Brighter and harder: after the Inspector arrives. Stark paper, ink, one Labour red. Nothing soft. */
+:root[data-theme="hard"],:root[data-theme="light"]{
+ --paper-0:#fbfbf8;--card-0:#ffffff;--cold:#eaf0f5;
+ --ink:#0d0d0d;--muted:#454545;--port:#0d0d0d;--blush:#ececea;--gilt:#0d0d0d;--gilt-ink:#0d0d0d;--sage:#0d0d0d;--sage-ink:#0d0d0d;--red:#c8102e;
+ --rule:#0d0d0d;--rule-2:#0d0d0d;--shadow:rgba(0,0,0,.25);
+ --pri:#c8102e;--pri-ink:#ffffff;--focus:#0050d8;--good:#16632f;--bad:#c8102e;--cover:#c4c4c0;--hl:#ffe14d;
+ --cut:#0d0d0d;--mount:#ffffff;--sepia:#9a9a94;--whisky:#c8102e;--liquor:#c8102e;
+ --frame:#0d0d0d;--wall:#f4f4f0;--wall-2:#e9e9e4;--wainscot:#d9d9d3;--sky-1:#e6e6e1;--sky-2:#bdbdb6;--view:#7a7a74;
+ --glow:rgba(255,255,255,0);--doorlight:#ffffff;--set:#0d0d0d;
+ --velvet:#c8102e;--velvet-d:#8a0a1f;--velvet-l:#e2283f;--fringe:#0d0d0d;
+ --folder:#ffffff;--folder-2:#0d0d0d;--index:#ffffff;--index-rule:#d0d0d0;--index-top:#c8102e;
+ --note-bg:#0d0d0d;--note-ink:#ffffff;--note-muted:#d6d6d6;--note-acc:#ff5a6e;
+ --ticket-1:#ffffff;--ticket-2:#ffffff;--ticket-3:#ffffff;--ticket-e:#c8102e;--ticket-e-ink:#ffffff;
+ --board:#0d0d0d;--board-ink:#ffffff;
+ --ao1:#0050d8;--ao2:#c8102e;--ao3:#16632f;--ao4:#0d0d0d;
+ --th-R:#c8102e;--th-C:#0d0d0d;--th-W:#0d0d0d;--th-Y:#0d0d0d;--th-H:#0d0d0d;
+ --lift:5px 5px 0 #0d0d0d;--tilt:0;--orn:0;--radius:0px;--round:0px;
+}
+:root[data-theme="pink"]{color-scheme:light}
+/* Black-out: 1945 nights. Deep ink, cream type, the same red. */
+:root[data-theme="black"],:root[data-theme="dark"]{
+ --paper-0:#0f0e14;--card-0:#1a1821;--cold:#0a1428;
+ --ink:#f1e9da;--muted:#bcb1a0;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
+ --rule:#3d3846;--rule-2:#5a5364;--shadow:rgba(0,0,0,.6);
+ --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;
+ --cut:#0b0a0f;--mount:#e9dfcb;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
+ --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
+ --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
+ --folder:#2a2619;--folder-2:#3a3422;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
+ --note-bg:#e9dfcb;--note-ink:#1a1214;--note-muted:#4e4038;--note-acc:#8a1a30;
+ --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
+ --board:#162019;--board-ink:#f1ece0;
+ --ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a;
+ --th-R:#ff8f87;--th-C:#b5caae;--th-W:#e8c06a;--th-Y:#8fd0e0;--th-H:#e0a3cc;
+ --lift:0 14px 28px -14px rgba(0,0,0,.9);--tilt:1;--orn:1;--radius:3px;--round:999px;
+ color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+ --paper-0:#0f0e14;--card-0:#1a1821;--cold:#0a1428;
+ --ink:#f1e9da;--muted:#bcb1a0;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
+ --rule:#3d3846;--rule-2:#5a5364;--shadow:rgba(0,0,0,.6);
+ --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;
+ --cut:#0b0a0f;--mount:#e9dfcb;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
+ --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
+ --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
+ --folder:#2a2619;--folder-2:#3a3422;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
+ --note-bg:#e9dfcb;--note-ink:#1a1214;--note-muted:#4e4038;--note-acc:#8a1a30;
+ --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
+ --board:#162019;--board-ink:#f1ece0;
+ --ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a;
+ --th-R:#ff8f87;--th-C:#b5caae;--th-W:#e8c06a;--th-Y:#8fd0e0;--th-H:#e0a3cc;
+ --lift:0 14px 28px -14px rgba(0,0,0,.9);
+ color-scheme:dark;
+}}
+/* Clear reading: one plain, very legible face everywhere */
+html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;--f-head:"Atkinson Hyperlegible",system-ui,sans-serif;--f-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-type:"Atkinson Hyperlegible",system-ui,sans-serif;--f-hand:"Atkinson Hyperlegible",system-ui,sans-serif;--tilt:0}
+@media (min-width:700px){:root{--stage-h:150px}}
+@media (min-width:1100px){:root{--stage-h:178px}}

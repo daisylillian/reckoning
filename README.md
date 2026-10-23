@@ -1,1 +1,13 @@
-# reckoning
+# Reckoning
+
+An interactive revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature Paper 2, Section A. The whole site is one self-contained page, `dist/reckoning.html`, built from the pieces in `src/`.
+
+Start with `CLAUDE.md`, then `docs/HANDOFF.md` (the code map), `docs/CONTENT-SCHEMA.md` (how content is written) and `docs/ROADMAP.md`.
+
+```
+npm ci
+npm run build          # writes dist/reckoning.html
+npm run verify         # fails unless dist/ is the current build
+npm run check:quotes   # the quotation bank check alone (no browser)
+npm run check          # build, then views, journeys and saved work
+```
