@@ -251,8 +251,8 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .sbpath li", l => l.length) === 5, "Step by step starts with five steps");
     await page.click('#main .sbpath [data-go="steps.story"]');
     ok(await until(page, () => /^#steps\.story/.test(location.hash)), "the first step opens the story");
-    ok(await page.$$eval("#main .sbspine li", l => l.length) === S.length, "every moment has a dot");
-    ok(await page.$$eval("#main .sbfour dt", l => l.length) === 4, "one moment shows four things: what happens, the people, ideas, a phrase");
+    ok(await until(page, n => document.querySelectorAll("#main .sbspine li").length === n, S.length), "every moment has a dot");
+    ok(await until(page, () => document.querySelectorAll("#main .sbfour dt").length === 4), "one moment shows four things: what happens, the people, ideas, a phrase");
     await page.click("#main .sbmnav .pri");
     ok(await until(page, () => location.hash === "#steps.story.2"), "Next moves to the second moment");
     await page.locator('#main .sbmc .opt').first().click();
