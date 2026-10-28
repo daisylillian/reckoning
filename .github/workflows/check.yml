@@ -1,9 +1,12 @@
 name: check
 
+# Commits that change only docs (docs/ and Markdown files, such as the go-live note) do not run CI at all.
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
   pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
 
 permissions:
   contents: read
