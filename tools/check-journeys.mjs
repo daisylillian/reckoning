@@ -263,7 +263,7 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .sbpeople li", l => l.length) === (C.SBS_PEOPLE || []).length, "every person has a card");
     await page.locator("#main .sbpc").first().click();
     ok(await until(page, () => /^#steps\.people\./.test(location.hash)), "a person opens");
-    ok(await page.$$eval("#main .sbfour dt", l => l.length) === 4, "who, wants, how they end, do they change");
+    ok(await until(page, () => document.querySelectorAll("#main .sbfour dt").length === 4), "who, wants, how they end, do they change");
     await goto(page, "steps.ideas");
     ok(await page.$$eval("#main .sbtabs .sbtab", l => l.length) === 5, "five ideas");
     await page.click('#main .sbtabs [data-go="steps.ideas.H"]');
