@@ -6,7 +6,7 @@ const EDNA=[
 {id:"ring",riddle:"Return it.",how:"ring-return",arg:"",hint:"A ring.",reveal:"Returned."},
 {id:"photo",riddle:"Show it.",how:"photo-each",arg:"5",hint:"A photograph.",reveal:"Shown."},
 {id:"corner",riddle:"Wait for her.",how:"edna-corner",arg:"",hint:"A corner.",reveal:"Edna looked in."},
-{id:"lamp",riddle:"Tap the lamp.",how:"flicker",arg:"",hint:"A lamp.",reveal:"It flickered."},
+{id:"lamp",riddle:"Tap the lamp.",how:"dim",arg:"",hint:"A lamp.",reveal:"It dimmed."},
 {id:"morning",riddle:"Switch it on, then off.",how:"morning",arg:"",hint:"Settings.",reveal:"Morning."},
 {id:"hold",riddle:"Hold the frame.",how:"hold-eva",arg:"",hint:"Hold.",reveal:"Held."},
 {id:"props",riddle:"Tap the objects.",how:"props-all",arg:"6",hint:"Objects.",reveal:"Tapped them all."},

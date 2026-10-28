@@ -14,7 +14,7 @@ key:["q18","q19","q21","q25","q28","q39","q50","q51","q52","q54","q55"],
 readings:[
 {label:"One reading: Priestley’s mouthpiece",text:"He voices the play’s message so clearly that he almost steps outside the story. Everything he says is built to teach, and the play wants us to take the lesson."},
 {label:"Another reading: a character we cannot pin down",text:"A police officer who is not a police officer, who knows what he cannot know and whose method is half investigation and half pressure. The unresolved question is part of how the play works: it stops us dismissing the lesson on a technicality."},
-{label:"Another reading: the family’s own conscience",text:"He may be what they would hear if they stopped talking. The sound ‘Goole’ and ‘ghoul’ is suggestive, but is a sound association, not proof."}],
+{label:"Another reading: the family’s own conscience",text:"He may be what they would hear if they stopped talking. The echo of ‘Goole’ and ‘ghoul’ is suggestive, but it is a sound association, not proof."}],
 stretch:"Does it make the Inspector’s message easier or harder to dismiss that nobody can say who he is?",
 foil:{id:"birling",why:"Birling is loud, certain and focused on himself; the Inspector is quiet, certain and focused on everyone else. Each one’s method shows up the other’s."}},
 
@@ -51,7 +51,7 @@ key:["q04","q40","q41","q42","q43","q44"],
 readings:[
 {label:"One reading: the hardest heart",text:"Her harm is deliberate: she used a position of trust to refuse help and called it duty. Her class pride survives everything."},
 {label:"Another reading: a woman defending her only power",text:"Her status is what she has. Priestley lets us see why accepting blame would cost her more than it costs her husband, which does not excuse the harm."},
-{label:"Another reading: not simply the worst",text:"Your notes caution against ranking who is worst. She, Birling, Gerald and Eric harmed in different domains, and the useful question is who had which power and how they responded."}],
+{label:"Another reading: not simply the worst",text:"Be wary of ranking who is worst. She, Birling, Gerald and Eric harmed in different domains, and the useful question is who had which power and how they responded."}],
 stretch:"A woman who condemns a woman: does class matter more to Sybil than gender?",
 foil:{id:"sheila",why:"Sybil defers to appearances; Sheila scrutinises them. Age is a route to contrast, not a guarantee of wisdom."}},
 
@@ -69,7 +69,7 @@ byAct:{
 key:["q05","q09","q26","q30","q32","q36","q37","q38","q56","q57","q59"],
 readings:[
 {label:"One reading: real moral growth",text:"The change is shown in action, not announcement: she questions, returns the ring and holds her position when it is no longer forced."},
-{label:"Another reading: change without a guarantee",text:"Your notes say remorse is real but its future consequences are unwritten. Her “not yet” leaves open whether she will stay changed."},
+{label:"Another reading: change without a guarantee",text:"Her remorse looks real, but its future consequences are unwritten. Her “not yet” leaves open whether she will stay changed."},
 {label:"Another reading: a class-bound change",text:"Her harm and her repentance both come from privilege. The play shows she can see her own power, though it does not show her giving it up."}],
 stretch:"Is Sheila changed by guilt about Eva, or by shock about Gerald? What would each reading do to her arc?",
 foil:{id:"sybil",why:"Mother and daughter share a house and a class and face the same facts. One looks for reasons to stay the same; the other looks for reasons to change."}},
@@ -134,15 +134,15 @@ role:"The Birlings’ maid, who clears the table, brings the news and is not ask
 arc:"unchanged",path:["serves","announces","watches"],
 prop:"The tray of glasses and the port decanter she clears",
 first:"q16",
-summary:"Priestley uses Edna to make the labour behind the family’s comfort visible. She clears the table and announces the Inspector, and she is hardly given a line. She is not Eva, and your notes caution that her silence tells us about class-based invisibility, not about whether she agrees or disagrees with what happens. Reading her as significant is an inference, but a fair one: the person who announces the reckoning is the person nobody asks.",
+summary:"Priestley uses Edna to make the labour behind the family’s comfort visible. She clears the table and announces the Inspector, and she is hardly given a line. She is not Eva, and her silence tells us about class-based invisibility, not about whether she agrees or disagrees with what happens. Reading her as significant is an inference, but a fair one: the person who announces the reckoning is the person nobody asks.",
 byAct:{
-1:"She clears the dinner things and announces the Inspector. Her deferential register shows the household hierarchy in four words.",
+1:"She clears the dinner things and announces the Inspector. Her deferential register shows the household hierarchy in two words.",
 2:"The family’s debate goes on without her; the work that keeps the house running stays off the stage.",
 3:"The family argues about guilt, and the person who keeps their house is not asked to join in."},
 key:["q16"],
 readings:[
 {label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, which is the play’s whole argument in miniature."},
-{label:"Another reading: only a plot function",text:"She may simply be the person who opens the door. Your notes warn against inventing an attitude for her."}],
+{label:"Another reading: only a plot function",text:"She may simply be the person who opens the door. Do not invent an attitude for her."}],
 stretch:"What might Edna think? Why does the play never say?",
 foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Their relationship is the class system in a room."}}
 ];

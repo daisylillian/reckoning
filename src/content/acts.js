@@ -21,7 +21,7 @@ irony:[
 "Historical irony again: his toast to prosperity (“lower costs and higher prices”) comes from a man whose world is about to be rearranged.",
 "Personal irony: Sheila condemns “cheap labour” before she admits she got Eva sacked. She sees the principle before she sees herself.",
 "Foreshadowing: Sheila’s teasing about Gerald’s absence last summer sounds like banter, then turns into a clue."],
-stretch:"Why does Priestley give Birling the opening word, and the Inspector only the second half of Act 1? What does the order of voices argue?"},
+stretch:"Priestley opens on a man being confidently wrong, then lets a doorbell interrupt him. Who is a 1945 audience invited to be while watching Birling: amused, accused or both? What does the order of voices argue?"},
 
 {n:2,title:"Secrets one at a time",
 onstage:[
@@ -29,7 +29,7 @@ onstage:[
 "Sheila responds with sarcasm (the Fairy Prince) but acknowledges his first act was kind. She returns the ring and tells him they are not the same people who sat down to dinner. Gerald leaves to compose himself.",
 "Sybil is questioned about the Brumley Women’s Charity Organisation. A pregnant applicant called herself Mrs Birling, and Sybil treated that as an insult and used her influence to refuse help.",
 "Sybil insists the father of the child should be found and held responsible, and Sheila tries to stop her. The Inspector waits, and lets Sybil condemn her own son before she knows it.",
-"Eric walks in, visibly distressed. Blackout or curtain."],
+"Eric walks in, visibly distressed, and the curtain falls."],
 reveals:"Gerald’s affair with Daisy (Mar to Sept 1911) and Sybil’s role in refusing help (about two weeks before the dinner). The father of Eva’s child is Eric, though the act ends before he speaks.",
 turning:"Sybil’s own demand for the father to be blamed, followed by Eric’s entrance.",
 stage:[
@@ -43,7 +43,7 @@ irony:[
 "Sybil says “As if a girl of that sort would ever refuse money!” while the audience is about to learn that Eva refused Eric’s stolen money.",
 "Sybil claims she did nothing “I’m ashamed of, or that won’t bear investigation”, in front of an Inspector who is investigating her.",
 "Gerald’s account of himself as rescuer is undercut by Sheila’s sarcasm: the narrator is also the accused."],
-stretch:"Gerald’s harm was cushioned by kindness; Sybil’s was bureaucratic. Which is easier for an audience to forgive, and why?"},
+stretch:"Gerald’s harm was cushioned by kindness; Sybil’s was bureaucratic. Is Act 2 best described as a chain, a trap or a trial? Argue for the image that fits Sybil’s scene, and say what the other two miss."},
 
 {n:3,title:"After the Inspector",
 onstage:[

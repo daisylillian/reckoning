@@ -6,20 +6,20 @@ const photoGot=()=>SUSPECTS.filter(id=>PERSON(id)&&photoDone()[id]).length;
 const pathHTML=(p,big)=>{const w=arr(p.path);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc("One word for each act: "+w.join(", then "))}">${w.map((x,i)=>`<span class="pw">${big?`<small>Act ${i+1}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
 function personCard(p){
   const showBtn=eggHas("photo")&&V.photo&&SUSPECTS.includes(p.id)?`<button type="button" class="btn sm photo-show${photoDone()[p.id]?" done":""}" data-act="showPhoto" data-p="${p.id}">${art("photo")}<span>${photoDone()[p.id]?"Seen it":"Show the photograph"}</span></button>`:"";
-  return `<article class="card person-card" data-p="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button>${showBtn}</article>`}
+  return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button>${showBtn}</article>`}
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const photoBar=eggHas("photo")?`<div class="row photo-bar"><button type="button" class="btn sm" data-act="takePhoto" aria-pressed="${!!V.photo}">${art("photo")}<span>${V.photo?"Put the photograph away":"Take the Inspector’s photograph"}</span></button>${V.photo?`<span class="note">Show it to each of the family: ${photoGot()} of ${SUSPECTS.filter(id=>PERSON(id)).length}.</span>`:""}</div>`:"";
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
   return `${head("An Inspector Calls","People","Eight people, one evening. Some are changed by it and some are not, and that is where the marks are.")}
-  ${panel("cast","The cast",PPL.length?`${photoBar}<div class="cards people">${PPL.map(personCard).join("")}</div>`:empty("No people written yet"))}
-  ${panel("arcs","Who changes?",groups.length?`<div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
+  ${panel("cast","The cast",PPL.length?`${photoBar}<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No people written yet"))}
+  ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the person.",`data-go="games.who"`],["See the chain of events","Who did what to Eva, and when.",`data-go="chain"`]])}`};
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("People","Not found")}${empty("That person is not in the guide yet","Try the list of people.")}${goBtn("people","People")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
-  const byAct=p.byAct&&(Array.isArray(p.byAct)?p.byAct.map((t,k)=>[k+1,t]):Object.keys(p.byAct).map(k=>[k,p.byAct[k]]));
+  const byAct=p.byAct&&(Array.isArray(p.byAct)?p.byAct.map((t,k)=>[k+1,t]):Object.keys(p.byAct).map(k=>[k,p.byAct[k]])).filter(([k])=>frAllowed(k));
   const events=CHN.filter(c=>c.who===p.id);
   const themes=[...new Set(arr(p.key).flatMap(id=>QUOTE(id)?arr(QUOTE(id).themes):[]))];
   const first=p.first&&QUOTE(p.first);
@@ -27,10 +27,10 @@ VIEWS.person=a=>{
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc?`<p><span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span> <span class="note">${esc(ARC_NOTE[p.arc]||"")}</span></p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
-  ${panel("about","Who they are",para(p.summary)+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
+  ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact">${byAct.map(([k,t])=>`<dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd>`).join("")}</dl>`:"")}
   ${panel("quotes","Lines to know",qcards(p.key))}
-  ${panel("chain","Their part in Eva’s story",events.length?`<ol class="chain happened">${events.map((c,k)=>chainItem(c,k,"happened")).join("")}</ol>`:"")}
+  ${panel("chain","Their part in Eva’s story",events.length?`${loomArt(p.id)}<ol class="chain happened">${events.map((c,k)=>chainItem(c,k,"happened")).join("")}</ol>`:"")}
   ${panel("readings","Readings",readingsHTML(p.readings)+(themes.length?`<p class="note">Ideas this person helps to carry: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""),{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${foil.person.tag?`<p class="note">${rich(foil.person.name+": "+foil.person.tag)}</p>`:""}${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
   ${panel("stretch","Stretch",p.stretch?`<p class="xb-q">${rich(p.stretch)}</p>`:"",{d:3})}
@@ -38,7 +38,7 @@ VIEWS.person=a=>{
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head("An Inspector Calls","Ideas","Five ideas run through the play. Every good essay is really about one of them.")}
-  ${panel("five","The five ideas",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span><b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
+  ${panel("five","The five ideas",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
   ${panel("matrix","How the ideas connect",IDL.length?`<p class="note">Most quotations carry more than one idea. Numbers show how many lines in the quotation bank carry each idea in each act.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Idea</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${[1,2,3].map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the play leaves open",DBT.length?`<p class="note">Questions the play leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
@@ -53,7 +53,7 @@ VIEWS.idea=a=>{
   ${panel("through","Through the play",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
-  ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.1."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
+  ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
   ${panel("stretch","Stretch",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
-  ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through the six steps.",`data-go="steps.1.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this idea.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
+  ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this idea.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};

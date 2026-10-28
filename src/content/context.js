@@ -34,7 +34,7 @@ why:"Eva’s need for help is urgent; Eric’s exposure is mostly social. Sybil�
 src:"notes"},
 {id:"c-service",era:"1912",title:"Domestic service",
 fact:"Service was a major source of work, and servants addressed employers in set polite forms.",
-why:"Edna’s “Please, sir” shows a hierarchy in four words. Her relative silence is an index of class-based invisibility, not proof of what she thinks.",
+why:"Edna’s “Please, sir” shows a hierarchy in two words. Her relative silence is an index of class-based invisibility, not proof of what she thinks.",
 src:"notes"},
 
 /* 1945: the world of the audience */
@@ -77,7 +77,7 @@ fact:"Common Wealth was formed in July 1942, and Priestley was its first chairma
 why:"His socialism was wider than a Labour label. Say the Inspector’s ethic resonates with social democracy or socialism, without claiming the play is a party manifesto.",
 src:"notes"},
 {id:"c-bradford",era:"priestley",title:"Brumley and Bradford",
-fact:"Brumley is fictional, and Bradford’s industrial life helped shape Priestley’s imagination. His own background was in the wool trade.",
+fact:"Brumley is fictional, and Bradford’s industrial life helped shape Priestley’s imagination. He began work as a clerk in the wool trade.",
 why:"The setting gives Birling’s factory a realistic place to be in, and shows an author who knew what a mill town was like.",
 src:"notes"},
 
@@ -96,11 +96,11 @@ why:"The twist changes the question from ‘Who did it?’ to ‘What have they 
 src:"notes"},
 {id:"c-time",era:"form",title:"A time play, perhaps",
 fact:"Priestley wrote other plays about time, and the ending has a circular effect.",
-why:"Recurrence, prophecy and a second chance are all possible readings. Your notes warn against calling it an exact confirmed time loop.",
+why:"Recurrence, prophecy and a second chance are all possible readings. Do not call it a confirmed time loop.",
 src:"notes"},
 {id:"c-domestic",era:"form",title:"Domestic realism with an uncanny edge",
 fact:"A recognisable evening, real objects and social rituals, interrupted by knowledge no visitor should have.",
-why:"The play is not simply supernatural, and not simply realist. That mix is why people argue about the Inspector.",
+why:"The play is neither plainly supernatural nor plainly realist. That mix is why people argue about the Inspector.",
 src:"notes"},
 {id:"c-three-times",era:"form",title:"Three kinds of time",
 fact:"Stage present: one evening in one room. Earlier events: reconstructed through reports, with no acted flashbacks. Historical hindsight: an audience that knows what 1912 did not.",
@@ -134,9 +134,9 @@ const DYK=[
 ];
 
 const DEBATES=[
-{id:"b1",q:"Was there one Eva Smith?",known:"People confess concrete conduct towards women recognised or described in different episodes. The Inspector controls the photograph; Gerald and Eric are not shown one. The family later suggests there were several women.",unknown:"That there were several distinct women, or that every episode definitely involved one.",best:"Responsibility can survive uncertainty about whether the investigation describes one life or several."},
+{id:"b1",q:"Was there one Eva Smith?",known:"Each person admits specific conduct towards a young woman, but the Inspector controls the photograph, and Gerald and Eric are not shown one. The family later suggests there were several women.",unknown:"Whether there were several women, or whether every episode involved the same one.",best:"Responsibility can survive uncertainty about whether the investigation describes one life or several."},
 {id:"b2",q:"Is the Inspector a ghost, a fraud, a police officer, a conscience or a time traveller?",known:"He says he is an inspector. Official enquiries cast doubt on this. He seems to know extraordinary details, and the final call eerily repeats his warning of an inquiry.",unknown:"Any single literal explanation.",best:"His job is to expose the weakness of legalistic and reputational ideas of guilt, and the unresolved question keeps the challenge alive."},
-{id:"b3",q:"Is Priestley simply attacking capitalism?",known:"Evidence for: the employer’s profit sums, disposable labour, class-insulated wealth, competitive consumption, failures of private charity.",unknown:"What complicates it: Gerald’s kindness is genuine though compromised, privileged Sheila and Eric can learn, and the Inspector argues for interdependence, not a detailed programme.",best:"The drama criticises a possessive, status-centred individualism and argues for obligations that no market and no family can contain."},
+{id:"b3",q:"Is Priestley simply attacking capitalism?",known:"Evidence for: the employer’s profit sums, disposable labour, class-insulated wealth and the failures of private charity.",unknown:"Gerald’s kindness is genuine though compromised, privileged Sheila and Eric can learn, and the Inspector argues for interdependence, not a detailed programme.",best:"The drama criticises a possessive, status-centred individualism and argues for obligations that no market and no family can contain."},
 {id:"b4",q:"Are the young automatically virtuous?",known:"Sheila and Eric each harm Eva gravely.",unknown:"Whether age alone explains who learns.",best:"No. What separates them is their capacity to face responsibility after disclosure. The old and young contrast is a dramatic pattern, not a law."},
 {id:"b5",q:"Is Mrs Birling crueller than Arthur or Eric?",known:"They harm in different domains: employment, welfare, sexuality, family.",unknown:"Which harm is ‘worst’.",best:"Rankings replace analysis with judgement. Ask who had which power, what harm was foreseeable and how each person reacts."},
 {id:"b6",q:"Does the ending make the Inspector irrelevant, or prove he was supernatural?",known:"The hospital check invalidates a claimed earlier death, not the admitted conduct. The final call reports a new death and a new inquiry.",unknown:"Whether the same woman lived and died twice, or whether Goole existed outside time.",best:"Neither follows. The call can be read as warning, uncanny recursion or judgement, and the audience cannot see what anyone will do next."}

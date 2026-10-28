@@ -1,20 +1,26 @@
-/* QUOTATIONS: paper slips pinned to the page, the speaker's silhouette in the corner.
+/* QUOTATIONS: lines cut from a well-used acting edition. Each slip has a sticky tab in the speaker's colour and their
+   silhouette in the corner; the line is underlined in pencil; a kept line is pinned with a red pin.
    LOOK CLOSER: the Inspector's case file. A manila folder, the line typed on a clipped strip, the evidence on index cards
-   (Exhibit A, B, C…), a 1945 stamp, and the Stretch area as the Inspector's own notebook, inverted, in pencil. */
-.quotes{display:grid;gap:16px}
-.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:18px 58px 14px 20px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
+   (Exhibit A, B, C…), a 1945 stamp, and the Stretch area as the Inspector's own notebook, inverted, in pencil.
+   THE FIVE LENSES (the department's quote explosion): Meaning, Imagery, Feeling, Writer's aims, Link, each its own
+   colour, arranged round the line; the scaffold fades from guided (1) to icons and labels (2), icons only (3), on your own (4). */
+.quotes{display:grid;gap:18px}
+.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:20px 60px 14px 20px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
 .quotes>.quote:nth-child(3n+2){--qt:.35deg}.quotes>.quote:nth-child(3n){--qt:-.1deg}
-.quote::before{content:"";position:absolute;left:14px;top:-7px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--gilt) 30%,var(--gilt-ink) 100%);box-shadow:1px 2px 2px var(--shadow)}
-.quote.kept::before{background:radial-gradient(circle at 35% 30%,#fff 0,var(--red) 35%,color-mix(in oklab,var(--red),#000 40%) 100%)}
-.quote::after{content:"";position:absolute;right:12px;top:12px;width:36px;height:44px;background:var(--muted);opacity:.4;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat;pointer-events:none}
+/* the sticky tab, in the speaker's colour */
+.quote::before{content:"";position:absolute;right:58px;top:-9px;width:30px;height:18px;background:var(--who-c,var(--muted));opacity:.88;border-radius:2px 2px 0 0;box-shadow:0 -1px 2px var(--shadow)}
+.quote.kept::before{right:auto;left:16px;top:-7px;width:13px;height:13px;border-radius:50%;opacity:1;background:radial-gradient(circle at 35% 30%,#fff 0,var(--red) 35%,color-mix(in oklab,var(--red),#000 40%) 100%);box-shadow:1px 2px 2px var(--shadow)}
+.quote::after{content:"";position:absolute;right:12px;top:12px;width:36px;height:44px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat;pointer-events:none}
 [data-who="birling"]{--who-art:var(--sil-birling)}[data-who="sybil"]{--who-art:var(--sil-sybil)}[data-who="sheila"]{--who-art:var(--sil-sheila)}[data-who="gerald"]{--who-art:var(--sil-gerald)}
 [data-who="eric"]{--who-art:var(--sil-eric)}[data-who="inspector"]{--who-art:var(--sil-inspector)}[data-who="eva"]{--who-art:var(--sil-eva)}[data-who="edna"]{--who-art:var(--sil-edna)}[data-who="sd"]{--who-art:var(--sil-sd)}
 .quote.sd{background:color-mix(in oklab,var(--card),var(--sage) 9%);border-left:4px dashed var(--sage)}
-.quote.sd .q-text{font-family:var(--f-body)}
-.q-text{margin:0 0 8px;font-size:1.2rem;line-height:1.45;font-weight:500}
+.quote.sd .q-text{font-family:var(--f-body);font-style:italic}
+.q-text{margin:0 0 8px;font-size:1.2rem;line-height:1.5;font-weight:500}
 .q-text p{margin:0}
+.quote:not(.sd) .q-text{text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--pencil),transparent 55%);text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-skip-ink:none}
 .q-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--f-ui);font-size:.86rem;color:var(--muted);margin:0 0 10px}
-.q-who{font-weight:750;font-stretch:88%;color:var(--port)}
+.q-who{font-weight:750;font-stretch:88%;color:var(--who-c,var(--port))}
+:root:is([data-theme="hard"],[data-theme="light"]) .q-who{color:var(--ink)}
 .q-where{font-family:var(--f-type);font-size:.95em}
 .q-actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn.lens{border-color:var(--ink)}
@@ -31,14 +37,16 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
 .x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-weight:400}
 /* the case file */
-dialog.ex-dlg{background:var(--folder);border:0;border-radius:4px 4px 4px 4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
+dialog.ex-dlg{background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
 dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left:18px;top:0;padding:6px 16px 5px;background:var(--folder-2);color:var(--ink);font-family:var(--f-type);font-size:.9rem;border-radius:0 0 8px 8px}
-:root[data-theme="hard"] dialog.ex-dlg,:root[data-theme="light"] dialog.ex-dlg{box-shadow:8px 8px 0 var(--ink);border:2px solid var(--ink)}
-:root[data-theme="hard"] dialog.ex-dlg::before,:root[data-theme="light"] dialog.ex-dlg::before{color:#fff;background:var(--ink)}
+/* sticky tabs down the right edge of the folder, like a marked-up acting edition */
+dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;height:120px;background:linear-gradient(var(--l-m) 0 18%,transparent 18% 20%,var(--l-i) 20% 38%,transparent 38% 40%,var(--l-f) 40% 58%,transparent 58% 60%,var(--l-a) 60% 78%,transparent 78% 80%,var(--l-l) 80%);opacity:.85;border-radius:2px 0 0 2px}
+:root:is([data-theme="hard"],[data-theme="light"]) dialog.ex-dlg{box-shadow:8px 8px 0 var(--ink);border:2px solid var(--ink)}
+:root:is([data-theme="hard"],[data-theme="light"]) dialog.ex-dlg::before{color:#fff;background:var(--ink)}
 .ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
 .ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.4;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
+.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.45;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
 .ex-q p{margin:0}
 .ex-q::before{content:"";position:absolute;left:10px;top:-14px;width:13px;height:36px;background:var(--muted);-webkit-mask:var(--art-clip) center/contain no-repeat;mask:var(--art-clip) center/contain no-repeat}
 .ex-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding-right:90px;margin-bottom:6px}
@@ -77,6 +85,47 @@ dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left
 .ex-notes .lab{font-family:var(--f-type);color:var(--ink)}
 .dlg-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--folder-2)}
 .dlg-foot .row{margin:0}
+
+/* THE FIVE LENSES. The line sits in the middle, the lenses round it: Meaning and Imagery above, Link and Feeling at
+   the sides, Writer's aims beneath. Each lens is an index card with a coloured badge (the department's icon). */
+.xp{--gap:14px;display:grid;gap:var(--gap);margin:14px 0;grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "m" "i" "f" "a" "l" "s"}
+@media (min-width:760px){.xp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"m q i" "l q f" "l a f" "s s s"}}
+.xp-q{grid-area:q;align-self:center;position:relative;padding:12px 6px}
+.xp-q .ex-q{text-align:left}
+.xp-q::before{content:"";position:absolute;inset:-4px -8px;border:1.5px dashed color-mix(in oklab,var(--pencil),transparent 50%);border-radius:46%;pointer-events:none}
+.xp-zoomline{font-family:var(--f-hand);color:var(--muted);font-size:1.02rem;margin:6px 0 0}
+mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m),transparent 65%) 55%);color:inherit;padding:0 2px}
+.xp-l{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px;padding:12px 14px 12px 60px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
+.xp-l[data-lens="m"]{grid-area:m;--lc:var(--l-m)}.xp-l[data-lens="i"]{grid-area:i;--lc:var(--l-i)}.xp-l[data-lens="f"]{grid-area:f;--lc:var(--l-f)}.xp-l[data-lens="a"]{grid-area:a;--lc:var(--l-a)}.xp-l[data-lens="l"]{grid-area:l;--lc:var(--l-l)}
+.xp-l .xp-ic,.lens-item .xp-ic{position:absolute;left:12px;top:12px;width:38px;height:38px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--lc);color:#fff;box-shadow:0 2px 0 color-mix(in oklab,var(--lc),#000 30%);font-family:var(--f-poster);font-size:1.1rem}
+:root:is([data-theme="black"],[data-theme="dark"]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}}
+.xp-l .xp-ic svg,.lens-item .xp-ic svg{width:23px;height:23px}
+.xp-h{font-family:var(--f-head);font-stretch:88%;font-weight:750;font-size:1.06rem;margin:0 0 3px;color:var(--lc)}
+:root:is([data-theme="hard"],[data-theme="light"]) .xp-h{color:var(--ink)}
+.xp-core{font-family:var(--f-body);font-weight:600;font-size:.98rem;margin:0 0 4px}
+.xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.94rem;margin:0 0 6px}
+.xp-note{font-size:.98rem}
+.xp-note .ta,.xp-solo .ta{min-height:64px}
+.showm{font-family:var(--f-type);font-size:.85rem;background:none;border:1px dashed var(--rule-2);border-radius:var(--radius);padding:3px 10px;min-height:32px;margin-top:6px;color:var(--port)}
+.lmodel{font-family:var(--f-hand);font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border-left:3px solid var(--lc,var(--gilt));padding:6px 10px;margin:6px 0 0}
+.xp[data-lvl="3"] .xp-l{padding-top:14px;min-height:64px}
+.xp-solo{grid-area:s;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:12px 14px;box-shadow:var(--lift)}
+.xp[data-lvl="4"] .xp-q::before{border-style:dotted}
+.ex-help{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
+.ex-help .seg button{font-size:.84rem;padding:5px 10px;min-height:34px}
+.xp-note-all{font-family:var(--f-hand);font-size:1.02rem}
+.ex-beyond-h{font-family:var(--f-type);font-weight:400;font-size:1.1rem;color:var(--port);border-top:1px dashed var(--folder-2);padding-top:12px;margin-top:14px}
+/* the same five lenses as a strip (Exam room, Step by step) and on the Classroom board */
+.lens-strip{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.lens-strip .lens-item{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);padding:10px 12px 10px 58px;min-height:60px;border-radius:2px}
+.lens-item[data-lens="i"]{--lc:var(--l-i)}.lens-item[data-lens="f"]{--lc:var(--l-f)}.lens-item[data-lens="a"]{--lc:var(--l-a)}.lens-item[data-lens="l"]{--lc:var(--l-l)}
+.board .xp-l,.board .lens-item{--index:color-mix(in oklab,var(--board),#fff 10%);color:var(--board-ink)}
+.board .xp-h{color:var(--board-ink)}
+/* the five icons as a legend, wherever the engine lists them */
+.lens-key{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:0 0 10px;font-family:var(--f-ui);font-size:.88rem}
+.lens-key li{display:inline-flex;align-items:center;gap:6px}
+.ic-lens5{width:1.2em;height:1.2em;vertical-align:-.22em}
 /* search: a typed index */
 #sdlg .inp{font-family:var(--f-type);font-size:1.1rem}
 .sres{display:grid;gap:2px;margin-top:10px}.sres button{display:flex;gap:10px;text-align:left;background:none;border:0;border-bottom:1px dotted var(--rule-2);padding:9px 2px;min-height:44px;color:var(--ink)}

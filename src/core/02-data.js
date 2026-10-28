@@ -36,6 +36,27 @@ const ESY=typeof ESSAY!=="undefined"?ESSAY:null;
 const WHH=typeof WHOSAID_HINTS!=="undefined"?WHOSAID_HINTS:{};
 const ABT=typeof ABOUT!=="undefined"?ABOUT:null;
 
+const QPS=typeof QUIPS!=="undefined"?QUIPS:{};
+const NWU=typeof NOWUSE!=="undefined"?NOWUSE:{};
+const CNT=typeof CNOTES!=="undefined"?CNOTES:[];
+const WGH=typeof WEIGH!=="undefined"?WEIGH:[];
+const CLN=typeof CLINIC!=="undefined"?CLINIC:[];
+const RVL=typeof RIVALS!=="undefined"?RIVALS:[];
+const ARCS_L=typeof ARCS!=="undefined"?ARCS:[];
+const ARC_ST=typeof ARC_STOPS!=="undefined"?ARC_STOPS:[];
+const REL=typeof RELATIONS!=="undefined"?RELATIONS:[];
+const THS=typeof THESIS!=="undefined"?THESIS:null;
+const UPG=typeof UPGRADES!=="undefined"?UPGRADES:[];
+const RVT=typeof REVISE_TASKS!=="undefined"?REVISE_TASKS:[];
+const AOC=typeof AOCHECK!=="undefined"?AOCHECK:null;
+const PNK=typeof PINKHARD!=="undefined"?PINKHARD:[];
+const SET_L=typeof SEATING!=="undefined"?SEATING:null;
+const DIR_L=typeof DIRECT!=="undefined"?DIRECT:null;
+const WAI=typeof WHOAMI!=="undefined"?WHOAMI:null;
+const HNG=typeof HINGES!=="undefined"?HINGES:[];
+const CDB=typeof CLS_DEBATES!=="undefined"?CLS_DEBATES:[];
+const GAPS=typeof GAPLINES!=="undefined"?GAPLINES:[];
+
 const QBY={};QB.forEach(q=>{QBY[q.id]=q});
 const QUOTE=id=>QBY[id];
 const PERSON=id=>PPL.find(p=>p.id===id);
@@ -57,6 +78,10 @@ const themeChips=ks=>arr(ks).map(k=>`<span class="chip th th-${pcls(k)}" title="
 const lvl=(d,html,cls)=>`<div class="lv${cls?" "+cls:""}" data-d="${d}">${html}</div>`;
 const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;
 
+/* ---------- art pieces from the look (ART.cover, ART.era, ART.loom, ART.poster, ART.idea): nothing is drawn when the look has none ---------- */
+const artOf=(k,sub)=>{const A=typeof ART!=="undefined"&&ART[k];const v=sub==null?A:A&&A[sub];return typeof v==="string"?v:""};
+const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" data-cover="${esc(k)}" aria-hidden="true">${s}</figure>`:""};
+const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
 /* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
 const bankCache={};
@@ -83,7 +108,7 @@ const readingsHTML=rs=>{rs=arr(rs).filter(Boolean);return rs.length?`<div class=
 const isKept=id=>U.saved.some(s=>s.id===id);
 function toggleKeep(id){const q=QUOTE(id);if(!q)return;const i=U.saved.findIndex(s=>s.id===id);
   if(i>=0){V.undoKeep={item:U.saved[i],i};U.saved.splice(i,1);toastUndo("Removed from your notebook")}
-  else{U.saved.push({id,p:id,q:q.text,l:q.moment||"",t:Date.now()});toast("Kept in your notebook")}save()}
+  else{U.saved.push({id,p:id,q:q.text,l:q.moment||"",t:Date.now()});toastQ("keep","Kept in your notebook")}save()}
 ACT.undoKeep=()=>{const u=V.undoKeep;if(!u)return;V.undoKeep=null;if(!U.saved.some(s=>s.id===u.item.id))U.saved.splice(Math.min(u.i,U.saved.length),0,u.item);save();toast("Put back");rerender();syncKeep(u.item.id)};
 function syncKeep(id){$$(`[data-act="keep"][data-q="${id}"]`).forEach(b=>{const on=isKept(id);b.setAttribute("aria-pressed",String(on));const s=$("span",b);if(s)s.textContent=on?"Kept":"Keep";const ic=$(".ic",b);if(ic)ic.outerHTML=on?IC.pinned:IC.pin;const f=b.closest(".quote");f&&f.classList.toggle("kept",on)})}
 ACT.keep=b=>{toggleKeep(b.dataset.q);syncKeep(b.dataset.q)};
@@ -93,11 +118,12 @@ const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class
 /* ---------- quotation cards ---------- */
 function qtext(q){return q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}
 function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
+  if(!frAllowed(q.act))return `<figure class="quote locked-q" data-act-n="${esc(q.act)}"><p class="note">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p></figure>`;
   return `<figure class="quote${q.sd?" sd":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
    <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${o.extra||""}</div></figure>`}
-const qchip=id=>{const q=QUOTE(id);if(!q)return "";const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
+const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 const qcards=(ids,o)=>{ids=arr(ids).filter(i=>QUOTE(i));return ids.length?`<div class="quotes">${ids.map(i=>qcard(i,o)).join("")}</div>`:""};
 
 /* ---------- pages and panels ---------- */
@@ -124,8 +150,8 @@ function loose(v,lv){lv=lv||4;if(v==null||v==="")return "";
 const chainSorted=mode=>CHN.slice().sort((a,b)=>mode==="revealed"?(+(a.revealOrder??a.n)-+(b.revealOrder??b.n)):(+a.n-+b.n));
 function chainItem(c,i,mode){const who=PERSON(c.who),nm=who?who.name:(WHO_FALLBACK[c.who]||c.who||"");
   const rv=c.revealed!=null?` <span class="when">Revealed in ${esc(actLabel(c.revealed))}</span>`:"";
-  return `<li class="chain-item" data-n="${esc(c.n)}"><span class="chain-no">${mode==="revealed"?esc(c.revealOrder??c.n):esc(c.n)}</span><div class="chain-card"><p class="chain-when">${esc(c.when||"")}</p><p class="chain-who">${who?`<button type="button" class="link" data-go="person.${c.who}">${esc(nm)}</button>`:esc(nm)}</p><p>${rich(c.what||"")}</p>${c.qid&&QUOTE(c.qid)?`<p class="chain-q">${qchip(c.qid)}</p>`:""}${rv}</div></li>`}
-function chainHTML(mode,filterAct){mode=mode||V.chain;let list=chainSorted(mode);if(filterAct!=null)list=list.filter(c=>String(c.revealed)===String(filterAct));
+  return `<li class="chain-item" data-n="${esc(c.n)}" data-who="${esc(c.who||"")}"><span class="chain-no">${mode==="revealed"?esc(c.revealOrder??c.n):esc(c.n)}</span><div class="chain-card"><p class="chain-when">${esc(c.when||"")}</p><p class="chain-who">${who?`<button type="button" class="link" data-go="person.${c.who}">${esc(nm)}</button>`:esc(nm)}</p><p>${rich(c.what||"")}</p>${c.qid&&QUOTE(c.qid)?`<p class="chain-q">${qchip(c.qid)}</p>`:""}${rv}</div></li>`}
+function chainHTML(mode,filterAct){mode=mode||V.chain;let list=chainSorted(mode).filter(c=>c.revealed==null||frAllowed(c.revealed));if(filterAct!=null)list=list.filter(c=>String(c.revealed)===String(filterAct));
   if(!list.length)return empty("The chain is not written yet");
   return `<ol class="chain ${mode}">${list.map((c,i)=>chainItem(c,i,mode)).join("")}</ol>`}
 const chainToggle=()=>`<div class="chain-toggle" role="group" aria-label="Order of the chain"><span class="lab">Show it in the order it</span><span class="seg">${segBtns("setChain",V.chain,[["happened","Happened"],["revealed","Priestley reveals it"]])}</span></div>`;

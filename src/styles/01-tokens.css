@@ -1,17 +1,51 @@
 /* RECKONING: AN EVENING IN 1912, SEEN FROM 1945. The look layer (art guide: docs/ART.md).
-   01 tokens and lightings · 10 base · 20 stage and bar · 30 pages and panels · 40 quotations and the case file
-   50 the cast, the chain and the acts · 60 the other rooms · 90 motion. Colours only via the tokens below.
-   Three lightings: Pink and intimate (default, data-theme="pink"), Brighter and harder (data-theme="hard"),
-   Black-out (data-theme="black", or the system's dark setting when no lighting is chosen). The page cools act by act. */
+   01 tokens and lightings · 10 base · 20 the stage and the bar · 30 pages and panels · 40 quotations and the case file
+   50 the cast album, the loom and the chain, the acts · 60 the other rooms · 65 covers, collage and posters
+   70 later rooms · 80 print · 90 motion. Colours only via the tokens below.
+   Four lightings: Pink and intimate (default, data-theme="pink"), Brighter and harder (data-theme="hard", a 1945 poster),
+   Black-out (data-theme="black", or the system's dark setting when no lighting is chosen) and Curtain call
+   (data-theme="curtain", the reward for Edna's whole list). The page cools act by act. */
 @property --pf{syntax:"<number>";inherits:true;initial-value:.85}
 @property --chill{syntax:"<percentage>";inherits:true;initial-value:0%}
+/* the main colours are registered so a change of lighting cross-fades instead of jumping (off under calm and reduced motion) */
+@property --paper-0{syntax:"<color>";inherits:true;initial-value:#000}
+@property --card-0{syntax:"<color>";inherits:true;initial-value:#000}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#000}
+@property --muted{syntax:"<color>";inherits:true;initial-value:#000}
+@property --port{syntax:"<color>";inherits:true;initial-value:#000}
+@property --red{syntax:"<color>";inherits:true;initial-value:#000}
+@property --pri{syntax:"<color>";inherits:true;initial-value:#000}
+@property --pri-ink{syntax:"<color>";inherits:true;initial-value:#000}
+@property --rule{syntax:"<color>";inherits:true;initial-value:#000}
+@property --rule-2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --band{syntax:"<color>";inherits:true;initial-value:#000}
+@property --band-ink{syntax:"<color>";inherits:true;initial-value:#000}
+@property --gilt{syntax:"<color>";inherits:true;initial-value:#000}
+@property --gilt-ink{syntax:"<color>";inherits:true;initial-value:#000}
+@property --blush{syntax:"<color>";inherits:true;initial-value:#000}
+@property --set{syntax:"<color>";inherits:true;initial-value:#000}
+@property --wall{syntax:"<color>";inherits:true;initial-value:#000}
+@property --wall-2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --wainscot{syntax:"<color>";inherits:true;initial-value:#000}
+@property --sky-1{syntax:"<color>";inherits:true;initial-value:#000}
+@property --sky-2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --velvet{syntax:"<color>";inherits:true;initial-value:#000}
+@property --velvet-d{syntax:"<color>";inherits:true;initial-value:#000}
+@property --velvet-l{syntax:"<color>";inherits:true;initial-value:#000}
+@property --fringe{syntax:"<color>";inherits:true;initial-value:#000}
+@property --doorlight{syntax:"<color>";inherits:true;initial-value:#000}
+@property --index{syntax:"<color>";inherits:true;initial-value:#000}
+@property --paper-2{syntax:"<color>";inherits:true;initial-value:#000}
+@property --hl{syntax:"<color>";inherits:true;initial-value:#000}
 :root{
- /* Pink and intimate: the dining room before the doorbell */
- --paper-0:#f3e2da;--card-0:#fff8f1;--cold:#dde3e8;
- --ink:#2a1318;--muted:#674a4f;--port:#6d1f2f;--blush:#efc8c1;--gilt:#a3772a;--gilt-ink:#7a5513;--sage:#7f9478;--sage-ink:#4a5f44;--red:#a3192b;
- --rule:#d8bdb4;--rule-2:#b99a8f;--shadow:rgba(80,25,35,.18);
- --pri:#6d1f2f;--pri-ink:#fff8f1;--focus:#1747b5;--good:#2b6a40;--bad:#a3192b;--cover:#cdb1ac;--hl:#f7dccd;
- --cut:#1e0f13;--mount:#fbf2e4;--sepia:#b08a5a;--whisky:#b8862b;--liquor:#7a1428;
+ /* Pink and intimate: the dining room before the doorbell. Blush paper, port, gilt, and the Art Nouveau tile colours */
+ --paper-0:#f3e3d8;--card-0:#fff9f1;--cold:#d9e1e8;--paper-2:#ead3c6;
+ --ink:#29121a;--muted:#654850;--port:#6d1f2f;--blush:#efc8c1;--gilt:#a3772a;--gilt-ink:#7a5513;--sage:#7f9478;--sage-ink:#455c40;--red:#a3192b;
+ --teal:#2f6b6a;--ochre:#c08a2e;--plum:#5e2f5b;--poster-blue:#26407a;--poster-cream:#f4ead2;
+ --rule:#d8bdb4;--rule-2:#b4958a;--shadow:rgba(80,25,35,.18);
+ --pri:#6d1f2f;--pri-ink:#fff9f1;--focus:#1747b5;--good:#2b6a40;--bad:#a3192b;--cover:#cdb1ac;--hl:#f7dccd;--pencil:#5d5a57;
+ --cut:#1e0f13;--mount:#fbf2e4;--album:#efe2c6;--cork:#c49a6c;--cork-2:#a77b4f;--photo:#fffaf0;--photo-in:#e9dcc3;--string:#b0182c;--album-2:#e2d0ac;--album-ink:#3d2a1a;--sepia:#b08a5a;--whisky:#b8862b;--liquor:#7a1428;
+ --band:#3b1019;--band-2:#2a0a12;--band-ink:#f8ead8;--band-muted:#e0c2b4;--band-acc:#f0c36a;
  --frame:#3b1019;--wall:#b4646e;--wall-2:#a95a65;--wainscot:#7a2f3c;--sky-1:#ffd9a6;--sky-2:#e0948a;--view:#6a2a36;
  --glow:rgba(255,222,160,.75);--doorlight:#ffe2a8;--set:#2a0a12;
  --velvet:#7a1626;--velvet-d:#4a0b16;--velvet-l:#9c2b3c;--fringe:#d0a64e;
@@ -20,9 +54,15 @@
  --ticket-1:#f2c6c4;--ticket-2:#ecd9a8;--ticket-3:#c9d3dc;--ticket-e:#2a1318;--ticket-e-ink:#f7eadf;
  --board:#24302b;--board-ink:#f1ece0;
  --ao1:#2f5f86;--ao2:#8a2f5f;--ao3:#4f7a26;--ao4:#8a6420;
- --th-R:#6d1f2f;--th-C:#4f6640;--th-W:#8a5a14;--th-Y:#2f5f6b;--th-H:#7a3b5f;
+ --th-R:#6d1f2f;--th-C:#2f5f5e;--th-W:#8a3a5a;--th-Y:#7a5410;--th-H:#5e2f5b;
+ /* each person's thread: the loom, the chain, the sticky tabs on quotations, the album (dark enough for text on cream) */
+ --l-m:#26407a;--l-i:#2f6b6a;--l-f:#a3284f;--l-a:#8a5a0c;--l-l:#5e2f5b;
+ --w-birling:#7a1f33;--w-sybil:#5e2f6b;--w-sheila:#a3284f;--w-gerald:#1f6467;--w-eric:#86560c;--w-inspector:#23365e;--w-eva:#3f6b45;--w-edna:#55556a;--w-sd:#5f6e58;
+ /* the covers and collage: flat mid-century colour (src/art/30-covers.js, 40-collage.js) */
+ --cv-sky:#2c3a63;--cv-sky-2:#c7607a;--cv-dusk:#f2a46b;--cv-brick:#9c3b2e;--cv-brick-2:#7b2c24;--cv-win:#ffd36b;--cv-win-2:#ffb347;
+ --cv-ink:#1d1424;--cv-wall:#d98b8b;--cv-wall-2:#b86a72;--cv-floor:#6a3040;--cv-cream:#f6e8cf;--cv-teal:#2f6b6a;--cv-sage:#8fa585;--cv-plum:#5e2f5b;--cv-red:#c8233a;--cv-gold:#e2b75a;--cv-blue:#3c5a9a;--cv-sepia:#c7a77a;--cv-sepia-2:#8a6a46;--cv-paper:#efe4cc;
  --lift:0 12px 24px -16px rgba(80,25,35,.55),0 2px 4px -2px rgba(80,25,35,.18);
- --tilt:1;--orn:1;--radius:3px;--round:999px;
+ --tilt:1;--orn:1;--radius:3px;--round:4px;
  --chill:0%;--pf:.85;
  --f-poster:"Alfa Slab One","Rockwell","Roboto Slab",Georgia,serif;
  --f-head:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
@@ -30,23 +70,27 @@
  --f-body:"Literata",Georgia,"Times New Roman",serif;
  --f-type:"Special Elite","Courier New",Courier,monospace;
  --f-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
- --gutter:16px;--stage-h:104px;--u:calc(var(--stage-h) / 170);
+ --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
+ transition:--paper-0 1.3s ease,--card-0 1.3s ease,--ink 1.3s ease,--muted 1.3s ease,--port 1.3s ease,--red 1.3s ease,--pri 1.3s ease,--pri-ink 1.3s ease,--rule 1.3s ease,--rule-2 1.3s ease,--band 1.3s ease,--band-ink 1.3s ease,--gilt 1.3s ease,--gilt-ink 1.3s ease,--blush 1.3s ease,--set 1.3s ease,--wall 1.3s ease,--wall-2 1.3s ease,--wainscot 1.3s ease,--sky-1 1.3s ease,--sky-2 1.3s ease,--velvet 1.3s ease,--velvet-d 1.3s ease,--velvet-l 1.3s ease,--fringe 1.3s ease,--doorlight 1.3s ease,--index 1.3s ease,--paper-2 1.3s ease,--hl 1.3s ease;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:light;
 }
 /* the page cools as the acts go by, and the port goes down */
 :root[data-act="1"]{--chill:4%;--pf:.85}
-:root[data-act="2"]{--chill:16%;--pf:.52}
-:root[data-act="3"]{--chill:30%;--pf:.2}
-:root[data-act="end"]{--chill:42%;--pf:.03}
-/* Brighter and harder: after the Inspector arrives. Stark paper, ink, one Labour red. Nothing soft. */
+:root[data-act="2"]{--chill:14%;--pf:.52}
+:root[data-act="3"]{--chill:26%;--pf:.2}
+:root[data-act="end"]{--chill:36%;--pf:.03}
+/* Brighter and harder: after the Inspector arrives. A 1945 poster: cream stock, ink, one Labour red and a poster blue. Nothing soft. */
 :root[data-theme="hard"],:root[data-theme="light"]{
- --paper-0:#fbfbf8;--card-0:#ffffff;--cold:#eaf0f5;
+ --paper-0:#f7f3e8;--card-0:#ffffff;--cold:#eaf0f5;--paper-2:#ece5d3;
  --ink:#0d0d0d;--muted:#454545;--port:#0d0d0d;--blush:#ececea;--gilt:#0d0d0d;--gilt-ink:#0d0d0d;--sage:#0d0d0d;--sage-ink:#0d0d0d;--red:#c8102e;
+ --teal:#0d0d0d;--ochre:#0d0d0d;--plum:#0d0d0d;--poster-blue:#1f3f8a;--poster-cream:#f7f3e8;
  --rule:#0d0d0d;--rule-2:#0d0d0d;--shadow:rgba(0,0,0,.25);
- --pri:#c8102e;--pri-ink:#ffffff;--focus:#0050d8;--good:#16632f;--bad:#c8102e;--cover:#c4c4c0;--hl:#ffe14d;
- --cut:#0d0d0d;--mount:#ffffff;--sepia:#9a9a94;--whisky:#c8102e;--liquor:#c8102e;
+ --pri:#c8102e;--pri-ink:#ffffff;--focus:#0050d8;--good:#16632f;--bad:#c8102e;--cover:#c4c4c0;--hl:#ffe14d;--pencil:#333333;
+ --cut:#0d0d0d;--mount:#ffffff;--album:#ffffff;--cork:#d8c7a6;--cork-2:#9c8661;--photo:#ffffff;--photo-in:#efefef;--string:#c8102e;--album-2:#0d0d0d;--album-ink:#0d0d0d;--sepia:#9a9a94;--whisky:#c8102e;--liquor:#c8102e;
+ --band:#0d0d0d;--band-2:#0d0d0d;--band-ink:#ffffff;--band-muted:#d6d6d6;--band-acc:#ff5a6e;
  --frame:#0d0d0d;--wall:#f4f4f0;--wall-2:#e9e9e4;--wainscot:#d9d9d3;--sky-1:#e6e6e1;--sky-2:#bdbdb6;--view:#7a7a74;
  --glow:rgba(255,255,255,0);--doorlight:#ffffff;--set:#0d0d0d;
  --velvet:#c8102e;--velvet-d:#8a0a1f;--velvet-l:#e2283f;--fringe:#0d0d0d;
@@ -55,17 +99,23 @@
  --ticket-1:#ffffff;--ticket-2:#ffffff;--ticket-3:#ffffff;--ticket-e:#c8102e;--ticket-e-ink:#ffffff;
  --board:#0d0d0d;--board-ink:#ffffff;
  --ao1:#0050d8;--ao2:#c8102e;--ao3:#16632f;--ao4:#0d0d0d;
- --th-R:#c8102e;--th-C:#0d0d0d;--th-W:#0d0d0d;--th-Y:#0d0d0d;--th-H:#0d0d0d;
- --lift:5px 5px 0 #0d0d0d;--tilt:0;--orn:0;--radius:0px;--round:0px;
+ --th-R:#c8102e;--th-C:#0d0d0d;--th-W:#c8102e;--th-Y:#1f3f8a;--th-H:#0d0d0d;
+ --l-m:#1f3f8a;--l-i:#0d0d0d;--l-f:#c8102e;--l-a:#0d0d0d;--l-l:#1f3f8a;
+ --w-birling:#c8102e;--w-sybil:#1f3f8a;--w-sheila:#c8102e;--w-gerald:#1f3f8a;--w-eric:#c8102e;--w-inspector:#0d0d0d;--w-eva:#1f3f8a;--w-edna:#454545;--w-sd:#454545;
+ --cv-sky:#1f3f8a;--cv-sky-2:#1f3f8a;--cv-dusk:#f7f3e8;--cv-brick:#c8102e;--cv-brick-2:#8a0a1f;--cv-win:#ffe14d;--cv-win-2:#ffe14d;
+ --cv-ink:#0d0d0d;--cv-wall:#f7f3e8;--cv-wall-2:#e6dfcc;--cv-floor:#0d0d0d;--cv-cream:#f7f3e8;--cv-teal:#1f3f8a;--cv-sage:#c9c3b2;--cv-plum:#0d0d0d;--cv-red:#c8102e;--cv-gold:#ffe14d;--cv-blue:#1f3f8a;--cv-sepia:#c9c3b2;--cv-sepia-2:#6b6b66;--cv-paper:#f7f3e8;
+ --lift:5px 5px 0 #0d0d0d;--tilt:0;--orn:0;--radius:0px;--round:0px;--grain:none;
 }
 :root[data-theme="pink"]{color-scheme:light}
 /* Black-out: 1945 nights. Deep ink, cream type, the same red. */
 :root[data-theme="black"],:root[data-theme="dark"]{
- --paper-0:#0f0e14;--card-0:#1a1821;--cold:#0a1428;
- --ink:#f1e9da;--muted:#bcb1a0;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
- --rule:#3d3846;--rule-2:#5a5364;--shadow:rgba(0,0,0,.6);
- --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;
- --cut:#0b0a0f;--mount:#e9dfcb;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --paper-0:#100e15;--card-0:#1b1822;--cold:#0a1428;--paper-2:#17141d;
+ --ink:#f1e9da;--muted:#bfb4a3;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
+ --teal:#7fc4c0;--ochre:#e0b060;--plum:#d6a3d1;--poster-blue:#9db8f0;--poster-cream:#1b1822;
+ --rule:#3d3846;--rule-2:#5d5668;--shadow:rgba(0,0,0,.6);
+ --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;--pencil:#c9c2b8;
+ --cut:#0b0a0f;--mount:#e9dfcb;--album:#2a2520;--cork:#4a3826;--cork-2:#614a33;--photo:#2e2822;--photo-in:#3d342a;--string:#e0414f;--album-2:#3c342b;--album-ink:#eadcc0;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --band:#07060a;--band-2:#050407;--band-ink:#f1e9da;--band-muted:#bfb4a3;--band-acc:#f0c36a;
  --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
  --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
  --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
@@ -74,16 +124,22 @@
  --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
  --board:#162019;--board-ink:#f1ece0;
  --ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a;
- --th-R:#ff8f87;--th-C:#b5caae;--th-W:#e8c06a;--th-Y:#8fd0e0;--th-H:#e0a3cc;
- --lift:0 14px 28px -14px rgba(0,0,0,.9);--tilt:1;--orn:1;--radius:3px;--round:999px;
+ --th-R:#ff8f87;--th-C:#8fd0c8;--th-W:#f0a0c0;--th-Y:#e8c06a;--th-H:#d6a3d1;
+ --l-m:#9db8f0;--l-i:#7fd0cf;--l-f:#ff9cc0;--l-a:#f0c060;--l-l:#d6a3e6;
+ --w-birling:#ff8f9f;--w-sybil:#d6a3e6;--w-sheila:#ff9cc0;--w-gerald:#7fd0cf;--w-eric:#f0c060;--w-inspector:#a8c0f0;--w-eva:#9fd0a0;--w-edna:#c4c4d4;--w-sd:#b5caae;
+ --cv-sky:#0b1530;--cv-sky-2:#22365a;--cv-dusk:#3a2f52;--cv-brick:#5a2a2a;--cv-brick-2:#3a1a1c;--cv-win:#e8b850;--cv-win-2:#c48a30;
+ --cv-ink:#050408;--cv-wall:#3a2c3c;--cv-wall-2:#2e2232;--cv-floor:#1c121a;--cv-cream:#e9dfcb;--cv-teal:#244e52;--cv-sage:#4e5e4c;--cv-plum:#3e2240;--cv-red:#c8233a;--cv-gold:#d4ae62;--cv-blue:#2a3e6a;--cv-sepia:#7a6448;--cv-sepia-2:#4a3a28;--cv-paper:#c9bfa8;
+ --lift:0 14px 28px -14px rgba(0,0,0,.9);--tilt:1;--orn:1;--radius:3px;--round:4px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme]){
- --paper-0:#0f0e14;--card-0:#1a1821;--cold:#0a1428;
- --ink:#f1e9da;--muted:#bcb1a0;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
- --rule:#3d3846;--rule-2:#5a5364;--shadow:rgba(0,0,0,.6);
- --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;
- --cut:#0b0a0f;--mount:#e9dfcb;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --paper-0:#100e15;--card-0:#1b1822;--cold:#0a1428;--paper-2:#17141d;
+ --ink:#f1e9da;--muted:#bfb4a3;--port:#ec93a3;--blush:#3a2730;--gilt:#d4ae62;--gilt-ink:#e2c07a;--sage:#9db495;--sage-ink:#b5caae;--red:#ff6b61;
+ --teal:#7fc4c0;--ochre:#e0b060;--plum:#d6a3d1;--poster-blue:#9db8f0;--poster-cream:#1b1822;
+ --rule:#3d3846;--rule-2:#5d5668;--shadow:rgba(0,0,0,.6);
+ --pri:#ff6b61;--pri-ink:#1a0d0c;--focus:#ffcf5a;--good:#7fd09a;--bad:#ff6b61;--cover:#4a4552;--hl:#4a3a1e;--pencil:#c9c2b8;
+ --cut:#0b0a0f;--mount:#e9dfcb;--album:#2a2520;--cork:#4a3826;--cork-2:#614a33;--photo:#2e2822;--photo-in:#3d342a;--string:#e0414f;--album-2:#3c342b;--album-ink:#eadcc0;--sepia:#a0825a;--whisky:#c9973a;--liquor:#8a1a30;
+ --band:#07060a;--band-2:#050407;--band-ink:#f1e9da;--band-muted:#bfb4a3;--band-acc:#f0c36a;
  --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
  --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
  --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
@@ -92,11 +148,40 @@
  --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
  --board:#162019;--board-ink:#f1ece0;
  --ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a;
- --th-R:#ff8f87;--th-C:#b5caae;--th-W:#e8c06a;--th-Y:#8fd0e0;--th-H:#e0a3cc;
- --lift:0 14px 28px -14px rgba(0,0,0,.9);
+ --th-R:#ff8f87;--th-C:#8fd0c8;--th-W:#f0a0c0;--th-Y:#e8c06a;--th-H:#d6a3d1;
+ --l-m:#9db8f0;--l-i:#7fd0cf;--l-f:#ff9cc0;--l-a:#f0c060;--l-l:#d6a3e6;
+ --w-birling:#ff8f9f;--w-sybil:#d6a3e6;--w-sheila:#ff9cc0;--w-gerald:#7fd0cf;--w-eric:#f0c060;--w-inspector:#a8c0f0;--w-eva:#9fd0a0;--w-edna:#c4c4d4;--w-sd:#b5caae;
+ --cv-sky:#0b1530;--cv-sky-2:#22365a;--cv-dusk:#3a2f52;--cv-brick:#5a2a2a;--cv-brick-2:#3a1a1c;--cv-win:#e8b850;--cv-win-2:#c48a30;
+ --cv-ink:#050408;--cv-wall:#3a2c3c;--cv-wall-2:#2e2232;--cv-floor:#1c121a;--cv-cream:#e9dfcb;--cv-teal:#244e52;--cv-sage:#4e5e4c;--cv-plum:#3e2240;--cv-red:#c8233a;--cv-gold:#d4ae62;--cv-blue:#2a3e6a;--cv-sepia:#7a6448;--cv-sepia-2:#4a3a28;--cv-paper:#c9bfa8;
+ --lift:0 14px 28px -14px rgba(0,0,0,.9);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:dark;
 }}
+/* Curtain call: the reward once Edna's list is complete. Footlights on champagne, crimson velvet, the company bowing on the stage. */
+:root[data-theme="curtain"]{
+ --paper-0:#f6e6c4;--card-0:#fffaee;--cold:#efe0c0;--paper-2:#efd8a8;
+ --ink:#2b0d12;--muted:#5f3b2c;--port:#8d1328;--blush:#f3cfa8;--gilt:#a8761c;--gilt-ink:#7a520c;--sage:#7f8a58;--sage-ink:#4a5528;--red:#a8102a;
+ --teal:#24605e;--ochre:#b8801c;--plum:#5c1f4a;--poster-blue:#26407a;--poster-cream:#fbf0d6;
+ --rule:#e2c48c;--rule-2:#b88f4e;--shadow:rgba(110,40,10,.22);
+ --pri:#8d1328;--pri-ink:#fffaee;--focus:#1747b5;--good:#2b6a40;--bad:#a8102a;--cover:#e0c49a;--hl:#ffe7a8;--pencil:#5a4a3a;
+ --cut:#250a0e;--mount:#fff4dc;--album:#f3e0b8;--cork:#bf9058;--cork-2:#9e7239;--photo:#fffaee;--photo-in:#efdcb6;--string:#a8102a;--album-2:#e2c48c;--album-ink:#3d2410;
+ --band:#5c0b18;--band-2:#3e0610;--band-ink:#fff1d6;--band-muted:#f1cfa6;--band-acc:#ffd36b;
+ --frame:#3e0610;--wall:#9c1c2e;--wall-2:#8a1527;--wainscot:#5c0b18;--sky-1:#ffe7a8;--sky-2:#ffc46b;--view:#5c0b18;
+ --glow:rgba(255,226,140,.9);--doorlight:#fff1c4;--set:#250a0e;
+ --velvet:#9c1c2e;--velvet-d:#5c0b18;--velvet-l:#c8364a;--fringe:#ffcf5a;
+ --folder:#f1dcae;--folder-2:#e2c48c;--index:#fffdf4;--index-rule:#ecd8b0;--index-top:#a8102a;
+ --note-bg:#3e0610;--note-ink:#fff1d6;--note-muted:#f1cfa6;--note-acc:#ffcf5a;
+ --ticket-1:#ffd6c4;--ticket-2:#ffe7a8;--ticket-3:#f1dcae;--ticket-e:#3e0610;--ticket-e-ink:#fff1d6;
+ --cv-sky:#5c0b18;--cv-sky-2:#c8364a;--cv-dusk:#ffc46b;--cv-win:#ffe7a8;--cv-gold:#ffcf5a;
+ color-scheme:light;
+}
 /* Clear reading: one plain, very legible face everywhere */
-html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;--f-head:"Atkinson Hyperlegible",system-ui,sans-serif;--f-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-type:"Atkinson Hyperlegible",system-ui,sans-serif;--f-hand:"Atkinson Hyperlegible",system-ui,sans-serif;--tilt:0}
-@media (min-width:700px){:root{--stage-h:150px}}
-@media (min-width:1100px){:root{--stage-h:178px}}
+html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;--f-head:"Atkinson Hyperlegible",system-ui,sans-serif;--f-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-type:"Atkinson Hyperlegible",system-ui,sans-serif;--f-hand:"Atkinson Hyperlegible",system-ui,sans-serif;--tilt:0;--grain:none}
+/* each person's thread colour, wherever data-who is set */
+[data-who="birling"]{--who-c:var(--w-birling)}[data-who="sybil"]{--who-c:var(--w-sybil)}[data-who="sheila"]{--who-c:var(--w-sheila)}[data-who="gerald"]{--who-c:var(--w-gerald)}
+[data-who="eric"]{--who-c:var(--w-eric)}[data-who="inspector"]{--who-c:var(--w-inspector)}[data-who="eva"]{--who-c:var(--w-eva)}[data-who="edna"]{--who-c:var(--w-edna)}[data-who="sd"]{--who-c:var(--w-sd)}
+/* names the engine's working defaults read, mapped onto this look's tokens */
+:root{--line:var(--rule-2);--ok:var(--good);--p-birling:var(--w-birling);--p-sybil:var(--w-sybil);--p-sheila:var(--w-sheila);--p-gerald:var(--w-gerald);--p-eric:var(--w-eric);--p-inspector:var(--w-inspector);--p-eva:var(--w-eva);--p-edna:var(--w-edna)}
+@media (min-width:900px){:root{--stage-h:72px}}
+@media (min-width:1100px){:root{--stage-h:84px}}
+html[data-calm]{transition:none!important}
+@media (prefers-reduced-motion:reduce){:root{transition:none!important}}

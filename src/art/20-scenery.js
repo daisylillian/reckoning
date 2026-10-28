@@ -95,6 +95,42 @@
  S.door_exam=door32(`<path d="M8 28h18l2 10H6zM12 22h10l2 6H10zM14 20h6v2h-6z"/><path d="M22 22L35 3l2 1-12 20z"/><path d="M35 3l3-2 1 3-2 1z"/>`);
  S.door_games=door32(`<path fill-rule="evenodd" d="M6 7l18-4 6 28-18 4zM9.4 9.4l12.6-2.8 4.6 21-12.6 2.8z"/><path d="M16 15c0-2 2-3 4-3s3 2 2 4-3 2-3 4M19.6 22.6h.1" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><path opacity=".5" d="M27 10l9 2-5 24-3-1 4-20-5-1z"/>`);
 
+ /* ---------- the endpaper of the title-page book: Art Nouveau tiles in two layers (gilt lines, blush flowers) ---------- */
+ S.endpaper_a=svg("0 0 72 72",`<g fill="none" stroke="#000" stroke-width="1.1"><path d="M0 .5h72M.5 0v72" opacity=".55"/><path d="M0 18A18 18 0 0 0 18 0M54 0a18 18 0 0 0 18 18M72 54a18 18 0 0 0-18 18M18 72A18 18 0 0 0 0 54"/>`+
+  `<path d="M36 62C36 50 29 46 25 42S22 33 27 33.6 31 39 29 42M36 62C36 50 43 46 47 42S50 33 45 33.6 41 39 43 42" stroke-linecap="round"/></g><path d="M36 46C31 43 30 33 36 20 42 33 41 43 36 46Z"/><path d="M36 20c-1.2-3-1-5.6 0-8 1 2.4 1.2 5 0 8z"/>`);
+ S.endpaper_b=svg("0 0 72 72",[[0,0],[72,0],[0,72],[72,72]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="3"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6.4" rx="3.6" ry="4.6" transform="rotate(${a})"/>`).join("")}</g>`).join("")+
+  `<circle cx="36" cy="10" r="1.6"/><circle cx="10" cy="36" r="1.6"/><circle cx="62" cy="36" r="1.6"/>`);
+ /* ---------- Curtain call: the company take their bow, hands joined, along the footlights.
+   Edna, Gerald, Sybil, Arthur Birling; a gap where Eva should be, with a single rose on the boards; Sheila, Eric;
+   and the Inspector a step apart, not holding anyone's hand. Front view, flat black, in the stage's 1200 x 170 box. ---------- */
+ const R=n=>Math.round(n*10)/10,FLOOR=150;
+ const fig=(x,o)=>{const H=o.h||100,r=H*.088,top=FLOOR-H+(o.dip||3),hy=top+r,sy=top+2*r+H*.03,sw=H*(o.stout?.14:.115),wy=FLOOR-H*.5,ww=H*(o.stout?.12:.078);
+  let p=`<circle cx="${R(x)}" cy="${R(hy)}" r="${R(r)}"/><path d="M${R(x-r*.45)} ${R(hy+r*.6)}h${R(r*.9)}v${R(r*.9)}h${R(-r*.9)}z"/>`;
+  p+=`<path d="M${R(x-sw)} ${R(sy+3)}Q${R(x-sw)} ${R(sy-1)} ${R(x-sw+4)} ${R(sy-1)}H${R(x+sw-4)}Q${R(x+sw)} ${R(sy-1)} ${R(x+sw)} ${R(sy+3)}L${R(x+ww)} ${R(wy)}H${R(x-ww)}Z"/>`;
+  if(o.skirt)p+=`<path d="M${R(x-ww)} ${R(wy-1)}H${R(x+ww)}L${R(x+H*.19)} ${FLOOR}H${R(x-H*.19)}Z"/>`;
+  else p+=`<path d="M${R(x-ww)} ${R(wy-1)}H${R(x+ww)}L${R(x+ww*.95)} ${FLOOR}H${R(x+2)}L${R(x)} ${R(wy+H*.1)}L${R(x-2)} ${FLOOR}H${R(x-ww*.95)}Z"/><path d="M${R(x-ww-3)} ${FLOOR-2}h${R(ww+1)}v2h${R(-ww-1)}zM${R(x+2)} ${FLOOR-2}h${R(ww+1)}v2h${R(-ww-1)}z"/>`;
+  const hat=o.hat;
+  if(hat==="homburg")p+=`<path d="M${R(x-r*1.8)} ${R(top+r*.7)}q${R(r*1.8)} ${R(-r*.7)} ${R(r*3.6)} 0q${R(-r*1.8)} ${R(r*.35)} ${R(-r*3.6)} 0z"/><path d="M${R(x-r*1.05)} ${R(top+r*.6)}v${R(-r*1.1)}q${R(r*1.05)} ${R(-r*.7)} ${R(r*2.1)} 0v${R(r*1.1)}z"/>`;
+  if(hat==="plume")p+=`<ellipse cx="${R(x)}" cy="${R(top+r*.5)}" rx="${R(r*2.7)}" ry="${R(r*.55)}"/><path d="M${R(x-r*1.2)} ${R(top+r*.4)}q0 ${R(-r*1.3)} ${R(r*1.2)} ${R(-r*1.3)}t${R(r*1.2)} ${R(r*1.3)}z"/><path d="M${R(x+r*.6)} ${R(top-r*.5)}c${R(r*1.5)} ${R(-r*2.2)} ${R(r*3.6)} ${R(-r*1.4)} ${R(r*3.4)} ${R(r*.6)}c${R(-r*.8)} ${R(-r*1.1)} ${R(-r*2)} ${R(-r*1.3)} ${R(-r*3.4)} ${R(-r*.6)}z"/>`;
+  if(hat==="bun")p+=`<circle cx="${R(x)}" cy="${R(top-r*.35)}" r="${R(r*.62)}"/><path d="M${R(x-r*1.25)} ${R(hy+r*.2)}q${R(-r*.2)} ${R(-r*1.6)} ${R(r*1.25)} ${R(-r*1.65)}q${R(r*1.45)} ${R(.05*r)} ${R(r*1.25)} ${R(r*1.65)}z"/>`;
+  if(hat==="cap")p+=[-1,-.5,0,.5,1].map(k=>`<circle cx="${R(x+k*r*.95)}" cy="${R(top+r*.1-Math.abs(k)*r*.2)}" r="${R(r*.38)}"/>`).join("");
+  if(hat==="parted")p+=`<path d="M${R(x-r*1.05)} ${R(hy)}q${R(r*.1)} ${R(-r*1.25)} ${R(r*1.05)} ${R(-r*1.2)}q${R(r*1.1)} 0 ${R(r*1.05)} ${R(r*1.2)}q${R(-r*.6)} ${R(-r*.55)} ${R(-r*1.3)} ${R(-r*.5)}z"/>`;
+  return {p,sl:[x-sw+2,sy+3],sr:[x+sw-2,sy+3],H}};
+ const arm=(a,b,lift,w)=>{const mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-lift;return `<path d="M${R(a[0])} ${R(a[1])}L${R(mx)} ${R(my)}L${R(b[0])} ${R(b[1])}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${R(mx)}" cy="${R(my)}" r="${R(w*.9)}"/>`};
+ const armDown=(s,dir,H)=>`<path d="M${R(s[0])} ${R(s[1])}l${R(dir*H*.05)} ${R(H*.3)}" fill="none" stroke="#000" stroke-width="${R(H*.045)}" stroke-linecap="round"/>`;
+ const cast=[[318,{h:84,skirt:1,hat:"cap"}],[392,{h:104,hat:"parted"}],[466,{h:94,skirt:1,hat:"plume"}],[542,{h:98,stout:1}],
+  [670,{h:90,skirt:1,hat:"bun"}],[744,{h:96,hat:"parted"}],[878,{h:106,hat:"homburg",dip:0}]].map(([x,o])=>fig(x,o));
+ let bow=cast.map(c=>c.p).join("");
+ for(let i=0;i<3;i++)bow+=arm(cast[i].sr,cast[i+1].sl,13,5);
+ bow+=arm(cast[4].sr,cast[5].sl,13,5)+armDown(cast[0].sl,-1,84)+armDown(cast[3].sr,1,98)+armDown(cast[4].sl,-1,90)+armDown(cast[5].sr,1,96)+armDown(cast[6].sl,-1,106)+armDown(cast[6].sr,1,106);
+ bow+=`<path d="M590 ${FLOOR}c4-3 10-6 20-9" fill="none" stroke="#000" stroke-width="1.8"/><path d="M598 ${FLOOR-4}c1-5 6-7 9-5-1 4-5 6-9 5z"/><path d="M611 ${FLOOR-15}c4-3 9-1 9 3s-3 6-7 6-6-2-6-5c0-2 2-4 4-4z"/>`;
+ bow+=`<path d="M200 ${FLOOR}h800v4H200z"/>`+Array.from({length:13},(_,i)=>`<path d="M${236+i*60} ${FLOOR+20}a14 9 0 0 1 28 0z"/>`).join("");
+ S.bow=svg("0 0 1200 170",bow);
+ /* the investigation: a fingerprint (a whorl of broken ridges), and worn ink for rubber stamps (a mask: mostly solid, speckled) */
+ {let fp="";for(let i=0;i<9;i++){const rx=4+i*3.1,ry=5+i*4,gap=(i*37)%60;fp+=`<ellipse cx="40" cy="${R(46+i*.7)}" rx="${R(rx)}" ry="${R(ry)}" fill="none" stroke="#000" stroke-width="1.7" stroke-dasharray="${R(ry*2.6)} ${R(4+gap/12)}" stroke-dashoffset="${gap}"/>`}
+  fp+=`<path d="M12 70q6 14 28 14t28-14" fill="none" stroke="#000" stroke-width="1.7"/>`;S.print=svg("0 0 80 92",fp)}
+ S.wear=svg("0 0 160 60",`<filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 2.75"/></filter><rect width="160" height="60" filter="url(#w)"/>`," preserveAspectRatio=\"none\"");
+
  /* the telephone and the bell as masks, for CSS */
  S.icon_phone=ART.phone.replace("<svg ","<svg "+X+" ");
  S.icon_bell=ART.bell.replace("<svg ","<svg "+X+" ");

@@ -11,7 +11,7 @@ VIEWS.context=()=>{
   const eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));const other=CTX.filter(c=>!ERAS.some(([k])=>k===c.era));
   const dyk=DYKS.filter(x=>dykText(x));
   return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
-  ${eras.map(([k,l])=>panel("era-"+k,l,`<div class="ctx-list">${CTX.filter(c=>c.era===k).map(ctxCard).join("")}</div>`)).join("")}
+  ${eras.map(([k,l])=>panel("era-"+k,l,`${artOf("era",k)?`<div class="era-art" data-era="${esc(k)}" aria-hidden="true">${artOf("era",k)}</div>`:""}${k==="1945"&&artOf("poster")?`<figure class="poster-art" aria-hidden="true">${artOf("poster")}</figure>`:""}<div class="ctx-list">${CTX.filter(c=>c.era===k).map(ctxCard).join("")}</div>`)).join("")}
   ${other.length?panel("era-more","More context",`<div class="ctx-list">${other.map(ctxCard).join("")}</div>`):""}
   ${CTX.length?"":empty("No context cards written yet")}
   ${panel("fixes","Common mix-ups",FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:"")}

@@ -6,7 +6,7 @@
    photo-each    show the photograph to each of the five family members; the page keeps count
    phone-last    the telephone rings only when every other secret has been found
    edna-corner  Edna appears briefly in a corner of a page; tap her
-   flicker       tap the lamp: the lighting flickers pink to harder
+   dim           tap the lamp: the lighting dims gently and comes back
    morning       switch the Morning toggle on and off
    hold-eva      press and hold Eva’s empty oval mount
    props-all     tap each character’s prop once */
@@ -14,7 +14,7 @@ const EDNA=[
 {id:"s01",riddle:"Say the word that made an iceberg laugh. Two words, one repeated for emphasis.",how:"type",arg:"unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
 reveal:"“unsinkable, absolutely unsinkable”: look at the second word. The word “absolutely” piles an extreme on an extreme, which is hyperbole by repetition. It is dramatic irony because the audience knows the ship sank within days of sailing."},
 {id:"s02",riddle:"Type the name that sounds like something that goes bump in the night.",how:"type",arg:"goole",hint:"Say it out loud, then say ‘ghoul’.",qid:"q18",
-reveal:"Goole sounds like ghoul. That sound association is suggestive, not proof, and your notes warn against treating it as evidence of a supernatural visitor. The play never settles whether he is a police officer, impostor, ghost or conscience."},
+reveal:"Goole sounds like ghoul. That sound association is suggestive, not proof, and it is not evidence of a supernatural visitor. The play never settles whether he is a police officer, impostor, ghost or conscience."},
 {id:"s03",riddle:"Where did it all happen? Type the town Priestley made up.",how:"type",arg:"brumley",hint:"Industrial, fictional, and probably borrowed from somewhere with wool.",
 reveal:"Brumley is fictional, but Bradford’s industrial life helped shape Priestley’s imagination. His own background was in the wool trade, so the factory in the play had a real place to come from."},
 {id:"s04",riddle:"Type the shop where a dress, a smile and one complaint ended a job.",how:"type",arg:"milwards",hint:"Eva worked here after the factory.",qid:"q32",
@@ -34,13 +34,13 @@ reveal:"The Inspector controls who sees the photograph, so recognition is staged
 {id:"s11",riddle:"Find everything else first. Then wait by the phone.",how:"phone-last",arg:"",hint:"It rings only after the rest of Edna’s list is complete.",qid:"q61",
 reveal:"The play’s last sound is a telephone: a girl has died and an inspector is on his way. Relief had just arrived, and the call interrupts it. The audience never sees the second inquiry, so the final moral test is left to them."},
 {id:"s12",riddle:"Someone is standing in the corner of a page, waiting to be asked. Ask.",how:"edna-corner",arg:"",hint:"She does not say much. Look for a tray.",qid:"q16",
-reveal:"“Please, sir, an inspector’s called.” Edna’s polite register shows the household hierarchy in four words, and her verb “called” hides the play’s title. Your notes caution that her silence is not evidence of what she thinks."},
-{id:"s13",riddle:"Tap the lamp. See what the Inspector does to a room.",how:"flicker",arg:"",hint:"The light is not meant to stay flattering.",qid:"q17",
+reveal:"“Please, sir, an inspector’s called.” Edna’s polite register shows the household hierarchy, and her verb “called” hides the play’s title. Her silence is not evidence of what she thinks."},
+{id:"s13",riddle:"Tap the lamp. See what the Inspector does to a room.",how:"dim",arg:"",hint:"The light is not meant to stay flattering.",qid:"q17",
 reveal:"The stage direction asks for “pink and intimate” light, then “brighter and harder” when the Inspector arrives. Priestley prescribes the change, but directors realise it differently, and the 1946 London production reportedly kept the lighting more naturalistic."},
 {id:"s14",riddle:"Try to find the morning after. How many evenings does this play have?",how:"morning",arg:"",hint:"Switch Morning on, then off again.",
 reveal:"One. The play is one evening in one room, with earlier events told, not acted out: no flashbacks. That compression keeps the family in the same space as the people who accuse them. Eva’s whole story is reconstructed in an evening."},
 {id:"s15",riddle:"She had a new name by the time she met Gerald. Type her first name under it.",how:"type",arg:"daisy",hint:"A flower.",qid:"q33",
-reveal:"Act 1 ends on the name Daisy Renton, and Gerald’s reaction gives him away. Why change a name? One reading is that it signals reinvention. Another is that the Inspector describes several women. Your notes warn against treating any etymology as a key."},
+reveal:"Act 1 ends on the name Daisy Renton, and Gerald’s reaction gives him away. Why change a name? One reading is that it signals reinvention. Another is that the Inspector describes several women. No etymology is a key to the whole play."},
 {id:"s16",riddle:"Type the name of the Alderman everyone in Brumley respects.",how:"type",arg:"meggarty",hint:"Gerald rescued Daisy from him in the Palace bar.",qid:"q34",
 reveal:"Alderman Joe Meggarty is offstage, a man whose civic standing shields his predation. He undermines any equation of local eminence with virtue. It also makes Gerald briefly a rescuer by comparison, which is part of why his story flatters him."},
 {id:"s17",riddle:"Type the surname of the friend whose rooms Gerald borrowed.",how:"type",arg:"brunswick",hint:"Charlie.",
@@ -58,5 +58,39 @@ reveal:"Birling says it casually, “Just a knighthood, of course”, which adve
 {id:"s23",riddle:"Pick up everything the family holds: ring, glass, hat, photograph, tray, cigar.",how:"props-all",arg:"6",hint:"Tap each character’s object once.",
 reveal:"Props in this play carry changing meaning: the ring as prize then test, the photograph as control of recognition, the telephone as an elite check then an outside summons. A prop does not have one permanent meaning regardless of the moment."},
 {id:"s24",riddle:"Type what happens to every plan Birling makes once the doorbell rings.",how:"type",arg:"interrupted",hint:"It is the first thing the Inspector does to him.",qid:"q13",
-reveal:"Birling’s long sentences about looking after yourself are cut off by the doorbell. Interruption is a method as well as an event: who interrupts whom shows who holds power, and the first interrupter in the play is not a person but a sound."}
+reveal:"Birling’s long sentences about looking after yourself are cut off by the doorbell. Interruption is a method as well as an event: who interrupts whom shows who holds power, and the first interrupter in the play is not a person but a sound."},
+{id:"s25",riddle:"Type the three words the Inspector uses for Eva’s story: a thing made of links.",how:"type",arg:"chain of events",hint:"The Inspector says it is one, and that each of them is a link.",qid:"q28",
+reveal:"«A chain of events.» is a metaphor that makes every link depend on the others. Priestley tells the story out of order, so the audience meets the links one at a time, and the whole chain only shows at the end."},
+{id:"s26",riddle:"Type the name of the theatre bar where Gerald first saw her.",how:"type",arg:"palace",hint:"A Variety theatre, and a very grand word for it.",
+reveal:"Gerald meets Daisy Renton at the Palace Variety Theatre bar, and rescues her from Alderman Meggarty. His version of the story starts with kindness, and that is why Sheila’s «So you were the wonderful Fairy Prince.» has sarcasm and truth in it.",},
+{id:"s27",riddle:"Type the place the family telephones to find out whether anyone died.",how:"type",arg:"infirmary",hint:"A hospital word, and a very Edwardian one.",
+reveal:"The infirmary says no girl has died of that kind, and the family breathes out. Then the telephone rings again. Priestley times the relief so the audience feels it just before it is taken away."},
+{id:"s28",riddle:"Type what Mrs Birling’s committee is a kind of: a Women’s … Organisation.",how:"type",arg:"charity",hint:"It is the word the committee is named for, and the word she refused to give.",qid:"q44",
+reveal:"Sybil’s committee is the Brumley Women’s Charity Organisation. «I accept no blame for it at all.» is said by a woman whose public role is to help. The irony is built into the title of the committee."},
+{id:"s29",riddle:"Type what Sheila calls Gerald when she learns he rescued Daisy.",how:"type",arg:"fairy prince",hint:"A story-book rescuer.",qid:"q36",
+reveal:"Sheila’s «So you were the wonderful Fairy Prince.» is sarcastic, but she also admits his first kindness was real. The line holds both feelings at once, which makes it a good one to explode."},
+{id:"s30",riddle:"Look closer at the colour of the room before the doorbell.",how:"look",arg:"q02",hint:"Open Look closer on the lighting direction.",qid:"q02",
+reveal:"«pink and intimate» is the room before the Inspector. Priestley asks for a change to «brighter and harder», so the lighting is the first argument of the play, made before anyone speaks."},
+{id:"s31",riddle:"Visit the page about the last sound in the play.",how:"visit",arg:"act.end",hint:"It is a page about the end, and a telephone.",qid:"q61",
+reveal:"The doorbell opens the evening and the telephone closes it: «a police inspector is on his way here». The play ends where it could begin again, which may be a warning."},
+{id:"s32",riddle:"He left in a hurry, or perhaps he did not. Look for what he did not take.",how:"tap",arg:"hat",hint:"It appears on his page once you have read the act in which he goes.",
+reveal:"The play does not tell us whether the Inspector was a policeman at all. A hat on a peg would make him an ordinary visitor, which is one reading of him. This hat is Edna’s idea, not Priestley’s."},
+{id:"s33",riddle:"Raise the glass: port, champagne and cigars begin the evening.",how:"tap",arg:"glass",hint:"On the title page, in the picture of how far you have got.",qid:"q08",
+reveal:"The evening starts with a toast «for lower costs and higher prices». A dinner party that begins with business, and ends with a death, is the play’s whole shape."},
+{id:"s34",riddle:"Press the badge of the school this book was made for.",how:"tap",arg:"crest",hint:"At the very bottom of the page, and at the very top.",
+reveal:"Fisher More’s motto is Fides, Labore, Caritas: faith, work and love. The last word is the root of the English word charity, which is exactly what the committee in the play withheld."},
+{id:"s35",riddle:"Come back after six in the evening: the play has only one.",how:"evening",arg:"",hint:"It depends on when you open the page.",
+reveal:"The dinner in the play is in spring 1912, and Sybil’s committee refused help about two weeks before it. The whole evening depends on timing, and so does the Inspector’s arrival."},
+{id:"s36",riddle:"Share the blame out equally, and read it two ways.",how:"ledger-equal",arg:"",hint:"In the Responsibility ledger, give everyone the same share.",qid:"q51",
+reveal:"The Inspector will not rank them: «Each of you helped to kill her.» Giving everyone the same share is the opposite of ranking, and the ledger reads it as one of two possible readings."},
+{id:"s37",riddle:"Play a perfect game of names.",how:"perfect-who",arg:"",hint:"All eight right in Who said it?",qid:"q16",
+reveal:"«Please, sir, an inspector’s called.» is Edna’s only line in the bank. A perfect score means you know who speaks, and the quietest voices count as well as the loud ones."},
+{id:"s38",riddle:"Type the name of the larger firm that the marriage would bring closer.",how:"type",arg:"crofts",hint:"Gerald’s family firm.",
+reveal:"The engagement promises to bring the older, larger Crofts firm closer to Birling and Co. A marriage that is also a merger helps explain why Birling is so keen to avoid a scandal."},
+{id:"s39",riddle:"Type the full name that a million women share.",how:"type",arg:"eva smith",hint:"The first name the Inspector gives her.",qid:"q52",
+reveal:"«millions and millions and millions of Eva Smiths and John Smiths»: an ordinary name made plural. The Inspector turns one girl’s story into a whole society’s."},
+{id:"s40",riddle:"Make every choice a director has to make.",how:"direct-all",arg:"",hint:"In Direct it, answer all six.",qid:"q62",
+reveal:"The last stage direction ends on a stare: «As they stare guiltily and dumbfounded, the curtain falls.» Every staging decision is a choice about what the audience is left looking at."},
+{id:"s41",riddle:"Try to be the Inspector.",how:"quiz-ins",arg:"",hint:"In Which character are you?, lean towards the Inspector every time.",qid:"q21",
+reveal:"Nobody gets to be the Inspector. He sets the rules: «One person and one line of inquiry at a time.» You can only be one of the people he questions."}
 ];

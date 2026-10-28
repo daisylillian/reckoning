@@ -6,20 +6,32 @@
      photo-each      take the Inspector’s photograph on the People page, show it to each of the five he questions
      phone-last      the telephone rings once every other secret is found; answer it
      edna-corner     Edna looks in from the corner of the page a few pages into a visit; tap her
-     flicker         tap the lamp on the title page: the lighting flickers
+     dim             tap the lamp on the title page: the lighting dims gently and comes back (older content may still say flicker)
      morning         in Settings switch Morning on, then off
      hold-eva        press and hold Eva’s empty mount on her page (about a second and a half; Enter or Space held works too)
      props-all       tap the prop line on arg (6) different people’s pages
+     tap             tap the thing named in arg: brand, footer, crest, lamp, glass, hat, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>
+     visit           open the page named in arg (a route key such as act.end)
+     look            open Look closer on the quotation named in arg (a quote id)
+     evening         open the page after six in the evening
+     ledger-equal    in the Responsibility ledger, give everyone the same share and read it two ways
+     perfect-who     get every line right in Who said it?
+     direct-all      make every choice in Direct it
+     quiz-ins        in Which character are you?, lean towards the Inspector
    Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
    Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
-const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page."};
-const EGG_IDS={"bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
+const EGG_IDS={"ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);
   if(words.length)return {mech:"type",words};
   if(low==="type"&&e.arg!=null&&String(e.arg).trim()!=="")return {mech:"type",words:String(e.arg).split("|").map(s=>s.trim()).filter(Boolean)};
-  if(low==="flicker")return {mech:"tap",target:"lamp"};
+  if(low==="dim"||low==="flicker")return {mech:"tap",target:"lamp"};
+  if(low==="tap"&&e.arg)return {mech:"tap",target:String(e.arg)};
+  if(low==="visit"&&e.arg)return {mech:"visit",target:String(e.arg)};
+  if(low==="look"&&e.arg)return {mech:"look",target:String(e.arg)};
+  if(low==="evening")return {mech:"evening"};
   if(EGG_IDS[low]){const need=parseInt(e.arg,10);return Object.assign({mech:EGG_IDS[low]},need>0?{need}:{})}
   if((m=how.match(/^(?:type[d]?|word|say)\s*[:=]\s*(.+)$/i)))return {mech:"type",words:m[1].split("|").map(s=>s.trim().replace(/^["“‘']|["”’']$/g,"")).filter(Boolean)};
   if((m=how.match(/^tap\s*[:=]\s*(.+)$/i)))return {mech:"tap",target:m[1].trim()};
@@ -32,7 +44,7 @@ function eggMech(e){
   if(/photo/.test(low))return {mech:"photo"};
   if(/telephone|phone/.test(low))return {mech:"telephone"};
   if(/corner|peek|appears/.test(low))return {mech:"corner"};
-  if(/flicker|lamp|light/.test(low))return {mech:"tap",target:"lamp"};
+  if(/dim|flicker|lamp|light/.test(low))return {mech:"tap",target:"lamp"};
   if(/morning/.test(low))return {mech:"morning"};
   if(/evening/.test(low))return {mech:"evening"};
   return {mech:"type",words:[String(e.id||"")]}
@@ -49,12 +61,17 @@ function eggHowText(e){const n=e.need;
    case "hold":return "press and hold Eva’s empty frame on her page";
    case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
    case "morning":return "in Settings, switch Morning on, then off again";
-   case "evening":return "open the page in the evening";
+   case "evening":return "open the page after six in the evening";
+   case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
+   case "perfect-who":return "get all eight right in Who said it?";
+   case "direct-all":return "make all six choices in Direct it";
+   case "quiz-ins":return "lean every answer towards the Inspector in Which character are you?";
    case "tap":return e.target==="lamp"?"tap the lamp on the title page":"tap “"+e.target+"”";
    case "visit":return "open the page “"+e.target+"”";
    case "look":return "open Look closer on “"+e.target+"”";
    default:return String(e.how||e.mech||"")}}
 const EGGS=EDL.filter(e=>e&&e.id).map(e=>Object.assign({},e,eggMech(e)));
+const eggDo=(mech,quiet)=>EGGS.filter(e=>e.mech===mech&&!eggFound(e.id)).forEach(e=>eggFind(e,quiet));
 const eggHas=mech=>EGGS.some(e=>e.mech===mech);
 const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
@@ -71,7 +88,7 @@ ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=tru
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();
-  eggReveal(e,quiet);eggPhone();
+  eggReveal(e,quiet);eggPhone();try{curtainCallCheck()}catch(x){}
   if($("#v-edna"))rerender();
   return true}
 function eggType(v,fromSearch){const n=eggNorm(v);if(!n)return false;
@@ -81,7 +98,7 @@ function eggType(v,fromSearch){const n=eggNorm(v);if(!n)return false;
   eggFind(hit);return true}
 function eggTap(target){
   if(/^prop\./.test(target))propSeen(target.slice(5));
-  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/flicker/i.test(e.how||""))flicker();eggFind(e)})}
+  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/dim|flicker/i.test(e.how||""))dim();eggFind(e)})}
 function eggVisit(r){
   EGGS.filter(e=>e.mech==="visit"&&!eggFound(e.id)&&(e.target===r.key||e.target===r.v+(r.a?"."+r.a:""))).forEach(e=>eggFind(e,true));
   eggCorner()}
@@ -120,11 +137,12 @@ document.addEventListener("keydown",e=>{
 });
 /* the doorbell */
 let bellTaps=[];
-function flicker(){if(S.calm||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;R.dataset.flicker="";setTimeout(()=>{delete R.dataset.flicker},1000)}
+/* a gentle dimming of the lamp: html[data-dim] for 2.4s, set once and removed once (never toggled repeatedly, so nothing can flash) */
+function dim(){if(S.calm||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;R.dataset.dim="";setTimeout(()=>{delete R.dataset.dim},2400)}
 ACT.bell=()=>{
   playBell();const now=Date.now();bellTaps=bellTaps.filter(t=>now-t<3000);bellTaps.push(now);
   R.dataset.bell="";setTimeout(()=>{delete R.dataset.bell},700);
-  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";applySettings();flicker();toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
+  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";applySettings();toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
   EGGS.filter(e=>e.mech==="doorbell"&&!eggFound(e.id)&&bellTaps.length>=(e.need||3)).forEach(e=>{bellTaps=[];eggFind(e)})};
 /* the ring and the photograph */
 ACT.takeRing=()=>{V.ring=!V.ring;toast(V.ring?"You are holding Sheila’s ring. Someone should have it back.":"You put the ring down.");rerender()};
@@ -148,6 +166,7 @@ function tone(f,t0,dur,vol,type){try{if(!S.sound)return;AC=AC||new(window.AudioC
   const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;const t=AC.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
 const playBell=()=>{tone(659,0,.7,.16);tone(523,.38,1.1,.16)};
 const playChime=()=>{tone(784,0,.25,.08);tone(1047,.14,.45,.08)};
+const playStrike=()=>{for(let i=0;i<3;i++)tone(196,i*1.1,1.4,.14,"triangle")};
 function playPhone(){for(let i=0;i<4;i++){tone(440,i*.9,.18,.1,"square");tone(480,i*.9,.18,.1,"square");tone(440,i*.9+.22,.18,.1,"square");tone(480,i*.9+.22,.18,.1,"square")}}
 /* ---------- Edna’s list ---------- */
 const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";

@@ -160,12 +160,45 @@ The content says which secrets exist; the engine implements the mechanics (`eggM
 | `photo-each` | Take the Inspector’s photograph on the People page, show it to Birling, Sybil, Sheila, Gerald and Eric |
 | `phone-last` | The telephone rings once every other secret is found; answer it |
 | `edna-corner` | Edna looks in from the corner of the page a few pages into a visit; tap her |
-| `flicker` | Tap the lamp on the title page (the lighting flickers) |
+| `dim` (older name `flicker`) | Tap the lamp on the title page (the lighting dims gently; nothing flashes) |
+| `tap` | Tap the target named in `arg` (`brand`, `footer`, `lamp`, a prop, …) |
+| `visit` | Open the page named in `arg` (a route such as `context`) |
+| `look` | Look closer at the quotation id in `arg` |
+| `evening` | Open the site in the evening hours |
+| `ledger-equal` | In the ledger game, move every slider to the same place and show the readings |
+| `perfect-who` | Finish Who said it? with every answer right |
+| `direct-all` | Make every choice in Direct it |
+| `quiz-ins` | Which character are you? with five answers that point at the Inspector (the joke card) |
 | `morning` | In Settings, switch Morning on, then off (sets `html[data-morning]` while on) |
 | `hold-eva` | Press and hold Eva’s empty mount on her page for 1.5 seconds (Enter or Space held works too) |
 | `props-all` | Tap the prop line (“On stage with them”) on `arg` different people’s pages (default: all) |
 
 Older forms still work (used by the test fixture): `type:word`, `tap:<target>`, `visit:<route>`, `look:<quote id>`, `evening`, and `word`/`words`/`target`. Tap targets: `brand`, `footer`, `lamp`, `title`, `title.<route>`, `prop.<id>`, `mount.<id>`, `q.<quote id>`, `bell`. Found ids are kept in `U.eggs`.
+
+## Newer content files (engine overhaul)
+Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with a guarded alias in `src/core/02-data.js`; a missing file means the feature hides itself. `npm run check` tests their shape, and every quotation inside them must be a bank substring (use ‘ ’ for non-bank phrases).
+- `support.js`: `QUIPS` (toast lines by moment: seal, keep, read, strike …), `NOWUSE` (a task offered after each game), `CNOTES` (content notes, shown only when the pupil turns them on).
+- `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
+- `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
+- `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
+- `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices and what each may do), `WHOAMI` (questions, characters, `ins` the joke result).
+- `classroom.js`: `HINGES` (one right answer and misconceptions), `CLS_DEBATES`.
+- Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
+
+## `sbs.js`: Step by step (`SBS_*`)
+Plain-English, chunked content for the calmer route (no “SEND”, “EAL” or “lower attainers”). Quotations follow the golden rules: `quote` and `learn` are short exact phrases of the bank entry named by `qid`; “ ” inside any string must be in the bank; a `[[word]]` marks a gap in a model sentence.
+```js
+const SBS_STEPS=[{id:"story", n:1, t:"Story", h:"…", goal:"…", short:["3 short lines"], chk:["3 ticks"], chk5:"a tick for a 5", words:[["word","meaning"]]}];   // five: story people ideas quotes essay
+const SBS_SPINE=[{id:"dinner", act:1, t:"…", people:["birling"], ev:"What happens", who:"How the people are", idea:["C","H"], qid:"q11", quote:"exact phrase"}];   // 8 to 10 moments
+const SBS_PEOPLE=[{id:"sheila", who:"…", wants:"…", end:"…", change:"yes|no|little", how:"…"}];
+const SBS_IDEAS=[{id:"R", one:"One sentence.", more:"…", ask:"…", see:["spine ids"], who:["people ids"], qids:["q54"], words:[["word","meaning"]]}];   // five
+const SBS_Q=[{qid:"q13", tier:"m|u|x", quote:"exact phrase", learn:"short part to learn", say:"what it says", k:[["word","meaning"]],
+  L:{m:[question, model], i:[…], f:[…], a:[…], l:[…]},   // the five lenses, plain words
+  w:"model sentence", gap:"the same with [[gaps]]", use:[["R","how it helps"]], up:"for a 5 (Stretch)"}];   // 12 to 15, about 6 / 5 / 3
+const SBS_ESSAY={read:{do,words,answer}, pick:{do,note}, jobs:[{k:"p|e|x|l", n, d, st}], open, end, check:[…], stuck:[[problem, help]], context};
+const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick check, goes to (label), step id]], sessions:[[n, step, what]], more};
+```
+`tools/check.mjs` checks every reference, that each phrase is inside its bank entry, the five lenses, gaps, tiers, counts, and the banned words.
 
 ## Ids and checks
 - Idea ids: `R`, `C`, `W`, `Y`, `H`. Person ids: inspector, birling, sybil, sheila, gerald, eric, eva, edna.

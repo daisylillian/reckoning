@@ -1,24 +1,62 @@
 /* ================= VIEWS: title page and How to use ================= */
-const DOORS=[["play","The play","Three acts onstage, and the chain of events behind them."],["people","People","Eight people, and who changes."],["ideas","Ideas","The big ideas that run through the play."],["quotes","Quotations","Short lines, to take apart and keep."],["context","Context","1912, 1945 and Priestley."],["steps","Step by step","From a past question to an essay."],["exam","Exam room","What the marks are for, and models."],["games","Games","Who said it, the chain, the ledger."]];
 const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
+/* the three doors: Learn the play, Practise, The exam */
+const DOORS3=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0});
+ return [
+ ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
+ ["practise","Practise","A little each day beats a lot the night before.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
+ ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
+const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 VIEWS.home=()=>{
-  const pool=QB.filter(q=>q.ex&&!q.sd);const lot=pool.length?pool[dayIndex()%pool.length]:null;
-  const last=trailRows()[0];const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
+  const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
+  const res=resumeTarget();const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
-  return `<section class="home-hero"><p class="greet">${greeting()}</p><h1 class="home-title" data-egg="title">Reckoning</h1><p class="home-sub">A revision guide to <i>An Inspector Calls</i> by J. B. Priestley</p><p class="home-meta">AQA GCSE English Literature, Paper 2, Section A</p>
-   <p class="row home-start"><button type="button" class="btn pri" data-go="play">Start with the play</button><button type="button" class="btn" data-go="soon">I have a test soon</button><button type="button" class="btn" data-go="steps">Plan an essay</button></p>
-   <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1"></button></section>
-  ${last?`<p class="resume">Pick up where you left off: <button type="button" class="link" data-go="${esc(last[0])}">${esc(last[1])}</button></p>`:""}
-  <section class="home-sec"><h2 class="h3">Where to go</h2><div class="cards doors">${DOORS.map(([v,t,d])=>`<button type="button" class="card door" data-go="${v}"><b>${t}</b><span>${d}</span></button>`).join("")}</div></section>
-  ${lot?`<section class="home-sec lot"><h2 class="h3">Line of the day</h2>${qcard(lot.id)}</section>`:""}
+  const P=typeof progressStats==="function"?progressStats():null;
+  const due=typeof dueToday==="function"?dueToday():{due:0,fresh:0};
+  const exBtn=(go,t,d,pri)=>`<button type="button" class="exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`;
+  return `<section class="book" aria-label="Title page">
+ <div class="book-spine" aria-hidden="true"><span>Reckoning</span><i></i><span>An Inspector Calls</span></div>
+ <div class="book-end">
+  <div class="exlibris">
+   <i class="exl-ic" aria-hidden="true"></i>
+   <p class="exl-h">Ex libris</p><p class="exl-sub">Start here</p>
+   <div class="exl-btns">
+    ${res?exBtn(res.key,"Continue reading","Back to "+esc(res.title),true):""}
+    ${exBtn("play","Begin the play","Three acts, and the chain of events behind them",!res)}
+    ${due.due||due.fresh?exBtn("games.review","Review today",(due.due?due.due+" due, ":"")+due.fresh+" to meet","" ):""}
+    ${exBtn("soon","I have a test soon","Ten minutes, thirty, or the night before")}
+    ${exBtn("steps","Step by step","A calmer route: the play, the people, the ideas, the quotations, then one paragraph")}
+   </div>
+   <p class="exl-who" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
+   <p class="exl-sub">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
+   <p class="note exl-note">${SHOWTIP[S.show]}.</p>
+   <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
+  </div>
+ </div>
+ <div class="book-title">
+  ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
+  <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">An acting edition</span></p>
+  <p class="tp-author">J. B. Priestley</p>
+  <p class="tp-play"><i>An Inspector Calls</i> · a play in three acts</p>
+  <h1 class="home-title" data-egg="title">Reckoning<span class="tp-dot">.</span></h1>
+  <p class="tp-line">An evening in 1912, seen from 1945.</p>
+  <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
+  ${coverArt("home")}
+  ${lot?`<div class="tp-lot" data-who="${esc(lot.who)}"><p class="tp-lab">Line of the day</p><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div>`:""}
+  <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1"></button>
+ </div>
+</section>
+  <section class="home-sec doors3"><h2 class="h3">Where to go</h2><div class="cards doors">${DOORS3().map(([k,t,d,ls])=>`<article class="card door" data-door="${k}"><button type="button" class="door-main" data-go="${ls[0][0]}"><b>${t}</b><span>${d}</span></button><ul class="door-links">${ls.map(([v,l])=>`<li><button type="button" class="link" data-go="${v}">${l}</button></li>`).join("")}</ul></article>`).join("")}</div></section>
+  ${P?`<section class="home-sec progress-sec"><h2 class="h3">Where you are</h2>${portLevel(P)}<ul class="list progress">${P.lines.map(x=>`<li>${x}</li>`).join("")}</ul><p class="row">${goBtn("book","My notebook","sm")}</p></section>`:""}
   ${fact?`<section class="home-sec dyk-sec"><h2 class="h3">Did you know?</h2><p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}${fact.label?` ${badge(fact.label)}`:""}</p></section>`:""}
   <section class="home-sec"><h2 class="h3">Edna’s list</h2><p>${EGGS.length?`Edna has hidden ${EGGS.length} small secrets in the guide. You have found ${n}.`:"Edna has not written her list yet."} ${goBtn("edna","Open her list","sm")}</p></section>
-  <section class="home-sec"><h2 class="h3">How the guide works</h2><ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p></section>`};
+  <section class="home-sec"><h2 class="h3">How the guide works</h2><ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself. <b>Review today</b> brings back what you are about to forget.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p></section>`};
+ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
-const KEYS_HELP=[{id:"keys",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation."]}];
+const KEYS_HELP=[{id:"keys",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the play, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
 const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
 VIEWS.help=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
@@ -28,4 +66,4 @@ VIEWS.help=()=>{
   <div id="hp-list">${all.map(helpHTML).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true})};
-document.addEventListener("keydown",e=>{if(e.key==="?"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();go("help")}});
+

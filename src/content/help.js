@@ -21,7 +21,7 @@ const HELP=[
 "A third option, Black-out, is a night-time version for dark rooms. If your device is set to dark mode, the page can follow it.",
 "The page also gets a little colder as you move through the acts. That is deliberate."]},
 {id:"calm",title:"Calmer motion, and sound",body:[
-"The page has small animations: a curtain rising, a lamp flicker, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
+"The page has small animations: a curtain rising, a lamp that dims, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear a doorbell and a telephone made by your browser. No audio files are used."]},
 {id:"thread",title:"The red thread",body:[
 "The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
@@ -34,7 +34,7 @@ const HELP=[
 "Somewhere in the house Edna keeps a list of secrets. Some are words to type, some are things to tap, hold or give back, and one only happens after everything else has been found. Each reveals something true about a real line in the play.",
 "If you are stuck, each secret has a hint."]},
 {id:"write",title:"Write the essay",body:[
-"Six steps: read the question, take a stance, pick three moments, look closer, write it, stretch it. Each has a worked example on a real past question, and the models show the same question answered at four levels, with notes on what would lift each one.",
+"Write has a thesis builder, a paragraph plan, worked examples on a real past question (the example fades as you get the hang of it), an upgrade tool, a checker and a timed practice. Step by step is a calmer route in short pieces: the play, the people, the ideas, the quotations, then one paragraph. The models show the same question answered at four levels, with notes on what would lift each one.",
 "The models are teaching illustrations, not AQA-marked scripts. Use them to see what changes between levels, then write your own."]},
 {id:"care",title:"A note on the play’s subject",body:[
 "The play deals with a death by suicide, with a pregnant woman refused help and with coercion. You do not have to write about it in more detail than the question needs. If anything in the play or the guide weighs on you, speak to a teacher or someone you trust."]}

@@ -40,7 +40,7 @@ doNow:[
 {q:"What is dramatic irony, and where is the clearest example?",a:"When the audience knows something a character does not. Birling’s claim that the Titanic is unsinkable, when we know it sank."},
 {q:"How does the order of revelation differ from the order of events?",a:"Events: Birling, Sheila, Gerald, Eric, Sybil. Revealed: Birling, Sheila, Gerald, Sybil, Eric."},
 {q:"What was missing in 1912 that the 1945 audience was debating?",a:"A welfare state: the NHS began in 1948, after the play’s first London staging. Beveridge’s report was 1942 and Labour won in 1945."},
-{q:"Which characters change, and which do not?",a:"Sheila and Eric change; Birling and Sybil do not; Gerald is between. Your notes warn that youth does not equal virtue."},
+{q:"Which characters change, and which do not?",a:"Sheila and Eric change; Birling and Sybil do not; Gerald is between. Youth does not equal virtue."},
 {q:"What is the final stage direction?",a:"“As they stare guiltily and dumbfounded, the curtain falls.”"}],
 recall:[
 {id:"r1",prompt:"Say a line for each of the five who played a part in Eva’s story, and what it shows.",answer:"Birling: “my duty to keep labour costs down” (money as virtue). Sheila: “I’ll never, never do it again to anybody” (a vow). Gerald: “I didn’t install her there so that I could make love to her” (self-defence). Sybil: “Girls of that class –” (prejudice). Eric: “a chap easily turns nasty” (euphemism)."},

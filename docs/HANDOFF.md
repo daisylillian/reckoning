@@ -21,7 +21,7 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `views/06-people-ideas.js` | `people`, `person.<id>` (nick, path, foil with why; ring and photograph tokens; Eva’s held mount), `ideas` (with Debates), `idea.<id>` |
 | `views/07-context-quotes.js` | `context` (by era, Common mix-ups, Did you know?), `quotes` (filters), `glossary` (TERMS by group, filter) |
 | `views/08-exam.js` | `exam` (paper, AOs, levels, advice, lenses, frames, examiners, practice), `pastq` (by year), `decode`, `models` (model note, annotated by AO, Guess the grade, the full essay); `PRL` practice questions live in `02-data.js` |
-| `views/09-steps.js` | `steps` (past and practice groups), `steps.<n>.<question id>` (worked example with Recall covers, more help links) |
+| `views/09-steps.js` | Step by step, the calmer route: `steps` (start), `steps.story[.<n>]`, `steps.people[.<id>]`, `steps.ideas[.<id>]`, `steps.quotes[.<quote id>]`, `steps.essay[.<question id>]`, `steps.teachers`. Content `SBS_*` in `content/sbs.js` |
 | `features/games.js` | `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review` |
 | `features/secrets.js` | Edna’s list (`edna`), every secret mechanic, doorbell, sound |
 | `features/soon-planner.js` | `soon`, `planner` |
@@ -29,6 +29,21 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `views/11-home-help.js` | `home` (title page), `help` |
 | `features/savedwork.js` | My work: export, import with merge and preview, undo, storage warning |
 | `init.js` | `boot()` |
+
+## Step by step (the calmer route for grades 3 to 5)
+Content `SBS_STEPS, SBS_SPINE, SBS_PEOPLE, SBS_IDEAS, SBS_Q, SBS_ESSAY, SBS_TEACH` (`src/content/sbs.js`, shape in `docs/CONTENT-SCHEMA.md`); view `src/views/09-steps.js`. Short sentences, plain words, one thing on screen at a time. Show decides the tier: Must know (6 quotations), + Useful (5 more and “Learn it by heart”), + Stretch (3 more and “Push it to a 5”). The lens help level is `S.exl`, the same control as Look closer. The pupil route never says SEND, EAL, lower attainers or struggling; teacher notes are behind the Teachers switch (`notes.sbs.teach`).
+- **Storage** (all under `U.notes.sbs`): `ck.<step id>` (four ticks: three, then one for a 5), `qk.<quote id>` (three ticks), `q.<quote id>.<m|i|f|a|l|solo|w|up>` (notes), `essay.<question id>.{at, ul, idea, one, pick, p.<quote id>.<p|e|x|l>, open, end, chk}`, `teach`, `last`. The picked question is shared with Write (`nb("wq")`).
+- **Hooks for the look**: `ART.sbs[<step id>]` (optional icon for each step: story, people, ideas, quotes, essay) is drawn in `.sb-ic`; idea symbols come from `ART.idea`; people from `ART.person` (`.mount.sb-mount`); lens icons from `ART.lens5`.
+- **Frame**: `.sbv[data-sb]`, `.sbbar` (`.sbdots`, `.sbdot` `.cur` `.done` `.part`, `.sbhome`, `.sbteach`), `.sbhead` (`.sbnum`, `.sbht`, `.sbkick`), `.sbshort` (`.sbsl`, `.sbhear`), `.sbsec`, `.sbcard`, `.sbcheck` (`.sbtick`, `.sbchk5`, `.sbkept`), `.sbnext`, `.sbtn` (teacher fold), `.sbfold`, `.sbwords` (dl), `.sbt[data-t=m|u|x]` (tier badge), `.sbmc` (quick check; uses `.choices`, `.opt`, `.gfb`).
+- **Start**: `.sbhero`, `.sbthree`, `.sbpath` > `.sbstep` (`.done`, `.part`, `.n`, `.sbst`), `.sbgo`, `.sbaim` > `.sbaimc` (`.on`), `.sbaol`, `.sbtcta`.
+- **Story**: `.sbspine` > `.sbsp` (`.cur`, `li.newact`), `.sbmoment[data-act-n]`, `.sbmk`, `.sbmounts`, `.sbfour` (dl: what happens, the people, big ideas, one phrase), `.sbphrase`, `.sbmnav`, `.sbglance`, `.sb-idea` and `.sb-sym` (idea chip with its symbol).
+- **People**: `.sbpeople` > `.sbpc[data-who]` with `.sbchg-yes|no|little`; `.sbperson`, `.sbpt` (mount and name), `.sbq1`.
+- **Ideas**: `.sbtabs` > `.sbtab` (`.th-R` …), `.sbidea[data-idea]`, `.sbit`, `.sb-sym.big`, `.sbone`, `.sbask`, `.sbsee`, `.sbmb`.
+- **Quotations list**: `.sbhow`, `.sbforget`, `.sbquotes` > `.sbqc[data-who]` (`.picked` in the essay), `.sbqsay`, `.sbuse`, `.sbqd`.
+- **One quotation**: `.sbcrumb`, `.sbexpl` > `.sbexp` (`.sbexq` the quotation, `.sbexs` the five `.sbexc[data-lens]` buttons round it, `.sbcl`, `.sbdot-note`), `.sbplain`, `.sbhelp`, `#sblensbox` > `.sblens[data-lens]` (`.sblh`, `.sbicon`, `.sbln`, `.sbq`, `.sblnav`) or `.sbsolo`, `.sbgapline` with `.sbgap` buttons (show a word on tap, `.shown`), `.sbstem`, `.sbusel`, `.sbtmr` (learn by heart), `.sbcmp`.
+- **Essay**: `.sbessay[data-stage]`, `.sbstages` > `.sbstage` (`.cur`), `.sbstagebody`, `.sbul` > `.sbw` (`.on`), `.sbdo`, `.sbcount`, `.sbpicks` > `.sbpick` (`.sbpk`), `.sbqline`, `.sbjobs` > `.sbjob[data-j=p|e|x|l]` (`.sbjh`), `.sbchecks`, `.sbstuck`.
+- **Teachers page**: `.sbtable`, `.sbsess`.
+Not in `STEPS`: the older six-step content (`src/content/steps.js`) now feeds only Write > Worked examples.
 
 ## Routes
 Hash routes, `#view.a.b`. Tabs (`TABS`; below 1100px they fold into a Menu): `play`, `people`, `ideas`, `context`, `quotes` · `steps`, `exam`, `soon`, `planner` · `games`, `book`, `classroom`. Menu extras: `edna`, `help`, `teachers`.
@@ -43,12 +58,12 @@ Hash routes, `#view.a.b`. Tabs (`TABS`; below 1100px they fold into a Menu): `pl
 | `ideas`, `idea.<R\|C\|W\|Y\|H>` | The five ideas; one idea through the play, every line that carries it, past questions |
 | `context` | Context cards by era, with AO3 tag, and Did you know? |
 | `quotes` | The bank, filtered by character, act, idea, words, kept only. Look closer and Keep on each |
-| `steps`, `steps.<n>.<question id>` | Pick a past question (by year) or a practice question (`pr-01` …, its own group); six steps with what to do, a worked example (lines and moments covered by Recall), a common slip, links to more help, a teacher note and a box for your own work |
+| `steps`, `steps.story`, `steps.people`, `steps.ideas`, `steps.quotes`, `steps.essay`, `steps.teachers` | Step by step: five short steps (the ten moments, the seven people, the five ideas, the quotations with five lenses, an essay in four stages), three ticks each, a Teachers switch. An old `steps.<n>.<question id>` opens `steps.essay.<question id>` |
 | `exam`, `pastq`, `decode[.<pastq id>]`, `models[.<pastq id>]` | The paper, AOs and marks, advice (labelled); every past question; the question decoder; models by AO and Guess the grade |
 | `soon` | Plans by time (ten, thirty, night before, morning of), six sentences, Do Now, recall, five lines, one model, checklist, if you panic, a next step |
 | `glossary` | Every term by group, with its example line and a sentence using it |
 | `planner` | A date, then a day-by-day plan built from the content |
-| `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review` | Games hub; Who said it?; Order the chain; the Responsibility ledger; Interrogation; True or false; the review queue |
+| `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards` | Games hub; Who said it?; Order the chain; the Responsibility ledger; Interrogation; True or false; the review queue; Fill the gap; Pink or hard?; Seating plan; Direct it; Guess the grade; Which character are you?; Postcards |
 | `book` | My notebook: kept lines (with notes), notes and drafts, terms, progress, Your trail, My work |
 | `classroom` | Boards: Do Now, A line, Argue it, Cold call, The chain, A question, Timer |
 | `teachers`, `help`, `edna` | Teachers (content `TEACH`, plus the secrets with answers), How to use (filterable, then About), Edna’s list (hints from the content) |
@@ -78,7 +93,8 @@ Set on `<html>` by the engine; style them, never test them in JS.
 - `data-show` 1/2/3, `data-size` s/m/l/xl, `data-read="clear"`, `data-calm`, `data-present`, `data-recall`.
 - `data-morning` while the Morning setting is on (Settings; a secret). `black` is offered in Settings as Black-out.
 - `data-act` 1/2/3/end: the act most recently opened (the page cools as acts progress).
-- `data-curtain` `rising` then `up` (once per visit; instant under calm). `data-bell` for 0.7s after a doorbell ring. `data-flicker` for 1s when the lighting changes on the first ring or a lamp is tapped (not under calm or reduced motion).
+- `data-curtain` `rising` then `up` (once per visit; instant under calm). `data-bell` for 0.7s after a doorbell ring. `data-dim` while the lamp secret dims the room. Nothing flashes: the engine no longer toggles `data-flicker`.
+- `--mast-h` on `<html>`: `#mast` height minus `#tools` height (ResizeObserver, resize, settings), and `data-stick` once measured, for a sticky masthead that leaves the tools strip in view.
 - Dialogs: `#dlg` carries `data-who` and `data-actn` of the quotation being looked at.
 
 ## Class names the look should target
@@ -100,8 +116,23 @@ Semantic, not visual. All tokens are CSS custom properties on `:root` (see `01-b
 - **My work dialog**: `.sw-dlg` and the `.sw-…` classes (`src/features/savedwork.js`); `.sw-warn`
 - **Forms**: `.inp`, `.ta`, `.qf`, `.qf-f`, `select`, `input[type=range]`, `input[type=date]`
 
+- **Look art wrappers** (drawn only when the look supplies the art): `figure.cover-art[data-cover=home|1|2|3|end]` (title page hero, each act page), `.act-cov` inside `.act-card`, `.era-art[data-era]` at the top of each Context era panel, `figure.poster-art` in the 1945 panel, `figure.loom-art` (play page chain panel, `#chain`; on a person page with `data-hl="<id>"`), `.idea-sym` beside `.idea-k`, `.album` around the People grid. `data-who="<id>"` on `.person-card`, `.chain-item`, `.quote`, `.kept-card`, and `.board` (A line, Cold call; `.board` also has `data-board`).
+
+## Engine overhaul: what was added
+Files: `features/shell.js` (quips, crumbs, arrive, ribbon bookmark, Next step defaults, First reading helpers, content notes, shortcuts, the clock strike, the school crest), `features/progress.js` (counters `bump`/`cnt`, seals, progress, port level, curtain call, hat peg), `features/newgames.js`, `views/12-trace-arcs.js`, `views/13-write.js`, `views/14-organiser.js`.
+- **Routes added**: `trace`, `trace.person.<id>`, `trace.idea.<id>`, `arcs` (arcs chart and people map), `quotes.weigh`, `quotes.clinic`, `ideas..rivals` (rival readings panel), `write`, `write.thesis`, `.plan`, `.worked`, `.upgrade`, `.check`, `.drc`, `.timed`, `organiser`, `organiser.cards`, `.hunt`, `games.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards`. The thesis builder, faded worked examples and past-question picker live in Write now (`nb("wq")`, `nb("fade")`), not in Step by step. Exam room has a “Plan an essay” card.
+- **Look closer** is five lenses (`LENSES`: Meaning, Imagery, Feeling, Writer’s aims, Link) at four scaffold levels (`S.exl` 1 Guided, 2 Icons and labels, 3 Icons only, 4 On your own) and three zooms (`V.exZoom` word, passage, whole). Notes save under `notes.lens.<id>.<k>`; “Beyond the five” holds the older boxes. `lensStrip()` is a small reusable strip.
+- **Settings added**: `year`, `timed`, `first` (First reading: later acts held back, `frAllowed(n)`, `spoilGate`), `cnotes`, `big`, `curtainCall`, `exl`.
+- **Progress**: 20 seals (`SEALS`, derived from state and checked after each render), port level, “hat peg” on the Inspector’s page, Review today (spaced boxes, 0/1/3/7/14 days), Edna’s list now 41 secrets with mechanics `dim`, `tap`, `visit`, `look`, `evening`, `ledger-equal`, `perfect-who`, `direct-all`, `quiz-ins`.
+- **Keyboard**: `/` search, `?` help, `[` and `]` previous or next in the section, Alt+H S G W Q P T R O B go to a page, Alt+C Recall, Alt+M Menu. No single letters, because typed secrets listen to letters.
+- **Print**: `ACT.printPage` sets `html[data-printing=X]`; elements with `data-print=X` stay visible (organiser sheets, postcards).
+- **Masthead**: breakpoint for the Menu is 1240px; at 640px and below the masthead is not sticky (look2). The crest in the footer (`.col-crest`) turns purple when clicked (`.lit`); `.col-school`, `.col-imprint`, `.col-note` hold the school lines.
+- **New hooks for the look** (`html` attributes): `data-dim`, `data-clock="strike"`, `data-year`, `data-timed`, `data-first`, `data-printing`. Art keys read when present: `ART.lens5` (object by lens key m,i,f,a,l), `ART.lens` (string or object), `ART.lensIcon`, `ART.seal`, `ART.glass`, `ART.hat`, `ART.decanter`.
+- **Class names** to style: Look closer `.xp`, `.xp-q`, `.xp-l[data-lens]`, `.xp-ic`, `.xp-h`, `.xp-p`, `.xp-core`, `.xp-note`, `.xp-solo`, `.xp-zoom`, `.xp-lvls`, `.ex-beyond-h`; trace and arcs `.thread`, `.th-node`, `.arc-*`, `.people-map`, `.map-node`; games `.seat*`, `.gap-q`, `.gap-blank`, `.pink-q`, `.pc`, `.pc-main`; notebook `.seals`, `.seal-item`, `.port-level`; organiser `.org-sheet`; others `.hat-peg`, `.ribbon-mark`, `.crumbs`, `.locked`, `.spoil`.
+- **Sister-site features adopted**: see the report; left out on purpose are the woodcut look, the folio and navy cloth, dot grid, crayon emblems, ✳ and ☞ (house rule 8), the poetry units, and any full play text (copyright).
+
 ## Art contract
-`const ART` (`src/art/`): `lens`, `pin`, `pinned`, `bell`, `ring`, `photo`, `phone`, `edna`, `tile` (strings of inline SVG using `currentColor`), and `person: {birling, sybil, sheila, gerald, eric, inspector, eva, edna, _}` (silhouette on its mount, with its prop; `{{i}}` and `{{name}}` are replaced; `_` is the fallback). Missing keys draw nothing. The engine inserts `ART.person[id]` inside `.mount`; `ART.bell` into `#bell`; `ART.edna` into `#edna-peek`.
+`const ART` (`src/art/`): `cover` {home,1,2,3,end}, `era` {1912,1945,priestley,form,after}, `loom`, `poster`, `idea` {R,C,W,Y,H} (read with `artOf(k, sub)`), `lens`, `pin`, `pinned`, `bell`, `ring`, `photo`, `phone`, `edna`, `tile` (strings of inline SVG using `currentColor`), and `person: {birling, sybil, sheila, gerald, eric, inspector, eva, edna, _}` (silhouette on its mount, with its prop; `{{i}}` and `{{name}}` are replaced; `_` is the fallback). Missing keys draw nothing. The engine inserts `ART.person[id]` inside `.mount`; `ART.bell` into `#bell`; `ART.edna` into `#edna-peek`.
 
 ## Checks
 - `tools/check.mjs`: the quotation bank (every quotation and reference, every `ex` has the full field set, `QUOTES_ONLY=1` runs this alone), then every view at 1280 and 390 at Must know and Stretch, Look closer on each quotation, Recall, no console errors, no sideways scroll, no stray text (`[object …]`, `undefined`, `null`, `NaN`, field names) and no empty panels, and that every secret’s `how` is understood.

@@ -12,7 +12,19 @@ rv:[
 {label:"One reading: the room as a verdict",text:"Priestley has already judged the family before they speak: the house is a showroom for status, and the missing homeliness predicts their failure to care for anyone outside it."},
 {label:"Another reading: the room as a trap",text:"The heavy comfort may protect as much as condemn. The family sits inside it as if it were armour, and the play will show how thin that armour is."}],
 w:{word:"heavily",note:"The word “heavily” makes comfort sound like a weight rather than a pleasure. The adverb attaches to the comfort, so even the cushions seem to press down."},
-st:"Can a room be a character? What would a designer need to do to make an audience feel ‘not homelike’ without anyone saying so?"}},
+st:"Can a room be a character? What would a designer need to do to make an audience feel ‘not homelike’ without anyone saying so?"},
+ask:{
+m:"What does “heavily comfortable” mean literally, and why does the sentence turn on “but”?",
+i:"What sort of room do you picture, and what do the furniture and the air feel like?",
+f:"Does this room welcome its owners, a visitor, or neither? Where does it leave the audience?",
+a:"What is Priestley telling a designer, and an audience, about this family before anyone speaks?",
+l:"How does a house that is solid but not homelike prepare for the way the Birlings treat Eva?"},
+lens:{
+m:"Literally the room is large, solid and richly furnished, and “heavily comfortable” suggests comfort bought by the pound. The “but” then takes away what we expect, since “not cosy and homelike” says the warmth is missing.",
+i:"We picture bulky, expensive furniture that looks more like a showroom than a place to live. The weight of “heavily” turns comfort into something that presses down.",
+f:"The tone is cool and appraising, and the audience is positioned as a visitor who is impressed and slightly uneasy rather than welcomed. The mood is security without affection.",
+a:"Priestley presents the Birlings’ wealth as display before he presents them as people, and this may encourage us to doubt their warmth before they speak.",
+l:"The family’s comfort never reaches Eva or Daisy, so the opening room becomes the first evidence of a pattern. In 1912 a manufacturer’s house proved his success; to an audience in 1945, after years of shared hardship, heavy comfort invites the question of who it shuts out."}},
 
 {id:"q02",text:"pink and intimate",who:"sd",act:1,moment:"Opening stage direction: the lighting",sd:true,src:"notes",themes:["H","C"],
 ex:{
@@ -27,7 +39,19 @@ rv:[
 {label:"One reading: a comforting lie",text:"Pink light is the Birlings’ self-image made visible. They live in a flattering glow they have arranged, and the Inspector switches it off."},
 {label:"Another reading: a fair chance",text:"The soft light is not only a trick. It shows a family at its best, enjoying a celebration, which makes the later harshness feel like a loss as well as a judgement."}],
 w:{word:"intimate",note:"The word “intimate” normally means close and trusting. Here the closeness excludes everyone not at the table, so the word hides a boundary."},
-st:"Is it fair to call a family’s private pleasure a fault? When does intimacy become a way of shutting people out?"}},
+st:"Is it fair to call a family’s private pleasure a fault? When does intimacy become a way of shutting people out?"},
+ask:{
+m:"What do “pink” and “intimate” mean as words for light, and who is the closeness for?",
+i:"What does pink light do to faces and edges, and what might it hide?",
+f:"What mood does the glow set, and how are we invited to see the family in it?",
+a:"Why might Priestley begin with a flattering light that he later replaces?",
+l:"Which later lighting change answers this one, and what does the pair say about the Birlings’ view of the world?"},
+lens:{
+m:"Literally the lighting is soft, rosy and close. The word “intimate” implies a private warmth, and the family’s closeness depends on keeping others out.",
+i:"We picture a warm blur where edges soften and faces look kind. The light works as a conceptual image too: a flattering filter, like a comfortable self-image.",
+f:"The mood is cosy and complacent, and the audience is invited to enjoy it briefly before it is taken away. The family feels secure.",
+a:"Priestley presents the Birlings’ outlook as a lighting choice, and this may encourage us to ask what the glow keeps out.",
+l:"It pairs with “brighter and harder” when the Inspector arrives, so the play moves from a flattering light to an exposing one. In 1912 privacy was a luxury of the comfortable; an audience in 1945 that had seen lives exposed by war could read the pink glow as wilful blindness."}},
 
 {id:"q03",text:"a heavy-looking, rather portentous man",who:"birling",act:1,moment:"Stage direction introducing Arthur Birling",sd:true,src:"notes",themes:["C","H"],
 ex:{
@@ -42,7 +66,19 @@ rv:[
 {label:"One reading: a figure of fun",text:"The sneer in “rather portentous” invites us to laugh at him, as in satire. Pomposity is a target and his later mistakes confirm it."},
 {label:"Another reading: a recognisable man",text:"Birling is not simply a cartoon. A heavy-looking man anxious for approval is a believable businessman, and the play is more disturbing if we can see him in our own world."}],
 w:{word:"portentous",note:"A word that sounds important and means pompous. It also contains the idea of ‘portent’, a warning of what is to come, which the audience knows Birling gets wrong."},
-st:"Does knowing a character is pompous before he speaks help the audience or make the play too easy?"}},
+st:"Does knowing a character is pompous before he speaks help the audience or make the play too easy?"},
+ask:{
+m:"What do “heavy-looking” and “portentous” mean, and which word hints at a prediction?",
+i:"What does a “heavy-looking” man look like on stage, and how does he take up space?",
+f:"What attitude does “rather” add to the stage direction, and how are we invited to regard Birling?",
+a:"What does Priestley gain by judging Birling in a stage direction, before he speaks?",
+l:"Which of Birling’s later speeches will test whether he is as weighty as he looks?"},
+lens:{
+m:"Literally Birling is large and solemn. The word “portentous” means pompously self-important, but it also contains ‘portent’, an omen, so the word quietly sets up predictions that will turn out wrong. The word “looking” stresses appearance over substance.",
+i:"We picture a big man who fills his chair and his conversation, as if his words were heavy and so must be important. The weight is physical and a manner of speaking at once.",
+f:"The tone is a gentle sneer: “rather” makes the criticism sound polite, which invites us to smile at him before we hear him. We are positioned as observers, not followers.",
+a:"Priestley presents Birling’s authority as a performance, and this may encourage the audience to test his claims rather than accept them.",
+l:"The Titanic and war speeches make “portentous” ironic, and his refusal of responsibility shows the pomposity doing harm. A manufacturer anxious about rank in 1912 becomes, for a 1945 audience, a warning about confident men who are wrong."}},
 
 {id:"q04",text:"a rather cold woman and her husband’s social superior",who:"sybil",act:1,moment:"Stage direction introducing Sybil Birling",sd:true,src:"notes",themes:["C","W","H"],
 ex:{
@@ -57,7 +93,19 @@ rv:[
 {label:"One reading: class made visible",text:"Her coldness is a mask for her insecurity about status: she polices boundaries because she was raised to guard them."},
 {label:"Another reading: a gender trap",text:"Sybil is allowed power only in the narrow area of charity and household, so her coldness may be the only authority a woman in her position could exercise."}],
 w:{word:"cold",note:"The word “cold” applies to temperature, but here describes a person. The play later asks what happens when coldness has the power to refuse help."},
-st:"Which is more important to Priestley’s argument: that Sybil is cold, or that she is a social superior?"}},
+st:"Which is more important to Priestley’s argument: that Sybil is cold, or that she is a social superior?"},
+ask:{
+m:"What does “cold” mean when it describes a person, and what does the second half of the line add?",
+i:"What does a cold woman look and sound like on stage: how does she stand, and what does her stillness suggest?",
+f:"How might Sybil feel about her position, and how are we positioned towards her before she speaks?",
+a:"Why might Priestley put temperature and class in the same sentence?",
+l:"Where later does Sybil’s coldness have the power to refuse help?"},
+lens:{
+m:"Literally she is reserved and emotionally distant, and she comes from a higher social class than her husband. Placing “cold” beside “social superior” suggests the two belong together: her distance is partly a habit of rank.",
+i:"We picture an upright, still figure, all composure, with a face that gives nothing away. Coldness is a conceptual image of a person closed against others.",
+f:"The tone is cool and judging, and it prepares the audience to expect disdain. Sybil may feel secure in her status and uneasy about anything that threatens it.",
+a:"Priestley presents coldness as a social habit as well as a personality, and this may encourage us to see her later refusal as the result of rank.",
+l:"In Act 2 her coldness meets a desperate applicant at the charity committee, which is where the description becomes action. In 1912 a woman’s standing came through family and charity work; by 1945 the war had mixed classes in shelters and factories, so rank-obsession could look out of date."}},
 
 {id:"q05",text:"very pleased with life and rather excited",who:"sheila",act:1,moment:"Stage direction introducing Sheila Birling",sd:true,src:"notes",themes:["Y","W"],
 ex:{
@@ -72,7 +120,19 @@ rv:[
 {label:"One reading: a blank page",text:"She is simply young and untested. The stage direction describes someone with no reason yet to doubt her world, and the play teaches her."},
 {label:"Another reading: already complicit",text:"Being “pleased with life” is itself a position. Her contentment depends on a system that treats other girls as replaceable, so innocence is not quite the right word."}],
 w:{word:"pleased",note:"The word “pleased” is a small, polite word for a large condition: contentment with a world one has never had to question."},
-st:"Can a character be ‘innocent’ if she benefits from an unfair system without noticing?"}},
+st:"Can a character be ‘innocent’ if she benefits from an unfair system without noticing?"},
+ask:{
+m:"What does “pleased with life” say about how Sheila sees her world, and what is she excited about?",
+i:"How would an actor show someone “very pleased with life”: posture, voice, movement?",
+f:"What mood does Sheila bring to the opening, and how does that affect how we watch her change?",
+a:"Why might Priestley begin Sheila at her most carefree?",
+l:"How far will Sheila travel from here by the end of the play?"},
+lens:{
+m:"Literally Sheila is happy and a little giddy, on the evening of her engagement. The phrase “pleased with life” implies a contentment with a world that has never asked her to question it.",
+i:"We picture a bright, bubbly young woman, quick-moving and smiling, a figure of light against the heavy room.",
+f:"Her feeling is carefree excitement, and the mood lifts the room. Because it is so unclouded, the audience can sense how much there is to lose.",
+a:"Priestley presents Sheila as sheltered rather than wicked, and this may encourage us to see change as possible for other people too.",
+l:"Her arc runs from here to “aren’t the same people who sat down to dinner here”, so the stage direction sets the furthest point she will travel from. In 1912 a young woman’s main achievement was often a good marriage; by 1945 women had worked and served in the war."}},
 
 {id:"q06",text:"the easy well-bred young man-about-town",who:"gerald",act:1,moment:"Stage direction introducing Gerald Croft",sd:true,src:"notes",themes:["C","Y","H"],
 ex:{
@@ -87,7 +147,19 @@ rv:[
 {label:"One reading: a social type",text:"He is a type of his class: attractive, assured and untested. The stage direction treats him as an example rather than an individual."},
 {label:"Another reading: a clue",text:"The phrase “man-about-town” plants a suspicion. The phrase tells us before Sheila does where he spent his evenings."}],
 w:{word:"easy",note:"The word “easy” suggests ease of manner but also ease of life: nothing has ever had to be wrestled with. The word later stands against the difficulty of Daisy’s life."},
-st:"Does Gerald deserve more sympathy than Mr Birling? Why does Priestley make him so likeable?"}},
+st:"Does Gerald deserve more sympathy than Mr Birling? Why does Priestley make him so likeable?"},
+ask:{
+m:"What do “easy”, “well-bred” and “man-about-town” each tell us about Gerald’s life?",
+i:"What picture of Gerald do the three descriptions build when you put them together?",
+f:"How is Gerald likely to feel in company, and how do the hyphenated labels position us to regard him?",
+a:"Why might Priestley introduce Gerald as a type before he is a person?",
+l:"Where does “man-about-town” matter later, once we learn about Daisy Renton?"},
+lens:{
+m:"Literally Gerald is relaxed, upper-class and a fashionable man who goes out in society. The word “easy” hints that nothing in his life has been hard, and “man-about-town” quietly suggests evenings spent away from home.",
+i:"We picture a polished young man, well tailored and unhurried, at home in clubs and drawing-rooms. The hyphenated compounds make him look like a ready-made type.",
+f:"Gerald’s feeling is assured comfort, and the tone is admiring with a faint knowingness. We are positioned to like him and, perhaps, to notice how little he has had to struggle.",
+a:"Priestley presents Gerald as charming and privileged together, and this may encourage us to be wary of excusing him later.",
+l:"The phrase plants a clue that pays off when his affair with Daisy Renton comes out, and his ease becomes the privilege that let him leave her. In 1912 a young man of his class could spend evenings away without explanation."}},
 
 {id:"q07",text:"not quite at ease, half shy, half assertive",who:"eric",act:1,moment:"Stage direction introducing Eric Birling",sd:true,src:"notes",themes:["Y","H"],
 ex:{
@@ -102,7 +174,19 @@ rv:[
 {label:"One reading: a sign of hidden guilt",text:"His awkwardness is a first clue that he has something to hide, and the stage direction lets a careful audience suspect it early."},
 {label:"Another reading: ordinary tension",text:"He could simply be a young man who dislikes his father’s lectures. Not every awkwardness is a secret, and the play warns us not to make early signs into proof."}],
 w:{word:"half",note:"Repeated twice, “half” cuts him into pieces. He is never wholly shy or wholly confident, which makes him unpredictable."},
-st:"How much should an audience read into an actor’s first awkward moments?"}},
+st:"How much should an audience read into an actor’s first awkward moments?"},
+ask:{
+m:"What does it mean to be “half shy, half assertive”, and what does “not quite at ease” add?",
+i:"How would you picture a person pulled in two directions: what would his body and voice do?",
+f:"What is Eric feeling in his own home, and how does the direction position us to watch him?",
+a:"Why might Priestley mark Eric out as uneasy so early?",
+l:"Which later scenes show Eric swinging between those two halves?"},
+lens:{
+m:"Literally Eric is awkward, sometimes timid and sometimes pushy. The balanced “half … half” is antithesis, and it suggests a divided young man who cannot settle into the role his family expects.",
+i:"We picture a figure who fidgets or hovers, never quite fitting the chair or the conversation: a conceptual image of a person split down the middle.",
+f:"Eric’s feeling is strain, and the tone is wary. The audience is positioned to watch him more closely than the comfortable others.",
+a:"Priestley presents Eric as unsettled in a family that looks settled, and this may encourage us to suspect, but not yet assume, that something is wrong.",
+l:"His challenge to his father about wages in Act 1 and his accusations in Act 3 show the “assertive” half breaking through. In 1912 a son was expected to join the family firm and follow his father’s lead, which made rebellion difficult."}},
 
 {id:"q08",text:"for lower costs and higher prices",who:"birling",act:1,moment:"Birling’s toast to the engagement",sd:false,src:"check",themes:["C","H"],
 ex:{
@@ -117,7 +201,19 @@ rv:[
 {label:"One reading: satire of capitalism",text:"The language of profit invading a family moment is Priestley’s joke at the expense of an ethic that prices everything."},
 {label:"Another reading: ordinary ambition",text:"Business families did link through marriage, and Birling is not unusual. The play criticises the failure to think beyond this, not the wish to prosper."}],
 w:{word:"costs",note:"A cost is paid by someone. The word hides the person on the other end of the payment, which in this play is the worker."},
-st:"Is there anything wrong with hoping a marriage helps a business? Where does Priestley place the line?"}},
+st:"Is there anything wrong with hoping a marriage helps a business? Where does Priestley place the line?"},
+ask:{
+m:"What does Birling literally hope the marriage will bring, and who is missing from his sentence?",
+i:"What picture does a toast about “costs” and “prices” paint, compared with a toast about love?",
+f:"What does Birling’s tone tell us about how he sees the engagement, and how does the mismatch position us?",
+a:"Why might Priestley put the language of business into a toast?",
+l:"Where else does Birling reduce people to money, and how does this prepare for Eva?"},
+lens:{
+m:"Literally Birling hopes the two firms, joined by marriage, will spend less and charge more. The antithesis of “lower” and “higher” sounds like a slogan, and the workers who bear the costs do not appear in it.",
+i:"The image is a ledger at a wedding: the language of the counting-house where a celebration should be. It turns the engagement into a merger.",
+f:"Birling feels pleased and self-satisfied, and the tone is brisk and commercial. The audience is positioned to see love pushed aside by profit, which puts an uneasy note under the celebration.",
+a:"Priestley exposes a man who cannot toast without trading, and this may encourage us to see his later treatment of Eva as consistent rather than exceptional.",
+l:"It links to “my duty to keep labour costs down”, where the same mind sacks Eva Smith. In 1912 business families joined through marriage; by 1945 attitudes to profit above people were shifting."}},
 
 {id:"q09",text:"when you never came near me",who:"sheila",act:1,moment:"Sheila teases Gerald about last summer",sd:false,src:"check",themes:["W","H"],
 ex:{
@@ -132,7 +228,19 @@ rv:[
 {label:"One reading: flirtatious teasing",text:"It is light, domestic banter, a young woman showing her fiancé she has noticed. Its sting only appears afterwards."},
 {label:"Another reading: real suspicion",text:"Sheila may already sense that something is wrong. The play suggests she is sharper than her parents’ picture of a protected daughter."}],
 w:{word:"never",note:"“Never” is absolute. Sheila does not say ‘rarely’, so the absence was complete, and the word makes his explanation hard to hold."},
-st:"What does it tell us about Gerald that he lets this question pass in Act 1?"}},
+st:"A play cannot show a character thinking. How does Priestley use a silence or a deflection here to plant a clue that only pays off at the end of Act 1?"},
+ask:{
+m:"What does Sheila literally complain about, and what does “never” tell us about how long it lasted?",
+i:"What do you picture when someone “never came near” a person?",
+f:"Is Sheila’s tone playful, hurt or both, and what does the family’s laughter hide?",
+a:"Why might Priestley plant a light, teasing line before the Inspector arrives?",
+l:"Which later revelation turns this teasing into foreshadowing?"},
+lens:{
+m:"Literally Sheila says Gerald stayed away last summer. “Never” is absolute, so the absence was complete, and “came near” turns it into a distance she noticed and minded.",
+i:"There is little imagery here, only a sense of space between two people: the image of a gap she felt.",
+f:"Sheila’s tone is teasing with a hint of hurt, and the others laugh. A second viewing hears the sting, because the audience is positioned to know more than the speakers on stage.",
+a:"Priestley plants a small clue as banter, and this may encourage us to reread the line once Gerald’s secret is out.",
+l:"The missing summer turns out to be the months with Daisy Renton, so a light remark becomes foreshadowing. It also shows Sheila noticing what her family would rather ignore, the habit that grows into her questioning in Act 2."}},
 
 {id:"q10",text:"Just a knighthood, of course.",who:"birling",act:1,moment:"Birling mentions honours to Gerald",sd:false,src:"check",themes:["C","H"],
 ex:{
@@ -147,7 +255,19 @@ rv:[
 {label:"One reading: comic vanity",text:"The line is a joke at his expense. Everyone in the audience can see the effort behind the casual tone."},
 {label:"Another reading: social insecurity",text:"The pretence suggests a man who still feels he must prove he belongs. His arrogance may come from fear of not being good enough."}],
 w:{word:"Just",note:"“Just” is a minimiser that does the opposite of minimising: by insisting something is small, he draws attention to how much he wants it."},
-st:"Priestley himself turned down a knighthood. Does that tell us anything about how he wants us to see this line?"}},
+st:"Priestley himself turned down a knighthood. Does that tell us anything about how he wants us to see this line?"},
+ask:{
+m:"What are “Just” and “of course” trying to do to the size of a knighthood?",
+i:"What picture of Birling does the false casualness paint: how does he stand or speak?",
+f:"What does Birling really feel about the honour, and what do we make of the gap between tone and feeling?",
+a:"What does Priestley expose about Birling by letting him play down what he wants most?",
+l:"When does Birling’s anxiety about the honour come back, and what does it show he values?"},
+lens:{
+m:"Literally Birling mentions that he may be knighted and pretends it is a small matter. “Just” and “of course” try to shrink it, but the sentence exists to bring the honour up, so the modesty advertises itself.",
+i:"We picture a man deliberately lightening his tone, a shrug that is too practised: an image of modesty as performance.",
+f:"Birling feels pride with some insecurity under it, and the tone is falsely casual. The audience is positioned to see through it and smile.",
+a:"Priestley exposes a man who craves status and hides it badly, and this may encourage us to doubt his judgement on larger matters.",
+l:"His fear that scandal will cost the honour returns when Eric asks, “What does it matter now whether they give you a knighthood or not?” In 1912 honours rewarded wealth and public standing; by 1945 service to others looked more admirable than a title."}},
 
 {id:"q11",text:"unsinkable, absolutely unsinkable",who:"birling",act:1,moment:"Birling on the Titanic, in his after-dinner speech",sd:false,src:"notes",themes:["C","H"],
 ex:{
@@ -162,7 +282,19 @@ rv:[
 {label:"One reading: his whole philosophy falls",text:"If he is wrong about the ship, he is wrong about the war and about society. The Titanic is a trial run for a verdict on his attitudes."},
 {label:"Another reading: only a mistake",text:"Being wrong about a ship does not prove a moral idea false. The play makes Birling’s overconfidence the real target, not his every opinion."}],
 w:{word:"absolutely",note:"The word “absolutely” leaves no room for doubt. The play punishes exactly that: a man who has stopped allowing for what he does not know."},
-st:"Does a character’s factual mistake weaken his moral argument? Where should the line be drawn?"}},
+st:"Does a character’s factual mistake weaken his moral argument? Where should the line be drawn?"},
+ask:{
+m:"What does “unsinkable” literally claim, and what is Birling really boasting about?",
+i:"What picture of the ship and of progress does the line create, and what does the audience picture instead?",
+f:"How sure of himself does Birling sound, and how does the audience’s knowledge position us?",
+a:"What does Priestley expose by giving Birling this boast?",
+l:"How does one wrong prediction affect the way we hear Birling on responsibility?"},
+lens:{
+m:"Literally Birling says the Titanic cannot sink. The word “absolutely” piles an intensifier on an adjective that was already total, which is hyperbole by repetition, and the audience knows the ship sank in April 1912.",
+i:"We picture a great gleaming liner, a symbol of confidence in machines and progress; with hindsight the image is of a ship going down.",
+f:"Birling feels triumphant and certain, and the tone is a salesman’s assertion. The audience is positioned above him by what it knows, which makes the confidence darkly comic.",
+a:"Priestley exposes the folly of a man who has stopped allowing for what he does not know, and this may encourage us to distrust him on far more important questions.",
+l:"The same overconfidence runs through “Fiddlesticks!” about war and his refusal of responsibility, so one wrong prediction undermines his whole creed. Written in 1945 about an evening in 1912, the play lets an audience that had lived through two wars hear the boast with full irony."}},
 
 {id:"q12",text:"Fiddlesticks!",who:"birling",act:1,moment:"Birling dismisses talk of war",sd:false,src:"check",themes:["C","H"],
 ex:{
@@ -177,7 +309,19 @@ rv:[
 {label:"One reading: stupidity exposed",text:"The word is meant to sound foolish. Priestley wants us to laugh at a man who refuses to listen."},
 {label:"Another reading: ordinary optimism",text:"Many people in 1912 did think war unlikely. The point is that confident voices like Birling’s were not rare, which makes his error a warning about the habit, not the person."}],
 w:{word:"fiddlesticks",note:"A word for nonsense. Its silliness does the work: a serious fear is shrunk to a child’s word."},
-st:"If many people in 1912 believed in peace, is Birling’s mistake really his fault?"}},
+st:"If many people in 1912 believed in peace, is Birling’s mistake really his fault?"},
+ask:{
+m:"What sort of word is “Fiddlesticks!”, and what is Birling dismissing with it?",
+i:"What does a childish word do to the picture of a European war?",
+f:"What does the exclamation tell us about Birling’s mood, and how does the audience’s knowledge position us?",
+a:"Why might Priestley answer the threat of a catastrophe with a nonsense word?",
+l:"How does this link to the wars the 1945 audience had lived through?"},
+lens:{
+m:"Literally “Fiddlesticks!” means nonsense, so Birling waves away the chance of war with a word for trivia. The exclamation mark gives it a snap, like a man closing a topic.",
+i:"There is little imagery in the word itself, only something small and silly set against a catastrophe the audience can picture, trenches and bombs.",
+f:"Birling’s tone is brisk, impatient and dismissive. The audience is positioned to know better, so the triviality of the word sits painfully against the scale of what it dismisses.",
+a:"Priestley exposes how confidence can shut out warnings, and this may encourage us to see Birling’s later dismissal of the Inspector as part of a habit.",
+l:"Together with “unsinkable, absolutely unsinkable”, it makes him a man who is wrong twice before the doorbell. In 1912 many people did think war unlikely, so the habit is a warning and not only a joke; in 1945 the audience had lived through the second war."}},
 
 {id:"q13",text:"a man has to mind his own business and look after himself and his own",who:"birling",act:1,moment:"Birling’s advice to Gerald and Eric, just before the doorbell",sd:false,src:"notes",themes:["R","C"],
 ex:{
@@ -192,7 +336,19 @@ rv:[
 {label:"One reading: individualism condemned",text:"Priestley sets the creed of self-interest against the reality of interdependence, and the play proves the creed false."},
 {label:"Another reading: a partial truth",text:"People do have duties to their own families. The play objects to the claim that those duties are the only ones, not to the claim that they exist."}],
 w:{word:"own",note:"The word “own” appears three times. Each time it draws the circle tighter, from business to self to family, and leaves everyone else outside."},
-st:"Is looking after your own family a fault? How does the play separate that from selfishness?"}},
+st:"Is looking after your own family a fault? How does the play separate that from selfishness?"},
+ask:{
+m:"What does the modal “has to” turn Birling’s opinion into, and who is left out of his picture?",
+i:"What shape do the repeated “own” words draw round a man?",
+f:"How confident and comfortable does Birling sound, and what does the doorbell do to that mood?",
+a:"Why might Priestley end Birling’s speech with an interruption rather than an answer?",
+l:"Which later speech answers this one almost word for word?"},
+lens:{
+m:"Literally Birling says each man should look after himself and his family and nobody else. The phrase “has to” presents selfishness as duty, and the repeated “own” builds a closed circle.",
+i:"The image is a circle or a fence round one man and his property, with everyone else outside: a conceptual picture of a life without neighbours.",
+f:"Birling sounds comfortable, lecturing and sure he is right. The audience is positioned to hear the smugness, and the doorbell, which cuts across it, makes the confidence suddenly fragile.",
+a:"Priestley sets up the creed that the rest of the play will test, and this may encourage us to hear the Inspector’s arrival as an answer in action.",
+l:"The Inspector’s “We are members of one body” replies directly, and the Birlings’ treatment of Eva shows the creed at work. In 1912 self-reliance was a strong business belief; after the Beveridge Report and wartime shared effort, in 1945 it sounded old."}},
 
 {id:"q14",text:"community and all that nonsense",who:"birling",act:1,moment:"Birling mocks the idea that people are connected",sd:false,src:"check",themes:["R","C"],
 ex:{
@@ -207,7 +363,19 @@ rv:[
 {label:"One reading: a direct target",text:"The sentence is written to be answered. Every audience member knows Priestley will make the Inspector prove him wrong."},
 {label:"Another reading: a realistic voice",text:"The view that people should mostly look after themselves was widely held. Priestley gives it its strongest voice so that the answer has something to beat."}],
 w:{word:"nonsense",note:"Calling an idea nonsense avoids arguing with it. Birling prefers contempt to evidence."},
-st:"Why might Priestley let Birling speak first, rather than the Inspector?"}},
+st:"Why might Priestley let Birling speak first, rather than the Inspector?"},
+ask:{
+m:"What is Birling dismissing as “community”, and what does “all that nonsense” do to the idea?",
+i:"What picture of people living together is Birling mocking, and what does his bees-in-a-hive joke do to it?",
+f:"What does the tone of the phrase tell us about Birling, and how does it position us towards the idea he mocks?",
+a:"Why might Priestley give Birling’s contempt a strong voice before the Inspector answers?",
+l:"Which later speech turns this mockery into a statement of the play’s argument?"},
+lens:{
+m:"Literally Birling dismisses the idea that people should care for each other as a community. The word “nonsense” avoids arguing: it declares the idea silly instead of answering it, and “all that” sweeps every version of it away at once.",
+i:"Birling’s own picture is of people as bees in a hive, a comic image meant to make interdependence look absurd.",
+f:"The tone is contempt, and it positions the audience to wait for an answer. The mood is of a confident man at ease, unaware that he is about to be contradicted.",
+a:"Priestley gives the opposing view a full voice so the reply has something to beat, and this may encourage us to see Birling’s contempt as the target.",
+l:"The Inspector replies with “We are members of one body”, turning the hive joke into a serious claim. In 1912 socialism and trade unions were growing, so Birling answers a real argument of his time, and Priestley’s own politics favoured community."}},
 
 {id:"q15",text:"We hear the sharp ring of a front door bell.",who:"sd",act:1,moment:"Stage direction: the doorbell interrupts Birling",sd:true,src:"check",themes:["R","C"],
 ex:{
@@ -222,22 +390,46 @@ rv:[
 {label:"One reading: a moral interruption",text:"The doorbell is the sound of conscience arriving, and its timing makes the point more neatly than any speech."},
 {label:"Another reading: theatrical craft",text:"It is also simply good thriller technique: a sharp sound after a long speech is a classic way to wake an audience."}],
 w:{word:"sharp",note:"The word “sharp” suggests a blade, a sudden cut. The word describes the sound and the way it cuts into the family’s world."},
-st:"Why use a sound, not a person, to mark the start of the Inspector’s intrusion?"}},
+st:"Why use a sound, not a person, to mark the start of the Inspector’s intrusion?"},
+ask:{
+m:"What does “We hear” do to the audience’s position, and what does “sharp” tell the sound designer?",
+i:"This is a sound, not a picture: what does a sharp ring sound like in the pause after a long speech?",
+f:"How does the sound change the mood in the room, and what does being told “We hear” ask of us?",
+a:"Why might Priestley answer Birling with a sound rather than a character?",
+l:"How does the ring connect to the end of the play?"},
+lens:{
+m:"Literally a doorbell rings loudly. “We hear” places the audience in the room with the family, and “sharp” is an instruction to make the sound cut.",
+i:"The image is of sound: a sudden blade that slices through the speech, with the ring marking a boundary being crossed.",
+f:"The mood snaps from complacent to tense, and the audience is positioned to share the interruption with the family. Birling’s confidence is cut off mid-flow.",
+a:"Priestley lets the stage answer Birling before any character does, and this may encourage us to see the outside world as something no man can ignore.",
+l:"The play ends with a telephone call and the news that an inspector is coming, so the ring and the call frame the evening. In 1912 a ring meant a maid and a visitor to be judged; in 1945 a knock at the door could also mean news."}},
 
 {id:"q16",text:"Please, sir, an inspector’s called.",who:"edna",act:1,moment:"Edna announces the Inspector",sd:false,src:"check",themes:["C","H"],
 ex:{
 says:"The maid tells Mr Birling that an inspector has arrived.",
 method:["register","title-pun","entrance"],
-how:"Edna’s polite register, “Please, sir”, shows the household’s hierarchy in four words: she addresses her employer with deference and keeps her own opinion out of her voice. The sentence is short and plain, and it carries the play’s title in its verb, “called”: the name An Inspector Calls is also a statement of arrival and a summons. Priestley gives the first news of the moral reckoning to the person with least power in the room.",
+how:"Edna’s polite register, “Please, sir”, shows the household’s hierarchy in two words: she addresses her employer with deference and keeps her own opinion out of her voice. The sentence is short and plain, and it carries the play’s title in its verb, “called”: the name An Inspector Calls is also a statement of arrival and a summons. Priestley gives the first news of the moral reckoning to the person with least power in the room.",
 context:"1912: domestic service was one of the largest forms of employment for working-class women, and servants spoke to employers in set polite forms. 1945: many women had since left service for war work and did not return, so the old hierarchy was changing.",
 arg:"The play’s moral reckoning is announced by a servant the family barely notices, which hints at who really keeps its world running.",
 earlier:["q15"],later:["q18","q19"],
 into:"Priestley gives the announcement “Please, sir, an inspector’s called” to Edna, so the family’s reckoning is carried to them by the person they overlook.",
 rv:[
 {label:"One reading: a silent witness",text:"Edna’s brief polite line reminds us that the household depends on workers whose opinions are never asked."},
-{label:"Another reading: only a plot function",text:"She may simply be a convenient messenger. Your notes warn that her silence is not proof of her attitude, so we should not invent one."}],
+{label:"Another reading: only a plot function",text:"She may simply be a convenient messenger. Her silence is not proof of her attitude, so do not invent one."}],
 w:{word:"called",note:"The word “called” is both a polite verb for visiting and the title word. The play’s name is hidden in a servant’s sentence."},
-st:"Is it fair to read meaning into a character who barely speaks? How far can an audience go?"}},
+st:"Is it fair to read meaning into a character who barely speaks? How far can an audience go?"},
+ask:{
+m:"What does “Please, sir” tell us about Edna’s position, and what other meaning does “called” carry?",
+i:"Picture Edna at the door: how does she stand and speak to her employer?",
+f:"What tone does Edna use, and how does it position us towards the news she brings?",
+a:"Why might Priestley give the news of the reckoning to the person with least power in the room?",
+l:"How does the verb link to the play’s title?"},
+lens:{
+m:"Literally the maid tells Mr Birling that a police inspector has arrived. “Please, sir” shows deference, and “called” means visited but also echoes the title, so the sentence carries a summons.",
+i:"There is little imagery; the picture is of a servant at the edge of the room announcing something she does not comment on.",
+f:"Edna’s tone is correct and neutral, which keeps the audience’s attention on the news and on the hierarchy of the house that nobody remarks.",
+a:"Priestley presents the moral reckoning as arriving through someone the family overlooks, and this may encourage us to notice who keeps their world running.",
+l:"The verb “called” gives the title its sense of arrival and summons. In 1912 domestic service employed vast numbers of working-class women; by 1945 many had left it for war work."}},
 
 {id:"q17",text:"brighter and harder",who:"sd",act:1,moment:"Stage direction: the lighting when the Inspector arrives",sd:true,src:"notes",themes:["R","H"],
 ex:{
@@ -252,7 +444,19 @@ rv:[
 {label:"One reading: light as truth",text:"The harder light strips away comfort and shows the family honestly. It is the visual form of the Inspector’s method."},
 {label:"Another reading: light as pressure",text:"Harsh light can also be a tool of coercion, like an interrogation lamp. The Inspector’s method may be as controlling as it is revealing."}],
 w:{word:"harder",note:"Light is not normally hard. The word turns illumination into something with a surface, so the audience feels it as pressure rather than brightness."},
-st:"Is the Inspector revealing truth or applying pressure? Can he be both?"}},
+st:"Is the Inspector revealing truth or applying pressure? Can he be both?"},
+ask:{
+m:"What do “brighter” and “harder” literally change about the room, and what is odd about “harder” as a word for light?",
+i:"What does light with an edge look like on a face?",
+f:"What mood does the change create, and how are we positioned in relation to the Inspector?",
+a:"Why might Priestley make the Inspector’s arrival a change of light as well as a person?",
+l:"Which earlier lighting phrase does this answer, and what does the pair say about the Birlings’ world?"},
+lens:{
+m:"Literally the stage light becomes more intense and less flattering. The word “harder” is an unusual word for light, since it gives light a surface and an edge, and the comparatives set it against the earlier softness.",
+i:"We picture a lamp trained on a face in an interrogation, glare with no mercy. Light becomes pressure rather than warmth.",
+f:"The mood tightens, and the audience is positioned to sense exposure before a word is spoken. The family may feel watched.",
+a:"Priestley makes exposure physical, and this may encourage us to see the Inspector as someone who removes the comfortable glow.",
+l:"It answers “pink and intimate”, so the play moves from a flattering light to an exposing one. In 1912 private affairs were meant to stay private; in 1945 an audience that had seen hidden injustices laid bare might feel the harder light was overdue."}},
 
 {id:"q18",text:"an impression of massiveness, solidity and purposefulness",who:"inspector",act:1,moment:"Stage direction introducing the Inspector",sd:true,src:"notes",themes:["R","C"],
 ex:{
@@ -267,7 +471,19 @@ rv:[
 {label:"One reading: a moral mouthpiece",text:"His solidity makes him a figure of conscience: he is built to carry Priestley’s message without the ordinary faults of a character."},
 {label:"Another reading: an unsettling figure",text:"Because he is described as an impression, he may be less real than he seems. The phrasing leaves room for a visitor who is not what he says."}],
 w:{word:"impression",note:"An impression is an effect on the viewer. The Inspector’s weight is created in the eyes of the family, which hints that his authority is partly in their minds."},
-st:"Does it matter whether the Inspector is ‘real’ if he has this effect?"}},
+st:"Does it matter whether the Inspector is ‘real’ if he has this effect?"},
+ask:{
+m:"Why does Priestley say “an impression” of weight, rather than that the Inspector is heavy?",
+i:"What do you picture when you imagine someone who gives “an impression of massiveness, solidity and purposefulness”?",
+f:"What do these three qualities do to the family in his presence, and how do they position us?",
+a:"What kind of authority is Priestley building for the Inspector, compared with Birling’s?",
+l:"How does this authority by presence shape the way he works through the rest of the play?"},
+lens:{
+m:"Literally the Inspector seems large, solid and determined, though he need not be physically huge. The key word is “impression”: it describes an effect on others, not a fact about his body, and the three abstract nouns grow longer as they go.",
+i:"We picture a figure who fills space without size, an immovable object. The weight is conceptual: moral presence rather than bulk.",
+f:"The tone is respectful and slightly awed, and the audience is positioned to expect him to command the room. The family will feel unsettled by a visitor they cannot place.",
+a:"Priestley presents the Inspector’s authority as presence rather than rank, and this may encourage us to contrast it with Birling’s “portentous” weight, which looks heavy but is not.",
+l:"His slow, patient method in the rest of the play depends on this presence, and “impression” leaves open a visitor who is more than he seems. In 1912 a wealthy man expected to manage a police visitor socially, so authority without rank cuts across class."}},
 
 {id:"q19",text:"a disconcerting habit of looking hard at the person he addresses before actually speaking",who:"inspector",act:1,moment:"Stage direction describing how the Inspector speaks",sd:true,src:"check",themes:["R","H"],
 ex:{
@@ -282,7 +498,19 @@ rv:[
 {label:"One reading: examiner’s gaze",text:"He holds each person in the light of attention, which makes concealment difficult and shows how seriously he takes each answer."},
 {label:"Another reading: intimidation",text:"A stare before speaking can be a bullying tactic. The play lets us feel both the justice of his gaze and its discomfort."}],
 w:{word:"disconcerting",note:"The word “disconcerting” means upsetting someone’s composure. The stage direction describes the effect on the family, so the Inspector’s method is measured by how people feel."},
-st:"How do you show power on stage without raising your voice?"}},
+st:"How do you show power on stage without raising your voice?"},
+ask:{
+m:"What does “disconcerting” tell us about the effect of his look, and why does the look come “before actually speaking”?",
+i:"Picture the pause: what does the Inspector’s gaze look like, and what is the silence like?",
+f:"How do the people he looks at feel in the silence, and how are we positioned to watch them?",
+a:"What does Priestley show about power by making it silent?",
+l:"How does this silent method connect to the way people confess one by one?"},
+lens:{
+m:"Literally the Inspector stares at a person before he speaks to them. The word “disconcerting” means it unsettles composure, so the stage direction describes the effect on others.",
+i:"We picture an unblinking gaze held a beat too long, a silence that fills the room.",
+f:"The character feeling is discomfort in those looked at; the mood is tense, and the audience is positioned to read people’s reactions in the pause.",
+a:"Priestley presents attention as a form of power, and this may encourage us to see how the Inspector gets confessions without raising his voice.",
+l:"The same patient attention runs through each questioning, so his method rests on silence and not on rank or volume. In 1912 a host controlled the conversation in his own dining-room, and the Inspector reverses that."}},
 
 {id:"q20",text:"Burnt her inside out, of course.",who:"inspector",act:1,moment:"The Inspector describes Eva’s death",sd:false,src:"check",themes:["R","C"],
 ex:{
@@ -297,7 +525,19 @@ rv:[
 {label:"One reading: honest shock",text:"The bluntness is a moral choice. The Inspector will not let the family hear a polite version."},
 {label:"Another reading: manipulation",text:"Graphic detail is also a way of controlling the room. He chooses the facts that will most disturb them, which raises the question of his method."}],
 w:{word:"inside",note:"The word “inside” reverses the family’s world, where what matters is kept private. Here the hidden damage is the truth they must face."},
-st:"Why might Priestley choose such a plain, physical description rather than a delicate one?"}},
+st:"A 1945 audience had seen bodies and ruins. Why might Priestley choose a plain, physical description for this man rather than a delicate one?"},
+ask:{
+m:"What does “Burnt her inside out” literally describe, and what does “of course” do to the horror?",
+i:"How graphic is the picture, and why might Priestley not soften it?",
+f:"How does the matter-of-fact tone position the family and the audience?",
+a:"What is Priestley exposing by refusing a polite euphemism at a dinner table?",
+l:"How does this physical detail stop Eva becoming an abstraction later?"},
+lens:{
+m:"Literally the Inspector says the disinfectant destroyed her from within. “Burnt” is violent and plain, and “of course” makes it sound routine, which is worse.",
+i:"We picture a body damaged from the inside, a physical image the audience cannot easily look away from. The phrase “inside out” also reverses the family’s habit of keeping what is inside hidden.",
+f:"The tone is flat and unflinching. The audience is positioned to be shocked by the contrast between the horror and the glasses on the table, and the family may feel the party turn.",
+a:"Priestley refuses euphemism, and this may encourage us to treat Eva as a real person with a real death rather than an idea.",
+l:"The specific detail makes the later “millions and millions and millions” possible, since one body must be real before it can stand for many. In 1912 there was no welfare system to catch a woman in crisis; a 1945 audience knew bodily suffering on a vast scale."}},
 
 {id:"q21",text:"One person and one line of inquiry at a time. Otherwise, there’s a muddle.",who:"inspector",act:1,moment:"The Inspector explains how he will work",sd:false,src:"check",themes:["R"],
 ex:{
@@ -312,13 +552,25 @@ rv:[
 {label:"One reading: orderly justice",text:"A sensible rule of inquiry that gives each person a fair hearing and stops the evening turning into noise."},
 {label:"Another reading: divide and rule",text:"Questioning people one by one is also how you stop them supporting each other. His order is a tactic and the play lets us notice it."}],
 w:{word:"muddle",note:"A small, domestic word. It makes a moral process sound like sorting out a drawer, and it lowers the family’s guard."},
-st:"Does the Inspector treat the family fairly? Where might he go too far?"}},
+st:"Does the Inspector treat the family fairly? Where might he go too far?"},
+ask:{
+m:"What does “muddle” mean here, and what is the Inspector really arranging?",
+i:"What does “muddle” make an interrogation sound like?",
+f:"How does the calm, homely tone position the family, and what does it protect?",
+a:"How does this sentence let Priestley control the structure of the play?",
+l:"How does questioning one at a time lead to the pattern of confessions?"},
+lens:{
+m:"Literally the Inspector says he will question people separately and in order. The word “muddle” is a homely word that makes an interrogation sound like tidying, and the plain declaratives leave no room to argue.",
+i:"The image is of a drawer or a desk being sorted: domestic and harmless, which lowers the family’s guard.",
+f:"The tone is calm and reasonable, and the audience is positioned to notice how smoothly the family accepts his control. The mood is courtesy with an edge.",
+a:"Priestley presents method as authority, and this may encourage us to see that separating the family stops them defending one another.",
+l:"The play’s sequence of confessions follows from this rule, so structure becomes argument. In 1912 a family would expect to close ranks against an outsider, and the Inspector prevents it."}},
 
 {id:"q22",text:"my duty to keep labour costs down",who:"birling",act:1,moment:"Birling explains why he sacked Eva Smith",sd:false,src:"check",themes:["C","R"],
 ex:{
 says:"Birling claims that refusing to pay higher wages was his duty as an employer.",
 method:["semantic-field","abstract-noun","diction"],
-how:"“Duty” is a moral word, borrowed for a financial purpose. By calling cost-cutting a duty, Birling makes selfishness sound like virtue. “Labour costs” turns people into an item in a ledger: nobody in that phrase has a name, a hunger or a family. The semantic field of business (“costs”, “labour”) tells us what he counts as real. Eva’s strike for a higher wage was a request for 25 shillings a week instead of 22s 6d (the figures in your notes), a small sum which his phrase turns into a threat.",
+how:"“Duty” is a moral word, borrowed for a financial purpose. By calling cost-cutting a duty, Birling makes selfishness sound like virtue. “Labour costs” turns people into an item in a ledger: nobody in that phrase has a name, a hunger or a family. The semantic field of business (“costs”, “labour”) tells us what he counts as real. Eva’s strike for a higher wage was a request for 25 shillings a week instead of 22s 6d (the figures in the play), a small sum which his phrase turns into a threat.",
 context:"1910: workers could organise and strike, but employers held most of the power over jobs and references. A sacked striker could find it hard to be hired anywhere. 1945: Britain was moving towards stronger rights and a welfare state, so this logic could be heard as outdated.",
 arg:"Birling’s ethic reduces people to costs, so Eva’s dismissal is a decision about money to him and a decision about survival to her.",
 earlier:["q08","q13"],later:["q23","q24","q26"],
@@ -327,7 +579,19 @@ rv:[
 {label:"One reading: a capitalist’s blind spot",text:"The phrase shows how a system teaches employers to see people as expenses. Priestley criticises the thinking as much as the man."},
 {label:"Another reading: a fair business view",text:"Running a firm does mean managing costs. The Inspector’s challenge is that no business argument cancels the moral question."}],
 w:{word:"duty",note:"The word “duty” normally points outward, to other people. Birling uses it for himself and his profit, which turns the word upside down."},
-st:"Is cutting costs ever a moral duty? What would make it one and what would not?"}},
+st:"Is cutting costs ever a moral duty? What would make it one and what would not?"},
+ask:{
+m:"What does “duty” usually mean, and what does Birling use it for?",
+i:"What do “labour costs” turn people into?",
+f:"How does Birling feel about the sacking, and how does his tone position us towards him?",
+a:"What does Priestley expose by letting Birling call cost-cutting a duty?",
+l:"How does this phrase connect to Birling’s toast and to Sheila’s protest?"},
+lens:{
+m:"Literally Birling says it was his responsibility as an employer to keep wages low. The word “duty” is a moral word borrowed for profit, and “labour costs” turns workers into an item in a ledger.",
+i:"The image is a column of figures where people should be: a conceptual picture of workers as numbers.",
+f:"Birling sounds righteous and untroubled, and the tone is a businessman’s briskness. The audience is positioned to see the gap between his self-image and the human cost.",
+a:"Priestley exposes a man who dresses selfishness as virtue, and this may encourage us to question what other ‘duties’ are really about profit.",
+l:"It echoes the toast “for lower costs and higher prices” and is answered by Sheila’s “they’re people”. In 1912 employers held most power over jobs and references, which made Eva’s strike dangerous for her; by 1945 Britain was moving towards stronger rights for workers."}},
 
 {id:"q23",text:"Why shouldn’t they try for higher wages? We try for the highest possible prices.",who:"eric",act:1,moment:"Eric questions his father about the strike",sd:false,src:"check",themes:["C","Y"],
 ex:{
@@ -340,9 +604,21 @@ earlier:["q22"],later:["q45","q47"],
 into:"Eric’s question “Why shouldn’t they try for higher wages? We try for the highest possible prices” exposes a double standard in Birling’s logic, so the younger generation challenges the language of business.",
 rv:[
 {label:"One reading: the young can see clearly",text:"Eric has a fair mind about pay, which suggests he may learn from the Inspector."},
-{label:"Another reading: a poor guide to character",text:"Your notes warn that early sympathy for workers is not evidence that he is innocent. A person can argue for fairness and still do harm in private."}],
+{label:"Another reading: a poor guide to character",text:"Early sympathy for workers is not evidence that he is innocent. A person can argue for fairness and still do harm in private."}],
 w:{word:"We",note:"“We” makes Eric part of the firm he criticises. He is calling his own family inconsistent, which costs him something."},
-st:"Does being right about one thing make a character reliable about everything?"}},
+st:"Does being right about one thing make a character reliable about everything?"},
+ask:{
+m:"Which two things does Eric compare, and which word shows him speaking as part of the firm?",
+i:"What do the two parallel sentences make us picture side by side?",
+f:"What does Eric feel about his father’s logic, and how does the tone position us?",
+a:"Why might Priestley let the son expose the father’s double standard?",
+l:"Does Eric’s fairness here tell us everything about his character later?"},
+lens:{
+m:"Literally Eric asks why workers should not seek more money when the firm itself charges as much as it can. The parallel of “higher wages” and “the highest possible prices” makes the double standard visible, and “We” shows he speaks from inside the firm.",
+i:"There is little imagery; the picture is a pair of scales, the same logic weighed on two sides.",
+f:"Eric sounds impatient and puzzled, and the question is rhetorical. The audience is positioned to agree with his logic and to notice that the younger generation is already questioning.",
+a:"Priestley presents the young challenging the language of business, and this may encourage us to see Eric as capable of learning.",
+l:"It makes Eric sympathetic before his Act 3 confession, which shows that early fairness is no proof of innocence. In 1910–12 wage claims and strikes were public debates; by 1945 Labour had won the election with promises of stronger protection for workers."}},
 
 {id:"q24",text:"they’d soon be asking for the earth",who:"birling",act:1,moment:"Birling on why strikers must be dealt with sharply",sd:false,src:"check",themes:["C"],
 ex:{
@@ -357,7 +633,19 @@ rv:[
 {label:"One reading: panic dressed as sense",text:"The hyperbole reveals fear: Birling is worried about control more than money."},
 {label:"Another reading: standard management thinking",text:"In 1912 many employers spoke like this. The play makes the phrase shocking by placing it next to a girl’s death."}],
 w:{word:"earth",note:"The phrase “the earth” means everything. It turns a small wage demand into a demand for the whole world, which exposes how large Birling’s fear is."},
-st:"Why does Priestley give the Inspector a reply to this phrase (see the next quotation)?"}},
+st:"The Inspector answers this phrase almost at once. What does Priestley gain by letting the audience hear the claim and its rebuttal back to back?"},
+ask:{
+m:"What does the idiom “asking for the earth” mean, and why is it an exaggeration here?",
+i:"What picture does the idiom create of what workers want?",
+f:"What fear lies under Birling’s tone, and how does it position us?",
+a:"What does Priestley show about how powerful people use exaggeration?",
+l:"What reply does the Inspector give, and how does the play use it?"},
+lens:{
+m:"Literally Birling says that if owners give way, workers will demand far too much. The idiom is hyperbole, turning a small wage claim into a demand for the planet, and “they’d” presents a prediction as a certainty.",
+i:"We picture workers grabbing at the whole world, a comic image of greed that Birling uses to hide his own.",
+f:"Birling’s feeling is fear of losing control, and the tone is dismissive. The audience is positioned to notice how large a reaction he has to a small request.",
+a:"Priestley shows exaggeration as a tool of power, and this may encourage us to ask who is really being greedy.",
+l:"The Inspector answers almost at once with “It’s better to ask for the earth than to take it.” In 1910–12 employers feared that one successful strike would spread as unions grew."}},
 
 {id:"q25",text:"It’s better to ask for the earth than to take it.",who:"inspector",act:1,moment:"The Inspector answers Birling",sd:false,src:"check",themes:["C","R"],
 ex:{
@@ -372,7 +660,19 @@ rv:[
 {label:"One reading: moral reversal",text:"The line shows the Inspector’s skill: he lets Birling’s own words convict him."},
 {label:"Another reading: political message",text:"It sounds like Priestley’s voice: a plain statement of a socialist view that taking from workers is the real greed."}],
 w:{word:"take",note:"The word “take” is the active, powerful verb, set against the more passive “ask”. The difference is the difference between those with power and those without."},
-st:"Is the Inspector speaking as a policeman or as Priestley? Does it matter?"}},
+st:"Is the Inspector speaking as a policeman or as Priestley? Does it matter?"},
+ask:{
+m:"Which two verbs does the Inspector set against each other, and who does each belong to?",
+i:"What picture do “ask” and “take” make: a hand held out against a hand that grabs?",
+f:"How does the Inspector’s quiet delivery position us after Birling’s loud one?",
+a:"Why might Priestley let the Inspector use Birling’s own idiom?",
+l:"Where else does the play contrast those who ask with those who take?"},
+lens:{
+m:"Literally the Inspector says it is better to request a lot than to seize it. He reuses Birling’s idiom and turns it round, and the antithesis of “ask” and “take” places workers beside owners.",
+i:"We picture an open hand against a closed fist: one that asks and one that grabs.",
+f:"The tone is calm and cutting, and the audience is positioned to enjoy a first real answer to Birling. Birling may feel annoyed that his own words are being used against him.",
+a:"Priestley reframes who is greedy, and this may encourage us to see the powerful as takers and the powerless as askers.",
+l:"The contrast returns when Eva asked for a small rise and was dismissed, and again in the Inspector’s final speech about shared responsibility. In 1912 workers had few legal protections and could mostly only ask; by 1945 voters had brought in a Labour government."}},
 
 {id:"q26",text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila protests while Birling defends the sacking",sd:false,src:"notes",themes:["C","W","Y"],
 ex:{
@@ -387,7 +687,19 @@ rv:[
 {label:"One reading: instinctive conscience",text:"She speaks from feeling, quickly and without calculation. Her goodness is natural and the Inspector develops it."},
 {label:"Another reading: irony in hindsight",text:"Minutes later we learn she had Eva sacked. Her indignation is true and also incomplete, so the audience sees how easily people condemn what they have not yet recognised in themselves."}],
 w:{word:"people",note:"A plain, common noun against the cold phrase “cheap labour”. It is the simplest word in the line and the most radical."},
-st:"Does Sheila deserve credit for her protest, given what she is about to admit?"}},
+st:"Does Sheila deserve credit for her protest, given what she is about to admit?"},
+ask:{
+m:"What is the difference between “cheap labour” and “people”, and what does the dash do?",
+i:"What does the phrase “cheap labour” make you picture, compared with “people”?",
+f:"What is Sheila feeling as she interrupts, and how does it position us?",
+a:"Why might Priestley give this correction to the daughter?",
+l:"How does Sheila’s protest look different once we know what she did to Eva?"},
+lens:{
+m:"Literally Sheila says the workers are human beings, not goods bought cheaply. The dash is a hinge: before it is her father’s vocabulary, after it is hers, and “people” restores what “cheap labour” removed.",
+i:"The phrase “cheap labour” pictures workers as stock on a shelf; “people” gives them faces. The plural “these girls” makes Eva one of many.",
+f:"Sheila speaks with quick, instinctive indignation, and the audience is positioned to admire her. Interrupting her father is itself a dramatic act.",
+a:"Priestley presents the young as able to challenge the language of capitalism, and this may encourage us to see Sheila as the family’s first learner.",
+l:"Her protest is true and incomplete, since she soon admits she had Eva sacked from Milwards, and it anticipates the Inspector’s “millions and millions and millions of Eva Smiths and John Smiths”. In 1912 a young woman rarely contradicted her father on business."}},
 
 {id:"q27",text:"I can’t accept any responsibility.",who:"birling",act:1,moment:"Birling refuses to share responsibility",sd:false,src:"notes",themes:["R","C"],
 ex:{
@@ -402,7 +714,19 @@ rv:[
 {label:"One reading: a defensive formula",text:"The sentence is a shield. Birling says it because the alternative is to admit he might be wrong."},
 {label:"Another reading: a genuine belief",text:"He may truly believe a man is only responsible for his direct actions. The play shows how a sincere belief can still be morally damaging."}],
 w:{word:"any",note:"The word “any” allows no exceptions. It is the opposite of the Inspector’s later insistence that everyone has some share."},
-st:"What is the difference between being legally responsible and morally responsible?"}},
+st:"What is the difference between being legally responsible and morally responsible?"},
+ask:{
+m:"What is the difference between “can’t” and ‘won’t’, and what does “any” rule out?",
+i:"What does the short, closed sentence feel like, and what does it shut?",
+f:"How does Birling feel here, and how does his tone position us?",
+a:"What is Priestley showing by giving the word “responsibility” to the man who refuses it?",
+l:"What question about responsibility does the rest of the play answer?"},
+lens:{
+m:"Literally Birling says he takes none of the blame. The word “can’t” presents a refusal as an inability, “any” makes it total, and “responsibility” is the play’s keyword in the mouth of the character who denies it.",
+i:"There is little imagery beyond a door being shut: responsibility is treated as a weight he claims he cannot lift.",
+f:"Birling sounds defensive and firm, and the audience is positioned to hear the evasion under the certainty.",
+a:"Priestley exposes self-interest disguised as inability, and this may encourage us to ask what Birling is protecting.",
+l:"The Inspector answers with “Public men, Mr Birling, have responsibilities as well as privileges”, and the play ends on “We are responsible for each other.” In 1912 Birling had broken no law, which is why Priestley asks whether legal innocence is moral innocence."}},
 
 {id:"q28",text:"A chain of events.",who:"inspector",act:1,moment:"The Inspector describes how Eva’s story links the family",sd:false,src:"notes",themes:["R"],
 ex:{
@@ -415,9 +739,21 @@ earlier:["q13","q21"],later:["q54","q55"],
 into:"The Inspector’s phrase “A chain of events” turns separate acts into linked ones, so the play’s structure of one confession after another is Priestley’s argument made visible.",
 rv:[
 {label:"One reading: collective guilt",text:"The metaphor tells us everyone shares the responsibility, because each link was necessary."},
-{label:"Another reading: a convenient story",text:"A chain makes a tidy narrative. Your notes remind us the play gives no proof that these events caused a single death, so the Inspector’s picture is persuasive rather than proved."}],
+{label:"Another reading: a convenient story",text:"A chain makes a tidy narrative. Remember that the play gives no proof that these events caused a single death, so the Inspector’s picture is persuasive rather than proved."}],
 w:{word:"chain",note:"A chain holds things together but also binds. It suggests connection and imprisonment at once."},
-st:"Does a chain of events mean each person is equally guilty?"}},
+st:"Does a chain of events mean each person is equally guilty?"},
+ask:{
+m:"What does a chain suggest about how the acts are connected, and why is the sentence so short?",
+i:"What does a chain hold together, and what else can it do?",
+f:"What tone does the Inspector use, and how does it position the family?",
+a:"How does Priestley use this phrase to explain his own structure?",
+l:"How does the chain connect to Birling’s picture of each man alone?"},
+lens:{
+m:"Literally the Inspector says Eva’s story links the family. A chain is a metaphor for connection, and the verbless minor sentence has the weight of a title.",
+i:"We picture a chain of linked rings, each needing the next. A chain also binds or imprisons, so the image carries both connection and trap.",
+f:"The tone is quiet and settled, and the audience is positioned to see the evening as a pattern, not a series of accidents. The family may feel a net tightening.",
+a:"Priestley presents guilt as shared and sequential, and this may encourage us to see the structure of one confession after another as the argument.",
+l:"The chain answers Birling’s “a man has to mind his own business and look after himself and his own”, and returns in the final “We are members of one body.” In 1945, after wartime interdependence, a chain of consequence was a familiar idea."}},
 
 {id:"q29",text:"a sort of diary",who:"inspector",act:1,moment:"The Inspector refers to Eva’s own written words",sd:false,src:"notes",themes:["R","W"],
 ex:{
@@ -432,7 +768,19 @@ rv:[
 {label:"One reading: a silenced woman",text:"Eva is denied a voice: others speak for her, and the family’s versions compete. Priestley shows what it means to be spoken about rather than heard."},
 {label:"Another reading: unreliable evidence",text:"We never see the diary, so everything depends on trusting the Inspector. That makes it a source of doubt as well as truth."}],
 w:{word:"sort",note:"The phrase “sort of” is a hedge. A fuzzy phrase about the one document that might let Eva speak leaves her voice vague."},
-st:"Why might Priestley refuse to let us see or hear Eva directly?"}},
+st:"Why might Priestley refuse to let us see or hear Eva directly?"},
+ask:{
+m:"What does “a sort of” do to the word “diary”, and what does it hold back?",
+i:"What would you picture the diary to be, and why is it never shown?",
+f:"How does the hedge position us in relation to the Inspector’s evidence?",
+a:"Why might Priestley keep Eva’s own words offstage?",
+l:"Whose voice do we hear for Eva, and what does that say about the play?"},
+lens:{
+m:"Literally the Inspector says Eva left something like a diary. The phrase “a sort of” is a hedge, so the evidence stays vague and we must take his word for it.",
+i:"There is little imagery in the phrase. The image is of an unseen object, a document kept out of sight.",
+f:"The tone is casual and the mood slightly uncertain. The audience is positioned to depend on the Inspector for Eva’s voice, and may feel its absence.",
+a:"Priestley makes Eva absent, and this may encourage us to ask who gets to tell her story.",
+l:"Eva never appears, so everything we know of her comes through those who used her and through the Inspector, and the hedge feeds later doubts about him. In 1912 working women left few written records."}},
 
 {id:"q30",text:"If I could help her now, I would.",who:"sheila",act:1,moment:"Sheila after learning of Eva’s death",sd:false,src:"check",themes:["R","Y"],
 ex:{
@@ -447,7 +795,19 @@ rv:[
 {label:"One reading: sincere compassion",text:"She is moved and means what she says. This is the start of the moral growth the play charts."},
 {label:"Another reading: comfortable sentiment",text:"A promise to help once help is impossible costs nothing, and the Inspector’s harsh answer exposes that."}],
 w:{word:"now",note:"The word “now” is the line’s hinge. It admits the past was different, and suggests she did not act when she could."},
-st:"Is wishing you could help the same as being responsible? What would the Inspector say?"}},
+st:"Is wishing you could help the same as being responsible? What would the Inspector say?"},
+ask:{
+m:"What does the “If … would” structure say about what Sheila can and cannot do, and what does “now” admit?",
+i:"What picture of Sheila does a wish that comes too late create?",
+f:"Is Sheila’s feeling sincere, comfortable, or both?",
+a:"Why might Priestley give Sheila a regret that is real but powerless?",
+l:"How does the Inspector’s reply turn this into a lesson about time?"},
+lens:{
+m:"Literally Sheila says she would help Eva if she could, which she cannot. The conditional expresses an intention that cannot be acted on, and “now” quietly admits that the time to help has passed.",
+i:"There is little imagery; the sense is of a hand reaching out too late.",
+f:"Sheila feels real compassion and distress, and the audience is positioned to sympathise while noticing that the wish costs nothing now.",
+a:"Priestley shows regret as sincere but powerless, and this may encourage us to ask what sympathy is worth after the event.",
+l:"The Inspector answers, “It’s too late. She’s dead.”, so the play begins to turn on timing. In 1912 help depended on individuals, with no welfare system to make it certain."}},
 
 {id:"q31",text:"It’s too late. She’s dead.",who:"inspector",act:1,moment:"The Inspector answers Sheila",sd:false,src:"check",themes:["R"],
 ex:{
@@ -462,13 +822,25 @@ rv:[
 {label:"One reading: moral clarity",text:"He is right to be hard: gentle words would let Sheila off, and she needs to feel the weight."},
 {label:"Another reading: cruelty",text:"The line is also harsh to someone who is already distressed. The play lets us wonder whether his tactics are fair."}],
 w:{word:"late",note:"The word “late” is a time word, and the play is about time. It points ahead to a final call that arrives when the family thinks it is safe."},
-st:"How does this line prepare the audience for the ending of the play?"}},
+st:"Priestley sets this against what happens after the Inspector leaves. How does an early promise become a test the play can fail Sheila on?"},
+ask:{
+m:"What does “too late” mean for Sheila, and why are the sentences so short?",
+i:"What does bare, blunt language leave you looking at?",
+f:"How harsh is the Inspector’s tone, and what does it stop Sheila doing?",
+a:"Why might Priestley make the Inspector refuse comfort?",
+l:"How does “too late” come back in later scenes?"},
+lens:{
+m:"Literally Eva is dead and nothing can now be done for her. The two short sentences, the second only three words, leave no room for comfort, and “too late” is also a warning about timing.",
+i:"There is little imagery, and the starkness is the point: bare facts with nothing to soften them.",
+f:"The tone is blunt and final. The audience is positioned to feel the shock of a refusal to comfort, and Sheila may feel her sympathy punctured.",
+a:"Priestley turns sympathy into a lesson, and this may encourage us to see that responsibility must be taken before consequences are irreversible.",
+l:"It links to the Inspector’s later rebuke, “You’re offering the money at the wrong time, Mr Birling.”, and to the final telephone call, which asks whether time has run out or returned. In 1945, on the edge of reconstruction, ‘too late’ read as a call to act while there was still a chance."}},
 
 {id:"q32",text:"I’ll never, never do it again to anybody.",who:"sheila",act:1,moment:"Sheila after her confession about Milwards",sd:false,src:"notes",themes:["R","Y"],
 ex:{
 says:"Sheila promises, very strongly, that she will never treat another person as she treated Eva.",
 method:["repetition","euphemism","pronoun"],
-how:"The doubled “never, never” sounds like a child’s vow, emphatic and slightly breathless. “Do it” is vague: she cannot yet name the act she is promising to stop, which is a mild euphemism for her cruelty. “To anybody” widens the promise beyond Eva, which is the first sign that she has begun to generalise from her own case, as your notes put it. The line is both a sincere resolve and the language of someone not yet fully used to taking blame.",
+how:"The doubled “never, never” sounds like a child’s vow, emphatic and slightly breathless. “Do it” is vague: she cannot yet name the act she is promising to stop, which is a mild euphemism for her cruelty. “To anybody” widens the promise beyond Eva, which is the first sign that she has begun to generalise from her own case. The line is both a sincere resolve and the language of someone not yet fully used to taking blame.",
 context:"1912: a young woman’s power as a customer could cost a shop assistant her place, because staff depended on a manager’s goodwill. 1945: the audience is invited to see the young as capable of learning, which the post-war generation would need to be.",
 arg:"Sheila begins to change at the first confession, which marks her out from her parents.",
 earlier:["q26","q30"],later:["q37","q56","q57","q59"],
@@ -477,13 +849,25 @@ rv:[
 {label:"One reading: genuine change",text:"Her distress is real and her promise points beyond herself. She is the family’s first learner."},
 {label:"Another reading: immature promise",text:"A vow made in the moment is easy. The play will test whether she keeps it when the pressure to forget returns."}],
 w:{word:"never",note:"Said twice, “never” sounds like an oath. The repetition suggests how much she wants it to be true."},
-st:"What does it take to turn a promise into a change of character?"}},
+st:"What does it take to turn a promise into a change of character?"},
+ask:{
+m:"What is Sheila promising, and what is the “it” that she cannot yet name?",
+i:"What does the doubled “never, never” sound like: a child’s vow, an oath?",
+f:"How genuine does her feeling sound, and how does it position us to judge her?",
+a:"Why might Priestley give Sheila a sincere but untested resolve here?",
+l:"How does the ending test this promise?"},
+lens:{
+m:"Literally Sheila promises never to treat another person as she treated Eva. The phrase “do it” is vague, a mild euphemism for her cruelty, and “to anybody” widens the promise beyond Eva.",
+i:"There is little imagery; the doubled “never” has the sound of a hand raised to take an oath.",
+f:"Sheila is distressed and sincere, and her tone is breathless, almost childlike. The audience is positioned to sympathise and still to wonder whether the vow will hold.",
+a:"Priestley presents the first stage of her change, and this may encourage us to see sincere resolve as the start of change, not its proof.",
+l:"The promise is tested in Act 3 when her parents refuse to learn and she says, “It frightens me the way you talk.” In 1912 a customer’s complaint could cost a shop assistant her job; for a 1945 audience the young generation was the hope for change."}},
 
 {id:"q33",text:"Daisy Renton",who:"inspector",act:1,moment:"The name that ends Act 1",sd:false,src:"notes",themes:["W","H"],
 ex:{
 says:"The name Eva used later, and the word that makes Gerald’s face change.",
 method:["cliffhanger","motif","symbolism"],
-how:"A two-word name ends the act. Priestley withholds the explanation, so the audience has to wait, and the stage action (Gerald’s involuntary reaction, Sheila’s questions) does the work. The name changes: Eva Smith is plain and common; Daisy Renton sounds like a fresh start. One reading is that “Daisy” suggests a small, humble flower and a wish to leave the past behind; another is that she chose a name that she could pass in a different world. We cannot know, and your notes warn against treating any etymology as a key.",
+how:"A two-word name ends the act. Priestley withholds the explanation, so the audience has to wait, and the stage action (Gerald’s involuntary reaction, Sheila’s questions) does the work. The name changes: Eva Smith is plain and common; Daisy Renton sounds like a fresh start. One reading is that “Daisy” suggests a small, humble flower and a wish to leave the past behind; another is that she chose a name that she could pass in a different world. We cannot know, and a meaning hunted out of a name is a guess, not a key.",
 context:"1912: a woman who lost her job and reputation might change her name to find new work, with no records to follow her. 1945: the idea of a person disappearing into anonymity was familiar after evacuation and displacement.",
 arg:"The cliffhanger turns the investigation from public wrongs to private ones, widening the family’s guilt.",
 earlier:["q09","q29"],later:["q34","q35"],
@@ -492,13 +876,25 @@ rv:[
 {label:"One reading: a new life",text:"The new name suggests Eva trying to start again, and shows how a woman could be forced to reinvent herself."},
 {label:"Another reading: more than one woman",text:"The name may be a clue that the Inspector is describing different women. The play never settles it, and its argument works either way."}],
 w:{word:"Daisy",note:"A small, ordinary flower name. Its freshness contrasts with what the audience learns about her life."},
-st:"Does the Inspector’s argument still stand if there were several women?"}},
+st:"Does the Inspector’s argument still stand if there were several women?"},
+ask:{
+m:"What is striking about a second name for the woman we know as Eva Smith, and what does Gerald’s reaction suggest?",
+i:"What does the name “Daisy” make you picture, and does it fit with the plain name we heard before?",
+f:"What is Gerald feeling when he hears it, and how does a name ending an act position us?",
+a:"Why might Priestley end Act 1 on two words?",
+l:"How does the name widen the family’s guilt?"},
+lens:{
+m:"Literally this is another name for the woman at the centre of the inquiry. “Daisy Renton” sounds fresher than the plain Eva Smith, and a meaning hunted from a name is a guess, but it hints at someone starting again.",
+i:"A daisy suggests a small, humble flower, an image of freshness and ordinariness that contrasts with what the audience learns of her life.",
+f:"Gerald’s face changes, and the audience is positioned to share the sudden shift from public wrongs to something private. The mood is suspense.",
+a:"Priestley ends Act 1 with a cliffhanger, and this may encourage us to wait, wanting an explanation.",
+l:"The name moves the inquiry from business to Gerald’s hidden life, and gives a new sting to Sheila’s early remark that he “never came near me”. In 1912 a woman who had lost her job and her reputation might change her name to find work."}},
 
 {id:"q34",text:"intensely grateful",who:"gerald",act:2,moment:"Gerald describes how Daisy reacted to his help",sd:false,src:"notes",themes:["W","C","H"],
 ex:{
 says:"Gerald says Daisy was deeply thankful for the food and rooms he gave her.",
 method:["adverb","perspective","characterisation"],
-how:"The intensifier “intensely” does a lot of work in a small phrase: it tells us how strongly Daisy felt, in Gerald’s opinion. That is the catch. We hear the gratitude from the person who received it, and a man telling the story of his own kindness has reasons to enlarge the thanks. The adjective also places Daisy in a position of debt, so the power in the relationship is built into the word. Your notes ask you to examine gratitude, power and self-presentation together.",
+how:"The intensifier “intensely” does a lot of work in a small phrase: it tells us how strongly Daisy felt, in Gerald’s opinion. That is the catch. We hear the gratitude from the person who received it, and a man telling the story of his own kindness has reasons to enlarge the thanks. The adjective also places Daisy in a position of debt, so the power in the relationship is built into the word. Examine gratitude, power and self-presentation together.",
 context:"1911: a young woman with no job, no savings and no welfare safety net was dependent on whoever offered help, and the offer of rooms came with a man’s expectations. 1945: a society debating the welfare state was discussing whether help should depend on goodwill or be a right.",
 arg:"Gerald’s kindness is real in his telling, but the gratitude it produces shows how unequal the relationship was.",
 earlier:["q06","q09"],later:["q35","q36"],
@@ -507,7 +903,19 @@ rv:[
 {label:"One reading: a generous act",text:"He saved her from hunger and from Meggarty, and the gratitude is a fair response. The play does not deny that he did good."},
 {label:"Another reading: a flattering story",text:"Gerald narrates his own part, so “intensely” may say more about what he wants to believe than what Daisy felt."}],
 w:{word:"intensely",note:"The word “intensely” is a measuring word with nobody to check the measurement. It is Gerald’s estimate of her feeling."},
-st:"Can help and exploitation exist in the same relationship? How does Priestley show both?"}},
+st:"Can help and exploitation exist in the same relationship? How does Priestley show both?"},
+ask:{
+m:"What does “intensely” claim about Daisy’s feeling, and who is the only person measuring it?",
+i:"What picture of Daisy and Gerald does this word create: who is giving, and who is receiving?",
+f:"What does Gerald feel as he tells it, and what does the audience’s position allow it to notice?",
+a:"What does Priestley expose about how Gerald tells his own story?",
+l:"How does this help us weigh Gerald’s kindness against the dependence it created?"},
+lens:{
+m:"Literally Gerald says Daisy was deeply thankful for what he gave her. The word “intensely” is a measure only he can check, so it is his estimate of her feeling, and “grateful” places her in a position of debt.",
+i:"We picture someone small and indebted looking up at a rescuer: a conceptual image of an unequal exchange of help and thanks.",
+f:"Gerald sounds gently self-satisfied, and the audience is positioned to hear the self-presentation under the modest tone.",
+a:"Priestley presents a man whose kindness is real in his telling, and this may encourage us to ask what the word hides about power.",
+l:"It connects to Sheila’s sarcastic “wonderful Fairy Prince” and to the debate about welfare as a right or a favour. In 1911 a woman with no job or savings depended on whoever offered help; in 1945 society was debating whether help should be goodwill or a right."}},
 
 {id:"q35",text:"I didn’t install her there so that I could make love to her.",who:"gerald",act:2,moment:"Gerald defends how he treated Daisy",sd:false,src:"notes",themes:["W","H"],
 ex:{
@@ -522,7 +930,19 @@ rv:[
 {label:"One reading: honest self-defence",text:"He may be telling the truth about his first motive. The play does not make him a plain villain."},
 {label:"Another reading: self-deception",text:"The more he explains, the more he sounds like someone trying to persuade himself, and Sheila does not accept it."}],
 w:{word:"install",note:"You install equipment. The verb treats Daisy as something placed where it is convenient, even when meant kindly."},
-st:"Does Gerald deserve more sympathy than Birling? Which words make you decide?"}},
+st:"Does Gerald deserve more sympathy than Birling? Which words make you decide?"},
+ask:{
+m:"What does the verb “install” usually apply to, and what does “make love” soften?",
+i:"What picture does “install” create of how Gerald treated Daisy?",
+f:"Why does the negative structure sound defensive, and how does it position us?",
+a:"What is Priestley revealing by letting Gerald’s own word choice show how he saw her?",
+l:"How does this line connect to Sheila’s reaction and to Gerald’s later relief?"},
+lens:{
+m:"Literally Gerald denies that he gave Daisy rooms in order to start an affair. The verb “install” usually applies to fittings and equipment, and “make love” is a euphemism for a relationship that depended on money and shelter.",
+i:"We picture Daisy placed in rooms like an object set where it is convenient, even if the placing was kindly meant.",
+f:"Gerald sounds defensive and a little uneasy; the negative “didn’t … so that” shows him arguing against a charge nobody has yet made. The audience is positioned to doubt the neatness of his defence.",
+a:"Priestley lets word choice betray attitude, and this may encourage us to see how power can sit inside kindness.",
+l:"Sheila’s reply, “So you were the wonderful Fairy Prince.”, exposes the story, and Gerald’s later “Everything’s all right now, Sheila.” shows his wish for relief. In 1911–12 respectable men were expected to keep affairs discreet, and the woman paid the social cost."}},
 
 {id:"q36",text:"So you were the wonderful Fairy Prince.",who:"sheila",act:2,moment:"Sheila responds to Gerald’s account",sd:false,src:"check",themes:["W","H"],
 ex:{
@@ -537,7 +957,19 @@ rv:[
 {label:"One reading: moral insight",text:"Her mockery shows she sees through the flattering version and is already questioning the roles women are given."},
 {label:"Another reading: personal hurt",text:"She is also a fiancée who has just learned of an affair. Some of the sarcasm is pain, and the play lets both be true."}],
 w:{word:"wonderful",note:"A big warm word used coldly. The positive adjective is the sarcasm: what sounds like praise is accusation."},
-st:"Is Sheila being fair to Gerald? What does the play want us to think?"}},
+st:"Is Sheila being fair to Gerald? What does the play want us to think?"},
+ask:{
+m:"Which genre does Sheila borrow, and what does she mean by it?",
+i:"What fairy-tale picture of Gerald and Daisy is she mocking?",
+f:"Is her sarcasm anger, pain or sharp insight?",
+a:"Why does Priestley give Sheila sarcasm instead of shouting?",
+l:"How does Sheila’s reading of Gerald’s story lead towards her handling of the ring?"},
+lens:{
+m:"Literally Sheila repeats Gerald’s rescuer story as a fairy tale. Her sarcasm borrows the language of romance as a weapon, and “wonderful” is a warm word used coldly.",
+i:"We picture a prince rescuing a helpless girl, a story shape that flatters the rescuer.",
+f:"Sheila is hurt and clear-sighted at once. The audience is positioned to see her tone as intelligent, not hysterical.",
+a:"Priestley presents Sheila as able to read stories critically, and this may encourage us to see how flattering narratives hide power.",
+l:"Her insight leads towards “You and I aren’t the same people who sat down to dinner here.” and the returned ring. In 1912 stories of gallant men and grateful women shaped how such relationships were understood; in 1945 women who had served in the war were less likely to accept the part of the rescued."}},
 
 {id:"q37",text:"You and I aren’t the same people who sat down to dinner here.",who:"sheila",act:2,moment:"Sheila returns the ring",sd:false,src:"notes",themes:["Y","R"],
 ex:{
@@ -552,7 +984,19 @@ rv:[
 {label:"One reading: moral growth",text:"She has learned something that cannot be unlearned, and her words claim it."},
 {label:"Another reading: personal betrayal",text:"The change may be about Gerald as much as Eva. The play leaves us unsure how much of her shift is conscience and how much is hurt."}],
 w:{word:"same",note:"The word “same” is the pivot. The play’s big idea is that people can be different after an evening, which the parents refuse to believe."},
-st:"What matters more in the play: guilt about Eva, or the shock of what Gerald did?"}},
+st:"What matters more in the play: guilt about Eva, or the shock of what Gerald did?"},
+ask:{
+m:"Who are “the same people” being compared, and when was “dinner”?",
+i:"What picture of the opening dinner is Sheila calling back?",
+f:"What is Sheila feeling, and how does the ring position us as we watch it change hands?",
+a:"Why might Priestley let Sheila claim the change as her own?",
+l:"How does this change contrast with her parents’ wish to return to normal?"},
+lens:{
+m:"Literally Sheila says the evening has changed them both, so they cannot go back. “You and I” pairs them, and “aren’t the same” separates them from their earlier selves.",
+i:"We picture the opening dinner, pink light and champagne, as a vanished scene, and the ring changing hands as a visible mark of the break.",
+f:"Sheila is firm and sorrowful, and the audience is positioned to feel loss as well as moral change.",
+a:"Priestley presents change as irreversible within the evening, and this may encourage us to hear her as the play’s model of learning.",
+l:"It contrasts with the parents’ attempt in Act 3 to treat the evening as erased, and with Sheila’s own “No, not yet. It’s too soon. I must think.” In 1912 an engagement ring was a promise of status as well as love; in 1945 a war had made people unrecognisable to themselves."}},
 
 {id:"q38",text:"And I hate to think how much he knows that we don’t know yet.",who:"sheila",act:2,moment:"Sheila’s warning as Act 2 gets under way",sd:false,src:"check",themes:["R","Y"],
 ex:{
@@ -567,7 +1011,19 @@ rv:[
 {label:"One reading: perceptive young woman",text:"Sheila understands how the investigation works and tries, in vain, to warn the others to be careful."},
 {label:"Another reading: a clue about the Inspector",text:"His knowledge goes beyond the ordinary. The line may point to the uncanny, to the idea he is more than a policeman."}],
 w:{word:"yet",note:"The word “yet” promises more to come. A single small word turns the sentence from a worry into a prediction."},
-st:"What does the Inspector know that the family does not? How might we find out?"}},
+st:"Does the play need us to solve the Inspector’s knowledge, or does it work better unsolved? Argue from the effect on the family, not from theory."},
+ask:{
+m:"What does “yet” promise, and what is Sheila afraid of?",
+i:"What picture of the Inspector’s knowledge do you form: a closed file, a locked drawer?",
+f:"What does “I hate to think” show Sheila feeling, and how does it place us beside her?",
+a:"Why might Priestley let Sheila say aloud what the audience suspects?",
+l:"How does this line prepare for later revelations?"},
+lens:{
+m:"Literally Sheila fears the Inspector knows much more than he has said. The word “yet” turns a worry into a prediction that more will come out.",
+i:"The image is conceptual: a hidden store of knowledge behind his calm.",
+f:"Sheila’s tone is nervous and perceptive; the audience is positioned alongside her as a fellow watcher. The mood is dread.",
+a:"Priestley makes Sheila the audience’s guide, and this may encourage us to trust her reading ahead of her parents’.",
+l:"It prepares for the revelations about Gerald and Sybil, and for the later question of what the Inspector really is. In 1945 secrecy and censorship had made the idea of an authority knowing more than he says familiar."}},
 
 {id:"q39",text:"Public men, Mr Birling, have responsibilities as well as privileges.",who:"inspector",act:2,moment:"The Inspector answers Birling’s protest on his wife’s behalf",sd:false,src:"notes",themes:["R","C"],
 ex:{
@@ -582,7 +1038,19 @@ rv:[
 {label:"One reading: moral authority",text:"The Inspector speaks for the play’s values: power carries responsibility, and the sentence states it plainly."},
 {label:"Another reading: a rebuke that Birling can ignore",text:"The line is clear, but nothing in the play forces Birling to change. The audience carries the message; the character may not."}],
 w:{word:"privileges",note:"A privilege is a private law, a benefit others do not have. Setting it against “responsibilities” reminds Birling that benefits create debts."},
-st:"Does the Inspector have the right to lecture Birling? Why does he get away with it?"}},
+st:"Does the Inspector have the right to lecture Birling? Why does he get away with it?"},
+ask:{
+m:"What do “Public men” and “privileges” refer to in Birling’s life, and what does “responsibilities” add?",
+i:"What does a balanced sentence with two sides look like?",
+f:"How does the formal “Mr Birling” position us, and what might Birling feel?",
+a:"Why might Priestley let the Inspector answer quietly, through grammar?",
+l:"How does this link to Birling’s earlier refusal of responsibility?"},
+lens:{
+m:"Literally the Inspector says that people with public position owe duties as well as enjoying benefits. The antithesis puts “responsibilities” against “privileges”, and “Mr Birling” is a formal rebuke.",
+i:"Imagery is minimal: the picture is a pair of scales, benefits on one side, duties on the other.",
+f:"The tone is controlled and firm, and the audience is positioned to hear a rebuke without raised voices. Birling may feel his pride checked.",
+a:"Priestley rejects status as an excuse and ties it to duty, and this may encourage us to see power as a debt.",
+l:"It answers “I can’t accept any responsibility.” and prepares “We are responsible for each other.” In 1912 a former Lord Mayor expected deference; in 1945, arguments for a fairer society stressed that privilege carries obligation."}},
 
 {id:"q40",text:"Girls of that class –",who:"sybil",act:2,moment:"Sybil dismisses Eva’s appeal to the committee",sd:false,src:"notes",themes:["C","W","H"],
 ex:{
@@ -597,7 +1065,19 @@ rv:[
 {label:"One reading: class prejudice",text:"The phrase is an assumption about people, built into a respectable voice."},
 {label:"Another reading: class beats solidarity between women",text:"As the knowledge organiser asks, a woman who condemns a woman: does class matter more to her than gender? Sybil seems to answer yes."}],
 w:{word:"that",note:"The word “that” points away. It is the smallest word in the line and carries her distance from Eva."},
-st:"What is the difference between a rule and a prejudice? Which is Sybil using?"}},
+st:"What is the difference between a rule and a prejudice? Which is Sybil using?"},
+ask:{
+m:"What does “that class” do to Eva as a person, and what does the dash leave unsaid?",
+i:"What picture is formed when a person becomes a category?",
+f:"What does Sybil feel towards “Girls of that class”, and how does the unfinished sentence position us?",
+a:"Why might Priestley leave the sentence unfinished?",
+l:"How does this phrase link to Sybil’s later claim that she did nothing wrong?"},
+lens:{
+m:"Literally Sybil refers to Eva as one of a type. The word “that” is a distancing word, and the dash leaves the sentence unfinished, as if the rest need not be said.",
+i:"There is no vivid image; the point is a blank, a person reduced to a label.",
+f:"Sybil’s tone is contempt, assuming agreement, and the audience is positioned to hear prejudice passing as common sense.",
+a:"Priestley shows prejudice working through small words, and this may encourage us to listen to how respectable people talk.",
+l:"It prepares for her “I did nothing I’m ashamed of” and fits the coldness of her stage direction. In 1912 charity committees decided who was ‘deserving’; the welfare state would move from charity to rights."}},
 
 {id:"q41",text:"As if a girl of that sort would ever refuse money!",who:"sybil",act:2,moment:"Sybil explains why she did not believe Eva’s refusal of money",sd:false,src:"notes",themes:["C","W","H"],
 ex:{
@@ -612,7 +1092,19 @@ rv:[
 {label:"One reading: ignorance exposed",text:"The audience learns Eva had a stricter conscience than her judge. Priestley shows the poor holding standards the comfortable doubt."},
 {label:"Another reading: a defence of her own side",text:"Sybil may need to believe the worst of Eva to feel justified. The scorn protects her from guilt."}],
 w:{word:"ever",note:"“Ever” leaves no exceptions. It rules out the possibility that a poor woman might have principles, which the play proves false."},
-st:"How does it change Sybil if we know what she does not know?"}},
+st:"How does it change Sybil if we know what she does not know?"},
+ask:{
+m:"What does “As if” tell us about Sybil’s attitude, and what does “ever” rule out?",
+i:"What picture of poor people lies behind her sneer?",
+f:"What drives the exclamation, and what does the audience know that she does not?",
+a:"Why might Priestley let Sybil be wrong in such a confident sentence?",
+l:"How does this link to the revelation that Eva refused money?"},
+lens:{
+m:"Literally Sybil scoffs that a poor girl would turn down money. “As if” is scornful, “a girl of that sort” repeats category thinking, and “ever” makes the claim absolute.",
+i:"The image is of the poor as grasping, a stereotype held up for the audience to reject.",
+f:"Sybil is contemptuous and certain, and the audience is positioned to hear her confidence as a mistake once Eva’s refusal comes out.",
+a:"Priestley exposes prejudice as ignorance, and this may encourage us to doubt judgements made by people who have never listened.",
+l:"Eva’s refusal shows she had a stricter conscience than her judge. In 1912 many wealthy people sorted the poor into the deserving and the undeserving."}},
 
 {id:"q42",text:"I did nothing I’m ashamed of, or that won’t bear investigation.",who:"sybil",act:2,moment:"Sybil defends her committee’s decision",sd:false,src:"check",themes:["H","R"],
 ex:{
@@ -627,7 +1119,19 @@ rv:[
 {label:"One reading: self-deception",text:"She may truly believe she did right, which shows how hard it is to see one’s own prejudice."},
 {label:"Another reading: a deliberate shield",text:"The legal sound of the phrase suggests she is bracing against blame, and has prepared a defence."}],
 w:{word:"bear",note:"The word “bear” means withstand, as a beam bears weight. She trusts her actions to carry scrutiny, and the play shows them cracking."},
-st:"Why is a claim of innocence so risky in a play about investigation?"}},
+st:"Why is a claim of innocence so risky in a play about investigation?"},
+ask:{
+m:"What are the negatives in this sentence doing, and what does “bear investigation” mean?",
+i:"What picture does “bear” give us, as when a beam holds weight?",
+f:"How confident does Sybil sound, and how is the audience positioned against her?",
+a:"Why might Priestley give a claim of innocence to the character about to be undone?",
+l:"How does this link to the trap in Act 2?"},
+lens:{
+m:"Literally Sybil says she has nothing to be ashamed of and nothing to hide. The sentence is built from negatives, and “bear investigation” is formal, even legal, language.",
+i:"The word “bear” carries the image of a beam holding weight: she trusts her actions to carry scrutiny.",
+f:"Sybil sounds composed and above reproach, and the audience is positioned to feel irony, since an investigation is under way.",
+a:"Priestley sets up a claim of innocence the play will test, and this may encourage us to wait for it to fail.",
+l:"The claim leads straight into “Go and look for the father of the child. It’s his responsibility.”, where her own words trap her. In 1912 a spotless name was a respectable woman’s capital."}},
 
 {id:"q43",text:"Go and look for the father of the child. It’s his responsibility.",who:"sybil",act:2,moment:"Sybil demands the unknown father be found",sd:false,src:"notes",themes:["R","W","H"],
 ex:{
@@ -642,7 +1146,19 @@ rv:[
 {label:"One reading: a perfectly built trap",text:"The Inspector’s patience lets her condemn herself. The scene shows how method and structure make a moral point without a lecture."},
 {label:"Another reading: she is not simply a hypocrite",text:"Her principle that a father should be answerable is sound. The play’s point is how readily she exempts her own son once she knows."}],
 w:{word:"responsibility",note:"The play’s keyword, used here as a weapon. She is the one who defines it, and she is the first to fall within it."},
-st:"If the principle is right, why is Sybil wrong?"}},
+st:"If the principle is right, why is Sybil wrong?"},
+ask:{
+m:"What does the imperative “Go and look” show about Sybil’s assumed authority, and who is “the father”?",
+i:"Whom does Sybil imagine she is describing: what sort of man?",
+f:"How certain does she sound, and how does the audience’s growing knowledge position us?",
+a:"Why might Priestley let the Inspector stay silent while she speaks?",
+l:"How does this line become a verdict on her own family?"},
+lens:{
+m:"Literally Sybil tells the Inspector to find the man responsible for Eva’s pregnancy and says the blame is his. The imperative orders him about in his own inquiry, and she uses the keyword “responsibility” without knowing where it will land.",
+i:"She pictures a faceless, guilty stranger; the audience begins to picture Eric.",
+f:"Sybil is confident and righteous, and the audience is positioned in dramatic irony, watching her build a trap for herself.",
+a:"Priestley lets her own principle indict her son, and this may encourage us to see how prejudice rebounds on the person who holds it.",
+l:"It connects to her “I accept no blame for it at all” and to Eric’s confession. In 1912 the unmarried mother faced severe penalties while the man often faced none."}},
 
 {id:"q44",text:"I accept no blame for it at all.",who:"sybil",act:2,moment:"Sybil denies her part, near the close of her scene",sd:false,src:"check",themes:["R","H"],
 ex:{
@@ -657,13 +1173,25 @@ rv:[
 {label:"One reading: fixed attitudes",text:"She cannot or will not see herself as part of the chain. The sentence shows how closed a mind can be."},
 {label:"Another reading: a woman defending her world",text:"Her status is the only power she has, so accepting blame would cost her more than it costs her husband."}],
 w:{word:"no",note:"“No” is the shortest refusal. It stands against the Inspector’s whole method of finding a share of blame for everyone."},
-st:"Is it harder for some people than others to accept blame? Why?"}},
+st:"Is it harder for some people than others to accept blame? Why?"},
+ask:{
+m:"What does “accept” mean here, and what does “at all” add?",
+i:"What picture of Sybil’s stance does this firm refusal give?",
+f:"How does the formal sentence position us, given what the audience senses?",
+a:"Why might Priestley echo Birling’s refusal in Sybil’s voice?",
+l:"How does this refusal sit against the play’s ethic of shared guilt?"},
+lens:{
+m:"Literally Sybil says she takes no part of the blame. The verb “accept” is negated, “no” is the shortest refusal, and “at all” makes it total.",
+i:"A closed door again, the same image as Birling’s refusal: a wall between her and any share of guilt.",
+f:"Sybil sounds composed and final, and the audience is positioned to expect her words to rebound.",
+a:"Priestley shows the older generation closing ranks, and this may encourage us to see refusal of blame as a shared family habit.",
+l:"It echoes “I can’t accept any responsibility.” and stands against “We are responsible for each other.” In 1912 admitting fault could cost a woman her standing; by 1945 acceptance of shared blame was a theme of reconstruction."}},
 
 {id:"q45",text:"I was in that state when a chap easily turns nasty",who:"eric",act:3,moment:"Eric describes forcing his way into Eva’s lodgings",sd:false,src:"notes",themes:["W","H","Y"],
 ex:{
 says:"Eric admits that, because he was drunk, he became aggressive when Eva did not want him in her room.",
 method:["euphemism","colloquialism","register"],
-how:"“Turns nasty” is a colloquial euphemism: it makes threats and pressure sound like a bad mood. “A chap” generalises, as if this were what chaps do, a way of spreading the blame to a type instead of owning it. “Easily” makes it sound almost natural. The relaxed schoolboy slang is a gap between the register and the content, and the audience should hear that gap. Your notes warn that these euphemisms must not soften the first encounter: Eric admits intimidation and the circumstances raise serious consent concerns.",
+how:"“Turns nasty” is a colloquial euphemism: it makes threats and pressure sound like a bad mood. “A chap” generalises, as if this were what chaps do, a way of spreading the blame to a type instead of owning it. “Easily” makes it sound almost natural. The relaxed schoolboy slang is a gap between the register and the content, and the audience should hear that gap. Do not let these euphemisms soften the first encounter: Eric admits intimidation and the circumstances raise serious consent concerns.",
 context:"1911: a drunken young man of the owner’s family could expect leniency, and a working woman living alone had little protection. 1945: a society reflecting on the wartime treatment of women was beginning to talk about harm done in private.",
 arg:"Eric’s language shows how respectable speech hides sexual violence, which is the point your knowledge organiser makes about the word ‘nasty’.",
 earlier:["q07","q23"],later:["q46","q47","q49"],
@@ -672,7 +1200,19 @@ rv:[
 {label:"One reading: genuine shame",text:"His halting, slangy confession shows a man struggling to say what he did, and the awkwardness is part of the remorse."},
 {label:"Another reading: self-protection",text:"The casual register and the general ‘chap’ spread the blame. He may be telling the truth and still trying to make it sound smaller."}],
 w:{word:"nasty",note:"The word “nasty” is a child’s word for something unpleasant. It makes menace sound like bad manners, which is the point."},
-st:"Does Eric’s remorse change what he did? How does Priestley treat that question?"}},
+st:"Does Eric’s remorse change what he did? How does Priestley treat that question?"},
+ask:{
+m:"What is “turns nasty” a softer way of saying, and what does “a chap” do to the blame?",
+i:"What image of Eric does the casual phrase create, and what image does it hide?",
+f:"How does the relaxed register sit against what he is admitting?",
+a:"Why might Priestley let Eric’s slang soften what he did?",
+l:"How does Eric’s language connect to the play’s concern with hidden harm?"},
+lens:{
+m:"Literally Eric says that when he was drunk he became aggressive. The phrase “turns nasty” is a euphemism for threatening behaviour, and “a chap” spreads the blame to a type. The circumstances raise serious concerns about consent.",
+i:"The slang paints a schoolboy picture, which sits against the picture of Eva alone in her room.",
+f:"Eric sounds ashamed and evasive, and the audience is positioned to hear the gap between the casual register and the seriousness of the act.",
+a:"Priestley shows respectable speech hiding harm, and this may encourage us to listen for what polite words leave out.",
+l:"It links to Eric’s later “You’re not the kind of father a chap could go to when he’s in trouble”, where “a chap” returns as an excuse. In 1911 a drunken son of the family could expect leniency while a working woman living alone had little protection."}},
 
 {id:"q46",text:"she was pretty and a good sport",who:"eric",act:3,moment:"Eric describes Eva",sd:false,src:"check",themes:["W","H"],
 ex:{
@@ -687,7 +1227,19 @@ rv:[
 {label:"One reading: a casual user",text:"The phrase shows a young man who saw Eva as entertainment, and the audience is invited to dislike the casualness."},
 {label:"Another reading: an honest, awkward memory",text:"Eric is not performing; he is clumsily remembering someone he liked. The inadequacy of his words is part of his tragedy."}],
 w:{word:"sport",note:"The word “sport” is a game word. Eva becomes something pleasant to play with, which is both Eric’s view and the play’s accusation."},
-st:"How much of Eric’s guilt is in what he did, and how much in how he saw her?"}},
+st:"How much of Eric’s guilt is in what he did, and how much in how he saw her?"},
+ask:{
+m:"What does each of the two descriptions say about Eva, and what do they leave out?",
+i:"What picture of Eva does this give, and who is the picture for?",
+f:"How does Eric feel as he says it, and how does it position us to judge his view?",
+a:"Why might Priestley let Eric’s clumsy words show how little he saw?",
+l:"How does Eric’s description contrast with what we learn about Eva elsewhere?"},
+lens:{
+m:"Literally Eric says Eva was attractive and easy-going. The word “pretty” is about appearance and “a good sport” is slang for someone who goes along with things, so she is described by how pleasant she was to him.",
+i:"The image is of an amusing companion, a girl glimpsed in a bar, with no inner life.",
+f:"Eric sounds fond and clumsy, and the audience is positioned to hear how little the description holds.",
+a:"Priestley lets a single phrase reveal the limits of Eric’s understanding, and this may encourage us to notice the gap between his view and her dignity.",
+l:"Against it stands the Inspector’s “their lives, their hopes and fears, their suffering and chance of happiness”. In 1911 a young man of his class could treat a working girl as an amusement."}},
 
 {id:"q47",text:"You’re not the kind of father a chap could go to when he’s in trouble",who:"eric",act:3,moment:"Eric turns on Birling after his confession",sd:false,src:"notes",themes:["Y","H","R"],
 ex:{
@@ -702,7 +1254,19 @@ rv:[
 {label:"One reading: a justified charge",text:"Birling’s attitude of self-interest has made him a bad father as well as a bad employer. The two failures come from the same root."},
 {label:"Another reading: blame-shifting",text:"The knowledge organiser asks whether Eric’s remorse is about Eva or about blaming his parents. This line may be partly a way to avoid facing himself."}],
 w:{word:"trouble",note:"The word “trouble” is a vague, euphemistic word for a pregnant girl and stolen money. It shows how the family’s language cannot name the thing."},
-st:"Is Eric’s anger at his parents fair? Does it excuse any of what he did?"}},
+st:"Is Eric’s anger at his parents fair? Does it excuse any of what he did?"},
+ask:{
+m:"What does “the kind of father” generalise, and what is “trouble” a vague word for?",
+i:"What picture of the Birling household does the line suggest: open doors or closed ones?",
+f:"What is Eric feeling as he turns on his father, and how does “You’re” position us?",
+a:"Why might Priestley link a family’s silence to social harm?",
+l:"How does this link to Birling’s creed of looking after your own?"},
+lens:{
+m:"Literally Eric tells his father he cannot be trusted with a son’s problems. “You’re” lands like a finger, “the kind of father” criticises the role, and “trouble” is a vague word for a pregnant girl and stolen money.",
+i:"The picture is of closed doors: a house where trouble is hidden and not shared.",
+f:"Eric is angry, hurt and pleading; the audience is positioned to feel the bitterness of a son not listened to, and perhaps to notice that he is also shifting blame.",
+a:"Priestley links domestic failure to social failure, and this may encourage us to see Birling’s inability to listen as part of what hurt Eva.",
+l:"It connects to “a man has to mind his own business and look after himself and his own”: the creed has made Birling a poor father as well as a poor employer. In 1912 a middle-class father expected obedience, and after a war fought by sons the gap between generations carried sharp meaning."}},
 
 {id:"q48",text:"What does it matter now whether they give you a knighthood or not?",who:"eric",act:3,moment:"Eric shouts at Birling's concern for his honour",sd:false,src:"check",themes:["C","H","Y"],
 ex:{
@@ -717,7 +1281,19 @@ rv:[
 {label:"One reading: the young see clearly",text:"Eric judges his father fairly: Birling is worried about his honour while a person is dead."},
 {label:"Another reading: a son who needs a target",text:"Eric also needs someone to blame. Attacking his father is easier than looking at his own conduct."}],
 w:{word:"now",note:"The word “now” says the situation has changed in a way Birling has not caught up with."},
-st:"Are the younger characters better people, or only quicker to see what matters?"}},
+st:"Are the younger characters better people, or only quicker to see what matters?"},
+ask:{
+m:"What two sizes of problem does the question set side by side, and what does “now” change?",
+i:"What does a title look like next to a death?",
+f:"How does Eric’s anger shape the mood, and how does the question position us?",
+a:"Why might Priestley bring the knighthood back at this point?",
+l:"Which earlier line does this answer?"},
+lens:{
+m:"Literally Eric asks why his father’s honour matters when a girl is dead. It is a rhetorical question that sets a title against a death, and “now” says the scale of what has happened has changed everything.",
+i:"The picture is a small shining badge beside a body: a vanity made tiny by tragedy.",
+f:"Eric is furious and the mood is raw; the audience is positioned to agree with his priorities.",
+a:"Priestley completes a pattern by making what Birling wanted most look trivial, and this may encourage us to see status as hollow beside human cost.",
+l:"It answers “Just a knighthood, of course.” from Act 1. In 1945, after a war, titles looked small beside what ordinary people had faced."}},
 
 {id:"q49",text:"the girl’s dead and we all helped to kill her – and that’s what matters",who:"eric",act:3,moment:"Eric to his parents, as they try to move on",sd:false,src:"notes",themes:["R","Y"],
 ex:{
@@ -732,7 +1308,19 @@ rv:[
 {label:"One reading: moral clarity",text:"He now sees clearly that guilt is shared and that facts about the Inspector do not change it."},
 {label:"Another reading: partial sincerity",text:"His “we all” also spreads his own guilt among the others. The line is true and a little convenient."}],
 w:{word:"matters",note:"The word “matters” sets the standard of value. For Eric, what matters is the death, not the reputation, which is the reverse of his father’s list."},
-st:"Is shared guilt a way of taking responsibility, or of avoiding it?"}},
+st:"Is shared guilt a way of taking responsibility, or of avoiding it?"},
+ask:{
+m:"What does “we all” do to the question of guilt, and what does “helped” admit and not admit?",
+i:"What picture do the short, blunt clauses create?",
+f:"How does Eric’s feeling differ from his parents’, and how does the tone position us?",
+a:"Why might Priestley give Eric the Inspector’s view after the Inspector has left?",
+l:"How does this line show that the Inspector’s lesson survives his departure?"},
+lens:{
+m:"Literally Eric says a girl has died and all of them contributed. The phrase “we all” widens guilt to the room, “helped” admits contribution without claiming sole blame, and the dash introduces a flat verdict.",
+i:"The image is of a group around a body: a shared act rather than an individual one.",
+f:"Eric is firm and exhausted, and the tone is plain; the audience is positioned to hear the moral clarity against his parents’ evasions.",
+a:"Priestley presents the young taking on shared guilt, and this may encourage us to see Eric’s “we” as both honest and a little convenient.",
+l:"It echoes “Each of you helped to kill her.” and “We are responsible for each other.”, and tests whether the lesson holds after the Inspector goes. In 1945, after a war in which whole societies were held to account, shared responsibility was widely discussed."}},
 
 {id:"q50",text:"You’re offering the money at the wrong time, Mr Birling.",who:"inspector",act:3,moment:"The Inspector answers Birling’s offer to pay",sd:false,src:"check",themes:["C","R"],
 ex:{
@@ -747,7 +1335,19 @@ rv:[
 {label:"One reading: moral rebuke",text:"The line exposes a man who thinks problems are solved by payment, and condemns the habit of acting only when forced."},
 {label:"Another reading: a harsh refusal",text:"Birling is, in a clumsy way, trying to do something. The Inspector’s coldness suggests there is no way back, which the play may mean as warning rather than fairness."}],
 w:{word:"time",note:"The word “time” is the play’s hidden subject: the right time for help has passed, and the final call suggests time may return."},
-st:"Is a late offer worth nothing? What is the difference between repair and justice?"}},
+st:"Is a late offer worth nothing? What is the difference between repair and justice?"},
+ask:{
+m:"What is Birling offering, and what does “wrong time” say about it?",
+i:"What picture of Birling does the offer create: a cheque book, an open hand?",
+f:"How does the Inspector’s calm sit against Birling’s panic?",
+a:"Why might Priestley use Birling’s own currency to rebuke him?",
+l:"How does “wrong time” link back to “too late”?"},
+lens:{
+m:"Literally the Inspector tells Birling it is too late for money to help. The phrase “offering the money” treats the problem in Birling’s own terms, and “wrong time” is a statement of fact.",
+i:"The picture is of an open wallet held out as an answer, the toast about costs and prices turning up again at the worst moment.",
+f:"The tone is calm and firm against Birling’s agitation, and the audience is positioned to see a limit to what he thinks money can mend.",
+a:"Priestley shows that late generosity cannot repair earlier refusal, and this may encourage us to tell repair from justice.",
+l:"It connects to “It’s too late. She’s dead.” and to “for lower costs and higher prices”. In 1912 wealth could buy silence; in 1945 the welfare state aimed to give help at the right time, as a right."}},
 
 {id:"q51",text:"Each of you helped to kill her. Remember that. Never forget it.",who:"inspector",act:3,moment:"The Inspector’s verdict before his closing speech",sd:false,src:"check",themes:["R"],
 ex:{
@@ -762,7 +1362,19 @@ rv:[
 {label:"One reading: a moral instruction",text:"The command is addressed to the family and the audience alike, with no softening."},
 {label:"Another reading: a test",text:"By telling them to remember, the Inspector sets up what follows: will they? The ending measures their memory."}],
 w:{word:"Never",note:"“Never” closes the door on forgetting. The play will show how quickly some characters try to reopen it."},
-st:"Can anyone be made to remember? What does the play suggest?"}},
+st:"Can anyone be made to remember? What does the play suggest?"},
+ask:{
+m:"What do “Each of you” and “helped” assign, and what do the two imperatives instruct?",
+i:"What picture does the hammering repetition of remember and forget create?",
+f:"How does the order position the family, and the audience?",
+a:"Why might Priestley let the Inspector address a command to the audience as well?",
+l:"How does the command link to what happens once the Inspector has gone?"},
+lens:{
+m:"Literally the Inspector says every one of them shares the blame and orders them to remember. The second and third sentences are imperatives, and “Never forget it” repeats the idea in a heavier form.",
+i:"The image is of a nail driven in or a mark that stays; repetition etches it.",
+f:"The tone is stern and final. The audience is positioned inside the circle of the judged, and the family may feel pinned.",
+a:"Priestley turns a verdict into a duty, and this may encourage us to hear the order as addressed beyond the stage.",
+l:"It sets up the ending’s test of whether anyone remembers, and links to Eric’s “we all helped to kill her”. In 1945 ‘never forget’ carried a heavier moral weight after a war."}},
 
 {id:"q52",text:"millions and millions and millions of Eva Smiths and John Smiths",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["C","R"],
 ex:{
@@ -777,7 +1389,19 @@ rv:[
 {label:"One reading: a call to social conscience",text:"The speech makes Eva a symbol of everyone society ignores, which is the play’s political message."},
 {label:"Another reading: a dilution",text:"Making Eva a type may take away her individuality. The play balances this by giving her specific details elsewhere."}],
 w:{word:"millions",note:"A number too large to picture. The word turns a personal tragedy into a social fact."},
-st:"If the Inspector is right, whose job is it to look after the millions?"}},
+st:"If the Inspector is right, whose job is it to look after the millions?"},
+ask:{
+m:"What does the repeated “millions” claim, and what does adding “John Smiths” change?",
+i:"What does a number too big to picture look like?",
+f:"How does the tone widen the stage, and how are we positioned to include ourselves?",
+a:"Why might Priestley widen one death into a national argument?",
+l:"How does this speech answer the Birlings’ habit of seeing the poor as costs?"},
+lens:{
+m:"Literally the Inspector says there are countless people like Eva and John in the same position. The repetition and the linking “and”s build size, and Smith is a very common surname, so the pair stand for anybody.",
+i:"We picture a crowd with no end: a conceptual image of a nation.",
+f:"The tone is urgent and large, and the audience is positioned to see itself among the “millions”, not above them.",
+a:"Priestley makes Eva representative, and this may encourage us to apply the argument beyond one case or one town.",
+l:"It answers “labour costs” and “cheap labour”, turning cost into people. In 1912 working lives were out of sight of the rich; in 1945 Britain was debating how a government should care for millions."}},
 
 {id:"q53",text:"their lives, their hopes and fears, their suffering and chance of happiness",who:"inspector",act:3,moment:"The Inspector’s closing speech, filling out what the millions are",sd:false,src:"check",themes:["R","C"],
 ex:{
@@ -790,9 +1414,21 @@ earlier:["q22","q26","q52"],later:["q54","q55"],
 into:"The Inspector’s list of “their lives, their hopes and fears, their suffering and chance of happiness” restores what “cheap labour” erased, so Priestley gives the working poor an inner life.",
 rv:[
 {label:"One reading: humane rhetoric",text:"The pairs make the poor fully human in a few phrases, and the rhythm carries it."},
-{label:"Another reading: speaker, not author",text:"Your notes remind us that dialogue is not the author’s direct statement. The Inspector is a character, and his sermon is also a tactic."}],
+{label:"Another reading: speaker, not author",text:"Dialogue is not the author’s direct statement. The Inspector is a character, and his sermon is also a tactic."}],
 w:{word:"chance",note:"The phrase “chance of happiness” is a modest phrase: the poor are not promised joy, only a chance, and the play says even that was withheld."},
-st:"What does the Inspector’s language change about how we see Eva?"}},
+st:"Some critics say the Inspector’s lyrical lists humanise Eva; others say they turn her into a symbol again. Whose voice is still missing, and does Priestley want us to notice?"},
+ask:{
+m:"How does the list move from “lives” to “hopes and fears” to “suffering and chance of happiness”?",
+i:"What does the repeated “their” paint around these people?",
+f:"How does the rhythm position us, and what attitude does it ask us to take towards the poor?",
+a:"Why might Priestley fill in what “cheap labour” left out?",
+l:"How does the list answer the Birlings’ earlier words?"},
+lens:{
+m:"Literally the Inspector lists what every person has: a life, hopes, fears, suffering and the chance to be happy. The repeated “their” gives each item to the poor, and the list deepens from fact to feeling to what is at stake.",
+i:"We picture inner lives opening up, hidden rooms in people the Birlings treated as figures.",
+f:"The tone is humane and rhythmic, almost a litany, and it positions the audience to see people the Birlings overlooked.",
+a:"Priestley gives the working poor an inner life, and this may encourage us to treat them as full people. The Inspector is also a character, so the sermon is his tactic as well.",
+l:"It supplies what “cheap labour” and “labour costs” left out, and leads into “We are members of one body”. In 1945 the war had made ordinary lives matter to the nation as never before."}},
 
 {id:"q54",text:"We don’t live alone. We are members of one body. We are responsible for each other.",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["R","C"],
 ex:{
@@ -807,13 +1443,25 @@ rv:[
 {label:"One reading: the play’s thesis",text:"This speech states Priestley’s argument directly: society is an organism and each person owes the others."},
 {label:"Another reading: a character’s sermon",text:"The Inspector’s identity is uncertain, so we should hear the speech as his argument, tested by what happens next, not as proof that Priestley has said it all."}],
 w:{word:"body",note:"A body has parts that depend on each other. The word makes the argument physical: a society that ignores its weakest part is hurting itself."},
-st:"Is the idea of society as ‘one body’ persuasive? What would it mean in practice?"}},
+st:"Is the idea of society as ‘one body’ persuasive? What would it mean in practice?"},
+ask:{
+m:"What does “one body” claim about how people are connected, and what does the last sentence turn the image into?",
+i:"What happens in a body when one part is hurt?",
+f:"How does the repeated “We” position the audience?",
+a:"Why might Priestley end the Inspector’s speech in plain statements?",
+l:"Which earlier speech does this answer, almost line for line?"},
+lens:{
+m:"Literally the Inspector says people are joined and answerable to each other. The metaphor of “one body” presents interdependence as a fact of life, and the last sentence turns the image into a rule.",
+i:"We picture a body in which injury to one part harms the whole: a society that ignores its weakest part is hurting itself. There may be a biblical echo, a resonance and not a proved source.",
+f:"The tone is steady and persuasive, and the repeated “We” pulls the audience inside the argument instead of pointing at the Birlings.",
+a:"Priestley states the play’s central argument, and this may encourage us to see Birling’s creed as mistaken as well as unkind.",
+l:"It answers “a man has to mind his own business and look after himself and his own” and gathers up the chain of events. In 1945 the Beveridge Report (1942), wartime shared effort and the Labour victory gave it real political force."}},
 
 {id:"q55",text:"fire and blood and anguish",who:"inspector",act:3,moment:"The Inspector’s warning at the end of his speech",sd:false,src:"notes",themes:["R","Y"],
 ex:{
 says:"The Inspector warns that if people will not learn to care, they will be taught by war and suffering.",
 method:["polysyndeton","prophecy","tricolon"],
-how:"Polysyndeton, the repeated “and”, builds the list as a slow drum-beat, with each item heavier than the last: fire (destruction), blood (violence), anguish (the pain left over). The rhythm sounds prophetic, like biblical warning. A 1945 audience heard it after two world wars, so the future he warns of is, for them, the past. Sheila recalls the phrase later, which shows it has stuck in her mind. Your notes caution that it evokes war, upheaval and moral judgement, and is not evidence of a single supernatural identity.",
+how:"Polysyndeton, the repeated “and”, builds the list as a slow drum-beat, with each item heavier than the last: fire (destruction), blood (violence), anguish (the pain left over). The rhythm sounds prophetic, like biblical warning. A 1945 audience heard it after two world wars, so the future he warns of is, for them, the past. Sheila recalls the phrase later, which shows it has stuck in her mind. It evokes war, upheaval and moral judgement, and is not evidence of a single supernatural identity.",
 context:"1912: the war to come was invisible to the Birlings. 1914–18 and 1939–45: the audience had seen fire and blood in both wars. 1945: the warning is also about rebuilding, to avoid a third.",
 arg:"Failure to learn responsibility brings catastrophe, which gives the play its urgency.",
 earlier:["q12","q54"],later:["q56","q59","q62"],
@@ -822,7 +1470,19 @@ rv:[
 {label:"One reading: a prophecy of war",text:"For an audience after 1914–18 and 1939–45, the words describe what happened to people who would not learn."},
 {label:"Another reading: a general moral threat",text:"The phrase can also mean social upheaval or judgement. The play does not fix a single referent."}],
 w:{word:"anguish",note:"The word “anguish” is a mental word following two physical ones. The suffering is emotional as well as bodily, and it lasts."},
-st:"Does a warning work better if you already know it came true?"}},
+st:"Does a warning work better if you already know it came true?"},
+ask:{
+m:"What do fire, blood and anguish each name, and what does the repeated “and” do?",
+i:"What does each noun make you see or sense?",
+f:"What mood does the rhythm create, and how does the audience’s history position us?",
+a:"Why might Priestley end the Inspector’s speech on a warning?",
+l:"How does the warning connect to 1914, 1939 and the ending?"},
+lens:{
+m:"Literally the Inspector warns of destruction, violence and suffering. Polysyndeton, the repeated “and”, makes a slow drum-beat, and the three nouns move from destruction to violence to the pain left behind.",
+i:"We picture flames, bloodshed and a long aftermath; “anguish” moves from the body to the mind.",
+f:"The tone is prophetic and heavy, and for a 1945 audience the warning describes what they had lived through, so the mood is grim recognition.",
+a:"Priestley turns the past into a warning for the future, and this may encourage us to hear moral failure and war as linked.",
+l:"It follows Birling’s “Fiddlesticks!” about war and sets up the Act 3 question of whether the family has learned. Written after 1914–18 and 1939–45, it reads as the cost of not learning, though the words do not fix a single meaning."}},
 
 {id:"q56",text:"It frightens me the way you talk.",who:"sheila",act:3,moment:"Sheila to her parents after the Inspector has left",sd:false,src:"notes",themes:["Y","R","H"],
 ex:{
@@ -837,7 +1497,19 @@ rv:[
 {label:"One reading: fear for the future",text:"She is frightened because their denial makes another disaster likely, which echoes the Inspector’s warning."},
 {label:"Another reading: personal alienation",text:"She is also frightened by what her parents have turned out to be. The family she trusted looks different."}],
 w:{word:"frightens",note:"A verb of fear aimed at her own parents. It signals a break in the family’s trust, deeper than an argument."},
-st:"What would convince Sheila’s parents? Is it even possible?"}},
+st:"What would convince Sheila’s parents? Is it even possible?"},
+ask:{
+m:"What does “frightens” mean when said to parents, and is Sheila reacting to their words or their manner?",
+i:"What picture of her family does she see now?",
+f:"How does the plain sentence differ from her early excited voice, and how does it position us?",
+a:"Why might Priestley let the daughter, not the Inspector, voice this fear?",
+l:"How does this show learning being tested?"},
+lens:{
+m:"Literally Sheila says her parents’ way of talking scares her. The verb “frightens” is a strong verb to use of her own family, and “the way you talk” points to their manner as a symptom.",
+i:"There is little imagery, but the sense is of a family suddenly seen as strangers.",
+f:"Sheila feels fear and alienation, and the tone is plain and quiet. The audience is positioned with the one who has changed, against the ones who have not.",
+a:"Priestley presents the young testing their elders, and this may encourage us to see learning as shown in what people do once the pressure lifts.",
+l:"It connects to the warning of “fire and blood and anguish” and contrasts with her opening stage direction, “very pleased with life and rather excited”. In 1912 a daughter deferred to her parents; in 1945 the young were less ready to accept old certainties."}},
 
 {id:"q57",text:"Between us we drove that girl to commit suicide.",who:"sheila",act:3,moment:"Sheila insists on the shared fact",sd:false,src:"check",themes:["R","Y"],
 ex:{
@@ -850,9 +1522,21 @@ earlier:["q32","q49","q56"],later:["q59","q61"],
 into:"Sheila’s “Between us we drove that girl to commit suicide” names the harm plainly, so Priestley shows the young refusing the euphemisms that protect their parents.",
 rv:[
 {label:"One reading: moral courage",text:"She says aloud what her parents avoid, and in plain words."},
-{label:"Another reading: an oversimplification",text:"Your notes caution that the play supplies no proof of a single cause of death. Sheila’s sentence is a moral summary, not a medical or legal finding."}],
+{label:"Another reading: an oversimplification",text:"The play supplies no proof of a single cause of death. Sheila’s sentence is a moral summary, not a medical or legal finding."}],
 w:{word:"drove",note:"The word “drove” makes the family an active force, as if they steered Eva towards death. It is a stronger claim than ‘contributed’."},
-st:"Is it fair to say they ‘drove’ her? How would you test the claim?"}},
+st:"Is it fair to say they ‘drove’ her? How would you test the claim?"},
+ask:{
+m:"What does “Between us” do to responsibility, and what does “drove” claim?",
+i:"What picture does “drove” create of how Eva was pushed?",
+f:"How does Sheila’s plain naming differ from polite society’s habit, and how does it position us?",
+a:"Why might Priestley let Sheila name what her parents avoid?",
+l:"How does this link to the Inspector’s lesson?"},
+lens:{
+m:"Literally Sheila says the family together caused Eva’s death. “Between us” shares the responsibility out, “drove” is an active verb of pressure, and “suicide” is named directly.",
+i:"We picture a girl pushed along a road by many hands: a conceptual image of pressure.",
+f:"Sheila speaks bluntly and with moral courage, and the audience is positioned to hear what the parents refuse to say.",
+a:"Priestley shows the young refusing euphemism, and this may encourage us to hear Sheila taking over the Inspector’s plainness. It is a moral summary, not a legal finding.",
+l:"It echoes “Each of you helped to kill her.” and Eric’s “we all helped to kill her”. In 1912 suicide was still a crime in Britain and a source of shame, spoken of in whispers if at all."}},
 
 {id:"q58",text:"the famous younger generation who know it all",who:"birling",act:3,moment:"Birling gloats once the Inspector looks like a fraud",sd:false,src:"check",themes:["Y","C","H"],
 ex:{
@@ -867,7 +1551,19 @@ rv:[
 {label:"One reading: a closed mind",text:"He cannot hear anything from the young, and his tone shows how defensive he is."},
 {label:"Another reading: a father’s fear",text:"The mockery may mask fear that his children are right. Contempt is easier to bear than doubt."}],
 w:{word:"famous",note:"The word “famous” is mock-praise. It makes the young sound like celebrities, which is how Birling avoids taking them seriously."},
-st:"Is Birling more dangerous when he is confident or when he is frightened?"}},
+st:"Is Birling more dangerous when he is confident or when he is frightened?"},
+ask:{
+m:"What does “famous” really mean here, and who is the one who has claimed to know it all?",
+i:"What picture of Sheila and Eric does the mockery paint?",
+f:"What is Birling feeling behind the sneer, and how does it position us?",
+a:"Why might Priestley bring Birling back to sarcasm?",
+l:"How does this link to Birling’s early speeches?"},
+lens:{
+m:"Literally Birling sneers that his children think they know everything. The word “famous” is mock-praise, and the cliché about youth waves away their moral argument.",
+i:"The image is of show-off children, celebrities in their own eyes.",
+f:"Birling’s tone is sneering and relieved, and the audience is positioned to see defensiveness, and perhaps fear, behind the contempt.",
+a:"Priestley shows Birling relapsing into certainty, and this may encourage us to see that he has learned nothing.",
+l:"It returns to “unsinkable, absolutely unsinkable”, since it is Birling who has claimed to know it all. In 1945 the generation mocked here was the one that had fought and wanted change."}},
 
 {id:"q59",text:"No, not yet. It’s too soon. I must think.",who:"sheila",act:3,moment:"Sheila refuses to take back the ring",sd:false,src:"check",themes:["Y","W","R"],
 ex:{
@@ -880,9 +1576,21 @@ earlier:["q37","q56"],later:["q60","q62"],
 into:"Sheila’s “No, not yet. It’s too soon. I must think” refuses to put the ring back on, so Priestley uses a prop to show that change is not undone by a convenient explanation.",
 rv:[
 {label:"One reading: real independence",text:"She thinks for herself and will not be rushed back into the old role."},
-{label:"Another reading: an open ending",text:"Her “not yet” leaves the future undecided. Your notes say her political conversion is unwritten, and the play does not promise she will stay changed."}],
+{label:"Another reading: an open ending",text:"Her “not yet” leaves the future undecided. Her political conversion is unwritten, and the play does not promise she will stay changed."}],
 w:{word:"think",note:"The word “think” is a quiet verb with a big idea: she will not go back to automatic behaviour."},
-st:"What would Gerald have to do to deserve the ring back?"}},
+st:"What would Gerald have to do to deserve the ring back?"},
+ask:{
+m:"What is Sheila refusing, and what does “not yet” leave open?",
+i:"What does the prop, the ring, add to the sentence?",
+f:"How quiet is the refusal, and how does the tone position us?",
+a:"Why might Priestley leave Sheila’s decision open?",
+l:"How does this refuse the tidy ending the others want?"},
+lens:{
+m:"Literally Sheila will not take the ring back yet and needs time. The sentences are short and brisk, “must” is a duty to herself, and “not yet” and “too soon” reject a quick return to normal without rejecting Gerald for ever.",
+i:"The image is of a ring held out and not taken: the prop completes the sentence.",
+f:"Sheila is steady and thoughtful, and the audience is positioned to admire a refusal that needs no speech.",
+a:"Priestley shows change as a process, not a performance, and this may encourage us to see her as independent.",
+l:"It echoes “You and I aren’t the same people who sat down to dinner here.” and contrasts with Gerald’s “Everything’s all right now, Sheila.” In 1912 breaking an engagement was a serious social act; by 1945 women who had taken on new roles questioned old expectations."}},
 
 {id:"q60",text:"Everything’s all right now, Sheila.",who:"gerald",act:3,moment:"Gerald offers the ring again after the telephone check",sd:false,src:"notes",themes:["Y","H"],
 ex:{
@@ -897,7 +1605,19 @@ rv:[
 {label:"One reading: evasion",text:"He wants the problem to vanish and uses cleverness to get there."},
 {label:"Another reading: genuine care",text:"He may be trying to comfort Sheila and himself. The play does not deny that relief is human, only that it is not enough."}],
 w:{word:"now",note:"The word “now” marks a before and after. The telephone is about to show that the ‘now’ is temporary."},
-st:"Is Gerald more like the older or the younger generation? Where does the evidence point?"}},
+st:"Is Gerald more like the older or the younger generation? Where does the evidence point?"},
+ask:{
+m:"What is Gerald trying to erase with “Everything’s all right”, and what does using her name do?",
+i:"What picture of the evening does he want to paint over?",
+f:"What tone does he use, and what does the audience know that he does not?",
+a:"Why might Priestley give the relief to the likeable younger man?",
+l:"Which sound is about to contradict him?"},
+lens:{
+m:"Literally Gerald says the danger is over. “Everything’s all right” is a reassurance that is also an erasure of the evening, and “Sheila” makes it sound gently soothing.",
+i:"The image is of a cloth drawn over a table, a mess tidied away.",
+f:"Gerald is relieved and kindly, and the audience is positioned in dramatic irony, sensing the telephone about to ring.",
+a:"Priestley shows that even the likeable younger man chooses relief over reflection, and this may encourage us to see that age is not the only divide.",
+l:"It echoes the older generation’s relief and is contradicted by the telephone. In 1945 hopes of a return to pre-war normality were common, which Priestley doubts."}},
 
 {id:"q61",text:"a police inspector is on his way here",who:"birling",act:3,moment:"Birling repeats the telephone message",sd:false,src:"check",themes:["R","H"],
 ex:{
@@ -910,9 +1630,21 @@ earlier:["q15","q60"],later:["q62"],
 into:"Birling’s report that “a police inspector is on his way here” brings the play full circle, so Priestley ends on a repeated arrival that tests whether anyone has learned.",
 rv:[
 {label:"One reading: supernatural warning",text:"The call may suggest the Inspector knew the future, or that time repeats until people learn."},
-{label:"Another reading: a moral test",text:"Your notes caution that the call gives no proof of the Inspector’s nature. It tests whether the family’s response depends on fear of being caught."}],
+{label:"Another reading: a moral test",text:"The call gives no proof of the Inspector’s nature. It tests whether the family’s response depends on fear of being caught."}],
 w:{word:"way",note:"The phrase “on his way” points forward in time, as does the title word ‘calls’. The ending leaves everyone in the moment before the knock."},
-st:"Does the ending mean the Inspector was real, or does that miss the point?"}},
+st:"Does the ending mean the Inspector was real, or does that miss the point?"},
+ask:{
+m:"What is Birling reporting, and who has delivered the news to him?",
+i:"What does “on his way” place us in: the moment before the knock?",
+f:"What mood does the news create, and how does the ending position us?",
+a:"Why might Priestley end before the new inspector arrives?",
+l:"How does this return to the beginning?"},
+lens:{
+m:"Literally Birling repeats the message of a telephone call. The phrase “on his way” points forward in time, and a real inspector is about to arrive to question them.",
+i:"The image is of a figure approaching, a door about to open.",
+f:"The mood turns from relief to dread, and the audience is positioned inside the moment of the family’s undoing.",
+a:"Priestley ends on an arrival and no answer, and this may encourage us to carry the question out of the theatre.",
+l:"It echoes the doorbell and “Please, sir, an inspector’s called.”, bringing the play full circle. In 1945 the ending warned that peace might be fragile."}},
 
 {id:"q62",text:"As they stare guiltily and dumbfounded, the curtain falls.",who:"sd",act:3,moment:"The play’s final stage direction",sd:true,src:"check",themes:["R","H"],
 ex:{
@@ -927,5 +1659,17 @@ rv:[
 {label:"One reading: a trap closing",text:"The ending is a sentence the family cannot escape, and a warning that avoidance fails."},
 {label:"Another reading: an open question",text:"The play ends before we see a second inquiry, so it can be read as an invitation rather than a punishment."}],
 w:{word:"guiltily",note:"An adverb that tells the actors what to show: the guilt is an instruction for performance, so it is part of what the audience sees."},
-st:"Why might Priestley end with a freeze-frame instead of a scene of resolution?"}}
+st:"Why might Priestley end with a freeze-frame instead of a scene of resolution?"},
+ask:{
+m:"What do “guiltily” and “dumbfounded” tell the actors to show, and what does “the curtain falls” stop?",
+i:"What picture is the audience left holding?",
+f:"What is the family feeling, and what is the audience asked to do with it?",
+a:"Why might Priestley end on an image and not a resolution?",
+l:"How does this mirror the opening and the doorbell?"},
+lens:{
+m:"Literally the family are frozen, looking guilty and stunned, and the play ends. The word “guiltily” attaches the key emotion directly, and “dumbfounded” suggests a body left without a voice.",
+i:"A tableau, a frozen picture of faces turned to the audience.",
+f:"The family feel shock and exposure, the mood is suspended, and the audience is positioned to carry the question out with them.",
+a:"Priestley leaves judgement with the audience, and this may encourage us to see the ending as an invitation to act.",
+l:"It mirrors the doorbell and the telephone, completing a circle. In 1945 the closing image faced an audience emerging from war with the question of what to do with the peace."}}
 ];

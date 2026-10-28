@@ -1,23 +1,27 @@
 /* ================= VIEWS: the play, acts, the chain ================= */
 const actCard=a=>{const done=U.studied["act."+a.n];
-  return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}"><span class="act-no">${a.n==="end"?"End":"Act "+esc(a.n)}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
+  return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}">${artOf("cover",a.n)?`<span class="act-cov" aria-hidden="true">${artOf("cover",a.n)}</span>`:""}<span class="act-no">${a.n==="end"?"End":"Act "+esc(a.n)}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
 VIEWS.play=(a,b)=>{
   if(a==="games")return VIEWS.games(b,"");
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);
   return `${head("An Inspector Calls","The play","A one-set play in three acts, set in 1912 and first staged in 1945. Open an act to see what happens onstage, what the staging does, and the lines to know.")}
   ${panel("acts","The acts",ACTL.length?`<div class="cards acts">${ACTL.map(actCard).join("")}</div>`:empty("No acts written yet"))}
-  ${panel("chain","Eva Smith’s story: the chain of events",`<p class="note">The family learns about Eva one person at a time. Switch between the order it happened and the order Priestley reveals it, and notice what the second order does to the audience.</p>${chainWrap()}`)}
+  ${panel("ways","Ways in",`<p class="note">There is more than one way into a play. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A person</b><span>Who they are, and who is tied to whom.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and look closer.</span></button><button type="button" class="card" data-go="ideas"><b>An idea</b><span>Responsibility, class, gender, age, hypocrisy.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one person or idea through every act.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
+  ${panel("whole","The whole play on one thread",`<p class="note">Every dot is a line in the quotation bank, in order, act by act. Choose a person or an idea in Trace and their lines light up.</p>${threadHTML([])}<p class="row">${goBtn("trace","Trace something","sm pri")}</p>`)}
+  ${panel("chain","Eva Smith’s story: the chain of events",`<p class="note">The family learns about Eva one person at a time. Switch between the order it happened and the order Priestley reveals it, and notice what the second order does to the audience.</p>${loomArt()}${chainWrap()}`)}
   ${panel("timeline","Timeline: Eva Smith, 1910 to 1912",TLN.length?`<p class="note">When it happened, what happened, and why it matters. Most of this happens offstage: the audience is told it, by people with reasons to shape the telling.</p><ol class="timeline">${TLN.map(t=>`<li class="tl-item"><p class="tl-when">${esc(t.when||"")}</p><p class="tl-what">${rich(t.what||"")}</p>${t.why?`<p class="tl-why"><b>Why it matters:</b> ${cover(rich(t.why))}</p>`:""}</li>`).join("")}</ol>`:"")}
   ${panel("stagecraft","Stagecraft: lighting, doorbell, telephone, curtains",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
   ${panel("irony","Dramatic irony",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
   ${nextStep([ACTL[0]&&["Start with "+actLabel(ACTL[0].n),"Onstage beats, stagecraft and the lines to know.",`data-go="act.${ACTL[0].n}"`],["Meet the people","Who they are, and who changes.",`data-go="people"`]])}`};
-VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in the family played a part in Eva Smith’s story. Priestley does not tell it in the order it happened.")}<section class="panel flat">${chainWrap()}</section>`;
+VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in the family played a part in Eva Smith’s story. Priestley does not tell it in the order it happened.")}<section class="panel flat">${loomArt()}${chainWrap()}</section>`;
 VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The play","Act "+esc(a||""))}${empty("This act is not written yet","Try the list of acts.")}${goBtn("play","The play")}`;
+  if(!frAllowed(x.n))return `${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),"")}${frLocked(x.n)}`;
   const i=ACTL.indexOf(x),prev=ACTL[i-1],next=ACTL[i+1],done=!!U.studied["act."+x.n];
   const beats=arr(x.onstage);
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const body=`${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
+  ${coverArt(String(x.n))}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens onstage",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
   ${panel("learn","What we learn, and the turning point",(x.reveals?`<h4 class="lh">What is revealed</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}

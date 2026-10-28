@@ -1,0 +1,140 @@
+/* The newer games. GAPLINES (Fill the gap), PINKHARD (Pink or hard?), SEATING (Seating plan), DIRECT (Direct it), WHOAMI (Which character are you?).
+   Every qid must be in the bank. Quotations in « » must be exact bank fragments. Readings are labelled as readings; where a fact is certain, it says so. */
+
+/* Fill the gap: a line from the bank with one word taken out. word must be inside the line (any case). */
+const GAPLINES=[
+{qid:"q11",word:"absolutely"},{qid:"q13",word:"business"},{qid:"q26",word:"people"},{qid:"q27",word:"responsibility"},
+{qid:"q28",word:"chain"},{qid:"q32",word:"anybody"},{qid:"q39",word:"privileges"},{qid:"q40",word:"class"},
+{qid:"q41",word:"sort"},{qid:"q44",word:"blame"},{qid:"q47",word:"father"},{qid:"q49",word:"matters"},
+{qid:"q51",word:"Remember"},{qid:"q52",word:"millions"},{qid:"q54",word:"responsible"},{qid:"q55",word:"anguish"},
+{qid:"q56",word:"frightens"},{qid:"q59",word:"think"},{qid:"q61",word:"inspector"},{qid:"q02",word:"intimate"},
+{qid:"q17",word:"harder"},{qid:"q10",word:"knighthood"},{qid:"q21",word:"muddle"},{qid:"q25",word:"earth"},
+{qid:"q31",word:"late"},{qid:"q37",word:"dinner"},{qid:"q58",word:"famous"},{qid:"q16",word:"called"},
+{qid:"q22",word:"duty"},{qid:"q34",word:"grateful"},{qid:"q36",word:"Fairy"},{qid:"q14",word:"nonsense"},
+{qid:"q60",word:"Everything’s"},{qid:"q42",word:"ashamed"},{qid:"q43",word:"father"},{qid:"q50",word:"wrong"}
+];
+
+/* Pink or hard?: which lighting does this moment belong to. The stage direction asks for «pink and intimate» before the Inspector arrives and
+   «brighter and harder» when he does, so side comes from where the line falls in the evening. A director may realise it differently. */
+const PINKHARD=[
+{qid:"q02",side:"pink",why:"The stage direction names it: the lighting is pink and intimate while the family is at ease."},
+{qid:"q08",side:"pink",why:"A toast at the engagement dinner, before the doorbell. Nobody has been questioned."},
+{qid:"q09",side:"pink",why:"Sheila teasing Gerald is dinner-table chat: the evening is still easy."},
+{qid:"q10",side:"pink",why:"Birling is showing off to Gerald at the table. The Inspector has not arrived."},
+{qid:"q11",side:"pink",why:"The after-dinner speech comes before the doorbell, while the family is warm and certain."},
+{qid:"q12",side:"pink",why:"Birling dismissing war is a pink-light line: he is comfortable enough to laugh at danger."},
+{qid:"q13",side:"pink",why:"The last thing he says before the doorbell cuts him off."},
+{qid:"q14",side:"pink",why:"He mocks the idea of community while the family’s evening is still intact."},
+{qid:"q17",side:"hard",why:"The stage direction describes the change itself, as the Inspector arrives."},
+{qid:"q18",side:"hard",why:"The Inspector’s entrance is when the light turns."},
+{qid:"q19",side:"hard",why:"Once he is in the room, the light has changed, and he fixes people with a look."},
+{qid:"q20",side:"hard",why:"Spoken once the Inspector has arrived: nothing about it is intimate."},
+{qid:"q21",side:"hard",why:"The Inspector is setting the rules of his inquiry in the brighter, harder light."},
+{qid:"q22",side:"hard",why:"Birling is being questioned now: the light has turned."},
+{qid:"q25",side:"hard",why:"The Inspector answers Birling in the hard light."},
+{qid:"q26",side:"hard",why:"Sheila speaks up after the Inspector has arrived."},
+{qid:"q27",side:"hard",why:"Birling refuses responsibility under questioning, in the hard light."},
+{qid:"q31",side:"hard",why:"Spoken in the Inspector’s inquiry."},
+{qid:"q33",side:"hard",why:"The name that ends Act 1 is spoken in the Inspector’s light."},
+{qid:"q44",side:"hard",why:"Sybil is being questioned in Act 2: the light stays hard."},
+{qid:"q49",side:"hard",why:"Eric’s confession takes place under the Inspector’s inquiry."},
+{qid:"q51",side:"hard",why:"The Inspector’s verdict in the hard light."},
+{qid:"q54",side:"hard",why:"His closing speech is the hardest light in the play."}
+];
+
+/* Seating plan: who is in the room at four moments. Each fact comes from acts.js. present lists who is on stage with the family. */
+const SEATING={
+intro:"Four moments in the evening. At each one, decide who is in the room, then check.",
+moments:[
+ {id:"toast",title:"The toast, before the doorbell",act:"1",present:["birling","sybil","sheila","gerald","eric"],
+  fact:"The family and Gerald celebrate the engagement. The Inspector has not arrived, and the light is pink and intimate."},
+ {id:"sybil",title:"Mrs Birling is questioned",act:"2",present:["sybil","birling","sheila","inspector"],
+  fact:"Gerald has left to compose himself, and Eric is absent for most of the act. Sheila tries to stop her mother, and the Inspector waits."},
+ {id:"speech",title:"The Inspector’s closing speech",act:"3",present:["birling","sybil","sheila","eric","inspector"],
+  fact:"Gerald is out of the house, and does not return until the Inspector has left. The Inspector warns of «fire and blood and anguish», then leaves."},
+ {id:"call",title:"The last telephone call",act:"3",present:["birling","sybil","sheila","eric","gerald"],
+  fact:"The Inspector has gone, and Gerald has come back. The family hear that «a police inspector is on his way here»."}],
+note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These four moments are only about who is present."
+};
+
+/* Direct it: choices a director makes, and what each may do. Effects are readings (“may”), not rules. */
+const DIRECT={
+intro:"You are directing An Inspector Calls. Make six choices, and read what each one may do to the audience.",
+choices:[
+ {id:"light",title:"The lighting when the Inspector arrives",qid:"q17",options:[
+  {k:"snap",label:"A sudden change on his entrance",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
+  {k:"creep",label:"A slow brightening over several lines",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
+  {k:"none",label:"No change at all",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
+ {id:"bell",title:"The doorbell",qid:"q15",options:[
+  {k:"sharp",label:"One loud, sharp ring that cuts across Birling",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
+  {k:"soft",label:"A polite ring, almost missed",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
+ {id:"ins",title:"How the Inspector looks at people",qid:"q19",options:[
+  {k:"long",label:"A long look before every question",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
+  {k:"quick",label:"Questions fired quickly, no looks",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
+ {id:"photo",title:"The photograph",qid:"q29",options:[
+  {k:"close",label:"Held close, shown to one person at a time",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
+  {k:"pass",label:"Passed round the table",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
+ {id:"exit",title:"How the Inspector leaves",qid:"q54",options:[
+  {k:"walk",label:"He walks out and the door closes",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
+  {k:"fade",label:"The light drops and he is simply gone",effect:"An unexplained exit leans towards the Inspector as something more than a man."},
+  {k:"stay",label:"He stays at the edge of the stage for the telephone",effect:"His presence at the end makes the final call feel like his, and may suggest the lesson cannot be left behind."}]},
+ {id:"call",title:"The final telephone",qid:"q62",options:[
+  {k:"loud",label:"A loud ring and silence",effect:"A loud ring and silence leaves the curtain to fall on a shock, which is close to the play’s ending."},
+  {k:"quiet",label:"A faint ring, heard half-way across a room",effect:"A faint ring pulls the audience in, so that they strain to hear it and feel the dread build."}]}
+]};
+
+/* Which character are you? Each answer adds a point to the characters named. ins is the joke: the Inspector is never a result. */
+const WHOAMI={
+intro:"Eight small questions. No right answers, and no marks. The point is to think about what each character would do.",
+people:["sheila","eric","gerald","birling","sybil","edna"],
+questions:[
+ {q:"A friend has been left out of a group chat. What do you do?",a:[
+  {t:"Add them back and say something, even if it is awkward.",w:{sheila:2,eric:1}},
+  {t:"Tell yourself it is not your business.",w:{birling:2,sybil:1}},
+  {t:"Message them privately and keep your name out of it.",w:{gerald:2,edna:1}},
+  {t:"Ask everyone, one at a time, what happened.",w:{ins:2}}]},
+ {q:"You are told off for something you did do. What is your first thought?",a:[
+  {t:"I should say sorry before I make it worse.",w:{sheila:2,gerald:1}},
+  {t:"It is not as bad as they are making it sound.",w:{birling:2,gerald:1}},
+  {t:"Who told them?",w:{sybil:2,birling:1}},
+  {t:"I need to be somewhere else.",w:{eric:2,edna:1}}]},
+ {q:"Your plans go wrong in front of other people.",a:[
+  {t:"I laugh it off and change the subject.",w:{gerald:2,eric:1}},
+  {t:"I get louder.",w:{birling:2,eric:1}},
+  {t:"I get very, very polite.",w:{sybil:2,edna:1}},
+  {t:"I stop and think about what I could do differently.",w:{sheila:2}}]},
+ {q:"What matters most to you in a house?",a:[
+  {t:"That it looks right when people visit.",w:{sybil:2,birling:1}},
+  {t:"That there is somewhere to go when things are bad.",w:{eric:2,sheila:1}},
+  {t:"That everything is running smoothly.",w:{edna:2,gerald:1}},
+  {t:"That nobody is left outside it.",w:{sheila:2,ins:1}}]},
+ {q:"Someone you respect says something you think is wrong.",a:[
+  {t:"I say so, even if my voice shakes.",w:{sheila:2,eric:1}},
+  {t:"I say nothing, but I remember it.",w:{edna:2,gerald:1}},
+  {t:"I agree. It is easier.",w:{gerald:1,birling:1,sybil:1}},
+  {t:"I decide they are right, and I was mistaken.",w:{birling:2,sybil:1}}]},
+ {q:"Which would you rather be called?",a:[
+  {t:"Reliable.",w:{edna:2,gerald:1}},
+  {t:"Respected.",w:{birling:2,sybil:2}},
+  {t:"Honest, even when it costs me.",w:{sheila:2,eric:1}},
+  {t:"Charming.",w:{gerald:2,eric:1}}]},
+ {q:"If the news was bad, how would you want to hear it?",a:[
+  {t:"All at once, plainly.",w:{sheila:1,ins:2}},
+  {t:"Gently, from someone I trust.",w:{eric:2,gerald:1}},
+  {t:"In private, with time to think.",w:{sybil:1,edna:2}},
+  {t:"I would rather not hear it.",w:{birling:2,sybil:1}}]},
+ {q:"At the end of a long evening, what would you do?",a:[
+  {t:"Go over what happened, and what I would change.",w:{sheila:2,eric:1}},
+  {t:"Decide it was all a misunderstanding.",w:{birling:2,gerald:1,sybil:1}},
+  {t:"Tidy up, quietly.",w:{edna:2}},
+  {t:"Stay up and talk, honestly, until it is light.",w:{eric:1,sheila:1,ins:1}}]}
+],
+results:{
+ sheila:{line:"You change when you see something clearly, even if it is uncomfortable. Sheila is the one who is shocked into learning, then keeps going.",qid:"q56"},
+ eric:{line:"You feel things strongly, and you are hardest on yourself. Eric’s story is of someone who does wrong and cannot simply move on.",qid:"q49"},
+ gerald:{line:"You smooth things over and you are good company. Gerald is helpful in a crisis, and slow to look at his own part.",qid:"q60"},
+ birling:{line:"You trust your own judgement, perhaps too much. Birling is the voice that will not take responsibility.",qid:"q27"},
+ sybil:{line:"You keep your standards high and your guard higher. Sybil is certain of her own good judgement, and what it costs others is the point.",qid:"q44"},
+ edna:{line:"You notice more than you say. Edna is the one who opens the door, and what she sees we are never told.",qid:"q16"}},
+joke:"The Inspector does not take quizzes. He sets them. Nobody gets to be him, but you leaned his way: that means you ask questions before you judge."
+};

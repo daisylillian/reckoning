@@ -81,8 +81,16 @@ function walk(v, root, path, parentKey) {
   }
 }
 for (const n of NAMES) { if (SKIP_ROOTS.has(n) || C[n] == null) continue; walk(C[n], n, "", null); }
-// quotations inside the bank's own ex fields
-QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); });
+// quotations inside the bank's own ex fields, lens model notes and guided prompts
+QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); if (q.lens) walk(q.lens, `quote ${q.id}.lens`, "", null); if (q.ask) walk(q.ask, `quote ${q.id}.ask`, "", null); });
+// the five-lens explosion: every quotation with Look closer needs lens (model notes) and ask (guided prompts), keys m i f a l, each a sentence or more
+{ const L5 = ["m", "i", "f", "a", "l"], have = QUOTES.filter(q => q.ex && (q.lens || q.ask)).length;
+  if (!have) console.log("  note: no quotation has lens/ask yet (the five-lens explosion falls back to the older ex fields)");
+  else QUOTES.filter(q => q.ex).forEach(q => ["lens", "ask"].forEach(f => {
+    const o = q[f]; if (!o || typeof o !== "object") { bad(`quote ${q.id}.${f}: missing (five keys ${L5.join(", ")})`); return; }
+    L5.forEach(k => { if (typeof o[k] !== "string" || o[k].trim().length < 12) bad(`quote ${q.id}.${f}.${k}: needs a sentence`); });
+    Object.keys(o).forEach(k => { if (!L5.includes(k)) bad(`quote ${q.id}.${f}.${k}: not one of ${L5.join(", ")}`); });
+  })); }
 // the bank's reference lists
 (C.WHOSAID || []).forEach(id => { if (!BY[id]) bad(`WHOSAID: ${id} is not in QUOTES`); });
 (C.PEOPLE || []).forEach(p => { ["key"].forEach(k => (p[k] || []).forEach(id => { if (!BY[id]) bad(`PEOPLE ${p.id}.${k}: ${id} is not in QUOTES`); })); if (p.foil) { const f = typeof p.foil === "string" ? { id: p.foil } : p.foil; if (!f || !PEOPLE_IDS.has(f.id)) bad(`PEOPLE ${p.id}.foil: ${f && f.id} is not a person`); else if (typeof p.foil === "object" && !String(f.why || "").trim()) bad(`PEOPLE ${p.id}.foil needs a why`); } });
@@ -106,8 +114,51 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
 (C.LEDGER || []).forEach((l, i) => { if (!PEOPLE_IDS.has(l.id)) bad(`LEDGER[${i}].id ${l.id} is not a person`); if (!Array.isArray(l.rv) || l.rv.length < 1) bad(`LEDGER[${i}].rv needs readings`); });
 (C.TEACH || []).forEach((t, i) => { if (!t.h || !Array.isArray(t.items)) bad(`TEACH[${i}] needs h and items`); });
 (C.HELP || []).forEach((t, i) => { if (!t.title || !Array.isArray(t.body)) bad(`HELP[${i}] needs title and body`); });
+/* Step by step (src/content/sbs.js): shapes, and that every phrase is inside the bank entry it names */
+{ const SP = C.SBS_SPINE || [], SQ = C.SBS_Q || [], inside = (id, ph) => BY[id] && flat(BY[id].text).includes(flat(ph).replace(/[.,;:!?]+$/, ""));
+  const ids = new Set(SP.map(m => m.id)), LK = ["m", "i", "f", "a", "l"], ST = new Set((C.SBS_STEPS || []).map(x => x.id));
+  if ((C.SBS_STEPS || []).length && (C.SBS_STEPS || []).length !== 5) bad("SBS_STEPS: five steps expected");
+  (C.SBS_STEPS || []).forEach(x => { ["id", "t", "h", "goal", "chk5"].forEach(k => str(x[k], `SBS_STEPS ${x.id}.${k}`)); if ((x.chk || []).length !== 3) bad(`SBS_STEPS ${x.id}: three ticks expected`); if ((x.short || []).length !== 3) bad(`SBS_STEPS ${x.id}: three short lines expected`); });
+  SP.forEach(m => { ["t", "ev", "who"].forEach(k => str(m[k], `SBS_SPINE ${m.id}.${k}`)); if (!inside(m.qid, m.quote)) bad(`SBS_SPINE ${m.id}: “${m.quote}” is not in ${m.qid}`); (m.idea || []).forEach(k => { if (!IDEA_IDS.has(k)) bad(`SBS_SPINE ${m.id}: idea ${k}`); }); (m.people || []).forEach(k => { if (!PEOPLE_IDS.has(k)) bad(`SBS_SPINE ${m.id}: person ${k}`); }); });
+  if (SP.length && (SP.length < 8 || SP.length > 10)) bad(`SBS_SPINE: about 8 to 10 moments expected, found ${SP.length}`);
+  (C.SBS_PEOPLE || []).forEach(p => { if (!PEOPLE_IDS.has(p.id)) bad(`SBS_PEOPLE: ${p.id} is not a person`); ["who", "wants", "end", "how"].forEach(k => str(p[k], `SBS_PEOPLE ${p.id}.${k}`)); if (!["yes", "no", "little"].includes(p.change)) bad(`SBS_PEOPLE ${p.id}: change must be yes, no or little`); });
+  (C.SBS_IDEAS || []).forEach(d => { if (!IDEA_IDS.has(d.id)) bad(`SBS_IDEAS: ${d.id}`); ["one", "more", "ask"].forEach(k => str(d[k], `SBS_IDEAS ${d.id}.${k}`)); (d.see || []).forEach(k => { if (!ids.has(k)) bad(`SBS_IDEAS ${d.id}: moment ${k}`); }); });
+  if ((C.SBS_IDEAS || []).length && (C.SBS_IDEAS || []).length !== 5) bad("SBS_IDEAS: five ideas expected");
+  if (SQ.length && (SQ.length < 12 || SQ.length > 15)) bad(`SBS_Q: 12 to 15 quotations expected, found ${SQ.length}`);
+  SQ.forEach(q => { const at = `SBS_Q ${q.qid}`; if (!BY[q.qid]) { bad(`${at}: not in QUOTES`); return; }
+    if (!["m", "u", "x"].includes(q.tier)) bad(`${at}: tier`);
+    ["quote", "learn"].forEach(k => { if (!inside(q.qid, q[k])) bad(`${at}.${k}: “${q[k]}” is not in the bank entry`); });
+    ["say", "w", "gap", "up"].forEach(k => str(q[k], `${at}.${k}`));
+    if (!/\[\[.+?\]\]/.test(q.gap || "")) bad(`${at}.gap needs [[gaps]]`);
+    if (!(q.k || []).length) bad(`${at}.k needs key words`);
+    LK.forEach(k => { const l = (q.L || {})[k]; if (!Array.isArray(l) || l.length !== 2 || !l.every(t => typeof t === "string" && t.trim().length > 8)) bad(`${at}.L.${k}: [question, model] expected`); });
+    (q.use || []).forEach(u => { if (!IDEA_IDS.has(u[0])) bad(`${at}.use: idea ${u[0]}`); }); if (!(q.use || []).length) bad(`${at}.use needs ideas`); });
+  if (SQ.length) { const n = t => SQ.filter(q => q.tier === t).length; if (n("m") < 5 || n("u") < 3 || n("x") < 2) bad("SBS_Q: tiers need roughly 6 must know, 5 useful, 3 stretch"); }
+  const E = C.SBS_ESSAY; if (E) { if ((E.jobs || []).length !== 4) bad("SBS_ESSAY.jobs: four jobs expected"); (E.jobs || []).forEach(j => ["k", "n", "d", "st"].forEach(k => str(j[k], `SBS_ESSAY.jobs ${j.k}.${k}`))); if (!(E.check || []).length) bad("SBS_ESSAY.check is empty"); }
+  const T = C.SBS_TEACH; if (T) (T.diag || []).forEach((d, i) => { if (!ST.has(d[3]) && !["story", "people", "ideas", "quotes", "essay"].includes(d[3])) bad(`SBS_TEACH.diag[${i}]: ${d[3]}`); });
+  const all = JSON.stringify([C.SBS_STEPS, C.SBS_SPINE, C.SBS_PEOPLE, C.SBS_IDEAS, C.SBS_Q, C.SBS_ESSAY]); if (/\b(SEND|EAL)\b/.test(all) || /lower.attain|struggling/i.test(all)) bad("Step by step pupil content must not say SEND, EAL, lower attainers or struggling"); }
+/* the newer content: shapes and references the games and views read */
+{ const PP = new Set([...PEOPLE_IDS, "inspector", "eva", "edna"]);
+  (C.GAPLINES || []).forEach((g, i) => { if (!BY[g.qid]) bad(`GAPLINES[${i}]: ${g.qid} is not in QUOTES`); else if (!BY[g.qid].text.toLowerCase().includes(String(g.word).toLowerCase())) bad(`GAPLINES[${i}]: “${g.word}” is not in ${g.qid}`); });
+  (C.PINKHARD || []).forEach((p, i) => { if (!BY[p.qid]) bad(`PINKHARD[${i}]: ${p.qid} is not in QUOTES`); if (!["pink", "hard"].includes(p.side)) bad(`PINKHARD[${i}]: side must be pink or hard`); str(p.why, `PINKHARD[${i}].why`); });
+  if (C.SEATING) (C.SEATING.moments || []).forEach((m, i) => { str(m.title, `SEATING[${i}].title`); str(m.fact, `SEATING[${i}].fact`); (m.present || []).forEach(w => { if (!PP.has(w)) bad(`SEATING[${i}]: ${w} is not a person`); }); });
+  if (C.DIRECT) (C.DIRECT.choices || []).forEach((c, i) => { if (c.qid && !BY[c.qid]) bad(`DIRECT[${i}].qid ${c.qid} is not in QUOTES`); if ((c.options || []).length < 2) bad(`DIRECT[${i}] needs two options`); (c.options || []).forEach((o, j) => { str(o.label, `DIRECT[${i}].options[${j}].label`); str(o.effect, `DIRECT[${i}].options[${j}].effect`); }); });
+  if (C.WHOAMI) { const W = C.WHOAMI, ks = new Set([...(W.people || []), "ins"]); (W.questions || []).forEach((q, i) => (q.a || []).forEach((o, j) => Object.keys(o.w || {}).forEach(k => { if (!ks.has(k)) bad(`WHOAMI q${i} a${j}: unknown character ${k}`); }))); (W.people || []).forEach(k => { if (!(W.results || {})[k]) bad(`WHOAMI: no result for ${k}`); else if (W.results[k].qid && !BY[W.results[k].qid]) bad(`WHOAMI result ${k}: ${W.results[k].qid} is not in QUOTES`); }); if (Object.keys(W.results || {}).includes("inspector") || (W.people || []).includes("inspector")) bad("WHOAMI: the Inspector must never be a result"); }
+  (C.WEIGH || []).forEach((w, i) => { if ((w.lines || []).length !== 3 || !(w.lines || []).every(id => BY[id])) bad(`WEIGH[${i}] needs three lines from QUOTES`); if (!(w.against >= 0 && w.against < 3)) bad(`WEIGH[${i}].against must be 0, 1 or 2`); ["claim", "why", "fairer"].forEach(k => str(w[k], `WEIGH[${i}].${k}`)); });
+  (C.CLINIC || []).forEach((c, i) => ["bad", "fix", "why"].forEach(k => str(c[k], `CLINIC[${i}].${k}`)));
+  (C.RIVALS || []).forEach((r, i) => { str(r.q, `RIVALS[${i}].q`); ["a", "b"].forEach(s => { if (!r[s] || !r[s].label || !r[s].text) bad(`RIVALS[${i}].${s} needs label and text`); }); (r.ev || []).forEach((x, j) => { if (!BY[x.qid]) bad(`RIVALS[${i}].ev[${j}]: ${x.qid} is not in QUOTES`); if (!["a", "b", "both"].includes(x.side)) bad(`RIVALS[${i}].ev[${j}].side must be a, b or both`); }); });
+  (C.ARCS || []).forEach((a, i) => { if (!PEOPLE_IDS.has(a.who)) bad(`ARCS[${i}].who ${a.who} is not a person`); if ((a.pts || []).length !== (C.ARC_STOPS || []).length) bad(`ARCS[${i}] needs one point for each of the ${(C.ARC_STOPS || []).length} stops`); (a.pts || []).forEach((p, j) => { if (!(p.v >= 0 && p.v <= 10)) bad(`ARCS[${i}].pts[${j}].v must be 0 to 10`); str(p.why, `ARCS[${i}].pts[${j}].why`); }); });
+  (C.RELATIONS || []).forEach((r, i) => { if (!PP.has(r.a) || !PP.has(r.b)) bad(`RELATIONS[${i}]: ${r.a} or ${r.b} is not a person`); str(r.label, `RELATIONS[${i}].label`); });
+  (C.UPGRADES || []).forEach((u, i) => { str(u.weak, `UPGRADES[${i}].weak`); str(u.better && u.better.t, `UPGRADES[${i}].better`); str(u.best && u.best.t, `UPGRADES[${i}].best`); });
+  (C.HINGES || []).forEach((h, i) => { if ((h.opts || []).length !== 4 || !(h.right >= 0 && h.right < 4)) bad(`HINGES[${i}] needs four options and a right answer 0 to 3`); str(h.q, `HINGES[${i}].q`); str(h.why, `HINGES[${i}].why`); });
+  (C.CLS_DEBATES || []).forEach((d, i) => { str(d.s, `CLS_DEBATES[${i}].s`); [...(d.for || []), ...(d.against || [])].forEach(id => { if (!BY[id]) bad(`CLS_DEBATES[${i}]: ${id} is not in QUOTES`); }); });
+  (C.THESIS ? C.THESIS.methods || [] : []).forEach(m => { if (!TERM_IDS.has(m)) bad(`THESIS.methods: ${m} is not in TERMS`); });
+  Object.keys(C.NOWUSE || {}).forEach(k => str(C.NOWUSE[k], `NOWUSE.${k}`));
+  const eggTotal = (C.EDNA || []).length; if (eggTotal && eggTotal < 32 && !process.env.CONTENT_DIR) bad(`EDNA: ${eggTotal} secrets, the brief asks for at least 32`);
+  (C.EDNA || []).forEach(e => { if (["tap", "visit", "look"].includes(e.how) && !String(e.arg || "").trim()) bad(`EDNA ${e.id}: ${e.how} needs arg`); if (e.how === "look" && !BY[e.arg]) bad(`EDNA ${e.id}: look arg ${e.arg} is not in QUOTES`); });
+}
 /* Edna’s list: the engine implements these mechanic ids (src/features/secrets.js) */
-const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "flicker", "morning", "hold-eva", "props-all"];
+const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins"];
 const seenEdna = new Set();
 (C.EDNA || []).forEach((e, i) => {
   if (seenEdna.has(e.id)) bad(`EDNA[${i}]: duplicate id ${e.id}`); seenEdna.add(e.id);
@@ -136,10 +187,10 @@ else {
   const dir = mkdtempSync(join(tmpdir(), "reckoning-views-"));
   const FILE = join(dir, "test.html");
   writeFileSync(FILE, "<!doctype html><html lang=en-GB><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'></head><body>\n" + html + "\n</body></html>");
-  const fixed = ["home", "play", "chain", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.ledger", "games.interrogate", "games.tf", "games.review", "book", "classroom", "teachers", "help", "edna", "act.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
+  const fixed = ["home", "play", "chain", "people", "ideas", "context", "quotes", "steps", "exam", "pastq", "decode", "models", "glossary", "soon", "planner", "games", "games.who", "games.order", "games.ledger", "games.interrogate", "games.tf", "games.review", "games.gap", "games.pink", "games.seat", "games.direct", "games.grade", "games.quiz", "games.cards", "trace", "trace.person.sheila", "trace.idea.R", "arcs", "quotes.weigh", "quotes.clinic", "write", "write.thesis", "write.plan", "write.worked", "write.upgrade", "write.check", "write.drc", "write.timed", "organiser", "organiser.cards", "organiser.hunt", "ideas..rivals", "book", "classroom", "teachers", "help", "edna", "act.nope", "person.nobody", "idea.nothing", "steps.9.nope"];
   const routes = fixed.concat((C.ACTS || []).map(a => "act." + a.n), (C.PEOPLE || []).map(p => "person." + p.id), (C.IDEAS || []).map(i => "idea." + i.id),
     ["play..timeline", "ideas..debates", "context..fixes", "exam..frames", "exam..practice", "models.2024-02", "steps.1.pr-01", "decode.pr-01", "pastq..y2025"],
-    (C.STEPS || []).map(s => "steps." + s.n + "." + ((C.STEPS[0].example || {}).pq || (C.PASTQ || [])[0].id)),
+    ["steps.story", "steps.story.10", "steps.people", "steps.ideas", "steps.quotes", "steps.essay", "steps.teachers"].concat((C.SBS_PEOPLE || []).map(p => "steps.people." + p.id), (C.SBS_IDEAS || []).map(i => "steps.ideas." + i.id), (C.SBS_Q || []).map(q => "steps.quotes." + q.qid), (C.PASTQ || []).slice(0, 2).map(p => "steps.essay." + p.id)),
     (C.PASTQ || []).slice(0, 3).flatMap(p => ["steps.1." + p.id, "steps.6." + p.id, "decode." + p.id, "models." + p.id]));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   for (const w of [1280, 390]) {
@@ -184,12 +235,14 @@ else {
         if (errs.length) bad(`${w}px show ${show} look closer ${id}: ${errs.slice(0, 2).join(" | ")}`);
         if (!d.open || d.len < 40) bad(`${w}px show ${show} look closer ${id}: the dialog did not open`);
         if (d.sx) bad(`${w}px show ${show} look closer ${id}: the dialog scrolls sideways`);
+        const lens = await page.evaluate(() => ({ n: document.querySelectorAll("#dlg .xp-l").length }));
+        if (lens.n !== 5) bad(`${w}px show ${show} look closer ${id}: expected five lenses, found ${lens.n}`);
         await page.keyboard.press("Escape");
       }
     }
     // Recall on: a few views, no errors
     await page.evaluate(() => { const b = document.querySelector('[data-act="setRecall"]'); if (b && !document.documentElement.hasAttribute("data-recall")) b.click(); });
-    for (const r of ["play", "act.1", "person." + ((C.PEOPLE || [])[0] || {}).id, "quotes", "soon", "games.who", "exam", "steps.1.2024-01", "steps.3.2024-01", "steps.4.2024-01", "context", "ideas", "models.2024-02", "glossary", "games.ledger", "games.order"]) {
+    for (const r of ["play", "act.1", "person." + ((C.PEOPLE || [])[0] || {}).id, "quotes", "soon", "games.who", "exam", "steps.1.2024-01", "steps.3.2024-01", "steps.4.2024-01", "context", "ideas", "models.2024-02", "glossary", "games.ledger", "games.order", "games.gap", "trace.person.sheila", "arcs", "write.check", "organiser", "classroom", "quotes.weigh"]) {
       errs.length = 0; await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(60);
       if (errs.length) bad(`${w}px recall #${r}: ${errs.slice(0, 2).join(" | ")}`);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad(`${w}px recall #${r}: the page scrolls sideways`);

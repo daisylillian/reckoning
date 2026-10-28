@@ -10,15 +10,18 @@ html[data-curtain="rising"] .mast::before,html[data-curtain="rising"] .mast::aft
 html[data-bell] .bell .bell-b{animation:rk-ring .7s ease-out;transform-box:fill-box;transform-origin:50% 0}
 html[data-bell] .bell .bell-spring{animation:rk-spring .7s ease-out;transform-box:fill-box;transform-origin:50% 0}
 html[data-bell] .bell::after{animation:rk-ripple .7s ease-out}
-html[data-bell] .proscenium{filter:brightness(1.12) saturate(1.1)}
 @keyframes rk-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
 @keyframes rk-spring{0%,100%{transform:scaleY(1)}20%{transform:scaleY(1.35)}45%{transform:scaleY(.8)}70%{transform:scaleY(1.12)}}
-@keyframes rk-ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
-/* the lights flicker when the lighting changes: brighter and harder arrives */
-html[data-flicker] body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#fffdf4;animation:rk-flicker 1s steps(1,end) both}
-@keyframes rk-flicker{0%{opacity:0}8%{opacity:.75}16%{opacity:0}26%{opacity:.35}30%{opacity:0}44%{opacity:.9}52%{opacity:.1}64%{opacity:.6}100%{opacity:0}}
-html[data-flicker] .proscenium{animation:rk-stageflick 1s steps(1,end)}
-@keyframes rk-stageflick{0%,30%,60%{filter:brightness(.4)}15%,45%,100%{filter:brightness(1.3)}}
+@keyframes rk-ripple{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.6)}}
+/* Nothing flashes. A change of lighting cross-fades the colour tokens slowly (01-tokens.css registers them, so they
+   can be animated); the lamp secret (html[data-dim], 2.4s, set once) lets the room dim gently and come back.
+   No white burst, no strobing, nothing faster than a slow breath. */
+html[data-dim] body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#140a0e;animation:rk-dim 2.4s ease-in-out both}
+@keyframes rk-dim{0%,100%{opacity:0}40%,60%{opacity:.22}}
+html[data-dim] .proscenium{filter:brightness(.7);transition:filter 1s ease}
+/* a timer ends: the clock face rocks twice, gently */
+html[data-clock="strike"] .clock{animation:rk-strike 2.2s ease-in-out;display:inline-block}
+@keyframes rk-strike{0%,50%,100%{transform:rotate(0)}12%,62%{transform:rotate(-4deg)}25%,75%{transform:rotate(3deg)}}
 /* each page arrives like a turned programme leaf */
 .view{animation:rk-leaf .38s ease-out both}
 @keyframes rk-leaf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -65,11 +68,11 @@ html[data-flicker] .proscenium{animation:rk-stageflick 1s steps(1,end)}
 .edna-peek.in .ep-head{transform-box:fill-box;transform-origin:100% 100%;animation:rk-peek 2.6s ease-in-out .5s both}
 @keyframes rk-peek{0%{transform:translateX(14px)}25%{transform:translateX(0)}45%{transform:rotate(-6deg)}65%{transform:rotate(-6deg)}85%,100%{transform:rotate(0)}}
 /* the telephone shivers on the sideboard, and on the button */
-html:has(#phone-ring:not([hidden])) .mast::after{animation:rk-shiver .1s linear infinite}
-.phone-ring:not([hidden]){animation:rk-call 1.2s ease-in-out infinite}
-.phone-ring::after{animation:rk-shiver .1s linear infinite}
+html:has(#phone-ring:not([hidden])) .mast::after{animation:rk-shiver .6s ease-in-out infinite}
+.phone-ring:not([hidden]){animation:rk-call 2s ease-in-out infinite}
+.phone-ring::after{animation:rk-shiver .6s ease-in-out infinite}
 @keyframes rk-shiver{0%,100%{translate:0 0}25%{translate:-1px 0}75%{translate:1px 0}}
-@keyframes rk-call{0%,100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.55),0 0 0 0 var(--red)}50%{box-shadow:0 12px 30px -8px rgba(0,0,0,.55),0 0 0 8px transparent}}
+@keyframes rk-call{0%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-1.5deg)}20%{transform:translateX(-50%) rotate(1.5deg)}30%{transform:translateX(-50%) rotate(0)}}
 /* small kindnesses */
 .btn.lens:hover .ic{transform:rotate(-14deg) scale(1.15)}
 .btn.keep[aria-pressed="true"] .pin-head{animation:rk-pop .4s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box;transform-origin:50% 50%}

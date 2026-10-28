@@ -23,7 +23,7 @@ const TEACH=[
 {k:"debate",h:"Debate lines",note:"Five-minute talk tasks. Insist on a quotation or a moment in every answer.",items:[
 {t:"Is Gerald a good man?",how:"Two sides. One uses his rescue of Daisy; the other uses the ring in Act 3 and the word ‘install’. Ask the room to move to the side the evidence supports at the end."},
 {t:"Does it matter who the Inspector is?",how:"Pupils argue that it does and does not, using the hospital check and the final call. Land on the point that the admitted conduct stands either way."},
-{t:"Eric or Sybil: whose harm is worse?",how:"Your notes warn that ‘worst’ replaces analysis with judgement. Ask instead: who had which power, what was foreseeable, how did each respond afterwards?"},
+{t:"Eric or Sybil: whose harm is worse?",how:"The word ‘worst’ replaces analysis with judgement. Ask instead: who had which power, what was foreseeable, how did each respond afterwards?"},
 {t:"Is Priestley only attacking capitalism?",how:"Weigh the evidence for (profit sums, disposable labour) and the complications (Gerald’s kindness, Sheila’s growth, the Inspector’s ‘one body’)."},
 {t:"Are the young automatically better?",how:"Use Gerald, Sheila and Eric. Pupils decide whether age or willingness to learn explains the difference."}]},
 
@@ -80,6 +80,6 @@ const TEACH=[
 {t:"Lesson 1: the chain",how:"Read Act 1. Build the chain of events from the first three confessions. Look closer at “unsinkable, absolutely unsinkable” and “a man has to mind his own business and look after himself and his own”."},
 {t:"Lesson 2: secrets and traps",how:"Read Act 2. Compare Gerald’s story with Sheila’s sarcasm. Look closer at “Girls of that class –” and the Go and look for the father passage. Discuss dramatic irony through delay."},
 {t:"Lesson 3: after the Inspector",how:"Read Act 3. Discuss what each character does when the Inspector has gone. Look closer at “We are members of one body” and the final stage direction."},
-{t:"Lesson 4: planning",how:"Choose a past question. Practise the six steps on the Write the essay page. Plan in five minutes, share, swap."},
+{t:"Lesson 4: planning",how:"Choose a past question. Pupils build a thesis and plan on the Write page, then use Worked examples with the fade set to “mine first”. Plan in five minutes, share, swap."},
 {t:"Lesson 5: write and lift",how:"Write one paragraph. Compare with the model that sits one level above. Rewrite the weakest sentence."}]}
 ];

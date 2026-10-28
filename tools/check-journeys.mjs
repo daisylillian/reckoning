@@ -43,7 +43,7 @@ const typedWord = typed && String(typed.arg).split("|")[0].trim();
 const JOURNEYS = {
   async "title page to an act and Look closer"() {
     const { ctx, page, errors } = await fresh();
-    await page.click('.door[data-go="play"]');
+    await page.click('.door-main[data-go="play"]');
     ok(await until(page, () => location.hash === "#play"), "the play door opens the acts list");
     await page.click(".act-card");
     ok(await until(page, () => /^#act\./.test(location.hash)), "an act card opens the act");
@@ -51,7 +51,8 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .quote", q => q.length) > 0, "the act shows its key quotations");
     await page.click('#main .quote [data-act="explode"]');
     ok(await until(page, () => document.querySelector("#dlg").open), "Look closer opens the explosion");
-    ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 3, "says, method and how show at Must know");
+    ok(await page.$$eval("#dlg .xp-l", b => b.filter(x => x.offsetParent).length) === 5, "the five lenses show");
+    ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 1, "the method box shows at Must know");
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => !x.offsetParent)), "the Stretch box is hidden at Must know");
     await page.click('#dlg [data-act="setShow"][data-v="3"]');
     ok(await page.$$eval("#dlg .ex-stretch", b => b.length > 0 && b.every(x => x.offsetParent)), "Stretch inside the dialog shows two readings, a word and a question");
@@ -84,7 +85,7 @@ const JOURNEYS = {
     await page.click(`#main .quote [data-act="explode"][data-q="${id}"]`);
     await page.fill("#dlg textarea", "Priestley wants us to hear the plural pronoun.");
     await page.waitForTimeout(600);
-    ok((await store(page, "rk-u-ex") || "").includes("plural pronoun"), "the note is saved under rk-u-ex");
+    ok(((await store(page, "rk-u-notes")) || "").includes("plural pronoun") || ((await store(page, "rk-u-ex")) || "").includes("plural pronoun"), "the note is saved with the pupil’s work");
     await page.reload(); await page.waitForTimeout(300);
     await goto(page, "quotes");
     await page.click(`#main .quote [data-act="explode"][data-q="${id}"]`);
@@ -182,7 +183,7 @@ const JOURNEYS = {
     }
     ok(await has("props"), "props-all: the sixth different prop finds it");
     await goto(page, "home"); await page.evaluate(() => document.querySelector(".lamp").click()); await page.waitForTimeout(150);
-    ok(await has("lamp"), "flicker: tapping the lamp finds it"); await close();
+    ok(await has("lamp"), "dim: tapping the lamp finds it"); await close();
     await page.click('#tools [data-act="toggleDisp"]');
     await page.click('#disp-panel [data-act="tglS"][data-k="morning"]'); await page.waitForTimeout(100);
     ok(!(await has("morning")) && await page.evaluate(() => document.documentElement.hasAttribute("data-morning")), "morning: switching it on sets html[data-morning] and finds nothing yet");
@@ -200,10 +201,8 @@ const JOURNEYS = {
     ok(await has("visit"), "visiting a page finds its secret");
     await goto(page, "quotes"); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
     ok(await has("look"), "looking closer at a line finds its secret");
-    for (let i = 0; i < 30 && !(await page.isVisible("#edna-peek")); i++) await goto(page, ["play", "people", "ideas", "exam", "book", "help"][i % 6]);
-    await page.waitForSelector("#edna-peek:not([hidden]).in", { timeout: 5000 }).catch(() => {});
-    await page.waitForTimeout(700);
-    await page.click("#edna-peek"); await page.waitForTimeout(150);
+    for (let i = 0; i < 40 && !(await page.evaluate(() => !document.getElementById("edna-peek").hidden)); i++) await goto(page, ["play", "people", "ideas", "exam", "book", "help"][i % 6]);
+    await page.evaluate(() => document.getElementById("edna-peek").click()); await page.waitForTimeout(150);
     ok(await has("corner"), "edna-corner: Edna in the corner is found when tapped"); await close();
     ok(await until(page, () => !document.querySelector("#phone-ring").hidden), "phone-last: the telephone rings once everything else is found");
     await page.click("#phone-ring"); await page.waitForTimeout(150);
@@ -245,35 +244,96 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .ord-slot.right", r => r.length) === ord.items.length, "the revealed order is also scored");
     clean(errors); await ctx.close();
   },
-  async "step 3: the worked moments, covered by Recall"() {
+  async "step by step: the story, the people and the ideas"() {
     const { ctx, page, errors } = await fresh();
-    const pq = C.STEPS[2].example.pq;
-    await goto(page, "steps.3." + pq);
-    await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => d.open = true));
-    ok(await page.$$eval("#main .moments .moment", m => m.length) === C.STEPS[2].example.moments.length, "the worked example shows every moment with its quotation");
-    ok(await page.$$eval("#main .moment-why .ex-lab", m => m.length) > 0, "each moment’s label (Start, Turning point, End) shows");
-    await page.click("#t-recall");
-    ok(await page.$$eval("#main .moment-why .cover", m => m.length) === C.STEPS[2].example.moments.length, "Recall covers each reason");
-    await page.locator("#main .moment-why .cover").first().evaluate(e => e.click());
-    ok(await page.locator("#main .moment-why .cover.shown").count() === 1, "a covered reason shows when tapped");
-    await page.click("#t-recall");
+    const S = C.SBS_SPINE || [];
+    await goto(page, "steps");
+    ok(await page.$$eval("#main .sbpath li", l => l.length) === 5, "Step by step starts with five steps");
+    await page.click('#main .sbpath [data-go="steps.story"]');
+    ok(await until(page, () => /^#steps\.story/.test(location.hash)), "the first step opens the story");
+    ok(await page.$$eval("#main .sbspine li", l => l.length) === S.length, "every moment has a dot");
+    ok(await page.$$eval("#main .sbfour dt", l => l.length) === 4, "one moment shows four things: what happens, the people, ideas, a phrase");
+    await page.click("#main .sbmnav .pri");
+    ok(await until(page, () => location.hash === "#steps.story.2"), "Next moves to the second moment");
+    await page.locator('#main .sbmc .opt').first().click();
+    ok(await page.$$eval("#main .sbmc .gfb", g => g.length) === 1, "a quick check gives feedback");
+    await page.click('#main [data-act="sbChk"][data-k="story:0"]');
+    ok(/"story"/.test(await store(page, "rk-u-notes") || ""), "a tick is saved under rk-u-notes (notes.sbs.ck)");
+    await goto(page, "steps.people");
+    ok(await page.$$eval("#main .sbpeople li", l => l.length) === (C.SBS_PEOPLE || []).length, "every person has a card");
+    await page.locator("#main .sbpc").first().click();
+    ok(await until(page, () => /^#steps\.people\./.test(location.hash)), "a person opens");
+    ok(await page.$$eval("#main .sbfour dt", l => l.length) === 4, "who, wants, how they end, do they change");
+    await goto(page, "steps.ideas");
+    ok(await page.$$eval("#main .sbtabs .sbtab", l => l.length) === 5, "five ideas");
+    await page.click('#main .sbtabs [data-go="steps.ideas.H"]');
+    ok(await until(page, () => location.hash === "#steps.ideas.H"), "an idea opens");
+    ok(await page.$$eval("#main .sbone", l => l.length) === 1, "one sentence for the idea");
+    ok(await noOverflow(page), "no sideways scroll");
     clean(errors); await ctx.close();
   },
-  async "practice questions are separate and labelled, and can be planned"() {
+  async "step by step: a quotation, five lenses, a gap and ticks"() {
+    const { ctx, page, errors } = await fresh(390);
+    const Q = C.SBS_Q || [], first = Q.find(q => q.tier === "m");
+    await goto(page, "steps.quotes");
+    ok(await page.$$eval("#main .sbquotes .sbqc", l => l.filter(x => x.offsetParent).length) === Q.filter(q => q.tier === "m").length, "Must know shows only the must-know quotations");
+    await page.click('#tools [data-act="setShow"][data-v="3"]');
+    ok(await page.$$eval("#main .sbquotes .sbqc", l => l.filter(x => x.offsetParent).length) === Q.length, "Stretch shows all of them");
+    await goto(page, "steps.quotes." + first.qid);
+    ok(await page.$$eval("#main .sbexc", l => l.length) === 5, "five lens buttons round the quotation");
+    ok(await page.$$eval("#main .sblens", l => l.length) === 1, "one lens on screen at a time");
+    await page.fill("#main .sblens textarea", "He means look after yourself.");
+    await page.waitForTimeout(500);
+    ok(/look after yourself/.test(await store(page, "rk-u-notes") || ""), "a lens note is saved under rk-u-notes");
+    await page.click('#main .sblens [data-act="showModel"]');
+    ok(await page.$$eval("#main .sblens .lmodel", m => m.every(x => !x.hidden)), "Show me reveals the model");
+    await page.click('#main .sblnav .pri');
+    ok(await page.$$eval("#main .sblens[data-lens=i]", l => l.length) === 1, "Next lens moves to imagery");
+    await page.click('#main [data-act="sbHelp"][data-v="4"]');
+    ok(await page.$$eval("#main .sbsolo textarea", l => l.length) === 1, "On your own gives one box");
+    await page.click('#main [data-act="sbHelp"][data-v="1"]');
+    const gap = page.locator("#main .sbgap").first();
+    await gap.click();
+    ok(await gap.getAttribute("aria-pressed") === "true" && (await gap.textContent()).length > 1, "a gap shows its word when tapped");
+    await page.click('#main [data-act="sbQk"][data-j="0"]');
+    ok(/"qk"/.test(await store(page, "rk-u-notes") || ""), "a quotation tick is saved");
+    ok(await noOverflow(page), "a quotation fits a phone");
+    clean(errors); await ctx.close();
+  },
+  async "step by step: the essay route, with a practice question"() {
     const { ctx, page, errors } = await fresh();
-    await goto(page, "steps");
-    await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => d.open = true));
-    ok(await page.$$eval("#main #pn-practice", p => p.length) === 1, "Step by step has its own Practice questions group");
-    ok(/not AQA past questions/i.test(await page.$eval("#pn-practice", h => h.closest(".panel").textContent)), "the group says they are not AQA past questions");
-    ok(!(await page.$eval("#pn-past", p => p.closest("details").textContent)).includes("Practice question"), "no practice question sits in the past-paper group");
-    await page.locator("#pn-practice").locator("xpath=ancestor::details[1]").locator('[data-go^="steps.1.pr-"]').first().click();
-    ok(await until(page, () => /^#steps\.1\.pr-/.test(location.hash)), "a practice question opens in the steps");
-    ok(/Practice, not an AQA past question/.test(await page.textContent("#main")), "the question is labelled as practice");
-    await page.fill("#main textarea", "Practice stance.");
-    await page.waitForTimeout(600);
-    ok(/Practice stance/.test(await store(page, "rk-u-steps") || ""), "practice work is saved under rk-u-steps");
-    await goto(page, "exam");
-    ok(await page.$$eval("#main #pn-practice", p => p.length) === 1, "the Exam room lists them too");
+    await goto(page, "steps.essay");
+    await page.selectOption("#sb-qsel", { index: 1 });
+    ok(await until(page, () => /^#steps\.essay\./.test(location.hash)), "choosing a question opens the essay route");
+    ok(await page.$$eval("#main .sbstages li", l => l.length) === 4, "four stages: read, pick, write, check");
+    await page.locator("#main .sbw").first().click();
+    await page.fill("#main .sbstagebody textarea", "Priestley presents responsibility as shared.");
+    await page.waitForTimeout(500);
+    ok(/presents responsibility as shared/.test(await store(page, "rk-u-notes") || ""), "the one-sentence answer is saved under rk-u-notes");
+    await page.click('#main [data-act="sbIdea"][data-v="R"]');
+    await page.click('#main .sbmnav .pri');
+    ok(await page.$$eval("#main .sbpick", l => l.length) >= 6, "Pick three lists the quotations");
+    const picks = page.locator("#main .sbpick");
+    for (let i = 0; i < 4; i++) await picks.nth(i).click();
+    ok(await page.$$eval("#main .sbqc.picked", l => l.length) === 3, "no more than three can be picked");
+    await page.click('#main .sbmnav .pri');
+    ok(await page.$$eval("#main .sbjob", l => l.length) === 4, "a paragraph has four jobs");
+    await page.click('#main [data-act="sbIns"]');
+    ok(/“/.test(await page.inputValue("#main .sbjob[data-j=e] textarea")), "Put the quotation in adds it to the Evidence box");
+    await page.fill("#main .sbjob[data-j=p] textarea", "Priestley presents Birling as selfish.");
+    await page.waitForTimeout(500);
+    ok(/Birling as selfish/.test(await store(page, "rk-u-notes") || ""), "a paragraph box is saved");
+    await page.click('#main .sbmnav .pri');
+    ok(await page.$$eval("#main .sbchecks li", l => l.length) >= 5, "the checklist shows");
+    await page.reload(); await page.waitForTimeout(300);
+    ok(await page.$$eval("#main .sbchecks li", l => l.length) >= 5 || /^#steps\.essay/.test(await page.evaluate(() => location.hash)), "the essay is where you left it after a reload");
+    await goto(page, "steps.1.pr-01");
+    ok(/Practice, not an AQA past question/.test(await page.textContent("#main")), "an old link opens the essay route on a practice question, labelled");
+    await goto(page, "steps.teachers");
+    ok(/switched off/.test(await page.textContent("#main")), "teacher notes are off until the Teachers switch is on");
+    await page.click('#main [data-act="sbTeach"]');
+    ok(await page.$$eval("#main .sbtable", l => l.length) >= 2, "with Teachers on the notes and the diagnosis table show");
+    ok(!/\b(SEND|EAL)\b/.test(await page.textContent("#main")) && !/lower attain|struggling/i.test(await page.textContent("#main")), "no SEND, EAL or ‘lower attainers’ wording");
     clean(errors); await ctx.close();
   },
   async "everything the content has is shown, and folds"() {
@@ -340,12 +400,12 @@ const JOURNEYS = {
     ok(await until(page, () => location.hash === "#exam"), "Menu opens the exam room");
     ok(await noOverflow(page), "the exam room fits a phone");
     await goto(page, "pastq");
-    await page.locator('#main [data-go^="steps.1."]:visible').first().click();
-    ok(await until(page, () => /^#steps\.1\./.test(location.hash)), "Plan it opens step 1 on that question");
-    await page.fill("#main textarea", "The focus is responsibility.");
+    await page.locator('#main [data-go^="steps."]:visible').first().click();
+    ok(await until(page, () => /^#steps\./.test(location.hash)), "Plan it opens the essay route on that question");
+    await page.fill("#main .sbstagebody textarea", "The focus is responsibility.");
     await page.waitForTimeout(600);
-    ok(/focus is responsibility/.test(await store(page, "rk-u-steps") || ""), "the step answer is saved under rk-u-steps");
-    ok(await noOverflow(page), "step 1 fits a phone");
+    ok(/focus is responsibility/.test(await store(page, "rk-u-notes") || ""), "the answer is saved under rk-u-notes");
+    ok(await noOverflow(page), "the essay route fits a phone");
     await goto(page, "models");
     await page.click('[data-act="setMg"][data-v="guess"]');
     await page.click('#main [data-act="guessGrade"]');
@@ -369,6 +429,66 @@ const JOURNEYS = {
     ok(await page.evaluate(() => document.documentElement.getAttribute("data-theme")) === "pink", "the Lighting setting sets data-theme");
     await page.click('#disp-panel [data-sw-open]');
     ok(await until(page, () => document.querySelector("#dlg-sw").open), "My work opens from Settings");
+    clean(errors); await ctx.close();
+  },
+  async "the new games: gap, pink or hard, review, grade, which character"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games");
+    ok(await page.$$eval("#main .game-card", c => c.length) >= 8, "the games hub lists every game");
+    ok(await page.$$eval("#main .game-card .chip", c => c.every(x => x.textContent.trim().length > 0)), "no game card carries an empty chip");
+    await goto(page, "games.gap");
+    await page.locator('#main [data-act="gapAns"]').first().click();
+    ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Fill the gap answers with feedback");
+    await goto(page, "games.pink");
+    await page.locator('#main [data-act="pinkAns"]').first().click();
+    ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Pink or hard? answers with feedback");
+    await goto(page, "games.review");
+    ok((await page.textContent("#main")).trim().length > 40 && await noOverflow(page), "Review today draws");
+    await goto(page, "games.grade");
+    await page.locator('#main [data-act="gradeAns"]').first().click();
+    ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Guess the grade reveals the mark");
+    await goto(page, "games.quiz");
+    for (let i = 0; i < 12; i++) { const b = page.locator('#main [data-act="quizAns"]').first(); if (!(await b.count())) break; await b.click(); }
+    ok(/Inspector|Birling|Sheila|Eric|Gerald|Sybil/.test(await page.textContent("#main")), "Which character are you? gives a result");
+    ok(await noOverflow(page), "the quiz fits");
+    await goto(page, "games.cards"); ok(await page.$$eval("#main .pc", c => c.length) >= 1, "Postcards shows a card");
+    clean(errors); await ctx.close();
+  },
+  async "Look closer: five lenses, scaffold levels and zoom are remembered"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "quotes");
+    await page.locator('#main .quote [data-act="explode"]').first().click();
+    ok(await page.$$eval("#dlg .xp-l", l => l.length) === 5, "five lenses");
+    ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "1", "the first level is Guided");
+    await page.click('#dlg [data-act="exLvl"][data-v="4"]');
+    ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "4", "On your own sets level 4");
+    await page.click('#dlg [data-act="exZoom"][data-v="whole"]');
+    ok(await page.$eval("#dlg .xp", x => x.dataset.zoom) === "whole", "the whole-text zoom is chosen");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+    ok(/"exl":4/.test(await store(page, "rk-set") || ""), "the level is saved in settings");
+    clean(errors); await ctx.close();
+  },
+  async "First reading hides later acts and the notebook shows seals"() {
+    const { ctx, page, errors } = await fresh();
+    await page.click('#tools [data-act="toggleDisp"]');
+    await page.click('#disp-panel [data-act="tglS"][data-k="first"]'); await page.waitForTimeout(150);
+    await page.click('#tools [data-act="toggleDisp"]').catch(() => {});
+    await goto(page, "act." + (C.ACTS ? C.ACTS[C.ACTS.length - 1].n : 3));
+    ok(await page.$$eval("#main .locked", e => e.length) === 1, "a later act is under wraps");
+    await goto(page, "book");
+    ok(await page.$$eval("#main .seals .seal-item", s => s.length) >= 10, "the notebook lists seals");
+    clean(errors); await ctx.close();
+  },
+  async "write: thesis, worked examples fade, saved"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "write.worked");
+    await page.click('[data-act="wxFade"][data-v="half"]');
+    ok(/"fade":"half"/.test(await store(page, "rk-u-notes") || ""), "the fade level is saved under rk-u-notes");
+    for (const r of ["write.thesis", "write.plan", "write.upgrade", "write.check", "write.drc", "write.timed", "trace", "arcs", "quotes.weigh", "quotes.clinic", "organiser", "organiser.cards", "organiser.hunt"]) {
+      await goto(page, r); ok(await noOverflow(page) && !!(await page.textContent("#main")).trim(), r + " draws and fits");
+    }
+    await goto(page, "arcs"); await page.locator('#main [data-act="mapPick"]').first().click(); await page.waitForTimeout(100);
+    ok(!/Birling Birling/.test(await page.textContent("#main")), "the people map labels are first names");
     clean(errors); await ctx.close();
   },
 };

@@ -11,3 +11,12 @@ npm run verify         # fails unless dist/ is the current build
 npm run check:quotes   # the quotation bank check alone (no browser)
 npm run check          # build, then views, journeys and saved work
 ```
+
+## Links
+- Live: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (only versions Daisy has approved)
+- Test: made with the overhaul
+
+## Versions
+| Version | Date | Live artifact version | What |
+|---|---|---|---|
+| 1 | 23 Oct 2026 | 1792756531-8593 | First pass: engine, content and the 1912/1945 look (PR #1). Made live by Daisy's choice of the first test link. |

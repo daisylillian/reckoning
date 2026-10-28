@@ -189,7 +189,7 @@ function swReload(m,n){clearTimeout(svT);try{localStorage.setItem("rk-sw-return"
 /* ---------- the dialogue ---------- */
 const SW_NAMES={"rk-set":"Settings","rk-u-saved":"Kept lines","rk-u-words":"Terms","rk-u-eggs":"Secrets found","rk-u-studied":"Acts read","rk-u-rc":"Review records",
  "rk-u-notes":"Your notes and games","rk-u-ex":"Notes on quotations","rk-u-steps":"Step by step","rk-u-plan":"Plans","rk-u-bookNotes":"Notes on kept lines","rk-u-self":"Self-assessment"};
-const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Doorbell rung",lastAct:"Last act opened"};
+const SW_SET={show:"Show level",size:"Text size",ov:"Colour overlay",ovA:"Overlay strength",clear:"Clear reading",ruler:"Reading ruler",calm:"Calmer motion",theme:"Lighting",rate:"Reading speed",chosen:"Show chosen",present:"Present",recall:"Recall",sound:"Sound",rung:"Doorbell rung",lastAct:"Last act opened",morning:"Morning",year:"Class",timed:"Timed tasks",first:"First reading",cnotes:"Content notes",big:"Bigger buttons",curtainCall:"Curtain call unlocked",exl:"Look closer help"};
 function swShort(s,n){s=String(s).replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function swLabel(k,path){const base=SW_NAMES[k]||k;path=path||[];if(!path.length)return base;
  if(k==="rk-set")return base+" · "+(SW_SET[path[0]]||path[0]);

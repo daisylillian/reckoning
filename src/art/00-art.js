@@ -25,3 +25,34 @@ const ART={
  tile:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44C24 34 18 30 14 26C10 22 12 16 17 17C21 18 22 23 20 26M24 44C24 34 30 30 34 26C38 22 36 16 31 17C27 18 26 23 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M24 30C19 27 18 18 24 6C30 18 29 27 24 30Z" fill="currentColor"/><path d="M24 30C21 26 21.4 18 24 12C26.6 18 27 26 24 30Z" style="fill:var(--card,#fff)" opacity=".5"/><path d="M6 44C10 40 14 40 18 44M30 44C34 40 38 40 42 44" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
  person:{}
 };
+
+/* THE FIVE LENSES of the department's quote explosion: Meaning (a question mark), Imagery (an eye), Feeling (a heart),
+   Writer's aims (a dartboard with a dart in it), Link (a chain link). Bold cut-paper shapes, currentColor, 24 x 24.
+   ART.lens stays the Look closer reading glass (a string, for art("lens")) and also carries the five as .m .i .f .a .l;
+   the same five are ART.lens5, and the glass alone is ART.lensIcon. */
+(()=>{
+ const ic=(k,body)=>`<svg viewBox="0 0 24 24" class="ic ic-lens5 ic-lens-${k}" aria-hidden="true" focusable="false">${body}</svg>`;
+ const L={
+  m:ic("m",`<path d="M7.6 8.4a4.4 4.4 0 1 1 6.6 3.8c-1.5.9-2.2 1.8-2.2 3.4v.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20.2" r="1.9" fill="currentColor"/>`),
+  i:ic("i",`<path fill-rule="evenodd" d="M1.6 12C4.4 7.2 7.9 4.8 12 4.8s7.6 2.4 10.4 7.2C19.6 16.8 16.1 19.2 12 19.2S4.4 16.8 1.6 12zM12 7.4a4.6 4.6 0 1 0 .01 0z" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="13.2" cy="10.8" r=".8" style="fill:var(--card,#fff)"/>`),
+  f:ic("f",`<path d="M12 21.2S3.8 16.4 2.2 11C1.1 7.3 3.4 3.8 7 3.8c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 3.6 0 5.9 3.5 4.8 7.2C20.2 16.4 12 21.2 12 21.2z" fill="currentColor"/><path d="M6.4 7.6c.6-1 1.6-1.4 2.6-1.2" fill="none" style="stroke:var(--card,#fff)" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>`),
+  a:ic("a",`<path fill-rule="evenodd" d="M11 2.6a9.4 9.4 0 1 0 .01 0zM11 5.2a6.8 6.8 0 1 1-.01 0zM11 7.8a4.2 4.2 0 1 0 .01 0zM11 10.2a1.8 1.8 0 1 1-.01 0z" fill="currentColor"/><path d="M11.4 11.6L21 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 1.4l1 2.6 2.6 1-1.6 1.6-2.4-.8-.8-2.4z" fill="currentColor"/>`),
+  l:ic("l",`<path d="M9.6 10.8l-3 3a3.9 3.9 0 0 0 5.5 5.5l3-3M14.4 13.2l3-3a3.9 3.9 0 0 0-5.5-5.5l-3 3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M9.6 14.4l4.8-4.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>`)};
+ const glass=ART.lens;
+ ART.lensIcon=glass;ART.lens5=L;
+ ART.lens=Object.assign(new String(glass),L);
+})();
+
+/* THE FIVE BIG IDEAS, one symbol each (dual coding): Responsibility, a reel of thread and its needle; Class and capitalism,
+   a top hat; Women and gender, a cameo brooch; Young and old, an hourglass; Respectability and hypocrisy, a mask on a stick.
+   And the stairs for Step by step. 24 x 24, currentColor. */
+(()=>{
+ const ic=(k,body)=>`<svg viewBox="0 0 24 24" class="ic ic-idea ic-idea-${k}" aria-hidden="true" focusable="false">${body}</svg>`;
+ ART.idea={
+  R:ic("R",`<path d="M5 4h10v2.2H5zM5 17.8h10V20H5z" fill="currentColor"/><path d="M6.4 6.2h7.2v11.6H6.4z" fill="currentColor" opacity=".55"/><path d="M6.4 8.4h7.2M6.4 11h7.2M6.4 13.6h7.2M6.4 16.2h7.2" stroke="currentColor" stroke-width="1"/><path d="M13.6 9.6c3 0 5 1.4 5 4s-2 4.4-1 6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M20.8 2.6l-3.4 9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20.6" cy="3.4" rx=".7" ry="1.2" fill="none" stroke="currentColor" stroke-width=".9"/>`),
+  C:ic("C",`<path d="M7 17.6l.8-12.4c0-1 1.6-1.8 4.2-1.8s4.2.8 4.2 1.8l.8 12.4z" fill="currentColor"/><path d="M7.4 14h9.2v2.2H7.4z" style="fill:var(--card,#fff)" opacity=".75"/><path d="M2 18.4c3-1.4 6.4-1.8 10-1.8s7 .4 10 1.8c-2.4 1.6-6 2.2-10 2.2s-7.6-.6-10-2.2z" fill="currentColor"/>`),
+  W:ic("W",`<path fill-rule="evenodd" d="M12 2.6c4.4 0 7.4 4.2 7.4 9.4s-3 9.4-7.4 9.4-7.4-4.2-7.4-9.4 3-9.4 7.4-9.4zM12 5c-3 0-5 3.1-5 7s2 7 5 7 5-3.1 5-7-2-7-5-7z" fill="currentColor"/><path d="M13.6 6.6c-1.8 0-3 1.2-3.2 2.8l-1 1.6.9.4-.3 1.2.8.4-.2 1c.4.8 1.2 1 2 .8l.4 1.6c-1.2.4-2 1.2-2.4 2.4h5.4c.4-1.4.2-2.8-.6-3.8 1.4-1.2 2-3 1.6-4.8-.4-2.2-1.6-3.6-3.4-3.6z" fill="currentColor"/>`),
+  Y:ic("Y",`<path d="M5 2.4h14v2H5zM5 19.6h14v2H5z" fill="currentColor"/><path d="M6.6 4.4h10.8c0 4-2.4 6-4.4 7.6 2 1.6 4.4 3.6 4.4 7.6H6.6c0-4 2.4-6 4.4-7.6-2-1.6-4.4-3.6-4.4-7.6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.6h6c-.6 1.6-1.8 2.6-3 3.4-1.2-.8-2.4-1.8-3-3.4zM8.6 19.2c.4-2 1.8-3.2 3.4-3.6 1.6.4 3 1.6 3.4 3.6z" fill="currentColor"/><path d="M12 12.4v3" stroke="currentColor" stroke-width="1" stroke-dasharray="1 1"/>`),
+  H:ic("H",`<path fill-rule="evenodd" d="M2 8.4c3-1.2 6.4-1.4 10-.2 3.6-1.2 7-1 10 .2-.2 4.4-2.6 7.4-6 7.4-1.8 0-3.2-1-4-2.4-.8 1.4-2.2 2.4-4 2.4-3.4 0-5.8-3-6-7.4zM7.6 10c-1.4 0-2.6.8-3 1.8 1 .6 2.2.8 3.6.6.8-.2 1.4-.6 1.8-1.2-.6-.8-1.4-1.2-2.4-1.2zM16.4 10c1.4 0 2.6.8 3 1.8-1 .6-2.2.8-3.6.6-.8-.2-1.4-.6-1.8-1.2.6-.8 1.4-1.2 2.4-1.2z" fill="currentColor"/><path d="M19.4 14.6l1.6 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.6 8c.4-2 1.6-3.4 3.4-4M21.4 8c-.4-2-1.6-3.4-3.4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>`)};
+ ART.stairs='<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M1.5 18.5h17v-15h-4v3.8h-4v3.8h-4v3.8h-5z" fill="currentColor" opacity=".35"/><path d="M1.5 18.5h5v-3.8h4v-3.8h4V7.1h4V3.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+})();

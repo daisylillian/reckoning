@@ -16,6 +16,7 @@ src/core/01-app-core.js
 src/core/02-data.js
 src/core/03-explode.js
 src/core/04-search.js
+src/features/shell.js
 src/features/fold.js
 src/views/05-play.js
 src/views/06-people-ideas.js
@@ -23,7 +24,12 @@ src/views/07-context-quotes.js
 src/views/08-exam.js
 src/views/09-steps.js
 src/features/games.js
+src/features/newgames.js
 src/features/secrets.js
+src/features/progress.js
+src/views/12-trace-arcs.js
+src/views/13-write.js
+src/views/14-organiser.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js
 src/views/11-home-help.js

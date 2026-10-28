@@ -23,9 +23,9 @@ const TERMS={
 
 /* Language methods: what the words do */
 "diction":{term:"diction",g:"Language",def:"The words a writer chooses. Ask what this word does that a near-synonym would not.",eg:"q20",use:"The plain verb “Burnt” refuses any softening."},
-"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows the household hierarchy in four words."},
+"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows the household hierarchy in two words."},
 "tone":{term:"tone",g:"Language",def:"The feeling in a voice: scornful, anxious, sarcastic, flat. Specify it; ‘negative’ will not do.",eg:"q36",use:"Sheila’s sarcastic tone turns Gerald’s romance into a fairy tale."},
-"euphemism":{term:"euphemism",g:"Language",def:"A soft phrase for something harsh. Eric’s “turns nasty” is the most important in the play: polite words hiding a threat.",eg:"q45",use:"The euphemism lets Eric say the least he can about what he did."},
+"euphemism":{term:"euphemism",g:"Language",def:"A soft phrase for something harsh. Eric’s “turns nasty” is the key example: polite words hiding a threat.",eg:"q45",use:"The euphemism lets Eric say the least he can about what he did."},
 "colloquialism":{term:"colloquialism",g:"Language",def:"Everyday, informal speech (‘chap’, ‘nasty’, ‘sport’). In this play, the casual voice often disguises serious conduct.",eg:"q45",use:"The colloquial “a chap” spreads Eric’s blame over a type."},
 "imperative":{term:"imperative",g:"Language",def:"A command (‘Go and look’, ‘Remember that’). Who gives orders, and who obeys, shows power.",eg:"q43",use:"Sybil’s imperative orders the Inspector about in his own investigation."},
 "declarative":{term:"declarative",g:"Language",def:"A statement of fact or opinion. Birling’s declaratives sound sure; the Inspector’s sound final.",eg:"q27",use:"Birling’s flat declarative closes a subject like a door."},
@@ -71,7 +71,7 @@ const TERMS={
 
 /* Structure and form */
 "structure":{term:"structure",g:"Structure and form",def:"The order in which a play gives information. Priestley withholds and reveals in a chosen sequence.",eg:"q28",use:"The chain of events explains the order of the confessions."},
-"cyclical-structure":{term:"cyclical structure",g:"Structure and form",def:"An ending that returns to the start. The play opens with a ring at the door and ends with a call about another inspector.",eg:"q61",use:"The cyclical structure sends the audience back to Act 1’s arrival."},
+"cyclical-structure":{term:"cyclical structure",g:"Structure and form",def:"An ending that returns to the start. The play opens with a doorbell announcing an inspector and ends with a telephone call about another.",eg:"q61",use:"The cyclical structure sends the audience back to Act 1’s arrival."},
 "well-made-play":{term:"well-made play",g:"Structure and form",def:"A nineteenth-century style of tightly plotted drama with secrets, timed entrances and reversals. Priestley uses its pleasure, then refuses its neat ending.",eg:"q15",use:"The timed doorbell is a well-made-play device used to make a moral point."},
 "morality-play":{term:"morality play",g:"Structure and form",def:"A play that teaches how to live: a visitor exposes wrongdoing and calls for change. The play uses the pattern, but its characters stay individuals.",eg:"q54",use:"The Inspector’s sermon draws on the morality play, yet the play keeps him uncertain."},
 "time-play":{term:"time play",g:"Structure and form",def:"A drama that plays with time. Priestley wrote several; the ending of this one makes us wonder about recurrence without proving it.",eg:"q61",use:"The final call invites a time-play reading without settling it."},

@@ -3,25 +3,36 @@
    Content: WHOSAID, ORDER, LEDGER, INTERROGATE, TRUEFALSE (docs/CONTENT-SCHEMA.md). Scores and ledger values live under U.notes.play / U.notes.ledger,
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). */
 const GS=V.game;
-const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id));return l.length?l:QB.filter(q=>!q.sd).map(q=>q.id)};
+const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));return l.length?l:QB.filter(q=>!q.sd&&frAllowed(q.act)).map(q=>q.id)};
 const tfOf=t=>({s:pick(t,"s","statement","t","q")||"",a:(()=>{const v=pick(t,"a","answer","ok","truth");return v===true||v==="true"||v==="True"})(),why:pick(t,"why","note","e")||""});
 function buildItems(){
   gamePool().forEach(id=>{ITEMS["who."+id]={id:"who."+id,type:"who",q:id}});
   TF_L.forEach((t,i)=>{ITEMS["tf."+i]={id:"tf."+i,type:"tf",i}});
+  GAPS.forEach(g=>{if(QUOTE(g.qid)&&QUOTE(g.qid).text.toLowerCase().includes(String(g.word).toLowerCase()))ITEMS["gap."+g.qid]={id:"gap."+g.qid,type:"gap",q:g.qid}});
+  PNK.forEach(x=>{if(QUOTE(x.qid))ITEMS["pink."+x.qid]={id:"pink."+x.qid,type:"pink",q:x.qid}});
 }
 const best=(k,f)=>{const o=nb("play."+k);return o&&o[f]?o[f]:0};
 const gameCards=[
+ ["review","Review today","Questions that are due, then a few new ones. Ten at most.",()=>true,()=>{const n=dueToday();return n?n+" due":"Nothing due"}],
+ ["gap","Fill the gap","A line with one word missing. Pick the word.",()=>GAPS.length>3,()=>{const b=best("gap","best");return b?`Best: ${b}`:""}],
+ ["pink","Pink or hard?","Which lighting does this moment belong to?",()=>PNK.length>3,()=>{const b=best("pink","best");return b?`Best: ${b}`:""}],
+ ["seat","Seating plan","Who is in the room at four moments of the evening?",()=>!!SET_L,()=>{return ""}],
+ ["direct","Direct it","Six choices a director makes, and what each may do.",()=>!!DIR_L,()=>{const n=DIR_L?DIR_L.choices.filter(c=>nb("direct."+c.id)).length:0;return n?n+" of "+DIR_L.choices.length+" made":""}],
+ ["grade","Guess the grade","Read a paragraph and say which grade it is.",()=>true,()=>{const s=nb("play.grade");return s&&s.total?s.right+" of "+s.total+" right":""}],
+ ["quiz","Which character are you?","Eight small questions. The Inspector is not on offer.",()=>!!WAI,()=>""],
+ ["cards","Postcards","A line on the front, a note to your future self on the back.",()=>true,()=>{const n=Object.values(nb("cards")||{}).filter(x=>String(x).trim()).length;return n?n+" written":""}],
  ["who","Who said it?","Read the line, name the speaker.",()=>gamePool().length>1,()=>{const b=best("who","best");return b?`Best: ${b}`:""}],
  ["order","Order the chain","Put Eva’s story in order: as it happened, then as Priestley reveals it.",()=>CHN.length>1||(ORD&&arr(ORD.items).length>1),()=>{const b=best("order","best");return b?`Best: ${b}`:""}],
  ["ledger","The Responsibility ledger","Slide to share out the responsibility, then read it two ways.",()=>true,()=>Object.keys(nb("ledger")||{}).length?"Your ledger is saved":""],
  ["interrogate","Interrogation","The Inspector asks about a line. Answer, then reveal a model.",()=>INT_L.length>0,()=>{const n=Object.keys(nb("interrogate")||{}).length;return n?n+" answered":""}],
  ["tf","True or false","Short claims about the play: spot the false ones.",()=>TF_L.length>0,()=>{const b=best("tf","best");return b?`Best: ${b}`:""}],
- ["review","Review queue","Questions you got wrong come back here, a little later.",()=>true,()=>{const n=dueItems().length;return n?n+" due":""}]];
+ ];
 VIEWS.games=a=>{
   const g=a&&VIEW_GAMES[a];
-  if(g)return g(a);
+  if(g){const NU={who:()=>GS.who&&GS.who.i>=GS.who.list.length,tf:()=>GS.tf&&GS.tf.i>=GS.tf.list.length,order:()=>GS.order&&GS.order.checked,ledger:()=>GS.ledger&&GS.ledger.shown,interrogate:()=>GS.int&&GS.int.show};
+    return g(a)+(NU[a]&&NU[a]()?nowUse(a):"")}
   return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
-  ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span><span class="chip">${esc(ok()?stat():"Needs more content")}</span></button>`).join("")}</div>`)}`};
+  ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
 const choices=(opts,chosen,right,act,extra)=>`<div class="choices" role="group">${opts.map(([v,l])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${esc(l)}</button>`).join("")}</div>`;
 /* --- Who said it? --- */
@@ -38,7 +49,7 @@ VIEW_GAMES.who=()=>{
   const id=st.list[st.i];
   return `${gameHead("Who said it?",`Question ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat">${whoQ(id,st.ans,"whoAns",`<div class="row"><button type="button" class="btn pri" data-act="whoNext">${st.i+1>=st.list.length?"See my score":"Next"}</button></div>`)}</section>`};
 ACT.whoAns=b=>{const st=GS.who;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(ok)st.score++;mark("who."+id,ok);rerender()};
-ACT.whoNext=()=>{const st=GS.who;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+ACT.whoNext=()=>{const st=GS.who;st.i++;st.ans=null;if(st.i>=st.list.length){if(st.score===st.list.length&&st.list.length>=8)eggDo("perfect-who");const p=nb("play.who")||{};nbSet("play.who",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
 ACT.gameAgain=b=>{delete GS[b.dataset.k];rerender()};
 /* --- Order the chain ---
    ORDER {note, happened[ids], revealed[ids], items[{id, label, clue, when, act, qid}], why}. Without ORDER the game is made from CHAIN. */
@@ -96,7 +107,7 @@ function ledgerReadings(rows,ids){const vals=ids.map(ledVal),mx=Math.max(...vals
   const rs=LDG&&!Array.isArray(LDG)&&arr(LDG.readings);
   return sum+(rs&&rs.length?readingsHTML(rs):"")+(per.length?`<p class="note">The harms are not all of one kind, so a number can start an argument but cannot settle it.</p>`+per.map(r=>`<div class="led-reading"><h4 class="lh">${esc(r.name)}</h4>${r.share?`<p><b>The kind of harm:</b> ${rich(r.share)}</p>`:""}${readingsHTML(r.rv)}</div>`).join(""):(!(rs&&rs.length)?`<p class="note">Two readings are not written yet.</p>`:""))}
 IN.ledSlide=t=>{const id=t.dataset.p;nbSet("ledger."+id,+t.value);const o=$("#out-"+id);if(o)o.textContent=t.value;const bars=$("#led-bars");if(bars)bars.innerHTML=ledgerBars(ledgerRows().map(r=>r.id))};
-ACT.ledShow=()=>{GS.ledger.shown=!GS.ledger.shown;rerender()};
+ACT.ledShow=()=>{GS.ledger.shown=!GS.ledger.shown;if(GS.ledger.shown){const ids=ledgerRows().map(r=>r.id),v=ids.map(ledVal);if(ids.length>1&&Object.keys(nb("ledger")||{}).length>0&&v.every(x=>x===v[0]))eggDo("ledger-equal")}rerender()};
 ACT.ledReset=()=>{ledgerRows().forEach(r=>nbSet("ledger."+r.id,50));save();rerender()};
 /* --- Interrogation --- */
 VIEW_GAMES.interrogate=()=>{

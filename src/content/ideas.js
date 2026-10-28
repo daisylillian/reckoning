@@ -11,7 +11,7 @@ through:[
 {act:"end",moment:"The telephone returns the question",qid:"q61"}],
 readings:[
 {label:"One reading: shared guilt",text:"Everyone helped, so everyone owes something. The play’s structure of linked confessions makes the claim physical."},
-{label:"Another reading: degrees of guilt",text:"Sharing is not the same as being equal. Eric’s intimidation and Birling’s sacking are different harms, and your notes warn against flattening them."}],
+{label:"Another reading: degrees of guilt",text:"Sharing is not the same as being equal. Eric’s intimidation and Birling’s sacking are different harms, and it is worth keeping them apart."}],
 stretch:"Does responsibility need an act you can point to, or is looking away also an act?",
 pastq:["2019-01","2021-01","2020-01","spec-02","2026-a","2026-b"]},
 
