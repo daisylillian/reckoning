@@ -14,7 +14,7 @@ npm run check          # build, then views, journeys and saved work
 
 ## Links
 - Live: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (only versions Daisy has approved)
-- Test: made with the overhaul
+- Test: https://claude.ai/artifact/BLtx4ebmo9NXF4UHSNfPLw (made with the overhaul, 28 Oct 2026)
 
 ## Versions
 | Version | Date | Live artifact version | What |
