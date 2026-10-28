@@ -20,3 +20,4 @@ npm run check          # build, then views, journeys and saved work
 | Version | Date | Live artifact version | What |
 |---|---|---|---|
 | 1 | 23 Oct 2026 | 1792756531-8593 | First pass: engine, content and the 1912/1945 look (PR #1). Made live by Daisy's choice of the first test link. |
+| 2 | 28 Oct 2026 | 1793189503-93ef | Overhaul: sisters' title page and badge, five-lens Look closer, Step by step as the calmer route, investigation look, new games and secrets (PR #1). |

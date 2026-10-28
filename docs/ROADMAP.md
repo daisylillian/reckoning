@@ -1,10 +1,9 @@
 # Roadmap
 
 ## Next up
-1. Daisy tests the overhaul on the test link (one batch), then says whether it goes live.
-2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
-3. Daisy reads the new ARCS ratings, GAPLINES and SEATING facts, and the Step by step models.
-4. Fix whatever she flags, as one set and one PR.
+1. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
+2. Daisy reads the new ARCS ratings, GAPLINES and SEATING facts, and the Step by step models.
+3. Fix whatever she flags, as one set and one PR.
 
 ## Phase 0: first pass (this set of work)
 - [x] Engine copied from Commonplace and generalised from poems to one play: routing, Settings, Show levels, Recall, Present, search, Look closer (`QUOTES[].ex`), Keep with undo, My work (`rk-` keys), folding sections, Next step, Test soon, planner, Your trail, games, classroom boards, How to use
@@ -28,7 +27,7 @@
 - Phone first: 390px, no horizontal scroll, 16px gutters.
 - Do not copy Hereafter’s or Commonplace’s look (no woodcut or folio, navy cloth, dot grid, red margin, crayon emblems, ✳ or ☞).
 
-## Phase 1: engine overhaul (done, awaiting Daisy’s test)
+## Phase 1: engine overhaul (done; live 28 Oct 2026, version 2)
 - [x] Five-lens Look closer with scaffold levels and zoom (needs `lens`/`ask` on the bank, written by the content helper)
 - [x] Trace and thread, arcs, people map, rival readings, Weigh the evidence, Interpretation clinic
 - [x] Write hub: thesis, plan, worked examples that fade, upgrade, AO check, Draft/revise/compare, timed
