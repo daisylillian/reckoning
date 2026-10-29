@@ -66,3 +66,12 @@ div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;bo
 svg.emb{border-radius:50%}
 
 @media print{figure.plate,.page-art{display:none}}
+
+/* the print itself: every edge hand-cut and a little worn, as ink on rough stock (the filter is in the shared defs);
+   the gaslight rim sits a hair behind each figure */
+.lp-ink{filter:url(#lp-rough)}
+.lp .rim *{fill:var(--lp-gold)!important;stroke:none!important}
+.lp .rim .cprop,.lp .rim .an-th{animation:none}
+.lp .fr-in{opacity:.32}
+.lp .fl-b{opacity:.18}
+.lp .fig-sh{opacity:.4}

@@ -19,7 +19,10 @@
 (()=>{
  const NS='xmlns="http://www.w3.org/2000/svg"';
  /* a print: paper ground, a printer's keyline, then the drawing */
- const print=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="lp${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}>${o.bare?"":`<rect class="${o.ground||"xp"}" width="${w}" height="${h}"/>`}${body}${o.bare||o.nokey?"":`<rect class="keyl" x="4" y="4" width="${w-8}" height="${h-8}"/>`}</svg>`};
+ const print=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="lp${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}>${o.bare?"":`<rect class="${o.ground||"xp"}" width="${w}" height="${h}"/>`}<g class="lp-ink">${body}</g>${o.bare||o.nokey?"":frame(w,h)}</svg>`};
+ /* the printer's border: a double rule, and a quarter-fan in each corner as on a theatre programme */
+ const frame=(w,h)=>{const f=(x,y,sx,sy)=>`<path class="xr fr-fan" transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 0H9A9 9 0 0 1 0 9ZM0 11.4A11.4 11.4 0 0 0 11.4 0H12.8A12.8 12.8 0 0 1 0 12.8Z"/>`;
+  return `<g class="fr"><rect class="keyl" x="3.5" y="3.5" width="${w-7}" height="${h-7}"/><rect class="keyl fr-in" x="6.5" y="6.5" width="${w-13}" height="${h-13}"/>${f(6.5,6.5,1,1)}${f(w-6.5,6.5,-1,1)}${f(6.5,h-6.5,1,-1)}${f(w-6.5,h-6.5,-1,-1)}</g>`};
  const P=(c,d)=>`<path class="${c}" d="${d}"/>`;
  const C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
  const E=(c,x,y,rx,ry)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
@@ -35,52 +38,101 @@
   <pattern id="lp-dr" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle class="xr" cx="1.7" cy="1.7" r=".9"/></pattern>
   <pattern id="lp-dg" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle class="xg" cx="1.7" cy="1.7" r="1"/></pattern>
   <pattern id="lp-dp" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle class="xp" cx="1.7" cy="1.7" r=".7"/></pattern>
-  <pattern id="lp-stripe" width="10" height="10" patternUnits="userSpaceOnUse"><rect class="xo" width="10" height="10"/><rect class="xr" width="3" height="10" opacity=".22"/></pattern>
+  <pattern id="lp-stripe" width="16" height="22" patternUnits="userSpaceOnUse"><rect class="xo" width="16" height="22"/><rect class="xr" width="1.4" height="22" opacity=".3"/><rect class="xr" x="2.6" width=".6" height="22" opacity=".3"/><path class="xr" opacity=".26" d="M10 3C12.6 6 13.4 8.6 10 11C6.6 8.6 7.4 6 10 3ZM10 11C11 13.6 12.8 14.6 14 14.2C13 16 11 16.4 10 15C9 16.4 7 16 6 14.2C7.2 14.6 9 13.6 10 11ZM10 15V19"/></pattern>
+  <filter id="lp-rough" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
   <radialGradient id="lp-glow"><stop offset="0" class="s-g0"/><stop offset=".45" class="s-g1"/><stop offset="1" class="s-g2"/></radialGradient>
   <linearGradient id="lp-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-b0"/><stop offset="1" class="s-b1"/></linearGradient>
   <linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-k0"/><stop offset=".62" class="s-k1"/><stop offset="1" class="s-k2"/></linearGradient>
  </defs></svg>`;
 
- /* ================= THE COMPANY: full-length figures, feet at 0, about 100 tall ================= */
- /* a gentleman in evening dress: w is his girth (1 slim, 1.35 stout); the white shirt front shows in paper */
- const gent=(o)=>{o=o||{};const w=o.w||1,sw=11.6*w,bw=12.4*w*(w>1.1?1.12:1);
-  const head=o.bald?E("xk",0,-89.4,5.8,6.6):P("xk","M-5.6 -88.4Q-6.4 -97.6 .4 -97.8Q6.6 -97.4 5.8 -88.4Q5.4 -82.6 0 -82Q-5.2 -82.6 -5.6 -88.4Z");
-  const hat=o.hat==="top"?P("xk","M-9.4 -94.6Q0 -97.4 9.4 -94.6L9.4 -93.2Q0 -95.6 -9.4 -93.2ZM-5.8 -95.4L-6.4 -108.4Q0 -109.6 6.4 -108.4L5.8 -95.4Z"):o.hat==="bowler"?P("xk","M-9.6 -93.4Q0 -96.4 9.6 -93.4L9.6 -92Q0 -94.4 -9.6 -92ZM-6.6 -94.2Q-6.8 -102.6 0 -103.2Q6.8 -102.6 6.6 -94.2Z"):"";
-  const body=P("xk",`M-2.8 -82.4L2.8 -82.4L3.4 -80.2L${sw} -77.6Q${sw+2.6} -76.6 ${sw+2.8} -73L${bw+1.2} -48Q${bw+1.6} -42.6 ${bw-1} -41.6L${bw*.62} -40L${bw*.66} -24L${8.6*w} -24L8.2 -1.8L10.8 0L1.6 0L1.4 -32L-1.4 -32L-1.6 0L-10.8 0L-8.2 -1.8L${-8.6*w} -24L${-bw*.66} -24L${-bw*.62} -40L${-bw+1} -41.6Q${-bw-1.6} -42.6 ${-bw-1.2} -48L${-sw-2.8} -73Q${-sw-2.6} -76.6 ${-sw} -77.6L-3.4 -80.2Z`);
-  const shirt=P("xp",`M-3 -80.4L0 -62L3 -80.4L1.6 -81.4L0 -79.6L-1.6 -81.4Z`)+P("xp","M-2.8 -81.6L0 -79.8L2.8 -81.6L2.2 -83L-2.2 -83Z")+(w>1.1?P("sp",`M-${bw*.5} -46Q0 -42 ${bw*.5} -46`):"")+C("xg",0,-73,.7)+C("xg",0,-68,.7);
-  const arm=o.arm==="glass"?P("xk",`M${sw+1.6} -75Q${sw+6} -66 ${sw+5.4} -58L${sw+3} -56Q${sw-1} -60 ${sw-1} -66Z`)+P("xr",`M${sw+2.4} -68L${sw+8.4} -68Q${sw+8} -63 ${sw+5.4} -62.4Q${sw+2.8} -63 ${sw+2.4} -68Z`)+R("xk",sw+5,-62.4,.8,4)+R("xk",sw+3.4,-58.6,4,.9)+P("sk1",`M${sw+2.4} -68L${sw+8.4} -68Q${sw+8} -63 ${sw+5.4} -62.4Q${sw+2.8} -63 ${sw+2.4} -68Z`):"";
-  return head+hat+body+shirt+arm};
- /* the Inspector: an overcoat to the knee, square shoulders, hat or not; he can hold up a photograph (seen from the back) */
+ /* ================= THE COMPANY: full-length figures, feet at 0, about 100 tall, facing right ================= */
+ /* drawn as cut-paper silhouettes in profile: the contour carries the character, and the detail is cut into the black
+    with tapered gouges (K), as a lino or a woodcut would be, so the line swells and thins. lit() lays a gold copy a
+    hair behind the figure, so the gaslight catches one edge. */
+ const K=(x1,y1,cx,cy,x2,y2,w,c)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w,f=v=>Math.round(v*10)/10;
+  return `<path class="${c||"xp"}" d="M${f(x1)} ${f(y1)}Q${f(cx+nx)} ${f(cy+ny)} ${f(x2)} ${f(y2)}Q${f(cx-nx)} ${f(cy-ny)} ${f(x1)} ${f(y1)}Z"/>`};
+ const lit=(b,dx,dy)=>`<g class="rim" transform="translate(${dx==null?-1:dx} ${dy||0})">${b}</g>${b}`;
+ /* a figure in a scene: a halftone shadow at the feet, and the gaslight rim */
+ const fig=(x,y,s,b,flip,c)=>E("hk fig-sh",x+(flip?-3:3)*s,y,15*s,2.4*s)+at(x,y,s,lit(b,-.9),flip,c);
+ /* a profile head (back of the skull at -6, nose at +8), chin at about -79 */
+ const HEADS={
+  man:"M-5.6 -92.8C-4 -96.2 2.6 -96.6 5 -93.6C5.8 -92.4 6.2 -90.6 6.2 -89.4L8 -87C8.2 -86.6 8 -86.2 7.4 -86.2L6.8 -86C7.4 -85.2 7.2 -84.4 6.4 -84.3L6.7 -83.4C6.5 -82.6 6 -82.1 5.2 -82C5.4 -80.8 4.8 -80 3.2 -79.6C.6 -79 -2.4 -79.6 -4.2 -81.2C-6.4 -83.2 -7.2 -87 -6.8 -89.8C-6.6 -91 -6.2 -92 -5.6 -92.8Z",
+  heavy:"M-6 -92.6C-4.2 -96.4 2.8 -96.8 5.2 -93.6C6 -92.4 6.4 -90.8 6.4 -89.6L8.2 -87.2C8.4 -86.8 8.2 -86.4 7.6 -86.4L7 -86.2C7.6 -85.4 7.4 -84.6 6.6 -84.5L6.9 -83.6C6.8 -82.8 6.2 -82.4 5.4 -82.3C6 -81.4 6 -80.2 4.8 -79.4C2.4 -78 -1.4 -77.8 -4 -79.4C-6.8 -81.2 -7.8 -85.6 -7.4 -89C-7.2 -90.6 -6.8 -91.6 -6 -92.6Z",
+  woman:"M-4.6 -88.6C-5.4 -91.6 -3.8 -94.4 -.4 -94.6C3 -94.8 5 -93 5.4 -90.6L5.8 -89L7.3 -86.7C7.5 -86.3 7.2 -85.9 6.6 -86L6.4 -85.2C6.8 -84.5 6.4 -83.9 5.8 -83.8L6 -83C5.6 -81.8 4.6 -81.2 3.4 -81.2C1.6 -81 -.6 -81.6 -2 -82.8C-3.6 -84.2 -4.4 -86.2 -4.6 -88.6Z"};
+ const HAIR={
+  man:"M-6.9 -89.4C-7.6 -94.2 -3.8 -97.6 .6 -97.4C4 -97.2 6.2 -95.2 6.3 -92.3C4.4 -93.4 1.2 -93.8 -1.4 -93.2C-.8 -92 -1 -90.9 -1.8 -90.2C-3.2 -91 -4.8 -90.7 -5.5 -89.2C-5.9 -88.3 -6.4 -88.6 -6.9 -89.4Z",
+  fringe:"M-6.8 -89.6C-7.8 -94.6 -4.4 -98.6 .4 -98.6C4.4 -98.6 7 -96.4 7.2 -93.4C6.2 -93.8 5 -94 3.8 -93.6C4.6 -92.4 4.4 -91.2 3.8 -90.6C2.4 -92.4 -.2 -93 -2.4 -92.4C-3.6 -91.6 -4.6 -90.4 -5.2 -88.8C-5.8 -88.2 -6.4 -88.6 -6.8 -89.6Z",
+  side:"M-7.2 -88.4C-7.6 -90 -7.2 -91.4 -6.6 -92C-5.6 -91.2 -4.6 -90.6 -3.4 -90.4C-3.6 -89 -4 -87.4 -4.8 -86.4C-5.8 -86.6 -6.8 -87.2 -7.2 -88.4Z",
+  up:"M-5.6 -88C-7.4 -91.6 -6.6 -96.6 -2.6 -98.4C.6 -99.8 4.6 -99 6.4 -96.6C7.2 -95.2 6.8 -93.6 5.6 -92.6C4.2 -94 1.6 -94.4 -.6 -93.8C-2.8 -93.2 -4.4 -91 -4.8 -88.4ZM-6.8 -96C-8.8 -97.6 -8.6 -100.8 -6.4 -101.8C-4.4 -102.6 -2.2 -101.2 -2.4 -99.2Z",
+  young:"M-5.4 -87.6C-7.6 -91 -7 -96.4 -2.8 -98C.8 -99.4 5 -98.6 6.6 -96C7.4 -94.6 7 -93.2 5.8 -92.4C4.4 -93.8 1.8 -94.2 -.4 -93.6C-2.6 -93 -4.2 -90.8 -4.6 -88.2ZM-5.6 -89.2C-8.6 -88.4 -9.6 -84.4 -7.6 -82.6C-6.6 -84.2 -5.6 -86 -5 -87.6Z",
+  cap:"M-5.8 -89C-7 -92.4 -5 -95.4 -1.6 -95.8C1.8 -96.2 4.6 -94.8 5.4 -92.6C3 -93.4 .4 -93.4 -1.8 -92.6C-3.4 -91.8 -4.6 -90.4 -5 -88.6ZM-7.6 -88.4C-9 -86.4 -8.2 -83.6 -6 -83.2C-5.4 -84.8 -5.2 -86.6 -5.4 -88.2Z"};
+ const ear=(x,y)=>K(x-.6,y-1.8,x+.9,y,x-.4,y+1.8,.5);
+
+ /* a gentleman in evening dress, port in hand if arm:"glass". w: 1 slim (Gerald), 1.35 stout (Birling) */
+ const gent=(o)=>{o=o||{};const st=(o.w||1)>1.1,b=st?16.4:12;
+  const head=P("xk",st?HEADS.heavy:HEADS.man)+(o.bald?P("xk",HAIR.side):P("xk",HAIR.man))+(st?P("xk","M5.8 -83.4C4.6 -83.6 3.4 -83 2.6 -82.2C3.8 -82 5 -82.2 5.8 -82.8Z"):"")+ear(-1.6,-87);
+  const hat=o.hat==="top"?P("xk","M-9.2 -94C-3 -96.2 5 -96.4 10.8 -94.2L10.6 -92.8C5 -94.6 -3 -94.6 -9 -92.6ZM-5.6 -95.4L-6.4 -108.2C-2.4 -109.2 3 -109.2 6.8 -108.2L6.4 -95.6Z")+K(-5.6,-97.6,0,-98.6,6.2,-97.8,.5)
+   :o.hat==="bowler"?P("xk","M-9.4 -94C-3 -96.4 5 -96.4 10.6 -94L10.4 -92.6C5 -94.4 -3 -94.6 -9.2 -92.6ZM-5.8 -95C-6.2 -100.6 -3.4 -103.6 .6 -103.6C4.6 -103.6 7.2 -100.6 7 -95.2Z"):"";
+  const coat=P("xk",`M-3.4 -80.4C-8.4 -79.6 -12.8 -78 -14.8 -75.6C-16.4 -73.6 -16.6 -69.6 -16.2 -64C-15.8 -54 -14.8 -42 -13.2 -28.4C-12 -27.6 -10.4 -27.8 -9.4 -28.6C-9.2 -33 -9 -37 -8.6 -40L${b-6} -40.6C${b-2.6} -43 ${b} -48 ${b+.4} -54C${b+.6} -61 ${b-1.6} -68 ${b-4.6} -72.6C${b-6.6} -76 7 -78.6 4.4 -79.8Z`);
+  const legs=P("xk",`M-9 -41L${b-5.6} -41C${b-6.4} -30 9.6 -14 9.6 -2.6L14.2 -1.2C15.2 -.8 15 0 14 0L3.6 0C3.4 -1 3.6 -2 4 -2.6C3.6 -12 2.6 -22 1.6 -30L.4 -30C-1 -20 -2.4 -10 -3 -2.4L-1.2 -1.2C-.8 -.4 -1.2 0 -2 0L-10.6 0C-10.8 -1.2 -10.4 -2 -9.8 -2.4C-9.6 -14 -9.4 -28 -9 -41Z`);
+  const shirt=P("xp",`M2.4 -80.2C4.8 -77.6 ${st?7.4:6.4} -72.4 ${st?8.4:7} -66L${st?6.4:5.4} -61.6C${st?5:4.2} -68 3 -74 .6 -79Z`)+P("xp","M2.2 -81L5 -80.4L5.4 -78.8L2.6 -79.2Z")+P("xk","M4.4 -79.4L7 -80.6L6.8 -78L4.6 -78.6Z")+C("xk",4.6,-73.2,.55)+C("xk",5.4,-69.4,.55);
+  const cuts=K(-9.4,-72,-9.8,-56,-9.2,-40.6,.7)+K(3.2,-79.4,7.4,-72,b-4,-58,.6)+K(-5.4,-38,-6,-20,-6.6,-3.4,.5)+K(5,-38,6,-20,6.8,-3.4,.5)+K(-13.6,-66,-13.4,-50,-12.4,-34,.5)+
+   (st?K(b-7.6,-42,b-3,-46,b-1.4,-52,.5)+`<path class="sg" d="M${b-1.6} -54Q${b-6} -47 ${b-9} -51" stroke-width="1"/>`:"");
+  const arm=o.arm==="glass"?P("xk","M6 -76C10.6 -74.6 14 -70 15.6 -64C16 -62.4 17 -62 18 -63.4C19.4 -65.4 20.4 -68 21 -70.4L23.4 -69.6C23 -66 21.4 -61 19 -58.6C16.6 -56.4 13.2 -57.4 11.6 -61C10.2 -64 8.6 -68 6.4 -70.6Z")+
+    K(19.8,-61.4,21.2,-63.6,22.4,-66.6,.6)+K(8,-72,11.6,-68,13.6,-62.6,.5)+P("xr","M19.4 -78.4L25.4 -78.4C25.2 -74.8 24 -73.2 22.4 -73.2C20.8 -73.2 19.6 -74.8 19.4 -78.4Z")+P("sk1","M19.4 -78.4L25.4 -78.4C25.2 -74.8 24 -73.2 22.4 -73.2C20.8 -73.2 19.6 -74.8 19.4 -78.4ZM22.4 -73.2V-69.8M20.6 -69.6H24.2")+K(20.4,-77.4,20.6,-75.6,21.6,-74.2,.4)
+   :P("xk","M5.6 -76C9.4 -74.6 11.6 -70.6 12.2 -65C12.6 -60 12.6 -52 12 -46.6C11.8 -45 10.6 -44.4 9.6 -45C9 -50 8.8 -56 8.2 -61C7.6 -66 6.8 -70 5 -72.4Z")+K(7.6,-70,9.8,-62,10.4,-50,.5);
+  return head+hat+coat+legs+shirt+cuts+arm};
+
+ /* the Inspector: a heavy ulster to below the knee, a homburg, collar up; he can hold up a photograph (seen from the back) */
  const inspector=(o)=>{o=o||{};
-  const hat=o.hat===false?P("xk","M-5.4 -88.6Q-6 -97.2 .4 -97.4Q6.4 -97 5.6 -88.6Q5.2 -82.8 0 -82.2Q-5 -82.8 -5.4 -88.6Z"):P("xk","M-10.4 -92.6Q0 -95.8 10.4 -92.6L10.6 -91Q0 -93.6 -10.6 -91ZM-6.4 -93.4L-6.8 -100.6Q-3 -103.4 0 -101.4Q3 -103.4 6.8 -100.6L6.4 -93.4Z")+P("xk","M-5.4 -91Q-5.8 -83 0 -82Q5.8 -83 5.4 -91Z");
-  const coat=P("xk","M-3.4 -82.6L3.4 -82.6L5 -80.6L13.4 -78Q16.2 -77 16.4 -73.4L18.6 -24.6Q9 -22.4 0 -22.8Q-9 -22.4 -18.6 -24.6L-16.4 -73.4Q-16.2 -77 -13.4 -78L-5 -80.6Z");
-  const legs=P("xk","M-9 -24L-2.2 -24L-2.4 -1.6L-1 0L-11.6 0L-9.2 -2ZM9 -24L2.2 -24L2.4 -1.6L1 0L11.6 0L9.2 -2Z");
-  const lines=P("sp","M0 -78L0 -24M-5 -80.6L0 -72L5 -80.6M-12 -48L-12.4 -44M12 -48L12.4 -44");
-  const photo=o.photo?G("rotate(-8)",P("xk","M12 -74Q20 -70 22 -80L26 -82L27 -78L22 -74Q18 -64 10 -66Z")+R("xp",17,-96,13,17,.6)+R("sk1",17,-96,13,17,.6)+P("sk1","M19.4 -92.4h8M19.4 -89.4h6M19.4 -86.4h7")+E("hk",23.5,-81.6,3.4,2.4)):"";
-  return hat+coat+legs+lines+photo};
- /* a lady of 1912: hair up, an S-bend bodice, a skirt to the floor with a little train; hat: "big" for outdoors */
+  const head=P("xk",HEADS.man)+ear(-1.6,-87)+(o.hat===false?P("xk",HAIR.man):P("xk","M-12.4 -90.8C-8 -92.8 6 -93.8 13.6 -91.2C14.6 -90.8 14.4 -89.8 13.2 -90C6 -91.2 -6 -90.6 -11.8 -89.4C-12.8 -89.2 -13.2 -90.2 -12.4 -90.8ZM-7 -91.8C-7.6 -95.2 -7.4 -99.6 -6 -101.4C-3.6 -100.4 -1.4 -102.8 1 -102.6C3.4 -102.4 5.6 -101.2 6.6 -100.2C7.4 -97.8 7.4 -94.2 7 -92Z")+K(-6.8,-94.2,0,-95.2,6.8,-94.4,.55));
+  const coat=P("xk","M-3.6 -80.4C-7 -80.6 -9.8 -82.4 -10.6 -80.4C-13.2 -79.4 -15.4 -77.6 -16.2 -75C-17 -72.4 -17 -68 -17.2 -63C-17.6 -52 -18.4 -38 -19.6 -24.8C-11 -22.8 0 -22.4 10.6 -23.6C11 -28 11.4 -36 11.8 -44C12.2 -54 12.6 -62 12.6 -67C12.6 -72 11.6 -75.4 9.4 -77.4C8 -78.6 6.6 -79.4 5.4 -80.6C4.2 -79.4 1 -79 -3.6 -80.4Z");
+  const legs=P("xk","M-9.2 -24L-3 -24C-3.2 -16 -3.6 -8 -3.6 -2.4L-1.4 -1.2C-1 -.4 -1.4 0 -2.4 0L-10.6 0C-10.8 -1.2 -10.2 -2 -9.6 -2.4C-9.4 -9 -9.2 -17 -9.2 -24ZM2 -24L8 -24C7.8 -17 7.6 -8 7.8 -2.6L12.8 -1.4C13.8 -1 13.8 0 12.6 0L2.4 0C2.2 -1 2.4 -2 2.8 -2.6C2.6 -9 2.2 -17 2 -24Z");
+  const cuts=K(5.2,-79,7.6,-52,8.4,-24.6,.7)+K(-10.4,-80,-6,-76,-3,-78.6,.5)+K(5.6,-80,7.8,-77,9.6,-74,.5)+K(-6,-52,0,-51,6.6,-52.4,.6)+K(-12.6,-68,-14.6,-46,-15.6,-27,.7)+K(-6.4,-62,-7.4,-44,-7.6,-28,.55)+K(-8.4,-44,-5.6,-44.6,-2.6,-44.2,.5)+K(-5.4,-22,-6,-12,-6.4,-3,.4)+K(4.8,-22,5,-12,5.4,-3,.4);
+  const arm=o.photo?P("xk","M8.4 -76.4C12.6 -76.2 15.4 -72 16.4 -66C16.8 -63.6 17.4 -62 18.6 -62.6C20.6 -63.8 22.6 -66.6 24.4 -68.6L26.2 -67.2C24.6 -64 21.4 -59.4 18.4 -57.6C15.2 -55.8 12.4 -57.8 11.4 -62C10.6 -65.6 9.6 -69.6 8 -72.4Z")+P("xk","M24 -69.6C24.8 -71.6 26.8 -72.4 28 -71C28.8 -70 28.2 -68 27 -67.2L25.2 -66.8Z")+K(10.6,-71,13.6,-66,14.6,-60.4,.5)+
+    G("rotate(-7 30 -76)",R("xp",23.6,-86.6,13.4,17.6,.6)+R("sk1",23.6,-86.6,13.4,17.6,.6)+R("hk",24.8,-85.4,11,15.2)+P("sk1","M26 -73.4h6.6M26 -75.6h4.4")+E("sr",33,-82.4,1.8,1.8),"cprop")
+   :P("xk","M8.6 -76C11.6 -74.6 12.8 -70 12.8 -64C12.8 -58 12.4 -52 11.6 -48.4L8.8 -48.6C9 -54 9.2 -60 8.8 -64.6C8.4 -68.4 7.6 -71 6.6 -72.6Z")+K(9.4,-70,10.6,-62,10.2,-50,.5);
+  return head+coat+legs+cuts+arm};
+
+ /* a lady of 1912: hair up, an S-bend bodice, a skirt to the floor with a train behind; gown: evening, with a gold necklace;
+    hat:"big" for outdoors; arm: "ring" (held up to the light) or "fan" */
  const lady=(o)=>{o=o||{};const t=o.train||1;
-  const head=P("xk","M-5 -86.6Q-5.6 -94.8 .4 -95Q5.8 -94.6 5.2 -86.6Q4.8 -81.4 0 -80.8Q-4.6 -81.4 -5 -86.6Z")+P("xk",o.young?"M-6 -88Q-7.4 -98 0 -99Q7.6 -98.4 6.6 -88Q5 -94.4 0 -94.6Q-5 -94.2 -6 -88ZM-5.6 -95.4Q-4 -101.8 1 -101.2Q4.4 -100.6 4 -97Z":"M-6.4 -88Q-8.2 -99.6 0 -100.6Q8.4 -100 7 -88Q5 -95 0 -95.2Q-5.2 -95 -6.4 -88ZM-4.4 -98.8Q-3 -106.4 1.4 -105.8Q5.6 -105 3.6 -99.4Z");
-  const hat=o.hat==="big"?P("xk","M-17 -95.6Q-2 -102.4 17 -96.4Q18 -94.6 15 -94Q0 -97 -15.6 -93.6Q-18.4 -94 -17 -95.6ZM-8 -97.6Q-7 -106 1 -106.4Q8.6 -106 8.4 -97.6Z")+P("xr","M4 -104Q14 -112 20 -104Q13 -107 8 -101Z"):"";
-  const body=P("xk",`M-2.4 -80.6L2.4 -80.6L3 -78.6L8.4 -76.4Q11 -75.4 10.6 -71.4L8 -63.6Q6.4 -61 4.6 -60.4Q9 -40 ${16*t} -6Q${20*t} -1.6 ${26*t} 0L-16.4 0Q-13.6 -3 -12.6 -8Q-9 -38 -4.6 -60.4Q-7.6 -62 -8.6 -64.6L-10.6 -71.4Q-11 -75.4 -8.4 -76.4L-3 -78.6Z`);
-  const trim=(o.gown?P("sp","M-8.4 -74Q0 -68.8 8.4 -74")+C("xg",0,-70.6,1.1):P("sp","M-2.4 -80.6L-2 -76L2 -76L2.4 -80.6")+P("sp","M0 -76L0 -61"))+P("sp","M-4.6 -60.4Q0 -59 4.6 -60.4");
-  const arm=o.arm==="ring"?P("xk","M8 -72Q14 -64 18 -60L22 -62L23 -60L18.4 -56Q12 -58 6.6 -64Z")+`<circle class="sg" cx="21.6" cy="-64" r="2.4"/>`:o.arm==="fan"?P("xk","M8 -72Q12 -64 12 -58L14 -60Z")+P("xr","M12 -58L22 -68Q24 -62 20 -56Z"):"";
-  return head+hat+body+trim+arm};
- /* Eric: young, hands in pockets, head down, a little unsteady */
- const youth=()=>G("rotate(3)",P("xk","M-4.6 -84.6Q-6 -93.6 .8 -94Q7.4 -93.4 6.2 -85Q6.4 -80.4 1 -79.6Q-3.8 -80 -4.6 -84.6Z")+P("xk","M-5.6 -86Q-7.8 -96 1 -96.4Q8 -96 7.6 -90Q9.6 -92 8.4 -86Q6 -92.4 1 -92Q-3 -92 -5.6 -86Z")+
-  P("xk","M-2.6 -79.4L3 -79.4L4 -77.4L11.2 -74.2Q13.6 -73 13.4 -69.6L13.2 -50Q12 -44.4 9.6 -44.4L8.6 -40L9 -24L7.6 -24L7.8 -1.8L10.2 0L1.6 0L1.2 -32L-1.4 -32L-1.8 0L-10.8 0L-8.4 -1.8L-8.6 -24L-10 -24L-9.6 -40L-10.4 -44.4Q-13 -44.4 -14 -50L-12.8 -69.6Q-12.6 -73 -10.2 -74.2L-3.4 -77.4Z")+
-  P("xp","M-2.6 -77.6L0 -64L2.8 -77.6L1.4 -78.4L0 -76.8L-1.4 -78.4Z")+P("sp","M-10.4 -48Q-8 -44 -6.4 -44.4M10 -48Q8 -44 6.4 -44.4"));
- /* Edna: cap, dark dress, a white apron, a tray of glasses */
- const maid=(o)=>{o=o||{};return P("xk","M-4.8 -84.6Q-5.4 -92.4 .4 -92.6Q5.6 -92.2 5 -84.6Q4.6 -79.6 0 -79Q-4.4 -79.6 -4.8 -84.6Z")+P("xp","M-6 -91Q0 -96.4 6 -91L5 -89Q0 -92.4 -5 -89Z")+
-  P("xk","M-2.2 -79L2.2 -79L8 -75.2Q10 -74 9.6 -70.6L6.6 -58Q10 -36 13 -2L14 0L-14 0L-13 -2Q-10 -36 -6.6 -58L-9.6 -70.6Q-10 -74 -8 -75.2Z")+
-  P("xp","M-4.6 -64L4.6 -64Q7 -36 8 -6L-8 -6Q-7 -36 -4.6 -64ZM-3 -76L3 -76L3.6 -64L-3.6 -64Z")+
-  (o.tray===false?"":P("xk","M8 -72Q14 -66 15 -62L28 -62L28 -60.4L6 -60.4Q4.6 -64 6.4 -70Z")+P("xg","M16 -62L16.6 -68L19.4 -68L20 -62ZM22 -62L22.6 -67L25 -67L25.6 -62Z"))};
- /* Eva: never drawn; an outline where she would stand */
- const absent=()=>P("ghost","M-4.8 -84.6Q-5.4 -92.4 .4 -92.6Q5.6 -92.2 5 -84.6Q4.6 -79.6 0 -79Q-4.4 -79.6 -4.8 -84.6ZM-2.2 -79L2.2 -79L8 -75.2Q10 -74 9.6 -70.6L6.6 -58Q10 -36 13 -2L14 0L-14 0L-13 -2Q-10 -36 -6.6 -58L-9.6 -70.6Q-10 -74 -8 -75.2Z");
- /* a crowd of 1945: caps, headscarves, shoulders, in a row */
- const crowd=(n,cls)=>{let s="";for(let i=0;i<n;i++){const x=i*15-(n-1)*7.5,h=i%3===1?-4:i%2?2:0,cap=i%3===0;
-   s+=P(cls||"xk",`M${x-8} 0L${x-8} ${-18+h}Q${x-8} ${-24+h} ${x-2} ${-25+h}L${x-3.6} ${-27+h}Q${x-6} ${-36+h} ${x} ${-36.4+h}Q${x+6} ${-36+h} ${x+3.6} ${-27+h}L${x+2} ${-25+h}Q${x+8} ${-24+h} ${x+8} ${-18+h}L${x+8} 0Z`)+
-   (cap?P(cls||"xk",`M${x-6} ${-33+h}Q${x} ${-40+h} ${x+6} ${-33+h}L${x+9} ${-32+h}L${x-6} ${-31.6+h}Z`):P(cls||"xk",`M${x-6.4} ${-31+h}Q${x} ${-41+h} ${x+6.4} ${-31+h}Q${x+4} ${-27+h} ${x+6} ${-24+h}L${x-6} ${-24+h}Q${x-4} ${-27+h} ${x-6.4} ${-31+h}Z`))}return s};
+  const head=P("xk",HEADS.woman)+P("xk",o.young?HAIR.young:HAIR.up)+ear(-1,-86.4);
+  const hat=o.hat==="big"?P("xk","M-17.6 -95.4C-6 -101.6 8 -101.8 18.4 -96.8C19.4 -96 18.8 -94.8 17.4 -95C6 -97.6 -6 -97.2 -16 -93.8C-17.8 -93.4 -18.8 -94.6 -17.6 -95.4ZM-8.6 -97.6C-8 -104 -3 -106.8 1.6 -106.6C6.6 -106.2 9.4 -102.6 8.8 -97.6Z")+P("xr","M4 -104C9 -112 18 -114 22 -108C18 -110 12 -108 8.4 -101Z")+K(-8,-99.6,0,-100.6,8.6,-99.6,.6):"";
+  const body=P("xk",`M-1.8 -82L2.8 -81.6L2.7 -79.2C6.6 -78 9.4 -75.4 10.2 -71.6C10.8 -68.4 9.4 -65 6.4 -62.6C5.6 -61.4 5.6 -59.6 5.8 -57.6C7.4 -40 9.6 -22 11.8 -7C12.4 -4 13.6 -1.6 14.8 0L${-18-11*t} 0C${-16-8*t} -1 ${-14-4*t} -2 -18 -3.4C-15.6 -12 -13.6 -26 -12.8 -40C-12.2 -50 -10.2 -57.6 -7 -62.8C-8.6 -66 -9.6 -70 -9.2 -73.6C-8.8 -76.6 -6.6 -78.4 -2.2 -79.2Z`);
+  const trim=(o.gown?P("sg","M-1.6 -78.6Q1.8 -75.6 5.2 -78.4")+C("xg",1.8,-76,1):K(-1.6,-81.6,.6,-80.4,2.6,-81.4,.5))+K(-6.6,-62.6,0,-60.4,6,-62,.6)+
+   K(0,-58,2.4,-30,5.6,-5,.7)+K(-6,-56,-7.4,-30,-9.6,-5,.6)+K(-10.6,-46,-13.6,-24,-17.6,-5,.5)+K(3.6,-74.4,6.4,-71,6.6,-66.4,.45);
+  const arm=o.arm==="ring"?P("xk","M-4.2 -77.4C-.6 -78.6 3.2 -76.8 3.8 -73C4.2 -70.6 4.8 -69 6.4 -69.4C9.6 -70.4 13.4 -73.6 16 -76.4L17.6 -75C15 -71 10.6 -66 6.8 -64.8C3.4 -63.8 .4 -65.8 -1 -69C-2.4 -72 -3.6 -74.6 -4.2 -77.4Z")+P("xk","M15.6 -77.4C16.2 -79.4 18.2 -80.4 19.4 -79.2C20.2 -78.2 19.8 -76.4 18.6 -75.6L17 -75Z")+`<circle class="sg cprop" cx="21.2" cy="-81.4" r="2.4"/>`+C("xg",21.2,-84,.9)
+   :o.arm==="fan"?P("xk","M-4.2 -77.4C-.4 -78.6 3.4 -76.8 3.8 -72.8C4 -70.2 3.4 -68 2.8 -66.6C4.4 -64.6 6.4 -63 8.4 -62L9.6 -63.6C10.6 -63.2 11 -62 10.4 -61C9.8 -60 8.4 -59.6 7 -60.2C3.8 -61.4 1 -63.6 -1 -66.6C-2.4 -69 -3.6 -71.8 -4.2 -74.6Z")+P("xr cprop","M9.6 -62.4L14.6 -76.4Q20 -74 22.4 -67.4Z")+P("sp","M9.6 -62.4L16.6 -75.4M9.6 -62.4L19.4 -72.6M9.6 -62.4L21.6 -69.4")
+   :P("xk","M-4.2 -77.4C-.4 -78.6 3.4 -76.8 3.8 -72.8C4 -70.2 3.4 -68 2.8 -66.6C4.4 -64.6 6.4 -63 8.4 -62L9.6 -63.6C10.6 -63.2 11 -62 10.4 -61C9.8 -60 8.4 -59.6 7 -60.2C3.8 -61.4 1 -63.6 -1 -66.6C-2.4 -69 -3.6 -71.8 -4.2 -74.6Z");
+  return head+hat+body+trim+arm+K(-2.6,-76,.4,-72,1.6,-68,.45)};
+
+ /* Eric: young, hands in his pockets, shoulders up, head down, a little unsteady */
+ const youth=()=>G("rotate(3)",G("rotate(12 0 -80)",P("xk",HEADS.man)+P("xk",HAIR.fringe)+ear(-1.6,-87))+
+  P("xk","M-3 -78.6C-7.6 -78.8 -11.6 -77.4 -13.6 -74.4C-15 -72.2 -15 -68 -14.4 -64C-13.8 -58 -12.8 -50 -11.8 -44C-10.8 -42.6 -8.8 -42.2 -7.6 -42.6L9.4 -42.6C10.6 -46 11.2 -52 11.2 -58C11.2 -64 10.6 -70 9 -73.6C7.4 -76.8 4.6 -78.4 1.2 -79Z")+
+  P("xk","M-12.8 -72C-15.8 -68 -17.2 -60 -16.8 -54C-16.6 -50.6 -14.2 -48.4 -11.2 -48.4L-9.6 -50.4C-12 -51 -13.2 -53 -13 -56C-12.6 -60 -11.6 -65 -10.4 -68ZM9.4 -72C12.2 -68 13.4 -60 12.8 -54C12.6 -50.6 10.4 -48.4 7.6 -48.6L6.4 -50.6C8.6 -51.2 9.4 -53.2 9.2 -56C9 -60 8.2 -65 7.2 -68Z")+
+  P("xk","M-8.6 -43L9.2 -43C9.4 -34 10.6 -24 13.6 -14C14.6 -10 15.4 -6 15.4 -2.6L19 -1.2C19.8 -.6 19.6 .2 18.6 .2L9.8 .2C9.6 -1 9.8 -2 10.2 -2.6C9.6 -8 7 -16 4.2 -24L1.8 -30.6L.8 -30.6C-.6 -20 -2.6 -10 -3.4 -2.4L-1.6 -1.2C-1.2 -.4 -1.6 .2 -2.4 .2L-10.8 .2C-11 -1 -10.6 -2 -10 -2.4C-9.8 -14 -9.4 -28 -8.6 -43Z")+
+  P("xp","M-2.2 -78L0 -66.8L2.6 -78.2L1.4 -79L0 -77.6L-1.2 -78.8Z")+K(-1,-77,4.4,-70,8.6,-58,.55)+K(-10.4,-66,-10,-56,-8.6,-47,.5)+K(6,-66,6.4,-58,5.6,-51,.45)+K(-5.4,-40,-6,-20,-6.8,-3.6,.5)+K(4.6,-38,8,-22,12.4,-6,.5)+K(-8,-44.4,0,-43.8,8.6,-44.6,.5));
+
+ /* Edna: cap and frill, a dark dress, a white apron, a tray of glasses held out */
+ const maid=(o)=>{o=o||{};return P("xk",HEADS.woman)+P("xk",HAIR.cap)+P("xp","M-6.2 -93.4C-4.6 -97.6 2.6 -98.8 5.8 -95C6.4 -94.4 6 -93.6 5.4 -93.8C4.6 -94.6 3.4 -95 2.2 -94.6C1.4 -95.6 0 -95.8 -1 -95C-2 -95.6 -3.4 -95.2 -4 -94.2C-5 -94.6 -5.8 -94 -6.2 -93.4Z")+P("sk1","M-6.2 -93.4C-4.6 -97.6 2.6 -98.8 5.8 -95")+ear(-1,-86.4)+
+  P("xk","M-1.8 -81.8L2.8 -81.4L2.7 -79C6.8 -78.2 9.4 -76.2 9.8 -72.8C10.2 -68 9.6 -62 8.6 -58C10 -40 11.4 -20 12.6 -2L13 0L-13.4 0L-13 -2C-11.6 -20 -10 -40 -8.6 -58C-9.6 -62 -10.4 -68 -10 -73C-9.6 -76.4 -6.8 -78.2 -2.2 -79Z")+
+  P("xp","M-.6 -74.6L5.8 -74.6L6.2 -61C8.2 -42 9.4 -22 10.2 -5L-2.2 -5C-2.2 -22 -1.6 -42 -.8 -61ZM-.6 -74.6L-2.6 -79.6M5.8 -74.6L7 -79.4")+P("sk1","M-.6 -61.4L6.2 -61.4M1.6 -50Q2.6 -30 2.8 -6M4.6 -50Q6.4 -30 7.6 -6")+K(-8.6,-56,-10,-30,-11.4,-4,.5)+
+  K(-2.2,-80.4,.4,-79.2,2.6,-80.2,.6)+
+  (o.tray===false?P("xk","M-4 -77.2C-.2 -78.2 3 -76.4 3.6 -72.6C3.8 -70 3.2 -67.6 2.4 -66C3.8 -63.6 5.4 -61.6 7.2 -60.2L8.4 -61.6C9.4 -61.2 9.8 -60 9.2 -59C8.6 -58.2 7.4 -57.8 6.2 -58.4C3.4 -59.8 .8 -62.4 -.8 -65.4C-2.2 -68 -3.4 -71 -4 -74Z")
+   :P("xk","M-3.4 -77.4C.6 -78.4 3.6 -76 4.4 -71.8C4.8 -69.6 5.6 -68 7.6 -67.6L17.6 -66.4L17.6 -64.4L7 -63.8C3.4 -63.6 1 -66 -.4 -69.2C-1.6 -72 -2.8 -74.6 -3.4 -77.4Z")+
+    P("xk","M12 -64.6L31 -64.6L31.6 -63L11.4 -63Z")+P("xg","M15.6 -64.6L15 -70.8L18.6 -70.8L18 -64.6ZM16.6 -70.8V-73.6M21.6 -64.6L21.2 -69.6L24.4 -69.6L24 -64.6Z")+P("xr","M26.4 -64.6L25.8 -71.4Q27.6 -73 29.4 -71.4L28.8 -64.6Z")+P("sk1","M15.6 -64.6L15 -70.8L18.6 -70.8L18 -64.6ZM21.6 -64.6L21.2 -69.6L24.4 -69.6L24 -64.6Z"))};
+
+ /* Eva: never drawn; a dashed outline where she would stand */
+ const absent=()=>P("ghost",HEADS.woman+HAIR.young.split("Z")[0]+"Z"+"M-1.8 -82L2.8 -81.6L2.7 -79.2C6.6 -78 9.4 -75.4 10.2 -71.6C10.8 -68.4 9.4 -65 6.4 -62.6C5.6 -61.4 5.6 -59.6 5.8 -57.6C7.4 -40 9.6 -22 11.8 -7C12.4 -4 13.6 -1.6 14.8 0L-14 0C-12.4 -1 -11.2 -2 -11.6 -3.4C-11 -12 -10.6 -26 -10.4 -40C-10 -50 -8.6 -57.6 -6.4 -62.8C-8.2 -66 -9.4 -70 -9 -73.6C-8.6 -76.6 -6.6 -78.4 -2.2 -79.2Z");
+ /* a crowd of 1945: caps, headscarves, a trilby, shoulders, in a row, heads turned this way and that */
+ const crowd=(n,cls)=>{let s="";for(let i=0;i<n;i++){const x=i*15-(n-1)*7.5,h=i%3===1?-4:i%2?2:0,k=i%4,f=i%2?-1:1,c=cls||"xk";
+   const hd=`M${x-4.6*f} ${-29+h}C${x-5.6*f} ${-33+h} ${x-3*f} ${-36.6+h} ${x+.4*f} ${-36.4+h}C${x+3.6*f} ${-36.2+h} ${x+5*f} ${-34+h} ${x+5*f} ${-31.6+h}L${x+6.4*f} ${-29.8+h}L${x+5*f} ${-29.2+h}C${x+5*f} ${-27+h} ${x+3*f} ${-25.6+h} ${x} ${-25.8+h}Z`;
+   s+=P(c,`M${x-8.4} 0L${x-8.6} ${-16+h}C${x-8.6} ${-22+h} ${x-6} ${-24.6+h} ${x-1.6} ${-25.2+h}L${x+2} ${-25.2+h}C${x+6.4} ${-24.6+h} ${x+8.6} ${-22+h} ${x+8.6} ${-16+h}L${x+8.4} 0Z`)+P(c,hd)+
+    (k===0?P(c,`M${x-5.4} ${-33+h}C${x-4} ${-38.4+h} ${x+4} ${-38.6+h} ${x+5.4} ${-33.4+h}L${x+9*f} ${-32.6+h}L${x-5.4} ${-31.8+h}Z`)
+    :k===1?P(c,`M${x-6.2} ${-31+h}C${x-6} ${-39+h} ${x+6} ${-39.4+h} ${x+6.2} ${-31+h}C${x+4} ${-28+h} ${x+5.6} ${-24.6+h} ${x+6.6} ${-23+h}L${x-6.6} ${-23+h}C${x-5.6} ${-25+h} ${x-4.6} ${-28+h} ${x-6.2} ${-31+h}Z`)
+    :k===2?P(c,`M${x-8.4} ${-32.4+h}C${x-3} ${-34+h} ${x+3} ${-34+h} ${x+8.4} ${-32.4+h}L${x+8.2} ${-31.4+h}C${x+3} ${-32.8+h} ${x-3} ${-32.8+h} ${x-8.2} ${-31.4+h}ZM${x-4.8} ${-33.4+h}C${x-5} ${-37.6+h} ${x-2.6} ${-39+h} ${x} ${-39+h}C${x+2.6} ${-39+h} ${x+5} ${-37.6+h} ${x+4.8} ${-33.4+h}Z`):"")+
+    K(x-1,-22+h,x-1.6,-12+h,x-2.4,-1,.45)}return s};
 
  /* ================= THE PROPS: each at its own origin, about 40 high unless said ================= */
  const PR={};
@@ -162,7 +214,7 @@
  /* ================= THE COMPOSITIONS ================= */
  const sky=(w,h,y)=>R("sk",0,0,w,y||h)+[...Array(14)].map((_,i)=>C("xp star",(i*67+23)%w,(i*41+11)%(Math.round((y||h)*.6)),i%4?0.7:1.1)).join("");
  const moon=(x,y,r)=>P("xp moon",`M${x} ${y-r}A${r} ${r} 0 1 0 ${x} ${y+r}A${r*.74} ${r} 0 1 1 ${x} ${y-r}Z`);
- const floor=(w,h,y)=>R("xd",0,y,w,h-y)+R("hk",0,y,w,h-y);
+ const floor=(w,h,y)=>{let b="";for(let i=-6;i<=6;i++)b+=`M${w/2+i*w/14} ${y}L${w/2+i*w/5} ${h}`;return R("xd",0,y,w,h-y)+R("hk",0,y,w,h-y)+`<path class="sp fl-b" d="${b}"/>`+R("xk",0,y-2,w,3)};
  const wallpaper=(w,h)=>R("xo",0,0,w,h)+`<rect class="wp" width="${w}" height="${h}"/>`;
 
  /* ---------- the cover: the Birlings' house at dusk, a lamp in the street and a man at the gate. Each lit window
@@ -175,17 +227,17 @@
   R("xd",0,330,300,110)+R("hk",0,330,300,110)+P("xg cv-path","M166 330L178 330L196 440L148 440Z")+P("bm","M150 330L194 330L250 440L96 440Z")+
   R("xk",0,330,300,6)+at(46,424,1.02,PR.lamppost())+
   at(172,342,.55,PR.gate())+
-  at(172,436,.9,inspector({hat:true}),false,"cv-man")+
+  fig(172,436,.9,inspector({hat:true}),false,"cv-man")+
   `<g class="cv-title"><text x="150" y="44" text-anchor="middle" class="t-sub">J. B. Priestley</text><text x="150" y="86" text-anchor="middle" class="t-wm">An Inspector</text><text x="150" y="128" text-anchor="middle" class="t-wm">Calls</text></g>`,
   {cls:"cov-home",nokey:true});
 
  /* ---------- act plates ---------- */
- const act1=()=>print(240,300,wallpaper(240,300)+floor(240,300,226)+at(64,240,1.15,PR.door(true))+at(64,226,.78,inspector({hat:true}))+
-   at(176,232,.9,gent({w:1.35,bald:true,arm:"glass"}),true)+at(196,150,1,PR.tablelamp())+TH("M64 160Q120 120 176 150",0),{cls:"act act-1"});
+ const act1=()=>print(240,300,wallpaper(240,300)+floor(240,300,226)+at(64,240,1.15,PR.door(true))+fig(64,226,.78,inspector({hat:true}))+
+   fig(176,232,.9,gent({w:1.35,bald:true,arm:"glass"}),true)+at(196,150,1,PR.tablelamp())+TH("M64 160Q120 120 176 150",0),{cls:"act act-1"});
  const act2=()=>print(240,300,R("xk",0,0,240,300)+P("bm an-glow","M120 0L40 300L200 300Z")+at(120,262,1.1,PR.chair())+at(120,206,1.2,PR.ring())+
-   at(70,270,.82,lady({young:true,gown:true}))+at(176,270,.86,gent({}),true)+R("xd",0,262,240,38)+TH("M70 190Q120 150 176 190",0),{cls:"act act-2",ground:"xk"});
- const act3=()=>print(240,300,wallpaper(240,300)+floor(240,300,230)+at(120,190,2.2,PR.torn())+at(58,250,.7,gent({w:1.35,bald:true}))+at(186,250,.7,lady({gown:true}),true)+
-   at(120,252,.62,youth()),{cls:"act act-3"});
+   fig(70,270,.82,lady({young:true,gown:true}))+fig(176,270,.86,gent({}),true)+R("xd",0,262,240,38)+TH("M70 190Q120 150 176 190",0),{cls:"act act-2",ground:"xk"});
+ const act3=()=>print(240,300,wallpaper(240,300)+floor(240,300,230)+at(120,190,2.2,PR.torn())+fig(58,250,.7,gent({w:1.35,bald:true}))+fig(186,250,.7,lady({gown:true}),true)+
+   fig(120,252,.62,youth()),{cls:"act act-3"});
  const actEnd=()=>print(240,300,R("xk",0,0,240,300)+C("gl an-glow",120,170,90)+at(120,228,2.6,PR.phone())+R("xd",0,228,240,72)+R("hk",0,228,240,72)+
    [0,1,2].map(i=>`<path class="sg ring-w an-ring" style="--i:${i}" d="M${150+i*10} ${110-i*6}q10 10 0 20"/>`).join(""),{cls:"act act-end",ground:"xk"});
 
@@ -200,16 +252,20 @@
 
  /* ---------- each person in their scene (collage.*) ---------- */
  const scene=(fig,bg,extra)=>print(240,300,bg+extra+fig,{cls:"pscene"});
- const room=()=>wallpaper(240,300)+floor(240,300,250);
+ /* the Birlings' dining room: damask above a picture rail, panelled wainscot below, a gas sconce, boards and a rug */
+ const room=()=>wallpaper(240,300)+C("gl an-glow",30,96,80)+R("xk",0,34,240,2.4)+R("xd",0,170,240,80)+R("hk",0,170,240,80)+R("xk",0,166,240,5)+R("sp",0,171.4,240,.1)+
+  [10,86,162].map(x=>`<rect class="sp" x="${x}" y="180" width="68" height="56" rx="1"/><rect class="keyl" x="${x+5}" y="185" width="58" height="46"/>`).join("")+
+  P("xk","M22 106H38L36 102H24ZM28 106V122Q30 126 32 122V106")+P("xg an-glow","M30 92Q34 98 30 102Q26 98 30 92Z")+P("xp","M26 102Q30 90 34 102Z")+
+  floor(240,300,250)+E("hr",120,272,92,13)+`<ellipse class="sp" cx="120" cy="272" rx="84" ry="10"/>`;
  const COL={
-  birling:()=>scene(at(120,262,1.9,gent({w:1.35,bald:true,arm:"glass"})),room(),at(40,250,1,PR.decanter())+at(196,250,.9,PR.chimneys().replace(/class="xk"/g,'class="xd"'))+at(200,140,.8,PR.cigar())),
-  sybil:()=>scene(at(110,262,1.9,lady({arm:"fan"})),room(),at(200,250,1,PR.purse())+at(190,130,1,PR.mirror())+TH("M20 60Q90 40 120 90",0)),
-  sheila:()=>scene(at(120,262,1.9,lady({young:true,gown:true,arm:"ring"})),room(),at(200,140,1.1,PR.mirror(true))+at(40,250,1.1,PR.coupe())),
-  gerald:()=>scene(at(110,262,1.9,gent({})),R("xd",0,0,240,300)+R("hk",0,0,240,300)+P("bm an-glow","M110 0L20 262L200 262Z")+R("xk",0,250,240,50),at(196,240,1.1,PR.ring())+at(196,120,.9,PR.coupe())),
-  eric:()=>scene(at(120,262,1.95,youth()),room(),at(196,252,1.2,PR.glass())+at(40,252,1.2,PR.door(false))),
-  inspector:()=>scene(at(118,262,1.9,inspector({hat:false,photo:true})),R("xb",0,0,240,300)+R("hk",0,0,240,300)+P("bm an-glow","M120 0L30 262L210 262Z")+R("xk",0,250,240,50),at(206,252,.9,PR.notebook())),
+  birling:()=>scene(fig(120,262,1.9,gent({w:1.35,bald:true,arm:"glass"})),room(),at(40,250,1,PR.decanter())+at(196,250,.9,PR.chimneys().replace(/class="xk"/g,'class="xd"'))+at(200,140,.8,PR.cigar())),
+  sybil:()=>scene(fig(110,262,1.9,lady({arm:"fan"})),room(),at(200,250,1,PR.purse())+at(190,130,1,PR.mirror())+TH("M20 60Q90 40 120 90",0)),
+  sheila:()=>scene(fig(120,262,1.9,lady({young:true,gown:true,arm:"ring"})),room(),at(200,140,1.1,PR.mirror(true))+at(40,250,1.1,PR.coupe())),
+  gerald:()=>scene(fig(110,262,1.9,gent({})),R("xd",0,0,240,300)+R("hk",0,0,240,300)+P("bm an-glow","M110 0L20 262L200 262Z")+R("xk",0,250,240,50),at(196,240,1.1,PR.ring())+at(196,120,.9,PR.coupe())),
+  eric:()=>scene(fig(120,262,1.95,youth()),room(),at(196,252,1.2,PR.glass())+at(40,252,1.2,PR.door(false))),
+  inspector:()=>scene(fig(118,262,1.9,inspector({hat:false,photo:true})),R("xb",0,0,240,300)+R("hk",0,0,240,300)+P("bm an-glow","M120 0L30 262L210 262Z")+R("xk",0,250,240,50),at(206,252,.9,PR.notebook())),
   eva:()=>scene(at(120,262,1.9,absent()),R("xp",0,0,240,300)+R("hk",0,250,240,50),at(54,246,1,PR.photo(-10))+at(190,248,1.1,PR.chair())+TH("M30 40Q120 120 210 40",0)),
-  edna:()=>scene(at(120,262,1.9,maid({})),room(),at(196,250,1.2,PR.door(false)))
+  edna:()=>scene(fig(120,262,1.9,maid({})),room(),at(196,250,1.2,PR.door(false)))
  };
  /* ---------- their things, a still life (person.*) ---------- */
  const still=(items,ground)=>print(240,300,(ground||wallpaper(240,300))+R("xd",0,226,240,74)+R("hk",0,226,240,74)+R("xk",0,222,240,5)+items,{cls:"still"});
@@ -227,12 +283,12 @@
  /* ---------- ideas ---------- */
  const idea=(b,g)=>print(240,240,(g||"")+b,{cls:"idea",ratio:"xMidYMid slice"});
  const IDEAS={
-  R:()=>idea(R("xd",0,200,240,40)+at(34,206,1.05,gent({w:1.35,bald:true}))+at(74,206,1.05,lady({}))+at(114,206,1.05,lady({young:true}))+at(154,206,1.05,gent({}))+at(190,206,1.05,youth())+at(222,206,1.05,absent())+
+  R:()=>idea(R("xd",0,200,240,40)+fig(34,206,1.05,gent({w:1.35,bald:true}))+fig(74,206,1.05,lady({}))+fig(114,206,1.05,lady({young:true}))+fig(154,206,1.05,gent({}))+fig(190,206,1.05,youth())+at(222,206,1.05,absent())+
    TH("M12 150Q34 168 54 146T94 146T134 146T174 146T204 146T236 150",0),R("xo",0,0,240,240)+R("hk",0,0,240,240)),
-  C:()=>idea(at(120,224,2.7,PR.ladder())+at(120,64,.6,gent({w:1.35,bald:true,hat:"top"}))+at(120,236,1.1,crowd(5)),R("xb",0,0,240,240)+R("hk",0,170,240,70)),
-  W:()=>idea(at(120,214,2.6,PR.cage())+at(120,198,1,lady({young:true})),R("xo",0,0,240,240)),
-  Y:()=>idea(at(70,214,1.2,gent({w:1.35,bald:true}))+at(170,214,1.2,youth())+P("xr","M120 60L126 214L114 214Z"),R("xp",0,0,240,240)+R("hk",120,0,120,240)),
-  H:()=>idea(at(120,222,3.2,PR.mirror(true))+at(120,190,.9,gent({hat:"top"})),R("xd",0,0,240,240))
+  C:()=>idea(at(120,224,2.7,PR.ladder())+fig(120,64,.6,gent({w:1.35,bald:true,hat:"top"}))+at(120,236,1.1,crowd(5)),R("xb",0,0,240,240)+R("hk",0,170,240,70)),
+  W:()=>idea(at(120,214,2.6,PR.cage())+fig(120,198,1,lady({young:true})),R("xo",0,0,240,240)),
+  Y:()=>idea(fig(70,214,1.2,gent({w:1.35,bald:true}))+fig(170,214,1.2,youth())+P("xr","M120 60L126 214L114 214Z"),R("xp",0,0,240,240)+R("hk",120,0,120,240)),
+  H:()=>idea(at(120,222,3.2,PR.mirror(true))+fig(120,190,.9,gent({hat:"top"})),R("xd",0,0,240,240))
  };
 
  /* ---------- context: small square tiles, one thing on a coloured field ---------- */
@@ -244,9 +300,9 @@
   "c-vote":()=>tile("xo",at(60,100,1.6,PR.rosette())),
   "c-welfare":()=>tile("xb",at(60,96,1.8,PR.bowl())),
   "c-charity":()=>tile("xo",at(60,96,2,PR.purse())),
-  "c-respect":()=>tile("xb",at(60,108,.9,lady({hat:"big"}))),
+  "c-respect":()=>tile("xb",fig(60,108,.9,lady({hat:"big"}))),
   "c-unmarried":()=>tile("xo",at(60,96,1.8,PR.pram())),
-  "c-service":()=>tile("xo",at(60,108,.9,maid({}))),
+  "c-service":()=>tile("xo",fig(60,108,.9,maid({}))),
   "c-written":()=>tile("xg",at(60,96,1.4,PR.typewriter())),
   "c-wars":()=>tile("xb",at(60,96,1.8,PR.helmet())),
   "c-beveridge":()=>tile("xg",at(60,106,1.1,PR.roof())),
@@ -268,10 +324,10 @@
  };
 
  /* ---------- emblems: small round marks for page titles, the menu and the doors (bare, no paper) ---------- */
- const emb=(b,f)=>`<svg ${NS} class="lp emb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${C(f||"xo",32,32,30)}<circle class="keyc" cx="32" cy="32" r="27"/>${b}</svg>`;
+ const emb=(b,f)=>`<svg ${NS} class="lp emb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${C(f||"xo",32,32,30)}<g class="lp-ink"><circle class="keyc" cx="32" cy="32" r="27"/>${b}</g></svg>`;
  const EMB={
   play:()=>emb(at(32,54,.36,PR.proscenium())+at(32,52,.26,PR.curtain())),
-  people:()=>emb(at(22,56,.38,gent({}))+at(42,56,.38,lady({young:true}))),
+  people:()=>emb(fig(22,56,.38,gent({}))+fig(42,56,.38,lady({young:true}))),
   ideas:()=>emb(at(32,52,.5,PR.masks())),
   context:()=>emb(at(32,52,.36,PR.chimneys()),"xb"),
   quotes:()=>emb(at(32,48,.6,PR.quill())),
@@ -289,7 +345,7 @@
   classroom:()=>emb(at(32,50,.5,PR.chair()),"xg"),
   teachers:()=>emb(at(32,54,.78,PR.board()),"xg"),
   help:()=>emb(at(32,52,.9,PR.lens())),
-  edna:()=>emb(at(32,60,.46,maid({tray:false}))),
+  edna:()=>emb(fig(32,60,.46,maid({tray:false}))),
   steps:()=>emb(at(32,50,.62,PR.stairs()),"xg"),
   trace:()=>emb(TH("M12 40Q22 18 32 34T52 26",0)+C("xr",12,40,3)+C("xr",32,34,3)+C("xr",52,26,3)),
   chain:()=>emb(at(32,52,.36,crowd(3))+TH("M12 30Q32 18 52 30",0)),
@@ -304,7 +360,7 @@
  };
 
  /* ---------- the stage: the Birlings' dining room in cut paper, 1200 x 170 ---------- */
- const stage=()=>`<svg ${NS} class="lp stage-svg" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">`+
+ const stage=()=>`<svg ${NS} class="lp stage-svg" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="lp-ink">`+
   `<rect class="st-wall" width="1200" height="170"/><rect class="wp" width="1200" height="130"/><rect class="st-wain" y="118" width="1200" height="52"/><path class="sp" d="M0 118H1200" opacity=".4"/>`+
   /* the window: the town at dusk, or the moon and the ship in the black-out */
   G("",`<rect class="sk st-sky" x="300" y="26" width="120" height="92"/>`+moon(392,44,7)+`<g class="st-town">${P("xd","M300 118V96L310 92V84H318V92L330 88V78H338V88L352 92V100L364 94V82H372V94L386 98V90H394V98L420 94V118Z")}${R("xg an-win",344,104,3,4)}${R("xg an-win",380,106,3,4).replace("an-win\"","an-win\" style=\"--i:1\"")}</g>`+
@@ -326,10 +382,10 @@
    `<g data-egg="portrait">${E("xg",800,52,15,19)}${E("xd",800,52,12,16)}${P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z")}</g>`,"st-side")+
   /* the door: once the bell has rung, someone is standing in it */
   G("",R("xk",944,30,128,6)+R("xk",950,36,116,130)+R("st-doorlight",960,46,96,120)+`<path class="xk st-leaf" d="M960 46L1030 40V166L960 166Z"/>`+C("xg",1022,108,2.2)+
-   `<g class="st-man">${at(1000,166,1.12,inspector({hat:true}))}</g>`+`<g class="st-edna" data-egg="edna-door">${at(1050,166,.9,maid({tray:false}))}</g>`,"st-door")+
+   `<g class="st-man">${fig(1000,166,1.12,inspector({hat:true}))}</g>`+`<g class="st-edna" data-egg="edna-door">${fig(1050,166,.9,maid({tray:false}))}</g>`,"st-door")+
   /* the grandfather clock */
   G("",P("xk","M1096 166V70Q1096 52 1110 46Q1124 52 1124 70V166Z")+C("xp",1110,64,7.6)+P("sk1 st-hands","M1110 64V59M1110 64L1114 66")+R("xd",1104,92,12,40)+`<g data-egg="pendulum" class="st-pend-g"><path class="sg st-pend" d="M1110 94V122"/>${C("xg",1110,124,3.4)}<rect x="1102" y="90" width="16" height="40" fill="transparent"/></g>`+R("xk",1090,160,40,6),"st-clock")+
-  R("xk",0,164,1200,6)+`</svg>`;
+  R("xk",0,164,1200,6)+`</g></svg>`;
 
  /* ================= THE CONTRACT ================= */
  ART.prints={cover,COL,STILL,IDEAS,CTX,EMB,PR,gent,lady,inspector,youth,maid,crowd,absent,print};
@@ -342,7 +398,7 @@
  for(const k in CTX)ART.plate["ctx."+k]=CTX[k]();
  ART.plate.trace=idea(TH("M20 200Q60 40 120 120T220 40",0)+[20,70,120,170,220].map((x,i)=>C("xr",x,[200,96,120,110,40][i],5)).join(""),R("xo",0,0,240,240));
  ART.plate.chain=IDEAS.R();
- ART.plate.steps=idea(at(120,210,2.4,PR.stairs())+at(176,94,.9,lady({young:true})),R("xg",0,0,240,240));
+ ART.plate.steps=idea(at(120,210,2.4,PR.stairs())+fig(176,94,.9,lady({young:true})),R("xg",0,0,240,240));
  ART.emblem={};for(const k in EMB)ART.emblem[k]=EMB[k]();
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
   exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
@@ -350,7 +406,7 @@
  /* each game's ticket carries its own emblem */
  const GM={review:()=>EMB.review(),who:()=>emb(at(32,52,.5,PR.masks()),"xr"),gap:()=>emb(at(32,50,.66,PR.nib()),"xg"),tf:()=>emb(at(32,52,.6,PR.scales()),"xb"),
   pink:()=>emb(at(32,54,1,PR.tablelamp()),"xg"),ransom:()=>emb(at(32,48,.64,PR.letter()),"xg"),board:()=>emb(at(32,54,.78,PR.board()),"xg"),
-  order:()=>EMB.trace(),ledger:()=>emb(at(32,48,1.2,PR.coins()),"xg"),interrogate:()=>emb(at(32,58,.36,inspector({}))+C("gl",32,26,16),"xb"),
+  order:()=>EMB.trace(),ledger:()=>emb(at(32,48,1.2,PR.coins()),"xg"),interrogate:()=>emb(fig(32,58,.36,inspector({}))+C("gl",32,26,16),"xb"),
   seat:()=>emb(at(32,54,.8,PR.chair())),prints:()=>emb(at(32,52,.9,PR.lens()),"xb"),blackout:()=>emb(at(32,50,.85,PR.torn())),
   poster:()=>emb(at(32,52,.6,PR.flag()),"xg"),cards:()=>emb(at(32,52,.86,PR.ticket()),"xb"),direct:()=>emb(at(32,54,.36,PR.proscenium())+at(32,52,.26,PR.curtain()),"xg"),
   grade:()=>emb(at(32,54,1.1,PR.rosette())),quiz:()=>emb(at(32,52,.86,PR.bell()),"xr")};
@@ -358,7 +414,7 @@
  /* the three doors on the title page: a print band across the top of each */
  const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
  ART.door={
-  learn:band(at(150,124,1.25,PR.proscenium())+at(150,116,.8,PR.house())+at(150,118,.86,PR.curtain())+at(46,118,.62,gent({w:1.35,bald:true}))+at(258,118,.62,lady({young:true}),true),R("sk",0,0,300,120)+R("xk",0,110,300,10)),
+  learn:band(at(150,124,1.25,PR.proscenium())+at(150,116,.8,PR.house())+at(150,118,.86,PR.curtain())+fig(46,118,.62,gent({w:1.35,bald:true}))+fig(258,118,.62,lady({young:true}),true),R("sk",0,0,300,120)+R("xk",0,110,300,10)),
   practise:band(at(70,104,1.6,PR.ticket())+at(150,106,1.5,PR.bell())+at(232,106,1.3,PR.clock())+TH("M30 70Q100 30 150 60T270 50",0),R("xb",0,0,300,120)+R("hk",0,84,300,36)),
   exam:band(R("xk",30,92,240,6)+at(130,92,1.3,PR.typewriter())+at(226,92,1.4,PR.tablelamp())+at(62,92,1.2,PR.notebook()),wallpaper(300,120))};
  /* the port glass for Where you are: the port rises with your progress (--lv, 0 to 1) */
@@ -366,9 +422,9 @@
   `<g clip-path="url(#lp-bowl)"><rect class="xp" x="0" y="0" width="60" height="60" opacity=".35"/><rect class="xr pl-wine" x="0" y="6" width="60" height="46"/></g>`+
   `<path class="sk1" d="M10 6H50Q50 46 30 50Q10 46 10 6Z" style="stroke-width:2"/><path class="xk" d="M28.6 50H31.4V78L44 84V86H16V84L28.6 78Z"/><path class="sp" d="M15 12Q15 34 22 42" style="stroke-width:1.6"/></svg>`;
  /* the colophon's vignette: the house, a lamp, a long shadow */
- ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+at(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
+ ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+fig(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
  ART.lamp=`<svg ${NS} class="lp" viewBox="-14 -44 28 46" aria-hidden="true" focusable="false">${PR.tablelamp()}</svg>`;
- ART.ednaCard=`<svg ${NS} class="lp" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect class="xo" width="64" height="80" rx="3"/>${at(26,76,.66,maid({}))}</svg>`;
+ ART.ednaCard=`<svg ${NS} class="lp" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect class="xo" width="64" height="80" rx="3"/>${fig(26,76,.66,maid({}))}</svg>`;
  /* the 1945 poster maker's motifs: Labour and union emblems, redrawn in the house style (inked by the poster's palette) */
  const mot=(b)=>`<svg ${NS} class="lp motif" viewBox="0 0 200 160" aria-hidden="true" focusable="false">${b}</svg>`;
  ART.motif={

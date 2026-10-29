@@ -142,8 +142,8 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .subnav button:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
 .subnav button[aria-current="true"]{border-bottom-color:var(--red);color:var(--ink)}
 /* Settings: a programme insert, the toggles two to a row */
-.disp{position:relative}
-.disp-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(460px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--red);border-radius:var(--radius);padding:0 16px 16px;z-index:70;box-shadow:var(--lift),0 24px 48px -18px rgba(0,0,0,.45)}
+.disp{position:static}
+.disp-panel{position:absolute;right:0;top:100%;margin-top:10px;width:min(460px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--red);border-radius:var(--radius);padding:0 16px 16px;z-index:70;box-shadow:var(--lift),0 24px 48px -18px rgba(0,0,0,.45)}
 .dp-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--rule-2);padding:12px 0 9px;background:var(--card)}
 .dp-t{font-family:var(--f-poster);font-size:1.25rem;color:var(--port)}
 .dp-g{margin:14px 0}.dp-h{display:block;font-family:var(--f-head);font-stretch:90%;font-weight:750;font-size:1.02rem;color:var(--port);margin-bottom:7px}
