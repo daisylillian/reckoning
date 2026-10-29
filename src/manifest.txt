@@ -30,6 +30,7 @@ src/features/progress.js
 src/views/12-trace-arcs.js
 src/views/13-write.js
 src/views/14-organiser.js
+src/features/casefile.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js
 src/views/11-home-help.js

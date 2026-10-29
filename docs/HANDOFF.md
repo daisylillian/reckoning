@@ -144,3 +144,10 @@ Files: `features/shell.js` (quips, crumbs, arrive, ribbon bookmark, Next step de
 - How to use (content) says a model paragraph can be kept; Keep works on quotations only.
 - The look is the neutral base; silhouettes, tiles, fonts and the curtain are the look layer’s work.
 - Teachers’ printables and the pupils’ Resources shelf from Commonplace are not carried over.
+
+## The case-file set (Phase 2)
+`src/features/casefile.js` (after `14-organiser.js` in the manifest), content `src/content/casefile.js` (`KNOWS`, `ECHOES`, `NEWQ`, `CASEBOARD`, `BLACKOUT`, `POSTER`, `PRINTS`, `RESOURCES`), look `src/styles/80-casefile.css`.
+- **Routes**: `knows` (SECTION play), `quotes.echoes`, `quotes.newq`, `games.ransom`, `games.board`, `games.blackout`, `games.poster`, `games.prints`, `shelf`. The games hub is grouped by `GAME_GROUPS`; `SUB.games` shows All games, Review today and the current game. Read my argument is a panel added under `write.plan`.
+- **Storage** (all under `U.notes`): `knows.<id>`, `echo.<id>`, `newq.<qid>.w` (word indices) and `.s`, `blackout.<who>` (`"qid:index"` list), `blackout_why.<who>`, `poster.{line,head,pal,fig,why}`, `fp.<n>` (date found), `fp.name`, `play.ransom.best`, `play.board.{done,best}`.
+- **Fingerprints** are placed by a MutationObserver on `#main` (`fpPlace`), at `PRINTS[].sel` on `PRINTS[].route` (top-level routes only).
+- **Phones**: below 900px the proscenium is a strip across the top of the band (`80-casefile.css`).

@@ -1,9 +1,12 @@
 name: check
 
+# Commits that change only docs (docs/ and Markdown files, such as the go-live note) do not run CI at all.
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
   pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
 
 permissions:
   contents: read
@@ -11,7 +14,7 @@ permissions:
 jobs:
   # Docs-only changes (docs/ and top-level .md files) skip the browser checks; verify (the build is current) and the quotation-bank check always run.
   scope:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 5
     outputs:
       full: ${{ steps.diff.outputs.full }}
@@ -30,7 +33,7 @@ jobs:
           echo "browser checks: $full"
 
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +46,7 @@ jobs:
   views:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +59,7 @@ jobs:
   journeys:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -73,7 +76,7 @@ jobs:
   savedwork:
     needs: scope
     if: needs.scope.outputs.full == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -87,7 +90,7 @@ jobs:
   check:
     needs: [scope, verify, views, journeys, savedwork]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 cannot install Chromium on ubuntu-latest (26.04)
     steps:
       - run: |
           echo '${{ toJSON(needs) }}'
