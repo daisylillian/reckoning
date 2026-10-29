@@ -25,7 +25,7 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .kick{font-family:var(--f-poster);font-style:italic;color:var(--red);margin:0 0 4px;font-size:1.05rem}
 .h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;letter-spacing:.003em;color:var(--ink);text-wrap:balance}
 .head .h2::first-letter{color:var(--red)}
-.h2{font-variation-settings:"opsz" 72;letter-spacing:-.012em}
+.h2{font-variation-settings:"opsz" 36;letter-spacing:-.012em}
 .head .h2::after{content:"";display:block;width:64px;height:7px;margin-top:14px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
 :root:is([data-theme="hard"],[data-theme="light"]) .head .h2::after{width:72px;height:6px;background:var(--red);-webkit-mask:none;mask:none}
 .h2s{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.45rem;line-height:1.1;margin:0}
@@ -97,10 +97,10 @@ button.card.door:hover{transform:none}
 .tally b{font-family:var(--f-poster);font-weight:600;font-size:1.35rem;line-height:1.1;color:var(--port)}
 .tally span{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);line-height:1.25}
 
-.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,16.5cqi,6.6rem);line-height:.95;margin:10px 0 12px;color:var(--port);letter-spacing:-.005em;text-shadow:3px 3px 0 var(--blush);overflow-wrap:normal;word-break:keep-all}
+.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,16.5cqi,6.6rem);line-height:.95;margin:10px 0 12px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
 .home-title::first-letter{color:var(--red)}
 .tp-dot{color:var(--red)}
-:root:is([data-theme="hard"],[data-theme="light"]) .home-title{color:var(--ink);text-shadow:4px 4px 0 var(--red)}
+:root:is([data-theme="hard"],[data-theme="light"]) .home-title{color:var(--ink)}
 .tp-line{font-family:var(--f-body);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.35rem);margin:0 0 4px;color:var(--ink)}
 .tp-meta{font-family:var(--f-type);color:var(--muted);font-size:.92rem;margin:0 0 22px}
 .tp-lot{text-align:left;border-top:1px solid var(--rule-2);padding-top:16px;margin-top:8px}
@@ -128,7 +128,7 @@ button.card.door:hover{transform:none}
 .dyk-sec::before,.dyk-sec::after{content:"";position:absolute;left:-1px;right:-1px;height:12px;background:var(--card);-webkit-mask:var(--art-torn) 0 0/240px 12px repeat-x;mask:var(--art-torn) 0 0/240px 12px repeat-x}
 .dyk-sec::before{top:-11px}.dyk-sec::after{bottom:-11px;transform:scaleY(-1)}
 .dyk-sec .h3{font-family:var(--f-body);font-weight:800;font-size:1.25rem;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
-.dyk-sec p{font-size:1.06rem;column-width:22em;column-gap:28px;column-rule:1px solid var(--rule)}
+.dyk-sec p{font-size:1.06rem;column-width:min(22em,100%);column-gap:28px;column-rule:1px solid var(--rule)}
 .resume{border-left:4px solid var(--red);padding-left:12px}
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}

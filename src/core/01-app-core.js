@@ -213,6 +213,7 @@ function render(keep){
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{autoNext(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
+  try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
   const st=$("#t-steps");if(st){st.setAttribute("aria-pressed",String(r.v==="steps"))}

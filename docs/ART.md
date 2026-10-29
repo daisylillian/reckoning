@@ -155,10 +155,14 @@ The engine marks what prints (`html[data-printing]`, `data-print`). The organise
 `tools/trace-art.py` (needs `pip install opencv-python-headless potracer pillow numpy`) reads `tools/art-src/*.webp` and writes `const SPR={key:{v:[w,h],l:[[inkClass,pathData],…]}}` to `src/art/40-screenprints.js`. Do not edit that file by hand. `python3 tools/trace-art.py` remakes every print; `python3 tools/trace-art.py person.gerald emb.help` remakes only those and keeps the rest. Then `npm run build`.
 
 Each job in `JOBS` is `key: (file, colours, size, crop, mode)`:
-- `"print"`: the picture is cut to a few flat colours (k-means), each traced to curves (potrace), each snapped to an ink (`xk xb xr xg xo xp xd`). Layers stack largest first, so there are no gaps. `SMOOTH` softens a busy picture.
+- `"print"`: the picture is doubled in size and smoothed with a mean shift (drops paper grain, keeps edges), then cut to a few flat colours (k-means), each traced to curves (potrace), each snapped to an ink (`xk xb xr xg xo xp xd`). Layers stack largest first, so there are no gaps. `SMOOTH` softens a busy picture.
 - `("engrave", tint, (midCut, inkCut))`: for the black-and-white engravings (`t-*`). Mid tones become a tint ink, dark lines the key ink: a two-ink line print.
 - `("glyph", cut[, fill])`: an emblem. One ink, cropped to the drawing; `fill` makes enclosed pale shapes solid.
 
-`src/art/41-screenprints-use.js` puts them in place: `ART.plate` (`idea.*`, `chain`, `trace`, `steps`, `collage.*`, `person.*`), `ART.cover` 1, 2, 3 and end (on their coloured stock), `ART.era`, the poster maker's `ART.motif`, and the emblems (`ART.emblem`, swapped through `ART.page` and `ART.game`). The title-page cover (`ART.cover.home`) stays the drawn house at dusk. Every colour is a `.ly` path numbered `--n`, so a plate prints one colour at a time as it arrives (`.lp.spr .ly`, `rk-pass` in `66-plates.css`), off under Calmer motion and reduced motion.
+`src/art/41-screenprints-use.js` puts them in place: `ART.plate` (`idea.*`, `chain`, `trace`, `steps`, `collage.*` lower on each person's page, and any `ctx.*` context tile, drawn square), `ART.cover` 1, 2, 3 and end (on their coloured stock), `ART.era`, the poster maker's `ART.motif`, and the emblems (`ART.emblem`, swapped through `ART.page` and `ART.game`). The title-page cover (`ART.cover.home`) stays the drawn house at dusk. Every colour is a `.ly` path numbered `--n`, so a plate prints one colour at a time as it arrives (`.lp.spr .ly`, `rk-pass` in `66-plates.css`), off under Calmer motion and reduced motion.
 
 To add one: put the picture in `tools/art-src/`, add a job, run the script, and if the key is new, place it in `41-screenprints-use.js`.
+
+## Identity touches (`src/styles/95-identity.css`)
+
+Reckoning is a theatre programme and an investigation (Hereafter is a folio and playscript, Commonplace a commonplace book). Every page head's emblem is pressed in like a rubber stamp (`STAMP_RING` in `src/core/02-data.js`), the kicker over the title is a ticket stub, and each folded section's numeral sits on a manila file tab. Buttons and badges are flat: no glossy radial gradients. The person pages lead with the cameo silhouette alone; the pinboard (`src/art/50-loom.js`) uses the same cameos.

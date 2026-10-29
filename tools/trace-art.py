@@ -23,25 +23,44 @@ INKS = {"xk": (42, 18, 25), "xb": (52, 80, 111), "xr": (176, 38, 58), "xg": (232
 # key: (file, colours, size, crop box as fractions or None, mode)  mode "print" keeps every colour; "icon" keeps ink only
 JOBS = {
   # the five ideas, Eva's story, Trace
-  "idea.R": ("i-thread-hands", 5, 420, None, "print"), "idea.C": ("i-ladder", 5, 420, None, "print"),
+  "idea.R": ("i-thread-hands", 6, 420, None, "print"), "idea.C": ("i-ladder", 5, 420, None, "print"),
   "idea.W": ("i-ring-cage", 4, 420, None, "print"), "idea.Y": ("i-mirror-crack", 5, 420, None, "print"),
   "idea.H": ("i-gilt-mirror", 4, 420, None, "print"), "chain": ("i-torn-photo", 5, 420, None, "print"),
   "trace": ("i-path-loop", 3, 420, None, "print"), "steps": ("l-school-door", 4, 400, None, "print"),
-  # each person in their scene, and their things
+  # each person in their scene, lower down their page
   "collage.birling": ("i-titanic-coupe", 4, 420, None, "print"), "collage.sybil": ("i-coin-lift", 5, 420, None, "print"),
   "collage.sheila": ("i-sheila-mirror", 5, 420, None, "print"), "collage.gerald": ("i-gate", 4, 420, None, "print"),
   "collage.eric": ("i-wall-roots", 5, 420, None, "print"), "collage.inspector": ("i-lamp-door", 5, 420, None, "print"),
   "collage.eva": ("i-chair-shadow", 3, 420, None, "print"), "collage.edna": ("i-house-workers", 5, 420, None, "print"),
-  "person.birling": ("t-man-1912", 0, 560, None, ("engrave", "xo", (215, 105))), "person.sybil": ("t-lady-1912", 0, 560, None, ("engrave", "xo", (215, 105))),
-  "person.sheila": ("i-scales", 4, 420, None, "print"), "person.gerald": ("t-opera-glasses", 0, 480, None, ("engrave", "xg", (225, 95))),
-  "person.eric": ("t-decanter", 0, 500, None, ("engrave", "xr", (200, 80))), "person.inspector": ("t-notebook", 0, 480, None, ("engrave", "xb", (240, 120))),
-  "person.eva": ("i-one-body", 5, 420, None, "print"), "person.edna": ("t-handbell", 0, 480, None, ("engrave", "xg", (215, 85))),
   # the acts and the eras
   "cover.1": ("t-door-shadow", 0, 520, None, ("engrave", None, (0, 120))), "cover.2": ("i-stage-chair", 5, 420, None, "print"),
   "cover.3": ("i-mirror-crack", 5, 420, None, "print"), "cover.end": ("t-phone", 0, 480, None, ("engrave", "xp", (230, 100))),
   "era.1912": ("t-factory-street", 0, 560, (0, .55, .66, 1), ("engrave", "xd", (215, 110))), "era.1945": ("l-family-sunrise", 5, 400, None, "print"),
   "era.priestley": ("t-desk-lamp", 0, 560, None, ("engrave", "xp", (225, 100))), "era.form": ("t-auditorium", 0, 600, None, ("engrave", "xg", (215, 100))),
   "era.after": ("t-theatre", 0, 560, None, ("engrave", "xb", (225, 105))),
+  # the context tiles
+  "ctx.c-titanic": ("i-titanic-coupe", 4, 300, None, "print"),
+  "ctx.c-class": ("i-ladder", 5, 300, None, "print"),
+  "ctx.c-labour": ("t-factory-street", 0, 400, (0, .55, .66, 1), ("engrave", "xd", (215, 110))),
+  "ctx.c-vote": ("l-ballot", 4, 300, None, "print"),
+  "ctx.c-welfare": ("l-red-cross", 4, 300, None, "print"),
+  "ctx.c-charity": ("i-coin-lift", 5, 300, None, "print"),
+  "ctx.c-respect": ("t-lady-1912", 0, 420, None, ("engrave", "xo", (215, 105))),
+  "ctx.c-unmarried": ("i-chair-shadow", 3, 300, None, "print"),
+  "ctx.c-service": ("i-house-workers", 5, 300, None, "print"),
+  "ctx.c-written": ("t-quill", 0, 380, None, ("engrave", "xp", (225, 100))),
+  "ctx.c-beveridge": ("l-hands-roof", 4, 300, None, "print"),
+  "ctx.c-women-war": ("l-woman-work", 5, 300, None, "print"),
+  "ctx.c-journey": ("l-railway", 4, 300, None, "print"),
+  "ctx.c-commonwealth": ("l-sticks", 4, 300, None, "print"),
+  "ctx.c-bradford": ("l-shuttle-rose", 5, 300, None, "print"),
+  "ctx.c-morality": ("t-chair-spot", 0, 380, None, ("engrave", "xg", (215, 100))),
+  "ctx.c-wellmade": ("t-backstage", 0, 400, None, ("engrave", "xg", (215, 100))),
+  "ctx.c-thriller": ("t-door-shadow", 0, 380, None, ("engrave", None, (0, 120))),
+  "ctx.c-domestic": ("t-decanter", 0, 380, None, ("engrave", "xr", (200, 80))),
+  "ctx.c-three-times": ("i-path-loop", 3, 300, None, "print"),
+  "ctx.c-1946": ("t-theatre", 0, 400, None, ("engrave", "xb", (225, 105))),
+  "ctx.c-wars": ("t-people-1945", 0, 400, None, ("engrave", "xr", (200, 100))),
   # the 1945 poster maker's motifs
   "motif.sun": ("l-railway", 4, 340, None, "print"), "motif.door": ("l-school-door", 4, 340, None, "print"),
   "motif.roof": ("l-hands-roof", 4, 340, None, "print"), "motif.sticks": ("l-sticks", 4, 340, None, "print"),
@@ -63,23 +82,27 @@ JOBS = {
 def snap(c):
     r, g, b = [v / 255 for v in c]
     h, l, s = colorsys.rgb_to_hls(r, g, b)
-    if l < .2: return "xk"
+    if l < .13 or (l < .22 and s < .3): return "xk"
     if l > .82 and s < .5: return "xp"
     return min(INKS, key=lambda k: sum((a - b) ** 2 for a, b in zip(INKS[k], c)))
 
-def rel(curves):
-    """potrace curves as compact relative path data"""
-    out = []
-    f = lambda v: ("%.1f" % v).rstrip("0").rstrip(".").replace("-0", "-0") or "0"
+def rel(curves, nd=1):
+    """potrace curves as compact relative path data; points are rounded first, so the deltas never drift"""
+    out, k = [], 10 ** nd
+    q = lambda p: (round(p.x * k), round(p.y * k))
+    f = lambda v: ("%d" % v) if nd == 0 else (("%.*f" % (nd, v / k)).rstrip("0").rstrip(".") or "0")
     for cur in curves:
-        x, y = cur.start_point.x, cur.start_point.y
+        x, y = q(cur.start_point)
         out.append("M%s %s" % (f(x), f(y)))
         for seg in cur.segments:
+            e = q(seg.end_point)
             if seg.is_corner:
-                out.append("l%s %s %s %s" % (f(seg.c.x - x), f(seg.c.y - y), f(seg.end_point.x - seg.c.x), f(seg.end_point.y - seg.c.y)))
+                c = q(seg.c)
+                out.append("l%s %s %s %s" % (f(c[0] - x), f(c[1] - y), f(e[0] - c[0]), f(e[1] - c[1])))
             else:
-                out.append("c%s %s %s %s %s %s" % (f(seg.c1.x - x), f(seg.c1.y - y), f(seg.c2.x - x), f(seg.c2.y - y), f(seg.end_point.x - x), f(seg.end_point.y - y)))
-            x, y = seg.end_point.x, seg.end_point.y
+                c1, c2 = q(seg.c1), q(seg.c2)
+                out.append("c%s %s %s %s %s %s" % (f(c1[0] - x), f(c1[1] - y), f(c2[0] - x), f(c2[1] - y), f(e[0] - x), f(e[1] - y)))
+            x, y = e
         out.append("z")
     return "".join(out).replace(" -", "-")
 
@@ -121,7 +144,7 @@ def glyph(im, cut, fill=False):
     h, w = m.shape
     return w, h, [["xk", rel(potrace.Bitmap(~m).trace(turdsize=20, alphamax=1.15, opticurve=True, opttolerance=.5))]]
 
-SMOOTH = {}  # median size and smallest speck for busy pictures
+SMOOTH = {}  # key: (mean-shift radius, colour radius, median size, smallest speck) for pictures that need other settings
 
 def trace(file, k, size, crop, mode, key=""):
     im = Image.open(os.path.join(SRC, file + ".webp")).convert("RGBA")
@@ -131,13 +154,17 @@ def trace(file, k, size, crop, mode, key=""):
     im.thumbnail((size, size), Image.LANCZOS)
     if isinstance(mode, tuple) and mode[0] == "engrave": return engrave(im, mode[1], mode[2])
     if isinstance(mode, tuple) and mode[0] == "glyph": return glyph(im, *mode[1:])
-    a = np.array(im).astype(np.float32)
-    rgb, alpha = a[:, :, :3], a[:, :, 3]
+    # work at twice the size, flatten the paper grain with a mean shift (keeps edges, drops speckle), then cut colours
+    im = im.resize((im.width * 2, im.height * 2), Image.BICUBIC)
+    a = np.array(im)
+    alpha = a[:, :, 3]
+    rgb = a[:, :, :3].copy(); rgb[alpha < 128] = 255
+    sp, sr, med, turd = SMOOTH.get(key, (5, 22, 5, 90))
+    rgb = cv2.pyrMeanShiftFiltering(np.ascontiguousarray(rgb), sp, sr).astype(np.float32)
     h, w = alpha.shape
     _, lab, cen = cv2.kmeans(rgb.reshape(-1, 3), k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 1.0), 4, cv2.KMEANS_PP_CENTERS)
     lab = lab.reshape(h, w)
     lab[alpha < 128] = -1
-    med, turd = SMOOTH.get(key, (5, 28))
     lab = cv2.medianBlur((lab + 1).astype(np.uint8), med).astype(int) - 1
     inks = [snap(cen[i].astype(int)) for i in range(k)]
     if mode == "icon":
@@ -150,7 +177,7 @@ def trace(file, k, size, crop, mode, key=""):
         m = np.isin(lab, order[idx:])
         if m.sum() < 30 or (idx == 0 and m.mean() > .97): continue
         if idx == 0 and inks[ci] == "xp" and (lab == ci)[[0, -1], :].mean() > .6: continue  # the paper itself
-        d = rel(potrace.Bitmap(~m).trace(turdsize=turd, alphamax=1.1, opticurve=True, opttolerance=.5))
+        d = rel(potrace.Bitmap(~m).trace(turdsize=turd, alphamax=1.1, opticurve=True, opttolerance=.8), 0)
         if d: layers.append([inks[ci], d])
     return w, h, layers
 

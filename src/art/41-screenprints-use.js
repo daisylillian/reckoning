@@ -8,13 +8,17 @@
  const NS='xmlns="http://www.w3.org/2000/svg"';
  const layers=(k)=>SPR[k].l.map(([c,d],i)=>`<path class="${c} ly" style="--n:${i}" d="${d}"/>`).join("");
  /* a plate: the print centred on its ground with a margin, framed */
- const plate=(k,o)=>{o=o||{};const [w,h]=SPR[k].v,m=Math.round(Math.max(w,h)*(o.m==null?.08:o.m)),W=w+2*m,H=h+2*m;
-  return ART.prints.print(W,H,`<g transform="translate(${m} ${m})">${layers(k)}</g>`,{solid:true,cls:"crisp spr "+(o.cls||""),ground:o.ground||"xp",nokey:o.nokey})};
+ const plate=(k,o)=>{o=o||{};const [w,h]=SPR[k].v,m=Math.round(Math.max(w,h)*(o.m==null?.08:o.m));
+  /* sq: a square tile, the print centred in it */
+  const W=o.sq?Math.max(w,h)+2*m:w+2*m,H=o.sq?W:h+2*m,dx=Math.round((W-w)/2),dy=Math.round((H-h)/2);
+  return ART.prints.print(W,H,`<g transform="translate(${dx} ${dy})">${layers(k)}</g>`,{solid:true,cls:"crisp spr "+(o.cls||""),ground:o.ground||"xp",nokey:o.nokey})};
  const has=k=>SPR[k]&&SPR[k].l.length;
  const put=(obj,sub,k,o)=>{if(has(k))obj[sub]=plate(k,o)};
  /* the plates */
  ["idea.R","idea.C","idea.W","idea.Y","idea.H","chain","trace","steps"].forEach(k=>put(ART.plate,k,k,{cls:"idea-spr"}));
- ["birling","sybil","sheila","gerald","eric","inspector","eva","edna"].forEach(p=>{put(ART.plate,"collage."+p,"collage."+p,{cls:"pscene"});put(ART.plate,"person."+p,"person."+p,{cls:"still",m:.12})});
+ ["birling","sybil","sheila","gerald","eric","inspector","eva","edna"].forEach(p=>put(ART.plate,"collage."+p,"collage."+p,{cls:"pscene"}));
+ /* the context tiles: any traced one replaces the drawn tile */
+ Object.keys(SPR).filter(k=>k.startsWith("ctx.")).forEach(k=>put(ART.plate,k,k,{cls:"ctx-spr",m:.06,sq:true}));
  /* the acts on their coloured stock, the eras on theirs */
  const ACTG={1:"xo",2:"xg",3:"xo",end:"xb"};
  ["1","2","3","end"].forEach(a=>put(ART.cover,a,"cover."+a,{cls:"act act-"+a,ground:ACTG[a],m:.1}));

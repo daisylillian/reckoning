@@ -22,13 +22,16 @@
   else if(who==="birling")s+=`<path d="M${x-15} ${hy-2}q1 -14 15 -14q14 0 15 14q-5 -8 -15 -8q-10 0 -15 8z"/><path d="M${x+12} ${y0-30}l16 -3l1 3l-16 3z"/>`;
   else s+=`<path d="M${x-16} ${hy}q0 -17 16 -17q16 0 16 17q-7 -12 -20 -10q-6 1 -12 10z"/>`;
   return s};
+ /* the person's own cameo silhouette (src/art/10-cast.js), cropped to head and shoulders to fill the photograph */
+ const cameo=(id,x,y,w,h)=>{const c=ART.person&&ART.person[id];if(!c)return "";const a=c.indexOf('<g class="cut"'),b=c.lastIndexOf("</svg>");if(a<0||b<a)return "";
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="16 44 88 82" preserveAspectRatio="xMidYMax slice" overflow="hidden">${c.slice(a,b)}</svg>`};
  /* deterministic cork speckle */
  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
  const cork=Array.from({length:240},()=>`<circle cx="${R(18+rnd()*604)}" cy="${R(18+rnd()*404)}" r="${R(.8+rnd()*1.8)}"/>`).join("");
  const pin={},photos=[],labels=[];
  BOARD.forEach(([id,x,y,t,sc,lab])=>{
   const w=104,h=124,top=y-h/2,in0=top+6,inH=86;pin[id]=[x,top+4];
-  const sil=bust(x,in0+inH,id);
+  const sil=cameo(id,x-w/2+6,in0,w-12,inH)||bust(x,in0+inH,id);
   photos.push(`<g class="lm-p${id==="eva"?" lm-eva":""}" data-who="${id}" transform="rotate(${t} ${x} ${y}) translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})">`+
    `<rect class="lm-card" x="${x-w/2}" y="${top}" width="${w}" height="${h}"/><rect class="lm-in" x="${x-w/2+6}" y="${in0}" width="${w-12}" height="${inH}"/>`+
    `<g class="lm-sil">${sil}</g>`+(id==="eva"?`<text class="lm-q" x="${x+30}" y="${in0+30}" text-anchor="middle">?</text>`:"")+
@@ -43,7 +46,7 @@
   const tx=R(x1+(mx-x1)*.34),ty=R(y1+(my-y1)*.34+4);
   tags.push(`<g class="lm-tag" data-who="${id}"><circle cx="${tx}" cy="${ty}" r="12"/><text x="${tx}" y="${R(ty+5)}" text-anchor="middle">${n}</text></g>`)});
  strings.push(`<path class="lm-t lm-loose" data-who="inspector" d="M${pin.inspector[0]+14} ${pin.inspector[1]}Q${pin.inspector[0]+40} ${R(pin.eva[1]-20)} ${pin.eva[0]} ${R(pin.eva[1])}"/>`);
- const pins=Object.entries(pin).map(([id,[x,y]])=>`<g class="lm-pin" data-who="${id}"><circle cx="${x}" cy="${R(y)}" r="5.5"/><circle class="lm-shine" cx="${x-1.8}" cy="${R(y-1.8)}" r="1.6"/></g>`).join("");
+ const pins=Object.entries(pin).map(([id,[x,y]])=>`<g class="lm-pin" data-who="${id}"><circle cx="${x}" cy="${R(y)}" r="5.5"/></g>`).join("");
  /* things on the board: a magnifying glass, a fingerprint, an exhibit tag tied to Eva's pin */
  const glass=`<g class="lm-glass" transform="rotate(24 428 44)"><circle cx="428" cy="44" r="17"/><circle class="lm-lens" cx="428" cy="44" r="12"/><path d="M445 44h30" stroke-width="9" stroke-linecap="round"/></g>`;
  const print=`<g class="lm-print" transform="translate(470 196) rotate(14)">${[0,1,2,3,4,5].map(i=>`<ellipse cx="0" cy="${R(i*.6)}" rx="${R(5+i*3.4)}" ry="${R(7+i*4.2)}"/>`).join("")}</g>`;

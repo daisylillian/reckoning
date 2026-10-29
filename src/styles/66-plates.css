@@ -7,6 +7,10 @@
 :root:is([data-theme="black"],[data-theme="dark"]){--lp-paper:#262338;--lp-ink:#0b0a11;--lp-red:#e0544c;--lp-gold:#f2c46a;--lp-blue:#2b3d63;--lp-rose:#3d3049;--lp-dusk:#3a3552;--lp-sky0:#070a1a;--lp-sky1:#15213f;--lp-sky2:#2c3a63;--lp-wp:rgba(255,255,255,.04);--lp-glow:rgba(255,196,110,.7)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--lp-paper:#262338;--lp-ink:#0b0a11;--lp-red:#e0544c;--lp-gold:#f2c46a;--lp-blue:#2b3d63;--lp-rose:#3d3049;--lp-dusk:#3a3552;--lp-sky0:#070a1a;--lp-sky1:#15213f;--lp-sky2:#2c3a63;--lp-wp:rgba(255,255,255,.04);--lp-glow:rgba(255,196,110,.7)}}
 :root[data-theme="curtain"]{--lp-paper:#fbefd2;--lp-ink:#2b0d12;--lp-red:#a8102a;--lp-gold:#e0a62a;--lp-blue:#45577a;--lp-rose:#f2cba4;--lp-dusk:#7a4a3a;--lp-sky0:#5a3a5a;--lp-sky1:#e0946a;--lp-sky2:#ffd98a;--lp-wp:rgba(168,16,42,.1);--lp-glow:rgba(255,220,130,.95)}
+/* the screen-prints and emblems are printed cards: under the black-out they stay as paper seen by lamplight, not dark on dark */
+:root:is([data-theme="black"],[data-theme="dark"]) :is(.lp.spr,.lp.emb){--lp-paper:#e2d4ba;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#dca44a;--lp-blue:#3a5678;--lp-rose:#d6a59b;--lp-dusk:#6e3d52}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.lp.spr,.lp.emb){--lp-paper:#e2d4ba;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#dca44a;--lp-blue:#3a5678;--lp-rose:#d6a59b;--lp-dusk:#6e3d52}}
+:root{--lp-light:#f3e6cf}
 
 svg.lp{display:block;width:100%;height:auto;overflow:hidden}
 svg.lp path{fill-rule:evenodd}
@@ -27,8 +31,8 @@ svg.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
 .lp .keyl{fill:none;stroke:var(--lp-ink);stroke-width:1;opacity:.5}
 .lp .keyc{fill:none;stroke:var(--lp-paper);stroke-width:.8;opacity:.7}
 .lp .star{opacity:.8}
-.lp .t-wm{font-family:var(--f-poster);font-weight:600;font-size:42px;fill:var(--lp-paper);letter-spacing:-.01em}
-.lp .t-sub{font-family:var(--f-poster);font-style:italic;font-size:15px;fill:var(--lp-paper);opacity:.9}
+.lp .t-wm{font-family:var(--f-poster);font-weight:600;font-size:42px;fill:var(--lp-light);letter-spacing:-.01em}
+.lp .t-sub{font-family:var(--f-poster);font-style:italic;font-size:15px;fill:var(--lp-light);opacity:.9}
 /* the act cools the prints a little, as it cools the page */
 .lp{filter:saturate(calc(1 - var(--chill,0%) * .9))}
 

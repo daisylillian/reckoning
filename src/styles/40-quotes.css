@@ -9,7 +9,7 @@
 .quotes>.quote:nth-child(3n+2){--qt:.35deg}.quotes>.quote:nth-child(3n){--qt:-.1deg}
 /* the sticky tab, in the speaker's colour */
 .quote::before{content:"";position:absolute;right:58px;top:-9px;width:30px;height:18px;background:var(--who-c,var(--muted));opacity:.88;border-radius:2px 2px 0 0;box-shadow:0 -1px 2px var(--shadow)}
-.quote.kept::before{right:auto;left:16px;top:-7px;width:13px;height:13px;border-radius:50%;opacity:1;background:radial-gradient(circle at 35% 30%,#fff 0,var(--red) 35%,color-mix(in oklab,var(--red),#000 40%) 100%);box-shadow:1px 2px 2px var(--shadow)}
+.quote.kept::before{right:auto;left:16px;top:-7px;width:13px;height:13px;border-radius:50%;opacity:1;background:var(--red);box-shadow:1px 2px 2px var(--shadow)}
 .quote::after{content:"";position:absolute;right:12px;top:12px;width:36px;height:44px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat;pointer-events:none}
 [data-who="birling"]{--who-art:var(--sil-birling)}[data-who="sybil"]{--who-art:var(--sil-sybil)}[data-who="sheila"]{--who-art:var(--sil-sheila)}[data-who="gerald"]{--who-art:var(--sil-gerald)}
 [data-who="eric"]{--who-art:var(--sil-eric)}[data-who="inspector"]{--who-art:var(--sil-inspector)}[data-who="eva"]{--who-art:var(--sil-eva)}[data-who="edna"]{--who-art:var(--sil-edna)}[data-who="sd"]{--who-art:var(--sil-sd)}

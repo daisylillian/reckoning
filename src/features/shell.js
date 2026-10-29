@@ -129,3 +129,11 @@ function clockStrike(){R.dataset.clock="strike";setTimeout(()=>{delete R.dataset
 
 /* ---------- the school crest turns Fisher More purple when pressed, and the school name with it (html .col-crest.lit; a secret on Edna’s list) ---------- */
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest, .crest");if(c&&c.classList.contains("col-crest"))c.classList.add("lit")});
+
+/* ---------- on a touch screen there is no hover, so each cameo plays its little movement once as it comes into view (.mount.play; off under Calmer motion by the motion rules) ---------- */
+let CAMEO_IO=null;
+function cameoPlay(){
+ if(!window.IntersectionObserver||!matchMedia("(hover:none)").matches)return;
+ if(!CAMEO_IO)CAMEO_IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const m=e.target;CAMEO_IO.unobserve(m);setTimeout(()=>m.classList.add("play"),300)}}),{threshold:.6});
+ document.querySelectorAll("#main .mount:not(.play)").forEach(m=>CAMEO_IO.observe(m));
+}

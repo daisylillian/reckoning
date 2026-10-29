@@ -9,7 +9,8 @@
 .sbv .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* the running order: five numbered dots on a line, Start first, the Teachers switch at the end */
-.sbbar{display:flex;align-items:flex-start;gap:12px;margin:0 0 26px}
+.sbbar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:0 0 26px}
+.sbbar>.sbcrumb{flex:1 1 220px;min-width:0}
 .sbdots{list-style:none;margin:0;padding:0;display:flex;flex:1;justify-content:space-between;position:relative}
 .sbdots::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;background:var(--rule-2)}
 .sbdots li{position:relative;flex:1;display:flex;justify-content:center}
