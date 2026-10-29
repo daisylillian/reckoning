@@ -106,6 +106,8 @@ const showBtns=()=>[[1,"Must know"],[2,"+ Useful"],[3,"+ Stretch"]].map(([v,l])=
 const segBtns=(act,cur,opts)=>opts.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("");
 const SHOWHINT={1:"The core first.",2:"More notes, more models.",3:"Argue about it."};
 const SRCH_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const HELP_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 7.8a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="currentColor"/></svg>`;
+const SET_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
 const STAIRS_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 18h5v-4h4v-4h4V6h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 /* the bar: on a phone (640px and under) only Show, Step by step, Search and Settings stay (.ph-hide); Year, Present and Recall live in Settings there */
 function drawTools(){
@@ -113,14 +115,14 @@ function drawTools(){
   const ae=document.activeElement,fk=ae&&t.contains(ae)?{id:ae.id,a:ae.dataset.act,k:ae.dataset.k,v:ae.dataset.v}:null;
   t.innerHTML=`
   <span class="grp grp-show"><span class="lab" id="lab-show">Show</span><span class="seg" role="group" aria-labelledby="lab-show">${showBtns()}</span><span class="showhint ph-hide">${SHOWHINT[S.show]}</span></span>
-  <button type="button" class="tog tool-steps" id="t-steps" data-act="stepsBtn" aria-pressed="${onSteps}" title="${onSteps?"Leave Step by step":"A calmer route: one question, six small steps"}">${art("stairs")||STAIRS_IC}<span>Step by step</span></button>
+  <button type="button" class="tog tool-steps" id="t-steps" data-act="stepsBtn" aria-pressed="${onSteps}" title="${onSteps?"Leave Step by step":"A calmer route: one question, six small steps"}">${STAIRS_IC}<span>Step by step</span></button>
   <span class="sp"></span>
   <span class="grp grp-year ph-hide"><span class="lab" id="lab-yr">Class</span><span class="seg" role="group" aria-labelledby="lab-yr">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></span>
   <button type="button" class="tog ph-hide" id="t-present" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board">Present</button>
   <button type="button" class="tog ph-hide" id="t-recall" data-act="setRecall" aria-pressed="${!!S.recall}" title="Hide key words and answers so you can test yourself">Recall</button>
-  <button type="button" class="tog tool-help" id="t-help" data-go="help" aria-keyshortcuts="?" title="Every tool, explained (press ?)">How to use</button>
+  <button type="button" class="tog tool-help" id="t-help" data-go="help" aria-keyshortcuts="?" title="Every tool, explained (press ?)">${HELP_IC}<span>How to use</span></button>
   <button type="button" class="tog srch" data-act="openSearch" title="Search quotations, people, ideas and terms" aria-keyshortcuts="/">${SRCH_IC}<span>Search</span><kbd aria-hidden="true">/</kbd></button>
-  <span class="disp"><button type="button" class="tog" id="t-settings" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">Settings</button>${V.disp?dispPanel():""}</span>
+  <span class="disp"><button type="button" class="tog" id="t-settings" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel">${SET_IC}<span>Settings</span></button>${V.disp?dispPanel():""}</span>
 `;
   if(fk){let el=fk.id?document.getElementById(fk.id):null;if(!el&&fk.a)el=$$(`#tools [data-act="${fk.a}"]`).find(x=>x.dataset.k===fk.k&&x.dataset.v===fk.v);if(el)try{el.focus({preventScroll:true})}catch(e){}}
 }
@@ -134,7 +136,9 @@ const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"],["teachers","For teachers","Lesson ideas and adaptations"]];
 /* the tabs come in their groups, each under a small bill heading (Learn the play, Practise, The exam, Yours) */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-h" aria-hidden="true">${GROUP_NAMES[i]}</span><span class="tg-b">${b}</span></span>`}).join("");
-const menuHTML=()=>TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${GROUP_NAMES[i]}</p>${g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">About the book</p>${ABOUT_LINKS.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${l}<small>${t}</small></button>`).join("")}</div>`;
+const MENU_EMB=["learn","practise","examroom","notebook"];
+const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
+const menuHTML=()=>TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${artOf("emblem",MENU_EMB[i])}${GROUP_NAMES[i]}</p>${g.map(mItem).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">${artOf("emblem","help")}About the book</p>${ABOUT_LINKS.map(mItem).join("")}</div>`;
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
 const tgBtn=(act,k,label,on,title)=>`<button type="button" class="tog" data-act="${act}"${k?` data-k="${k}"`:""} aria-pressed="${!!on}" title="${esc(title||"")}">${label}</button>`;

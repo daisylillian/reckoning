@@ -347,8 +347,23 @@
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
   exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",teachers:"teachers",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
  ART.page={};for(const k in PG)ART.page[k]=ART.emblem[PG[k]];
+ /* the three doors on the title page: a print band across the top of each */
+ const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
+ ART.door={
+  learn:band(at(150,124,1.25,PR.proscenium())+at(150,116,.8,PR.house())+at(150,118,.86,PR.curtain())+at(46,118,.62,gent({w:1.35,bald:true}))+at(258,118,.62,lady({young:true}),true),R("sk",0,0,300,120)+R("xk",0,110,300,10)),
+  practise:band(at(70,104,1.6,PR.ticket())+at(150,106,1.5,PR.bell())+at(232,106,1.3,PR.clock())+TH("M30 70Q100 30 150 60T270 50",0),R("xb",0,0,300,120)+R("hk",0,84,300,36)),
+  exam:band(R("xk",30,92,240,6)+at(130,92,1.3,PR.typewriter())+at(226,92,1.4,PR.tablelamp())+at(62,92,1.2,PR.notebook()),wallpaper(300,120))};
+ /* the port glass for Where you are: the port rises with your progress (--lv, 0 to 1) */
+ ART.glass=`<svg ${NS} class="lp pl-glass" viewBox="0 0 60 90" aria-hidden="true" focusable="false"><defs><clipPath id="lp-bowl"><path d="M10 6H50Q50 46 30 50Q10 46 10 6Z"/></clipPath></defs>`+
+  `<g clip-path="url(#lp-bowl)"><rect class="xp" x="0" y="0" width="60" height="60" opacity=".35"/><rect class="xr pl-wine" x="0" y="6" width="60" height="46"/></g>`+
+  `<path class="sk1" d="M10 6H50Q50 46 30 50Q10 46 10 6Z" style="stroke-width:2"/><path class="xk" d="M28.6 50H31.4V78L44 84V86H16V84L28.6 78Z"/><path class="sp" d="M15 12Q15 34 22 42" style="stroke-width:1.6"/></svg>`;
+ /* the colophon's vignette: the house, a lamp, a long shadow */
+ ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+at(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
  ART.stage=stage();
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
-  const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage)}catch(e){}
+  const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
+  const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
+  /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}})}catch(e){}
 })();

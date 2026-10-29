@@ -8,21 +8,33 @@
  background-image:radial-gradient(ellipse 70% 140% at 30% 0,color-mix(in oklab,var(--band),#fff 8%),transparent 70%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.09) 3px 4px)}
 /* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
 @media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
-/* the stage: Daisy's drawing room under its pelmet, a full-width strip above the band (src/art/30-pictures.js puts the
-   three lightings on :root as --pic-banner-*). The three are laid one over another and cross-fade with the lighting;
-   phones see the middle of the room (the lamp, the table, the decanter) at a slimmer height. */
-.mast{--stage-h:clamp(58px,calc(min(100vw,1280px) / 9.66),132px)}
+/* the stage: the Birlings' dining room in cut paper, drawn in src/art/30-prints.js (ART.stage) and put into .proscenium
+   at load. Its colours are the lighting's print inks, so a change of lighting cross-fades the room with the page.
+   Phones see the middle of the room (the window, the lamp, the table) at a slimmer height. */
+.mast{--stage-h:clamp(64px,calc(min(100vw,1280px) / 8.6),148px)}
 .proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:1280px;margin:0 auto;overflow:hidden;background:var(--band-2)}
-.scene{position:absolute;inset:0;display:block;background:var(--band-2) center/cover no-repeat;opacity:0;transition:opacity 1.3s ease,filter 1s ease}
-.scene-pink{background-image:var(--pic-banner-pink)}.scene-black{background-image:var(--pic-banner-black)}.scene-hard{background-image:var(--pic-banner-hard)}
-:root:not([data-theme]) .scene-pink,:root[data-theme="pink"] .scene-pink,:root[data-theme="curtain"] .scene-pink{opacity:1}
-:root:is([data-theme="black"],[data-theme="dark"]) .scene-black{opacity:1}
-:root:is([data-theme="hard"],[data-theme="light"]) .scene-hard{opacity:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .scene-pink{opacity:0}:root:not([data-theme]) .scene-black{opacity:1}}
-@media (max-width:640px){.scene{background-size:auto 100%;background-position:42% 50%}}
-/* the room gets colder act by act, as the page does */
-.proscenium .scene{filter:saturate(calc(1 - var(--chill) * 1.2)) brightness(calc(1 - var(--chill) * .5))}
-:root[data-theme="curtain"] .scene-pink{filter:sepia(.35) saturate(1.3) brightness(1.08)}
+.stage-svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%);aspect-ratio:1200/170}
+@media (max-width:640px){.stage-svg{width:auto;height:100%;transform:translateX(-41%)}}
+.stage-svg .st-wall{fill:var(--lp-rose)}.stage-svg .st-wain{fill:var(--lp-dusk)}.stage-svg .st-frame{fill:var(--lp-ink)}.stage-svg .st-panel{fill:var(--lp-dusk)}
+.stage-svg .st-doorlight{fill:var(--lp-dusk);transition:fill 1.3s ease}
+.stage-svg .st-man,.stage-svg .st-ship,.stage-svg .st-edna{opacity:0;transition:opacity 1.6s ease}
+.stage-svg .st-leaf{transition:transform 1.4s cubic-bezier(.5,0,.2,1);transform-origin:960px 100px;transform-box:view-box}
+/* once the bell has rung (Brighter and harder, Black-out) the door stands open and someone is in it */
+:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .stage-svg .st-man{opacity:1}
+:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .stage-svg .st-doorlight{fill:var(--lp-gold)}
+:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .stage-svg .st-leaf{transform:scaleX(.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .stage-svg .st-man{opacity:1}:root:not([data-theme]) .stage-svg .st-doorlight{fill:var(--lp-gold)}:root:not([data-theme]) .stage-svg .st-leaf{transform:scaleX(.3)}}
+/* in the black-out, through the window: a ship that ought not to be there, going down by the head */
+:root:is([data-theme="black"],[data-theme="dark"]) .stage-svg .st-ship{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .stage-svg .st-ship{opacity:1}}
+/* the port drains act by act (--pf from data-act) */
+.stage-svg .st-port{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--pf));transition:transform 1.6s ease}
+/* Edna looks round the door once the curtain cord has been pulled */
+html[data-cord] .stage-svg .st-edna{opacity:1}
+.stage-svg [data-egg]{cursor:pointer;pointer-events:all}
+.proscenium{pointer-events:none}.proscenium .stage-svg [data-egg]{pointer-events:all}
+/* the act cools the room */
+.proscenium .stage-svg{filter:saturate(calc(1 - var(--chill) * 1.2)) brightness(calc(1 - var(--chill) * .5))}
 /* the house lights over the stage: a soft vignette, warmer in Pink and intimate */
 .proscenium::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 -10px 18px -10px rgba(0,0,0,.55);background:radial-gradient(ellipse 60% 120% at 50% 110%,rgba(255,214,150,.10),transparent 70%)}
 /* the curtain: two halves of velvet with a gilt fringe; at rest only the pelmet shows */
@@ -36,25 +48,25 @@
 :root[data-theme="curtain"] .curtain-r{border-radius:0 0 0 60%/0 0 0 30%}
 :root[data-theme="curtain"] .curtain::after,:root[data-theme="curtain"] .curtain::before{display:none}
 
-/* the band: wordmark, bell, tabs. Text in cream on velvet, like the spine of a programme */
+/* the band: crest, bell, wordmark and Menu on one line; cream on velvet, like the spine of a programme */
 .bar{position:relative;z-index:20}
-.bar-in{position:relative;display:flex;align-items:center;gap:6px 12px;padding:12px var(--gutter) 12px;flex-wrap:wrap;max-width:1280px;margin:0 auto;color:var(--band-ink)}
-.bar-in::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:var(--fringe);opacity:calc(.35 + .5 * var(--orn));-webkit-mask:var(--art-border) 0 0/48px 12px repeat-x;mask:var(--art-border) 0 0/48px 12px repeat-x;pointer-events:none;z-index:1}
-:root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{height:4px;bottom:0;background:var(--red);-webkit-mask:none;mask:none;opacity:1}
+.bar-in{position:relative;display:flex;align-items:center;gap:6px 14px;padding:10px var(--gutter);flex-wrap:wrap;max-width:1280px;margin:0 auto;color:var(--band-ink)}
+.bar-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--fringe),transparent 30%) 20%,color-mix(in oklab,var(--fringe),transparent 30%) 80%,transparent);pointer-events:none}
+:root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{left:0;right:0;height:4px;background:var(--red)}
 /* the school crest and a divider, as in the sister books; the crest turns purple when pressed */
-.crest{display:block;flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 32px no-repeat;box-shadow:0 0 0 1px var(--fringe),0 0 0 3px var(--band),0 0 0 4px var(--fringe);transition:transform .2s,background-color .35s,box-shadow .35s}
+.crest{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 28px no-repeat;box-shadow:0 0 0 1px var(--fringe),0 0 0 3px var(--band),0 0 0 3.6px color-mix(in oklab,var(--fringe),transparent 40%);transition:transform .2s,background-color .35s,box-shadow .35s}
 .crest:hover{transform:translateY(-1px) rotate(-3deg)}
 .crest:active{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 3px var(--band),0 0 0 4px #8e6cc4,0 0 18px 4px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
-.mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:40px;background:color-mix(in oklab,var(--band-ink),transparent 70%);margin:0 4px}
+.mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .wm{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.75rem;line-height:1;color:var(--band-ink);letter-spacing:.01em}
-.brand small{display:block;color:var(--band-muted);font-family:var(--f-body);font-style:italic;font-size:.9rem;margin-top:5px}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+.brand small{display:block;color:var(--band-muted);font-family:var(--f-poster);font-style:italic;font-size:.88rem;margin-top:4px;letter-spacing:.01em}
 /* the bell push: brass, worn bright where thumbs go */
-.bell{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--cut);color:var(--cut);
- background:radial-gradient(circle at 38% 32%,#fff6d8 0,#e9c56d 22%,#b4862f 58%,#7d5718 100%);box-shadow:0 0 0 3px var(--band),0 0 0 4.5px var(--fringe),0 3px 8px rgba(0,0,0,.4)}
-.bell .ic{width:24px;height:24px}
+.bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);
+ background:radial-gradient(circle at 36% 30%,#fff3cf 0,#ecc66e 26%,#b88a33 62%,#7a5418 100%);box-shadow:0 0 0 2px var(--band),0 0 0 3px color-mix(in oklab,var(--fringe),transparent 30%),0 3px 8px rgba(0,0,0,.4)}
+.bell .ic{width:21px;height:21px}
 .bell:hover{filter:brightness(1.08)}
-:root[data-theme="hard"] .bell,:root[data-theme="light"] .bell{background:#fff;color:var(--red);border-color:#fff;box-shadow:3px 3px 0 var(--red)}
+:root[data-theme="hard"] .bell,:root[data-theme="light"] .bell{background:#fff;color:var(--red);box-shadow:3px 3px 0 var(--red)}
 .bell::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--fringe);opacity:0;pointer-events:none}
 /* the tabs: text links, as in the sister books; the current one underlined in gaslight */
 .tabs{display:none;gap:2px 2px;flex-wrap:wrap;align-items:center;flex-basis:100%;margin-top:2px}
@@ -73,54 +85,58 @@
 .tgrp:first-child{padding-left:0}
 .tg-h{font-family:var(--f-body);font-style:italic;font-size:.74rem;line-height:1;color:var(--band-muted);padding:0 4px;margin-bottom:-2px;letter-spacing:.01em}
 .tg-b{display:flex;flex-wrap:wrap}
-/* the Menu (below 1240px): a full-width button in the band naming where you are, as in the sister books */
-.menu-btn{order:5;flex:1 1 100%;justify-content:flex-start;gap:10px!important;background:transparent!important;color:var(--band-ink)!important;border:1.5px solid color-mix(in oklab,var(--band-acc),transparent 35%)!important;border-radius:var(--radius)!important;font-family:var(--f-ui);font-weight:600;min-height:46px;padding:8px 14px}
-.menu-btn::before{content:"";width:18px;height:12px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+/* the Menu (below 1240px): a neat button at the end of the band, as in the sister books */
+.menu-btn{order:5;margin-left:auto;flex:none;justify-content:center;gap:9px!important;background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 70%)!important;border-radius:999px!important;font-family:var(--f-ui);font-weight:500;letter-spacing:.02em;min-height:40px;padding:6px 16px 6px 14px}
+.menu-btn:hover{border-color:var(--band-acc)!important}
+.menu-btn::before{content:"";width:16px;height:10px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 50%/72% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1.6px no-repeat}
 .menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
-.mb-now{font-family:var(--f-body);font-style:italic;font-weight:400;color:var(--band-muted)}
-.mb-now:not(:empty)::before{content:"· ";font-style:normal}
-.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:3px solid var(--fringe);border-bottom:4px double var(--rule-2);padding:16px var(--gutter) 18px;max-height:min(76vh,640px);overflow:auto;box-shadow:0 22px 40px -12px rgba(0,0,0,.45);display:grid;gap:6px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.mb-now{display:none}
+.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:18px var(--gutter) 22px;max-height:min(80vh,680px);overflow:auto;box-shadow:0 26px 44px -14px rgba(0,0,0,.45);display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .menu[hidden]{display:none}
-.menu .mg{margin-bottom:8px}.menu .mg-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.08rem;color:var(--port);margin:0 0 6px;padding-bottom:5px;border-bottom:1px dashed var(--rule-2)}
-.menu .ntab{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);border-radius:0;background:none;padding:8px 6px;min-height:46px;color:var(--ink);font-family:var(--f-head);font-stretch:92%;font-weight:700;font-size:1rem;opacity:1}
+.menu .mg{margin-bottom:6px}.menu .mg-h{display:flex;align-items:center;gap:10px;font-family:var(--f-poster);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--port);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.menu .mg-h svg.emb{width:30px;height:30px;flex:none}
+.menu .ntab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:6px;background:none;padding:7px 8px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
+.menu .ntab .nt-e{width:28px;height:28px;flex:none}
+.menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.3}
 .menu .ntab:hover{background:var(--hl)}
-.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink);border-radius:var(--radius);padding-left:12px}
-.menu .ntab[aria-current="true"] small{color:inherit;opacity:.9}
-
+.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink)}
+.menu .ntab[aria-current="true"] small{color:inherit;opacity:.85}
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
 
 
-/* the tools strip: the light strip under the band, stuck to the top while you scroll */
-.tools{position:relative;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;padding:12px max(var(--gutter),calc(50% - 624px)) 10px;margin:0;background:var(--paper-2);color:var(--ink);border-bottom:3px double var(--rule-2);box-shadow:0 8px 16px -14px var(--shadow)}
-:root:is([data-theme="hard"],[data-theme="light"]) .tools{border-bottom:3px solid var(--ink)}
+/* the tools strip: a slim light strip under the band, stuck to the top while you scroll. On a phone: Show across the
+   top, then four small labelled tools in a row (Step by step, How to use, Search, Settings) */
+.tools{position:relative;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;padding:8px max(var(--gutter),calc(50% - 624px));margin:0;background:color-mix(in oklab,var(--paper-2),var(--card) 30%);color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:0 10px 18px -16px var(--shadow)}
+:root:is([data-theme="hard"],[data-theme="light"]) .tools{border-bottom:2px solid var(--ink)}
 .tools .sp{flex:1}
-.tools .lab{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.95rem}
-.tog{display:inline-flex;align-items:center;gap:6px}
-.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.78em;opacity:.7}
-.tog svg{width:1.05em;height:1.05em;flex:none}
-.tools .tog{background:var(--card)}
-.tools .tool-steps{border-color:var(--red);color:var(--red)}
+.tools .lab{font-family:var(--f-poster);font-style:italic;color:var(--muted);font-size:.98rem}
+.tog{display:inline-flex;align-items:center;gap:7px}
+.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.74em;opacity:.55}
+.tog svg{width:1.1em;height:1.1em;flex:none}
+.tools .tog{background:transparent;border-color:transparent;padding:6px 10px}
+.tools .tog:hover{background:color-mix(in oklab,var(--card),var(--blush) 40%);border-color:transparent}
+.tools .tool-steps{color:var(--red)}
 .tools .tool-steps[aria-pressed="true"]{background:var(--red);color:var(--pri-ink)}
-.seg{display:inline-flex;border-radius:var(--round);overflow:hidden;border:1.5px solid var(--rule-2);background:var(--card)}
-.seg button{border:0;border-radius:0;border-left:1.5px solid var(--rule-2);min-height:38px;padding:6px 13px;background:none}
-.seg button:first-child{border-left:0}
+.seg{display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid var(--rule-2);background:var(--card);padding:2px;gap:2px}
+.seg button{border:0;border-radius:999px;min-height:34px;padding:4px 14px;background:none;font-weight:500}
+.seg button[aria-pressed="true"]{box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tools .grp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
 .showhint{display:none;font-family:var(--f-hand);font-style:italic;color:var(--muted)}
 @media (min-width:1100px){.showhint{display:inline;font-size:1rem}}
 @media (max-width:640px){
- .tools{gap:8px;padding-top:10px;padding-bottom:8px}
+ .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px var(--gutter) 6px}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
- .tools .grp-show{flex:1 1 100%}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1}
- .tools .tog.srch kbd{display:none}
- .seg button{padding:6px 9px;font-size:.86rem}
- .brand .wm{font-size:1.5rem}.brand small{font-size:.8rem}.crest{width:36px;height:36px;background-size:auto 27px}.bell{width:40px;height:40px}
- .tools .tog{white-space:nowrap;padding:6px 9px;font-size:.88rem}
- .tools{display:grid;grid-template-columns:1fr 1fr}.tools .grp-show{grid-column:1/-1}
- .tools>.tog,.tools>.disp>.tog{width:100%;justify-content:center}
+ .tools .grp-show{grid-column:1/-1;display:flex;gap:10px;margin-bottom:4px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:.88rem}
+ .tools>.tog,.tools>.disp>.tog{width:100%;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.78rem;line-height:1.1;white-space:nowrap}
+ .tools .tog svg{width:20px;height:20px}
+ .tools .tog kbd{display:none}
+ .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:32px;height:32px;background-size:auto 24px}.bell{width:36px;height:36px}
+ .bar-in{gap:8px 10px;padding:8px var(--gutter)}
+ .menu-btn{padding:6px 12px;min-height:38px}
 }
-@media (max-width:380px){.tools .tog.srch span{display:none}}
+@media (max-width:400px){.brand small{display:none}.mast-div{display:none}}
 .subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding:18px var(--gutter) 2px;max-width:1040px;margin:0 auto}
 .subnav button{border:0;background:none;border-bottom:3px solid transparent;font-family:var(--f-body);font-weight:500;padding:6px 2px;min-height:40px;color:var(--muted)}
 .subnav button:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
