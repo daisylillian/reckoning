@@ -6,14 +6,14 @@ Read this first in any new session. It is loaded automatically when this reposit
 Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature (8702) Paper 2, Section A: one essay from a choice of two, no extract, 30 marks plus 4 for AO4. The whole site is **one self-contained HTML page**, `dist/reckoning.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
 - Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026). Only versions Daisy has approved go here.
-- Test link: https://claude.ai/artifact/HYaHeFKZQrWQoJbvhwYigZ (made with the case-file set, 28 Oct 2026; the earlier test link was BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
+- Test link: https://claude.ai/artifact/XmiWhSxUFMqwnSGfwbAoie (made with the visual identity set, 29 Oct 2026; earlier test links were HYaHeFKZQrWQoJbvhwYigZ and BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
 - Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
 
 ## Three layers, kept apart
 1. **Engine**: `src/core/`, `src/features/`, `src/views/`, `src/markup/`, `src/init.js`, `tools/`, `.github/`. Routing, storage, saved work, settings, Look closer, games, secrets. The views are content-driven: they read the constants below and never hold play text of their own.
 2. **Content**: `src/content/*.js` only. One file per constant (`quotes.js` is the bank). Plain `const` declarations, no import/export, one scope with the engine. Shape in `docs/CONTENT-SCHEMA.md`. Files in `src/content/` and `src/art/` and `src/styles/` are picked up by name (`*.js`, `*.css`, sorted), so adding or replacing one needs no manifest change.
-3. **Look**: `src/styles/` (CSS) and `src/art/` (SVG strings in `const ART`). The current files are a neutral base, to be replaced. The look must keep the engine rules in `src/styles/00-engine.css` and the class names listed in `docs/HANDOFF.md`.
+3. **Look**: `src/styles/` (CSS), `src/art/` (SVG strings and pictures in `const ART`) and `src/img/` (Daisy's pictures, joined into `const PICS`; see docs/ART.md). The look must keep the engine rules in `src/styles/00-engine.css` and the class names listed in `docs/HANDOFF.md`.
 
 ## Rules
 1. **Standard British English**, on the site and in messages to Daisy (colour, organise, practise as a verb).
