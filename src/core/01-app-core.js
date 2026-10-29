@@ -212,6 +212,7 @@ function render(keep){
   try{foldPanels(r)}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{autoNext(r)}catch(e){console.error(e)}
+  try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}

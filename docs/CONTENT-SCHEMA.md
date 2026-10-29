@@ -82,7 +82,7 @@ Lines tagged with the idea’s id in `QUOTES[].themes` appear on the idea’s pa
 ```js
 const CONTEXT=[{id:"titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
   title:"The Titanic", fact:"…", why:"Why it matters in the play (AO3).", src:"notes"}];
-const DYK=[{id:"d01", title:"A short title", text:"The fact.", label:"documented"}];   // label: how well documented (shown as a badge); strings also work
+const DYK=[{id:"d01", sym:"stage", title:"A short title", text:"The fact.", label:"documented"}];   // sym: the stamp drawn beside it (a key of ART.symbol, src/art/45-stamps.js); label: how well documented, for Daisy only (not shown); strings also work. Facts appear on the title page, Context, and one per page as a slip at the foot of most pages
 const DEBATES=[{id:"b1", q:"Was there one Eva Smith?", known:"What the evidence supports.", unknown:"What it does not settle, or what complicates it.", best:"A line you can defend."}];   // Ideas page, one fold each
 const FIXES=[{wrong:"A common mix-up.", right:"The better version (covered in Recall)."}];   // Context page, Common mix-ups
 ```

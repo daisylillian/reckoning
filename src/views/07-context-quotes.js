@@ -1,9 +1,20 @@
 /* ================= VIEWS: context and quotations ================= */
 const ERAS=[["1912","1912: the world of the play"],["1945","1945: the world of the audience"],["priestley","Priestley"],["form","Form and genre"],["after","After the first night"]];
 /* a Did-you-know item is a string or {title, text, label}; the label says how well documented it is */
-const dykItem=x=>typeof x==="string"?{title:"",text:x,label:""}:{title:x&&x.title||"",text:pick(x,"t","text","fact")||"",label:x&&x.label||""};
+const dykItem=x=>typeof x==="string"?{title:"",text:x,label:"",sym:""}:{title:x&&x.title||"",text:pick(x,"t","text","fact")||"",label:x&&x.label||"",sym:x&&x.sym||""};
+/* a fact's picture: the stamp its content names (sym), if the look has one */
+const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol[d.sym];return s?`<span class="dyk-em" aria-hidden="true">${s}</span>`:""};
 const dykText=x=>dykItem(x).text;
-const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}${d.label?` ${badge(d.label)}`:""}</li>`:""};
+const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
+/* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
+const DYK_ON=["play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+function dykSlip(r){
+  const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
+  const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;
+  let h=0;for(const c of String(r.key))h=(h*31+c.charCodeAt(0))>>>0;
+  const d=dykItem(dyk[(h+dayIndex())%dyk.length]);
+  const html=`<aside class="dyk-slip" aria-label="Did you know?">${dykSym(d)}<div><p class="dyk-h">Did you know?</p><p>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</p></div></aside>`;
+  const ns=$(".nextstep",m);if(ns)ns.insertAdjacentHTML("beforebegin",html);else m.insertAdjacentHTML("beforeend",html)}
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;

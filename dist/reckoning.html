@@ -2289,6 +2289,24 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 .bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
 .q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
 
+/* ---------- emblems in the menu: kept small ---------- */
+.menu .mg-h svg.st-emb{width:30px;height:30px;flex:none}
+.menu .ntab .nt-e svg{width:28px;height:28px}
+
+/* ---------- Did you know?: a fact with its stamp, and the slip that sprinkles them through the guide ---------- */
+.dyk-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.dyk-item p{margin:0}
+.list.dyk .dyk-item{list-style:none;margin-bottom:12px}
+.dyk-em svg{width:44px;height:44px}
+.dyk-slip{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;max-width:760px;margin:26px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--rule-2);border-left:3px solid var(--red)}
+.dyk-slip .dyk-em svg{width:52px;height:52px}
+.dyk-slip .dyk-h{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red)}
+.dyk-slip p{margin:0}
+@media print{.dyk-slip{display:none}}
+ul.list.dyk{padding:0;margin:0;background:none;box-shadow:none;border:0;transform:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var(--rule-2)}
+#pn-dyk~.dyk-item,details.panel .dyk-item:not(li){background:none;border:0;padding:0;transform:none}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -3207,6 +3225,10 @@ const ART={
   mic:()=>R("qk",22,6,20,28,10)+[12,17,22,27].map(y=>R("qp",25,y,14,1.8)).join("")+L("qs","M16 26V30A16 16 0 0 0 48 30V26",3)+R("qk",30.4,46,3.2,8)+R("qr",20,54,24,4,1),
   /* the house on stilts, tipping */
   stilts:()=>G("rotate(-9 32 30)",P("qk","M12 22L32 8L52 22V40H12Z")+R("qg",18,25,7,6)+R("qg",39,25,7,6)+R("qk",15,40,3,20)+R("qk",30.5,40,3,20)+R("qk",46,40,3,20))+L("qsr","M2 60H62",2.6),
+  /* rain: a cloud and its drops */
+  rain:()=>P("qk","M14 34C8 34 6 28 9 24C11 20 16 19 19 21C20 14 26 10 33 11C40 12 44 17 44 22C50 20 57 24 56 30C55 34 51 35 48 35H14Z")+[[16,42],[26,46],[36,42],[46,46],[21,54],[41,54]].map(([x,y],i)=>P(i===2?"qr":"qk",`M${x} ${y}L${x+2.4} ${y+6}A2.6 2.6 0 0 1 ${x-2.4} ${y+6}Z`)).join(""),
+  /* music: two quavers joined */
+  music:()=>P("qk","M22 14L50 8V44C50 49 45 52 40 51S33 46 36 42S46 39 46 40V18L26 22V50C26 55 21 58 16 57S9 52 12 48S22 45 22 46Z")+R("qr",22,14,28,5),
   /* people: a cameo bust in evening dress */
   bust:()=>E("qs",32,32,22,27).replace("/>",` style="stroke-width:2.4"/>`)+P("qk","M30 14C35.6 14 39 18 39 23L41.4 27.2L39.4 28L40 31L38 32C38 35 35.6 36.4 32.6 36V39C38 40 44 43 46 50Q32 58 18 50C20 43 24 40 27 39V34C24.6 32 23.4 29 23.4 25C23.4 18.6 26 14 30 14Z")+P("qp","M32 40L35 50L32 54L29 50Z")+P("qr","M30.4 40.6H33.6L32 43Z")
  };
@@ -3311,7 +3333,8 @@ const ART={
  const band=b=>plate(300,120,b,{cls:"band",ratio:"xMidYMid slice"});
  ART.door={learn:band(glow(150,60,52)+at(150,60,1.4,S.stage())),practise:band(at(96,60,1.2,S.ticket())+at(204,60,1.2,S.bell())+TH("M40 96Q150 70 260 96",2,1)),exam:band(at(110,60,1.25,S.paper())+at(196,60,1.25,S.clock()))};
  ART.ednaCard=emb(S.tray());
- ART.poster=plate(200,280,at(100,150,2.6,S.sun())+at(100,214,1.4,S.roof()),{cls:"st-poster"});
+ /* the 1945 era plate already carries the sun: no separate poster */
+ delete ART.poster;
 
  /* the filters: one stamped edge for small things, one for plates; injected once */
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
@@ -3918,20 +3941,20 @@ src:"notes"}
 ];
 
 const DYK=[
-{id:"d01",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
-{id:"d02",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector, decades before Guinness was Obi-Wan Kenobi.",label:"documented"},
-{id:"d03",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
-{id:"d04",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
-{id:"d05",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
-{id:"d06",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
-{id:"d07",title:"He saved a show by acting in it",text:"In 1938 Priestley stepped into his own comedy When We Are Married when Frank Pettingell was hurt in a car accident. He played Ormonroyd, a drunken photographer, and Bradford’s archive keeps the slip announcing the change.",label:"documented"},
-{id:"d08",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971, a reminder that he wrote far beyond earnest family interrogations.",label:"documented"},
-{id:"d09",title:"A library he opened himself",text:"Bradford’s J. B. Priestley Library was opened by its namesake in 1975. The archive keeps scripts, letters, photographs and some of his distinctive pipes.",label:"documented"},
-{id:"d10",title:"York had it first",text:"The famous 1992 revival had a less famous predecessor: lighting designer Rick Fisher records that Daldry, MacNeil and he worked on a 1989 Theatre Royal York production first, in which the raised house already appeared.",label:"documented"},
-{id:"d11",title:"The rain that got phone calls",text:"Designers and production managers from around the world contacted the team to ask how the onstage rain worked. That belongs to Daldry’s production, not to Priestley’s script.",label:"documented (producer’s recollection)"},
-{id:"d12",title:"The same house in 2018",text:"A 2018 report says the touring production was still using the house built in 1992, extensively refurbished, with its hydraulics replaced several times. It is a dated report, not a claim about today.",label:"documented (dated report)"},
-{id:"d13",title:"Piano and cello",text:"The original National Theatre music budget stretched to two instruments: Stephen Warbeck chose piano and cello for the Lyttelton run, and a trumpet player and percussionist were added in the larger Olivier Theatre.",label:"documented"},
-{id:"d14",title:"Awards on both sides of the Atlantic",text:"The revival won the 1993 Olivier Award for Best Revival and the 1994 Tony Award for Best Revival of a Play.",label:"documented"}
+{id:"d01",sym:"signpost",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
+{id:"d02",sym:"masks",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector, decades before Guinness was Obi-Wan Kenobi.",label:"documented"},
+{id:"d03",sym:"trilby",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
+{id:"d04",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
+{id:"d05",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
+{id:"d06",sym:"mic",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
+{id:"d07",sym:"stage",title:"He saved a show by acting in it",text:"In 1938 Priestley stepped into his own comedy When We Are Married when Frank Pettingell was hurt in a car accident. He played Ormonroyd, a drunken photographer, and Bradford’s archive keeps the slip announcing the change.",label:"documented"},
+{id:"d08",sym:"book",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971, a reminder that he wrote far beyond earnest family interrogations.",label:"documented"},
+{id:"d09",sym:"books",title:"A library he opened himself",text:"Bradford’s J. B. Priestley Library was opened by its namesake in 1975. The archive keeps scripts, letters, photographs and some of his distinctive pipes.",label:"documented"},
+{id:"d10",sym:"lamp",title:"York had it first",text:"The famous 1992 revival had a less famous predecessor: lighting designer Rick Fisher records that Daldry, MacNeil and he worked on a 1989 Theatre Royal York production first, in which the raised house already appeared.",label:"documented"},
+{id:"d11",sym:"rain",title:"The rain that got phone calls",text:"Designers and production managers from around the world contacted the team to ask how the onstage rain worked. That belongs to Daldry’s production, not to Priestley’s script.",label:"documented (producer’s recollection)"},
+{id:"d12",sym:"stilts",title:"The same house in 2018",text:"A 2018 report says the touring production was still using the house built in 1992, extensively refurbished, with its hydraulics replaced several times. It is a dated report, not a claim about today.",label:"documented (dated report)"},
+{id:"d13",sym:"music",title:"Piano and cello",text:"The original National Theatre music budget stretched to two instruments: Stephen Warbeck chose piano and cello for the Lyttelton run, and a trumpet player and percussionist were added in the larger Olivier Theatre.",label:"documented"},
+{id:"d14",sym:"rosette",title:"Awards on both sides of the Atlantic",text:"The revival won the 1993 Olivier Award for Best Revival and the 1994 Tony Award for Best Revival of a Play.",label:"documented"}
 ];
 
 const DEBATES=[
@@ -7537,6 +7560,7 @@ function render(keep){
   try{foldPanels(r)}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{autoNext(r)}catch(e){console.error(e)}
+  try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
@@ -8173,9 +8197,20 @@ ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
 /* ================= VIEWS: context and quotations ================= */
 const ERAS=[["1912","1912: the world of the play"],["1945","1945: the world of the audience"],["priestley","Priestley"],["form","Form and genre"],["after","After the first night"]];
 /* a Did-you-know item is a string or {title, text, label}; the label says how well documented it is */
-const dykItem=x=>typeof x==="string"?{title:"",text:x,label:""}:{title:x&&x.title||"",text:pick(x,"t","text","fact")||"",label:x&&x.label||""};
+const dykItem=x=>typeof x==="string"?{title:"",text:x,label:"",sym:""}:{title:x&&x.title||"",text:pick(x,"t","text","fact")||"",label:x&&x.label||"",sym:x&&x.sym||""};
+/* a fact's picture: the stamp its content names (sym), if the look has one */
+const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol[d.sym];return s?`<span class="dyk-em" aria-hidden="true">${s}</span>`:""};
 const dykText=x=>dykItem(x).text;
-const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}${d.label?` ${badge(d.label)}`:""}</li>`:""};
+const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
+/* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
+const DYK_ON=["play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+function dykSlip(r){
+  const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
+  const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;
+  let h=0;for(const c of String(r.key))h=(h*31+c.charCodeAt(0))>>>0;
+  const d=dykItem(dyk[(h+dayIndex())%dyk.length]);
+  const html=`<aside class="dyk-slip" aria-label="Did you know?">${dykSym(d)}<div><p class="dyk-h">Did you know?</p><p>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</p></div></aside>`;
+  const ns=$(".nextstep",m);if(ns)ns.insertAdjacentHTML("beforebegin",html);else m.insertAdjacentHTML("beforeend",html)}
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
@@ -9968,7 +10003,7 @@ VIEWS.home=()=>{
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
-  <p class="pg-play">A play in three acts, first staged in 1945. Revised with <i>Reckoning</i>, a guide from the English Department.</p>
+  <p class="pg-play">A play in three acts, first staged in 1945. <i>Reckoning</i> is the English Department’s guide to it.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>An evening in spring, 1912, seen from 1945. <span>A house on the hill in Brumley, a lamp in the street, and a visitor on his way.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
@@ -9983,7 +10018,7 @@ VIEWS.home=()=>{
   ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}
   ${P?panel("where","Where you are",`${portLevel(P)}<ul class="tally">${P.lines.map(x=>{const m=String(x).match(/^(.*?):\s*(.*)$/);return m?`<li><b>${m[2]}</b><span>${m[1]}</span></li>`:`<li>${x}</li>`}).join("")}</ul><p class="row">${goBtn("book","My notebook","sm")}</p>`):""}
-  ${fact?panel("dyk","Did you know?",`<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}${fact.label?` ${badge(fact.label)}`:""}</p>`):""}
+  ${fact?panel("dyk","Did you know?",`<div class="dyk-item">${dykSym(fact)}<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}</p></div>`):""}
   ${panel("edna","Edna’s list",`<p>${EGGS.length?`Edna has hidden ${EGGS.length} small secrets in the guide. You have found ${n}.`:"Edna has not written her list yet."}</p><p class="egg-dots" aria-hidden="true">${EGGS.map(e=>`<i${eggFound(e.id)?' class="on"':""}></i>`).join("")}</p><p class="row">${goBtn("edna","Open her list","sm")}</p>`)}
   ${panel("how","How the guide works",`<ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself. <b>Review today</b> brings back what you are about to forget.</li><li>The ribbon on the title page takes you back to where you left off.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};

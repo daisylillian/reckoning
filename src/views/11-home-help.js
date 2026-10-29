@@ -55,7 +55,7 @@ VIEWS.home=()=>{
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
-  <p class="pg-play">A play in three acts, first staged in 1945. Revised with <i>Reckoning</i>, a guide from the English Department.</p>
+  <p class="pg-play">A play in three acts, first staged in 1945. <i>Reckoning</i> is the English Department’s guide to it.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>An evening in spring, 1912, seen from 1945. <span>A house on the hill in Brumley, a lamp in the street, and a visitor on his way.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
@@ -70,7 +70,7 @@ VIEWS.home=()=>{
   ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}
   ${P?panel("where","Where you are",`${portLevel(P)}<ul class="tally">${P.lines.map(x=>{const m=String(x).match(/^(.*?):\s*(.*)$/);return m?`<li><b>${m[2]}</b><span>${m[1]}</span></li>`:`<li>${x}</li>`}).join("")}</ul><p class="row">${goBtn("book","My notebook","sm")}</p>`):""}
-  ${fact?panel("dyk","Did you know?",`<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}${fact.label?` ${badge(fact.label)}`:""}</p>`):""}
+  ${fact?panel("dyk","Did you know?",`<div class="dyk-item">${dykSym(fact)}<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}</p></div>`):""}
   ${panel("edna","Edna’s list",`<p>${EGGS.length?`Edna has hidden ${EGGS.length} small secrets in the guide. You have found ${n}.`:"Edna has not written her list yet."}</p><p class="egg-dots" aria-hidden="true">${EGGS.map(e=>`<i${eggFound(e.id)?' class="on"':""}></i>`).join("")}</p><p class="row">${goBtn("edna","Open her list","sm")}</p>`)}
   ${panel("how","How the guide works",`<ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself. <b>Review today</b> brings back what you are about to forget.</li><li>The ribbon on the title page takes you back to where you left off.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};

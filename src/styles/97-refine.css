@@ -94,3 +94,21 @@ html[data-calm] .mount .cut{filter:none}
 figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 .bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
 .q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+
+/* ---------- emblems in the menu: kept small ---------- */
+.menu .mg-h svg.st-emb{width:30px;height:30px;flex:none}
+.menu .ntab .nt-e svg{width:28px;height:28px}
+
+/* ---------- Did you know?: a fact with its stamp, and the slip that sprinkles them through the guide ---------- */
+.dyk-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.dyk-item p{margin:0}
+.list.dyk .dyk-item{list-style:none;margin-bottom:12px}
+.dyk-em svg{width:44px;height:44px}
+.dyk-slip{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;max-width:760px;margin:26px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--rule-2);border-left:3px solid var(--red)}
+.dyk-slip .dyk-em svg{width:52px;height:52px}
+.dyk-slip .dyk-h{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red)}
+.dyk-slip p{margin:0}
+@media print{.dyk-slip{display:none}}
+ul.list.dyk{padding:0;margin:0;background:none;box-shadow:none;border:0;transform:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var(--rule-2)}
+#pn-dyk~.dyk-item,details.panel .dyk-item:not(li){background:none;border:0;padding:0;transform:none}

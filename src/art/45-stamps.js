@@ -143,6 +143,10 @@
   mic:()=>R("qk",22,6,20,28,10)+[12,17,22,27].map(y=>R("qp",25,y,14,1.8)).join("")+L("qs","M16 26V30A16 16 0 0 0 48 30V26",3)+R("qk",30.4,46,3.2,8)+R("qr",20,54,24,4,1),
   /* the house on stilts, tipping */
   stilts:()=>G("rotate(-9 32 30)",P("qk","M12 22L32 8L52 22V40H12Z")+R("qg",18,25,7,6)+R("qg",39,25,7,6)+R("qk",15,40,3,20)+R("qk",30.5,40,3,20)+R("qk",46,40,3,20))+L("qsr","M2 60H62",2.6),
+  /* rain: a cloud and its drops */
+  rain:()=>P("qk","M14 34C8 34 6 28 9 24C11 20 16 19 19 21C20 14 26 10 33 11C40 12 44 17 44 22C50 20 57 24 56 30C55 34 51 35 48 35H14Z")+[[16,42],[26,46],[36,42],[46,46],[21,54],[41,54]].map(([x,y],i)=>P(i===2?"qr":"qk",`M${x} ${y}L${x+2.4} ${y+6}A2.6 2.6 0 0 1 ${x-2.4} ${y+6}Z`)).join(""),
+  /* music: two quavers joined */
+  music:()=>P("qk","M22 14L50 8V44C50 49 45 52 40 51S33 46 36 42S46 39 46 40V18L26 22V50C26 55 21 58 16 57S9 52 12 48S22 45 22 46Z")+R("qr",22,14,28,5),
   /* people: a cameo bust in evening dress */
   bust:()=>E("qs",32,32,22,27).replace("/>",` style="stroke-width:2.4"/>`)+P("qk","M30 14C35.6 14 39 18 39 23L41.4 27.2L39.4 28L40 31L38 32C38 35 35.6 36.4 32.6 36V39C38 40 44 43 46 50Q32 58 18 50C20 43 24 40 27 39V34C24.6 32 23.4 29 23.4 25C23.4 18.6 26 14 30 14Z")+P("qp","M32 40L35 50L32 54L29 50Z")+P("qr","M30.4 40.6H33.6L32 43Z")
  };
@@ -247,7 +251,8 @@
  const band=b=>plate(300,120,b,{cls:"band",ratio:"xMidYMid slice"});
  ART.door={learn:band(glow(150,60,52)+at(150,60,1.4,S.stage())),practise:band(at(96,60,1.2,S.ticket())+at(204,60,1.2,S.bell())+TH("M40 96Q150 70 260 96",2,1)),exam:band(at(110,60,1.25,S.paper())+at(196,60,1.25,S.clock()))};
  ART.ednaCard=emb(S.tray());
- ART.poster=plate(200,280,at(100,150,2.6,S.sun())+at(100,214,1.4,S.roof()),{cls:"st-poster"});
+ /* the 1945 era plate already carries the sun: no separate poster */
+ delete ART.poster;
 
  /* the filters: one stamped edge for small things, one for plates; injected once */
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
