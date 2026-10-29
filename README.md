@@ -14,10 +14,11 @@ npm run check          # build, then views, journeys and saved work
 
 ## Links
 - Live: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (only versions Daisy has approved)
-- Test: https://claude.ai/artifact/BLtx4ebmo9NXF4UHSNfPLw (made with the overhaul, 28 Oct 2026)
+- Test: https://claude.ai/artifact/HYaHeFKZQrWQoJbvhwYigZ (made with the case-file set, 28 Oct 2026)
 
 ## Versions
 | Version | Date | Live artifact version | What |
 |---|---|---|---|
 | 1 | 23 Oct 2026 | 1792756531-8593 | First pass: engine, content and the 1912/1945 look (PR #1). Made live by Daisy's choice of the first test link. |
 | 2 | 28 Oct 2026 | 1793189503-93ef | Overhaul: sisters' title page and badge, five-lens Look closer, Step by step as the calmer route, investigation look, new games and secrets (PR #1). |
+| 3 | 29 Oct 2026 | 1793278164-0b3b | Case-file set: Who knows what?, Echoes, Old line new question, grouped games hub with Ransom note, Case board, Blackout and the 1945 poster, plan check, fingerprint hunt, Resources shelf, printable pages (PR #2). |

@@ -6,7 +6,7 @@ Read this first in any new session. It is loaded automatically when this reposit
 Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature (8702) Paper 2, Section A: one essay from a choice of two, no extract, 30 marks plus 4 for AO4. The whole site is **one self-contained HTML page**, `dist/reckoning.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
 - Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026). Only versions Daisy has approved go here.
-- Test link: https://claude.ai/artifact/BLtx4ebmo9NXF4UHSNfPLw (made with the overhaul, 28 Oct 2026). Publish here first.
+- Test link: https://claude.ai/artifact/HYaHeFKZQrWQoJbvhwYigZ (made with the case-file set, 28 Oct 2026; the earlier test link was BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
 - Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
 

@@ -1596,6 +1596,152 @@ details.fold>summary{padding:8px 12px}
 .sbtable thead th{font-family:var(--f-ui);font-size:.88rem;color:var(--muted)}
 .sbsess{list-style:none;padding:0;display:grid;gap:10px}.sbsess li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 
+/* THE CASE FILE: Who knows what?, Echoes, Old line new question, the plan check, the grouped games hub, Anonymous note,
+   Case board, Blackout, the 1945 poster, the fingerprint hunt and its warrant card, the Resources shelf (src/features/casefile.js).
+   Also: the drawing-room stage on phones, and a quieter focus on page titles. */
+
+/* page titles take focus after a page change (for screen readers); no box round them */
+#main :is(.h2,.home-title)[tabindex="-1"]:focus,#main :is(.h2,.home-title)[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
+
+/* the stage on phones: the same drawing room, as a slim strip across the top of the band */
+@media (max-width:899px){
+ .mast{--stage-h:60px;--stage-w:auto;padding-top:calc(var(--stage-h) + 16px)}
+ .proscenium,.mast::before,.mast::after{display:block!important;left:var(--gutter);right:var(--gutter);width:auto}
+ .proscenium{border-radius:40% 40% 0 0/calc(var(--stage-h) * .3) calc(var(--stage-h) * .3) 0 0}
+}
+@media print{.mast{padding-top:0}}
+
+/* Who knows what? */
+.kn-set{font-style:italic;color:var(--muted)}
+.kn-rows{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.kn-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:12px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--w-sd);border-radius:var(--radius)}
+.kn-row[data-who="birling"]{border-left-color:var(--w-birling)}.kn-row[data-who="sybil"]{border-left-color:var(--w-sybil)}.kn-row[data-who="sheila"]{border-left-color:var(--w-sheila)}
+.kn-row[data-who="gerald"]{border-left-color:var(--w-gerald)}.kn-row[data-who="eric"]{border-left-color:var(--w-eric)}.kn-row[data-who="inspector"]{border-left-color:var(--w-inspector)}
+.kn-row .mount{width:64px;height:auto}
+.kn-who{font-family:var(--f-head);font-weight:800;margin:0 0 4px}
+.kn-k{margin:4px 0;font-size:.95em}
+.kn-tag{display:inline-block;font-family:var(--f-type);font-size:.78em;padding:1px 6px;border-radius:2px;margin-right:4px}
+.kn-tag.yes{background:color-mix(in oklab,var(--w-eva),transparent 82%);color:var(--ink)}
+.kn-tag.no{background:color-mix(in oklab,var(--red),transparent 85%);color:var(--ink)}
+.kn-aud{margin:14px 0;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:var(--radius);background:color-mix(in oklab,var(--card),var(--gilt) 6%)}
+.kn-ask{margin-top:16px}
+
+/* Echoes */
+.echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}
+.echo-thread svg{width:100%;height:40px;overflow:visible}
+.echo-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 5}
+@media (max-width:640px){.echo-pair{grid-template-columns:1fr}.echo-thread{height:30px;transform:rotate(90deg);width:30px;margin:0 auto}}
+
+/* Old line, new question */
+.nq-ask{font-family:var(--f-head);font-weight:700;font-size:1.15em;margin:6px 0 10px}
+.nq-q .q-text p{line-height:2.1}
+.nq-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:0 1px;cursor:pointer;border-radius:2px}
+.nq-w:hover{background:color-mix(in oklab,var(--gilt),transparent 75%)}
+.nq-w.on{background:color-mix(in oklab,var(--gilt),transparent 45%)}
+.nq-w.sug{border-bottom-color:var(--red);border-bottom-style:double;border-bottom-width:4px}
+
+/* Does the plan hold together? */
+.bones{margin:12px 0;padding-left:1.4em}.bones li{margin:6px 0}.bones li.gap{color:var(--muted)}
+.bones .lab{display:block;font-size:.8em}
+
+/* the games hub in three groups */
+.games .game-card[data-game="ransom"],.games .game-card[data-game="board"],.games .game-card[data-game="blackout"],.games .game-card[data-game="poster"],.games .game-card[data-game="prints"]{position:relative}
+.games .game-card[data-game="prints"]::after{content:"";position:absolute;right:10px;bottom:10px;width:22px;height:28px;opacity:.35;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4C9 4 4 10 4 18v6M28 24v-6C28 11 23 4 16 4M8 30v-11c0-5 3.6-9 8-9s8 4 8 9v9M12 34V20c0-2.4 1.8-4 4-4s4 1.6 4 4v12M16 36V21'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4C9 4 4 10 4 18v6M28 24v-6C28 11 23 4 16 4M8 30v-11c0-5 3.6-9 8-9s8 4 8 9v9M12 34V20c0-2.4 1.8-4 4-4s4 1.6 4 4v12M16 36V21'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Anonymous note: letters cut from newspapers */
+.rn-paper{background:var(--cv-paper);background-image:var(--grain);padding:22px 18px;border-radius:2px;box-shadow:var(--lift);transform:rotate(-.6deg);margin:6px auto 16px;max-width:640px}
+.rn{margin:0;line-height:2;text-align:center;font-size:clamp(1.3rem,4.4vw,2.1rem);color:#1d1424}
+.rn-w{display:inline-block;white-space:nowrap}.rn-sp{display:inline-block;width:.45em}
+.rn-l{display:inline-block;padding:0 .08em;margin:0 .02em;transform:rotate(var(--rot,0deg));box-shadow:0 1px 1px rgba(0,0,0,.25);line-height:1.2}
+.rn-f0{font-family:var(--f-poster)}.rn-f1{font-family:var(--f-head);font-weight:900;font-stretch:70%;text-transform:uppercase}.rn-f2{font-family:var(--f-body);font-style:italic}
+.rn-f3{font-family:var(--f-type)}.rn-f4{font-family:var(--f-head);font-weight:400;font-stretch:125%}
+.rn-b0{background:#f6efe0}.rn-b1{background:#e7dcc4}.rn-b2{background:#1d1424;color:#f6efe0}.rn-b3{background:#c8233a;color:#fff}.rn-b4{background:#d9d4c7}
+:root[data-read="clear"] .rn-l{font-family:var(--f-body);font-style:normal;font-weight:700;text-transform:none;transform:none}
+
+/* Case board: cork, photographs, index cards and red thread */
+.cb-board{position:relative;padding:18px 14px 26px;border-radius:4px;background:#b98a5a;background-image:radial-gradient(rgba(60,30,10,.35) 1px,transparent 1.4px),radial-gradient(rgba(255,240,210,.25) 1px,transparent 1.4px),var(--grain);
+ background-size:7px 7px,11px 11px,auto;box-shadow:inset 0 0 0 8px #6b4426,inset 0 0 0 10px #3e2614;overflow:hidden}
+.cb-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cb-th{fill:none;stroke:#b3121f;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.cb-pin{fill:#e8c35a;stroke:#5a3b0a;stroke-width:1}
+.cb-people{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px;position:relative;z-index:1}
+.cb-p{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 10px;background:#fbf7ee;border:0;border-radius:1px;box-shadow:0 3px 6px rgba(0,0,0,.35);cursor:pointer;width:104px;font-family:var(--f-hand);font-size:.95rem;color:#1d1424}
+.cb-p .mount{width:72px;height:auto}
+.cb-p.on{outline:3px solid var(--red);outline-offset:2px;transform:rotate(-2deg) scale(1.04)}
+.cb-p.pinned{opacity:.85}
+.cb-clues{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));position:relative;z-index:1}
+.cb-c{text-align:left;font-family:var(--f-type);font-size:.92rem;line-height:1.35;color:#1d1424;padding:12px 12px 14px;border:0;border-radius:1px;cursor:pointer;
+ background:#fffdf6;background-image:linear-gradient(transparent 1.3em,rgba(60,90,154,.25) 0);background-size:100% 1.35em;box-shadow:0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--tilt,0deg))}
+.cb-c:disabled{cursor:default;opacity:1}
+.cb-c.pinned{background-color:#fff6e0}
+.cb-when{display:block;font-family:var(--f-hand);color:#8a1c2b;margin-bottom:4px}
+.cb-tag{display:block;margin-top:8px;font-family:var(--f-hand);color:#8a1c2b}
+.cb-stamp{position:absolute;right:16px;bottom:10px;z-index:3;margin:0;font-family:var(--f-poster);font-size:1.4rem;color:#b3121f;border:3px solid #b3121f;padding:2px 10px;transform:rotate(-8deg);opacity:.85;mix-blend-mode:multiply;background:transparent}
+
+/* Blackout */
+.bo-who{display:flex;flex-wrap:wrap;margin:0 0 12px}
+.bo-ask{font-family:var(--f-head);font-weight:700}
+.bo-page{background:var(--cv-paper);background-image:var(--grain);color:#1d1424;padding:18px;border-radius:2px;box-shadow:var(--lift)}
+.bo-line{margin:0 0 10px;line-height:2;font-family:var(--f-body)}
+.bo-w{font:inherit;color:inherit;background:none;border:0;padding:0 2px;border-radius:2px;cursor:pointer}
+.bo-w:hover{background:rgba(0,0,0,.08)}
+.bo-w.off{background:#141014;color:transparent;box-shadow:0 0 0 1px #141014;border-radius:1px 3px 2px 3px}
+.bo-w.off:hover{color:#6d6470}
+.bo-left{margin:12px 0}
+.bo-left .lab{display:block}
+
+/* the 1945 poster */
+.pst-ctl{display:grid;gap:6px;justify-items:start}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
+.pst-lines{display:flex;flex-wrap:wrap;gap:6px}.pst-lines .chip{cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.pst{--p-bg:#efe1c3;--p-ink:#1d1424;--p-hi:#c8233a;margin:0 auto;max-width:420px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px;gap:8px;
+ background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
+.pst[data-pal="green"]{--p-bg:#e9e3cc;--p-ink:#1f3d2f;--p-hi:#4c7a4e}
+.pst[data-pal="blue"]{--p-bg:#f2d24b;--p-ink:#1c2a4f;--p-hi:#2f4f9a}
+.pst-top{margin:6px 0 0;font-family:var(--f-type);font-size:.85em;letter-spacing:.04em}
+.pst-h{margin:0;font-family:var(--f-poster);font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.02;color:var(--p-hi);overflow-wrap:anywhere}
+.pst-fig{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0;margin:0 -22px;background:repeating-conic-gradient(from 0deg at 50% 55%,color-mix(in oklab,var(--p-hi),transparent 78%) 0 7deg,transparent 7deg 14deg)}
+.pst-fig .mount{width:clamp(90px,28vw,150px);height:auto;filter:drop-shadow(3px 3px 0 var(--p-hi))}
+.pst-q{margin:0;font-family:var(--f-head);font-weight:800;font-size:1.05em;line-height:1.25}
+.pst-by{font-family:var(--f-hand);font-size:.95em}
+
+/* the fingerprint hunt */
+.fp{display:inline-flex;vertical-align:middle;width:22px;height:28px;padding:0;margin-left:4px;border:0;background:none;color:var(--muted);opacity:.32;cursor:pointer;border-radius:3px}
+.fp svg,.fp-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fp:hover,.fp:focus-visible{opacity:.75}
+.fp.got{color:var(--red);opacity:.55}
+.fp-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fp-list li{display:flex;gap:10px;align-items:center}.fp-list li.got{color:var(--muted)}
+.fp-ic{display:inline-block;width:18px;height:22px;flex:none;color:var(--muted)}.fp-list li.got .fp-ic{color:var(--red)}
+.warrant{max-width:440px;margin:0 auto;padding:16px 18px;background:#f4ecd8;background-image:var(--grain);color:#1d1424;border:2px solid #23365e;border-radius:8px;box-shadow:var(--lift)}
+.wr-top{margin:0;font-family:var(--f-type);color:#23365e}
+.wr-h{margin:2px 0 10px;font-family:var(--f-poster);color:#23365e}
+.wr-body{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.wr-body .mount{width:90px;height:auto}
+.wr-name{font-family:var(--f-hand);font-size:1.4rem;margin:0;border-bottom:1px solid #23365e}
+.wr-sig{font-family:var(--f-hand);text-align:right;margin:8px 0 0}
+
+/* Resources shelf */
+.shelf{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.shelf-item{padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
+.shelf-item a{font-family:var(--f-head);font-weight:800;color:var(--ink)}
+
+/* motion, off under Calmer motion and reduced motion */
+@media (prefers-reduced-motion:no-preference){
+ :root:not([data-calm]) .cb-th.new{stroke-dasharray:1;stroke-dashoffset:1;animation:cf-draw .9s ease-out forwards}
+ :root:not([data-calm]) .fp.new{animation:cf-dust 1.2s ease-out}
+ :root:not([data-calm]) .cb-stamp{animation:cf-stamp .5s cubic-bezier(.3,1.6,.6,1) both}
+ :root:not([data-calm]) .bo-w{transition:background-color .25s,color .25s}
+}
+@keyframes cf-draw{to{stroke-dashoffset:0}}
+@keyframes cf-dust{0%{transform:scale(1)}40%{transform:scale(1.4);opacity:.9}100%{transform:scale(1)}}
+@keyframes cf-stamp{from{transform:rotate(-8deg) scale(1.8);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.85}}
+
+/* printing */
+html[data-printing="poster"] .pst{box-shadow:none;max-width:none;width:170mm}
+html[data-printing="blackout"] .bo-w.off{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html[data-printing] .pst,html[data-printing] .warrant,html[data-printing] .bo-page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
 /* PRINT. The organiser prints as two A4 sheets, postcards as A6 cards, and any other page as plain, readable paper.
    The engine (00-engine.css) decides what is printed under html[data-printing]; this file decides how it looks on paper. */
 @media print{
@@ -2650,6 +2796,112 @@ ev:[{qid:"q61",side:"a",note:"The last call may reverse the family’s relief, w
 {qid:"q62",side:"both",note:"The curtain falls on guilt and shock, which could be an ending or the start of something."}]}
 ];
 
+/* The case file: content for Who knows what?, Echoes, Old line new question, the Case board, Blackout, the 1945 poster,
+   the fingerprint hunt and the Resources shelf (engine: src/features/casefile.js). Every quotation in « » must be in QUOTES. */
+
+/* Who knows what? Four moments; for each person on stage, what they know and what they do not; then what the audience knows. */
+const KNOWS=[
+ {id:"dinner",act:1,title:"The engagement dinner",qid:"q11",
+  set:"Birling makes his speech about the future before the bell rings.",
+  rows:[
+   {who:"birling",knows:"He expects a knighthood and believes there will be no war.",not:"That a girl he sacked from his works died a few hours ago."},
+   {who:"gerald",knows:"His own affair with a girl called Daisy Renton last summer.",not:"That the evening will drag it into the open."},
+   {who:"sheila",knows:"That Gerald stayed away from her all last summer.",not:"Where he was, or with whom."},
+   {who:"eric",knows:"His own secret, and how much he has been drinking.",not:"That the evening will drag it out in front of his parents."}],
+  audience:"In 1945 the audience know the Titanic sank in April 1912 and that two world wars followed. Birling is wrong about everything they can check.",
+  ask:"If Birling is wrong about the Titanic, why should we trust him on «community and all that nonsense»?"},
+ {id:"daisy",act:1,title:"A second name",qid:"q33",
+  set:"The Inspector mentions that the girl changed her name to «Daisy Renton».",
+  rows:[
+   {who:"gerald",knows:"Exactly who Daisy Renton was.",not:"How much the Inspector already knows."},
+   {who:"sheila",knows:"From Gerald’s start that the name means something to him.",not:"The whole story, yet."},
+   {who:"inspector",knows:"Seemingly all of it, and in what order he will ask.",not:"Nothing, as far as we are shown."}],
+  audience:"The audience now suspect that each person in the room has a part in the story. The play has shown us its shape.",
+  ask:"Why does Priestley let us see Gerald’s secret slip out before he confesses it?"},
+ {id:"father",act:2,title:"The father of the child",qid:"q43",
+  set:"Sybil insists that the young man who made the girl pregnant should be made an example of.",
+  rows:[
+   {who:"sybil",knows:"That she turned the girl away from her committee.",not:"That the father is her own son."},
+   {who:"sheila",knows:"She has begun to guess who the father is.",not:"How to stop her mother in time."},
+   {who:"birling",knows:"That Eric has been drinking and is out of the house.",not:"What Eric has done, or the money he took."},
+   {who:"inspector",knows:"Who the father is.",not:"Nothing, as far as we are shown. He lets Sybil go on."}],
+  audience:"The audience have been given enough clues to work it out before Sybil does. Every word she says against the young man lands on Eric.",
+  ask:"How does dramatic irony make Sybil’s «It’s his responsibility» condemn her as well as Eric?"},
+ {id:"phone",act:3,title:"The telephone rings",qid:"q61",
+  set:"After deciding the Inspector was a hoax, the family hear that a girl has just died and «a police inspector is on his way here».",
+  rows:[
+   {who:"birling",knows:"That the Chief Constable has never heard of an Inspector Goole.",not:"Who the man was, or what happens next."},
+   {who:"gerald",knows:"That there is no Inspector Goole on the force, and the girls may not all have been the same girl.",not:"Who the man was."},
+   {who:"sheila",knows:"That what they each did is still true, hoax or not.",not:"Who the man was."},
+   {who:"eric",knows:"The same as Sheila: the girl is dead and they all helped.",not:"Who the man was."}],
+  audience:"Nobody on stage or in the audience ever learns who the Inspector was. The play suggests that whether he was real matters less than what the family did.",
+  ask:"Why might Priestley refuse to explain the Inspector, even at the very end?"}
+];
+
+/* Echoes: lines that answer each other across the play. a and b are quote ids; what explains the changed words. */
+const ECHOES=[
+ {id:"earth",a:"q24",b:"q25",title:"The earth",what:"Birling uses «the earth» to sneer at workers who want too much. The Inspector picks up the same phrase and turns it round: asking is honest, «take» is what the powerful do.",ask:"Who, in the play, takes the earth?"},
+ {id:"knight",a:"q10",b:"q48",title:"The knighthood",what:"Birling’s prize in Act 1 becomes Eric’s accusation in Act 3. The same word now sounds small and selfish beside a death.",ask:"What does «now» do in Eric’s question?"},
+ {id:"body",a:"q13",b:"q54",title:"Looking after his own",what:"Birling’s «look after himself and his own» is answered by the Inspector’s «members of one body». One shuts the family door; the other opens it to everyone.",ask:"Which single word in each line carries its argument?"},
+ {id:"blame",a:"q27",b:"q44",title:"No blame",what:"Husband and wife say almost the same thing, an act apart. The echo shows how fixed the older generation are: they do not change, they repeat.",ask:"Why might Priestley give the parents such similar words?"},
+ {id:"kill",a:"q51",b:"q49",title:"Helped to kill her",what:"The Inspector’s verdict «Each of you helped to kill her» comes back in Eric’s mouth as «we all helped to kill her». His «we» shows he has accepted it.",ask:"What changes when «you» becomes «we»?"},
+ {id:"ring",a:"q60",b:"q59",title:"All right now?",what:"Gerald offers the ring back as if the evening can be undone. Sheila’s short sentences refuse to return to the dinner party.",ask:"How does the length of Sheila’s sentences show her thinking?"},
+ {id:"light",a:"q02",b:"q17",title:"The lighting",what:"The stage directions echo each other: «pink and intimate» before the Inspector, «brighter and harder» once he arrives. The light itself changes sides.",ask:"What could each lighting say about how the family see themselves?"}
+];
+
+/* Old line, new question: a familiar quotation, an unexpected question, and the words that answer it. pick lists the key words (as they appear). */
+const NEWQ=[
+ {qid:"q54",ask:"How could this line be about the Birling family itself, not just society?",pick:["one body","each other"],why:"One reading: a family is the smallest «one body». The Birlings live together but have kept their secrets from each other all evening."},
+ {qid:"q25",ask:"What does this line suggest about how the rich get their wealth?",pick:["take"],why:"One reading: «take» hints that profit like Birling’s is taken from people like Eva, not simply earned."},
+ {qid:"q26",ask:"How does this line show Sheila changing before her own part is revealed?",pick:["But","people"],why:"One reading: «But» is Sheila contradicting her father for the first time, and «people» puts the girls back into the human race."},
+ {qid:"q43",ask:"How is this line really about parents and children?",pick:["father","child","his responsibility"],why:"One reading: Sybil talks about «the father of the child» as a stranger, when the father is her own child. Her words judge her parenting."},
+ {qid:"q13",ask:"What does this line suggest about how Birling sees his own family?",pick:["his own"],why:"One reading: «his own» sounds like property. Family, for Birling, is something to look after the way you look after a business."},
+ {qid:"q37",ask:"How is this line about time?",pick:["aren’t the same","sat down to dinner"],why:"One reading: Sheila measures the change in a single evening. The past tense of «sat down to dinner» already feels long ago."}
+];
+
+/* Case board: anonymised clues, one for each member of the family (who is the answer). */
+const CASEBOARD=[
+ {who:"birling",when:"September 1910",clue:"Sacked after asking for twenty-five shillings a week instead of twenty-two and six."},
+ {who:"sheila",when:"January 1911",clue:"Dismissed from a shop after a customer’s jealous complaint."},
+ {who:"gerald",when:"Spring to summer 1911",clue:"Rescued from an alderman in a theatre bar, given rooms, then let go."},
+ {who:"eric",when:"November 1911 onwards",clue:"Pregnant, and offered money she would not take because it was stolen."},
+ {who:"sybil",when:"Spring 1912",clue:"Refused help by a charity committee when she most needed it."}
+];
+
+/* Blackout: whose lines to black out, and the challenge. The text is drawn from the quotation bank; skip leaves out stage directions that describe the character. */
+const BLACKOUT=[
+ {who:"inspector",skip:["q18","q19"],ask:"Black out words until the Inspector says something in six words or fewer that sums up the play."},
+ {who:"birling",skip:["q03"],ask:"Leave a message Birling would never want anyone to hear."},
+ {who:"sheila",skip:["q05"],ask:"Leave the moment Sheila changes, in as few words as you can."},
+ {who:"sybil",skip:["q04"],ask:"Leave a sentence that shows what Sybil really thinks of «Girls of that class»."},
+ {who:"eric",skip:["q07"],ask:"Leave a confession."},
+ {who:"gerald",skip:["q06"],ask:"Leave what Gerald would say if he were honest."}
+];
+
+/* The 1945 poster: lines to choose from, headlines to start with, palettes and figures. */
+const POSTER={
+ lines:["q54","q52","q25","q26","q51","q53","q30","q37"],
+ heads:["Let us face the future","Members of one body","Never forget it","Fire and blood and anguish","They’re people"],
+ palettes:[["red","Poster red"],["green","Art Nouveau green"],["blue","Night blue"]],
+ figures:["inspector","sheila","eric","eva","edna"],
+ why:"Which word in your line earns its place on the poster, and why would a 1945 audience stop to read it?",
+ note:"‘Let Us Face the Future’ was the title of Labour’s 1945 manifesto. The other headlines are lines from the play."
+};
+
+/* The fingerprint hunt: where the seven prints hide. route is a view name; sel is where the print goes. */
+const PRINTS=[
+ {n:1,route:"home",sel:".home-sub",hint:"On the title page, near the words under the title."},
+ {n:2,route:"people",sel:".head .lede",hint:"Under the heading of the people in the play."},
+ {n:3,route:"chain",sel:".head .lede",hint:"Where the events are linked together."},
+ {n:4,route:"context",sel:".head .lede",hint:"Somewhere in history."},
+ {n:5,route:"quotes",sel:".head .lede",hint:"Where every line is kept."},
+ {n:6,route:"glossary",sel:".head .lede",hint:"Among the words for words."},
+ {n:7,route:"exam",sel:".head .lede",hint:"Where the marks are explained."}
+];
+
+/* Resources shelf: videos and links your teacher recommends. Shape: {title, kind:"video"|"link"|"audio", url, note}. Empty until Daisy adds some. */
+const RESOURCES=[];
+
 /* Classroom boards. HINGES: a hinge question (one right answer, three that show a misconception). CLS_DEBATES: statements for the debate line.
    who / act tag a board to a person or an act (the focus selector). Quotations in « » must be exact bank fragments. */
 const HINGES=[
@@ -3419,7 +3671,13 @@ const HELP=[
 "The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
 {id:"games",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
+"The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
 "They are short on purpose. Use them for retrieval, not as a substitute for reading the play."]},
+{id:"casefile",title:"Who knows what?, Echoes and Old line, new question",body:[
+"Who knows what? (under The play) takes four moments and shows what each person on stage knows, then asks what the audience know that they do not. That gap is dramatic irony.",
+"Echoes (under Quotations) puts two lines side by side that answer each other across the play. A pair of echoes makes a strong paragraph because it covers the whole play.",
+"Old line, new question (under Quotations) asks an unexpected question about a line you know. Tap the words that answer it, then compare with one reading.",
+"In the Essay planner, Read my argument shows only your stance and the first sentence of each box, so you can check the argument holds together without the evidence."]},
 {id:"test",title:"I have a test soon",body:[
 "A route for when time is short: choose ten minutes, thirty minutes, the night before, or the morning of. Each gives you a short plan, a Do now bank to answer without notes, and a few lines to say out loud."]},
 {id:"edna",title:"Edna’s list",body:[
@@ -8435,6 +8693,218 @@ function huntView(){
 ACT.huntPick=b=>{const st=GS.hunt;if(st.ans!=null)return;const q=QUOTE(st.list[st.i]),w=q.ex.w.word,clean=b.dataset.w.replace(/[^\p{L}’']/gu,"");st.ans=b.dataset.w;st.right=clean.toLowerCase()===w.toLowerCase();if(st.right)st.score++;
   const t=nb("play.hunt")||{n:0,right:0};nbSet("play.hunt",{n:(t.n||0)+1,right:(t.right||0)+(st.right?1:0)});toastQ(st.right?"right":"wrong");rerender()};
 ACT.huntNext=()=>{GS.hunt.i++;GS.hunt.ans=null;rerender()};
+/* ================= THE CASE FILE =================
+   #knows (Who knows what?) · #quotes.echoes · #quotes.newq (Old line, new question) · the plan check under #write.plan
+   games.ransom (Anonymous note) · games.board (Case board) · games.blackout · games.poster · games.prints (Fingerprint hunt) · #shelf (Resources)
+   The games hub is grouped in three. Content: KNOWS, ECHOES, NEWQ, CASEBOARD, BLACKOUT, POSTER, PRINTS, RESOURCES (src/content/casefile.js).
+   Everything kept lives under U.notes (knows, echo, newq, blackout, poster, fp, play.ransom, play.board), so saved work covers it. */
+const KN_L=typeof KNOWS!=="undefined"?KNOWS:[],ECH_L=typeof ECHOES!=="undefined"?ECHOES:[],NQ_L=typeof NEWQ!=="undefined"?NEWQ:[];
+const CB_L=typeof CASEBOARD!=="undefined"?CASEBOARD:[],BO_L=typeof BLACKOUT!=="undefined"?BLACKOUT:[],PST=typeof POSTER!=="undefined"?POSTER:null;
+const FP_L=typeof PRINTS!=="undefined"?PRINTS:[],RES_L=typeof RESOURCES!=="undefined"?RESOURCES:[];
+const cfRnd=(n,s)=>{const x=Math.sin(n*12.9898+(s||0)*78.233)*43758.5453;return x-Math.floor(x)};   /* deterministic 0–1 */
+
+/* ---------- routes ---------- */
+TABOF.knows="play";TABOF.shelf="book";
+SECTION.knows="play";SECTION.shelf="";
+PAGE_TITLES.knows="Who knows what?";PAGE_TITLES.shelf="Resources";
+{const _p=SUB.play;SUB.play=()=>_p().concat(KN_L.length?[["knows","Who knows what?"]]:[])}
+{const _q=SUB.quotes;SUB.quotes=()=>_q().concat(ECH_L.length?[["quotes.echoes","Echoes"]]:[],NQ_L.length?[["quotes.newq","Old line, new question"]]:[])}
+ABOUT_LINKS.push(["shelf","Resources","Videos and links your teacher recommends"]);
+
+/* ---------- Who knows what? ---------- */
+VIEWS.knows=()=>{
+  if(!KN_L.length)return head("The play","Who knows what?","")+empty("Nothing here yet");
+  return `${head("The play","Who knows what?","Four moments when the people on stage know different things, and the audience know more than any of them. That gap is dramatic irony, and it is where Priestley does his persuading.")}
+  ${KN_L.map(k=>panel("kn-"+k.id,`${actLabel(k.act)}: ${k.title}`,knowsHTML(k),{cls:"kn"})).join("")}`};
+function knowsHTML(k){
+  if(!frAllowed(k.act))return `<p class="note">This moment is in ${esc(actLabel(k.act))}, under wraps while First reading is on.</p>`;
+  return `<p class="kn-set">${rich(k.set)}</p>${qcard(k.qid,{themes:false})}
+   <ul class="kn-rows">${arr(k.rows).map(r=>`<li class="kn-row" data-who="${esc(r.who)}">${personArt(r.who,"kn-mount")}<div><p class="kn-who">${esc(whoName(r.who))}</p>
+    <p class="kn-k"><span class="kn-tag yes">Knows</span> ${rich(r.knows)}</p><p class="kn-k"><span class="kn-tag no">Does not know</span> ${rich(r.not)}</p></div></li>`).join("")}</ul>
+   <div class="kn-aud"><p class="lab">What do the audience know that the people on stage do not? Decide, then look.</p>
+   <details class="fold kn-reveal"><summary>The audience</summary><div class="fold-body"><p>${rich(k.audience)}</p></div></details></div>
+   <p class="lh kn-ask">${rich(k.ask)}</p>${ta("notes.knows."+k.id,"Two or three sentences. Use one short quotation.",3,"Your answer")}`}
+
+/* ---------- Echoes ---------- */
+function echoesView(){
+  if(!ECH_L.length)return head("Quotations","Echoes","")+empty("Nothing here yet");
+  return `${head("Quotations","Echoes","Priestley makes lines answer each other across the play. Read the pair, answer the question, then compare with one reading. A pair of echoes makes a strong paragraph, because it covers the whole play.")}
+  ${ECH_L.map(e=>{const A=QUOTE(e.a),B=QUOTE(e.b);if(!A||!B)return "";
+   const locked=!frAllowed(A.act)||!frAllowed(B.act);
+   return panel("ec-"+e.id,e.title,locked?`<p class="note">This pair reaches ${esc(actLabel(Math.max(+A.act||0,+B.act||0)||3))}, under wraps while First reading is on.</p>`:
+    `<div class="echo-pair"><div class="echo-a">${qcard(e.a,{themes:false})}</div><div class="echo-thread" aria-hidden="true"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><path d="M2 20C18 4 42 36 58 20"/></svg></div><div class="echo-b">${qcard(e.b,{themes:false})}</div></div>
+    <p class="lh">${rich(e.ask)}</p>${ta("notes.echo."+e.id,"Your answer, in a sentence or two.",2,"Your answer")}
+    <details class="fold echo-what"><summary>One reading</summary><div class="fold-body"><p>${rich(e.what)}</p></div></details>`,{cls:"echo"})}).join("")}`}
+
+/* ---------- Old line, new question ---------- */
+function nqWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
+function nqSugg(n,words){const t=QUOTE(n.qid).text,R=[];arr(n.pick).forEach(p=>{const s=t.indexOf(p);if(s>=0)R.push([s,s+p.length])});return words.map(w=>R.some(([s,e])=>w.s<e&&w.e>s))}
+function newqView(){
+  const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act));
+  if(!pool.length)return head("Quotations","Old line, new question","")+empty("Nothing here yet");
+  const i=Math.min(+V.nqI||0,pool.length-1),n=pool[i],q=QUOTE(n.qid),words=nqWords(q.text),mine=arr(nb("newq."+n.qid+".w")),shown=!!V.nqShow,sug=nqSugg(n,words);
+  return `${head("Quotations","Old line, new question","You know this line. The exam may ask about it in a way you have not practised. Tap the words that answer the new question, then compare.")}
+  <section class="panel flat nq"><p class="count">Line ${i+1} of ${pool.length}</p><p class="nq-ask">${rich(n.ask)}</p>
+   <figure class="quote nq-q"><blockquote class="q-text"><p>${q.sd?"":"“"}${words.map((w,j)=>`<button type="button" class="nq-w${mine.includes(j)?" on":""}${shown&&sug[j]?" sug":""}" data-act="nqTap" data-j="${j}" aria-pressed="${mine.includes(j)}">${esc(w.w)}</button>`).join(" ")}${q.sd?"":"”"}</p></blockquote>
+   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></figcaption></figure>
+   <p class="note">${mine.length?`You picked ${mine.length} word${mine.length===1?"":"s"}.`:"Pick at least one word first."}</p>
+   <div class="row"><button type="button" class="btn" data-act="nqShow"${mine.length?"":" disabled"}>${shown?"Hide":"Compare with"} one answer</button>${lensBtn(n.qid)}</div>
+   ${shown?`<div class="gfb nq-why" role="status"><p>${rich(n.why)}</p><p class="note">Underlined words are one choice. If you picked others, can you defend them?</p></div>`:""}
+   <label class="lab" for="${fid("notes.newq."+n.qid+".s")}">Now answer the new question in one sentence, quoting only the words you picked.</label>${ta("notes.newq."+n.qid+".s","Priestley’s choice of …",2,"Your sentence")}
+   <div class="row"><button type="button" class="btn" data-act="nqGo" data-d="-1"${i?"":" disabled"}>Previous</button><button type="button" class="btn pri" data-act="nqGo" data-d="1"${i<pool.length-1?"":" disabled"}>Next line</button></div></section>`}
+ACT.nqTap=b=>{const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act)),n=pool[Math.min(+V.nqI||0,pool.length-1)];const k="newq."+n.qid+".w",j=+b.dataset.j,m=arr(nb(k)).slice();
+  const at=m.indexOf(j);if(at<0)m.push(j);else m.splice(at,1);nbSet(k,m);save();rerender()};
+ACT.nqShow=()=>{V.nqShow=!V.nqShow;rerender()};
+ACT.nqGo=b=>{V.nqI=Math.max(0,(+V.nqI||0)+(+b.dataset.d));V.nqShow=false;render(false)};
+{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>a==="echoes"?echoesView():a==="newq"?newqView():_q(a,b)}
+
+/* ---------- Does the plan hold together? (under the essay planner) ---------- */
+{const _p=WRITE_VIEWS.plan;WRITE_VIEWS.plan=()=>{
+  const qid=wqid(),o=nb("plan2."+qid)||{},first=s=>{s=String(s||"").trim();const m=s.match(/^[\s\S]*?[.!?](\s|$)/);return m?m[0].trim():s};
+  const bones=[["stance","Your stance"],["p1","Claim 1"],["p2","Claim 2"],["p3","Claim 3"],["rival","The rival reading"],["end","Where it ends"]].map(([k,h])=>[h,first(o[k])]);
+  const any=bones.some(b=>b[1]);
+  return _p()+panel("bones","Does the plan hold together?",`<p>Read only your stance and the first sentence of each box. If the argument makes sense without the evidence, the essay will too.</p>
+   <div class="row"><button type="button" class="btn" data-act="planBones" aria-pressed="${!!V.planBones}">${V.planBones?"Hide":"Read"} my argument</button></div>
+   ${V.planBones?(any?`<ol class="bones">${bones.map(([h,t])=>`<li${t?"":" class=\"gap\""}><span class="lab">${esc(h)}</span> ${t?esc(t):"<i>Nothing yet</i>"}</li>`).join("")}</ol>
+    <ul class="list bones-ask"><li>Does every claim answer the question, not just retell the play?</li><li>Do the claims move forward, from one part of the play to another?</li><li>Does the last sentence say something the stance did not?</li></ul>`:`<p class="note">Fill in the boxes above first. This reads what you have saved.</p>`):""}`,{cls:"bones-panel"})}}
+ACT.planBones=()=>{V.planBones=!V.planBones;rerender()};
+
+/* ---------- the games hub, grouped ---------- */
+const CF_GAMES=[
+ ["ransom","Anonymous note","Someone has cut a line out of the newspapers. Who said it?",()=>gamePool().length>3,()=>{const b=best("ransom","best");return b?`Best: ${b}`:""}],
+ ["board","Case board","Pin each member of the family to their part in Eva’s story.",()=>CB_L.length>1,()=>{const o=nb("play.board");return o&&o.done?`Closed ${o.done} time${o.done===1?"":"s"}`:""}],
+ ["blackout","Blackout","Black out a character’s words until a hidden message is left.",()=>BO_L.length>0,()=>{const n=BO_L.filter(b=>arr(nb("blackout."+b.who)).length).length;return n?n+" on the go":""}],
+ ["poster","Make a 1945 poster","A line, a headline and a cut-paper figure. Print it.",()=>!!PST,()=>nb("poster.line")?"Your poster is saved":""],
+ ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
+CF_GAMES.forEach(g=>gameCards.push(g));
+const GAME_GROUPS=[
+ ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","tf","pink","ransom"]],
+ ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
+ ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
+{const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
+  const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
+   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+  const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
+  return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
+  ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}
+  ${rest.length?panel("g-more","More",`<div class="cards games">${rest.map(card).join("")}</div>`):""}`}}
+SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];
+  const c=ROUTE.v==="games"&&ROUTE.a&&ROUTE.a!=="review"&&gameCards.find(x=>x[0]===ROUTE.a);return c?base.concat([["games."+c[0],c[1]]]):base};
+
+/* ---------- Anonymous note: a line in cut-out letters ---------- */
+const RN_N=8;
+function ransomHTML(t,seed){let k=0;
+  return `<p class="rn" role="img" aria-label="${esc(t)}">${t.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?`<span class="rn-sp"> </span>`:`<span class="rn-w">${[...w].map(ch=>{k++;const r=cfRnd(k,seed),r2=cfRnd(k+40,seed),r3=cfRnd(k+90,seed);
+    return `<span class="rn-l rn-f${Math.floor(r*5)} rn-b${Math.floor(r2*5)}" style="--rot:${((r3-.5)*14).toFixed(1)}deg">${esc(ch)}</span>`}).join("")}</span>`).join("")}</p>`}
+VIEW_GAMES.ransom=()=>{
+  const pool=gamePool().filter(id=>{const q=QUOTE(id);return q&&!q.sd&&q.text.length<=72});
+  if(pool.length<4)return `${gameHead("Anonymous note","")}${empty("Not enough lines yet")}`;
+  const st=gstate("ransom",()=>({list:shuffle(pool).slice(0,Math.min(RN_N,pool.length)),i:0,score:0,ans:null,seed:Math.floor(Math.random()*999)}));
+  if(st.i>=st.list.length){const P=nb("play.ransom")||{};
+    return `${gameHead("Anonymous note","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every sender found. The Inspector would be proud.":"The ones you missed will come back in Review today."}</p>${P.best?`<p class="note">Your best: ${P.best}.</p>`:""}
+    <div class="row"><button type="button" class="btn pri" data-act="rnAgain">Another set of notes</button>${goBtn("games","All games")}</div></section>${nowUse("who")}`}
+  const id=st.list[st.i],q=QUOTE(id);
+  return `${gameHead("Anonymous note",`Note ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}
+  <section class="panel flat rn-game"><div class="rn-paper">${ransomHTML(q.text,st.seed+st.i)}</div>
+   ${choices(whoOptions(id).filter(([w])=>w!=="sd"),st.ans,q.who,"rnAns")}
+   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${st.ans===q.who?"Yes.":"Not quite."}</b> ${esc(whoName(q.who))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}<button type="button" class="btn pri" data-act="rnNext">${st.i+1>=st.list.length?"See how it went":"Next note"}</button></div></div>`:""}</section>`};
+ACT.rnAns=b=>{const st=GS.ransom;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(ok)st.score++;if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");rerender()};
+ACT.rnNext=()=>{const st=GS.ransom;st.i++;st.ans=null;if(st.i>=st.list.length){const P=nb("play.ransom")||{};if(st.score>(+P.best||0))nbSet("play.ransom",{best:st.score});bump("ransom");save()}rerender()};
+ACT.rnAgain=()=>{delete GS.ransom;rerender()};
+
+/* ---------- Case board: pin a person to a clue, and the red thread draws itself ---------- */
+VIEW_GAMES.board=()=>{
+  if(CB_L.length<2)return `${gameHead("Case board","")}${empty("Not enough clues yet")}`;
+  const st=gstate("board",()=>({order:shuffle(CB_L.map((c,i)=>i)),pins:{},sel:null,miss:0}));
+  const who=[...new Set(CB_L.map(c=>c.who))],done=Object.keys(st.pins).length===CB_L.length;
+  return `${gameHead("Case board",done?"Case closed.":"Tap a photograph, then the clue it belongs to. Each pin draws a thread.")}
+  <section class="panel flat cb"><div class="cb-board" id="cb-board"><svg class="cb-svg" id="cb-svg" aria-hidden="true"></svg>
+   <div class="cb-people" role="group" aria-label="The family">${who.map(w=>{const n=Object.values(st.pins).filter(x=>x===w).length;
+     return `<button type="button" class="cb-p${st.sel===w?" on":""}${n?" pinned":""}" data-act="cbSel" data-who="${esc(w)}" data-cb-s="${esc(w)}" aria-pressed="${st.sel===w}">${personArt(w,"cb-mount")}<span>${esc(whoName(w))}</span></button>`}).join("")}</div>
+   <div class="cb-clues" role="group" aria-label="The clues">${st.order.map(i=>{const c=CB_L[i],p=st.pins[i];
+     return `<button type="button" class="cb-c${p?" pinned":""}" data-act="cbPin" data-i="${i}" data-cb-c="${i}"${p?" disabled":""} style="--tilt:${((cfRnd(i,3)-.5)*5).toFixed(1)}deg"><span class="cb-when">${esc(c.when||"")}</span>${esc(c.clue)}${p?`<span class="cb-tag">${esc(whoName(p))}</span>`:""}</button>`}).join("")}</div>
+   ${done?`<p class="cb-stamp" aria-hidden="true">Case closed</p>`:""}</div>
+   <p class="note" role="status">${done?`Every thread pinned with ${st.miss} wrong pin${st.miss===1?"":"s"}.`:st.sel?`${esc(whoName(st.sel))} picked. Now tap a clue.`:"Pick a photograph."}</p>
+   ${done?`<p>The Inspector’s point is that these are not five separate stories but one «chain of events». Put them in order next, or read the chain.</p>
+   <div class="row"><button type="button" class="btn pri" data-act="cbAgain">Shuffle the board</button>${goBtn("games.order","Order the chain")}${goBtn("chain","The chain of events")}</div>`:""}</section>${done?nowUse("order"):""}`};
+AFTER.games=a=>{if(a==="board")cbDraw()};
+function cbDraw(){const b=$("#cb-board"),svg=$("#cb-svg"),st=GS.board;if(!b||!svg||!st)return;const R0=b.getBoundingClientRect();
+  svg.setAttribute("viewBox",`0 0 ${R0.width} ${R0.height}`);
+  svg.innerHTML=Object.entries(st.pins).map(([i,w])=>{const s=$(`[data-cb-s="${w}"] .mount`,b)||$(`[data-cb-s="${w}"]`,b),c=$(`[data-cb-c="${i}"]`,b);if(!s||!c)return "";
+    const a=s.getBoundingClientRect(),z=c.getBoundingClientRect(),x1=a.left+a.width/2-R0.left,y1=a.top+a.height*.15-R0.top,x2=z.left+z.width/2-R0.left,y2=z.top+10-R0.top;
+    const mx=(x1+x2)/2,my=Math.max(y1,y2)+30;return `<path class="cb-th${st.last===i?" new":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>`}).join("");st.last=null}
+window.addEventListener("resize",()=>{if(ROUTE.v==="games"&&ROUTE.a==="board")cbDraw()});
+ACT.cbSel=b=>{const st=GS.board;if(!st)return;st.sel=st.sel===b.dataset.who?null:b.dataset.who;rerender()};
+ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photograph first");return}const i=+b.dataset.i,c=CB_L[i];
+  if(c.who===st.sel){st.pins[i]=st.sel;st.last=String(i);st.sel=null;toastQ("right");
+    if(Object.keys(st.pins).length===CB_L.length){const o=nb("play.board")||{};nbSet("play.board",{done:(+o.done||0)+1,best:o.best==null?st.miss:Math.min(o.best,st.miss)});save()}}
+  else{st.miss++;toast("That clue is not theirs. Look at the date.")}rerender()};
+ACT.cbAgain=()=>{delete GS.board;rerender()};
+
+/* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
+const boWho=()=>{const w=V.boWho||(BO_L[0]&&BO_L[0].who);return BO_L.some(b=>b.who===w)?w:(BO_L[0]&&BO_L[0].who)};
+const boLines=w=>{const B=BO_L.find(x=>x.who===w)||{},sk=arr(B.skip);return QB.filter(q=>q.who===w&&!q.sd&&!sk.includes(q.id)&&frAllowed(q.act))};
+VIEW_GAMES.blackout=()=>{
+  if(!BO_L.length)return `${gameHead("Blackout","")}${empty("Nothing here yet")}`;
+  const w=boWho(),B=BO_L.find(b=>b.who===w),off=new Set(arr(nb("blackout."+w))),L=boLines(w);
+  const left=[];L.forEach(q=>nqWords(q.text).forEach((x,j)=>{if(!off.has(q.id+":"+j))left.push(x.w)}));
+  const all=L.reduce((n,q)=>n+nqWords(q.text).length,0);
+  return `${gameHead("Blackout","Every word here is one the character really says. Tap words to black them out. What is left should say something new.")}
+  <div class="seg bo-who" role="group" aria-label="Whose words">${BO_L.map(b=>`<button type="button" data-act="boWho" data-who="${esc(b.who)}" aria-pressed="${b.who===w}">${esc(whoName(b.who))}</button>`).join("")}</div>
+  <section class="panel flat bo" data-print="blackout"><p class="bo-ask">${rich(B.ask)}</p>
+   <div class="bo-page">${L.length?L.map(q=>`<p class="bo-line">${nqWords(q.text).map((x,j)=>{const k=q.id+":"+j,o=off.has(k);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${esc(k)}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p>`).join(""):`<p class="note">These lines are under wraps while First reading is on.</p>`}</div>
+   <p class="bo-left"><span class="lab">What is left (${left.length} of ${all} words)</span> ${off.size?esc(left.join(" ")):"<i>Nothing blacked out yet.</i>"}</p>
+   <div class="row no-print"><button type="button" class="btn" data-act="boAll">Black out everything</button><button type="button" class="btn" data-act="boClear"${off.size?"":" disabled"}>Clear</button><button type="button" class="btn" data-act="printPage" data-what="blackout">Print</button></div></section>
+   ${off.size>=Math.max(4,all-12)?`<div class="panel flat"><p class="lh">Why these words?</p>${ta("notes.blackout_why."+w,"One sentence: what does your message reveal about the character?",2,"Why these words")}</div>`:""}`};
+ACT.boWho=b=>{V.boWho=b.dataset.who;rerender()};
+ACT.boTap=b=>{const w=boWho(),k="blackout."+w,m=arr(nb(k)).slice(),at=m.indexOf(b.dataset.k);if(at<0)m.push(b.dataset.k);else m.splice(at,1);nbSet(k,m);save();rerender()};
+ACT.boAll=()=>{const w=boWho();nbSet("blackout."+w,boLines(w).flatMap(q=>nqWords(q.text).map((x,j)=>q.id+":"+j)));save();toast("All blacked out. Tap words to bring them back.");rerender()};
+ACT.boClear=()=>{const w=boWho();V.boUndo=[w,arr(nb("blackout."+w))];nbSet("blackout."+w,[]);save();rerender();toastUndo("Cleared","boUndo")};
+ACT.boUndo=()=>{if(!V.boUndo)return;nbSet("blackout."+V.boUndo[0],V.boUndo[1]);V.boUndo=null;save();$("#toast").hidden=true;rerender()};
+
+/* ---------- Make a 1945 poster ---------- */
+VIEW_GAMES.poster=()=>{
+  if(!PST)return `${gameHead("Make a 1945 poster","")}${empty("Nothing here yet")}`;
+  const lines=arr(PST.lines).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)),o=nb("poster")||{};
+  const line=lines.includes(o.line)?o.line:lines[0],pal=arr(PST.palettes).some(p=>p[0]===o.pal)?o.pal:(PST.palettes[0]||["red"])[0];
+  const fig=arr(PST.figures).includes(o.fig)?o.fig:PST.figures[0],hd=o.head!=null?o.head:(PST.heads[0]||"");
+  return `${gameHead("Make a 1945 poster","In 1945 the streets were covered in election posters: big words, two or three colours, one figure. The play opened that year. Make the poster Priestley might have liked.")}
+  <section class="panel flat pst-make no-print"><div class="pst-ctl">
+   <label class="lab" for="pst-head">Headline</label><input class="inp" id="pst-head" data-in="pstHead" maxlength="40" value="${esc(hd)}" list="pst-heads" autocomplete="off"><datalist id="pst-heads">${arr(PST.heads).map(h=>`<option value="${esc(h)}">`).join("")}</datalist>
+   <p class="lab">The line</p><div class="pst-lines" role="group" aria-label="The line">${lines.map(id=>`<button type="button" class="chip" data-act="pstSet" data-k="line" data-v="${id}" aria-pressed="${id===line}">${esc(QUOTE(id).text.length>48?QUOTE(id).text.slice(0,46)+"…":QUOTE(id).text)}</button>`).join("")}</div>
+   <p class="lab">Colours</p><div class="seg" role="group" aria-label="Colours">${arr(PST.palettes).map(([k,l])=>`<button type="button" data-act="pstSet" data-k="pal" data-v="${k}" aria-pressed="${k===pal}">${esc(l)}</button>`).join("")}</div>
+   <p class="lab">Figure</p><div class="seg" role="group" aria-label="Figure">${arr(PST.figures).map(k=>`<button type="button" data-act="pstSet" data-k="fig" data-v="${k}" aria-pressed="${k===fig}">${esc(whoName(k))}</button>`).join("")}</div></div>
+   ${PST.note?`<p class="note">${rich(PST.note)}</p>`:""}</section>
+  <section class="panel flat pst-out" data-print="poster"><figure class="pst" data-pal="${esc(pal)}"><p class="pst-top">An Inspector Calls · 1945</p><h3 class="pst-h" id="pst-h">${esc(hd)}</h3>
+   <div class="pst-fig">${personArt(fig,"pst-mount")}</div><blockquote class="pst-q">“${esc(QUOTE(line).text)}”</blockquote><figcaption class="pst-by">${esc(whoName(QUOTE(line).who))}, ${esc(actLabel(QUOTE(line).act))}</figcaption></figure>
+   <div class="row no-print"><button type="button" class="btn" data-act="printPage" data-what="poster">Print the poster</button>${lensBtn(line)}</div></section>
+  <section class="panel flat no-print"><p class="lh">${rich(PST.why)}</p>${ta("notes.poster.why","Two sentences.",3,"Why this line")}</section>`};
+IN.pstHead=t=>{nbSet("poster.head",t.value);saveSoon();const h=$("#pst-h");if(h)h.textContent=t.value};
+ACT.pstSet=b=>{nbSet("poster."+b.dataset.k,b.dataset.v);save();rerender()};
+
+/* ---------- the fingerprint hunt ---------- */
+const FP_SVG='<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 4C9 4 4 10 4 18v6M28 24v-6C28 11 23 4 16 4M8 30v-11c0-5 3.6-9 8-9s8 4 8 9v9M12 34V20c0-2.4 1.8-4 4-4s4 1.6 4 4v12M16 36V21"/></svg>';
+const fpFound=()=>FP_L.filter(f=>nb("fp."+f.n)).length;
+function fpPlace(){if(!FP_L.length)return;const r=ROUTE;FP_L.forEach(f=>{if(f.route!==r.v||r.a)return;const el=$("#main "+f.sel);if(!el||el.querySelector(".fp"))return;
+  const got=!!nb("fp."+f.n),b=document.createElement("button");b.type="button";b.className="fp"+(got?" got":"");b.dataset.act="fpFind";b.dataset.n=f.n;
+  b.setAttribute("aria-label",got?"A fingerprint you have already found":"A fingerprint");b.innerHTML=FP_SVG;el.append(" ",b)})}
+try{const m=document.getElementById("main");if(m&&window.MutationObserver)new MutationObserver(()=>{try{fpPlace()}catch(e){}}).observe(m,{childList:true})}catch(e){}
+ACT.fpFind=b=>{const n=+b.dataset.n;if(nb("fp."+n)){toast("Already dusted for prints.");return}nbSet("fp."+n,new Date().toISOString().slice(0,10));save();b.classList.add("got","new");
+  const k=fpFound();if(k===FP_L.length){toastUndo(`All ${k} fingerprints found. Your warrant card is ready.`,"fpGo")}else toast(`Fingerprint ${k} of ${FP_L.length} found.`)};
+ACT.fpGo=()=>{$("#toast").hidden=true;go("games.prints")};
+VIEW_GAMES.prints=()=>{const k=fpFound(),all=k===FP_L.length&&k>0;
+  return `${gameHead("Fingerprint hunt",`${k} of ${FP_L.length} found. Each print is small and faint, on a page of the guide. Tap it to dust it.`)}
+  <section class="panel flat"><ol class="fp-list">${FP_L.map(f=>{const g=nb("fp."+f.n);return `<li class="${g?"got":""}"><span class="fp-ic">${FP_SVG}</span><span>${g?`Found on ${esc(PAGE_TITLES[f.route]||f.route)}`:esc(f.hint)}</span></li>`}).join("")}</ol></section>
+  ${all?`<section class="panel flat" data-print="warrant"><div class="warrant"><p class="wr-top">Brumley Police</p><h3 class="wr-h">Warrant card</h3><div class="wr-body">${personArt("inspector","wr-mount")}<div>
+   <p class="wr-name">${esc(nb("fp.name")||"Your name here")}</p><p>has dusted every room of this guide and found all ${FP_L.length} prints.</p><p class="wr-sig">Inspector Goole</p></div></div></div>
+   <div class="row no-print"><label class="lab" for="fp-name">Name on the card</label><input class="inp" id="fp-name" data-in="fpName" maxlength="40" value="${esc(nb("fp.name")||"")}"><button type="button" class="btn" data-act="printPage" data-what="warrant">Print</button></div></section>`
+   :`<p class="note">Find all ${FP_L.length} for a warrant card with your name on it.</p>`}`};
+IN.fpName=t=>{nbSet("fp.name",t.value);saveSoon();const n=$(".wr-name");if(n)n.textContent=t.value||"Your name here"};
+
+/* ---------- Resources shelf ---------- */
+VIEWS.shelf=()=>`${head("Your notebook","Resources","Videos, podcasts and links your teacher recommends. Each opens in a new tab.")}
+  ${RES_L.length?`<ul class="shelf">${RES_L.map(r=>`<li class="shelf-item" data-kind="${esc(r.kind||"link")}"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>${r.note?`<p class="note">${esc(r.note)}</p>`:""}<span class="chip">${esc(r.kind==="video"?"Video":r.kind==="audio"?"Listen":"Link")}</span></li>`).join("")}</ul>`
+   :`<section class="panel flat">${empty("The shelf is empty for now","Your teacher will add videos and links here.")}</section>`}`;
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
    soon: SOON {intro, plans[{id,title,tag,steps[]}], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
    Every part is optional; the page makes its own Do Now and recall from the quotation bank and the people if they are missing.

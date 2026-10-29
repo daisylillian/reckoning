@@ -221,7 +221,9 @@ const JOURNEYS = {
       await page.keyboard.press("Escape"); await page.waitForTimeout(60);
     }
     await goto(page, "edna");
-    const left = eggs.length - typedAll.length;
+    // the evening secret finds itself after six o'clock on the machine's clock, so it does not count as still to find then
+    const evening = await page.evaluate(ids => ids.filter(id => (localStorage.getItem("rk-u-eggs") || "").includes('"' + id + '"')).length, eggs.filter(e => e.how === "evening").map(e => e.id));
+    const left = eggs.length - typedAll.length - evening;
     ok(await page.$$eval(".secret:not(.found)", s => s.length) === left, left + " secrets are still to find (the other mechanics)");
     const hint = eggs.find(e => e.how !== "type" && e.hint);
     await page.locator("#main details.hint summary").first().click();

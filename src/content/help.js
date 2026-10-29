@@ -27,7 +27,13 @@ const HELP=[
 "The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
 {id:"games",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
+"The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
 "They are short on purpose. Use them for retrieval, not as a substitute for reading the play."]},
+{id:"casefile",title:"Who knows what?, Echoes and Old line, new question",body:[
+"Who knows what? (under The play) takes four moments and shows what each person on stage knows, then asks what the audience know that they do not. That gap is dramatic irony.",
+"Echoes (under Quotations) puts two lines side by side that answer each other across the play. A pair of echoes makes a strong paragraph because it covers the whole play.",
+"Old line, new question (under Quotations) asks an unexpected question about a line you know. Tap the words that answer it, then compare with one reading.",
+"In the Essay planner, Read my argument shows only your stance and the first sentence of each box, so you can check the argument holds together without the evidence."]},
 {id:"test",title:"I have a test soon",body:[
 "A route for when time is short: choose ten minutes, thirty minutes, the night before, or the morning of. Each gives you a short plan, a Do now bank to answer without notes, and a few lines to say out loud."]},
 {id:"edna",title:"Edna’s list",body:[
