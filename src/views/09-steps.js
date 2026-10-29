@@ -257,7 +257,7 @@ function sbTeachers(){const on=sbTeachOn();
   <section class="sbsec" aria-labelledby="sb-t2"><h3 class="ph3" id="sb-t2">Each step</h3><div class="matrix-wrap"><table class="sbtable"><thead><tr><th scope="col">Step</th><th scope="col">Pupils can</th><th scope="col">Teaching note</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody>${SBST.map(s=>`<tr><th scope="row">${s.n}. ${esc(s.t)}</th><td>${esc(s.goal)}</td><td>${esc((SBT.steps||{})[s.id]||"")}</td><td>${goBtn("steps."+s.id,"Open","sm")}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="sbsec" aria-labelledby="sb-t3"><h3 class="ph3" id="sb-t3">Diagnose</h3><p class="note">A symptom, a quick check in class, and where to send the pupil.</p><div class="matrix-wrap"><table class="sbtable"><thead><tr><th scope="col">You notice</th><th scope="col">Quick check</th><th scope="col">Go to</th></tr></thead><tbody>${arr(SBT.diag).map(d=>`<tr><th scope="row">${esc(d[0])}</th><td>${esc(d[1])}</td><td>${goBtn("steps."+d[3],d[2],"sm")}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="sbsec" aria-labelledby="sb-t4"><h3 class="ph3" id="sb-t4">Six short sessions</h3><p class="note">About 25 minutes each, or the second half of a lesson.</p><ol class="sbsess">${arr(SBT.sessions).map(s=>`<li><span class="n">${esc(s[0])}</span><b>${esc(s[1])}</b> <span>${esc(s[2])}</span></li>`).join("")}</ol></section>
-  <p class="note">${esc(SBT.more||"")} ${goBtn("teachers","Open the Teachers page","sm")} ${goBtn("steps","Back to the start","sm")}</p>`}
+  <p class="note">${esc(SBT.more||"")} ${goBtn("classroom","Classroom boards","sm")} ${goBtn("steps","Back to the start","sm")}</p>`}
 
 /* ---------- the view ---------- */
 VIEWS.steps=(a,b)=>{

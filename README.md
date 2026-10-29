@@ -22,3 +22,5 @@ npm run check          # build, then views, journeys and saved work
 | 1 | 23 Oct 2026 | 1792756531-8593 | First pass: engine, content and the 1912/1945 look (PR #1). Made live by Daisy's choice of the first test link. |
 | 2 | 28 Oct 2026 | 1793189503-93ef | Overhaul: sisters' title page and badge, five-lens Look closer, Step by step as the calmer route, investigation look, new games and secrets (PR #1). |
 | 3 | 29 Oct 2026 | 1793278164-0b3b | Case-file set: Who knows what?, Echoes, Old line new question, grouped games hub with Ransom note, Case board, Blackout and the 1945 poster, plan check, fingerprint hunt, Resources shelf, printable pages (PR #2). |
+| 4 | 29 Oct 2026 | 1793283707-48aa | Visual identity set: theatre programme title page and new type (PR #5). |
+| 5 | 29 Oct 2026 | 1793304440-7710 | Illustrated overhaul: Daisy's pictures as vector screen-prints, the open-book title page, family tool bar, silhouettes first on person pages, pinboard cameos, flat buttons, stamped page emblems and ticket kickers, black-out fixes, alignment (PR #6). |

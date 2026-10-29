@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Next up
-1. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
-2. Daisy merges PR 3 and then PR 4 (versions 3 and 4 are live).
+1. Second set, its own PR on main: bring over the games and revision features from Hereafter and Commonplace, with the same engine rules and no copied look (house rule 8).
+2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
 
 ## Phase 0: first pass (this set of work)
 - [x] Engine copied from Commonplace and generalised from poems to one play: routing, Settings, Show levels, Recall, Present, search, Look closer (`QUOTES[].ex`), Keep with undo, My work (`rk-` keys), folding sections, Next step, Test soon, planner, Your trail, games, classroom boards, How to use
@@ -16,7 +16,7 @@
 - [x] Publish to the test link, then live after Daisy says yes
 
 ## The look (brief for `src/styles/` and `src/art/`)
-- Two lightings replace light and dark: **Pink and intimate** (port, champagne, blush pink, Art Nouveau sage, gaslight gold) and **Brighter and harder** (stark paper white, ink near-black, one Labour-poster red). Tokens on `:root`; `prefers-color-scheme: dark` maps to a **Black-out** (1945 night) variant or to Brighter and harder; `data-theme` overrides. The first doorbell ring switches lighting with a brief flicker (engine hook: `data-flicker`). The page cools as acts progress (`data-act`).
+- Two lightings replace light and dark: **Pink and intimate** (port, champagne, blush pink, Art Nouveau sage, gaslight gold) and **Brighter and harder** (stark paper white, ink near-black, one Labour-poster red). Tokens on `:root`; `prefers-color-scheme: dark` maps to a **Black-out** (1945 night) variant or to Brighter and harder; `data-theme` overrides. The first doorbell ring switches lighting (a slow cross-fade; nothing flashes, see docs/ART.md). The page cools as acts progress (`data-act`).
 - Characters as cut-paper Edwardian silhouettes (black on cream oval mounts, each with its prop; Eva only as an empty mount with a question mark; Edna with a tray) in `ART.person`.
 - Masthead as a proscenium with a curtain that rises once (`data-curtain`).
 - A red thread through the chain of events, stitched between silhouettes.
@@ -50,9 +50,24 @@ Daisy (28 Oct): the ideas behind the SVGs are right, but they are not as stylise
 - Redraw the SVG illustrations in one stylised language drawn from the references: cut-paper Edwardian silhouettes and cameo mounts (Daisy’s further references), flat mid-century colour as in the New Yorker covers, Art Nouveau line and tile borders, and 1945 poster lettering. Keep the drawing-room banner and its lighting.
 - Review the typography against Hereafter and Commonplace: fewer faces, each with one job (a display face for titles, a reading face, a typewriter face for case notes, perhaps a hand); check weights, sizes and spacing at phone width.
 - The front book becomes a script: an acting edition or prompt copy with a printed title page, cast list, stage directions in italics, pencilled cues and margin notes (Hereafter’s is a folio, Commonplace’s a notebook).
-- [x] Built: the title page as a 1945 theatre programme (poster cover per lighting, running order, Your seat, cast list, ticket); Daisy's pictures as plates on every act, era, person, idea and context card, and an engraving beside every page title; the banner per lighting with a 1912 candlestick phone; silhouettes traced from Daisy's; Playfair Display, Anton, Literata, Courier Prime and Kalam; grouped tabs with group names.
+- [x] Built: the title page as a 1945 theatre programme (poster cover per lighting, running order, Your seat, cast list, ticket); Daisy's pictures as plates on every act, era, person, idea and context card, and an engraving beside every page title; the banner per lighting with a 1912 candlestick phone; silhouettes traced from Daisy's; Playfair Display, Anton, Literata, Courier Prime and Kalam (replaced in Phase 4); grouped tabs with group names.
 - Still open: evolving portraits through the acts; more motion that teaches (the thread drawing itself).
 - Brainstorm, then build: section openers as theatre bills or posters, a consistent icon set (lens, pin, bell, fingerprint, ring, photograph), paper and print textures, the red thread as a recurring graphic, and calm motion that teaches (the curtain, the thread drawing itself, lights changing act by act). Nothing flashes.
+
+## Phase 4: visual overhaul (live as version 5, 29 Oct 2026, PR #6)
+Daisy's pictures and the references were the inspiration, not the artwork: the pictures are now drawn in code.
+- [x] Screen-prints (29 Oct 2026): the drawn people and objects read as blocky, so the plates, covers, eras, motifs and emblems are now Daisy's own pictures traced into flat vector prints in the site's inks (`tools/trace-art.py`), the engravings as two-ink line prints. The title page is the family's open book, the bottom dock is gone, and the tool bar matches Hereafter and Commonplace.
+- [x] No raster pictures. `src/img/` and `const PICS` are gone. Every picture is a two-ink lithograph drawn in `src/art/30-prints.js`: flat cut shapes, faceless Edwardian silhouettes, gaslight glow, halftone dots, and the red thread as the one accent. Its inks come from each lighting's `--lp-*` tokens (`src/styles/66-plates.css`), so one drawing serves every lighting.
+- [x] Eva is never drawn: a dashed outline, a photograph seen from the back, or an empty chair.
+- [x] Type: Bodoni Moda for heads, the wordmark and italic notes; Literata for reading; Jost for controls, labels and numerals; Atkinson Hyperlegible for Clear reading. Playfair, Anton, Courier and Kalam are dropped.
+- [x] Masthead band, plain school crest, menu with emblems, slim tools strip, a fixed phone dock (The play, People, Quotations, Practise, Menu, at 640px and below), and a footer that is only a drawn band, the crest and the school name.
+- [x] Panels simplified; game tickets each carry an emblem and their groups start open; Edna's list is a ruled, numbered notepad.
+- [x] Secrets: a found secret shows a small card in the bottom left (`#eggcard`) with a ripple on the thing tapped, not a pop-up. The Konami code is a secret. 52 secrets in all.
+- [x] Drawing-room banner in code, with tap targets for the cord, Edna's door, the lamp, the fire, the clock, the portrait, the ship and the pendulum. The moon on the title page is one more.
+- [x] "Reckoning" only as the site title; "An Inspector Calls" everywhere else.
+- [x] The standalone Teachers page is removed. The Classroom page and the teacher notes in Step by step stay.
+- [ ] A new test link is published, and Daisy says yes before it goes live.
+- [ ] Daisy looks at the drawings on phones and in each lighting, and says what to change.
 
 ## Later
 - Self-assessment ticks (`U.self`), plans (`U.plan`) and a Resources shelf, if wanted.

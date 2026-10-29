@@ -13,5 +13,6 @@ const EDNA=[
 {id:"tap",riddle:"Tap the port.",how:"tap:prop.birling",reveal:"Tapped."},
 {id:"visit",riddle:"Go to the context page.",how:"visit:context",reveal:"Visited."},
 {id:"look",riddle:"Look closer at q01.",how:"look:q01",qid:"q01",reveal:"Looked."},
+{id:"konami",riddle:"Up, up, down, down.",how:"konami",arg:"",hint:"The keyboard.",reveal:"They bowed."},
 {id:"phone",riddle:"Listen.",how:"phone-last",arg:"",hint:"The telephone.",reveal:"The telephone rang."}
 ];

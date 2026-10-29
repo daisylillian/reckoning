@@ -64,16 +64,15 @@
  --lift:0 12px 24px -16px rgba(80,25,35,.55),0 2px 4px -2px rgba(80,25,35,.18);
  --tilt:1;--orn:1;--radius:3px;--round:4px;
  --chill:0%;--pf:.85;
- /* type, one job each: Playfair Display for titles and heads (a heavy Didone, like a 1912 bill), Anton for the
-    condensed poster numerals and the odd 1945 label, Literata for reading and controls, Courier Prime for typed
-    case notes, Kalam for pencil in the margins */
- --f-poster:"Playfair Display","Bodoni 72","Didot",Georgia,serif;--w-poster:850;
- --f-head:"Playfair Display","Bodoni 72","Didot",Georgia,serif;
- --f-bill:"Anton","Impact","Arial Narrow",sans-serif;
- --f-ui:"Literata",Georgia,"Times New Roman",serif;
+ /* type, one job each: Bodoni Moda for titles, heads and the pencil notes in its italic (a Didone, like a 1912 bill),
+    Literata for reading, Jost for controls, labels, numerals and typed notes (the clean sans of a 1945 programme) */
+ --f-poster:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;--w-poster:600;
+ --f-head:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;
+ --f-bill:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+ --f-ui:"Jost","Futura","Century Gothic",system-ui,sans-serif;
  --f-body:"Literata",Georgia,"Times New Roman",serif;
- --f-type:"Courier Prime","Courier New",Courier,monospace;
- --f-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
+ --f-type:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+ --f-hand:"Bodoni Moda","Bodoni 72",Georgia,serif;
  --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));

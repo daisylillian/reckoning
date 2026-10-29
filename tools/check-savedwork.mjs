@@ -20,6 +20,8 @@ const J = JSON.stringify;
 const ALL_ERRORS = [];
 async function fresh(opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  // the evening and morning secrets depend on the clock; pin the hour to midday so a run after 18:00 finds no secret of its own
+  await ctx.addInitScript(() => { Date.prototype.getHours = function () { return 12; }; });
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage(); const errors = [];
   page.on("pageerror", e => errors.push(e.message));

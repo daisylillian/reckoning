@@ -52,8 +52,7 @@ const NEXT_DEFAULT={
  steps:[["See worked examples","Watch an essay get built, then try it yourself.",go_("write.worked")],["Visit the Exam room","What the marks are for.",go_("exam")]],
  games:[["Review today","Questions due, then something new.",go_("games.review")],["Write something","Use what you know in a sentence.",go_("write")]],
  book:[["Review today","Questions due now, then new ones.",go_("games.review")],["Plan an essay","Build a thesis, then plan your paragraphs.",go_("write.thesis")]],
- classroom:[["Teacher notes","Lesson ideas and adaptations.",go_("teachers")],["Past questions","Pick a question for the board.",go_("pastq")]],
- teachers:[["Classroom boards","Big, plain boards for the front of the room.",go_("classroom")],["How to use","Every tool, in a few lines.",go_("help")]],
+ classroom:[["Teaching with Step by step","Notes for each step and a plan for six sessions.",go_("steps.teachers")],["Past questions","Pick a question for the board.",go_("pastq")]],
  help:[["Start with the play","Three acts and the chain of events.",go_("play")],["Settings","Quick set-ups, Recall, text size and more.",`data-act="toggleDisp"`]],
  edna:[["Back to the play","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
@@ -130,3 +129,11 @@ function clockStrike(){R.dataset.clock="strike";setTimeout(()=>{delete R.dataset
 
 /* ---------- the school crest turns Fisher More purple when pressed, and the school name with it (html .col-crest.lit; a secret on Edna’s list) ---------- */
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".col-crest, .crest");if(c&&c.classList.contains("col-crest"))c.classList.add("lit")});
+
+/* ---------- on a touch screen there is no hover, so each cameo plays its little movement once as it comes into view (.mount.play; off under Calmer motion by the motion rules) ---------- */
+let CAMEO_IO=null;
+function cameoPlay(){
+ if(!window.IntersectionObserver||!matchMedia("(hover:none)").matches)return;
+ if(!CAMEO_IO)CAMEO_IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const m=e.target;CAMEO_IO.unobserve(m);setTimeout(()=>m.classList.add("play"),300)}}),{threshold:.6});
+ document.querySelectorAll("#main .mount:not(.play)").forEach(m=>CAMEO_IO.observe(m));
+}

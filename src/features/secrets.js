@@ -18,10 +18,11 @@
      perfect-who     get every line right in Who said it?
      direct-all      make every choice in Direct it
      quiz-ins        in Which character are you?, lean towards the Inspector
+     konami          the Konami code on the keyboard (up up down down left right left right B A): the company take a bow
    Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
    Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
 const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
-const EGG_IDS={"ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+const EGG_IDS={"konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);
@@ -62,6 +63,7 @@ function eggHowText(e){const n=e.need;
    case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
    case "morning":return "in Settings, switch Morning on, then off again";
    case "evening":return "open the page after six in the evening";
+   case "konami":return "press up, up, down, down, left, right, left, right, B, A";
    case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
    case "perfect-who":return "get all eight right in Who said it?";
    case "direct-all":return "make all six choices in Direct it";
@@ -76,15 +78,21 @@ const eggHas=mech=>EGGS.some(e=>e.mech===mech);
 const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
+/* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Edna's calling card slides
+   in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
+   itself; nothing flashes. The full riddle and reveal stay on Edna's list. */
+let EGGT=null;
+function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
-  const d=$("#edlg");const q=e.qid&&QUOTE(e.qid);
-  if(quiet||$("#dlg").open||$("#dlg-sw").open){const t=$("#toast");t.innerHTML=`You found one of Edna’s secrets. <button type="button" class="t-undo" data-act="eggShow" data-id="${esc(e.id)}">Show me</button>`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},6000);return}
-  d.innerHTML=`<div class="dlg-top"><div><p class="mono">Edna’s list · ${U.eggs.length} of ${EGGS.length}</p><h2 class="h2s" id="egg-title" tabindex="-1">You found one</h2></div><button type="button" class="x" data-act="closeE">Close</button></div>
-   <p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${lensBtn(q.id)}</div>`:""}
-   <div class="row"><button type="button" class="btn" data-go="edna">Open Edna’s list</button></div>`;
-  openDlg(d);const h=$("#egg-title");if(h)h.focus({preventScroll:true})}
-ACT.closeE=()=>$("#edlg").close();
-ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e&&!$("#dlg").open&&!$("#dlg-sw").open)eggReveal(e)};
+  const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Edna’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
+   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
+  clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
+  c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
+ACT.closeE=()=>{const c=$("#eggcard");if(c){c.classList.remove("in");c.hidden=true}clearTimeout(EGGT)};
+ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e)eggReveal(e)};
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();
@@ -96,9 +104,13 @@ function eggType(v,fromSearch){const n=eggNorm(v);if(!n)return false;
   if(!hit)return false;
   if(eggFound(hit.id)){toast("You have found that one already");return true}
   eggFind(hit);return true}
-function eggTap(target){
+function eggTap(target,el){
   if(/^prop\./.test(target))propSeen(target.slice(5));
-  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/dim|flicker/i.test(e.how||""))dim();eggFind(e)})}
+  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/dim|flicker/i.test(e.how||""))dim();eggPop(el);eggFind(e)})}
+/* the Konami code: up, up, down, down, left, right, left, right, B, A */
+const KONAMI=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let KN=0;
+document.addEventListener("keydown",e=>{const k=String(e.key||"").toLowerCase();KN=k===KONAMI[KN]?KN+1:(k===KONAMI[0]?1:0);
+  if(KN===KONAMI.length){KN=0;R.dataset.konami="";setTimeout(()=>delete R.dataset.konami,4200);EGGS.filter(x=>x.mech==="konami"&&!eggFound(x.id)).forEach(x=>eggFind(x))}});
 function eggVisit(r){
   EGGS.filter(e=>e.mech==="visit"&&!eggFound(e.id)&&(e.target===r.key||e.target===r.v+(r.a?"."+r.a:""))).forEach(e=>eggFind(e,true));
   eggCorner()}
