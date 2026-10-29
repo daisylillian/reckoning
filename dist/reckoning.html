@@ -522,6 +522,24 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
+/* the dock: on a phone, the five places pupils go most, always at the foot of the screen (Menu opens as a full sheet) */
+.dock{display:none}
+@media (max-width:640px){
+ :root{--dock-h:calc(60px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--dock-h)}
+ .dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);height:var(--dock-h);padding:0 4px env(safe-area-inset-bottom);background:color-mix(in oklab,var(--card),transparent 6%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--rule),0 -10px 24px -18px rgba(30,10,16,.5)}
+ .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);font-family:var(--f-ui);font-size:.7rem;font-weight:500;padding:6px 2px;min-height:56px;position:relative}
+ .dock i{display:block;width:26px;height:26px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .dock i svg{width:26px;height:26px}
+ .dock .dk-menu{background:linear-gradient(currentColor 0 0) 50% 30%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 50%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 70%/18px 2px no-repeat}
+ .dock button[aria-current="true"]{color:var(--port)}
+ .dock button[aria-current="true"] i{transform:translateY(-2px) scale(1.08)}
+ .dock button[aria-current="true"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--red)}
+ .dock button[aria-expanded="true"]{color:var(--port)}
+ .menu{position:fixed;top:0;bottom:var(--dock-h);max-height:none;z-index:85;border-top:0}
+ .toast{bottom:calc(var(--dock-h) + 12px)!important}
+}
+html[data-printing] .dock{display:none}
 
 /* PAGES: poster heads, programme pages (the folding sections), cards, the title page (now a programme: 32-programme.css), the colophon.
    The family shape (Commonplace, Hereafter): a small italic kicker, a big title with a red first letter, a lede; folding
@@ -919,6 +937,12 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 /* a secret found: a note from Edna */
 dialog#edlg{background:var(--index);border-top:4px solid var(--red);padding-top:22px}
 dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
+/* the speaker's cameo at the head of Look closer: it turns to face you as the case file opens */
+.dlg-top{align-items:center}
+.ex-cameo{flex:none;width:46px;margin-right:12px;perspective:300px}
+.ex-cameo .mount{display:block;width:46px;animation:rk-face .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rk-face{from{transform:rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
+.dlg-top>div{flex:1;min-width:0}
 
 /* THE CAST on oval mounts in a silhouette album; THE LOOM; THE CHAIN as a red thread; THE ACTS as ticket stubs with their covers */
 .mount{display:block;width:104px;color:var(--cut);filter:drop-shadow(0 4px 5px var(--shadow));transform-origin:50% 2%}
@@ -2051,6 +2075,13 @@ figure.plate:hover{transform:translateY(-2px)}
 <nav class="subnav" id="subnav" aria-label="Views in this section" hidden></nav>
 <nav class="crumbs" id="crumbs" aria-label="You are here" hidden></nav>
 <main id="main" tabindex="-1"></main>
+<nav class="dock" id="dock" aria-label="Quick links">
+  <button type="button" data-go="play" data-tab="play"><i data-emb="play"></i><span>The play</span></button>
+  <button type="button" data-go="people" data-tab="people"><i data-emb="people"></i><span>People</span></button>
+  <button type="button" data-go="quotes" data-tab="quotes"><i data-emb="quotes"></i><span>Quotations</span></button>
+  <button type="button" data-go="games" data-tab="games"><i data-emb="games"></i><span>Practise</span></button>
+  <button type="button" data-act="menu" aria-expanded="false" aria-controls="menu"><i class="dk-menu"></i><span>Menu</span></button>
+</nav>
 <footer class="colophon" id="colophon">
   <div class="col-band" aria-hidden="true"></div>
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" data-egg="crest" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
@@ -2722,6 +2753,7 @@ const ART={
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
   const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
+  document.querySelectorAll(".dock [data-emb]").forEach(i=>{i.innerHTML=ART.emblem[i.dataset.emb]||""});
   const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
   /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
   document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}
@@ -6869,7 +6901,7 @@ const MENU_EMB=["learn","practise","examroom","notebook"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
 const menuHTML=()=>TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${artOf("emblem",MENU_EMB[i])}${GROUP_NAMES[i]}</p>${g.map(mItem).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">${artOf("emblem","help")}About the book</p>${ABOUT_LINKS.map(mItem).join("")}</div>`;
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":""}}
-function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$("#menu-btn").setAttribute("aria-expanded","false")}}
+function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$$('[data-act="menu"]').forEach(x=>x.setAttribute("aria-expanded","false"))}}
 const tgBtn=(act,k,label,on,title)=>`<button type="button" class="tog" data-act="${act}"${k?` data-k="${k}"`:""} aria-pressed="${!!on}" title="${esc(title||"")}">${label}</button>`;
 function dispPanel(){
   return `<div class="disp-panel" id="disp-panel" role="group" aria-label="Settings">
@@ -6990,7 +7022,7 @@ document.addEventListener("input",e=>{const t=e.target;if(t.dataset.store){setPa
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CH[t.dataset.ch])CH[t.dataset.ch](t,e)});
 
 ACT.setShow=b=>{S.show=+b.dataset.v;S.chosen=true;V.exLvl=null;applySettings();rerender();if($("#dlg").open)exRedraw()};
-ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){const f=m.querySelector("button");f&&f.focus()}};
+ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;$$('[data-act="menu"]').forEach(x=>x.setAttribute("aria-expanded",String(open)));if(open){const f=m.querySelector("button");f&&f.focus()}};
 ACT.preset=b=>{const k=b.dataset.k;
   if(k==="first")Object.assign(S,{show:1,recall:false});
   else if(k==="revise")Object.assign(S,{show:2,recall:true});
@@ -7231,7 +7263,7 @@ function exHTML(id){
   const st=e.st?`<p class="xb-q"><span class="mono">Argue it</span> ${rich(e.st)}</p>`:"";
   const zoomLine={word:e.w&&e.w.word?`Take one word: <b>${esc(e.w.word)}</b>. What does it mean, suggest and do here?`:"Pick one word. What does it mean, suggest and do here?",passage:"Take the whole line. What is it doing, and how?",whole:"Step back to the whole play. Where else does this idea, image or choice appear?"}[z];
   const nums=EX_LVLS.map(([v,l])=>[v,l]);
-  return `<div class="dlg-top"><div><p class="mono">Look closer · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p><h2 class="h2s" id="ex-title" tabindex="-1">${esc(whoName(q.who))}</h2></div><button type="button" class="x" data-act="closeDlg">Close</button></div>
+  return `<div class="dlg-top">${PERSON(q.who)?`<span class="ex-cameo" aria-hidden="true">${personArt(q.who,"ex-m")}</span>`:""}<div><p class="mono">Look closer · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p><h2 class="h2s" id="ex-title" tabindex="-1">${esc(whoName(q.who))}</h2></div><button type="button" class="x" data-act="closeDlg">Close</button></div>
   <div class="ex-lvl"><span class="lab" id="ex-lab">Show</span><span class="seg" role="group" aria-labelledby="ex-lab">${showBtns()}</span><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}">Recall</button></div>
   <div class="ex-help"><span class="lab" id="ex-help-lab">How much help</span><span class="seg xp-lvls" role="group" aria-labelledby="ex-help-lab">${nums.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span>
    <span class="lab" id="ex-zoom-lab">Zoom</span><span class="seg xp-zoom" role="group" aria-labelledby="ex-zoom-lab">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>

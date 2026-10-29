@@ -155,3 +155,21 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
+/* the dock: on a phone, the five places pupils go most, always at the foot of the screen (Menu opens as a full sheet) */
+.dock{display:none}
+@media (max-width:640px){
+ :root{--dock-h:calc(60px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--dock-h)}
+ .dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);height:var(--dock-h);padding:0 4px env(safe-area-inset-bottom);background:color-mix(in oklab,var(--card),transparent 6%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--rule),0 -10px 24px -18px rgba(30,10,16,.5)}
+ .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);font-family:var(--f-ui);font-size:.7rem;font-weight:500;padding:6px 2px;min-height:56px;position:relative}
+ .dock i{display:block;width:26px;height:26px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .dock i svg{width:26px;height:26px}
+ .dock .dk-menu{background:linear-gradient(currentColor 0 0) 50% 30%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 50%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 70%/18px 2px no-repeat}
+ .dock button[aria-current="true"]{color:var(--port)}
+ .dock button[aria-current="true"] i{transform:translateY(-2px) scale(1.08)}
+ .dock button[aria-current="true"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--red)}
+ .dock button[aria-expanded="true"]{color:var(--port)}
+ .menu{position:fixed;top:0;bottom:var(--dock-h);max-height:none;z-index:85;border-top:0}
+ .toast{bottom:calc(var(--dock-h) + 12px)!important}
+}
+html[data-printing] .dock{display:none}

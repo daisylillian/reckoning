@@ -378,6 +378,7 @@
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
   const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
+  document.querySelectorAll(".dock [data-emb]").forEach(i=>{i.innerHTML=ART.emblem[i.dataset.emb]||""});
   const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
   /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
   document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}

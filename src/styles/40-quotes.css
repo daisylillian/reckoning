@@ -134,3 +134,9 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 /* a secret found: a note from Edna */
 dialog#edlg{background:var(--index);border-top:4px solid var(--red);padding-top:22px}
 dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
+/* the speaker's cameo at the head of Look closer: it turns to face you as the case file opens */
+.dlg-top{align-items:center}
+.ex-cameo{flex:none;width:46px;margin-right:12px;perspective:300px}
+.ex-cameo .mount{display:block;width:46px;animation:rk-face .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rk-face{from{transform:rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
+.dlg-top>div{flex:1;min-width:0}
