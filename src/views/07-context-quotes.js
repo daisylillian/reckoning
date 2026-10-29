@@ -6,7 +6,7 @@ const dykText=x=>dykItem(x).text;
 const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}${d.label?` ${badge(d.label)}`:""}</li>`:""};
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
-const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}"><h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
+const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
 VIEWS.context=()=>{
   const eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));const other=CTX.filter(c=>!ERAS.some(([k])=>k===c.era));
   const dyk=DYKS.filter(x=>dykText(x));
