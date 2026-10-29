@@ -22,7 +22,7 @@
 .people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .person-card{padding:0;overflow:visible}
 .pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}
-.pc-main b{font-family:var(--f-poster);font-weight:400;font-size:1.2rem;margin-top:6px}
+.pc-main b{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;margin-top:6px}
 .pc-main .mount{margin-bottom:4px}
 .tag{font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;color:var(--port)}
 .person-card .arc{margin-top:4px}

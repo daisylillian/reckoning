@@ -1,0 +1,55 @@
+/* PLATES AND ENGRAVINGS (src/art/30-pictures.js). Daisy's flat-colour plates are tipped in like the plates of a 1945
+   programme: cream stock, a hairline rule, a little lift. The theatre engravings are single-colour masks, inked in the
+   lighting's ink, so a page title can have its small picture without a box round it. */
+.pic{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.eng{display:block;width:100%;height:100%;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* the plate: cream stock, whatever the lighting (the plates are printed for a light ground) */
+figure.plate{margin:0 0 16px;padding:10px;background:var(--poster-cream);border:1px solid color-mix(in oklab,var(--poster-cream),#000 14%);box-shadow:0 14px 22px -16px rgba(30,10,20,.55);transform:rotate(calc(var(--tilt) * .8deg))}
+figure.plate .pic{border-radius:1px}
+figure.plate.side{float:right;width:min(42%,250px);margin:2px 0 14px 20px}
+figure.plate.side:nth-of-type(even){transform:rotate(calc(var(--tilt) * -1deg))}
+@media (max-width:640px){figure.plate.side{float:none;width:min(78%,280px);margin:4px auto 16px}}
+/* the collage beside a person's cameo: the photographs with the red thread, taped on */
+.person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(250px,100%);margin:0 0 0 auto;padding:6px;background:#fffaf0;transform:rotate(calc(var(--tilt) * 1.4deg))}
+.person-top figure.plate.collage::before{content:"";position:absolute;left:50%;top:-9px;width:78px;height:20px;margin-left:-39px;background:color-mix(in oklab,var(--hl),transparent 20%);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.person-top{position:relative}
+@media (max-width:760px){.person-top figure.plate.collage{order:0;margin:0 auto;width:min(300px,86%)}}
+/* an engraving used as a plate (some context cards) */
+figure.plate:has(.eng-plate){background:none;border:0;box-shadow:none;transform:none;padding:0;color:var(--ink);opacity:.86}
+.eng-plate{aspect-ratio:1;height:auto}
+/* context cards: a small plate in the corner */
+.ctx-card figure.ctx-plate{float:right;width:112px;margin:-2px -4px 8px 14px;padding:5px;transform:rotate(calc(var(--tilt) * 1.6deg))}
+.ctx-card:nth-child(even) figure.ctx-plate{transform:rotate(calc(var(--tilt) * -1.4deg))}
+@media (max-width:640px){.ctx-card figure.ctx-plate{width:88px}}
+
+/* act plates (ART.cover): the same plate treatment */
+figure.cover-art{background:var(--poster-cream);padding:10px;border:1px solid color-mix(in oklab,var(--poster-cream),#000 14%)}
+.act-card .act-cov{width:70px;padding:4px;background:var(--poster-cream);box-shadow:0 6px 12px -6px rgba(30,10,20,.5);transform:rotate(calc(var(--tilt) * 3deg))}
+.act-card .act-cov .pic{display:block}
+/* era plates on Context */
+div.era-art{max-width:300px;padding:10px;background:var(--poster-cream)}
+.era-art .eng{aspect-ratio:3/2;height:auto;color:var(--ink)}
+
+/* the five ideas each carry their plate, as the head of the card; the idea's symbol sits on its corner */
+.idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:12px 14px 16px}
+.idea-card .idea-pl{order:-1;display:block;margin:0 0 8px;padding:6px;background:var(--poster-cream);box-shadow:0 8px 14px -10px rgba(30,10,20,.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.idea-card .idea-pl .pic{aspect-ratio:1;object-fit:contain}
+.idea-card:hover .idea-pl{transform:rotate(calc(var(--tilt) * -1.2deg)) scale(1.03)}
+.idea-card:has(.idea-pl) .idea-sym{left:6px;top:6px;width:40px;height:40px;z-index:2}
+.idea-card:has(.idea-pl) .idea-sym svg{width:24px;height:24px}
+.idea-card:has(.idea-pl) .idea-sym::before{display:none}
+.idea-card:has(.idea-pl) .idea-k{display:none}
+.idea-card:has(.idea-pl) b{font-size:1.15rem}
+
+/* a page title's small engraving, in the lighting's ink */
+.head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:end}
+.head.has-art>:not(.page-art){grid-column:1}
+.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:end;margin:0;width:clamp(84px,13vw,150px);height:clamp(70px,10vw,118px);color:var(--ink);opacity:.82}
+.head.has-art .page-art .eng{background:linear-gradient(170deg,var(--ink),color-mix(in oklab,var(--ink),var(--port) 45%))}
+@media (max-width:640px){.head.has-art .page-art{width:72px;height:60px;opacity:.7}}
+
+/* lightings */
+:root:is([data-theme="hard"],[data-theme="light"]) :is(figure.plate,figure.cover-art,.era-art,.idea-pl,.act-cov){transform:none;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+:root:is([data-theme="hard"],[data-theme="light"]) figure.plate:has(.eng-plate){border:0;box-shadow:none}
+@media print{figure.plate,.page-art{display:none}}

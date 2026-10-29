@@ -8,51 +8,25 @@
  background-image:radial-gradient(ellipse 70% 140% at 30% 0,color-mix(in oklab,var(--band),#fff 8%),transparent 70%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.09) 3px 4px)}
 /* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
 @media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
-/* the stage is a toy theatre in the corner of the band (wider screens); phones keep the band short */
-@media (max-width:899px){.proscenium,.mast::before,.mast::after{display:none!important}}
-@media (min-width:900px){.mast{--stage-w:300px}}
-@media (min-width:1100px){.mast{--stage-w:360px}}
-.mast::before,.mast::after,.proscenium::before,.proscenium::after{content:"";position:absolute;pointer-events:none;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.proscenium{position:absolute;z-index:2;top:10px;right:var(--stage-r);width:var(--stage-w);display:block;height:var(--stage-h);border-radius:48% 48% 0 0/calc(var(--stage-h) * .26) calc(var(--stage-h) * .26) 0 0;overflow:hidden;box-shadow:0 0 0 2px var(--fringe),0 0 0 5px var(--band),0 0 0 6px color-mix(in oklab,var(--fringe),transparent 50%);
- background-image:
-  linear-gradient(90deg,var(--velvet-d),var(--velvet) 1.6%,var(--velvet-l) 2.4%,var(--velvet-d) 4%,transparent 4.1%,transparent 95.9%,var(--velvet-d) 96%,var(--velvet-l) 97.6%,var(--velvet) 98.4%,var(--velvet-d)),
-  radial-gradient(circle at calc(50% - 130 * var(--u)) calc(52 * var(--u)),var(--glow),transparent calc(78 * var(--u))),
-  radial-gradient(circle at calc(50% - 10 * var(--u)) calc(96 * var(--u)),var(--glow),transparent calc(46 * var(--u))),
-  radial-gradient(circle at calc(50% - 435 * var(--u)) calc(150 * var(--u)),var(--glow),transparent calc(60 * var(--u))),
-  linear-gradient(var(--doorlight),var(--doorlight)),
-  linear-gradient(var(--sky-1),var(--sky-2)),
-  linear-gradient(to bottom,transparent calc(103 * var(--u)),var(--wainscot) 0),
-  repeating-linear-gradient(90deg,var(--wall) 0 calc(12 * var(--u)),var(--wall-2) 0 calc(24 * var(--u)));
- background-size:100% 100%,100% 100%,100% 100%,100% 100%,calc(96 * var(--u)) calc(120 * var(--u)),calc(108 * var(--u)) calc(90 * var(--u)),100% 100%,100% 100%;
- background-position:0 0,0 0,0 0,0 0,calc(50% + 408 * var(--u)) calc(46 * var(--u)),calc(50% - 240 * var(--u)) calc(25 * var(--u)),0 0,0 0;
- background-repeat:no-repeat;transition:filter .6s}
-/* the view through the window */
-.proscenium::before{inset:0;z-index:0;background:var(--view);-webkit-mask-image:var(--art-view-day);mask-image:var(--art-view-day)}
-:root[data-theme="black"] .proscenium::before,:root[data-theme="dark"] .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}}
-/* the set, and the man in the doorway once he has called */
-.proscenium::after{inset:0;z-index:1;background:var(--set);-webkit-mask-image:var(--art-set);mask-image:var(--art-set)}
-:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}}
-/* Curtain call: the table is cleared away and the company take their bow along the footlights */
-:root[data-theme="curtain"] .proscenium::after{-webkit-mask-image:var(--art-bow);mask-image:var(--art-bow)}
-:root[data-theme="curtain"] .proscenium{background-image:
-  linear-gradient(90deg,var(--velvet-d),var(--velvet) 3%,var(--velvet-l) 5%,var(--velvet-d) 9%,transparent 9.1%,transparent 90.9%,var(--velvet-d) 91%,var(--velvet-l) 95%,var(--velvet) 97%,var(--velvet-d)),
-  radial-gradient(ellipse 22% 80% at 50% 100%,rgba(255,240,190,.95),transparent 70%),
-  radial-gradient(ellipse 14% 70% at 26% 100%,rgba(255,240,190,.7),transparent 70%),
-  radial-gradient(ellipse 14% 70% at 74% 100%,rgba(255,240,190,.7),transparent 70%),
-  linear-gradient(to bottom,transparent 86%,#3e0610 0),
-  repeating-linear-gradient(90deg,var(--velvet-d) 0 calc(6 * var(--u)),var(--velvet) calc(10 * var(--u)),var(--velvet-l) calc(14 * var(--u)),var(--velvet) calc(18 * var(--u)),var(--velvet-d) calc(24 * var(--u)));
- background-size:auto;background-position:0 0;background-repeat:no-repeat}
-:root[data-theme="curtain"] .proscenium::before{display:none}
-:root[data-theme="curtain"] .mast::before{display:none}
-/* the port in the decanter (drains with --pf, set by data-act) and the telephone on the sideboard */
-.mast::before{top:10px;right:var(--stage-r);width:var(--stage-w);height:var(--stage-h);z-index:3;-webkit-mask-image:var(--art-port);mask-image:var(--art-port);
- background:linear-gradient(to bottom,transparent calc((64.7 - 14.12 * var(--pf)) * 1%),var(--liquor) 0);transition:--pf 2.4s ease}
-.mast::after{top:10px;right:var(--stage-r);width:var(--stage-w);height:var(--stage-h);z-index:3;background:var(--set);-webkit-mask-image:var(--art-phone);mask-image:var(--art-phone)}
-:root[data-theme="curtain"] .mast::after{display:none}
+/* the stage: Daisy's drawing room under its pelmet, a full-width strip above the band (src/art/30-pictures.js puts the
+   three lightings on :root as --pic-banner-*). The three are laid one over another and cross-fade with the lighting;
+   phones see the middle of the room (the lamp, the table, the decanter) at a slimmer height. */
+.mast{--stage-h:clamp(58px,calc(min(100vw,1280px) / 9.66),132px)}
+.proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:1280px;margin:0 auto;overflow:hidden;background:var(--band-2)}
+.scene{position:absolute;inset:0;display:block;background:var(--band-2) center/cover no-repeat;opacity:0;transition:opacity 1.3s ease,filter 1s ease}
+.scene-pink{background-image:var(--pic-banner-pink)}.scene-black{background-image:var(--pic-banner-black)}.scene-hard{background-image:var(--pic-banner-hard)}
+:root:not([data-theme]) .scene-pink,:root[data-theme="pink"] .scene-pink,:root[data-theme="curtain"] .scene-pink{opacity:1}
+:root:is([data-theme="black"],[data-theme="dark"]) .scene-black{opacity:1}
+:root:is([data-theme="hard"],[data-theme="light"]) .scene-hard{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .scene-pink{opacity:0}:root:not([data-theme]) .scene-black{opacity:1}}
+@media (max-width:640px){.scene{background-size:auto 100%;background-position:42% 50%}}
+/* the room gets colder act by act, as the page does */
+.proscenium .scene{filter:saturate(calc(1 - var(--chill) * 1.2)) brightness(calc(1 - var(--chill) * .5))}
+:root[data-theme="curtain"] .scene-pink{filter:sepia(.35) saturate(1.3) brightness(1.08)}
+/* the house lights over the stage: a soft vignette, warmer in Pink and intimate */
+.proscenium::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 -10px 18px -10px rgba(0,0,0,.55);background:radial-gradient(ellipse 60% 120% at 50% 110%,rgba(255,214,150,.10),transparent 70%)}
 /* the curtain: two halves of velvet with a gilt fringe; at rest only the pelmet shows */
-.curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;display:block;transform:translateY(calc(-100% + 15px));
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;display:block;transform:translateY(-101%);
  background:repeating-linear-gradient(90deg,var(--velvet-d) 0,var(--velvet) 7px,var(--velvet-l) 12px,var(--velvet) 17px,var(--velvet-d) 24px)}
 .curtain-l{left:0}.curtain-r{right:0}
 .curtain::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;background:var(--fringe);-webkit-mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x;mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x}
@@ -73,7 +47,7 @@
 .crest:active{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 3px var(--band),0 0 0 4px #8e6cc4,0 0 18px 4px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:40px;background:color-mix(in oklab,var(--band-ink),transparent 70%);margin:0 4px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .wm{display:block;font-family:var(--f-poster);font-weight:400;font-size:1.75rem;line-height:1;color:var(--band-ink);letter-spacing:.01em}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.75rem;line-height:1;color:var(--band-ink);letter-spacing:.01em}
 .brand small{display:block;color:var(--band-muted);font-family:var(--f-body);font-style:italic;font-size:.9rem;margin-top:5px}
 /* the bell push: brass, worn bright where thumbs go */
 .bell{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--cut);color:var(--cut);
@@ -93,6 +67,12 @@
 .ntab kbd{display:none}
 .nt-help{font-style:italic}
 .tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
+/* the tabs in their groups: a small italic bill heading over each, a gilt rule between */
+.tgrp{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px;position:relative}
+.tgrp+.tgrp::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(transparent,color-mix(in oklab,var(--band-acc),transparent 35%),transparent)}
+.tgrp:first-child{padding-left:0}
+.tg-h{font-family:var(--f-body);font-style:italic;font-size:.74rem;line-height:1;color:var(--band-muted);padding:0 4px;margin-bottom:-2px;letter-spacing:.01em}
+.tg-b{display:flex;flex-wrap:wrap}
 /* the Menu (below 1240px): a full-width button in the band naming where you are, as in the sister books */
 .menu-btn{order:5;flex:1 1 100%;justify-content:flex-start;gap:10px!important;background:transparent!important;color:var(--band-ink)!important;border:1.5px solid color-mix(in oklab,var(--band-acc),transparent 35%)!important;border-radius:var(--radius)!important;font-family:var(--f-ui);font-weight:600;min-height:46px;padding:8px 14px}
 .menu-btn::before{content:"";width:18px;height:12px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
@@ -101,15 +81,15 @@
 .mb-now:not(:empty)::before{content:"· ";font-style:normal}
 .menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:3px solid var(--fringe);border-bottom:4px double var(--rule-2);padding:16px var(--gutter) 18px;max-height:min(76vh,640px);overflow:auto;box-shadow:0 22px 40px -12px rgba(0,0,0,.45);display:grid;gap:6px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
 .menu[hidden]{display:none}
-.menu .mg{margin-bottom:8px}.menu .mg-h{font-family:var(--f-poster);font-weight:400;font-size:1.08rem;color:var(--port);margin:0 0 6px;padding-bottom:5px;border-bottom:1px dashed var(--rule-2)}
+.menu .mg{margin-bottom:8px}.menu .mg-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.08rem;color:var(--port);margin:0 0 6px;padding-bottom:5px;border-bottom:1px dashed var(--rule-2)}
 .menu .ntab{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);border-radius:0;background:none;padding:8px 6px;min-height:46px;color:var(--ink);font-family:var(--f-head);font-stretch:92%;font-weight:700;font-size:1rem;opacity:1}
 .menu .ntab:hover{background:var(--hl)}
 .menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink);border-radius:var(--radius);padding-left:12px}
 .menu .ntab[aria-current="true"] small{color:inherit;opacity:.9}
-@media (min-width:900px){.bar-in{align-content:flex-start}.brand{min-height:calc(var(--stage-h) - 2px)}}
+
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
-@media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tabs .tsep{margin:0 4px;width:5px;height:5px}}
+@media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
 
 
 /* the tools strip: the light strip under the band, stuck to the top while you scroll */

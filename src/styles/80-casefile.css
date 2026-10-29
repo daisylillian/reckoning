@@ -5,13 +5,7 @@
 /* page titles take focus after a page change (for screen readers); no box round them */
 #main :is(.h2,.home-title)[tabindex="-1"]:focus,#main :is(.h2,.home-title)[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
 
-/* the stage on phones: the same drawing room, as a slim strip across the top of the band */
-@media (max-width:899px){
- .mast{--stage-h:60px;--stage-w:auto;padding-top:calc(var(--stage-h) + 16px)}
- .proscenium,.mast::before,.mast::after{display:block!important;left:var(--gutter);right:var(--gutter);width:auto}
- .proscenium{border-radius:40% 40% 0 0/calc(var(--stage-h) * .3) calc(var(--stage-h) * .3) 0 0}
-}
-@media print{.mast{padding-top:0}}
+
 
 /* Who knows what? */
 .kn-set{font-style:italic;color:var(--muted)}

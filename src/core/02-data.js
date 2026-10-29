@@ -81,6 +81,8 @@ const lvlChip=d=>`<span class="lvl">${SHOWNAME[d]}</span>`;
 /* ---------- art pieces from the look (ART.cover, ART.era, ART.loom, ART.poster, ART.idea): nothing is drawn when the look has none ---------- */
 const artOf=(k,sub)=>{const A=typeof ART!=="undefined"&&ART[k];const v=sub==null?A:A&&A[sub];return typeof v==="string"?v:""};
 const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" data-cover="${esc(k)}" aria-hidden="true">${s}</figure>`:""};
+/* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
+const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
 /* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
@@ -127,7 +129,9 @@ const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `
 const qcards=(ids,o)=>{ids=arr(ids).filter(i=>QUOTE(i));return ids.length?`<div class="quotes">${ids.map(i=>qcard(i,o)).join("")}</div>`:""};
 
 /* ---------- pages and panels ---------- */
-const head=(kick,title,lede)=>`<header class="head">${kick?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`;
+/* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
+const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
+const head=(kick,title,lede)=>{const pa=pageArt();return `<header class="head${pa?" has-art":""}">${pa}${kick?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
