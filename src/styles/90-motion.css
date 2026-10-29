@@ -123,25 +123,25 @@ html[data-cord] .stage-svg .st-cord{transform:translateY(5px)}
 figure.plate,figure.cover-art,.door-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 figure.plate:hover{transform:translateY(-2px)}
 
-/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .prop) ---------- */
+/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .cprop); hovering the card that holds a cameo does the same ---------- */
 .mount{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mount:hover{transform:rotate(-2deg) translateY(-2px)}
 .mount .cprop{transform-box:fill-box;transform-origin:50% 100%}
 .mount .cut{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease}
-.mount-inspector:is(:hover,:active) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
+:is(.mount-inspector:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-inspector) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
 @keyframes rk-photo{0%,100%{transform:none}35%,65%{transform:rotate(-16deg) translate(-1px,-3px) scale(1.12)}}
-.mount-birling:is(:hover,:active) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
+:is(.mount-birling:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-birling) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
 @keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewX(8deg)}50%{transform:skewX(-6deg)}75%{transform:skewX(3deg)}}
-.mount-sheila:is(:hover,:active) .cprop,.mount-gerald:is(:hover,:active) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
+:is(.mount-sheila:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sheila) .cprop,:is(.mount-gerald:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
 @keyframes rk-glint{0%,100%{filter:none;transform:none}50%{filter:brightness(1.5) drop-shadow(0 0 2px var(--fringe));transform:scale(1.15)}}
-.mount-gerald:is(:hover,:active) .cprop{animation-name:rk-turn}
+:is(.mount-gerald:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation-name:rk-turn}
 @keyframes rk-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}
-.mount-eric:is(:hover,:active) .cprop{animation:rk-tip 2s ease-in-out both}
+:is(.mount-eric:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eric) .cprop{animation:rk-tip 2s ease-in-out both}
 @keyframes rk-tip{0%,100%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
-.mount-sybil:is(:hover,:active) .cut{transform:rotate(-2.5deg)}
-.mount-edna:is(:hover,:active) .cprop{animation:rk-chink 1.2s ease-in-out both}
+:is(.mount-sybil:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sybil) .cut{transform:rotate(-2.5deg)}
+:is(.mount-edna:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-edna) .cprop{animation:rk-chink 1.2s ease-in-out both}
 @keyframes rk-chink{0%,100%{transform:none}25%,75%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(0) rotate(2deg)}}
-.mount-eva:is(:hover,:active) .cut{animation:rk-fill 3.6s ease-in-out both}
+:is(.mount-eva:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eva) .cut{animation:rk-fill 3.6s ease-in-out both}
 @keyframes rk-fill{0%,100%{opacity:1}50%{opacity:.35}}
 /* the cast steps into place, one after another */
 .pg-cast li{animation:rk-step .7s cubic-bezier(.2,.8,.2,1) both}

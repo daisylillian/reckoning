@@ -144,3 +144,9 @@
 html[data-printing="poster"] .pst{box-shadow:none;max-width:none;width:170mm}
 html[data-printing="blackout"] .bo-w.off{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html[data-printing] .pst,html[data-printing] .warrant,html[data-printing] .bo-page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* each ticket carries its emblem, which turns a little when you reach for it */
+.cards.games .game-card:has(.gc-e){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-content:start}
+.cards.games .game-card:has(.gc-e)>:not(.gc-e){grid-column:2}
+.game-card .gc-e{grid-column:1;grid-row:1/span 3;width:48px;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.game-card:is(:hover,:focus-visible):not([disabled]) .gc-e{transform:rotate(-12deg) scale(1.06)}
+.games .game-card[data-game="prints"]:has(.gc-e)::after{display:none}

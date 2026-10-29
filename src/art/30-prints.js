@@ -298,7 +298,7 @@
   examroom:()=>emb(at(32,46,.6,PR.typewriter()),"xg"),
   notebook:()=>emb(at(32,48,.62,PR.notebook())),
   search:()=>emb(at(32,52,.9,PR.lens())),
-  settings:()=>emb(at(32,52,.6,PR.tablelamp())),
+  settings:()=>emb(at(32,54,1,PR.tablelamp())),
   home:()=>emb(at(32,56,.3,PR.house())),
   review:()=>emb(at(32,50,.66,PR.clock()),"xb")
  };
@@ -347,6 +347,14 @@
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
   exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
  ART.page={};for(const k in PG)ART.page[k]=ART.emblem[PG[k]];
+ /* each game's ticket carries its own emblem */
+ const GM={review:()=>EMB.review(),who:()=>emb(at(32,52,.5,PR.masks()),"xr"),gap:()=>emb(at(32,50,.66,PR.nib()),"xg"),tf:()=>emb(at(32,52,.6,PR.scales()),"xb"),
+  pink:()=>emb(at(32,54,1,PR.tablelamp()),"xg"),ransom:()=>emb(at(32,48,.64,PR.letter()),"xg"),board:()=>emb(at(32,54,.78,PR.board()),"xg"),
+  order:()=>EMB.trace(),ledger:()=>emb(at(32,48,1.2,PR.coins()),"xg"),interrogate:()=>emb(at(32,58,.36,inspector({}))+C("gl",32,26,16),"xb"),
+  seat:()=>emb(at(32,54,.8,PR.chair())),prints:()=>emb(at(32,52,.9,PR.lens()),"xb"),blackout:()=>emb(at(32,50,.85,PR.torn())),
+  poster:()=>emb(at(32,52,.6,PR.flag()),"xg"),cards:()=>emb(at(32,52,.86,PR.ticket()),"xb"),direct:()=>emb(at(32,54,.36,PR.proscenium())+at(32,52,.26,PR.curtain()),"xg"),
+  grade:()=>emb(at(32,54,1.1,PR.rosette())),quiz:()=>emb(at(32,52,.86,PR.bell()),"xr")};
+ ART.game={};for(const k in GM)ART.game[k]=GM[k]();
  /* the three doors on the title page: a print band across the top of each */
  const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
  ART.door={

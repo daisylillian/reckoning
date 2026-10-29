@@ -91,12 +91,16 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 /* Edna's list: below stairs, written in pencil */
 .meter{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--f-type)}
 .meter-bar{flex:1;height:12px;background:var(--blush);border-radius:2px;overflow:hidden;border:1px solid var(--rule)}.meter-bar i{display:block;height:100%;background:var(--red)}
-.secrets{list-style:none;padding:0;display:grid;gap:10px}
-.secret{position:relative;border:1.5px dashed var(--rule-2);border-radius:2px;padding:11px 14px;background:var(--index)}
-.secret.found{border-style:solid;border-color:var(--gilt);padding-right:76px}
-.secret.found::after{content:"Found" / "";position:absolute;right:10px;top:10px;font-family:var(--f-type);font-size:.85rem;color:var(--red);border:2px solid var(--red);border-radius:3px;padding:1px 7px;transform:rotate(-8deg);opacity:.85}
-.riddle{font-family:var(--f-hand);font-style:italic;font-size:1.08rem}
-.reveal{border-left:3px solid var(--gilt);padding-left:10px}
+/* Edna's list: a below-stairs notepad, ruled, each entry numbered in her hand */
+.secrets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;counter-reset:edna}
+.secret{position:relative;counter-increment:edna;padding:12px 4px 12px 40px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
+.secret::before{content:counter(edna) ".";position:absolute;left:4px;top:11px;font-family:var(--f-poster);font-style:italic;font-size:1.15rem;color:var(--red)}
+.secret.found{padding-right:70px;grid-column:1/-1}
+.secret.found .riddle{text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--red),transparent 40%);text-decoration-thickness:1.5px}
+.secret.found::after{content:"Found" / "";position:absolute;right:4px;top:12px;font-family:var(--f-ui);font-weight:500;font-size:.78rem;letter-spacing:.04em;color:var(--red);border:1.5px solid var(--red);border-radius:3px;padding:1px 7px;transform:rotate(-8deg);opacity:.85}
+.riddle{font-family:var(--f-poster);font-style:italic;font-size:1.06rem;margin:0 0 4px}
+.reveal{border-left:2px solid var(--red);padding-left:10px;margin:6px 0}
+.secret .hint{margin:0}
 .hint summary{font-family:var(--f-type);cursor:pointer;color:var(--muted);min-height:32px}
 /* my notebook: kept lines on notebook paper, with a pin */
 .kept-card{background-color:var(--index);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--index-rule) calc(1.75em - 1px) 1.75em);background-position:0 12px;line-height:1.75em}

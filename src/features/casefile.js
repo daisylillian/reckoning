@@ -88,7 +88,7 @@ const GAME_GROUPS=[
  ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
-   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
   ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}

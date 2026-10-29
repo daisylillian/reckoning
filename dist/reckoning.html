@@ -937,12 +937,6 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 /* a secret found: a note from Edna */
 dialog#edlg{background:var(--index);border-top:4px solid var(--red);padding-top:22px}
 dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
-/* the speaker's cameo at the head of Look closer: it turns to face you as the case file opens */
-.dlg-top{align-items:center}
-.ex-cameo{flex:none;width:46px;margin-right:12px;perspective:300px}
-.ex-cameo .mount{display:block;width:46px;animation:rk-face .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rk-face{from{transform:rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
-.dlg-top>div{flex:1;min-width:0}
 
 /* THE CAST on oval mounts in a silhouette album; THE LOOM; THE CHAIN as a red thread; THE ACTS as ticket stubs with their covers */
 .mount{display:block;width:104px;color:var(--cut);filter:drop-shadow(0 4px 5px var(--shadow));transform-origin:50% 2%}
@@ -1179,12 +1173,16 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 /* Edna's list: below stairs, written in pencil */
 .meter{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--f-type)}
 .meter-bar{flex:1;height:12px;background:var(--blush);border-radius:2px;overflow:hidden;border:1px solid var(--rule)}.meter-bar i{display:block;height:100%;background:var(--red)}
-.secrets{list-style:none;padding:0;display:grid;gap:10px}
-.secret{position:relative;border:1.5px dashed var(--rule-2);border-radius:2px;padding:11px 14px;background:var(--index)}
-.secret.found{border-style:solid;border-color:var(--gilt);padding-right:76px}
-.secret.found::after{content:"Found" / "";position:absolute;right:10px;top:10px;font-family:var(--f-type);font-size:.85rem;color:var(--red);border:2px solid var(--red);border-radius:3px;padding:1px 7px;transform:rotate(-8deg);opacity:.85}
-.riddle{font-family:var(--f-hand);font-style:italic;font-size:1.08rem}
-.reveal{border-left:3px solid var(--gilt);padding-left:10px}
+/* Edna's list: a below-stairs notepad, ruled, each entry numbered in her hand */
+.secrets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;counter-reset:edna}
+.secret{position:relative;counter-increment:edna;padding:12px 4px 12px 40px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
+.secret::before{content:counter(edna) ".";position:absolute;left:4px;top:11px;font-family:var(--f-poster);font-style:italic;font-size:1.15rem;color:var(--red)}
+.secret.found{padding-right:70px;grid-column:1/-1}
+.secret.found .riddle{text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--red),transparent 40%);text-decoration-thickness:1.5px}
+.secret.found::after{content:"Found" / "";position:absolute;right:4px;top:12px;font-family:var(--f-ui);font-weight:500;font-size:.78rem;letter-spacing:.04em;color:var(--red);border:1.5px solid var(--red);border-radius:3px;padding:1px 7px;transform:rotate(-8deg);opacity:.85}
+.riddle{font-family:var(--f-poster);font-style:italic;font-size:1.06rem;margin:0 0 4px}
+.reveal{border-left:2px solid var(--red);padding-left:10px;margin:6px 0}
+.secret .hint{margin:0}
 .hint summary{font-family:var(--f-type);cursor:pointer;color:var(--muted);min-height:32px}
 /* my notebook: kept lines on notebook paper, with a pin */
 .kept-card{background-color:var(--index);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--index-rule) calc(1.75em - 1px) 1.75em);background-position:0 12px;line-height:1.75em}
@@ -1869,6 +1867,12 @@ details.fold>summary{padding:8px 12px}
 html[data-printing="poster"] .pst{box-shadow:none;max-width:none;width:170mm}
 html[data-printing="blackout"] .bo-w.off{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html[data-printing] .pst,html[data-printing] .warrant,html[data-printing] .bo-page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* each ticket carries its emblem, which turns a little when you reach for it */
+.cards.games .game-card:has(.gc-e){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-content:start}
+.cards.games .game-card:has(.gc-e)>:not(.gc-e){grid-column:2}
+.game-card .gc-e{grid-column:1;grid-row:1/span 3;width:48px;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.game-card:is(:hover,:focus-visible):not([disabled]) .gc-e{transform:rotate(-12deg) scale(1.06)}
+.games .game-card[data-game="prints"]:has(.gc-e)::after{display:none}
 
 /* PRINT. The organiser prints as two A4 sheets, postcards as A6 cards, and any other page as plain, readable paper.
    The engine (00-engine.css) decides what is printed under html[data-printing]; this file decides how it looks on paper. */
@@ -2029,25 +2033,25 @@ html[data-cord] .stage-svg .st-cord{transform:translateY(5px)}
 figure.plate,figure.cover-art,.door-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 figure.plate:hover{transform:translateY(-2px)}
 
-/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .prop) ---------- */
+/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .cprop); hovering the card that holds a cameo does the same ---------- */
 .mount{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mount:hover{transform:rotate(-2deg) translateY(-2px)}
 .mount .cprop{transform-box:fill-box;transform-origin:50% 100%}
 .mount .cut{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease}
-.mount-inspector:is(:hover,:active) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
+:is(.mount-inspector:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-inspector) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
 @keyframes rk-photo{0%,100%{transform:none}35%,65%{transform:rotate(-16deg) translate(-1px,-3px) scale(1.12)}}
-.mount-birling:is(:hover,:active) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
+:is(.mount-birling:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-birling) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
 @keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewX(8deg)}50%{transform:skewX(-6deg)}75%{transform:skewX(3deg)}}
-.mount-sheila:is(:hover,:active) .cprop,.mount-gerald:is(:hover,:active) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
+:is(.mount-sheila:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sheila) .cprop,:is(.mount-gerald:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
 @keyframes rk-glint{0%,100%{filter:none;transform:none}50%{filter:brightness(1.5) drop-shadow(0 0 2px var(--fringe));transform:scale(1.15)}}
-.mount-gerald:is(:hover,:active) .cprop{animation-name:rk-turn}
+:is(.mount-gerald:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation-name:rk-turn}
 @keyframes rk-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}
-.mount-eric:is(:hover,:active) .cprop{animation:rk-tip 2s ease-in-out both}
+:is(.mount-eric:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eric) .cprop{animation:rk-tip 2s ease-in-out both}
 @keyframes rk-tip{0%,100%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
-.mount-sybil:is(:hover,:active) .cut{transform:rotate(-2.5deg)}
-.mount-edna:is(:hover,:active) .cprop{animation:rk-chink 1.2s ease-in-out both}
+:is(.mount-sybil:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sybil) .cut{transform:rotate(-2.5deg)}
+:is(.mount-edna:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-edna) .cprop{animation:rk-chink 1.2s ease-in-out both}
 @keyframes rk-chink{0%,100%{transform:none}25%,75%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(0) rotate(2deg)}}
-.mount-eva:is(:hover,:active) .cut{animation:rk-fill 3.6s ease-in-out both}
+:is(.mount-eva:is(:hover,:active),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eva) .cut{animation:rk-fill 3.6s ease-in-out both}
 @keyframes rk-fill{0%,100%{opacity:1}50%{opacity:.35}}
 /* the cast steps into place, one after another */
 .pg-cast li{animation:rk-step .7s cubic-bezier(.2,.8,.2,1) both}
@@ -2673,7 +2677,7 @@ const ART={
   examroom:()=>emb(at(32,46,.6,PR.typewriter()),"xg"),
   notebook:()=>emb(at(32,48,.62,PR.notebook())),
   search:()=>emb(at(32,52,.9,PR.lens())),
-  settings:()=>emb(at(32,52,.6,PR.tablelamp())),
+  settings:()=>emb(at(32,54,1,PR.tablelamp())),
   home:()=>emb(at(32,56,.3,PR.house())),
   review:()=>emb(at(32,50,.66,PR.clock()),"xb")
  };
@@ -2722,6 +2726,14 @@ const ART={
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
   exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
  ART.page={};for(const k in PG)ART.page[k]=ART.emblem[PG[k]];
+ /* each game's ticket carries its own emblem */
+ const GM={review:()=>EMB.review(),who:()=>emb(at(32,52,.5,PR.masks()),"xr"),gap:()=>emb(at(32,50,.66,PR.nib()),"xg"),tf:()=>emb(at(32,52,.6,PR.scales()),"xb"),
+  pink:()=>emb(at(32,54,1,PR.tablelamp()),"xg"),ransom:()=>emb(at(32,48,.64,PR.letter()),"xg"),board:()=>emb(at(32,54,.78,PR.board()),"xg"),
+  order:()=>EMB.trace(),ledger:()=>emb(at(32,48,1.2,PR.coins()),"xg"),interrogate:()=>emb(at(32,58,.36,inspector({}))+C("gl",32,26,16),"xb"),
+  seat:()=>emb(at(32,54,.8,PR.chair())),prints:()=>emb(at(32,52,.9,PR.lens()),"xb"),blackout:()=>emb(at(32,50,.85,PR.torn())),
+  poster:()=>emb(at(32,52,.6,PR.flag()),"xg"),cards:()=>emb(at(32,52,.86,PR.ticket()),"xb"),direct:()=>emb(at(32,54,.36,PR.proscenium())+at(32,52,.26,PR.curtain()),"xg"),
+  grade:()=>emb(at(32,54,1.1,PR.rosette())),quiz:()=>emb(at(32,52,.86,PR.bell()),"xr")};
+ ART.game={};for(const k in GM)ART.game[k]=GM[k]();
  /* the three doors on the title page: a print band across the top of each */
  const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
  ART.door={
@@ -7481,7 +7493,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={pastq:["y2025"],soon:["plans"],play:["acts"],act:["onstage","key"],person:["about","quotes"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:[],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
+const FOLD_OPEN={pastq:["y2025"],soon:["plans"],play:["acts"],act:["onstage","key"],person:["about","quotes"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-detect","g-make"],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -9029,7 +9041,7 @@ const GAME_GROUPS=[
  ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
-   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
   ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}
