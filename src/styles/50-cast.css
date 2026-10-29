@@ -1,0 +1,141 @@
+/* THE CAST on oval mounts in a silhouette album; THE LOOM; THE CHAIN as a red thread; THE ACTS as ticket stubs with their covers */
+.mount{display:block;width:104px;color:var(--cut);filter:drop-shadow(0 4px 5px var(--shadow));transform-origin:50% 2%}
+.mount.big{width:min(168px,40vw)}
+.mount svg{width:100%;height:auto;display:block;overflow:visible}
+.sil{color:var(--cut)}
+.sil .m-fr{fill:none;stroke:var(--gilt);stroke-width:1.9}
+.sil .m-bg{fill:var(--mount)}
+.sil .m-ln{fill:none;stroke:var(--gilt);stroke-width:.6;opacity:.65}
+.sil .m-nail{fill:var(--gilt)}
+.sil .cut{fill:var(--cut)}
+.sil .neg{fill:var(--mount)}
+.sil .acc{fill:var(--liquor)}
+.sil .gold,.sil .glint{fill:var(--gilt)}
+.sil .ring-in{fill:none!important;stroke:var(--gilt)}
+.sil .whisky{fill:var(--whisky)}
+.sil .sepia{fill:var(--sepia)}
+.sil .ph-back{opacity:0}
+.sil .eva-cut{fill:none;stroke:var(--cut);stroke-width:1.1;stroke-dasharray:3 2.6}
+.sil .eva-q{stroke:var(--gilt)}
+.sil-empty ellipse{stroke:currentColor}
+:root[data-theme="hard"] .sil .acc,:root[data-theme="light"] .sil .acc{fill:var(--red)}
+.people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.person-card{padding:0;overflow:visible}
+.pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}
+.pc-main b{font-family:var(--f-poster);font-weight:400;font-size:1.2rem;margin-top:6px}
+.pc-main .mount{margin-bottom:4px}
+.tag{font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;color:var(--port)}
+.person-card .arc{margin-top:4px}
+.person-card .photo-show{margin:0 14px 14px}
+.role{font-size:1.1rem}
+.arc{font-family:var(--f-type);font-weight:400}
+.arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
+.chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
+.arcs{display:grid;gap:12px}@media (min-width:700px){.arcs{grid-template-columns:repeat(3,1fr)}}
+.arc-col{border-top:3px solid var(--red);padding-top:8px}
+.person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.person-top>div{flex:1 1 240px}
+.prop{font-family:var(--f-hand);font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
+.prop .lab{font-family:var(--f-type);color:var(--ink)}
+.byact{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
+.byact dd{margin:0}
+@media (max-width:520px){.byact{grid-template-columns:1fr}.byact dd{margin-bottom:8px}}
+.foils{border-left:4px solid var(--sage);padding-left:12px}
+.ring-tok .art-ring,.photo-bar .art-photo,.photo-show .art-photo{width:26px;height:26px;color:var(--gilt-ink)}
+.ring-tok[aria-pressed="true"] .art-ring{color:var(--pri-ink)}
+.photo-bar .btn[aria-pressed="true"] .art-photo{color:var(--pri-ink)}
+.photo-show.done{border-style:dashed;opacity:.85}
+/* the chain of events: a red thread pinned through each card */
+.chain-wrap{margin-top:6px}
+.chain-toggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.chain-toggle .lab{font-family:var(--f-hand);font-size:1.02rem}
+.chain{list-style:none;padding:0;margin:0;position:relative}
+.chain::before{content:"";position:absolute;left:calc(1.2em - 12px);top:10px;bottom:10px;width:24px;background:var(--red);-webkit-mask:var(--art-thread) 0 0/24px 96px repeat-y;mask:var(--art-thread) 0 0/24px 96px repeat-y;pointer-events:none}
+.chain.revealed::before{-webkit-mask-image:var(--art-tangle);mask-image:var(--art-tangle)}
+.chain-item{position:relative;display:flex;gap:12px;margin:0 0 14px}
+.chain-no{position:relative;z-index:1;flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.95rem;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in oklab,var(--red),#fff 40%) 0,var(--red) 45%,color-mix(in oklab,var(--red),#000 35%) 100%);box-shadow:1px 3px 4px var(--shadow)}
+.chain-card{position:relative;flex:1;border:1px solid var(--rule);border-top:3px solid var(--who-c,var(--index-top));border-radius:2px;padding:10px 58px 10px 14px;background:var(--index);box-shadow:var(--lift);line-height:1.55}
+.chain-when{border-bottom:1.5px solid var(--index-rule);padding-bottom:3px}
+.chain-item:nth-child(odd) .chain-card{transform:rotate(calc(var(--tilt) * -.3deg))}.chain-item:nth-child(even) .chain-card{transform:rotate(calc(var(--tilt) * .3deg))}
+.chain-card::after{content:"";position:absolute;right:10px;top:10px;width:38px;height:46px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat}
+.chain-card p{margin:0 0 4px}
+.chain-when{font-family:var(--f-type);font-size:.95rem;color:var(--red)}
+.chain-who{font-family:var(--f-head);font-weight:750;font-stretch:88%}
+.chain-who .link{color:var(--ink)}
+.when{font-family:var(--f-hand);font-size:.95rem;color:var(--muted)}
+/* acts as ticket stubs: punched notches, a perforated line, a stub with the act */
+.acts{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.act-card{--tk:var(--ticket-1);--stub:4.4rem;display:grid;grid-template-columns:var(--stub) 1fr;column-gap:14px;align-content:start;padding:14px 84px 14px 0;overflow:visible;border:0;border-radius:4px;
+ background:radial-gradient(circle at var(--stub) 0,var(--paper) 8px,transparent 8.5px),radial-gradient(circle at var(--stub) 100%,var(--paper) 8px,transparent 8.5px),
+  linear-gradient(to bottom,var(--rule-2) 50%,transparent 0) var(--stub) 0/1.5px 8px repeat-y,var(--tk);background-repeat:no-repeat,no-repeat,repeat-y,no-repeat;color:var(--ink)}
+.act-card>*{grid-column:2}
+.act-card .act-no{grid-column:1;grid-row:1/span 3;align-self:center;justify-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-poster);font-size:1.25rem;color:var(--port);letter-spacing:.02em}
+.act-card[data-go="act.2"]{--tk:var(--ticket-2)}.act-card[data-go="act.3"]{--tk:var(--ticket-3)}
+.act-card[data-go="act.end"]{--tk:var(--ticket-e);color:var(--ticket-e-ink)}
+.act-card[data-go="act.end"] span,.act-card[data-go="act.end"] .act-no{color:var(--ticket-e-ink)}
+.act-card span{color:color-mix(in oklab,var(--ink),transparent 18%)}
+:root[data-theme="hard"] .act-card,:root[data-theme="light"] .act-card{outline:1.5px solid var(--ink);outline-offset:-1.5px}
+/* an act page carries its ticket */
+#v-act .kick{display:inline-block;padding:4px 16px 4px 22px;background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-1);color:var(--ink);font-family:var(--f-poster);font-size:1.05rem;transform:rotate(calc(var(--tilt) * -2deg));box-shadow:var(--lift)}
+:root[data-act="2"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-2)}
+:root[data-act="3"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-3)}
+:root[data-act="end"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-e);color:var(--ticket-e-ink)}
+.act-bar{margin-bottom:14px}
+.beats{counter-reset:beat;list-style:none;padding-left:0}
+.beat{counter-increment:beat;position:relative;padding-left:2.4em;margin-bottom:.8em}
+.beat::before{content:counter(beat);position:absolute;left:0;top:.05em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;border:1.5px solid var(--port);color:var(--port)}
+.stage-block,.list.stage{border-left:4px solid var(--gilt);padding-left:1.6em}
+
+.act-card .act-cov{position:absolute;right:12px;top:-12px;width:64px}
+.act-card:hover .act-cov{transform:rotate(calc(var(--tilt) * 2deg)) translateY(-3px)}
+.act-card .act-cov{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+/* the silhouette album (Daisy's references: rows of Edwardian profiles in oval mounts on an aged album page, names in ink) */
+.album{position:relative;background:var(--album) var(--grain);color:var(--album-ink);border:1px solid var(--album-2);border-radius:2px 8px 8px 2px;padding:26px 18px 20px 46px;box-shadow:var(--lift),inset 34px 0 26px -26px rgba(60,30,10,.45);counter-reset:sil}
+.album::before{content:"";position:absolute;left:18px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(to bottom,var(--album-2) 0 7px,transparent 7px 13px)}
+.album::after{content:"";position:absolute;right:14px;bottom:10px;width:120px;height:12px;background:var(--album-2);opacity:.8;-webkit-mask:var(--art-border) 0 0/48px 12px repeat-x;mask:var(--art-border) 0 0/48px 12px repeat-x}
+.album .people{gap:18px 12px}
+.album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
+.album .person-card .pc-main{padding:10px 8px 8px}
+.album .pc-main b{font-family:var(--f-hand);font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
+.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
+.album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
+.album .pc-main .tag{color:var(--who-c,var(--port))}
+:root:is([data-theme="hard"],[data-theme="light"]) .album{box-shadow:var(--lift);border:2px solid var(--ink)}
+:root:is([data-theme="hard"],[data-theme="light"]) .album .pc-main .tag{color:var(--ink)}
+.person-card .mount .m-fr{stroke:var(--gilt)}
+/* THE LOOM: a thread from each person to the beam, and the red weft of the chain woven through them */
+figure.loom-art{margin:4px 0 18px;padding:0;background:none;border:0;box-shadow:none}
+.loom-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px var(--shadow))}
+.loom-svg .lm-cork{fill:var(--cork)}
+.loom-svg .lm-speck{fill:var(--cork-2)}
+.loom-svg .lm-frame{fill:none;stroke:var(--cv-sepia-2);stroke-width:12}
+.loom-svg .lm-card{fill:var(--photo);stroke:var(--rule);stroke-width:1}
+.loom-svg .lm-p{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.28))}
+.loom-svg .lm-in{fill:var(--photo-in)}
+.loom-svg .lm-sil{fill:var(--who-c)}
+.loom-svg .lm-eva .lm-sil{fill:none;stroke:var(--who-c);stroke-width:1.6;stroke-dasharray:4 3}
+.loom-svg .lm-q{font-family:var(--f-poster);font-size:22px;fill:var(--muted)}
+.loom-svg .lm-n{font-family:var(--f-type);font-size:15px;fill:var(--ink)}
+.loom-svg .lm-t{fill:none;stroke:var(--string);stroke-width:2.4;stroke-linecap:round}
+.loom-svg .lm-loose{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 4;opacity:.6}
+.loom-svg .lm-tag circle{fill:var(--string);stroke:var(--photo);stroke-width:1.5}
+.loom-svg .lm-tag text{font-family:var(--f-type);font-size:15px;font-weight:700;fill:var(--photo)}
+.loom-svg .lm-pin circle{fill:var(--string)}.loom-svg .lm-pin .lm-shine{fill:#fff;opacity:.7}
+.loom-svg .lm-pin[data-who="inspector"] circle:first-child,.loom-svg .lm-pin[data-who="edna"] circle:first-child{fill:var(--gilt)}
+.loom-svg .lm-glass{fill:none;stroke:var(--cv-sepia-2);stroke-width:5}.loom-svg .lm-glass .lm-lens{fill:var(--photo);fill-opacity:.35;stroke:none}
+.loom-svg .lm-print{fill:none;stroke:var(--cork-2);stroke-width:1.6;opacity:.9}
+.loom-svg .lm-cord{fill:none;stroke:var(--ink);stroke-width:1}
+.loom-svg .lm-exbg{fill:var(--ticket-2);stroke:var(--rule-2)}
+.loom-svg .lm-ex text{font-family:var(--f-type);font-size:11px;fill:var(--ink)}
+.loom-svg :is(.lm-p,.lm-t,.lm-tag,.lm-pin){transition:opacity .4s}
+.loom-art[data-hl="birling"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="birling"]){opacity:.22}
+.loom-art[data-hl="sybil"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="sybil"]){opacity:.22}
+.loom-art[data-hl="sheila"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="sheila"]){opacity:.22}
+.loom-art[data-hl="gerald"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="gerald"]){opacity:.22}
+.loom-art[data-hl="eric"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="eric"]){opacity:.22}
+.loom-art[data-hl="inspector"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="inspector"]){opacity:.22}
+.loom-art[data-hl="eva"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="eva"]){opacity:.22}
+.loom-art[data-hl="edna"] :is(.lm-p,.lm-t,.lm-tag,.lm-pin):not([data-who="edna"]){opacity:.22}
+@media (max-width:640px){figure.loom-art{padding:4px;margin-left:-6px;margin-right:-6px}}

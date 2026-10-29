@@ -1,0 +1,47 @@
+# Reckoning: working instructions
+
+Read this first in any new session. It is loaded automatically when this repository is the working folder.
+
+## What this is
+Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature (8702) Paper 2, Section A: one essay from a choice of two, no extract, 30 marks plus 4 for AO4. The whole site is **one self-contained HTML page**, `dist/reckoning.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
+
+- Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026). Only versions Daisy has approved go here.
+- Test link: https://claude.ai/artifact/BLtx4ebmo9NXF4UHSNfPLw (made with the overhaul, 28 Oct 2026). Publish here first.
+- Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
+- Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
+
+## Three layers, kept apart
+1. **Engine**: `src/core/`, `src/features/`, `src/views/`, `src/markup/`, `src/init.js`, `tools/`, `.github/`. Routing, storage, saved work, settings, Look closer, games, secrets. The views are content-driven: they read the constants below and never hold play text of their own.
+2. **Content**: `src/content/*.js` only. One file per constant (`quotes.js` is the bank). Plain `const` declarations, no import/export, one scope with the engine. Shape in `docs/CONTENT-SCHEMA.md`. Files in `src/content/` and `src/art/` and `src/styles/` are picked up by name (`*.js`, `*.css`, sorted), so adding or replacing one needs no manifest change.
+3. **Look**: `src/styles/` (CSS) and `src/art/` (SVG strings in `const ART`). The current files are a neutral base, to be replaced. The look must keep the engine rules in `src/styles/00-engine.css` and the class names listed in `docs/HANDOFF.md`.
+
+## Rules
+1. **Standard British English**, on the site and in messages to Daisy (colour, organise, practise as a verb).
+2. **Quotations must match the text.** The play is in copyright, so no full text is embedded: `QUOTES` (`src/content/quotes.js`) is the bank, each entry marked `src:"notes"` (verbatim in Daisy’s AIC files) or `src:"check"` (written from memory; Daisy checks it against her class edition). Every quotation anywhere on the site, in « » or “ ” inside a content string or in a `q`/`quote`/`qid` field, must be an exact substring of a bank entry. `npm run check:quotes` enforces it. Prefer fewer, certain quotes. Use typographic apostrophes ’ throughout.
+3. **Readings are labelled as readings** (“One reading:”, “Some critics argue”). Never invent AQA rules: AOs and marks are facts from Daisy’s AIC/Exam and Teaching files; paragraph shapes and timings are labelled **advice**.
+4. **Pupil pages never say “for SEND/EAL pupils” or “lower attainers.”** The Teachers page may give practical adaptations, and only that page.
+5. **No AI-isms**: no all-caps eyebrows or kicker labels, no “delve”, “tapestry”, “unlock”, “dive into”, “elevate”, no em-dash-heavy prose, no “It’s not X, it’s Y”. Write like a sharp, warm English teacher. Fast must not mean thin: flair, wit, illustration, animation and secrets are the point.
+6. **Collapsible sections** so pupils scroll little: long pages are built from `panel(...)`, which `foldPanels` turns into `<details>`.
+7. **Never `confirm()`, `alert()` or `prompt()`**: the artifact frame blocks them. Use toasts (`toast`, `toastUndo`) and press-again patterns.
+8. **Do not copy Hereafter’s or Commonplace’s look**: no woodcut or folio, no navy cloth, dot grid, red margin, crayon emblems, ✳ or ☞ icons. The look is “an evening in 1912, seen from 1945” (see the brief in docs/ROADMAP.md).
+9. **One change at a time.** Don’t mix a refactor with a redesign.
+10. Calmer motion and `prefers-reduced-motion` must keep working: everything animated is off under both.
+
+## Workflow for every change
+1. Edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
+2. `npm run check:quotes` (instant), then `npm run check:views` (build, every view at 1280 and 390 at Must know and Stretch, Look closer on every quotation, Recall). `npm run check:journeys` (real clicks; `JOURNEY=name` runs some). `npm run check:savedwork` when touching storage or saved work. Run the quick checks locally and let CI run the rest.
+3. Commit `src/` and the rebuilt `dist/reckoning.html` together (`npm run verify` fails in CI otherwise). One PR per set of work.
+4. Publish to the test link first. Go live only after Daisy says yes. The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
+5. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
+
+## Code gotchas
+- One IIFE split across `src/` pieces (order in `src/manifest.txt`): `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`. No `import`/`export` in `src/`. `const`s are not hoisted: a piece can only use earlier pieces’ `const`s at its top level (inside functions, anything is fine). Content constants (`QUOTES`, `PEOPLE`, …) load before the engine; the engine reads them through guarded aliases in `src/core/02-data.js` (`QB`, `PPL`, `ACTL`, …) so a missing file is treated as empty.
+- Do not declare an engine name that a content file declares (`ORDER`, `STEPS`, `TERMS`, `EXAM`, `HELP`, `TEACH`, `SOON`, `EDNA`, `LEDGER` …). Engine aliases have other names.
+- Views: `VIEWS.name=(a,b)=>html` for `#name.a.b`; add new names to `SECTION` (and `SUB`) and `PAGE_TITLES` in `01-app-core.js`. Clicks are `data-act` → `ACT`, navigation `data-go`, inputs `data-in` (IN) / `data-ch` (CH). `ta(path,…)` saves a textarea into `U` by dotted path.
+- Storage keys are `rk-` (and `rk3-` … `rk9-` for later families): `rk-set` holds settings, `rk-u-<field>` one key per pupil-work field (`U_FIELDS`). `rk-ver` and `rk-sw-…` are reserved. **Every new key must be added to the saved-work rules** in `src/features/savedwork.js` (`SW_EXACT` or `SW_PAT`); prefer storing under `U.notes` (`nb(path)`, `nbSet(path,v)`), which is already covered. Changing a saved shape means raising `SW_VER` with a migration step. There is no migration from Commonplace keys, and no `cp-` or `lf-` key may appear.
+- Levels: `data-d="2"` shows from Useful, `data-d="3"` only at Stretch. `cover()` hides an answer while Recall is on; `kw()` hides a key word.
+- Quotations are drawn by `qcard(id)` (with Look closer and Keep); inline quotations in content strings go through `rich()`, which turns bank quotations into Look closer buttons. Do not use `rich()` inside a `<button>` or `<summary>` (pass `{plain:true}`).
+- Secrets: the content decides which exist (`EDNA`); the engine implements mechanics by the `how` field (`src/features/secrets.js`, list at its top).
+- Secret mechanic ids the engine implements: `type` (with `arg`), `bell3`, `ring-return`, `photo-each`, `phone-last`, `edna-corner`, `flicker`, `morning`, `hold-eva`, `props-all`. A new id needs engine code in `secrets.js` and the list in `tools/check.mjs` (`HOWS`).
+- Practice questions (`PRACTICE`) become `PRL` (ids `pr-01` …) and resolve through `PQ()`, but are always shown and labelled apart from past questions.
+- `tools/fixtures/content/` is a fuller test set (all eight people, a secret for every mechanic). The secrets journey builds the page from it with `build({contentDir})`.

@@ -1,0 +1,161 @@
+/* THE STAGE AND THE BAR. The family shape (Commonplace, Hereafter): a dark band with the wordmark and a row of text tabs,
+   then a light tools strip that stays stuck to the top. Reckoning's band is a theatre's velvet, and above the wordmark is
+   its own thing: a proscenium arch over the Birlings' dining room in cut paper (src/art/20-scenery.js). Striped wallpaper,
+   a window (Birling and Co. at dusk; in the black-out, a moon, searchlights and a ship going down), a lamp, the table,
+   the sideboard with the decanter that drains act by act, the telephone, the door. Once the bell has rung (Brighter and
+   harder, Black-out) someone is standing in the doorway; at Curtain call the company take their bow. */
+.mast{position:relative;z-index:30;background:var(--band);padding:0;isolation:isolate;--stage-w:0px;--stage-r:max(var(--gutter),calc(50% - 624px));
+ background-image:radial-gradient(ellipse 70% 140% at 30% 0,color-mix(in oklab,var(--band),#fff 8%),transparent 70%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(0,0,0,.09) 3px 4px)}
+/* the tools strip stays in view while you scroll; on phones the whole masthead scrolls away, so the page gets the screen */
+@media (min-width:641px){html[data-stick] .mast{position:sticky;top:calc(var(--mast-h,0px) * -1)}}
+/* the stage is a toy theatre in the corner of the band (wider screens); phones keep the band short */
+@media (max-width:899px){.proscenium,.mast::before,.mast::after{display:none!important}}
+@media (min-width:900px){.mast{--stage-w:300px}}
+@media (min-width:1100px){.mast{--stage-w:360px}}
+.mast::before,.mast::after,.proscenium::before,.proscenium::after{content:"";position:absolute;pointer-events:none;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.proscenium{position:absolute;z-index:2;top:10px;right:var(--stage-r);width:var(--stage-w);display:block;height:var(--stage-h);border-radius:48% 48% 0 0/calc(var(--stage-h) * .26) calc(var(--stage-h) * .26) 0 0;overflow:hidden;box-shadow:0 0 0 2px var(--fringe),0 0 0 5px var(--band),0 0 0 6px color-mix(in oklab,var(--fringe),transparent 50%);
+ background-image:
+  linear-gradient(90deg,var(--velvet-d),var(--velvet) 1.6%,var(--velvet-l) 2.4%,var(--velvet-d) 4%,transparent 4.1%,transparent 95.9%,var(--velvet-d) 96%,var(--velvet-l) 97.6%,var(--velvet) 98.4%,var(--velvet-d)),
+  radial-gradient(circle at calc(50% - 130 * var(--u)) calc(52 * var(--u)),var(--glow),transparent calc(78 * var(--u))),
+  radial-gradient(circle at calc(50% - 10 * var(--u)) calc(96 * var(--u)),var(--glow),transparent calc(46 * var(--u))),
+  radial-gradient(circle at calc(50% - 435 * var(--u)) calc(150 * var(--u)),var(--glow),transparent calc(60 * var(--u))),
+  linear-gradient(var(--doorlight),var(--doorlight)),
+  linear-gradient(var(--sky-1),var(--sky-2)),
+  linear-gradient(to bottom,transparent calc(103 * var(--u)),var(--wainscot) 0),
+  repeating-linear-gradient(90deg,var(--wall) 0 calc(12 * var(--u)),var(--wall-2) 0 calc(24 * var(--u)));
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,calc(96 * var(--u)) calc(120 * var(--u)),calc(108 * var(--u)) calc(90 * var(--u)),100% 100%,100% 100%;
+ background-position:0 0,0 0,0 0,0 0,calc(50% + 408 * var(--u)) calc(46 * var(--u)),calc(50% - 240 * var(--u)) calc(25 * var(--u)),0 0,0 0;
+ background-repeat:no-repeat;transition:filter .6s}
+/* the view through the window */
+.proscenium::before{inset:0;z-index:0;background:var(--view);-webkit-mask-image:var(--art-view-day);mask-image:var(--art-view-day)}
+:root[data-theme="black"] .proscenium::before,:root[data-theme="dark"] .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::before{-webkit-mask-image:var(--art-view-night);mask-image:var(--art-view-night)}}
+/* the set, and the man in the doorway once he has called */
+.proscenium::after{inset:0;z-index:1;background:var(--set);-webkit-mask-image:var(--art-set);mask-image:var(--art-set)}
+:root:is([data-theme="hard"],[data-theme="light"],[data-theme="black"],[data-theme="dark"]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .proscenium::after{-webkit-mask-image:var(--art-set),var(--art-doorman);mask-image:var(--art-set),var(--art-doorman)}}
+/* Curtain call: the table is cleared away and the company take their bow along the footlights */
+:root[data-theme="curtain"] .proscenium::after{-webkit-mask-image:var(--art-bow);mask-image:var(--art-bow)}
+:root[data-theme="curtain"] .proscenium{background-image:
+  linear-gradient(90deg,var(--velvet-d),var(--velvet) 3%,var(--velvet-l) 5%,var(--velvet-d) 9%,transparent 9.1%,transparent 90.9%,var(--velvet-d) 91%,var(--velvet-l) 95%,var(--velvet) 97%,var(--velvet-d)),
+  radial-gradient(ellipse 22% 80% at 50% 100%,rgba(255,240,190,.95),transparent 70%),
+  radial-gradient(ellipse 14% 70% at 26% 100%,rgba(255,240,190,.7),transparent 70%),
+  radial-gradient(ellipse 14% 70% at 74% 100%,rgba(255,240,190,.7),transparent 70%),
+  linear-gradient(to bottom,transparent 86%,#3e0610 0),
+  repeating-linear-gradient(90deg,var(--velvet-d) 0 calc(6 * var(--u)),var(--velvet) calc(10 * var(--u)),var(--velvet-l) calc(14 * var(--u)),var(--velvet) calc(18 * var(--u)),var(--velvet-d) calc(24 * var(--u)));
+ background-size:auto;background-position:0 0;background-repeat:no-repeat}
+:root[data-theme="curtain"] .proscenium::before{display:none}
+:root[data-theme="curtain"] .mast::before{display:none}
+/* the port in the decanter (drains with --pf, set by data-act) and the telephone on the sideboard */
+.mast::before{top:10px;right:var(--stage-r);width:var(--stage-w);height:var(--stage-h);z-index:3;-webkit-mask-image:var(--art-port);mask-image:var(--art-port);
+ background:linear-gradient(to bottom,transparent calc((64.7 - 14.12 * var(--pf)) * 1%),var(--liquor) 0);transition:--pf 2.4s ease}
+.mast::after{top:10px;right:var(--stage-r);width:var(--stage-w);height:var(--stage-h);z-index:3;background:var(--set);-webkit-mask-image:var(--art-phone);mask-image:var(--art-phone)}
+:root[data-theme="curtain"] .mast::after{display:none}
+/* the curtain: two halves of velvet with a gilt fringe; at rest only the pelmet shows */
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;display:block;transform:translateY(calc(-100% + 15px));
+ background:repeating-linear-gradient(90deg,var(--velvet-d) 0,var(--velvet) 7px,var(--velvet-l) 12px,var(--velvet) 17px,var(--velvet-d) 24px)}
+.curtain-l{left:0}.curtain-r{right:0}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;background:var(--fringe);-webkit-mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x;mask:radial-gradient(circle at 50% 0,#000 4.4px,transparent 5px) 0 0/11px 9px repeat-x}
+.curtain::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--fringe)}
+/* at Curtain call the curtains hang open at the sides, swagged */
+:root[data-theme="curtain"] .curtain{width:16%;transform:none;border-radius:0 0 60% 0/0 0 30% 0}
+:root[data-theme="curtain"] .curtain-r{border-radius:0 0 0 60%/0 0 0 30%}
+:root[data-theme="curtain"] .curtain::after,:root[data-theme="curtain"] .curtain::before{display:none}
+
+/* the band: wordmark, bell, tabs. Text in cream on velvet, like the spine of a programme */
+.bar{position:relative;z-index:20}
+.bar-in{position:relative;display:flex;align-items:center;gap:6px 12px;padding:12px var(--gutter) 12px;flex-wrap:wrap;max-width:1280px;margin:0 auto;color:var(--band-ink)}
+.bar-in::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:var(--fringe);opacity:calc(.35 + .5 * var(--orn));-webkit-mask:var(--art-border) 0 0/48px 12px repeat-x;mask:var(--art-border) 0 0/48px 12px repeat-x;pointer-events:none;z-index:1}
+:root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{height:4px;bottom:0;background:var(--red);-webkit-mask:none;mask:none;opacity:1}
+/* the school crest and a divider, as in the sister books; the crest turns purple when pressed */
+.crest{display:block;flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 32px no-repeat;box-shadow:0 0 0 1px var(--fringe),0 0 0 3px var(--band),0 0 0 4px var(--fringe);transition:transform .2s,background-color .35s,box-shadow .35s}
+.crest:hover{transform:translateY(-1px) rotate(-3deg)}
+.crest:active{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 3px var(--band),0 0 0 4px #8e6cc4,0 0 18px 4px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:40px;background:color-mix(in oklab,var(--band-ink),transparent 70%);margin:0 4px}
+.brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:400;font-size:1.75rem;line-height:1;color:var(--band-ink);letter-spacing:.01em}
+.brand small{display:block;color:var(--band-muted);font-family:var(--f-body);font-style:italic;font-size:.9rem;margin-top:5px}
+/* the bell push: brass, worn bright where thumbs go */
+.bell{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--cut);color:var(--cut);
+ background:radial-gradient(circle at 38% 32%,#fff6d8 0,#e9c56d 22%,#b4862f 58%,#7d5718 100%);box-shadow:0 0 0 3px var(--band),0 0 0 4.5px var(--fringe),0 3px 8px rgba(0,0,0,.4)}
+.bell .ic{width:24px;height:24px}
+.bell:hover{filter:brightness(1.08)}
+:root[data-theme="hard"] .bell,:root[data-theme="light"] .bell{background:#fff;color:var(--red);border-color:#fff;box-shadow:3px 3px 0 var(--red)}
+.bell::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--fringe);opacity:0;pointer-events:none}
+/* the tabs: text links, as in the sister books; the current one underlined in gaslight */
+.tabs{display:none;gap:2px 2px;flex-wrap:wrap;align-items:center;flex-basis:100%;margin-top:2px}
+.ntab{font-family:var(--f-body);font-size:1.02rem;font-weight:500;line-height:1.2;border:0;background:none;color:var(--band-ink);border-radius:0;padding:6px 8px;min-height:40px;position:relative;opacity:.9;transition:opacity .2s}
+.tabs .ntab::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:2px;background:var(--band-acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tabs .ntab:hover{opacity:1}.tabs .ntab:hover::after{transform:scaleX(.6)}
+.tabs .ntab[aria-current="true"]{opacity:1;color:var(--band-acc)}
+.tabs .ntab[aria-current="true"]::after{transform:scaleX(1)}
+.ntab small{display:block;color:var(--muted);font-size:.8em;font-weight:400;font-family:var(--f-body);font-style:italic}
+.ntab kbd{display:none}
+.nt-help{font-style:italic}
+.tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
+/* the Menu (below 1240px): a full-width button in the band naming where you are, as in the sister books */
+.menu-btn{order:5;flex:1 1 100%;justify-content:flex-start;gap:10px!important;background:transparent!important;color:var(--band-ink)!important;border:1.5px solid color-mix(in oklab,var(--band-acc),transparent 35%)!important;border-radius:var(--radius)!important;font-family:var(--f-ui);font-weight:600;min-height:46px;padding:8px 14px}
+.menu-btn::before{content:"";width:18px;height:12px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+.menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
+.mb-now{font-family:var(--f-body);font-style:italic;font-weight:400;color:var(--band-muted)}
+.mb-now:not(:empty)::before{content:"· ";font-style:normal}
+.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:3px solid var(--fringe);border-bottom:4px double var(--rule-2);padding:16px var(--gutter) 18px;max-height:min(76vh,640px);overflow:auto;box-shadow:0 22px 40px -12px rgba(0,0,0,.45);display:grid;gap:6px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.menu[hidden]{display:none}
+.menu .mg{margin-bottom:8px}.menu .mg-h{font-family:var(--f-poster);font-weight:400;font-size:1.08rem;color:var(--port);margin:0 0 6px;padding-bottom:5px;border-bottom:1px dashed var(--rule-2)}
+.menu .ntab{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);border-radius:0;background:none;padding:8px 6px;min-height:46px;color:var(--ink);font-family:var(--f-head);font-stretch:92%;font-weight:700;font-size:1rem;opacity:1}
+.menu .ntab:hover{background:var(--hl)}
+.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink);border-radius:var(--radius);padding-left:12px}
+.menu .ntab[aria-current="true"] small{color:inherit;opacity:.9}
+@media (min-width:900px){.bar-in{align-content:flex-start}.brand{min-height:calc(var(--stage-h) - 2px)}}
+@media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
+/* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
+@media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tabs .tsep{margin:0 4px;width:5px;height:5px}}
+
+
+/* the tools strip: the light strip under the band, stuck to the top while you scroll */
+.tools{position:relative;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;padding:12px max(var(--gutter),calc(50% - 624px)) 10px;margin:0;background:var(--paper-2);color:var(--ink);border-bottom:3px double var(--rule-2);box-shadow:0 8px 16px -14px var(--shadow)}
+:root:is([data-theme="hard"],[data-theme="light"]) .tools{border-bottom:3px solid var(--ink)}
+.tools .sp{flex:1}
+.tools .lab{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.95rem}
+.tog{display:inline-flex;align-items:center;gap:6px}
+.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.78em;opacity:.7}
+.tog svg{width:1.05em;height:1.05em;flex:none}
+.tools .tog{background:var(--card)}
+.tools .tool-steps{border-color:var(--red);color:var(--red)}
+.tools .tool-steps[aria-pressed="true"]{background:var(--red);color:var(--pri-ink)}
+.seg{display:inline-flex;border-radius:var(--round);overflow:hidden;border:1.5px solid var(--rule-2);background:var(--card)}
+.seg button{border:0;border-radius:0;border-left:1.5px solid var(--rule-2);min-height:38px;padding:6px 13px;background:none}
+.seg button:first-child{border-left:0}
+.tools .grp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.showhint{display:none;font-family:var(--f-hand);color:var(--muted)}
+@media (min-width:1100px){.showhint{display:inline;font-size:1rem}}
+@media (max-width:640px){
+ .tools{gap:8px;padding-top:10px;padding-bottom:8px}
+ .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
+ .tools .grp-show{flex:1 1 100%}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1}
+ .tools .tog.srch kbd{display:none}
+ .seg button{padding:6px 9px;font-size:.86rem}
+ .brand .wm{font-size:1.5rem}.brand small{font-size:.8rem}.crest{width:36px;height:36px;background-size:auto 27px}.bell{width:40px;height:40px}
+ .tools .tog{white-space:nowrap;padding:6px 9px;font-size:.88rem}
+ .tools{display:grid;grid-template-columns:1fr 1fr}.tools .grp-show{grid-column:1/-1}
+ .tools>.tog,.tools>.disp>.tog{width:100%;justify-content:center}
+}
+@media (max-width:380px){.tools .tog.srch span{display:none}}
+.subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding:18px var(--gutter) 2px;max-width:1040px;margin:0 auto}
+.subnav button{border:0;background:none;border-bottom:3px solid transparent;font-family:var(--f-body);font-weight:500;padding:6px 2px;min-height:40px;color:var(--muted)}
+.subnav button:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
+.subnav button[aria-current="true"]{border-bottom-color:var(--red);color:var(--ink)}
+/* Settings: a programme insert, the toggles two to a row */
+.disp{position:relative}
+.disp-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(460px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--red);border-radius:var(--radius);padding:0 16px 16px;z-index:70;box-shadow:var(--lift),0 24px 48px -18px rgba(0,0,0,.45)}
+.dp-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--rule-2);padding:12px 0 9px;background:var(--card)}
+.dp-t{font-family:var(--f-poster);font-size:1.25rem;color:var(--port)}
+.dp-g{margin:14px 0}.dp-h{display:block;font-family:var(--f-head);font-stretch:90%;font-weight:750;font-size:1.02rem;color:var(--port);margin-bottom:7px}
+.dp-tg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dp-tg .tog{justify-content:center;text-align:center;border-radius:var(--radius)}
+.disp-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.disp-row .lab{min-width:6.5em}
+.disp-row .seg{flex-wrap:wrap;border-radius:var(--radius)}
+.ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
+@media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
+@media (max-width:430px){.bar-in{gap:8px}}

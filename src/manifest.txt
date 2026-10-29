@@ -1,0 +1,38 @@
+# Reckoning: the page is these pieces joined in this order (tools/build.mjs).
+# A path line inserts that file byte for byte. A path ending /*.css or /*.js inserts every such file in that folder, sorted by name.
+# A line starting ">" is literal text.
+# Layers: src/content (the play's content), src/core + src/features + src/views + src/init.js (engine and shell), src/styles + src/art (look).
+src/markup/00-head.html
+> <style>
+src/styles/*.css
+> </style>
+src/markup/01-body.html
+> <script>
+src/core/00-open.js
+src/features/savedwork-version.js
+src/art/*.js
+src/content/*.js
+src/core/01-app-core.js
+src/core/02-data.js
+src/core/03-explode.js
+src/core/04-search.js
+src/features/shell.js
+src/features/fold.js
+src/views/05-play.js
+src/views/06-people-ideas.js
+src/views/07-context-quotes.js
+src/views/08-exam.js
+src/views/09-steps.js
+src/features/games.js
+src/features/newgames.js
+src/features/secrets.js
+src/features/progress.js
+src/views/12-trace-arcs.js
+src/views/13-write.js
+src/views/14-organiser.js
+src/features/soon-planner.js
+src/views/10-book-classroom.js
+src/views/11-home-help.js
+src/features/savedwork.js
+src/init.js
+> </script>
