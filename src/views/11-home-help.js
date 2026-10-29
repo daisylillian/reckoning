@@ -26,9 +26,9 @@ VIEWS.home=()=>{
  <div class="prog-leaf">
   ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Programme</span></p>
-  <p class="pg-pres">The English Department presents</p>
-  <h1 class="home-title" data-egg="title">Reckoning<span class="tp-dot">.</span></h1>
-  <p class="pg-play"><i>An Inspector Calls</i>, a play in three acts by J. B. Priestley</p>
+  <p class="pg-pres">J. B. Priestley’s</p>
+  <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
+  <p class="pg-play">A play in three acts, first staged in 1945. Revised with <i>Reckoning</i>, a guide from the English Department.</p>
   <p class="tp-line">An evening in spring, 1912, seen from 1945.</p>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
   <h2 class="pg-h">Tonight’s performance</h2>
@@ -39,7 +39,7 @@ VIEWS.home=()=>{
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
-  <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1"></button>
+  <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1">${art("lamp")}</button>
  </div>
  <div class="prog-cast"><h2 class="pg-h">The cast, in order of appearance</h2><ul class="pg-cast">${cast}</ul></div>
 </section>

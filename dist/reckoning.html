@@ -329,10 +329,10 @@ html[data-calm]{transition:none!important}
 /* BASE: type, buttons, forms, focus */
 html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--paper)}
 body{margin:0;background:var(--paper) var(--grain);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.62;overflow-wrap:break-word;overflow-x:clip;transition:background-color 1.4s ease,color .4s;font-optical-sizing:auto}
-h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
 p{margin:0 0 .8em}ul,ol{padding-left:1.3em;margin:0 0 .8em}
 a{color:var(--port)}
-b,strong{font-weight:700}
+b,strong{font-weight:650}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
@@ -344,9 +344,9 @@ img,svg{max-width:100%}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
 kbd{font-family:var(--f-type)}
 /* buttons: printed card stock, a poster red for the main one */
-.btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.92rem;font-weight:600;line-height:1.2;border:1.5px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:var(--round);padding:7px 15px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
+.btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.93rem;font-weight:500;line-height:1.2;letter-spacing:.01em;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
 .btn{display:inline-flex;align-items:center;gap:7px;text-align:left}
-.btn:hover,.tog:hover,.x:hover{border-color:var(--ink);background:color-mix(in oklab,var(--card),var(--blush) 40%)}
+.btn:hover,.tog:hover,.x:hover{border-color:var(--port);background:color-mix(in oklab,var(--card),var(--blush) 35%)}
 .btn:active{transform:translateY(1px)}
 .btn.sm{padding:4px 12px;min-height:34px;font-size:.86rem}
 .btn.pri,.tog[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
@@ -362,8 +362,8 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 input[type=checkbox],input[type=radio]{accent-color:var(--pri);width:1.1em;height:1.1em}
 .qf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.qf-f{display:flex;flex-direction:column;gap:3px;min-width:140px;flex:1}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
-th{font-family:var(--f-head);font-stretch:85%;background:color-mix(in oklab,var(--card),var(--blush) 35%)}
-hr{border:0;height:12px;margin:18px 0;background:var(--gilt);-webkit-mask:var(--art-border) center/48px 12px repeat-x;mask:var(--art-border) center/48px 12px repeat-x;opacity:calc(.3 + .5 * var(--orn))}
+th{font-family:var(--f-ui);font-weight:500;background:color-mix(in oklab,var(--card),var(--blush) 35%)}
+hr{border:0;height:5px;margin:22px auto;width:min(160px,40%);border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 
 /* THE STAGE AND THE BAR. The family shape (Commonplace, Hereafter): a dark band with the wordmark and a row of text tabs,
    then a light tools strip that stays stuck to the top. Reckoning's band is a theatre's velvet, and above the wordmark is
@@ -421,9 +421,9 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .bar-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--fringe),transparent 30%) 20%,color-mix(in oklab,var(--fringe),transparent 30%) 80%,transparent);pointer-events:none}
 :root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{left:0;right:0;height:4px;background:var(--red)}
 /* the school crest and a divider, as in the sister books; the crest turns purple when pressed */
-.crest{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 28px no-repeat;box-shadow:0 0 0 1px var(--fringe),0 0 0 3px var(--band),0 0 0 3.6px color-mix(in oklab,var(--fringe),transparent 40%);transition:transform .2s,background-color .35s,box-shadow .35s}
+.crest{display:block;flex:none;width:34px;height:40px;background:var(--crest) center/contain no-repeat;transition:transform .2s,filter .35s}
 .crest:hover{transform:translateY(-1px) rotate(-3deg)}
-.crest:active{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 3px var(--band),0 0 0 4px #8e6cc4,0 0 18px 4px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.crest:active{filter:drop-shadow(0 0 8px rgba(142,108,196,.8));transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
@@ -499,7 +499,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
  .tools>.tog,.tools>.disp>.tog{width:100%;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.78rem;line-height:1.1;white-space:nowrap}
  .tools .tog svg{width:20px;height:20px}
  .tools .tog kbd{display:none}
- .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:32px;height:32px;background-size:auto 24px}.bell{width:36px;height:36px}
+ .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
  .menu-btn{padding:6px 12px;min-height:38px}
 }
@@ -547,10 +547,11 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 @media (max-width:640px){.ribbon-mark{right:-4px;width:26px;height:54px}.ribbon-mark:hover,.ribbon-mark.on{height:64px}}
 /* the head of a page: kicker, a poster title with a red first letter, a lede */
 .head{margin:10px 46px 22px 0;position:relative}
-.kick{font-family:var(--f-body);font-style:italic;color:var(--red);margin:0 0 6px;font-size:1rem}
+.kick{font-family:var(--f-poster);font-style:italic;color:var(--red);margin:0 0 4px;font-size:1.05rem}
 .h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;letter-spacing:.003em;color:var(--ink);text-wrap:balance}
 .head .h2::first-letter{color:var(--red)}
-.head .h2::after{content:"";display:block;width:150px;height:12px;margin-top:12px;background:var(--gilt);-webkit-mask:var(--art-border) 0 0/48px 12px repeat-x;mask:var(--art-border) 0 0/48px 12px repeat-x}
+.h2{font-variation-settings:"opsz" 72;letter-spacing:-.012em}
+.head .h2::after{content:"";display:block;width:64px;height:7px;margin-top:14px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
 :root:is([data-theme="hard"],[data-theme="light"]) .head .h2::after{width:72px;height:6px;background:var(--red);-webkit-mask:none;mask:none}
 .h2s{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.45rem;line-height:1.1;margin:0}
 .h3{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.4rem;color:var(--ink)}
@@ -564,27 +565,25 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .lvl{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:.84rem;border:0;background:var(--hl);color:var(--ink);border-radius:2px;transform:rotate(calc(var(--tilt) * -2deg))}
 .empty{padding:26px;border:1.5px dashed var(--rule-2);border-radius:var(--radius);text-align:center;color:var(--muted);background:var(--card)}.empty b{display:block;color:var(--ink);font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
 .recall-ban{background:var(--pri);color:var(--pri-ink);padding:9px 14px;border-radius:var(--radius);font-family:var(--f-ui)}.recall-ban button{color:inherit;background:none;border:1.5px solid currentColor;border-radius:var(--round);margin-left:6px;padding:2px 10px;min-height:32px}
-/* panels are pages of a theatre programme; closed, they read like its contents list, with page numbers.
-   Open, a coloured sticky tab sticks out of the top edge, as in a well-used acting edition. */
-.panel{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:15px 18px;margin:0 0 14px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px color-mix(in oklab,var(--rule),transparent 35%),var(--lift)}
-details.panel{counter-increment:prog;padding:0 18px;--tab:var(--ochre)}
-details.panel:nth-of-type(4n+2){--tab:var(--teal)}details.panel:nth-of-type(4n+3){--tab:var(--plum)}details.panel:nth-of-type(4n){--tab:var(--sage)}
-details.panel>summary{display:flex;align-items:baseline;gap:10px;margin:0 -18px;padding:14px 18px;min-height:52px;border-radius:var(--radius);transition:background-color .2s}
-details.panel>summary:hover{background:color-mix(in oklab,var(--card),var(--blush) 30%)}
-details.panel>summary .ph3{flex:0 1 auto}
-details.panel>summary::before{content:"";order:1;flex:1 1 20px;min-width:16px;border-bottom:2px dotted var(--rule-2);transform:translateY(-.3em)}
-details.panel>summary::after{content:counter(prog,lower-roman);order:2;font-family:var(--f-poster);color:var(--gilt-ink);font-size:.95rem;min-width:1.4em;text-align:right}
+/* panels are pages of a theatre programme; closed, they read like its contents list, numbered in italic; open, the page
+   lies flat with a hairline under its title */
+.panel{position:relative;background:var(--card);border:0;border-radius:4px;padding:16px 20px;margin:0 0 12px;box-shadow:0 0 0 1px var(--rule),0 14px 26px -24px rgba(40,10,20,.55)}
+details.panel{counter-increment:prog;padding:0 20px}
+details.panel>summary{display:flex;align-items:center;gap:12px;margin:0 -20px;padding:12px 20px;min-height:56px;border-radius:4px;transition:background-color .2s}
+details.panel>summary:hover{background:color-mix(in oklab,var(--card),var(--blush) 26%)}
+details.panel>summary::before{content:counter(prog,lower-roman) ".";order:0;flex:none;min-width:1.6em;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:1rem;opacity:.85}
+details.panel>summary .ph3{order:1;flex:1 1 auto}
+details.panel>summary::after{content:"";order:2;flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule-2);background:linear-gradient(currentColor 0 0) center/10px 1.6px no-repeat,linear-gradient(currentColor 0 0) center/1.6px 10px no-repeat;color:var(--port);transition:transform .3s,background-size .3s}
+details.panel[open]>summary::after{background-size:10px 1.6px,1.6px 0}
+details.panel>summary .ph3::after{display:none}
 details.panel[open]{padding-bottom:20px}
-details.panel[open]>summary{margin-bottom:12px;border-bottom:1px solid var(--rule);border-radius:var(--radius) var(--radius) 0 0}
-details.panel[open]>summary .ph3::before{content:"";position:absolute;right:58px;top:-9px;width:30px;height:20px;background:var(--tab);opacity:.85;border-radius:2px 2px 0 0;box-shadow:0 -1px 2px var(--shadow);transform:rotate(calc(var(--tilt) * 2deg))}
-:root:is([data-theme="hard"],[data-theme="light"]) details.panel[open]>summary .ph3::before{background:var(--red);opacity:1}
-.ph3{font-family:var(--f-head);font-stretch:85%;font-weight:750;font-size:1.2rem;margin:0;color:var(--ink);line-height:1.25}
+details.panel[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--rule);border-radius:4px 4px 0 0}
+.ph3{font-family:var(--f-head);font-weight:600;font-size:1.22rem;margin:0;color:var(--ink);line-height:1.25}
 .ph3 .lvl{margin-left:6px}
-/* Art Nouveau corners on an open page (Brighter and harder flattens them) */
-details.panel[open]::after,.panel:not(details):not(.flat)::after{content:"";position:absolute;right:5px;bottom:5px;width:30px;height:30px;background:var(--gilt);opacity:calc(.5 * var(--orn));transform:rotate(180deg);-webkit-mask:var(--art-corner) center/contain no-repeat;mask:var(--art-corner) center/contain no-repeat;pointer-events:none}
+:root:is([data-theme="hard"],[data-theme="light"]) .panel{border-radius:0;box-shadow:0 0 0 2px var(--ink)}
 .panel.flat{border:0;background:none;padding:0;box-shadow:none}
 .pn-all{margin:0 0 12px}
-.pn-all .btn{font-family:var(--f-type);font-weight:400;border-style:dashed}
+.pn-all .btn{border-color:transparent;background:none;color:var(--port);padding-left:4px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:14px 15px;min-height:44px;box-shadow:var(--lift);color:var(--ink);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
@@ -637,8 +636,8 @@ button.card.door:hover{transform:none}
 .lot-w{display:inline-block;background:var(--index);color:var(--ink);padding:4px 9px 5px;box-shadow:1px 2px 0 var(--shadow),0 0 0 1px color-mix(in oklab,var(--rule),transparent 40%);transform:rotate(calc(var(--tilt) * var(--wt,-1deg)))}
 .lot-w:nth-child(3n+2){--wt:1.2deg;background:color-mix(in oklab,var(--index),var(--sepia) 14%)}.lot-w:nth-child(3n){--wt:-.4deg;font-family:var(--f-type);font-size:.86em}
 .lot-w:nth-child(5n+4){background:var(--ink);color:var(--card)}
-.lamp{display:inline-block;position:relative;width:34px;height:34px;border:0;padding:0;background:none;vertical-align:middle;margin-top:10px}
-.lamp::before{content:"";position:absolute;inset:0;background:var(--gilt);-webkit-mask:var(--art-door-ideas) center/contain no-repeat;mask:var(--art-door-ideas) center/contain no-repeat;filter:drop-shadow(0 0 6px var(--glow))}
+.lamp{display:inline-block;position:relative;width:40px;height:48px;border:0;padding:0;background:none;vertical-align:middle;margin-top:10px}
+.lamp svg{position:relative;z-index:1;width:100%;height:100%}
 .lamp::after{content:"";position:absolute;left:4px;right:4px;top:12px;height:14px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
 /* the old hero, while any page still uses it */
 .home-hero{position:relative;padding:22px 0 26px;margin-bottom:10px;border-bottom:4px double var(--rule-2)}
@@ -659,16 +658,15 @@ button.card.door:hover{transform:none}
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}
 .ns-row{display:grid;gap:10px}@media (min-width:640px){.ns-row{grid-template-columns:1fr 1fr}}
-.ns-go{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--ink);border-radius:var(--radius);padding:12px 14px 12px 46px;background:var(--card);color:var(--ink);box-shadow:var(--lift);font-family:var(--f-ui);font-weight:700;transition:transform .2s;
- background-image:radial-gradient(circle at 0 50%,var(--paper) 7px,transparent 7.5px),radial-gradient(circle at 100% 50%,var(--paper) 7px,transparent 7.5px)}
-.ns-go::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;background:var(--red);-webkit-mask:var(--art-door-play) center/contain no-repeat;mask:var(--art-door-play) center/contain no-repeat}
-.ns-go span{color:var(--muted);font-size:.9rem;font-weight:500}
-.ns-go:hover{transform:translateX(3px)}
+.ns-go{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:4px;padding:14px 56px 14px 18px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 12px 22px -20px rgba(40,10,20,.6);font-family:var(--f-poster);font-weight:600;font-size:1.12rem;transition:transform .25s,box-shadow .25s}
+.ns-go::after{content:"→";position:absolute;right:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--pri-ink);font-family:var(--f-ui);font-size:1rem;transition:transform .25s}
+.ns-go span{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.92rem;font-weight:400}
+.ns-go:hover{box-shadow:0 0 0 1px var(--red),0 14px 24px -18px rgba(40,10,20,.6)}.ns-go:hover::after{transform:translateX(3px)}
 /* shared page furniture from the shell: content notes, things under wraps, Now use it */
 .content-note{border:1.5px solid var(--rule-2);border-left:5px solid var(--plum);background:var(--card);padding:10px 14px;margin:0 0 16px;border-radius:var(--radius);font-size:.98rem}
 .content-note p{margin:0 0 .4em}.content-note p:last-child{margin:0}
 .locked{position:relative;border:2px dashed var(--rule-2);padding:18px 18px 14px 74px;background:repeating-linear-gradient(-45deg,var(--card) 0 10px,color-mix(in oklab,var(--card),var(--blush) 40%) 10px 20px);border-radius:var(--radius);margin:0 0 14px}
-.locked::before{content:"";position:absolute;left:16px;top:16px;width:42px;height:42px;background:var(--port);-webkit-mask:var(--art-door-play) center/contain no-repeat;mask:var(--art-door-play) center/contain no-repeat}
+.locked::before{content:"";position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--port);-webkit-mask:radial-gradient(circle at 50% 38%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 50% 38%,transparent 5px,#000 5.5px)}
 details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;color:var(--red)!important}
 .now-use{margin-top:22px;padding:14px 16px!important;background:var(--index)!important;border:1px solid var(--rule)!important;border-left:5px solid var(--red)!important;box-shadow:var(--lift)!important}
 .now-use .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--red)}
@@ -677,9 +675,9 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .col-band{width:min(100%,520px);height:auto;margin:0 0 18px;line-height:0;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
 .col-band svg{aspect-ratio:240/96;max-height:150px}
 .col-crest{display:block;border-radius:50%;margin-top:4px}
-.seal{display:block;width:56px;height:56px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 38px no-repeat;box-shadow:0 0 0 1px var(--gilt),0 0 0 4px var(--paper),0 0 0 5px color-mix(in oklab,var(--gilt),transparent 50%);transition:transform .25s,background-color .35s,box-shadow .35s}
+.seal{display:block;width:60px;height:60px;background:var(--crest) center/contain no-repeat;transition:transform .25s,filter .35s}
 .col-crest:hover .seal,.col-crest:focus-visible .seal{transform:translateY(-2px) rotate(-3deg)}
-.col-crest.lit .seal,.col-crest:active .seal{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 4px var(--paper),0 0 0 5px #8e6cc4,0 0 22px 6px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.col-crest.lit .seal,.col-crest:active .seal{filter:drop-shadow(0 0 10px rgba(142,108,196,.7));transform:scale(1.06) rotate(-4deg)}
 .col-school{margin:4px 0 0;display:flex;flex-direction:column;gap:2px}
 .col-school .sc{font-family:var(--f-poster);font-weight:600;color:var(--ink);font-size:1.15rem}
 .col-school .motto{font-family:var(--f-poster);font-style:italic;color:var(--red)}
@@ -726,7 +724,7 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .tp-greet{color:var(--ink)}
 .tp-ed{font-family:var(--f-bill);font-style:normal;letter-spacing:.06em;color:var(--red)}
 .pg-pres{font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0}
-.prog .home-title{font-size:clamp(2.6rem,15cqi,6.2rem);margin:4px 0 10px;text-shadow:none}
+.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 96;letter-spacing:-.015em;text-wrap:balance}
 .pg-play{position:relative;font-family:var(--f-body);font-size:clamp(1.02rem,2.6cqi,1.22rem);color:var(--ink);padding:10px 0;margin:0 auto 14px;max-width:34em}
 .pg-play::before,.pg-play::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 .pg-play::before{top:0}.pg-play::after{bottom:0}
@@ -1207,6 +1205,23 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 /* the telephone rings */
 .phone-ring{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:110;background:var(--ink);color:var(--paper);border:0;border-radius:var(--round);padding:12px 20px 12px 54px;min-height:48px;font-family:var(--f-ui);font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.55);max-width:calc(100vw - 32px)}
 .phone-ring::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;background:var(--red);-webkit-mask:var(--art-icon-phone) center/contain no-repeat;mask:var(--art-icon-phone) center/contain no-repeat}
+/* Edna's calling card: a found secret slides in at the foot of the page, small, and goes by itself (src/features/secrets.js) */
+.eggcard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 24px));padding:12px 10px 12px 12px;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 0 0 1px var(--rule-2),0 20px 40px -14px rgba(20,6,10,.55);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
+.eggcard.in{transform:none;opacity:1}
+.eggcard[hidden]{display:none}
+.ec-art svg{width:52px;height:auto;border-radius:3px}
+.ec-top{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:.95rem}.ec-top b{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted);margin-left:6px}
+.ec-t{margin:0 0 8px;font-size:.92rem;line-height:1.45;max-height:7.4em;overflow:auto}
+.ec-row{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.ec-x{border:0!important;background:none!important;min-height:30px!important;padding:2px 8px!important;font-size:1.2rem!important;color:var(--muted)!important}
+/* where a secret was found: a slow gilt ripple, once */
+.egg-pop{position:relative}
+.egg-pop::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--fringe);pointer-events:none;animation:rk-eggpop 2.2s ease-out both}
+@keyframes rk-eggpop{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+.stage-svg .egg-pop{animation:rk-glint 1.8s ease-in-out}
+/* the Konami code: the company take a bow, everywhere at once */
+html[data-konami] .mount .cut,html[data-konami] .stage-svg .st-man,html[data-konami] .lp .cv-man{animation:rk-bow 2.4s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-bow{0%,100%{transform:none}40%,60%{transform:rotate(-9deg) translateY(2px)}}
 
 /* THE LOOM (src/art/50-loom.js, ART.loom): every fill is a class here, mapped to the --cv-* tokens, so it relights with
    the lighting. Then where the act plates sit (src/art/30-pictures.js; their stock is in 66-plates.css). */
@@ -1253,7 +1268,7 @@ svg.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
 .lp .keyl{fill:none;stroke:var(--lp-ink);stroke-width:1;opacity:.5}
 .lp .keyc{fill:none;stroke:var(--lp-paper);stroke-width:.8;opacity:.7}
 .lp .star{opacity:.8}
-.lp .t-wm{font-family:var(--f-poster);font-weight:600;font-size:46px;fill:var(--lp-paper);letter-spacing:-.01em}
+.lp .t-wm{font-family:var(--f-poster);font-weight:600;font-size:42px;fill:var(--lp-paper);letter-spacing:-.01em}
 .lp .t-sub{font-family:var(--f-poster);font-style:italic;font-size:15px;fill:var(--lp-paper);opacity:.9}
 /* the act cools the prints a little, as it cools the page */
 .lp{filter:saturate(calc(1 - var(--chill,0%) * .9))}
@@ -1264,7 +1279,7 @@ figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
 @media (max-width:640px){figure.plate.side{float:none;width:min(72%,260px);margin:4px auto 18px}}
 .person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(230px,100%);margin:0 0 0 auto}
 .person-top{position:relative}
-@media (max-width:760px){.person-top figure.plate.collage{order:0;margin:0 auto;width:min(260px,80%)}}
+@media (max-width:760px){.person-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}.person-top>div{grid-column:1/-1}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{width:100%;max-width:none}}
 .ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
 @media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
 
@@ -1279,7 +1294,7 @@ div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;bo
 .idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:0 0 16px;overflow:hidden}
 .idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:16px;margin-right:16px}
 .idea-card .idea-pl{order:-1;display:block;margin:0 0 10px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.idea-card .idea-pl svg{aspect-ratio:2/1;object-fit:cover}
+.idea-card .idea-pl svg{height:160px}
 .idea-card:hover .idea-pl{transform:scale(1.03)}
 .idea-card:has(.idea-pl) .idea-sym,.idea-card:has(.idea-pl) .idea-k{display:none}
 .idea-card:has(.idea-pl) b{font-size:1.15rem}
@@ -1363,13 +1378,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 :root:is([data-theme="hard"],[data-theme="light"]),html[data-read="clear"]{--wear:none}
 
 /* ---------- case folders: every panel carries a file tab, staggered like a drawer of files ---------- */
-details.panel{margin-top:22px}
-details.panel[open]>summary .ph3::before{content:none}
-details.panel::before{content:"";position:absolute;top:-13px;left:var(--tab-x,14px);width:min(132px,32%);height:13px;background:var(--tab);opacity:.9;
- clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 100%,0 100%);pointer-events:none}
-details.panel:nth-of-type(4n+2){--tab-x:calc(14px + 22%)}details.panel:nth-of-type(4n+3){--tab-x:calc(14px + 44%)}details.panel:nth-of-type(4n){--tab-x:calc(14px + 66%)}
-:root:is([data-theme="hard"],[data-theme="light"]) details.panel::before{background:var(--ink);opacity:1}
-:root:is([data-theme="hard"],[data-theme="light"]) details.panel[open]::before{background:var(--red)}
+/* (the folder tabs on panels were retired in the 2026 overhaul: panels are plain programme pages) */
 
 /* ---------- rubber stamps: sentence case, worn ink, a slight tilt ---------- */
 .badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:.84rem;line-height:1.3;letter-spacing:.01em;
@@ -1781,7 +1790,14 @@ details.fold>summary{padding:8px 12px}
 .bo-left .lab{display:block}
 
 /* the 1945 poster */
-.pst-ctl{display:grid;gap:6px;justify-items:start}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
+.pst-ctl{display:grid;gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;border-radius:18px;max-width:100%}
+.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;justify-self:stretch}
+.pst-mot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);cursor:pointer;font-family:var(--f-ui);color:var(--ink)}
+.pst-mot span{display:block;width:100%;--lp-paper:#efe1c3;--lp-ink:#1d1424;--lp-red:#c8233a;--lp-gold:#e8b23e;--lp-dusk:#4a3b4a;background:#efe1c3;border-radius:3px}.pst-mot span .mount{display:block;width:44px;margin:4px auto}
+.pst-mot small{font-size:.74rem;line-height:1.2;text-align:center}
+.pst-mot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pri);border-color:var(--pri)}
+.pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
+.pst-fig.is-mot{background:none}.pst-fig.is-mot svg{width:92%;height:auto}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
 .pst-lines{display:flex;flex-wrap:wrap;gap:6px}.pst-lines .chip{cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
 .pst{--p-bg:#efe1c3;--p-ink:#1d1424;--p-hi:#c8233a;margin:0 auto;max-width:420px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px;gap:8px;
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
@@ -1959,6 +1975,61 @@ details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
 .prog:not(.seen) .pg-cast li:nth-child(7) .pg-c{animation-delay:1.38s}.prog:not(.seen) .pg-cast li:nth-child(8) .pg-c{animation-delay:1.6s}
 @keyframes rk-castin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 
+/* ---------- the prints (src/art/30-prints.js): slow and few ---------- */
+/* the gaslight breathes; lit windows come on one at a time; the red thread draws itself in */
+.lp .an-glow{animation:rk-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rk-breathe{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.lp .an-win{animation:rk-win 1.4s ease-out both;animation-delay:calc(.35s + var(--i,0) * .45s)}
+@keyframes rk-win{from{opacity:.15}to{opacity:1}}
+.lp .an-th{animation:rk-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
+@keyframes rk-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lp .an-smoke{animation:rk-smoke 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-smoke{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-4px) scale(1.06);opacity:.3}}
+.lp .an-sway{animation:rk-sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes rk-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lp .an-ring{animation:rk-ringw 3.2s ease-out infinite;animation-delay:calc(var(--i,0) * .3s)}
+@keyframes rk-ringw{0%,55%,100%{opacity:0}15%{opacity:1}}
+.lp .an-flick{animation:rk-flame 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05) skewX(-2deg)}}
+/* the cover assembles like a toy theatre: the house rises into place, then the man walks up to the gate */
+.cov-home .cv-house{animation:rk-flat 1.2s cubic-bezier(.2,.8,.2,1) both}
+.cov-home .cv-man{animation:rk-walk 2.6s cubic-bezier(.3,0,.2,1) .6s both}
+@keyframes rk-flat{from{transform:translate(172px,350px) scale(1.7)}to{transform:translate(172px,330px) scale(1.7)}}
+@keyframes rk-walk{from{opacity:0;transform:translate(172px,452px) scale(1.05)}to{opacity:1;transform:translate(172px,436px) scale(.9)}}
+/* the stage: the pendulum swings; the clock's hands creep */
+html[data-pend] .stage-svg .st-pend-g{animation:rk-sway 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.stage-svg [data-egg="lamp"]:hover .gl{opacity:1}
+.stage-svg .st-cord{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+html[data-cord] .stage-svg .st-cord{transform:translateY(5px)}
+/* prints lift a little under the pointer */
+figure.plate,figure.cover-art,.door-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+figure.plate:hover{transform:translateY(-2px)}
+
+/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .prop) ---------- */
+.mount{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mount:hover{transform:rotate(-2deg) translateY(-2px)}
+.mount .cprop{transform-box:fill-box;transform-origin:50% 100%}
+.mount .cut{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease}
+.mount-inspector:is(:hover,:active) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
+@keyframes rk-photo{0%,100%{transform:none}35%,65%{transform:rotate(-16deg) translate(-1px,-3px) scale(1.12)}}
+.mount-birling:is(:hover,:active) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
+@keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewX(8deg)}50%{transform:skewX(-6deg)}75%{transform:skewX(3deg)}}
+.mount-sheila:is(:hover,:active) .cprop,.mount-gerald:is(:hover,:active) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
+@keyframes rk-glint{0%,100%{filter:none;transform:none}50%{filter:brightness(1.5) drop-shadow(0 0 2px var(--fringe));transform:scale(1.15)}}
+.mount-gerald:is(:hover,:active) .cprop{animation-name:rk-turn}
+@keyframes rk-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}
+.mount-eric:is(:hover,:active) .cprop{animation:rk-tip 2s ease-in-out both}
+@keyframes rk-tip{0%,100%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
+.mount-sybil:is(:hover,:active) .cut{transform:rotate(-2.5deg)}
+.mount-edna:is(:hover,:active) .cprop{animation:rk-chink 1.2s ease-in-out both}
+@keyframes rk-chink{0%,100%{transform:none}25%,75%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(0) rotate(2deg)}}
+.mount-eva:is(:hover,:active) .cut{animation:rk-fill 3.6s ease-in-out both}
+@keyframes rk-fill{0%,100%{opacity:1}50%{opacity:.35}}
+/* the cast steps into place, one after another */
+.pg-cast li{animation:rk-step .7s cubic-bezier(.2,.8,.2,1) both}
+.pg-cast li:nth-child(2){animation-delay:.08s}.pg-cast li:nth-child(3){animation-delay:.16s}.pg-cast li:nth-child(4){animation-delay:.24s}.pg-cast li:nth-child(5){animation-delay:.32s}.pg-cast li:nth-child(6){animation-delay:.4s}.pg-cast li:nth-child(7){animation-delay:.48s}.pg-cast li:nth-child(8){animation-delay:.56s}
+@keyframes rk-step{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -1983,10 +2054,7 @@ details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
 <footer class="colophon" id="colophon">
   <div class="col-band" aria-hidden="true"></div>
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" data-egg="crest" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
-  <p class="col-school"><span class="sc">Fisher More RC High School</span><span class="motto">Fides · Labore · Caritas</span></p>
-  <p class="col-name" data-egg="footer">Reckoning: revision for J. B. Priestley’s <i>An Inspector Calls</i>, AQA GCSE English Literature Paper 2, Section A.</p>
-  <p class="col-imprint"><span>Fisher More</span><em>Printed for Year 10 and Year 11 by the English Department. 2026.</em></p>
-  <p class="col-note">Quotations are short extracts used for study. Check them against your own copy of the play.</p>
+  <p class="col-school" data-egg="footer"><span class="sc">Fisher More RC High School</span><span class="motto">Fides · Labore · Caritas</span></p>
 </footer>
 <dialog id="dlg" aria-label="Look closer at a quotation"></dialog>
 <dialog id="sdlg" aria-label="Search"></dialog>
@@ -1994,6 +2062,7 @@ details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
 <div id="overlay" class="overlay" hidden aria-hidden="true"></div>
 <div id="ruler" class="ruler" hidden aria-hidden="true"></div>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<aside id="eggcard" class="eggcard" role="status" aria-live="polite" aria-label="A secret found" hidden></aside>
 <p id="announce" class="sr" role="status" aria-live="polite"></p>
 <button type="button" class="edna-peek" id="edna-peek" data-act="ednaPeek" hidden aria-label="Someone is in the corner"></button>
 <button type="button" class="phone-ring" id="phone-ring" data-act="phoneAnswer" hidden>The telephone is ringing. Answer it.</button>
@@ -2095,7 +2164,7 @@ const ART={
    src/art/20-scenery.js takes each <g class="cut"> as a mask (--sil-<id>) for quotation slips. */
 (()=>{
  const M=(id,label,body)=>`<svg viewBox="0 0 120 150" class="sil sil-${id}" role="img" aria-label="${label}"><ellipse class="m-fr" cx="60" cy="75" rx="57.6" ry="72.6"/><ellipse class="m-bg" cx="60" cy="75" rx="53.6" ry="68.6"/><ellipse class="m-ln" cx="60" cy="75" rx="55.4" ry="70.4"/><g class="cut">${body}</g></svg>`;
- const P=(d,c)=>`<path${c?` class="${c}"`:""} fill-rule="evenodd" d="${d}"/>`;
+ const P=(d,c)=>`<path${c?` class="${c} cprop"`:""} fill-rule="evenodd" d="${d}"/>`;
  const birling=P("M51.8 120.1C44 119.7 35 118.1 29.7 116.2C27.7 115.6 24.6 114.2 24.2 113.9C24.2 113.8 24.3 112.8 24.4 111.7L24.7 109.6L24.1 109.1C22.2 107.6 22.2 107.6 22.4 106.6C22.7 104.8 23 104.7 24 105.5C24.6 106 25.1 106.2 25.2 106.1C25.5 105.7 25.7 104.8 25.4 104.8C25.3 104.8 25.2 104.7 25.2 104.5C25.2 104.4 25.3 104.3 25.5 104.4C25.8 104.5 26.2 104 26.9 102.7C27.9 100.8 28.9 99.2 30.5 96.9L31.4 95.7L30.9 95.1L30.5 94.5L29 96.2C26.9 98.5 25.2 100.6 24.5 101.8C23.9 102.9 23.6 103.2 23.9 102.5C24.1 101.9 22.7 100.6 21 99.7C19.6 99.1 17.3 97 16.5 95.7C15.5 93.9 15.4 93.7 15.7 92.9C15.9 92.4 16.1 91.6 16.1 90.9C16.1 90.2 16.3 89.6 16.6 89.3C16.9 88.9 17 88.5 17 87.9C16.9 87.3 17.1 87 17.6 86.4C18.2 85.8 18.3 85.5 18.2 85.1C17.5 83.2 19.5 82.2 21.4 83.5L22.1 84L22 83.3C21.9 82.8 21.7 82.5 21.2 82.3C19.2 81.4 18.2 79.6 18.2 77.2C18.2 76.3 18.3 75.7 18.4 75.9C18.5 76.1 19.8 76.2 22.9 76.3L27.2 76.3L27.2 77.6C27 79.8 26.1 81.3 24.2 82.2C23.2 82.8 22.8 83.4 23.7 83.1C24 83 24.3 83.2 24.7 83.7C25 84.1 25.6 84.5 26 84.7C26.5 84.8 27 85.4 27.5 86.1C28 86.7 28.5 87.5 28.7 87.8C29.2 88.5 29.7 90.9 29.8 92.6C29.8 93.2 29.9 93.9 30 94C30.2 94.3 32.2 95.4 32.3 95.3C32.3 95.3 32.6 94.6 32.9 93.9C35.8 86.7 41.7 78.4 47.3 73.5C49.4 71.7 49.6 71.5 49.6 70.7C49.6 69.8 50.1 67.7 50.3 67.4C50.4 67.3 50.9 67.3 51.3 67.4C52 67.7 52 67.7 52 67.2C52 66.8 51.6 66.4 50.5 65.7C48.6 64.4 46.9 62.9 46.3 61.8C46 61.3 45.6 60.9 45.2 60.8C42.8 60.3 42.1 57.5 43.9 55.8C44.5 55.3 44.7 54.1 44.3 53.8C43.9 53.6 44 52.9 44.4 52.5C44.7 52.1 44.7 52 44.5 51.6C44.2 51.2 44.3 50.8 44.8 49.6C45.4 47.9 45.5 48 43.9 47.5C43 47.1 42.7 46.8 42.5 46.4C42.2 45.4 42.5 44.9 45.3 42C47.3 40 47.6 39.5 47.4 39.1C47.1 38.5 47.1 37.8 47.5 37.5C47.7 37.4 48 37 48.3 36.5C48.6 36 49.1 35.4 49.4 35.1C49.7 34.9 50.2 34.1 50.5 33.5C51.9 30.6 55.8 27.8 59.6 26.8C67.1 24.9 72.4 25.9 76.6 30.1C77.6 31.1 78.9 32.3 79.4 32.6C80.2 33 81 34 81 34.4C81 34.5 80.7 34.2 80.3 33.8C79.6 33 79.6 33 80.4 34.2C81.4 35.6 83.7 40.3 83.7 40.9C83.7 41.1 83.5 40.9 83.3 40.5L83 39.8L83.1 40.6C83.2 41.1 83.5 41.8 83.8 42.2C84.4 43 84.6 43.7 84.2 43.4C84.1 43.3 84 43.8 84.1 44.5C84.2 45.4 84.1 45.6 84 45.3C83.7 44.6 83.4 45.8 83.7 46.8C84 47.8 83.8 48.9 83.4 48.3C83.3 48.1 83.2 48.2 83.2 48.7C83.2 49.5 82.5 51.2 82.5 50.6C82.5 50 82.1 50.5 81.9 51.4C81.8 52.4 80.6 54.1 79.9 54.3C79.2 54.5 79.3 58.1 79.9 58.2C80.1 58.3 80.5 58.9 80.8 59.7C82.2 63.4 83.1 64.5 88.2 68.6C95.5 74.4 97.4 76.6 100 81.7C102.7 87.1 103.5 91 103.7 99C103.9 106 104 105.5 100.8 108.6C93.9 115.2 83.2 118.9 67.1 120C64.1 120.3 55.1 120.3 51.8 120.1ZM42.6 89.9C51 78.8 65.1 66.3 76.6 60C78.4 59 79.3 58.4 79.2 58.2C79.1 58 78.9 57.9 78.8 57.9C78.6 58 76.3 58.7 73.5 59.4C63.3 62.2 57.6 64.5 55.2 66.7C53.6 68.1 53.7 68.8 55.2 67.7C55.8 67.3 56.7 67 57.2 66.9L58.1 66.7L58 68.3C57.8 70.2 57.2 72.8 56.7 73.3C56.3 73.7 55.6 73.5 54.7 72.6C53.8 71.9 52.7 71.8 52.1 72.4C51.8 72.6 51.2 73 50.6 73.3C48.4 74.5 43.6 83 41 90.1C39.8 93.4 39.7 93.8 40.4 92.9C40.6 92.6 41.6 91.2 42.6 89.9ZM53.2 68.3C53.4 68.1 53.3 67.9 52.9 67.5L52.3 66.9L52.3 67.5C52.3 68.4 52.6 68.6 53.2 68.3Z")+P("M21.7 81.7C21.9 81.2 20.8 80.6 20.5 81.1C20 81.9 18.4 78.9 18.4 77.1L18.4 76.5L22.1 76.5C24.5 76.5 25.9 76.5 25.9 76.7C25.9 76.8 26.1 76.9 26.3 76.9C26.5 76.9 26.6 76.8 26.5 76.7C26.4 76.6 26.5 76.5 26.6 76.5C26.7 76.5 26.9 76.8 26.9 77.2C26.9 78.4 26.4 79.8 26.1 79.8C25.9 79.7 25.8 79.9 25.8 80.1C25.9 80.3 25.7 80.7 25.4 80.9C25.1 81.2 24.9 81.3 24.9 81.1C24.9 80.7 24.4 80.8 24.3 81.2C24 81.9 23.7 82 22.6 82C21.8 82 21.6 81.9 21.7 81.7ZM19.5 76.9C19.6 76.8 19.4 76.7 19.1 76.7C18.9 76.7 18.6 76.8 18.6 76.9C18.6 77.1 18.8 77.2 19 77.2C19.2 77.2 19.4 77.1 19.5 76.9Z","acc");
  const sybil=P("M51.7 120.4C42.8 119.5 33.6 117.8 32.8 116.8C32.6 116.7 32.3 115.1 32 113.4C31.5 110.6 31.3 110 30.3 108.2C27.9 103.8 27.5 102.3 28.2 99.1C28.5 97.6 28.5 96.5 28.4 94.3C28.2 90 29.1 87.3 31.7 84.6C32.1 84.2 32.9 83.3 33.4 82.7C34.8 81.1 36.5 80.3 38.6 80.3C40 80.3 40.3 80.2 41.3 79.5C42.2 78.8 42.6 78.6 43.5 78.6C45.6 78.6 48.9 80.7 51.2 83.4C52.7 85.2 52.9 85.4 52.4 84.6C50.7 81.8 49.1 80.3 46.5 79C45.6 78.5 45 78.2 45.2 78.2C45.3 78.2 46.1 77.5 47 76.7C48.7 75.1 49.9 73.4 50.8 71.1C51.1 70.3 51.4 69.7 51.5 69.7C52 69.7 56.7 71.7 61.9 74.2C63.8 75 64.5 75.3 64.5 75C65 73.8 66.4 73.4 67.2 74.3C67.8 74.9 68.3 76.9 68 77.7C67.9 78.2 68.5 78.9 71.8 81.8C72.8 82.6 74.3 84.2 75.1 85.2C77.4 88.1 77.6 88.1 75.5 85.2C74.3 83.4 74.4 83.2 76.3 83.2C77.9 83.2 79.3 83.9 80.7 85.5C82.6 87.4 83.6 89.8 84.1 93.6C84.2 94.7 84.4 95.2 85.3 96.1C85.8 96.7 86.4 97.5 86.6 98C86.8 98.5 87.3 99.5 87.8 100.3C91.3 105.8 91.4 108.5 88.8 114.2L87.7 116.4L85.1 117.3C81.8 118.3 76.5 119.4 72.1 119.9C69 120.3 54.3 120.6 51.7 120.4ZM67.2 79.3C68 77.7 67.5 74.8 66.4 74.3C65.2 73.9 64.3 77.6 65.2 79.3C65.7 80.4 66.6 80.4 67.2 79.3ZM64.8 72.6C62.9 71.7 57.3 69.6 54.7 68.8L52.2 68L52.2 66.9L52.3 65.8L51.3 66.3C50.8 66.6 50.3 66.9 50.3 67C50.3 67.5 48.7 68 47.4 68C46 68 44.4 67.4 43.6 66.6C43.3 66.2 42.8 66.2 41.1 66.2C38.9 66.2 37.3 65.6 36 64.2C35.2 63.3 34.1 61 34.1 60.1C34.1 59.3 33.4 58.1 32.6 57.2C31.7 56.4 31.4 54.4 31.8 52.7C32 51.8 32.2 50.7 32.3 50.2C32.5 49 33.7 47.8 35.2 47.4L36.3 47.2L36.1 45.8C36 44.5 36.1 44.3 36.7 43.4C37.2 42.6 37.3 42.2 37.3 41.3C37.2 39.3 37.8 37.7 39.3 36.1C40 35.3 40.7 34.4 40.9 34C41.1 33.6 41.5 33.1 41.9 32.8C42.3 32.5 43.1 31.8 43.7 31.2C45.5 29.5 47.5 28.7 50.5 28.3C51.8 28.1 52.5 27.9 53.1 27.5C54.6 26.3 55.5 26 57.9 25.8C59.7 25.7 60.8 25.5 61.9 25C63.2 24.4 63.9 24.3 65.3 24.3C67.9 24.3 68.7 24.7 71 27.4C71.4 27.9 71.5 28 71.5 27.7C71.2 27.1 72.1 27.5 72.7 28.3C73.2 29 73.2 31.2 72.7 31.6C72.5 31.8 72.3 32.1 72.3 32.3C72.3 32.6 72.2 33 72 33.3C71.7 33.9 71.8 34 72.7 35.2C73.3 35.9 73.9 36.9 74.2 37.6C74.4 38.2 75 39.6 75.5 40.5C76.5 42.4 76.6 43 76.2 43.5C75.6 44 76.2 44.9 79 47.8C82.5 51.4 82.5 51.6 79.7 52.8C78.9 53.1 78.8 53.9 79.2 55.8C79.3 56.3 79.3 56.6 79 56.8C78.7 57.1 78.7 57.2 79 57.7C79.4 58.2 79.4 58.3 79 58.9C78.5 59.7 78.5 60.3 79.1 61.4C80.4 63.9 79.5 64.9 75.9 65.1C70.4 65.5 68.9 66.4 67.7 70.5C66.9 73.3 66.7 73.4 64.8 72.6ZM59.3 62C59.5 61.7 59.5 61.4 59.2 60.4C59 59.7 58.8 58.9 58.8 58.6C58.8 58.4 58.7 58.3 58.7 58.4C57.9 61.1 57.8 61.7 58.1 62C58.5 62.5 58.9 62.5 59.3 62ZM59.2 57.5C59.3 57 58.6 56.7 58.3 57C57.9 57.4 58.2 58.1 58.7 58C59 58 59.2 57.7 59.2 57.5Z")+P("M65.2 79.3C64.6 78.1 64.8 75.4 65.5 74.7C66.5 73.7 67.5 74.9 67.5 77.1C67.5 79.8 66.2 81.1 65.2 79.3ZM58.1 62C57.8 61.7 57.9 61.1 58.7 58.4C58.7 58.3 58.8 58.4 58.8 58.6C58.8 58.9 59 59.7 59.2 60.4C59.7 62.1 59 63.1 58.1 62ZM58.2 57.7C58.1 57.5 58.1 57.2 58.3 57C58.6 56.7 59.3 57 59.2 57.5C59.1 58.1 58.3 58.2 58.2 57.7Z","gold");
  const sheila=P("M57 120.6C52.5 120.4 43.2 119.4 42 118.9C41.1 118.6 39 112.5 36.4 102.7C32.5 87.8 33.1 88.6 25.7 87.7C23.2 87.4 22.5 87.2 21.6 86.7C21 86.3 19.6 85.5 18.6 84.9C16.8 84 16.4 83.6 15.1 81.9C14.3 80.8 13.4 79.5 13 79C11.7 77.5 12.9 76.8 14.7 78.1C15.3 78.6 15.7 79 15.7 79.1C15.8 79.2 16.2 79.7 16.6 80.2C17.6 81.2 17.5 81 16 78.8C15.6 78.2 15.5 77.8 15.7 77.6C16.1 77.2 16.9 77.7 18.4 79.4C20.5 81.8 21.6 82.3 25.2 82.2C26.6 82.2 27.5 82.2 27.2 82.1C26.8 82 26.7 81.9 26.8 81.6C26.9 81.3 26.5 81.2 26.3 81.5C26 81.9 23.7 81.8 23 81.4C22.6 81.1 22.5 81.1 22.5 81.4C22.5 81.9 22.3 81.9 21.4 81.5C20.4 81 20.7 80.3 22.1 80C22.6 79.9 22.8 80 22.7 80.3C22.5 80.6 22.6 80.6 22.8 80.3C23.1 79.9 26.3 80.1 26.6 80.5C26.7 80.6 27.7 80.7 28.8 80.8C34.5 81 36.3 82.5 39.3 90C41.5 95.5 43.7 99.8 45.9 103.2C46.9 104.7 47.8 106 47.8 105.9C47.9 105.9 47.4 104.8 46.8 103.6C44.7 99.2 44.8 97.5 47.5 93.6C48.7 91.8 49.2 90.8 49.7 89C50.7 85.6 51.8 83.5 53.3 82.1C54.6 80.9 56.7 79.8 57.8 79.8C58.8 79.8 62.3 78.4 63 77.7C64.2 76.3 63.7 73.6 61.4 68.8C59.6 64.9 59.4 64.7 56.7 66.4C54.2 68 53 68.4 51.7 68.5C50.4 68.5 49.4 67.7 49.4 66.8C49.4 65.9 48.8 65.1 48 64.6C47.4 64.3 47.2 63.9 47.2 63.6C47.2 63.2 47 62.9 46.5 62.7C45.8 62.5 45.7 62.3 45.7 61.4C45.7 60.1 45.4 59.7 44.2 59.7C42.4 59.7 42.3 59.2 43.2 56.5C44.2 53.6 44 52.4 42.6 50.5C42.2 50.1 41.6 49 41.3 48.3C40.7 46.9 40.7 46.8 39.3 46.4C36.9 45.7 35 43 35.4 41.2C35.5 40.8 35.7 39.8 35.8 38.9C36.1 36.8 36.7 35.7 38.4 34.6C39.2 34.1 40.6 33 41.5 32.1C43.4 30.3 44.6 29.6 46.8 29.1C48 28.8 49 28.3 50.7 27.2C53.4 25.4 55 24.7 57.6 24.4C58.6 24.2 60 24 60.6 23.9C63.4 23.3 66.9 24.1 69.3 25.9C69.7 26.2 71 26.9 72.1 27.5C76.4 29.6 79.4 34.2 80.3 40.3L80.6 42.2L82 42.4C85 42.6 88 45.4 88.1 47.9C88.1 48.3 88.3 48.9 88.6 49.2C90.2 51.2 90.7 54.2 89.6 56.3C89 57.3 87.2 59 86.7 59C86.5 59 86.1 59.5 85.8 60.1C83.8 63.5 78.8 64.1 75.8 61.3L75.2 60.8L75.4 61.4C76.9 66.7 81.5 72.7 87 76.9L88.9 78.3L87.1 78.3C84.1 78.3 81.4 79.7 76.9 83.5C75.7 84.5 73.7 86.3 72.2 87.5C68.8 90.4 67.4 91.2 63.7 92.4C57.2 94.6 53.9 93.8 54.3 90.3C54.5 88.6 57.9 82 59.6 80.1C60.3 79.3 59.7 79.5 58.6 80.4C57.5 81.4 55.4 84.6 53.7 87.9C51.7 91.7 51.9 93.8 54.3 95C57.8 96.7 66.4 94.4 72.2 90C73.2 89.3 75.6 87.3 77.4 85.6C83.2 80.3 85.6 78.9 89 78.9C94.2 78.9 99.2 87.8 99.6 98C99.8 104 98.9 106.2 94.3 110.2C93.4 111 93 111.6 92.4 113.4C91.5 115.8 91.9 115.5 86.7 117C82.7 118.2 77 119.3 72.5 119.9C69.8 120.3 60.9 120.8 59.4 120.7C59 120.7 57.9 120.6 57 120.6ZM85.1 48.8C85 46.9 84.2 45.4 82.6 44.6C81.2 43.7 81.1 43.9 82.2 45.1C83.5 46.5 84.4 48.3 84.6 50.2C84.8 52.2 85.2 51.1 85.1 48.8Z")+P("M22.9 82C22.7 81.9 22.5 81.6 22.5 81.4C22.5 81.1 22.6 81.1 23 81.4C23.7 81.9 25.9 81.9 26.3 81.5C26.7 81.1 27 81.4 26.6 81.9C26.3 82.3 23.6 82.4 22.9 82ZM26.4 80.2C26.2 79.9 25.9 79.5 25.6 79.5C25.1 79.3 25 78.9 25.4 78.9C25.8 78.9 26.9 80.1 26.9 80.5C26.9 81 26.7 80.9 26.4 80.2ZM22.9 79.9C23.3 79 24.4 78.4 24.4 79.1C24.4 79.3 24.2 79.4 24 79.4C23.7 79.4 23.3 79.7 23 80L22.5 80.7L22.9 79.9ZM24 78.2C24 77.5 25.1 77.3 25.4 77.9C25.6 78.3 25.5 78.6 25.1 78.6C25 78.6 24.9 78.4 25 78.2C25.2 77.8 25.1 77.8 24.9 78.1C24.4 78.7 24 78.7 24 78.2Z","gold");
@@ -2443,7 +2512,7 @@ const ART={
  /* ---------- the cover: the Birlings' house at dusk, a lamp in the street and a man at the gate. Each lit window
     goes dark as you finish an act (data-acts on the cover figure, from progress), and the windows can be tapped. ---------- */
  const cover=()=>print(300,440,
-  sky(300,440,330)+moon(250,128,13)+
+  sky(300,440,330)+`<g data-egg="moon" class="egg-t">${moon(250,170,12)}<circle cx="250" cy="170" r="20" fill="transparent"/></g>`+
   P("xd","M0 300Q40 286 80 292Q130 280 170 290Q230 276 300 288L300 340L0 340Z")+
   P("hk","M0 318Q40 306 90 312Q150 300 210 310Q260 300 300 306L300 340L0 340Z")+
   at(172,330,1.7,PR.house([1,1,1,1,1]),false,"cv-house")+
@@ -2451,7 +2520,7 @@ const ART={
   R("xk",0,330,300,6)+at(46,424,1.02,PR.lamppost())+
   at(172,342,.55,PR.gate())+
   at(172,436,.9,inspector({hat:true}),false,"cv-man")+
-  `<g class="cv-title"><text x="150" y="54" text-anchor="middle" class="t-wm">Reckoning</text><text x="150" y="80" text-anchor="middle" class="t-sub">An Inspector Calls</text></g>`,
+  `<g class="cv-title"><text x="150" y="44" text-anchor="middle" class="t-sub">J. B. Priestley</text><text x="150" y="86" text-anchor="middle" class="t-wm">An Inspector</text><text x="150" y="128" text-anchor="middle" class="t-wm">Calls</text></g>`,
   {cls:"cov-home",nokey:true});
 
  /* ---------- act plates ---------- */
@@ -2583,12 +2652,12 @@ const ART={
   `<rect class="st-wall" width="1200" height="170"/><rect class="wp" width="1200" height="130"/><rect class="st-wain" y="118" width="1200" height="52"/><path class="sp" d="M0 118H1200" opacity=".4"/>`+
   /* the window: the town at dusk, or the moon and the ship in the black-out */
   G("",`<rect class="sk st-sky" x="300" y="26" width="120" height="92"/>`+moon(392,44,7)+`<g class="st-town">${P("xd","M300 118V96L310 92V84H318V92L330 88V78H338V88L352 92V100L364 94V82H372V94L386 98V90H394V98L420 94V118Z")}${R("xg an-win",344,104,3,4)}${R("xg an-win",380,106,3,4).replace("an-win\"","an-win\" style=\"--i:1\"")}</g>`+
-   `<g class="st-ship">${at(352,112,.42,PR.ship())}</g>`+P("st-frame","M296 122V40Q296 18 360 18T424 40V122ZM302 116V42Q302 24 360 24T418 42V116Z")+R("st-frame",358,24,4,92)+R("st-frame",302,62,116,3)+R("st-frame",290,118,140,6)+
+   `<g class="st-ship" data-egg="ship">${at(352,112,.42,PR.ship())}</g>`+P("st-frame","M296 122V40Q296 18 360 18T424 40V122ZM302 116V42Q302 24 360 24T418 42V116Z")+R("st-frame",358,24,4,92)+R("st-frame",302,62,116,3)+R("st-frame",290,118,140,6)+
    P("xr st-drape","M276 14H312Q300 60 312 122H290Q280 70 276 14Z")+P("xr st-drape","M444 14H408Q420 60 408 122H430Q440 70 444 14Z")+R("xk",270,10,180,6)+
    `<g class="st-cord" data-egg="cord"><path class="sg" d="M436 16V72"/><circle class="xg" cx="436" cy="76" r="4"/></g>`,"st-window")+
   /* the fireplace and the clock */
-  G("",R("xk",92,98,146,66)+P("xd","M120 164V126Q120 108 165 108T210 126V164Z")+C("gl an-glow",165,150,26)+P("xg an-glow","M150 164Q156 146 165 150Q172 140 180 164Z")+R("xk",78,91,174,7)+
-   at(165,90,.62,PR.clock()).replace('class="hands sk1"','class="hands sk1 st-hands"')+at(112,90,.6,PR.candle())+at(218,90,.6,PR.candle()),"st-fire")+
+  G("",R("xk",92,98,146,66)+P("xd","M120 164V126Q120 108 165 108T210 126V164Z")+`<g data-egg="fire">${C("gl an-glow",165,150,26)+P("xg an-glow","M150 164Q156 146 165 150Q172 140 180 164Z")}</g>`+R("xk",78,91,174,7)+
+   `<g data-egg="clock">${at(165,90,.62,PR.clock()).replace('class="hands sk1"','class="hands sk1 st-hands"')}</g>`+at(112,90,.6,PR.candle())+at(218,90,.6,PR.candle()),"st-fire")+
   /* the lamp: tap it (the Inspector's light) */
   `<g class="st-lamp" data-egg="lamp">${C("gl an-glow",470,72,48)}${at(470,166,2.6,P("xk","M-7 0Q0 -4 7 0ZM-.8 -3L.8 -3L.8 -36L-.8 -36Z")+P("xr","M-9 -36L9 -36L5.4 -48L-5.4 -48Z")+P("xk","M-9 -36L9 -36L8.6 -34.6L-8.6 -34.6Z"))}</g>`+
   /* the table, laid */
@@ -2598,12 +2667,12 @@ const ART={
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+
    at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
-   E("xg",800,52,15,19)+E("xd",800,52,12,16)+G("",P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z"),"st-portrait"),"st-side")+
+   `<g data-egg="portrait">${E("xg",800,52,15,19)}${E("xd",800,52,12,16)}${P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z")}</g>`,"st-side")+
   /* the door: once the bell has rung, someone is standing in it */
   G("",R("xk",944,30,128,6)+R("xk",950,36,116,130)+R("st-doorlight",960,46,96,120)+`<path class="xk st-leaf" d="M960 46L1030 40V166L960 166Z"/>`+C("xg",1022,108,2.2)+
    `<g class="st-man">${at(1000,166,1.12,inspector({hat:true}))}</g>`+`<g class="st-edna" data-egg="edna-door">${at(1050,166,.9,maid({tray:false}))}</g>`,"st-door")+
   /* the grandfather clock */
-  G("",P("xk","M1096 166V70Q1096 52 1110 46Q1124 52 1124 70V166Z")+C("xp",1110,64,7.6)+P("sk1 st-hands","M1110 64V59M1110 64L1114 66")+R("xd",1104,92,12,40)+`<path class="sg an-sway st-pend" d="M1110 94V122"/>`+C("xg",1110,124,3.4)+R("xk",1090,160,40,6),"st-clock")+
+  G("",P("xk","M1096 166V70Q1096 52 1110 46Q1124 52 1124 70V166Z")+C("xp",1110,64,7.6)+P("sk1 st-hands","M1110 64V59M1110 64L1114 66")+R("xd",1104,92,12,40)+`<g data-egg="pendulum" class="st-pend-g"><path class="sg st-pend" d="M1110 94V122"/>${C("xg",1110,124,3.4)}<rect x="1102" y="90" width="16" height="40" fill="transparent"/></g>`+R("xk",1090,160,40,6),"st-clock")+
   R("xk",0,164,1200,6)+`</svg>`;
 
  /* ================= THE CONTRACT ================= */
@@ -2620,7 +2689,7 @@ const ART={
  ART.plate.steps=idea(at(120,210,2.4,PR.stairs())+at(176,94,.9,lady({young:true})),R("xg",0,0,240,240));
  ART.emblem={};for(const k in EMB)ART.emblem[k]=EMB[k]();
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
-  exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",teachers:"teachers",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
+  exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
  ART.page={};for(const k in PG)ART.page[k]=ART.emblem[PG[k]];
  /* the three doors on the title page: a print band across the top of each */
  const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
@@ -2634,13 +2703,29 @@ const ART={
   `<path class="sk1" d="M10 6H50Q50 46 30 50Q10 46 10 6Z" style="stroke-width:2"/><path class="xk" d="M28.6 50H31.4V78L44 84V86H16V84L28.6 78Z"/><path class="sp" d="M15 12Q15 34 22 42" style="stroke-width:1.6"/></svg>`;
  /* the colophon's vignette: the house, a lamp, a long shadow */
  ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+at(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
+ ART.lamp=`<svg ${NS} class="lp" viewBox="-14 -44 28 46" aria-hidden="true" focusable="false">${PR.tablelamp()}</svg>`;
+ ART.ednaCard=`<svg ${NS} class="lp" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect class="xo" width="64" height="80" rx="3"/>${at(26,76,.66,maid({}))}</svg>`;
+ /* the 1945 poster maker's motifs: Labour and union emblems, redrawn in the house style (inked by the poster's palette) */
+ const mot=(b)=>`<svg ${NS} class="lp motif" viewBox="0 0 200 160" aria-hidden="true" focusable="false">${b}</svg>`;
+ ART.motif={
+  sun:{name:"Rising sun",svg:mot(at(100,140,1.2,PR.sun())+R("xk",0,140,200,20)+at(100,140,.9,PR.terrace(5)))},
+  door:{name:"Open door",svg:mot(at(100,150,1.9,PR.door(true))+at(100,138,1.05,crowd(3)))},
+  roof:{name:"A roof for all",svg:mot(at(100,150,2.1,PR.roof()))},
+  sticks:{name:"Bundle of sticks",svg:mot(at(100,150,2.6,PR.sticks()))},
+  shuttle:{name:"Shuttle and rose",svg:mot(at(104,120,2,PR.shuttle()))},
+  homes:{name:"Homes and trowel",svg:mot(at(84,150,1.5,PR.terrace(3))+at(160,150,1.6,PR.trowel()))},
+  flag:{name:"Red flag",svg:mot(at(84,154,2.2,PR.flag())+at(100,154,1,crowd(5)))},
+  ballot:{name:"Ballot box",svg:mot(at(100,150,3,PR.ballot()))},
+  crowd:{name:"The people",svg:mot(at(100,156,1.7,crowd(6))+TH("M10 90Q100 50 190 90",0))}
+ };
  ART.stage=stage();
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
   const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
   const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
   /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
-  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}})}catch(e){}
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}
+   const pd=e.target.closest&&e.target.closest('[data-egg="pendulum"]');if(pd)document.documentElement.toggleAttribute("data-pend")})}catch(e){}
 })();
 
 /* THE EVIDENCE BOARD: ART.loom (the slot keeps its old name). After Daisy's references of red thread and linked figures, and her
@@ -6240,7 +6325,7 @@ const SBS_ESSAY={
  context:"The play is set in 1912 but was written in 1945, so the audience knows what the Birlings do not."
 };
 
-/* teacher notes: behind the Teachers switch. Practical, short. Adaptations for particular needs are on the main Teachers page. */
+/* teacher notes: behind the Teachers switch. Practical, short. */
 const SBS_TEACH={
  intro:"A calmer route for pupils moving from a 3 to a 4, or from a 4 to a 5. It chunks the play, the people, the ideas and the quotations, then builds one paragraph from a question. Every page has the same shape: a short opening, one thing to do, then three ticks.",
  how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: With help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as Look closer.","Work is saved in this browser under Step by step. Pupils can keep it with My work."],
@@ -6260,7 +6345,7 @@ const SBS_TEACH={
   ["Writes about one moment only","Ask for a link to an earlier or later moment.","Step 4: link, and Step 5: pick three","essay"],
   ["Adds context that does not fit","Take the context out. Does the paragraph still work? Then say how it changes the meaning.","Step 5: the link job","essay"]],
  sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five ideas, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
- more:"For practical adaptations for particular needs, see the Teachers page."
+ more:"The Classroom page has big, plain boards for the front of the room."
 };
 
 /* Edna’s list. Each secret: id, riddle (what the pupil reads), how (mechanic id), arg (parameter for the mechanic), hint, qid (optional bank quote), reveal (what the pupil learns).
@@ -6357,7 +6442,29 @@ reveal:"«millions and millions and millions of Eva Smiths and John Smiths»: an
 {id:"s40",riddle:"Make every choice a director has to make.",how:"direct-all",arg:"",hint:"In Direct it, answer all six.",qid:"q62",
 reveal:"The last stage direction ends on a stare: «As they stare guiltily and dumbfounded, the curtain falls.» Every staging decision is a choice about what the audience is left looking at."},
 {id:"s41",riddle:"Try to be the Inspector.",how:"quiz-ins",arg:"",hint:"In Which character are you?, lean towards the Inspector every time.",qid:"q21",
-reveal:"Nobody gets to be the Inspector. He sets the rules: «One person and one line of inquiry at a time.» You can only be one of the people he questions."}
+reveal:"Nobody gets to be the Inspector. He sets the rules: «One person and one line of inquiry at a time.» You can only be one of the people he questions."},
+{id:"s42",riddle:"Some codes are older than this guide. Up, up, down, down, and so on.",how:"konami",arg:"",hint:"On a keyboard: up, up, down, down, left, right, left, right, B, A.",
+reveal:"The whole company takes a bow. Priestley would approve of an ensemble: in the end nobody in the family gets a solo exit."},
+{id:"s43",riddle:"Pull the cord by the dining-room curtains.",how:"tap",arg:"cord",hint:"In the drawing room at the very top of the page, beside the window.",
+reveal:"In a house like the Birlings’, a cord or a bell called a servant. Somebody is always listening at the edge of this play."},
+{id:"s44",riddle:"After the cord, see who comes to the door.",how:"tap",arg:"edna-door",hint:"Pull the curtain cord first, then look at the doorway in the drawing room.",
+reveal:"Edna answers the door, announces the Inspector and carries the port. She sees everything and is asked nothing."},
+{id:"s45",riddle:"Find the moon over Brumley.",how:"tap",arg:"moon",hint:"On the programme cover on the title page.",
+reveal:"The whole play happens in one spring evening in 1912, in one room, in something close to real time. The moon barely moves."},
+{id:"s46",riddle:"In the black-out, look out of the dining-room window.",how:"tap",arg:"ship",hint:"Switch the lighting to Black-out in Settings, then look through the window at the top of the page.",qid:"q11",
+reveal:"The Titanic sank on 15 April 1912, days after the Birlings’ dinner. Birling has just called it «unsinkable, absolutely unsinkable». The 1945 audience knew."},
+{id:"s47",riddle:"Stop the clock on the mantelpiece.",how:"tap",arg:"clock",hint:"In the drawing room, above the fire.",
+reveal:"Each act picks up exactly where the last left off. No time is skipped, so nobody on stage gets a chance to tidy their story."},
+{id:"s48",riddle:"Warm your hands at the fire.",how:"tap",arg:"fire",hint:"The fireplace in the drawing room.",
+reveal:"The Inspector warns that if people will not learn, they will be taught in «fire and blood and anguish». In 1945 the audience had just lived through it twice."},
+{id:"s49",riddle:"Who hangs over the sideboard?",how:"tap",arg:"portrait",hint:"A little oval picture in the drawing room.",
+reveal:"A portrait on the wall keeps the family’s image. The Inspector’s photograph does the opposite: it shows each of them a face they would rather not see."},
+{id:"s50",riddle:"Type the name of the one who serves.",how:"type",arg:"edna",hint:"Four letters. She brings the port.",
+reveal:"Edna has only a handful of lines, and every one is polite. That politeness is the sound of a class system working smoothly."},
+{id:"s51",riddle:"Type the year the play was first staged.",how:"type",arg:"1945",hint:"In Moscow, then London the next year.",
+reveal:"A play set in 1912 and first staged in 1945: the audience watch the Birlings with thirty-three years of hindsight, and two wars."},
+{id:"s52",riddle:"Set the grandfather clock going.",how:"tap",arg:"pendulum",hint:"By the door in the drawing room.",
+reveal:"Priestley was fascinated by time: he wrote several ‘time plays’. In this one the clock only runs forward, until the last telephone call seems to wind it back."}
 ];
 
 const SOON={
@@ -6553,92 +6660,6 @@ const CNOTES=[
 {id:"power",h:"A note on power",where:["act.2","person.gerald","person.eric","person.sybil"],text:"These pages deal with a powerful man’s relationship with a much poorer young woman, and with a pregnancy. The play judges the adults, and so should you, with evidence."},
 {id:"drink",h:"A note on drink",where:["person.eric","act.3"],text:"Eric’s drinking comes up here. The play treats it as one more thing the family prefers not to look at."},
 {id:"class",h:"A note on language",where:["person.sybil","person.birling","quotes"],text:"Some of the lines are cruel about poor people and about women. They are quoted so that you can see how the play exposes them."}
-];
-
-const TEACH=[
-{k:"using",h:"Using Reckoning in lessons",note:"The site is built so pupils can use it alone, and so you can use any section in five minutes with a class.",items:[
-{t:"Look closer on the board",how:"Project one quotation’s explosion. Cover the analysis, ask pupils to predict the method and the effect, then reveal. Repeat with a second quotation and let a pupil run it."},
-{t:"Who said it?",how:"Use the game as a retrieval starter. Pause on any line that splits the room and ask: how do you know? Pupils should point to register, a pronoun, or a stage direction, not to a hunch."},
-{t:"Order the chain, twice",how:"Run the chain game in happened order, then revealed order. Ask: why does Priestley reveal Sybil before Eric? The answer is the dramatic irony of Act 2."},
-{t:"Past-question wall",how:"Put three past questions on the board. Pupils choose one by the argument they can make, not the quotation they like. Ten seconds each, then justify."},
-{t:"Models as a ladder",how:"Show the grade 4 and grade 6 paragraphs on the same question. Ask what changed. Then give the grade 6 and ask pupils to write what would lift it before showing the lift note."}]},
-
-{k:"starters",h:"Lesson starters",note:"Five minutes, no prep.",items:[
-{t:"Do now retrieval",how:"Three questions: last lesson, last week, last term. Pupils answer without notes, mark in pairs, correct in another colour. The ‘I have a test soon’ Do now bank has ready-made ones."},
-{t:"One-sentence act",how:"Pupils summarise an act in one plain sentence, naming who does what to whom. Compare two or three and agree the best before any technique is named."},
-{t:"Which quotation fits?",how:"Show a question and two possible quotations. Pupils choose one and justify it in one sentence. This trains selection, which examiners keep asking for."},
-{t:"Same play, new prompt",how:"Give a familiar quotation and a new question. Pupils say which part of the analysis changes, and which stays."},
-{t:"Spot the stage direction",how:"Read a stage direction aloud with the character name removed. Pupils guess whose it is and say which word gave it away."}]},
-
-{k:"hinges",h:"Hinge questions",note:"Newly written classroom questions, not past-paper items. One answer, ten seconds, then follow up.",items:[
-{t:"The telephone call",how:"Which best explains the final telephone call’s relevance to responsibility? A: It adds another event. B: It reopens scrutiny after some characters think the danger has passed. C: It proves everyone has changed. Answer: B. Follow up: identify whose response before the call makes this significant."},
-{t:"Remembering a moment",how:"A pupil remembers the moment but not the exact quotation. Best action? A: Invent a plausible quotation. B: Describe the moment accurately and explain its relevance. C: Leave all evidence out. Answer: B. Follow up: distinguish a claim about structure from a claim about a particular word."},
-{t:"Context for the factory dismissal",how:"Which context link best supports analysis of Eva’s factory dismissal? A: A detached list of dates. B: Explanation of how employer control over wages and jobs restricts workers’ choices. C: An unsupported statement that all wealthy people are cruel. Answer: B. Follow up: connect that relationship to Priestley’s presentation of Birling."},
-{t:"The ring",how:"Why does Sheila refuse the ring in Act 3? A: She no longer loves Gerald. B: Taking it back would restore the old arrangement without reflection. C: The Inspector told her to. Answer: B, and the play supports it. Ask for a line that shows it."},
-{t:"Eric’s phrase",how:"What does ‘turns nasty’ do? A: It describes a mood. B: It softens an admitted threat. C: It proves he is innocent. Answer: B. Follow up: why must analysis not let a euphemism soften the first encounter?"}]},
-
-{k:"debate",h:"Debate lines",note:"Five-minute talk tasks. Insist on a quotation or a moment in every answer.",items:[
-{t:"Is Gerald a good man?",how:"Two sides. One uses his rescue of Daisy; the other uses the ring in Act 3 and the word ‘install’. Ask the room to move to the side the evidence supports at the end."},
-{t:"Does it matter who the Inspector is?",how:"Pupils argue that it does and does not, using the hospital check and the final call. Land on the point that the admitted conduct stands either way."},
-{t:"Eric or Sybil: whose harm is worse?",how:"The word ‘worst’ replaces analysis with judgement. Ask instead: who had which power, what was foreseeable, how did each respond afterwards?"},
-{t:"Is Priestley only attacking capitalism?",how:"Weigh the evidence for (profit sums, disposable labour) and the complications (Gerald’s kindness, Sheila’s growth, the Inspector’s ‘one body’)."},
-{t:"Are the young automatically better?",how:"Use Gerald, Sheila and Eric. Pupils decide whether age or willingness to learn explains the difference."}]},
-
-{k:"modelling",h:"Modelling and think-aloud",note:"Show the decision, not only the finished answer.",items:[
-{t:"Choosing evidence aloud",how:"‘This line is interesting but does not answer this question. I will choose this other one because…’ Ask pupils to explain your choice before they write."},
-{t:"Fade the models",how:"Work in three passes: a complete model, then a model with the analysis blanked, then the question only. Use the models page: grade 4 to grade 6, then grade 6 to grade 8."},
-{t:"Label the ladder",how:"Give a model with the AO labels hidden. Pupils annotate where each objective is working, then compare with the printed labels. Disagreements are the best bit."},
-{t:"One idea, increasingly developed",how:"Take one claim and develop it in four sentences: observation, explanation, dramatic analysis, exploration. Use Sheila and responsibility. These illustrate development, not separate marked levels."}]},
-
-{k:"feedback",h:"Marking and feedback",note:"Our suggested routine, drawn from the progression notes. Not an AQA process.",items:[
-{t:"Read the whole essay, then place it",how:"Identify its dominant quality using the AQA grid (six levels, 30 marks). Record content out of 30 and AO4 out of 4 separately."},
-{t:"One priority the pupil can act on",how:"‘After this reference, explain how the contrast makes Sheila’s changed judgement visible.’ One target, not six."},
-{t:"Rewrite straight away",how:"Pupils rewrite the relevant passage immediately. Assess whether the explanation improved, not whether the paragraph is longer."},
-{t:"Check transfer",how:"Recheck on a different question with less support. A polished copied paragraph does not establish independent attainment."},
-{t:"Moderate borderline scripts",how:"Compare with a colleague and with official examples. AQA’s 2014 commentary is illustrative and gives no numerical mark for its Inspector Calls example, so do not present it as a certified grade 9 essay."},
-{t:"Grades and levels are different",how:"A GCSE grade comes from the whole qualification (160 marks), not from this essay. For context only, June 2025 thresholds were: grade 4 at 62 out of 160, grade 5 at 77, grade 7 at 108, grade 9 at 136. They are not predictions or targets for one question."}]},
-
-{k:"examiner",h:"What examiners have said",note:"From the 2023 to 2025 reports in the department brief. No 2026 report has been found, so no 2026 findings are claimed.",items:[
-{t:"One learnt paragraph for every question",how:"Give two question focuses and ask which evidence belongs where. Pupils drop irrelevant material on a third question."},
-{t:"Plot takes over",how:"Add ‘This matters to the question because…’ after a precise event. Improve the explanation before adding more plot."},
-{t:"Terminology instead of analysis",how:"Remove the label and ask what the choice reveals. Restore the term if it helps precision."},
-{t:"Quotation without context",how:"Establish speaker, situation and what the reference demonstrates, so evidence supports the claim it follows."},
-{t:"Detached context",how:"Link one social condition or power relationship to a specific action: say how class, gender or money affects a choice."},
-{t:"Vague audience effect",how:"Replace ‘makes us feel shocked’ with what is revealed, challenged or made uncertain, and why."},
-{t:"Frequently used references",how:"The Titanic, golf and Sheila’s vocabulary are not banned. Their relevance and explanation decide whether they help, as the 2025 report noted."}]},
-
-{k:"access",h:"Adaptations for different needs",note:"Classroom applications, not diagnoses or exam entitlements. Assess the barrier before choosing support; these are hypotheses to test through pupil work.",items:[
-{t:"Insecure reading accuracy or fluency",how:"Read a short passage aloud expressively while pupils follow. Coordinate targeted assessment with your SENCo. Check: can the pupil understand the passage when decoding demands drop, and then find supporting detail?"},
-{t:"Loses track of speakers and identities",how:"Name speakers clearly. Keep a compact relationship map, including Eva Smith and Daisy Renton as the identities the Inspector presents. Separate events from their later revelation. Check: can they rebuild who did what and which information has been revealed so far?"},
-{t:"Literal reading; irony or implied motives unclear",how:"Separate what a character says, what they appear to believe and what the audience can infer. Model one discrepancy with Birling’s predictions. Check: can they explain why Birling’s confidence undermines his authority?"},
-{t:"Unfamiliar vocabulary or cultural knowledge",how:"Pre-teach a few essential words and relationships: employer and employee, charity, reputation, responsibility. Reuse them in explanation. Check: can they give a new example and explain the meaning?"},
-{t:"Overload from several tasks at once",how:"Put the passage and prompts together, teach comprehension before analysis and give one visible instruction at a time. Check: does the pupil complete the reasoning with fewer reminders?"},
-{t:"Difficulty starting or organising writing",how:"Oral rehearsal, a partly completed plan and one optional sentence frame. Model a decision, not only a finished paragraph. Check: can they complete an unfamiliar example with a reduced prompt?"},
-{t:"Transcription or motor effort hides understanding",how:"Compare oral reasoning with written composition. Trial suitable technology and coordinate with the SENCo. Do not judge understanding by handwriting speed."},
-{t:"Attention or task management",how:"Short, purposeful stages, a visible goal, a planned checkpoint and a low-distraction layout. Agree individual support."},
-{t:"Low confidence with inference",how:"Offer two plausible interpretations, locate evidence, then justify the stronger one. Allow thinking time before discussion. Check: do they choose and support a view rather than echo a partner?"},
-{t:"Pupils with English as an additional language",how:"Ask what they already know about drama and inference in any language. A bilingual plot preview or home-language annotation can help, then return to Priestley’s English for analysis. Teach the task language: ‘presents’ asks about construction, ‘how far’ invites a qualified judgement. Contrast everyday and literary meanings of character, power and responsibility. Model relationships with because, whereas, although and therefore. Assess oral interpretation and written English separately."},
-{t:"Gradual release",how:"I do: model why one moment supports this question. We do: choose between two moments and explain one choice together. You do, supported: write from a small selection of evidence with an optional frame. You do, independent: change the question or scene and reduce the frame to prompts. Review: reduce support on performance, not a fixed date. A frame that supplies the interpretation can hide what a pupil understands."},
-{t:"Classroom support is not exam access",how:"Read-aloud, translations, glossaries and frames used for learning are not automatically authorised in the exam. Consult the SENCo and exams officer and the current JCQ and AQA rules."}]},
-
-{k:"care",h:"Handling sensitive content",note:"The play deals with death by suicide, sexual coercion and poverty. A few practical points.",items:[
-{t:"Name the content before you start",how:"Tell the class what Act 3 contains. Offer a quiet word or alternative task without making a fuss."},
-{t:"Keep the language measured",how:"Use the play’s own wording and the notes’ cautions: Eric admits intimidation and the circumstances raise serious concerns about consent. Do not speculate beyond the text or treat it as romance."},
-{t:"Suicide: factual and brief",how:"Discuss the death as the play presents it and what it asks of the characters. Avoid detail beyond the text, and be ready to signpost pastoral support."},
-{t:"Eva is a character, not a case",how:"Keep the focus on Priestley’s choices. Pupils who identify with her story are better served by analysis than by speculation about her."}]},
-
-{k:"exit",h:"Exit tickets",note:"Three minutes at the end of a lesson.",items:[
-{t:"One word",how:"Write one word from today’s quotation that did the most work, and one sentence about why."},
-{t:"Claim and cost",how:"Write one claim you can now make about Birling, and one thing you would need to prove it."},
-{t:"Rival reading",how:"Write a sentence starting ‘Another reading is…’ about today’s moment. Mark it as a reading."},
-{t:"The ring",how:"In two sentences, say what the ring means at the start, in Act 2 and in Act 3."}]},
-
-{k:"sequence",h:"A short unit, if you want one",note:"A suggested sequence, not a requirement. Adapt it to your timetable.",items:[
-{t:"Lesson 1: the chain",how:"Read Act 1. Build the chain of events from the first three confessions. Look closer at “unsinkable, absolutely unsinkable” and “a man has to mind his own business and look after himself and his own”."},
-{t:"Lesson 2: secrets and traps",how:"Read Act 2. Compare Gerald’s story with Sheila’s sarcasm. Look closer at “Girls of that class –” and the Go and look for the father passage. Discuss dramatic irony through delay."},
-{t:"Lesson 3: after the Inspector",how:"Read Act 3. Discuss what each character does when the Inspector has gone. Look closer at “We are members of one body” and the final stage direction."},
-{t:"Lesson 4: planning",how:"Choose a past question. Pupils build a thesis and plan on the Write page, then use Worked examples with the fade set to “mine first”. Plan in five minutes, share, swap."},
-{t:"Lesson 5: write and lift",how:"Write one paragraph. Compare with the model that sits one level above. Rewrite the weakest sentence."}]}
 ];
 
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
@@ -6841,7 +6862,7 @@ const TABS=[
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
 const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam"};
-const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"],["teachers","For teachers","Lesson ideas and adaptations"]];
+const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups, each under a small bill heading (Learn the play, Practise, The exam, Yours) */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-h" aria-hidden="true">${GROUP_NAMES[i]}</span><span class="tg-b">${b}</span></span>`}).join("");
 const MENU_EMB=["learn","practise","examroom","notebook"];
@@ -6879,7 +6900,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"",planner:"",games:"games",book:"",classroom:"",teachers:"",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"",planner:"",games:"games",book:"",classroom:"",edna:"",help:""};
 const SUB_LABEL={play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -6893,7 +6914,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Ideas",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",teachers:"For teachers",edna:"Edna’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Ideas",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
@@ -6912,7 +6933,7 @@ function render(keep){
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
-  if(S.recall&&!["classroom","help","teachers"].includes(r.v))html=RECALL_BAN+html;
+  if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
   $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
@@ -7347,8 +7368,7 @@ const NEXT_DEFAULT={
  steps:[["See worked examples","Watch an essay get built, then try it yourself.",go_("write.worked")],["Visit the Exam room","What the marks are for.",go_("exam")]],
  games:[["Review today","Questions due, then something new.",go_("games.review")],["Write something","Use what you know in a sentence.",go_("write")]],
  book:[["Review today","Questions due now, then new ones.",go_("games.review")],["Plan an essay","Build a thesis, then plan your paragraphs.",go_("write.thesis")]],
- classroom:[["Teacher notes","Lesson ideas and adaptations.",go_("teachers")],["Past questions","Pick a question for the board.",go_("pastq")]],
- teachers:[["Classroom boards","Big, plain boards for the front of the room.",go_("classroom")],["How to use","Every tool, in a few lines.",go_("help")]],
+ classroom:[["Teaching with Step by step","Notes for each step and a plan for six sessions.",go_("steps.teachers")],["Past questions","Pick a question for the board.",go_("pastq")]],
  help:[["Start with the play","Three acts and the chain of events.",go_("play")],["Settings","Quick set-ups, Recall, text size and more.",`data-act="toggleDisp"`]],
  edna:[["Back to the play","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
@@ -7429,7 +7449,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={pastq:["y2025"],soon:["plans"],teachers:["t-using"],play:["acts"],act:["onstage","key"],person:["about","quotes"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:[],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
+const FOLD_OPEN={pastq:["y2025"],soon:["plans"],play:["acts"],act:["onstage","key"],person:["about","quotes"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:[],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -7945,7 +7965,7 @@ function sbTeachers(){const on=sbTeachOn();
   <section class="sbsec" aria-labelledby="sb-t2"><h3 class="ph3" id="sb-t2">Each step</h3><div class="matrix-wrap"><table class="sbtable"><thead><tr><th scope="col">Step</th><th scope="col">Pupils can</th><th scope="col">Teaching note</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody>${SBST.map(s=>`<tr><th scope="row">${s.n}. ${esc(s.t)}</th><td>${esc(s.goal)}</td><td>${esc((SBT.steps||{})[s.id]||"")}</td><td>${goBtn("steps."+s.id,"Open","sm")}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="sbsec" aria-labelledby="sb-t3"><h3 class="ph3" id="sb-t3">Diagnose</h3><p class="note">A symptom, a quick check in class, and where to send the pupil.</p><div class="matrix-wrap"><table class="sbtable"><thead><tr><th scope="col">You notice</th><th scope="col">Quick check</th><th scope="col">Go to</th></tr></thead><tbody>${arr(SBT.diag).map(d=>`<tr><th scope="row">${esc(d[0])}</th><td>${esc(d[1])}</td><td>${goBtn("steps."+d[3],d[2],"sm")}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="sbsec" aria-labelledby="sb-t4"><h3 class="ph3" id="sb-t4">Six short sessions</h3><p class="note">About 25 minutes each, or the second half of a lesson.</p><ol class="sbsess">${arr(SBT.sessions).map(s=>`<li><span class="n">${esc(s[0])}</span><b>${esc(s[1])}</b> <span>${esc(s[2])}</span></li>`).join("")}</ol></section>
-  <p class="note">${esc(SBT.more||"")} ${goBtn("teachers","Open the Teachers page","sm")} ${goBtn("steps","Back to the start","sm")}</p>`}
+  <p class="note">${esc(SBT.more||"")} ${goBtn("classroom","Classroom boards","sm")} ${goBtn("steps","Back to the start","sm")}</p>`}
 
 /* ---------- the view ---------- */
 VIEWS.steps=(a,b)=>{
@@ -8293,10 +8313,11 @@ ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()
      perfect-who     get every line right in Who said it?
      direct-all      make every choice in Direct it
      quiz-ins        in Which character are you?, lean towards the Inspector
+     konami          the Konami code on the keyboard (up up down down left right left right B A): the company take a bow
    Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
    Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
 const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
-const EGG_IDS={"ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+const EGG_IDS={"konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);
@@ -8337,6 +8358,7 @@ function eggHowText(e){const n=e.need;
    case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
    case "morning":return "in Settings, switch Morning on, then off again";
    case "evening":return "open the page after six in the evening";
+   case "konami":return "press up, up, down, down, left, right, left, right, B, A";
    case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
    case "perfect-who":return "get all eight right in Who said it?";
    case "direct-all":return "make all six choices in Direct it";
@@ -8351,15 +8373,21 @@ const eggHas=mech=>EGGS.some(e=>e.mech===mech);
 const eggFound=id=>U.eggs.includes(id);
 const eggNorm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
+/* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Edna's calling card slides
+   in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
+   itself; nothing flashes. The full riddle and reveal stay on Edna's list. */
+let EGGT=null;
+function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
-  const d=$("#edlg");const q=e.qid&&QUOTE(e.qid);
-  if(quiet||$("#dlg").open||$("#dlg-sw").open){const t=$("#toast");t.innerHTML=`You found one of Edna’s secrets. <button type="button" class="t-undo" data-act="eggShow" data-id="${esc(e.id)}">Show me</button>`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},6000);return}
-  d.innerHTML=`<div class="dlg-top"><div><p class="mono">Edna’s list · ${U.eggs.length} of ${EGGS.length}</p><h2 class="h2s" id="egg-title" tabindex="-1">You found one</h2></div><button type="button" class="x" data-act="closeE">Close</button></div>
-   <p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${lensBtn(q.id)}</div>`:""}
-   <div class="row"><button type="button" class="btn" data-go="edna">Open Edna’s list</button></div>`;
-  openDlg(d);const h=$("#egg-title");if(h)h.focus({preventScroll:true})}
-ACT.closeE=()=>$("#edlg").close();
-ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e&&!$("#dlg").open&&!$("#dlg-sw").open)eggReveal(e)};
+  const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Edna’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
+   <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
+  clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
+  c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
+ACT.closeE=()=>{const c=$("#eggcard");if(c){c.classList.remove("in");c.hidden=true}clearTimeout(EGGT)};
+ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e)eggReveal(e)};
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();
@@ -8371,9 +8399,13 @@ function eggType(v,fromSearch){const n=eggNorm(v);if(!n)return false;
   if(!hit)return false;
   if(eggFound(hit.id)){toast("You have found that one already");return true}
   eggFind(hit);return true}
-function eggTap(target){
+function eggTap(target,el){
   if(/^prop\./.test(target))propSeen(target.slice(5));
-  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/dim|flicker/i.test(e.how||""))dim();eggFind(e)})}
+  EGGS.filter(e=>e.mech==="tap"&&e.target===target&&!eggFound(e.id)).forEach(e=>{if(target==="lamp"||/dim|flicker/i.test(e.how||""))dim();eggPop(el);eggFind(e)})}
+/* the Konami code: up, up, down, down, left, right, left, right, B, A */
+const KONAMI=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let KN=0;
+document.addEventListener("keydown",e=>{const k=String(e.key||"").toLowerCase();KN=k===KONAMI[KN]?KN+1:(k===KONAMI[0]?1:0);
+  if(KN===KONAMI.length){KN=0;R.dataset.konami="";setTimeout(()=>delete R.dataset.konami,4200);EGGS.filter(x=>x.mech==="konami"&&!eggFound(x.id)).forEach(x=>eggFind(x))}});
 function eggVisit(r){
   EGGS.filter(e=>e.mech==="visit"&&!eggFound(e.id)&&(e.target===r.key||e.target===r.v+(r.a?"."+r.a:""))).forEach(e=>eggFind(e,true));
   eggCorner()}
@@ -9050,15 +9082,17 @@ VIEW_GAMES.poster=()=>{
   const lines=arr(PST.lines).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)),o=nb("poster")||{};
   const line=lines.includes(o.line)?o.line:lines[0],pal=arr(PST.palettes).some(p=>p[0]===o.pal)?o.pal:(PST.palettes[0]||["red"])[0];
   const fig=arr(PST.figures).includes(o.fig)?o.fig:PST.figures[0],hd=o.head!=null?o.head:(PST.heads[0]||"");
+  const MOT=(typeof ART!=="undefined"&&ART.motif)||{},mk=Object.keys(MOT),mot=o.motif==="cast"||!mk.length?"cast":(MOT[o.motif]?o.motif:mk[0]);
   return `${gameHead("Make a 1945 poster","In 1945 the streets were covered in election posters: big words, two or three colours, one figure. The play opened that year. Make the poster Priestley might have liked.")}
   <section class="panel flat pst-make no-print"><div class="pst-ctl">
    <label class="lab" for="pst-head">Headline</label><input class="inp" id="pst-head" data-in="pstHead" maxlength="40" value="${esc(hd)}" list="pst-heads" autocomplete="off"><datalist id="pst-heads">${arr(PST.heads).map(h=>`<option value="${esc(h)}">`).join("")}</datalist>
    <p class="lab">The line</p><div class="pst-lines" role="group" aria-label="The line">${lines.map(id=>`<button type="button" class="chip" data-act="pstSet" data-k="line" data-v="${id}" aria-pressed="${id===line}">${esc(QUOTE(id).text.length>48?QUOTE(id).text.slice(0,46)+"…":QUOTE(id).text)}</button>`).join("")}</div>
    <p class="lab">Colours</p><div class="seg" role="group" aria-label="Colours">${arr(PST.palettes).map(([k,l])=>`<button type="button" data-act="pstSet" data-k="pal" data-v="${k}" aria-pressed="${k===pal}">${esc(l)}</button>`).join("")}</div>
-   <p class="lab">Figure</p><div class="seg" role="group" aria-label="Figure">${arr(PST.figures).map(k=>`<button type="button" data-act="pstSet" data-k="fig" data-v="${k}" aria-pressed="${k===fig}">${esc(whoName(k))}</button>`).join("")}</div></div>
+   ${mk.length?`<p class="lab">Picture</p><div class="pst-mots" role="group" aria-label="Picture">${mk.map(k=>`<button type="button" class="pst-mot" data-act="pstSet" data-k="motif" data-v="${k}" aria-pressed="${k===mot}" title="${esc(MOT[k].name)}"><span aria-hidden="true">${MOT[k].svg}</span><small>${esc(MOT[k].name)}</small></button>`).join("")}<button type="button" class="pst-mot" data-act="pstSet" data-k="motif" data-v="cast" aria-pressed="${mot==="cast"}"><span aria-hidden="true">${personArt(fig,"")}</span><small>One of the cast</small></button></div>`:""}
+   ${mot==="cast"?`<p class="lab">Figure</p><div class="seg" role="group" aria-label="Figure">${arr(PST.figures).map(k=>`<button type="button" data-act="pstSet" data-k="fig" data-v="${k}" aria-pressed="${k===fig}">${esc(whoName(k))}</button>`).join("")}</div>`:""}</div>
    ${PST.note?`<p class="note">${rich(PST.note)}</p>`:""}</section>
   <section class="panel flat pst-out" data-print="poster"><figure class="pst" data-pal="${esc(pal)}"><p class="pst-top">An Inspector Calls · 1945</p><h3 class="pst-h" id="pst-h">${esc(hd)}</h3>
-   <div class="pst-fig">${personArt(fig,"pst-mount")}</div><blockquote class="pst-q">“${esc(QUOTE(line).text)}”</blockquote><figcaption class="pst-by">${esc(whoName(QUOTE(line).who))}, ${esc(actLabel(QUOTE(line).act))}</figcaption></figure>
+   <div class="pst-fig${mot==="cast"?"":" is-mot"}">${mot==="cast"?personArt(fig,"pst-mount"):MOT[mot].svg}</div><blockquote class="pst-q">“${esc(QUOTE(line).text)}”</blockquote><figcaption class="pst-by">${esc(whoName(QUOTE(line).who))}, ${esc(actLabel(QUOTE(line).act))}</figcaption></figure>
    <div class="row no-print"><button type="button" class="btn" data-act="printPage" data-what="poster">Print the poster</button>${lensBtn(line)}</div></section>
   <section class="panel flat no-print"><p class="lh">${rich(PST.why)}</p>${ta("notes.poster.why","Two sentences.",3,"Why this line")}</section>`};
 IN.pstHead=t=>{nbSet("poster.head",t.value);saveSoon();const h=$("#pst-h");if(h)h.textContent=t.value};
@@ -9163,7 +9197,7 @@ VIEWS.planner=()=>{
   ${nextStep([["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`],["Past questions","Plan one.",`data-go="pastq"`]])}`};
 CH.rpDate=t=>{const r=rpState();r.date=t.value;nbSet("rp",r);save();rerender()};
 CH.rpTick=t=>{const r=rpState();r.done=r.done||{};if(t.checked)r.done[t.dataset.id]=true;else delete r.done[t.dataset.id];nbSet("rp",r);save();const m=$(".plan-day");rerender()};
-/* ================= VIEWS: My notebook, classroom, teachers ================= */
+/* ================= VIEWS: My notebook, classroom ================= */
 const trailRows=()=>arr(U.notes.trail).map(s=>String(s).split("\t")).filter(x=>x[0]&&x[1]);
 const ago=iso=>{const d=Date.now()-new Date(iso).getTime();if(!(d>=0))return "";const m=Math.round(d/6e4);return m<2?"just now":m<60?m+" minutes ago":m<1440?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"};
 function keptCard(s){const q=QUOTE(s.id);
@@ -9240,7 +9274,7 @@ function boardBody(k){
     <p class="row"><button type="button" class="btn pri" data-act="bingoCall">Call a line</button><button type="button" class="btn" data-act="bingoNew">New card</button><button type="button" class="btn" data-act="printPage" data-what="bingo">Print this card</button></p>`}
   if(k==="timer")return `<div class="board-timers">${[1,3,5,10].map(m=>clockHTML("cls"+m,m,m+" minute"+(m>1?"s":""))).join("")}</div>`;
   return ""}
-VIEWS.classroom=()=>`${head("For teachers","Classroom","Big, plain boards for the front of the room. Press Present in the bar for larger text. Answers stay covered until you tap them.")}
+VIEWS.classroom=()=>`${head("In the classroom","Classroom","Big, plain boards for the front of the room. Press Present in the bar for larger text. Answers stay covered until you tap them.")}
   <div class="row cls-focus" role="group" aria-label="What the boards follow"><span class="lab">Boards follow</span><span class="seg">${segBtns("clsFocusKind",clsFocus().k,[["all","The whole play"],["person","A person"],["act","An act"]])}</span>${clsFocus().k==="person"?`<label class="sr" for="cls-fid">Person</label><select id="cls-fid" data-ch="clsFocusId">${PPL.map(p=>`<option value="${p.id}"${clsFocus().id===p.id?" selected":""}>${esc(p.name)}</option>`).join("")}</select>`:clsFocus().k==="act"?`<label class="sr" for="cls-fid">Act</label><select id="cls-fid" data-ch="clsFocusId">${ACTL.map(a=>`<option value="${a.n}"${String(clsFocus().id)===String(a.n)?" selected":""}>${esc(actLabel(a.n))}</option>`).join("")}</select>`:""}</div>
   <div class="row cls-pick" role="group" aria-label="Boards">${BOARDS.map(([k,l])=>`<button type="button" class="tog" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`).join("")}<button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}">Present</button></div>
   <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}>${boardBody(V.cls)}</section>`;
@@ -9266,23 +9300,6 @@ CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsE=t=>{V.clsE=t.value;rerender()};
 function boardRefresh(){if(ROUTE.v==="classroom"&&V.cls==="explode")rerender()}
 CH.clsP=t=>{V.clsP=t.value;rerender()};
 
-/* ---------- teachers ----------
-   TEACH[] {k, h, note, items:[{t, how}]}. Anything that is for adults (adaptations, sensitive content) lives here and nowhere else. */
-const teachItem=it=>typeof it==="string"?`<li>${rich(it)}</li>`:`<li>${it.t?`<b>${rich(it.t)}</b>`:""}${it.how?` ${rich(it.how)}`:""}${!it.t&&!it.how?loose(it):""}</li>`;
-function teachPanel(x,i){
-  if(typeof x==="string")return panel("t-"+i,"Notes "+(i+1),para(x));
-  const title=pick(x,"h","title","name","head")||"Notes "+(i+1),items=arr(x.items);
-  const body=(x.note?`<p class="note">${rich(x.note)}</p>`:"")+(items.length?`<ul class="list teach-items">${items.map(teachItem).join("")}</ul>`:"");
-  return panel("t-"+(x.k||i),title,body||loose(Object.assign({},x,{h:undefined,title:undefined,k:undefined})))}
-VIEWS.teachers=()=>{
-  const t=TCH;let ps="";
-  if(Array.isArray(t))ps=t.map(teachPanel).join("");
-  else if(isObj(t))ps=Object.keys(t).map((k,i)=>panel("t"+i,niceKey(k),loose(t[k]))).join("");
-  const secrets=EGGS.length?panel("secrets","Edna’s list, with answers",`<p class="note">Spoilers. How each secret is found.</p><ul class="list">${EGGS.map(e=>`<li>${rich(e.riddle||"")} <span class="note">Found by: ${esc(eggHowText(e))}</span></li>`).join("")}</ul>`,{d:2}):"";
-  return `${head("For teachers","For teachers","Practical ideas for using the guide in a lesson. Everything in the guide is free of marks and logins: pupils’ work stays in their own browser.")}
-  ${ps||empty("Teacher notes are not written yet")}
-  ${panel("use","Using the guide with a class",`<ul class="list"><li>The <button type="button" class="link" data-go="classroom">Classroom</button> page has boards for the front of the room.</li><li>Show levels: Must know for everyone, Useful for most, Stretch for those arguing about readings.</li><li>Pupils can save their work to a file from My notebook and bring it back on another device.</li><li>The <button type="button" class="link" data-go="planner">planner</button> turns a test date into a day-by-day plan.</li></ul>`)}
-  ${secrets}`};
 /* ================= VIEWS: title page and How to use ================= */
 const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
@@ -9311,9 +9328,9 @@ VIEWS.home=()=>{
  <div class="prog-leaf">
   ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Programme</span></p>
-  <p class="pg-pres">The English Department presents</p>
-  <h1 class="home-title" data-egg="title">Reckoning<span class="tp-dot">.</span></h1>
-  <p class="pg-play"><i>An Inspector Calls</i>, a play in three acts by J. B. Priestley</p>
+  <p class="pg-pres">J. B. Priestley’s</p>
+  <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
+  <p class="pg-play">A play in three acts, first staged in 1945. Revised with <i>Reckoning</i>, a guide from the English Department.</p>
   <p class="tp-line">An evening in spring, 1912, seen from 1945.</p>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
   <h2 class="pg-h">Tonight’s performance</h2>
@@ -9324,7 +9341,7 @@ VIEWS.home=()=>{
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
-  <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1"></button>
+  <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1">${art("lamp")}</button>
  </div>
  <div class="prog-cast"><h2 class="pg-h">The cast, in order of appearance</h2><ul class="pg-cast">${cast}</ul></div>
 </section>

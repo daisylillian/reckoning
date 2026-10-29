@@ -173,15 +173,17 @@ VIEW_GAMES.poster=()=>{
   const lines=arr(PST.lines).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)),o=nb("poster")||{};
   const line=lines.includes(o.line)?o.line:lines[0],pal=arr(PST.palettes).some(p=>p[0]===o.pal)?o.pal:(PST.palettes[0]||["red"])[0];
   const fig=arr(PST.figures).includes(o.fig)?o.fig:PST.figures[0],hd=o.head!=null?o.head:(PST.heads[0]||"");
+  const MOT=(typeof ART!=="undefined"&&ART.motif)||{},mk=Object.keys(MOT),mot=o.motif==="cast"||!mk.length?"cast":(MOT[o.motif]?o.motif:mk[0]);
   return `${gameHead("Make a 1945 poster","In 1945 the streets were covered in election posters: big words, two or three colours, one figure. The play opened that year. Make the poster Priestley might have liked.")}
   <section class="panel flat pst-make no-print"><div class="pst-ctl">
    <label class="lab" for="pst-head">Headline</label><input class="inp" id="pst-head" data-in="pstHead" maxlength="40" value="${esc(hd)}" list="pst-heads" autocomplete="off"><datalist id="pst-heads">${arr(PST.heads).map(h=>`<option value="${esc(h)}">`).join("")}</datalist>
    <p class="lab">The line</p><div class="pst-lines" role="group" aria-label="The line">${lines.map(id=>`<button type="button" class="chip" data-act="pstSet" data-k="line" data-v="${id}" aria-pressed="${id===line}">${esc(QUOTE(id).text.length>48?QUOTE(id).text.slice(0,46)+"…":QUOTE(id).text)}</button>`).join("")}</div>
    <p class="lab">Colours</p><div class="seg" role="group" aria-label="Colours">${arr(PST.palettes).map(([k,l])=>`<button type="button" data-act="pstSet" data-k="pal" data-v="${k}" aria-pressed="${k===pal}">${esc(l)}</button>`).join("")}</div>
-   <p class="lab">Figure</p><div class="seg" role="group" aria-label="Figure">${arr(PST.figures).map(k=>`<button type="button" data-act="pstSet" data-k="fig" data-v="${k}" aria-pressed="${k===fig}">${esc(whoName(k))}</button>`).join("")}</div></div>
+   ${mk.length?`<p class="lab">Picture</p><div class="pst-mots" role="group" aria-label="Picture">${mk.map(k=>`<button type="button" class="pst-mot" data-act="pstSet" data-k="motif" data-v="${k}" aria-pressed="${k===mot}" title="${esc(MOT[k].name)}"><span aria-hidden="true">${MOT[k].svg}</span><small>${esc(MOT[k].name)}</small></button>`).join("")}<button type="button" class="pst-mot" data-act="pstSet" data-k="motif" data-v="cast" aria-pressed="${mot==="cast"}"><span aria-hidden="true">${personArt(fig,"")}</span><small>One of the cast</small></button></div>`:""}
+   ${mot==="cast"?`<p class="lab">Figure</p><div class="seg" role="group" aria-label="Figure">${arr(PST.figures).map(k=>`<button type="button" data-act="pstSet" data-k="fig" data-v="${k}" aria-pressed="${k===fig}">${esc(whoName(k))}</button>`).join("")}</div>`:""}</div>
    ${PST.note?`<p class="note">${rich(PST.note)}</p>`:""}</section>
   <section class="panel flat pst-out" data-print="poster"><figure class="pst" data-pal="${esc(pal)}"><p class="pst-top">An Inspector Calls · 1945</p><h3 class="pst-h" id="pst-h">${esc(hd)}</h3>
-   <div class="pst-fig">${personArt(fig,"pst-mount")}</div><blockquote class="pst-q">“${esc(QUOTE(line).text)}”</blockquote><figcaption class="pst-by">${esc(whoName(QUOTE(line).who))}, ${esc(actLabel(QUOTE(line).act))}</figcaption></figure>
+   <div class="pst-fig${mot==="cast"?"":" is-mot"}">${mot==="cast"?personArt(fig,"pst-mount"):MOT[mot].svg}</div><blockquote class="pst-q">“${esc(QUOTE(line).text)}”</blockquote><figcaption class="pst-by">${esc(whoName(QUOTE(line).who))}, ${esc(actLabel(QUOTE(line).act))}</figcaption></figure>
    <div class="row no-print"><button type="button" class="btn" data-act="printPage" data-what="poster">Print the poster</button>${lensBtn(line)}</div></section>
   <section class="panel flat no-print"><p class="lh">${rich(PST.why)}</p>${ta("notes.poster.why","Two sentences.",3,"Why this line")}</section>`};
 IN.pstHead=t=>{nbSet("poster.head",t.value);saveSoon();const h=$("#pst-h");if(h)h.textContent=t.value};

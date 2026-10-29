@@ -31,7 +31,7 @@
 .tp-greet{color:var(--ink)}
 .tp-ed{font-family:var(--f-bill);font-style:normal;letter-spacing:.06em;color:var(--red)}
 .pg-pres{font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0}
-.prog .home-title{font-size:clamp(2.6rem,15cqi,6.2rem);margin:4px 0 10px;text-shadow:none}
+.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 96;letter-spacing:-.015em;text-wrap:balance}
 .pg-play{position:relative;font-family:var(--f-body);font-size:clamp(1.02rem,2.6cqi,1.22rem);color:var(--ink);padding:10px 0;margin:0 auto 14px;max-width:34em}
 .pg-play::before,.pg-play::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 .pg-play::before{top:0}.pg-play::after{bottom:0}

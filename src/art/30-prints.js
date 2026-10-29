@@ -168,7 +168,7 @@
  /* ---------- the cover: the Birlings' house at dusk, a lamp in the street and a man at the gate. Each lit window
     goes dark as you finish an act (data-acts on the cover figure, from progress), and the windows can be tapped. ---------- */
  const cover=()=>print(300,440,
-  sky(300,440,330)+moon(250,128,13)+
+  sky(300,440,330)+`<g data-egg="moon" class="egg-t">${moon(250,170,12)}<circle cx="250" cy="170" r="20" fill="transparent"/></g>`+
   P("xd","M0 300Q40 286 80 292Q130 280 170 290Q230 276 300 288L300 340L0 340Z")+
   P("hk","M0 318Q40 306 90 312Q150 300 210 310Q260 300 300 306L300 340L0 340Z")+
   at(172,330,1.7,PR.house([1,1,1,1,1]),false,"cv-house")+
@@ -176,7 +176,7 @@
   R("xk",0,330,300,6)+at(46,424,1.02,PR.lamppost())+
   at(172,342,.55,PR.gate())+
   at(172,436,.9,inspector({hat:true}),false,"cv-man")+
-  `<g class="cv-title"><text x="150" y="54" text-anchor="middle" class="t-wm">Reckoning</text><text x="150" y="80" text-anchor="middle" class="t-sub">An Inspector Calls</text></g>`,
+  `<g class="cv-title"><text x="150" y="44" text-anchor="middle" class="t-sub">J. B. Priestley</text><text x="150" y="86" text-anchor="middle" class="t-wm">An Inspector</text><text x="150" y="128" text-anchor="middle" class="t-wm">Calls</text></g>`,
   {cls:"cov-home",nokey:true});
 
  /* ---------- act plates ---------- */
@@ -308,12 +308,12 @@
   `<rect class="st-wall" width="1200" height="170"/><rect class="wp" width="1200" height="130"/><rect class="st-wain" y="118" width="1200" height="52"/><path class="sp" d="M0 118H1200" opacity=".4"/>`+
   /* the window: the town at dusk, or the moon and the ship in the black-out */
   G("",`<rect class="sk st-sky" x="300" y="26" width="120" height="92"/>`+moon(392,44,7)+`<g class="st-town">${P("xd","M300 118V96L310 92V84H318V92L330 88V78H338V88L352 92V100L364 94V82H372V94L386 98V90H394V98L420 94V118Z")}${R("xg an-win",344,104,3,4)}${R("xg an-win",380,106,3,4).replace("an-win\"","an-win\" style=\"--i:1\"")}</g>`+
-   `<g class="st-ship">${at(352,112,.42,PR.ship())}</g>`+P("st-frame","M296 122V40Q296 18 360 18T424 40V122ZM302 116V42Q302 24 360 24T418 42V116Z")+R("st-frame",358,24,4,92)+R("st-frame",302,62,116,3)+R("st-frame",290,118,140,6)+
+   `<g class="st-ship" data-egg="ship">${at(352,112,.42,PR.ship())}</g>`+P("st-frame","M296 122V40Q296 18 360 18T424 40V122ZM302 116V42Q302 24 360 24T418 42V116Z")+R("st-frame",358,24,4,92)+R("st-frame",302,62,116,3)+R("st-frame",290,118,140,6)+
    P("xr st-drape","M276 14H312Q300 60 312 122H290Q280 70 276 14Z")+P("xr st-drape","M444 14H408Q420 60 408 122H430Q440 70 444 14Z")+R("xk",270,10,180,6)+
    `<g class="st-cord" data-egg="cord"><path class="sg" d="M436 16V72"/><circle class="xg" cx="436" cy="76" r="4"/></g>`,"st-window")+
   /* the fireplace and the clock */
-  G("",R("xk",92,98,146,66)+P("xd","M120 164V126Q120 108 165 108T210 126V164Z")+C("gl an-glow",165,150,26)+P("xg an-glow","M150 164Q156 146 165 150Q172 140 180 164Z")+R("xk",78,91,174,7)+
-   at(165,90,.62,PR.clock()).replace('class="hands sk1"','class="hands sk1 st-hands"')+at(112,90,.6,PR.candle())+at(218,90,.6,PR.candle()),"st-fire")+
+  G("",R("xk",92,98,146,66)+P("xd","M120 164V126Q120 108 165 108T210 126V164Z")+`<g data-egg="fire">${C("gl an-glow",165,150,26)+P("xg an-glow","M150 164Q156 146 165 150Q172 140 180 164Z")}</g>`+R("xk",78,91,174,7)+
+   `<g data-egg="clock">${at(165,90,.62,PR.clock()).replace('class="hands sk1"','class="hands sk1 st-hands"')}</g>`+at(112,90,.6,PR.candle())+at(218,90,.6,PR.candle()),"st-fire")+
   /* the lamp: tap it (the Inspector's light) */
   `<g class="st-lamp" data-egg="lamp">${C("gl an-glow",470,72,48)}${at(470,166,2.6,P("xk","M-7 0Q0 -4 7 0ZM-.8 -3L.8 -3L.8 -36L-.8 -36Z")+P("xr","M-9 -36L9 -36L5.4 -48L-5.4 -48Z")+P("xk","M-9 -36L9 -36L8.6 -34.6L-8.6 -34.6Z"))}</g>`+
   /* the table, laid */
@@ -323,12 +323,12 @@
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+
    at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
-   E("xg",800,52,15,19)+E("xd",800,52,12,16)+G("",P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z"),"st-portrait"),"st-side")+
+   `<g data-egg="portrait">${E("xg",800,52,15,19)}${E("xd",800,52,12,16)}${P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z")}</g>`,"st-side")+
   /* the door: once the bell has rung, someone is standing in it */
   G("",R("xk",944,30,128,6)+R("xk",950,36,116,130)+R("st-doorlight",960,46,96,120)+`<path class="xk st-leaf" d="M960 46L1030 40V166L960 166Z"/>`+C("xg",1022,108,2.2)+
    `<g class="st-man">${at(1000,166,1.12,inspector({hat:true}))}</g>`+`<g class="st-edna" data-egg="edna-door">${at(1050,166,.9,maid({tray:false}))}</g>`,"st-door")+
   /* the grandfather clock */
-  G("",P("xk","M1096 166V70Q1096 52 1110 46Q1124 52 1124 70V166Z")+C("xp",1110,64,7.6)+P("sk1 st-hands","M1110 64V59M1110 64L1114 66")+R("xd",1104,92,12,40)+`<path class="sg an-sway st-pend" d="M1110 94V122"/>`+C("xg",1110,124,3.4)+R("xk",1090,160,40,6),"st-clock")+
+  G("",P("xk","M1096 166V70Q1096 52 1110 46Q1124 52 1124 70V166Z")+C("xp",1110,64,7.6)+P("sk1 st-hands","M1110 64V59M1110 64L1114 66")+R("xd",1104,92,12,40)+`<g data-egg="pendulum" class="st-pend-g"><path class="sg st-pend" d="M1110 94V122"/>${C("xg",1110,124,3.4)}<rect x="1102" y="90" width="16" height="40" fill="transparent"/></g>`+R("xk",1090,160,40,6),"st-clock")+
   R("xk",0,164,1200,6)+`</svg>`;
 
  /* ================= THE CONTRACT ================= */
@@ -345,7 +345,7 @@
  ART.plate.steps=idea(at(120,210,2.4,PR.stairs())+at(176,94,.9,lady({young:true})),R("xg",0,0,240,240));
  ART.emblem={};for(const k in EMB)ART.emblem[k]=EMB[k]();
  const PG={play:"play",people:"people",ideas:"ideas",context:"context",quotes:"quotes",glossary:"glossary",games:"games",write:"write",soon:"soon",planner:"planner",
-  exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",teachers:"teachers",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
+  exam:"exam",pastq:"pastq",decode:"decode",models:"models",organiser:"organiser",book:"book",classroom:"classroom",help:"help",edna:"edna",steps:"steps",trace:"trace",chain:"chain",review:"review"};
  ART.page={};for(const k in PG)ART.page[k]=ART.emblem[PG[k]];
  /* the three doors on the title page: a print band across the top of each */
  const band=(b,g)=>print(300,120,(g||"")+b,{cls:"band",ratio:"xMidYMid slice"});
@@ -359,11 +359,27 @@
   `<path class="sk1" d="M10 6H50Q50 46 30 50Q10 46 10 6Z" style="stroke-width:2"/><path class="xk" d="M28.6 50H31.4V78L44 84V86H16V84L28.6 78Z"/><path class="sp" d="M15 12Q15 34 22 42" style="stroke-width:1.6"/></svg>`;
  /* the colophon's vignette: the house, a lamp, a long shadow */
  ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+at(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
+ ART.lamp=`<svg ${NS} class="lp" viewBox="-14 -44 28 46" aria-hidden="true" focusable="false">${PR.tablelamp()}</svg>`;
+ ART.ednaCard=`<svg ${NS} class="lp" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect class="xo" width="64" height="80" rx="3"/>${at(26,76,.66,maid({}))}</svg>`;
+ /* the 1945 poster maker's motifs: Labour and union emblems, redrawn in the house style (inked by the poster's palette) */
+ const mot=(b)=>`<svg ${NS} class="lp motif" viewBox="0 0 200 160" aria-hidden="true" focusable="false">${b}</svg>`;
+ ART.motif={
+  sun:{name:"Rising sun",svg:mot(at(100,140,1.2,PR.sun())+R("xk",0,140,200,20)+at(100,140,.9,PR.terrace(5)))},
+  door:{name:"Open door",svg:mot(at(100,150,1.9,PR.door(true))+at(100,138,1.05,crowd(3)))},
+  roof:{name:"A roof for all",svg:mot(at(100,150,2.1,PR.roof()))},
+  sticks:{name:"Bundle of sticks",svg:mot(at(100,150,2.6,PR.sticks()))},
+  shuttle:{name:"Shuttle and rose",svg:mot(at(104,120,2,PR.shuttle()))},
+  homes:{name:"Homes and trowel",svg:mot(at(84,150,1.5,PR.terrace(3))+at(160,150,1.6,PR.trowel()))},
+  flag:{name:"Red flag",svg:mot(at(84,154,2.2,PR.flag())+at(100,154,1,crowd(5)))},
+  ballot:{name:"Ballot box",svg:mot(at(100,150,3,PR.ballot()))},
+  crowd:{name:"The people",svg:mot(at(100,156,1.7,crowd(6))+TH("M10 90Q100 50 190 90",0))}
+ };
  ART.stage=stage();
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
   const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
   const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
   /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
-  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}})}catch(e){}
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}
+   const pd=e.target.closest&&e.target.closest('[data-egg="pendulum"]');if(pd)document.documentElement.toggleAttribute("data-pend")})}catch(e){}
 })();

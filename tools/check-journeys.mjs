@@ -156,7 +156,7 @@ const JOURNEYS = {
     ok(!(await page.evaluate(() => Object.keys(localStorage).some(k => /^(cp|lf)/.test(k)))), "no cp- or lf- keys anywhere");
     clean(errors); await ctx.close();
   },
-  async "every secret mechanic: ring, photograph, tap, props, lamp, morning, hold, corner, telephone"() {
+  async "every secret mechanic: ring, photograph, tap, props, lamp, morning, hold, Konami, corner, telephone"() {
     const { ctx, page, errors } = await fresh(1280, null, FIXTURE);
     const has = id => page.evaluate(id => (localStorage.getItem("rk-u-eggs") || "").includes('"' + id + '"'), id);
     const close = async () => { await page.keyboard.press("Escape"); await page.waitForTimeout(120); };
@@ -201,6 +201,9 @@ const JOURNEYS = {
     ok(await has("visit"), "visiting a page finds its secret");
     await goto(page, "quotes"); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
     ok(await has("look"), "looking closer at a line finds its secret");
+    for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
+    await page.waitForTimeout(150);
+    ok(await has("konami"), "konami: the code on the keyboard finds it");
     for (let i = 0; i < 40 && !(await page.evaluate(() => !document.getElementById("edna-peek").hidden)); i++) await goto(page, ["play", "people", "ideas", "exam", "book", "help"][i % 6]);
     await page.evaluate(() => document.getElementById("edna-peek").click()); await page.waitForTimeout(150);
     ok(await has("corner"), "edna-corner: Edna in the corner is found when tapped"); await close();
@@ -208,7 +211,7 @@ const JOURNEYS = {
     await page.click("#phone-ring"); await page.waitForTimeout(150);
     ok(await has("phone"), "answering finds the last secret"); await close();
     await goto(page, "edna");
-    ok(await page.$$eval(".secret.found", s => s.length) === 14 && /14 of 14/.test(await page.textContent(".meter")), "Edna’s list shows fourteen of fourteen");
+    ok(await page.$$eval(".secret.found", s => s.length) === 15 && /15 of 15/.test(await page.textContent(".meter")), "Edna’s list shows fifteen of fifteen");
     clean(errors); await ctx.close();
   },
   async "Edna’s list on the real content: every typed word is found, hints are shown"() {
@@ -371,8 +374,6 @@ const JOURNEYS = {
     await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     await page.locator('#main .soon-ck input').first().check(); await page.waitForTimeout(450);
     ok(/"ck"/.test(await store(page, "rk-u-notes") || ""), "a checklist tick is saved under rk-u-notes");
-    await goto(page, "teachers"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
-    ok(await count("#main .teach-items > li") === C.TEACH.reduce((n, t) => n + t.items.length, 0), "Teachers shows every item");
     await goto(page, "help"); ok(await count("#hp-list details.hp") >= C.HELP.length, "How to use opens a heading for each help item");
     ok((await page.textContent("#main")).includes(C.ABOUT.title), "the About text closes the help page");
     clean(errors); await ctx.close();

@@ -319,7 +319,7 @@ const SBS_ESSAY={
  context:"The play is set in 1912 but was written in 1945, so the audience knows what the Birlings do not."
 };
 
-/* teacher notes: behind the Teachers switch. Practical, short. Adaptations for particular needs are on the main Teachers page. */
+/* teacher notes: behind the Teachers switch. Practical, short. */
 const SBS_TEACH={
  intro:"A calmer route for pupils moving from a 3 to a 4, or from a 4 to a 5. It chunks the play, the people, the ideas and the quotations, then builds one paragraph from a question. Every page has the same shape: a short opening, one thing to do, then three ticks.",
  how:["Show sets the tier. Must know is the whole route for a 4. Useful adds more quotations and a learn-by-heart box. Stretch adds a ‘push it to a 5’ sentence for each quotation.","The five lenses fade: With help (a question and a model), then icons and labels, then icons only, then on your own. It is the same control as Look closer.","Work is saved in this browser under Step by step. Pupils can keep it with My work."],
@@ -339,5 +339,5 @@ const SBS_TEACH={
   ["Writes about one moment only","Ask for a link to an earlier or later moment.","Step 4: link, and Step 5: pick three","essay"],
   ["Adds context that does not fit","Take the context out. Does the paragraph still work? Then say how it changes the meaning.","Step 5: the link job","essay"]],
  sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five ideas, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
- more:"For practical adaptations for particular needs, see the Teachers page."
+ more:"The Classroom page has big, plain boards for the front of the room."
 };

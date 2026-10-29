@@ -89,7 +89,14 @@
 .bo-left .lab{display:block}
 
 /* the 1945 poster */
-.pst-ctl{display:grid;gap:6px;justify-items:start}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
+.pst-ctl{display:grid;gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;border-radius:18px;max-width:100%}
+.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;justify-self:stretch}
+.pst-mot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);cursor:pointer;font-family:var(--f-ui);color:var(--ink)}
+.pst-mot span{display:block;width:100%;--lp-paper:#efe1c3;--lp-ink:#1d1424;--lp-red:#c8233a;--lp-gold:#e8b23e;--lp-dusk:#4a3b4a;background:#efe1c3;border-radius:3px}.pst-mot span .mount{display:block;width:44px;margin:4px auto}
+.pst-mot small{font-size:.74rem;line-height:1.2;text-align:center}
+.pst-mot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pri);border-color:var(--pri)}
+.pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
+.pst-fig.is-mot{background:none}.pst-fig.is-mot svg{width:92%;height:auto}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
 .pst-lines{display:flex;flex-wrap:wrap;gap:6px}.pst-lines .chip{cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
 .pst{--p-bg:#efe1c3;--p-ink:#1d1424;--p-hi:#c8233a;margin:0 auto;max-width:420px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px;gap:8px;
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}

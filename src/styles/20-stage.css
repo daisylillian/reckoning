@@ -54,9 +54,9 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .bar-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--fringe),transparent 30%) 20%,color-mix(in oklab,var(--fringe),transparent 30%) 80%,transparent);pointer-events:none}
 :root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{left:0;right:0;height:4px;background:var(--red)}
 /* the school crest and a divider, as in the sister books; the crest turns purple when pressed */
-.crest{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:var(--card-0) var(--crest) center/auto 28px no-repeat;box-shadow:0 0 0 1px var(--fringe),0 0 0 3px var(--band),0 0 0 3.6px color-mix(in oklab,var(--fringe),transparent 40%);transition:transform .2s,background-color .35s,box-shadow .35s}
+.crest{display:block;flex:none;width:34px;height:40px;background:var(--crest) center/contain no-repeat;transition:transform .2s,filter .35s}
 .crest:hover{transform:translateY(-1px) rotate(-3deg)}
-.crest:active{background-color:#4b2a7b;box-shadow:0 0 0 1px #b79ce0,0 0 0 3px var(--band),0 0 0 4px #8e6cc4,0 0 18px 4px rgba(142,108,196,.45);transform:scale(1.06) rotate(-4deg)}
+.crest:active{filter:drop-shadow(0 0 8px rgba(142,108,196,.8));transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
@@ -132,7 +132,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
  .tools>.tog,.tools>.disp>.tog{width:100%;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.78rem;line-height:1.1;white-space:nowrap}
  .tools .tog svg{width:20px;height:20px}
  .tools .tog kbd{display:none}
- .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:32px;height:32px;background-size:auto 24px}.bell{width:36px;height:36px}
+ .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
  .menu-btn{padding:6px 12px;min-height:38px}
 }

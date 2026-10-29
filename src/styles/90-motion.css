@@ -92,3 +92,58 @@ details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
 .prog:not(.seen) .pg-cast li:nth-child(5) .pg-c{animation-delay:1.22s}.prog:not(.seen) .pg-cast li:nth-child(6) .pg-c{animation-delay:1.3s}
 .prog:not(.seen) .pg-cast li:nth-child(7) .pg-c{animation-delay:1.38s}.prog:not(.seen) .pg-cast li:nth-child(8) .pg-c{animation-delay:1.6s}
 @keyframes rk-castin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+
+/* ---------- the prints (src/art/30-prints.js): slow and few ---------- */
+/* the gaslight breathes; lit windows come on one at a time; the red thread draws itself in */
+.lp .an-glow{animation:rk-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rk-breathe{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.lp .an-win{animation:rk-win 1.4s ease-out both;animation-delay:calc(.35s + var(--i,0) * .45s)}
+@keyframes rk-win{from{opacity:.15}to{opacity:1}}
+.lp .an-th{animation:rk-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
+@keyframes rk-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lp .an-smoke{animation:rk-smoke 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-smoke{0%,100%{transform:translateY(0) scale(1);opacity:.5}50%{transform:translateY(-4px) scale(1.06);opacity:.3}}
+.lp .an-sway{animation:rk-sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes rk-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lp .an-ring{animation:rk-ringw 3.2s ease-out infinite;animation-delay:calc(var(--i,0) * .3s)}
+@keyframes rk-ringw{0%,55%,100%{opacity:0}15%{opacity:1}}
+.lp .an-flick{animation:rk-flame 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05) skewX(-2deg)}}
+/* the cover assembles like a toy theatre: the house rises into place, then the man walks up to the gate */
+.cov-home .cv-house{animation:rk-flat 1.2s cubic-bezier(.2,.8,.2,1) both}
+.cov-home .cv-man{animation:rk-walk 2.6s cubic-bezier(.3,0,.2,1) .6s both}
+@keyframes rk-flat{from{transform:translate(172px,350px) scale(1.7)}to{transform:translate(172px,330px) scale(1.7)}}
+@keyframes rk-walk{from{opacity:0;transform:translate(172px,452px) scale(1.05)}to{opacity:1;transform:translate(172px,436px) scale(.9)}}
+/* the stage: the pendulum swings; the clock's hands creep */
+html[data-pend] .stage-svg .st-pend-g{animation:rk-sway 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.stage-svg [data-egg="lamp"]:hover .gl{opacity:1}
+.stage-svg .st-cord{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+html[data-cord] .stage-svg .st-cord{transform:translateY(5px)}
+/* prints lift a little under the pointer */
+figure.plate,figure.cover-art,.door-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+figure.plate:hover{transform:translateY(-2px)}
+
+/* ---------- the cameos: each prop moves once when you hover, focus or tap (src/art/10-cast.js marks it .prop) ---------- */
+.mount{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mount:hover{transform:rotate(-2deg) translateY(-2px)}
+.mount .cprop{transform-box:fill-box;transform-origin:50% 100%}
+.mount .cut{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease}
+.mount-inspector:is(:hover,:active) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
+@keyframes rk-photo{0%,100%{transform:none}35%,65%{transform:rotate(-16deg) translate(-1px,-3px) scale(1.12)}}
+.mount-birling:is(:hover,:active) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
+@keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewX(8deg)}50%{transform:skewX(-6deg)}75%{transform:skewX(3deg)}}
+.mount-sheila:is(:hover,:active) .cprop,.mount-gerald:is(:hover,:active) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
+@keyframes rk-glint{0%,100%{filter:none;transform:none}50%{filter:brightness(1.5) drop-shadow(0 0 2px var(--fringe));transform:scale(1.15)}}
+.mount-gerald:is(:hover,:active) .cprop{animation-name:rk-turn}
+@keyframes rk-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}
+.mount-eric:is(:hover,:active) .cprop{animation:rk-tip 2s ease-in-out both}
+@keyframes rk-tip{0%,100%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
+.mount-sybil:is(:hover,:active) .cut{transform:rotate(-2.5deg)}
+.mount-edna:is(:hover,:active) .cprop{animation:rk-chink 1.2s ease-in-out both}
+@keyframes rk-chink{0%,100%{transform:none}25%,75%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(0) rotate(2deg)}}
+.mount-eva:is(:hover,:active) .cut{animation:rk-fill 3.6s ease-in-out both}
+@keyframes rk-fill{0%,100%{opacity:1}50%{opacity:.35}}
+/* the cast steps into place, one after another */
+.pg-cast li{animation:rk-step .7s cubic-bezier(.2,.8,.2,1) both}
+.pg-cast li:nth-child(2){animation-delay:.08s}.pg-cast li:nth-child(3){animation-delay:.16s}.pg-cast li:nth-child(4){animation-delay:.24s}.pg-cast li:nth-child(5){animation-delay:.32s}.pg-cast li:nth-child(6){animation-delay:.4s}.pg-cast li:nth-child(7){animation-delay:.48s}.pg-cast li:nth-child(8){animation-delay:.56s}
+@keyframes rk-step{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}

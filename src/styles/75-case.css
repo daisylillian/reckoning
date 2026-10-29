@@ -8,13 +8,7 @@
 :root:is([data-theme="hard"],[data-theme="light"]),html[data-read="clear"]{--wear:none}
 
 /* ---------- case folders: every panel carries a file tab, staggered like a drawer of files ---------- */
-details.panel{margin-top:22px}
-details.panel[open]>summary .ph3::before{content:none}
-details.panel::before{content:"";position:absolute;top:-13px;left:var(--tab-x,14px);width:min(132px,32%);height:13px;background:var(--tab);opacity:.9;
- clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 100%,0 100%);pointer-events:none}
-details.panel:nth-of-type(4n+2){--tab-x:calc(14px + 22%)}details.panel:nth-of-type(4n+3){--tab-x:calc(14px + 44%)}details.panel:nth-of-type(4n){--tab-x:calc(14px + 66%)}
-:root:is([data-theme="hard"],[data-theme="light"]) details.panel::before{background:var(--ink);opacity:1}
-:root:is([data-theme="hard"],[data-theme="light"]) details.panel[open]::before{background:var(--red)}
+/* (the folder tabs on panels were retired in the 2026 overhaul: panels are plain programme pages) */
 
 /* ---------- rubber stamps: sentence case, worn ink, a slight tilt ---------- */
 .badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:.84rem;line-height:1.3;letter-spacing:.01em;

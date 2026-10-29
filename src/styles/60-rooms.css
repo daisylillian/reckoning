@@ -141,3 +141,20 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 /* the telephone rings */
 .phone-ring{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:110;background:var(--ink);color:var(--paper);border:0;border-radius:var(--round);padding:12px 20px 12px 54px;min-height:48px;font-family:var(--f-ui);font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.55);max-width:calc(100vw - 32px)}
 .phone-ring::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;background:var(--red);-webkit-mask:var(--art-icon-phone) center/contain no-repeat;mask:var(--art-icon-phone) center/contain no-repeat}
+/* Edna's calling card: a found secret slides in at the foot of the page, small, and goes by itself (src/features/secrets.js) */
+.eggcard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 24px));padding:12px 10px 12px 12px;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 0 0 1px var(--rule-2),0 20px 40px -14px rgba(20,6,10,.55);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
+.eggcard.in{transform:none;opacity:1}
+.eggcard[hidden]{display:none}
+.ec-art svg{width:52px;height:auto;border-radius:3px}
+.ec-top{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:.95rem}.ec-top b{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted);margin-left:6px}
+.ec-t{margin:0 0 8px;font-size:.92rem;line-height:1.45;max-height:7.4em;overflow:auto}
+.ec-row{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.ec-x{border:0!important;background:none!important;min-height:30px!important;padding:2px 8px!important;font-size:1.2rem!important;color:var(--muted)!important}
+/* where a secret was found: a slow gilt ripple, once */
+.egg-pop{position:relative}
+.egg-pop::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--fringe);pointer-events:none;animation:rk-eggpop 2.2s ease-out both}
+@keyframes rk-eggpop{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+.stage-svg .egg-pop{animation:rk-glint 1.8s ease-in-out}
+/* the Konami code: the company take a bow, everywhere at once */
+html[data-konami] .mount .cut,html[data-konami] .stage-svg .st-man,html[data-konami] .lp .cv-man{animation:rk-bow 2.4s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rk-bow{0%,100%{transform:none}40%,60%{transform:rotate(-9deg) translateY(2px)}}
