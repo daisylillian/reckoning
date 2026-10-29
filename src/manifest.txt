@@ -1,6 +1,6 @@
 # Reckoning: the page is these pieces joined in this order (tools/build.mjs).
 # A path line inserts that file byte for byte. A path ending /*.css or /*.js inserts every such file in that folder, sorted by name.
-# A line starting ">" is literal text. "= PICS src/img" writes const PICS: every picture in src/img as a data URI (see tools/build.mjs).
+# A line starting ">" is literal text. There are no raster pictures: the art is SVG drawn in code (src/art, see docs/ART.md).
 # Layers: src/content (the play's content), src/core + src/features + src/views + src/init.js (engine and shell), src/styles + src/art (look).
 src/markup/00-head.html
 > <style>

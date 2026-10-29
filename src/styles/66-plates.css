@@ -69,9 +69,27 @@ svg.emb{border-radius:50%}
 
 /* the print itself: every edge hand-cut and a little worn, as ink on rough stock (the filter is in the shared defs);
    the gaslight rim sits a hair behind each figure */
-.lp-ink{filter:url(#lp-rough)}
+.stage-svg .lp-ink{filter:url(#lp-rough)}
 .lp .rim *{fill:var(--lp-gold)!important;stroke:none!important}
 .lp .rim .cprop,.lp .rim .an-th{animation:none}
 .lp .fr-in{opacity:.32}
 .lp .fl-b{opacity:.18}
 .lp .fig-sh{opacity:.4}
+
+/* LINE AND WASH (the default print): .wash is the colour, laid a hair out of register; .line is the pen drawing over it.
+   Inks fill in the wash and outline in the line; cuts (.kc) are paper in a solid print and pen strokes in a drawing. */
+.lp .kc{fill:var(--lp-paper)}
+.lp .line .kc{fill:var(--lp-ink);opacity:.85}
+.lp .wash .kc,.lp .wash .sk1,.lp .wash .sp,.lp .wash .sr,.lp .wash .sg,.lp .wash .th,.lp .wash .ghost,.lp .wash .keyl,.lp .wash .keyc,.lp .wash .rim{display:none}
+.lp .wash .xk{fill:var(--lp-wk)}.lp .wash .xd{fill:var(--lp-wd)}
+.lp .line :is(.xk,.xd,.xr,.xg,.xb,.xo,.xp){fill:none;stroke:var(--lp-ink);stroke-width:var(--lw,1.1);stroke-linejoin:round;stroke-linecap:round}
+.lp .line :is(.hk,.hr,.hg,.gl,.bm,.sk,.wp,.rim){display:none}
+.lp .line .sp{stroke:var(--lp-ink);opacity:.45}
+:root{--lp-wk:color-mix(in oklab,var(--lp-blue) 78%,var(--lp-paper));--lp-wd:color-mix(in oklab,var(--lp-dusk),var(--lp-paper) 40%)}
+.lp{--lw:1.35}.lp.emb{--lw:1.5}
+
+/* the screen-prints: crisp, and printed one colour at a time as they arrive (off under Calmer motion) */
+.lp.spr{shape-rendering:geometricPrecision}
+.lp.spr .ly{animation:rk-pass .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * .16s)}
+@keyframes rk-pass{from{opacity:0;transform:translate(-3px,2px)}to{opacity:1;transform:none}}
+.lp.emb .ly{animation:none}

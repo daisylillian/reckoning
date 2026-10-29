@@ -80,17 +80,16 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .nt-help{font-style:italic}
 .tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
 /* the tabs in their groups: a small italic bill heading over each, a gilt rule between */
-.tgrp{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px;position:relative}
-.tgrp+.tgrp::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(transparent,color-mix(in oklab,var(--band-acc),transparent 35%),transparent)}
+.tgrp{display:flex;align-items:center;padding:0 8px;position:relative}
+.tgrp+.tgrp::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:color-mix(in oklab,var(--band-ink),transparent 62%)}
 .tgrp:first-child{padding-left:0}
-.tg-h{font-family:var(--f-body);font-style:italic;font-size:.74rem;line-height:1;color:var(--band-muted);padding:0 4px;margin-bottom:-2px;letter-spacing:.01em}
 .tg-b{display:flex;flex-wrap:wrap}
 /* the Menu (below 1240px): a neat button at the end of the band, as in the sister books */
-.menu-btn{order:5;margin-left:auto;flex:none;justify-content:center;gap:9px!important;background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 70%)!important;border-radius:999px!important;font-family:var(--f-ui);font-weight:500;letter-spacing:.02em;min-height:40px;padding:6px 16px 6px 14px}
+.menu-btn{order:5;margin-left:auto;flex:none;justify-content:center;gap:9px!important;background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 70%)!important;border-radius:3px!important;font-family:var(--f-ui);font-weight:500;letter-spacing:.02em;min-height:40px;padding:6px 16px 6px 14px}
 .menu-btn:hover{border-color:var(--band-acc)!important}
 .menu-btn::before{content:"";width:16px;height:10px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 50%/72% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1.6px no-repeat}
 .menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
-.mb-now{display:none}
+.mb-now{display:inline;font-family:var(--f-poster);font-style:italic;font-weight:400;font-size:1.02rem;opacity:.85;padding-left:12px;margin-left:2px;border-left:1px solid color-mix(in oklab,currentColor,transparent 65%)}.mb-now:empty{display:none}
 .menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:18px var(--gutter) 22px;max-height:min(80vh,680px);overflow:auto;box-shadow:0 26px 44px -14px rgba(0,0,0,.45);display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .menu[hidden]{display:none}
 .menu .mg{margin-bottom:6px}.menu .mg-h{display:flex;align-items:center;gap:10px;font-family:var(--f-poster);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--port);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
@@ -115,26 +114,27 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .tog{display:inline-flex;align-items:center;gap:7px}
 .tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.74em;opacity:.55}
 .tog svg{width:1.1em;height:1.1em;flex:none}
-.tools .tog{background:transparent;border-color:transparent;padding:6px 10px}
-.tools .tog:hover{background:color-mix(in oklab,var(--card),var(--blush) 40%);border-color:transparent}
-.tools .tool-steps{color:var(--red)}
+.tools .tog{background:var(--card);border:1.5px solid var(--rule-2);border-radius:3px;padding:5px 12px;min-height:36px}
+.tools .tog .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}.tools .tog[aria-pressed="true"] .dot{background:currentColor;box-shadow:inset 0 0 0 2px var(--pri)}
+.tools .tog:hover{background:color-mix(in oklab,var(--card),var(--blush) 40%);border-color:var(--port)}
+.tools .tool-steps{color:var(--red);border-color:var(--red)}
 .tools .tool-steps[aria-pressed="true"]{background:var(--red);color:var(--pri-ink)}
-.seg{display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid var(--rule-2);background:var(--card);padding:2px;gap:2px}
-.seg button{border:0;border-radius:999px;min-height:34px;padding:4px 14px;background:none;font-weight:500}
-.seg button[aria-pressed="true"]{box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.seg{display:inline-flex;border-radius:3px;overflow:hidden;border:1.5px solid var(--ink);background:var(--card);padding:0;gap:0}
+.seg button{border:0;border-radius:0;min-height:34px;padding:4px 14px;background:none;font-weight:500}.seg button+button{border-left:1px solid var(--rule-2)}
+.seg button[aria-pressed="true"]{box-shadow:none}
 .tools .grp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
 .showhint{display:none;font-family:var(--f-hand);font-style:italic;color:var(--muted)}
 @media (min-width:1100px){.showhint{display:inline;font-size:1rem}}
 @media (max-width:640px){
- .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px var(--gutter) 6px}
+ .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px var(--gutter)}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
- .tools .grp-show{grid-column:1/-1;display:flex;gap:10px;margin-bottom:4px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:.88rem}
- .tools>.tog,.tools>.disp>.tog{width:100%;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;min-height:52px;font-size:.78rem;line-height:1.1;white-space:nowrap}
- .tools .tog svg{width:20px;height:20px}
+ .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:.88rem}
+ .tools>.tog,.tools>.disp{flex:1 1 0}.tools>.disp>.tog{width:100%}
+ .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:.88rem;white-space:nowrap}
  .tools .tog kbd{display:none}
  .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
- .menu-btn{padding:6px 12px;min-height:38px}
+ .menu-btn{order:9;flex:1 1 100%;justify-content:flex-start;padding:6px 14px;min-height:42px}
 }
 @media (max-width:400px){.brand small{display:none}.mast-div{display:none}}
 .subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding:18px var(--gutter) 2px;max-width:1040px;margin:0 auto}
@@ -155,21 +155,5 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
-/* the dock: on a phone, the five places pupils go most, always at the foot of the screen (Menu opens as a full sheet) */
-.dock{display:none}
-@media (max-width:640px){
- :root{--dock-h:calc(60px + env(safe-area-inset-bottom))}
- body{padding-bottom:var(--dock-h)}
- .dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,1fr);height:var(--dock-h);padding:0 4px env(safe-area-inset-bottom);background:color-mix(in oklab,var(--card),transparent 6%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--rule),0 -10px 24px -18px rgba(30,10,16,.5)}
- .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);font-family:var(--f-ui);font-size:.7rem;font-weight:500;padding:6px 2px;min-height:56px;position:relative}
- .dock i{display:block;width:26px;height:26px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
- .dock i svg{width:26px;height:26px}
- .dock .dk-menu{background:linear-gradient(currentColor 0 0) 50% 30%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 50%/18px 2px no-repeat,linear-gradient(currentColor 0 0) 50% 70%/18px 2px no-repeat}
- .dock button[aria-current="true"]{color:var(--port)}
- .dock button[aria-current="true"] i{transform:translateY(-2px) scale(1.08)}
- .dock button[aria-current="true"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:2px;background:var(--red)}
- .dock button[aria-expanded="true"]{color:var(--port)}
- .menu{position:fixed;top:0;bottom:var(--dock-h);max-height:none;z-index:85;border-top:0}
- .toast{bottom:calc(var(--dock-h) + 12px)!important}
-}
-html[data-printing] .dock{display:none}
+/* on a phone the Menu opens as a full sheet, as in the sister books */
+@media (max-width:640px){.menu{position:fixed;top:0;bottom:0;max-height:none;z-index:85;border-top:0}}

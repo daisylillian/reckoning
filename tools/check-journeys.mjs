@@ -43,7 +43,7 @@ const typedWord = typed && String(typed.arg).split("|")[0].trim();
 const JOURNEYS = {
   async "title page to an act and Look closer"() {
     const { ctx, page, errors } = await fresh();
-    await page.click('.door-main[data-go="play"]');
+    await page.click('.cat-e[data-go="play"]');
     ok(await until(page, () => location.hash === "#play"), "the play door opens the acts list");
     await page.click(".act-card");
     ok(await until(page, () => /^#act\./.test(location.hash)), "an act card opens the act");

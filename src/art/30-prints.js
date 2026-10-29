@@ -19,7 +19,9 @@
 (()=>{
  const NS='xmlns="http://www.w3.org/2000/svg"';
  /* a print: paper ground, a printer's keyline, then the drawing */
- const print=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="lp${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}>${o.bare?"":`<rect class="${o.ground||"xp"}" width="${w}" height="${h}"/>`}<g class="lp-ink">${body}</g>${o.bare||o.nokey?"":frame(w,h)}</svg>`};
+ const print=(w,h,body,o)=>{o=o||{};return `<svg ${NS} class="lp${o.cls?" "+o.cls:""}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"${o.ratio?` preserveAspectRatio="${o.ratio}"`:""}>${o.bare?"":`<rect class="${o.ground||"xp"}" width="${w}" height="${h}"/>`}<g class="lp-ink">${o.line?ink(body):body}</g>${o.bare||o.nokey?"":frame(w,h)}</svg>`};
+ /* line and wash: the colour printed first, a little out of register, then the drawing in pen over it */
+ const ink=b=>`<g class="wash" transform="translate(1.6 1.2)">${b}</g><g class="line">${b}</g>`;
  /* the printer's border: a double rule, and a quarter-fan in each corner as on a theatre programme */
  const frame=(w,h)=>{const f=(x,y,sx,sy)=>`<path class="xr fr-fan" transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 0H9A9 9 0 0 1 0 9ZM0 11.4A11.4 11.4 0 0 0 11.4 0H12.8A12.8 12.8 0 0 1 0 12.8Z"/>`;
   return `<g class="fr"><rect class="keyl" x="3.5" y="3.5" width="${w-7}" height="${h-7}"/><rect class="keyl fr-in" x="6.5" y="6.5" width="${w-13}" height="${h-13}"/>${f(6.5,6.5,1,1)}${f(w-6.5,6.5,-1,1)}${f(6.5,h-6.5,1,-1)}${f(w-6.5,h-6.5,-1,-1)}</g>`};
@@ -50,7 +52,7 @@
     with tapered gouges (K), as a lino or a woodcut would be, so the line swells and thins. lit() lays a gold copy a
     hair behind the figure, so the gaslight catches one edge. */
  const K=(x1,y1,cx,cy,x2,y2,w,c)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w,f=v=>Math.round(v*10)/10;
-  return `<path class="${c||"xp"}" d="M${f(x1)} ${f(y1)}Q${f(cx+nx)} ${f(cy+ny)} ${f(x2)} ${f(y2)}Q${f(cx-nx)} ${f(cy-ny)} ${f(x1)} ${f(y1)}Z"/>`};
+  return `<path class="${c||"kc"}" d="M${f(x1)} ${f(y1)}Q${f(cx+nx)} ${f(cy+ny)} ${f(x2)} ${f(y2)}Q${f(cx-nx)} ${f(cy-ny)} ${f(x1)} ${f(y1)}Z"/>`};
  const lit=(b,dx,dy)=>`<g class="rim" transform="translate(${dx==null?-1:dx} ${dy||0})">${b}</g>${b}`;
  /* a figure in a scene: a halftone shadow at the feet, and the gaslight rim */
  const fig=(x,y,s,b,flip,c)=>E("hk fig-sh",x+(flip?-3:3)*s,y,15*s,2.4*s)+at(x,y,s,lit(b,-.9),flip,c);
@@ -423,6 +425,16 @@
   `<path class="sk1" d="M10 6H50Q50 46 30 50Q10 46 10 6Z" style="stroke-width:2"/><path class="xk" d="M28.6 50H31.4V78L44 84V86H16V84L28.6 78Z"/><path class="sp" d="M15 12Q15 34 22 42" style="stroke-width:1.6"/></svg>`;
  /* the colophon's vignette: the house, a lamp, a long shadow */
  ART.colophon=print(240,96,R("sk",0,0,240,96)+moon(196,26,7)+R("xd",0,78,240,18)+at(120,80,.72,PR.house())+at(40,92,.58,PR.lamppost())+fig(150,92,.36,inspector({hat:true})),{cls:"colo",ratio:"xMidYMid slice"});
+ /* a printer's headpiece for the catalogue: a double rule, the red thread knotted between two gas brackets, the lamp at the heart */
+ ART.headpiece=`<svg ${NS} class="lp headpiece" viewBox="0 0 600 64" aria-hidden="true" focusable="false"><g class="lp-ink">`+P("xk","M40 6H560V7.4H40ZM40 56.6H560V58H40Z")+P("xk","M40 10H560V10.6H40ZM40 53.4H560V54H40Z")+
+  `<path class="th an-th" pathLength="1" d="M70 32C110 12 150 52 190 32S250 12 270 32M330 32C350 52 410 12 450 32S510 52 530 32"/>`+[110,190,250,350,410,490].map((x,i)=>C("xr",x,32+(i%2?-9:9)*0,2.6)).join("")+
+  at(56,44,.62,PR.lamppost?P("xk","M-2 0H2V-26H-2ZM-6 -26H6L4 -30H-4Z")+P("xg an-glow","M0 -40Q4 -34 0 -30Q-4 -34 0 -40Z"):"")+at(544,44,.62,P("xk","M-2 0H2V-26H-2ZM-6 -26H6L4 -30H-4Z")+P("xg an-glow","M0 -40Q4 -34 0 -30Q-4 -34 0 -40Z"))+
+  C("gl an-glow",300,32,30)+E("xk",300,32,22,18)+E("xp",300,32,18.6,14.6)+at(300,44,.5,PR.tablelamp())+`</g></svg>`;
+ /* the Inspector's hat, left on the peg */
+ ART.hat=`<svg ${NS} class="lp" viewBox="-30 -30 60 40" aria-hidden="true" focusable="false"><g class="lp-ink">`+R("xd",-30,-28,60,4)+P("xk","M-2 -24H2V-14H-2Z")+P("xk","M-22 -2C-14 -6 14 -6 22 -2C23 -1.4 22.4 0 21 -.2C12 -3 -12 -3 -21 -.2C-22.4 0 -23 -1.4 -22 -2ZM-13 -3.6C-14 -9 -13.4 -15 -11 -18C-6 -16.4 -2 -20 2 -19.6C6 -19.2 10 -17.6 11.4 -16C13 -12 13 -7 12.6 -3.6Z")+K(-12.6,-7,0,-8.6,12.4,-7.4,.8)+`</g></svg>`;
+ /* a 1945 election poster, as pasted on a hoarding: Labour's sun rising over new homes */
+ ART.poster=print(200,280,R("xr",0,0,200,280)+at(100,170,1.5,PR.sun())+R("xk",0,170,200,110)+at(60,170,1.2,PR.terrace(3))+fig(150,262,.9,gent({hat:"bowler"}))+
+  `<text x="100" y="40" text-anchor="middle" class="t-wm" style="font-size:30px">Let us face</text><text x="100" y="72" text-anchor="middle" class="t-wm" style="font-size:30px">the future</text><text x="100" y="204" text-anchor="middle" class="t-sub">Vote, 5 July 1945</text>`,{cls:"poster45"});
  ART.lamp=`<svg ${NS} class="lp" viewBox="-14 -44 28 46" aria-hidden="true" focusable="false">${PR.tablelamp()}</svg>`;
  ART.ednaCard=`<svg ${NS} class="lp" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><rect class="xo" width="64" height="80" rx="3"/>${fig(26,76,.66,maid({}))}</svg>`;
  /* the 1945 poster maker's motifs: Labour and union emblems, redrawn in the house style (inked by the poster's palette) */
@@ -442,7 +454,6 @@
  /* put the defs and the stage into the page (the look's own furniture) */
  try{const d=document.createElement("div");d.innerHTML=DEFS;document.body.appendChild(d.firstChild);
   const pr=document.querySelector(".proscenium");if(pr&&!pr.querySelector(".stage-svg"))pr.insertAdjacentHTML("afterbegin",ART.stage);
-  document.querySelectorAll(".dock [data-emb]").forEach(i=>{i.innerHTML=ART.emblem[i.dataset.emb]||""});
   const cb=document.querySelector(".col-band");if(cb&&!cb.firstChild)cb.innerHTML=ART.colophon;
   /* the curtain cord: pull it and Edna looks round the door (a secret, if the content has one for "cord") */
   document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-egg="cord"]');if(t){const r=document.documentElement;if(r.hasAttribute("data-cord"))r.removeAttribute("data-cord");else r.setAttribute("data-cord","")}

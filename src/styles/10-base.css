@@ -16,7 +16,7 @@ img,svg{max-width:100%}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
 kbd{font-family:var(--f-type)}
 /* buttons: printed card stock, a poster red for the main one */
-.btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.93rem;font-weight:500;line-height:1.2;letter-spacing:.01em;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
+.btn,.tog,.seg button,.ntab,.x{font-family:var(--f-ui);font-size:.93rem;font-weight:500;line-height:1.2;letter-spacing:.01em;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:3px;padding:7px 16px;min-height:40px;transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
 .btn{display:inline-flex;align-items:center;gap:7px;text-align:left}
 .btn:hover,.tog:hover,.x:hover{border-color:var(--port);background:color-mix(in oklab,var(--card),var(--blush) 35%)}
 .btn:active{transform:translateY(1px)}
