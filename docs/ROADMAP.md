@@ -1,9 +1,8 @@
 # Roadmap
 
 ## Next up
-1. The visual overhaul (Phase 4) is on its PR. Publish it to a new test link, then Daisy checks it and says yes or no before it goes live.
-2. Second set, its own PR on main after the overhaul PR merges: bring over the games and revision features from Hereafter and Commonplace, with the same engine rules and no copied look (house rule 8).
-3. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
+1. Second set, its own PR on main: bring over the games and revision features from Hereafter and Commonplace, with the same engine rules and no copied look (house rule 8).
+2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
 
 ## Phase 0: first pass (this set of work)
 - [x] Engine copied from Commonplace and generalised from poems to one play: routing, Settings, Show levels, Recall, Present, search, Look closer (`QUOTES[].ex`), Keep with undo, My work (`rk-` keys), folding sections, Next step, Test soon, planner, Your trail, games, classroom boards, How to use
@@ -55,7 +54,7 @@ Daisy (28 Oct): the ideas behind the SVGs are right, but they are not as stylise
 - Still open: evolving portraits through the acts; more motion that teaches (the thread drawing itself).
 - Brainstorm, then build: section openers as theatre bills or posters, a consistent icon set (lens, pin, bell, fingerprint, ring, photograph), paper and print textures, the red thread as a recurring graphic, and calm motion that teaches (the curtain, the thread drawing itself, lights changing act by act). Nothing flashes.
 
-## Phase 4: visual overhaul (built 29 Oct 2026; on no link yet)
+## Phase 4: visual overhaul (live as version 5, 29 Oct 2026, PR #6)
 Daisy's pictures and the references were the inspiration, not the artwork: the pictures are now drawn in code.
 - [x] Screen-prints (29 Oct 2026): the drawn people and objects read as blocky, so the plates, covers, eras, motifs and emblems are now Daisy's own pictures traced into flat vector prints in the site's inks (`tools/trace-art.py`), the engravings as two-ink line prints. The title page is the family's open book, the bottom dock is gone, and the tool bar matches Hereafter and Commonplace.
 - [x] No raster pictures. `src/img/` and `const PICS` are gone. Every picture is a two-ink lithograph drawn in `src/art/30-prints.js`: flat cut shapes, faceless Edwardian silhouettes, gaslight glow, halftone dots, and the red thread as the one accent. Its inks come from each lighting's `--lp-*` tokens (`src/styles/66-plates.css`), so one drawing serves every lighting.
