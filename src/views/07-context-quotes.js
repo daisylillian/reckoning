@@ -7,7 +7,7 @@ const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol
 const dykText=x=>dykItem(x).text;
 const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
 /* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
-const DYK_ON=["play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+const DYK_ON=["home","play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
 function dykSlip(r){
   const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
   const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;

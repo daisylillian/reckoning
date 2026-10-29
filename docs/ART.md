@@ -16,7 +16,7 @@ An evening in 1912, seen from 1945, and investigated. Every picture on the site 
 - **Daisy's visual references**: New Yorker covers, mid-century interiors, the red thread, the silhouette album, the annotated acting edition. Steer by them.
 
 ## Three rules that outrank everything else
-1. **Nothing flashes.** No white flicker, no strobe, nothing above three changes a second. A change of lighting is a slow cross-fade of the colour tokens (about 1.3 s; `01-tokens.css` registers them with `@property`). The lamp secret dims the room gently and brings it back (`html[data-dim]`, 2.4 s, never darker than a 22% veil). All motion stops under `html[data-calm]` and `prefers-reduced-motion`, and every resting state is the final state.
+1. **Nothing flashes.** No white flicker, no strobe, nothing above three changes a second. A change of lighting is a slow cross-fade of the colour tokens (about half a second, quick but never a flash; `01-tokens.css` registers them with `@property`). The lamp secret dims the room gently and brings it back (`html[data-dim]`, 2.4 s, never darker than a 22% veil). All motion stops under `html[data-calm]` and `prefers-reduced-motion`, and every resting state is the final state.
 2. **Legibility first.** Text sits on plain paper. Folder tabs, stamps, bags, perforations and pins dress the edges only. Every text pair should meet WCAG AA in every lighting. No automated check does this yet (see Checks).
 3. **Sentence case.** No all-caps labels or eyebrows, anywhere, including stamps.
 

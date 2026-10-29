@@ -34,7 +34,6 @@ VIEWS.home=()=>{
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
   const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
-  const jumps=[lot&&["lot","Line of the day"],["cast","The cast"],P&&["where","Where you are"],fact&&["dyk","Did you know?"],["edna","Edna’s list"],["how","How the guide works"]].filter(Boolean);
   return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
  <div class="bk-cover">
   <p class="bk-spine" aria-hidden="true"><span>Reckoning</span><i>◆</i><span>An Inspector Calls</span></p>
@@ -66,13 +65,8 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-<nav class="otp" aria-label="On this page"><span class="otp-l">On this page</span>${jumps.map(([k,t])=>`<button type="button" class="link" data-act="jump" data-k="pn-${k}">${t}</button>`).join("")}</nav>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
-  ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}
-  ${P?panel("where","Where you are",`${portLevel(P)}<ul class="tally">${P.lines.map(x=>{const m=String(x).match(/^(.*?):\s*(.*)$/);return m?`<li><b>${m[2]}</b><span>${m[1]}</span></li>`:`<li>${x}</li>`}).join("")}</ul><p class="row">${goBtn("book","My notebook","sm")}</p>`):""}
-  ${fact?panel("dyk","Did you know?",`<div class="dyk-item">${dykSym(fact)}<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}</p></div>`):""}
-  ${panel("edna","Edna’s list",`<p>${EGGS.length?`Edna has hidden ${EGGS.length} small secrets in the guide. You have found ${n}.`:"Edna has not written her list yet."}</p><p class="egg-dots" aria-hidden="true">${EGGS.map(e=>`<i${eggFound(e.id)?' class="on"':""}></i>`).join("")}</p><p class="row">${goBtn("edna","Open her list","sm")}</p>`)}
-  ${panel("how","How the guide works",`<ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself. <b>Review today</b> brings back what you are about to forget.</li><li>The ribbon on the title page takes you back to where you left off.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p>`)}`};
+  ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 

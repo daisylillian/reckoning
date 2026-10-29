@@ -213,7 +213,7 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
- transition:--paper-0 1.3s ease,--card-0 1.3s ease,--ink 1.3s ease,--muted 1.3s ease,--port 1.3s ease,--red 1.3s ease,--pri 1.3s ease,--pri-ink 1.3s ease,--rule 1.3s ease,--rule-2 1.3s ease,--band 1.3s ease,--band-ink 1.3s ease,--gilt 1.3s ease,--gilt-ink 1.3s ease,--blush 1.3s ease,--set 1.3s ease,--wall 1.3s ease,--wall-2 1.3s ease,--wainscot 1.3s ease,--sky-1 1.3s ease,--sky-2 1.3s ease,--velvet 1.3s ease,--velvet-d 1.3s ease,--velvet-l 1.3s ease,--fringe 1.3s ease,--doorlight 1.3s ease,--index 1.3s ease,--paper-2 1.3s ease,--hl 1.3s ease;
+ transition:--paper-0 .5s ease,--card-0 .5s ease,--ink .5s ease,--muted .5s ease,--port .5s ease,--red .5s ease,--pri .5s ease,--pri-ink .5s ease,--rule .5s ease,--rule-2 .5s ease,--band .5s ease,--band-ink .5s ease,--gilt .5s ease,--gilt-ink .5s ease,--blush .5s ease,--set .5s ease,--wall .5s ease,--wall-2 .5s ease,--wainscot .5s ease,--sky-1 .5s ease,--sky-2 .5s ease,--velvet .5s ease,--velvet-d .5s ease,--velvet-l .5s ease,--fringe .5s ease,--doorlight .5s ease,--index .5s ease,--paper-2 .5s ease,--hl .5s ease;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:light;
 }
@@ -3162,7 +3162,7 @@ const ART={
   /* the Inspector's hat */
   trilby:()=>P("qk","M18 40C16 30 18 18 24 15C28 19 36 19 40 15C46 18 48 30 46 40Z")+R("qr",17.6,33,28.8,5)+P("qk","M4 44C10 38 54 38 60 44C58 47 52 46 46 44C38 42 26 42 18 44C12 46 6 47 4 44Z"),
   /* a cameo brooch: a woman in profile */
-  cameo:()=>E("qg",32,32,20,25)+E("qk",32,32,16,21)+P("qp","M30 17C35 17 38 21 38 25L40.5 29L38.6 30L39.4 33L37.6 34C37.6 37 35.4 38.4 32.6 38V41.6C36 42.6 40 45 41 48.6Q32 53 23 48.6C24 45 27 43 29 42V36C26 34 25 31 25 27C25 21 27 17 30 17Z")+P("qp","M24 26C22 22 24 16 30 15C26 18 25 22 25 27Z"),
+  cameo:()=>E("qg",32,32,20,25)+E("qk",32,32,16,21)+C("qp",25.4,19.6,4.2)+P("qp","M30.6 14C36.2 14 39.4 18 39.4 22.6L41.8 27.2L39.8 28.1L40.4 31.2L38.4 32.2C38.4 35.2 36.2 36.8 33.2 36.6V39.6C37.6 40.6 40.6 43 41.8 46.4A16 21 0 0 1 22.2 46.4C23.4 43 26.4 40.6 29.6 39.6V35.2C26.6 33.4 25 30.2 25 26.4C25 19 27.6 14 30.6 14Z"),
   /* an hourglass */
   hourglass:()=>R("qk",13,6,38,5,1.5)+R("qk",13,53,38,5,1.5)+L("qs","M18 11H46C46 24 34 28 34 32S46 40 46 53H18C18 40 30 36 30 32S18 24 18 11Z",2.6)+P("qr","M22 16H42C40 22 34 25.5 32 28C30 25.5 24 22 22 16Z")+P("qr","M21 50C23 43 29 41 32 41S41 43 43 50Z")+R("qr",31.2,28,1.6,13),
   /* a mask on a stick: keeping up appearances */
@@ -3230,7 +3230,7 @@ const ART={
   /* music: two quavers joined */
   music:()=>P("qk","M22 14L50 8V44C50 49 45 52 40 51S33 46 36 42S46 39 46 40V18L26 22V50C26 55 21 58 16 57S9 52 12 48S22 45 22 46Z")+R("qr",22,14,28,5),
   /* people: a cameo bust in evening dress */
-  bust:()=>E("qs",32,32,22,27).replace("/>",` style="stroke-width:2.4"/>`)+P("qk","M30 14C35.6 14 39 18 39 23L41.4 27.2L39.4 28L40 31L38 32C38 35 35.6 36.4 32.6 36V39C38 40 44 43 46 50Q32 58 18 50C20 43 24 40 27 39V34C24.6 32 23.4 29 23.4 25C23.4 18.6 26 14 30 14Z")+P("qp","M32 40L35 50L32 54L29 50Z")+P("qr","M30.4 40.6H33.6L32 43Z")
+  bust:()=>E("qs",32,32,22,27).replace("/>",` style="stroke-width:2.4"/>`)+P("qk","M30.4 13C36 13 39.4 17 39.4 22L41.8 26.2L39.8 27L40.4 30L38.4 31C38.4 34 36 35.4 33 35.2V38.4C38.6 39.4 43.6 42.4 46.2 47.2A19.6 24.6 0 0 1 17.8 47.2C20.4 42.4 25.4 39.4 29 38.4V33.4C26.6 31.6 25 28.6 25 24.6C25 17.6 27 13 30.4 13Z")+P("qp","M32 39.6L35.4 49.4L32 55L28.6 49.4Z")+P("qr","M30.2 40.2H33.8L32 43.4Z")
  };
  /* the shape of the Inspector: hat, upturned collar, long coat; and Eva's outline, which is never filled */
  const figure=(x,y,h,c)=>G(`translate(${x} ${y}) scale(${h/100})`,P(c||"qk","M-7 -100H7V-91H13V-87.6H-13V-91H-7ZM-6.4 -87.6H6.4V-80L15 -75C17.4 -74 18.6 -71 18.6 -67L19.6 -8C19.6 -5.4 18 -4 15.6 -4H4.4V0H-4.4V-4H-15.6C-18 -4 -19.6 -5.4 -19.6 -8L-18.6 -67C-18.6 -71 -17.4 -74 -15 -75L-6.4 -80Z"));
@@ -3259,7 +3259,7 @@ const ART={
  /* the five ideas */
  const IDEA={R:sq("spool",{over:TH("M38 160C70 150 70 120 100 130S150 170 168 140",2.6,1),dc:"qgl",dr:70}),
   C:sq("hat",{y:86,s:2,under:at(100,150,1.6,S.stairs()),dc:"qgl",dr:64}),
-  W:sq("cameo",{s:2.3,dc:"qgl",dr:72,over:TH("M30 168Q100 140 170 168",2.4,1)}),
+  W:sq("cameo",{s:2.3,dc:"qgl",dr:72}),
   Y:sq("hourglass",{s:2.2,dc:"qgl",dr:70}),
   H:sq("mask",{s:2.4,dc:"qgl",dr:66})};
  /* each person in a symbol or two */
@@ -3355,9 +3355,13 @@ const ART={
 (()=>{
  const R=n=>Math.round(n*10)/10;
  /* id, centre x, centre y, tilt, scale, label, order it happened */
- const BOARD=[["inspector",320,76,-2,1,"Inspector",0],["birling",104,118,-4,1,"Arthur",1],["sheila",536,118,3,1,"Sheila",2],
-  ["gerald",104,322,3,1,"Gerald",3],["eric",536,322,-3,1,"Eric",4],["sybil",388,372,2,1,"Sybil",5],
-  ["edna",214,378,-6,.8,"Edna",0],["eva",320,214,0,1.14,"Eva",0]];
+ const BOARD=[["inspector",320,82,-2,1,"Inspector",0],["birling",96,90,-4,1,"Arthur",1],["sheila",544,90,3,1,"Sheila",2],
+  ["gerald",96,352,3,1,"Gerald",3],["eric",544,352,-3,1,"Eric",4],["sybil",412,356,2,1,"Sybil",5],
+  ["edna",226,362,-6,.8,"Edna",0],["eva",320,226,0,1,"Eva",0]];
+ /* where a pin goes: the middle of the photograph's top edge, turned and scaled with the photograph */
+ const pinAt=(x,y,t,sc,dy)=>{const a=t*Math.PI/180,ly=dy*sc;return [R(x-ly*Math.sin(a)),R(y+ly*Math.cos(a))]};
+ /* each numbered tag sits on the string, clear of the photographs */
+ const TAGAT={birling:.42,sheila:.42,gerald:.42,eric:.42,sybil:.24};
  /* a head and shoulders, bottom edge on y0, in the person's colour; hats and hair by person */
  const bust=(x,y0,who)=>{const hy=y0-42,r=15;
   let s=`<path d="M${x-38} ${y0}Q${x-37} ${y0-24} ${x-14} ${y0-26}H${x+14}Q${x+37} ${y0-24} ${x+38} ${y0}Z"/><path d="M${x-6} ${hy+10}h12v10h-12z"/><circle cx="${x}" cy="${hy}" r="${r}"/>`;
@@ -3376,26 +3380,25 @@ const ART={
  const cork=Array.from({length:240},()=>`<circle cx="${R(18+rnd()*604)}" cy="${R(18+rnd()*404)}" r="${R(.8+rnd()*1.8)}"/>`).join("");
  const pin={},photos=[],labels=[];
  BOARD.forEach(([id,x,y,t,sc,lab])=>{
-  const w=104,h=124,top=y-h/2,in0=top+6,inH=86;pin[id]=[x,top+4];
+  const w=104,h=124,top=y-h/2,in0=top+6,inH=86;pin[id]=pinAt(x,y,t,sc,-h/2+5);
   const sil=cameo(id,x-w/2+6,in0,w-12,inH)||bust(x,in0+inH,id);
   photos.push(`<g class="lm-p${id==="eva"?" lm-eva":""}" data-who="${id}" transform="rotate(${t} ${x} ${y}) translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})">`+
    `<rect class="lm-card" x="${x-w/2}" y="${top}" width="${w}" height="${h}"/><rect class="lm-in" x="${x-w/2+6}" y="${in0}" width="${w-12}" height="${inH}"/>`+
    `<g class="lm-sil">${sil}</g>`+(id==="eva"?`<text class="lm-q" x="${x+30}" y="${in0+30}" text-anchor="middle">?</text>`:"")+
    `<text class="lm-n" data-who="${id}" x="${x}" y="${top+h-12}" text-anchor="middle">${lab}</text></g>`);
  });
- /* scale moves Eva's pin up a little */
- pin.eva=[320,214-62*1.14+4];
  /* red string, sagging a little, from each pin to Eva's; a numbered tag near the person's end */
  const strings=[],tags=[];
  BOARD.filter(b=>b[6]).forEach(([id,,,,,,n])=>{const [x1,y1]=pin[id],[x2,y2]=pin.eva,mx=(x1+x2)/2,my=(y1+y2)/2+22;
   strings.push(`<path class="lm-t" data-who="${id}" d="M${x1} ${y1}Q${R(mx)} ${R(my)} ${x2} ${R(y2)}"/>`);
-  const tx=R(x1+(mx-x1)*.34),ty=R(y1+(my-y1)*.34+4);
+  const f=TAGAT[id]||.4,tx=R((1-f)*(1-f)*x1+2*f*(1-f)*mx+f*f*x2),ty=R((1-f)*(1-f)*y1+2*f*(1-f)*my+f*f*y2);
   tags.push(`<g class="lm-tag" data-who="${id}"><circle cx="${tx}" cy="${ty}" r="12"/><text x="${tx}" y="${R(ty+5)}" text-anchor="middle">${n}</text></g>`)});
- strings.push(`<path class="lm-t lm-loose" data-who="inspector" d="M${pin.inspector[0]+14} ${pin.inspector[1]}Q${pin.inspector[0]+40} ${R(pin.eva[1]-20)} ${pin.eva[0]} ${R(pin.eva[1])}"/>`);
+ /* the Inspector's looser thread loops out past his photograph, never across it */
+ strings.push(`<path class="lm-t lm-loose" data-who="inspector" d="M${pin.inspector[0]} ${pin.inspector[1]}C${pin.inspector[0]+150} ${pin.inspector[1]-30} ${pin.eva[0]+110} ${R(pin.eva[1]-40)} ${pin.eva[0]} ${R(pin.eva[1])}"/>`);
  const pins=Object.entries(pin).map(([id,[x,y]])=>`<g class="lm-pin" data-who="${id}"><circle cx="${x}" cy="${R(y)}" r="5.5"/></g>`).join("");
  /* things on the board: a magnifying glass, a fingerprint, an exhibit tag tied to Eva's pin */
- const glass=`<g class="lm-glass" transform="rotate(24 428 44)"><circle cx="428" cy="44" r="17"/><circle class="lm-lens" cx="428" cy="44" r="12"/><path d="M445 44h30" stroke-width="9" stroke-linecap="round"/></g>`;
- const print=`<g class="lm-print" transform="translate(470 196) rotate(14)">${[0,1,2,3,4,5].map(i=>`<ellipse cx="0" cy="${R(i*.6)}" rx="${R(5+i*3.4)}" ry="${R(7+i*4.2)}"/>`).join("")}</g>`;
+ const glass=`<g class="lm-glass" transform="rotate(24 58 222)"><circle cx="58" cy="222" r="17"/><circle class="lm-lens" cx="58" cy="222" r="12"/><path d="M75 222h30" stroke-width="9" stroke-linecap="round"/></g>`;
+ const print=`<g class="lm-print" transform="translate(590 222) rotate(14)">${[0,1,2,3,4,5].map(i=>`<ellipse cx="0" cy="${R(i*.6)}" rx="${R(5+i*3.4)}" ry="${R(7+i*4.2)}"/>`).join("")}</g>`;
  const tag=`<g class="lm-ex" transform="rotate(8 ${pin.eva[0]+58} ${R(pin.eva[1]+6)})"><path d="M${pin.eva[0]} ${R(pin.eva[1])}L${pin.eva[0]+38} ${R(pin.eva[1]+2)}" class="lm-cord"/><path class="lm-exbg" d="M${pin.eva[0]+38} ${R(pin.eva[1]-8)}h64v22h-64l-8 -11z"/><text x="${pin.eva[0]+72}" y="${R(pin.eva[1]+7)}" text-anchor="middle">Exhibit A</text></g>`;
  ART.loom=`<svg viewBox="0 0 640 440" class="loom-svg" role="img" aria-label="An evidence board: a photograph of each person pinned to cork, with red string from Arthur Birling, Sheila, Gerald, Eric and Sybil Birling to Eva Smith’s photograph in the middle, numbered in the order it happened" focusable="false">`+
   `<rect class="lm-cork" x="6" y="6" width="628" height="428" rx="3"/><g class="lm-speck">${cork}</g><rect class="lm-frame" x="6" y="6" width="628" height="428" rx="3"/>`+
@@ -8203,7 +8206,7 @@ const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol
 const dykText=x=>dykItem(x).text;
 const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
 /* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
-const DYK_ON=["play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+const DYK_ON=["home","play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
 function dykSlip(r){
   const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
   const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;
@@ -9982,7 +9985,6 @@ VIEWS.home=()=>{
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
   const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
-  const jumps=[lot&&["lot","Line of the day"],["cast","The cast"],P&&["where","Where you are"],fact&&["dyk","Did you know?"],["edna","Edna’s list"],["how","How the guide works"]].filter(Boolean);
   return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
  <div class="bk-cover">
   <p class="bk-spine" aria-hidden="true"><span>Reckoning</span><i>◆</i><span>An Inspector Calls</span></p>
@@ -10014,13 +10016,8 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-<nav class="otp" aria-label="On this page"><span class="otp-l">On this page</span>${jumps.map(([k,t])=>`<button type="button" class="link" data-act="jump" data-k="pn-${k}">${t}</button>`).join("")}</nav>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
-  ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}
-  ${P?panel("where","Where you are",`${portLevel(P)}<ul class="tally">${P.lines.map(x=>{const m=String(x).match(/^(.*?):\s*(.*)$/);return m?`<li><b>${m[2]}</b><span>${m[1]}</span></li>`:`<li>${x}</li>`}).join("")}</ul><p class="row">${goBtn("book","My notebook","sm")}</p>`):""}
-  ${fact?panel("dyk","Did you know?",`<div class="dyk-item">${dykSym(fact)}<p>${fact.title?`<b>${esc(fact.title)}.</b> `:""}${rich(fact.text)}</p></div>`):""}
-  ${panel("edna","Edna’s list",`<p>${EGGS.length?`Edna has hidden ${EGGS.length} small secrets in the guide. You have found ${n}.`:"Edna has not written her list yet."}</p><p class="egg-dots" aria-hidden="true">${EGGS.map(e=>`<i${eggFound(e.id)?' class="on"':""}></i>`).join("")}</p><p class="row">${goBtn("edna","Open her list","sm")}</p>`)}
-  ${panel("how","How the guide works",`<ul class="list"><li><b>Show</b> in the bar picks how much you see: Must know, Useful or Stretch.</li><li><b>Look closer</b> takes a quotation apart. <b>Keep</b> pins it in your notebook.</li><li><b>Recall</b> covers answers so you can test yourself. <b>Review today</b> brings back what you are about to forget.</li><li>The ribbon on the title page takes you back to where you left off.</li></ul><p class="row">${goBtn("help","How to use","sm")}${goBtn("book","My notebook","sm")}</p>`)}`};
+  ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 
