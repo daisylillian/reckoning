@@ -22,7 +22,14 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 }
 
 /* ---------- masthead: the tabs stay in view on any laptop ---------- */
-@media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}.tabs .ntab{font-size:.9rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
+@media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}}
+/* the tabs are set like the sister books': the display face at reading size, regular weight, room between words */
+.tabs{--tg-gap:clamp(18px,2vw,30px);column-gap:var(--tg-gap);row-gap:0}
+.tabs .tg-b{column-gap:clamp(10px,1.1vw,18px)}
+.tabs .ntab{font-family:var(--f-poster);font-weight:400;font-size:1.14rem;letter-spacing:.005em;padding:6px 0;opacity:.92;font-optical-sizing:auto}
+.tabs .ntab::after{left:0;right:0;bottom:4px}
+.tgrp,.tgrp:first-child{padding:0}
+.tgrp+.tgrp::before{left:calc(var(--tg-gap) / -2)}
 /* the bell beside the wordmark: a stamped bell on the band, no disc */
 .mast .bell{background:none!important;box-shadow:none!important;color:var(--band-acc)}
 .mast .bell .ic{width:26px;height:26px}
@@ -112,3 +119,4 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 ul.list.dyk{padding:0;margin:0;background:none;box-shadow:none;border:0;transform:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var(--rule-2)}
 #pn-dyk~.dyk-item,details.panel .dyk-item:not(li){background:none;border:0;padding:0;transform:none}
+.tgrp.row-start::before{display:none}

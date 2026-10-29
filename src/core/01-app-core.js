@@ -234,8 +234,11 @@ function subnav(r){
 }
 /* --mast-h: the masthead's height above the tools strip, so the look can stick the masthead with only the tools strip showing
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
-function setMastH(){const m=$("#mast"),t=$("#tools");if(!m)return;R.style.setProperty("--mast-h",Math.max(0,m.offsetHeight-(t?t.offsetHeight:0))+"px");R.dataset.stick=""}
+/* a tab group that wraps to a new row drops its dividing rule (.row-start) */
+function tabRows(){let top=null;$$("#tabs .tgrp").forEach(g=>{g.classList.toggle("row-start",top!==null&&g.offsetTop>top+4);top=g.offsetTop})}
+function setMastH(){try{tabRows()}catch(e){}const m=$("#mast"),t=$("#tools");if(!m)return;R.style.setProperty("--mast-h",Math.max(0,m.offsetHeight-(t?t.offsetHeight:0))+"px");R.dataset.stick=""}
 try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new ResizeObserver(()=>setMastH()).observe(m)}catch(e){}
+try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
 function setStick(){setMastH();const b=$(".bar");if(!b)return;const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));

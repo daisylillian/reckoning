@@ -2216,7 +2216,14 @@ html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 }
 
 /* ---------- masthead: the tabs stay in view on any laptop ---------- */
-@media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}.tabs .ntab{font-size:.9rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
+@media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}}
+/* the tabs are set like the sister books': the display face at reading size, regular weight, room between words */
+.tabs{--tg-gap:clamp(18px,2vw,30px);column-gap:var(--tg-gap);row-gap:0}
+.tabs .tg-b{column-gap:clamp(10px,1.1vw,18px)}
+.tabs .ntab{font-family:var(--f-poster);font-weight:400;font-size:1.14rem;letter-spacing:.005em;padding:6px 0;opacity:.92;font-optical-sizing:auto}
+.tabs .ntab::after{left:0;right:0;bottom:4px}
+.tgrp,.tgrp:first-child{padding:0}
+.tgrp+.tgrp::before{left:calc(var(--tg-gap) / -2)}
 /* the bell beside the wordmark: a stamped bell on the band, no disc */
 .mast .bell{background:none!important;box-shadow:none!important;color:var(--band-acc)}
 .mast .bell .ic{width:26px;height:26px}
@@ -2306,6 +2313,7 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 ul.list.dyk{padding:0;margin:0;background:none;box-shadow:none;border:0;transform:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var(--rule-2)}
 #pn-dyk~.dyk-item,details.panel .dyk-item:not(li){background:none;border:0;padding:0;transform:none}
+.tgrp.row-start::before{display:none}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -2317,7 +2325,7 @@ ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var
       <span class="mast-div bar-div" aria-hidden="true"></span>
       <button type="button" class="bell" id="bell" data-act="bell" data-egg="bell" aria-label="Ring the doorbell" title="Ring the doorbell"></button>
       <button type="button" class="brand" data-go="home" data-egg="brand" aria-label="Reckoning: back to the title page">
-        <span class="brand-t"><span class="wm">Reckoning</span><small>An Inspector Calls, revised</small></span></button>
+        <span class="brand-t"><span class="wm">Reckoning</span><small>A guide to <i>An Inspector Calls</i></small></span></button>
       <button type="button" class="tog menu-btn" id="menu-btn" data-act="menu" aria-expanded="false" aria-controls="menu">Menu<span class="mb-now"></span></button>
       <nav class="tabs" id="tabs" aria-label="Views"></nav>
       <nav class="menu" id="menu" aria-label="All views" hidden></nav>
@@ -3225,6 +3233,10 @@ const ART={
   mic:()=>R("qk",22,6,20,28,10)+[12,17,22,27].map(y=>R("qp",25,y,14,1.8)).join("")+L("qs","M16 26V30A16 16 0 0 0 48 30V26",3)+R("qk",30.4,46,3.2,8)+R("qr",20,54,24,4,1),
   /* the house on stilts, tipping */
   stilts:()=>G("rotate(-9 32 30)",P("qk","M12 22L32 8L52 22V40H12Z")+R("qg",18,25,7,6)+R("qg",39,25,7,6)+R("qk",15,40,3,20)+R("qk",30.5,40,3,20)+R("qk",46,40,3,20))+L("qsr","M2 60H62",2.6),
+  /* a hooded robe, a hilt at the belt: an old soldier, quietly */
+  hood:()=>P("qk","M32 6C22 6 16 14 16 24C16 30 18 34 20 36L12 60H52L44 36C46 34 48 30 48 24C48 14 42 6 32 6ZM32 14C26 14 23 19 23 25C23 30 27 33 32 33S41 30 41 25C41 19 38 14 32 14Z")+R("qr",19,42,26,3)+R("qg",42,40,3,10,1)+R("qp",42.6,42,1.8,2),
+  /* the Inspector's hat with a very long striped scarf */
+  scarf:()=>G("translate(0 -8)",P("qk","M18 34C16 26 18 16 24 13C28 17 36 17 40 13C46 16 48 26 46 34Z")+R("qr",17.6,28,28.8,4)+P("qk","M5 37C11 32 53 32 59 37C57 40 51 39 45 37C37 35 27 35 19 37C13 39 7 40 5 37Z"))+P("qr","M14 34Q32 44 50 34L52 40Q32 50 12 40Z")+P("qr","M40 42L46 62L38 62L34 44Z")+[[16,37],[24,41],[32,42.6],[40,41],[48,37]].map(([x,y])=>R("qg",x-1.4,y-2.6,2.8,5.2)).join("")+[[39,48],[41,54]].map(([x,y])=>R("qg",x,y,6,2.4)).join(""),
   /* rain: a cloud and its drops */
   rain:()=>P("qk","M14 34C8 34 6 28 9 24C11 20 16 19 19 21C20 14 26 10 33 11C40 12 44 17 44 22C50 20 57 24 56 30C55 34 51 35 48 35H14Z")+[[16,42],[26,46],[36,42],[46,46],[21,54],[41,54]].map(([x,y],i)=>P(i===2?"qr":"qk",`M${x} ${y}L${x+2.4} ${y+6}A2.6 2.6 0 0 1 ${x-2.4} ${y+6}Z`)).join(""),
   /* music: two quavers joined */
@@ -3945,8 +3957,8 @@ src:"notes"}
 
 const DYK=[
 {id:"d01",sym:"signpost",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
-{id:"d02",sym:"masks",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector, decades before Guinness was Obi-Wan Kenobi.",label:"documented"},
-{id:"d03",sym:"trilby",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
+{id:"d02",sym:"hood",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector.",label:"documented"},
+{id:"d03",sym:"scarf",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
 {id:"d04",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
 {id:"d05",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
 {id:"d06",sym:"mic",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
@@ -7585,8 +7597,11 @@ function subnav(r){
 }
 /* --mast-h: the masthead's height above the tools strip, so the look can stick the masthead with only the tools strip showing
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
-function setMastH(){const m=$("#mast"),t=$("#tools");if(!m)return;R.style.setProperty("--mast-h",Math.max(0,m.offsetHeight-(t?t.offsetHeight:0))+"px");R.dataset.stick=""}
+/* a tab group that wraps to a new row drops its dividing rule (.row-start) */
+function tabRows(){let top=null;$$("#tabs .tgrp").forEach(g=>{g.classList.toggle("row-start",top!==null&&g.offsetTop>top+4);top=g.offsetTop})}
+function setMastH(){try{tabRows()}catch(e){}const m=$("#mast"),t=$("#tools");if(!m)return;R.style.setProperty("--mast-h",Math.max(0,m.offsetHeight-(t?t.offsetHeight:0))+"px");R.dataset.stick=""}
 try{const m=document.getElementById("mast");if(m&&window.ResizeObserver)new ResizeObserver(()=>setMastH()).observe(m)}catch(e){}
+try{document.fonts&&document.fonts.ready.then(()=>tabRows());addEventListener("resize",()=>tabRows(),{passive:true})}catch(e){}
 function setStick(){setMastH();const b=$(".bar");if(!b)return;const st=getComputedStyle(b).position==="sticky";R.style.setProperty("--stick",(st?b.offsetHeight+14:14)+"px")}
 window.addEventListener("resize",setStick);
 window.addEventListener("hashchange",()=>render(false));
