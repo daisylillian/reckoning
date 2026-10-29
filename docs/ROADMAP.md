@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Next up
+0. Refinement set (29 Oct 2026, on the test link, not live): stamps instead of traced prints, family controls and navigation. Daisy to test.
 1. Second set, its own PR on main: bring over the games and revision features from Hereafter and Commonplace, with the same engine rules and no copied look (house rule 8).
 2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
 

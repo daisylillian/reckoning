@@ -1,0 +1,25 @@
+/* STAMPS (src/art/45-stamps.js): the house art. One ink, the red thread, gaslight gold only for light, and a
+   hand-printed edge. Inks come from the lighting's --lp-* tokens, so one drawing serves every lighting. Under the
+   black-out the plates stay paper seen by lamplight. */
+svg.st{display:block;width:100%;height:auto;overflow:visible}
+svg.st path{fill-rule:evenodd}
+.st .qk{fill:var(--st-ink,var(--lp-ink))}.st .qr{fill:var(--lp-red)}.st .qg{fill:var(--lp-gold)}.st .qp{fill:var(--lp-paper)}
+.st .qgl{fill:var(--lp-gold);opacity:.26}
+.st .qs{fill:none;stroke:var(--st-ink,var(--lp-ink));stroke-linecap:round;stroke-linejoin:round}
+.st .qsr{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round}
+.st .qsp{fill:none;stroke:var(--lp-paper);stroke-linecap:round;stroke-linejoin:round}
+.st .qt{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.st .st-rule{opacity:.75}
+.st .st-ghost{opacity:.7}
+/* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
+svg.st-emb{--lp-paper:var(--card,#fbf6ee);--st-ink:var(--ink)}
+svg.st-plate{overflow:hidden;border-radius:1px}
+:root:is([data-theme="black"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}}
+
+/* the thread draws itself once; the light breathes; both stop under calm motion and reduced motion */
+.st .an-th{animation:rk-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
+.st .an-gl{animation:st-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes st-breathe{0%,100%{opacity:.22}50%{opacity:.32}}
+html[data-calm] .st :is(.an-th,.an-gl){animation:none!important}
+@media (prefers-reduced-motion:reduce){.st :is(.an-th,.an-gl){animation:none!important}}

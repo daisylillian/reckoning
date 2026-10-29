@@ -63,7 +63,7 @@ VIEWS.home=()=>{
  </div>
 </section>
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h"><span class="cat-init">T</span>he ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
+ <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
 <nav class="otp" aria-label="On this page"><span class="otp-l">On this page</span>${jumps.map(([k,t])=>`<button type="button" class="link" data-act="jump" data-k="pn-${k}">${t}</button>`).join("")}</nav>

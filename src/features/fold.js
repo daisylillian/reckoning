@@ -15,7 +15,13 @@ function foldPanels(r){
     d.addEventListener("toggle",()=>{st[id]=d.open});
     s.replaceWith(d);
   });
+  /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
   const first=$("#main details.panel");
-  if(first&&!$("#main .pn-all"))first.insertAdjacentHTML("beforebegin",`<div class="pn-all"><button type="button" class="btn sm" data-act="foldAll">Open every section</button></div>`);
+  if(!first||$("#main .pn-all"))return;
+  const ctl=`<span class="pn-all"><button type="button" class="tog" data-act="foldAll" data-v="1">Open all</button><button type="button" class="tog" data-act="foldAll" data-v="0">Close all</button></span>`;
+  const otp=$("#main .otp");
+  if(otp){otp.insertAdjacentHTML("beforeend",ctl);return}
+  const jumps=$$("#main details.panel").map(d=>{const h=$(".ph3",d);return h?`<button type="button" class="link" data-act="jump" data-k="${h.id}"${d.dataset.d?` data-d="${d.dataset.d}"`:""}>${esc((h.firstChild&&h.firstChild.textContent||"").trim())}</button>`:""}).join("");
+  first.insertAdjacentHTML("beforebegin",`<nav class="otp" aria-label="On this page"><span class="otp-l">On this page</span><span class="otp-j">${jumps}</span>${ctl}</nav>`);
 }
-ACT.foldAll=b=>{const ds=$$("#main details.panel"),open=!ds.every(d=>d.open);ds.forEach(d=>{d.open=open});b.textContent=open?"Close every section":"Open every section"};
+ACT.foldAll=b=>{const open=b.dataset.v==="1";$$("#main details.panel").forEach(d=>{d.open=open})};
