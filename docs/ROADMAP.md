@@ -1,9 +1,8 @@
 # Roadmap
 
 ## Next up
-1. Daisy tests the case-file set on the test link (Phase 2 below), then it goes live on her yes.
-2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
-3. Daisy tests the visual identity set (Phase 3 below) on its test link, then it goes live on her yes.
+1. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
+2. Daisy merges PR 3 and then PR 4 (versions 3 and 4 are live).
 
 ## Phase 0: first pass (this set of work)
 - [x] Engine copied from Commonplace and generalised from poems to one play: routing, Settings, Show levels, Recall, Present, search, Look closer (`QUOTES[].ex`), Keep with undo, My work (`rk-` keys), folding sections, Next step, Test soon, planner, Your trail, games, classroom boards, How to use
@@ -46,7 +45,7 @@ From comparing Reckoning with Commonplace and Hereafter.
 - [x] Resources shelf (`shelf`, in Settings › About the book), empty until Daisy adds links to `RESOURCES`
 - Content in `src/content/casefile.js`; engine in `src/features/casefile.js`; look in `src/styles/80-casefile.css`.
 
-## Phase 3: visual identity (built 29 Oct 2026, on its test link)
+## Phase 3: visual identity (built 29 Oct 2026; live as version 4, 29 Oct 2026)
 Daisy (28 Oct): the ideas behind the SVGs are right, but they are not as stylised as Hereafter’s and Commonplace’s illustrations and look clunky at times; some font choices look off by comparison. Take the visual identity further, more unique and better designed, from the visual references.
 - Redraw the SVG illustrations in one stylised language drawn from the references: cut-paper Edwardian silhouettes and cameo mounts (Daisy’s further references), flat mid-century colour as in the New Yorker covers, Art Nouveau line and tile borders, and 1945 poster lettering. Keep the drawing-room banner and its lighting.
 - Review the typography against Hereafter and Commonplace: fewer faces, each with one job (a display face for titles, a reading face, a typewriter face for case notes, perhaps a hand); check weights, sizes and spacing at phone width.
