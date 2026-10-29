@@ -8,7 +8,8 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `markup/00-head.html`, `01-body.html` | Title, fonts; the masthead (`.mast`: `.proscenium` with two `.curtain`s, the `.bar`, the `#bell`), `#tools`, `#subnav`, `#main`, footer, dialogs (`#dlg` Look closer, `#sdlg` search, `#edlg` secret, `#dlg-sw` My work), toast, overlay, ruler, `#edna-peek`, `#phone-ring`, `#sw-warn` |
 | `styles/00-engine.css` | Rules the engine needs (Show levels, Recall, Present, calm motion, folding, dialogs). Keep these in any redesign |
 | `styles/01-tokens.css to 90-motion.css (see docs/ART.md)` | The neutral base look, to be replaced: tokens on `:root`, three lightings, plain layout |
-| `art/00-art.js, art/10-cast.js, art/20-scenery.js` | `const ART`: placeholder SVG strings (contract in the file) |
+| `art/00-art.js, art/10-cast.js, art/20-scenery.js, art/30-pictures.js, art/50-loom.js` | `const ART`: SVG strings and Daisy's pictures (contract in each file; see docs/ART.md) |
+| `img/*` | Pictures (WebP), joined by the build into `const PICS` (`= PICS src/img` in the manifest) |
 | `core/00-open.js` | Opens the IIFE; `lsGet`/`lsSet` |
 | `features/savedwork-version.js` | `SW_VER` (starts at 1), `rk-ver`, `swFail` |
 | `content/*.js` | The play’s content (shape: `docs/CONTENT-SCHEMA.md`) |
@@ -50,7 +51,7 @@ Hash routes, `#view.a.b`. Tabs (`TABS`; below 1100px they fold into a Menu): `pl
 
 | Route | View |
 |---|---|
-| `home` | Title page: greeting, doors, line of the day, Did you know?, Edna’s list count, resume |
+| `home` | Title page as a theatre programme: cover, leaf with Tonight’s performance (continue, begin, review, test soon, step by step), Your seat (year, Show), the cast; then the line of the day as a ticket, doors, Did you know?, Edna’s list count |
 | `play` (`play.games` also opens Games) | The acts list, the chain of events, stagecraft, dramatic irony |
 | `act.1`, `act.2`, `act.3`, `act.end` | Onstage beats, what is revealed, turning point, stagecraft, irony (Useful), key quotations, the part of the chain revealed here, Stretch |
 | `chain` | The chain, with the toggle between “as it happened” and “as Priestley reveals it” |
@@ -99,11 +100,11 @@ Set on `<html>` by the engine; style them, never test them in JS.
 
 ## Class names the look should target
 Semantic, not visual. All tokens are CSS custom properties on `:root` (see `01-base.css`).
-- **Shell**: `.mast`, `.proscenium`, `.curtain-l`, `.curtain-r`, `.bar`, `.bar-in`, `.brand`, `.wm`, `.bell`, `.tabs`, `.ntab`, `.tsep`, `.menu`, `.menu-btn`, `.mg`, `.mg-h`, `.tools`, `.grp`, `.seg`, `.tog`, `.srch`, `.disp`, `.disp-panel`, `.dp-g`, `.dp-h`, `.disp-row`, `.ov-sw`, `.subnav`, `main`, `.view`, `.colophon`, `.toast`, `.t-undo`, `.recall-ban`, `.overlay`, `.ruler`
+- **Shell**: `.mast`, `.proscenium`, `.curtain-l`, `.curtain-r`, `.bar`, `.bar-in`, `.brand`, `.wm`, `.bell`, `.tabs`, `.tgrp`, `.tg-h`, `.tg-b`, `.ntab`, `.menu`, `.menu-btn`, `.mg`, `.mg-h`, `.tools`, `.grp`, `.seg`, `.tog`, `.srch`, `.disp`, `.disp-panel`, `.dp-g`, `.dp-h`, `.disp-row`, `.ov-sw`, `.subnav`, `main`, `.view`, `.colophon`, `.toast`, `.t-undo`, `.recall-ban`, `.overlay`, `.ruler`
 - **Page**: `.head`, `.kick`, `.h2`, `.h2s`, `.h3`, `.lede`, `.lh`, `.note`, `.lab`, `.mono`, `.btn` (`.sm`, `.pri`), `.link`, `.chip`, `.badge`, `.lvl`, `.ao-tag`, `.empty`, `.row`, `.list`, `.sr`, `.nextstep` (`.ns-h`, `.ns-row`, `.ns-go`), `.pn-all`
 - **Panels**: `.panel` (`<details class="panel">` when folded), `.ph3`, `.flat`; folds inside a panel `details.fold` > `summary` + `.fold-body` (`.debate-fold`, `.ex-lenses`); `.badge.lab-note` (labels such as “Advice, not an AQA rule”), `.badge.pend`
 - **Cards and grids**: `.cards`, `.card`, `.door`, `.doors`, `.act-card`, `.act-no`, `.person-card`, `.pc-main`, `.idea-card`, `.idea-k`, `.game-card`
-- **Home**: `.home-hero`, `.greet`, `.home-title`, `.home-sub`, `.home-meta`, `.home-start`, `.home-sec`, `.lamp`, `.lot`, `.dyk`, `.resume`
+- **Home**: `.prog` (`.seen`), `.prog-cover`, `.pg-price`, `.prog-leaf`, `.pg-pres`, `.pg-play`, `.pg-h`, `.pg-run`, `.pg-item` (`.pri`), `.pg-n`, `.pg-t`, `.pg-seat`, `.prog-cast`, `.pg-cast`, `.pg-c`, `.pg-cn`, `.pg-cr`, `.ticket`, `.tk-stub`, `.tk-body`, `.ribbon`, `.home-hero`, `.greet`, `.home-title`, `.home-sub`, `.home-meta`, `.home-start`, `.home-sec`, `.lamp`, `.lot`, `.dyk`, `.resume`
 - **Quotations**: `.quotes`, `.quote` (`.sd` stage direction, `.kept`), `.q-text`, `.q-meta`, `.q-who`, `.q-where`, `.q-actions`, `.btn.lens` (Look closer), `.btn.keep` (Keep), `.iq` (inline quotation, `button.iq` when it opens Look closer), `.qchip`, `.th`, `.th-R` … `.th-H`
 - **Look closer** (`#dlg.ex-dlg`): `.dlg-top`, `.x`, `.ex-lvl`, `.ex-q`, `.ex-meta`, `.explode`, `.ex-box` with `.ex-says`, `.ex-method`, `.ex-how`, `.ex-context`, `.ex-arg`, `.ex-chain`, `.ex-into`, `.ex-stretch`, `.ex-h`, `.xb-terms`, `.xb-chain`, `.xb-here`, `.xb-lk`, `.xb-rev`, `.xb-into`, `.xb-rv`, `.xb-zoom`, `.xb-q`, `.xb-claim`, `.ex-notes`, `.dlg-foot`
 - **People**: `.people`, `.mount` (`.big`, `.mount-<id>`, holds the silhouette SVG `.sil`), `.person-top`, `.role`, `.tag`, `.arc` (`.arc-changes`, `.arc-unchanged`, `.arc-between`), `.arcs`, `.arc-col`, `.prop`, `.nick`, `.path` (`.big`, `.pw` with `<small>` act), `.path-row`, `.byact`, `.foils`, `.foil-item`, `[data-hold]` (`[data-holding]` while pressed), `.ring-tok`, `.photo-bar`, `.photo-show`
@@ -116,7 +117,7 @@ Semantic, not visual. All tokens are CSS custom properties on `:root` (see `01-b
 - **My work dialog**: `.sw-dlg` and the `.sw-…` classes (`src/features/savedwork.js`); `.sw-warn`
 - **Forms**: `.inp`, `.ta`, `.qf`, `.qf-f`, `select`, `input[type=range]`, `input[type=date]`
 
-- **Look art wrappers** (drawn only when the look supplies the art): `figure.cover-art[data-cover=home|1|2|3|end]` (title page hero, each act page), `.act-cov` inside `.act-card`, `.era-art[data-era]` at the top of each Context era panel, `figure.poster-art` in the 1945 panel, `figure.loom-art` (play page chain panel, `#chain`; on a person page with `data-hl="<id>"`), `.idea-sym` beside `.idea-k`, `.album` around the People grid. `data-who="<id>"` on `.person-card`, `.chain-item`, `.quote`, `.kept-card`, and `.board` (A line, Cold call; `.board` also has `data-board`).
+- **Look art wrappers** (drawn only when the look supplies the art): `figure.cover-art[data-cover=home|1|2|3|end]` (title page hero, each act page), `.act-cov` inside `.act-card`, `.era-art[data-era]` at the top of each Context era panel, `figure.poster-art` in the 1945 panel (when `ART.poster` exists), `figure.plate[data-plate]` from `plateArt(key,cls)` (`collage.<id>` and `person.<id>` on person pages, `idea.<id>`, `ctx.<id>`), `figure.page-art` beside a page head from `pageArt()` (`.head.has-art`), `figure.loom-art` (play page chain panel, `#chain`; on a person page with `data-hl="<id>"`), `.idea-sym` beside `.idea-k`, `.album` around the People grid. `data-who="<id>"` on `.person-card`, `.chain-item`, `.quote`, `.kept-card`, and `.board` (A line, Cold call; `.board` also has `data-board`).
 
 ## Engine overhaul: what was added
 Files: `features/shell.js` (quips, crumbs, arrive, ribbon bookmark, Next step defaults, First reading helpers, content notes, shortcuts, the clock strike, the school crest), `features/progress.js` (counters `bump`/`cnt`, seals, progress, port level, curtain call, hat peg), `features/newgames.js`, `views/12-trace-arcs.js`, `views/13-write.js`, `views/14-organiser.js`.
@@ -132,7 +133,7 @@ Files: `features/shell.js` (quips, crumbs, arrive, ribbon bookmark, Next step de
 - **Sister-site features adopted**: see the report; left out on purpose are the woodcut look, the folio and navy cloth, dot grid, crayon emblems, ✳ and ☞ (house rule 8), the poetry units, and any full play text (copyright).
 
 ## Art contract
-`const ART` (`src/art/`): `cover` {home,1,2,3,end}, `era` {1912,1945,priestley,form,after}, `loom`, `poster`, `idea` {R,C,W,Y,H} (read with `artOf(k, sub)`), `lens`, `pin`, `pinned`, `bell`, `ring`, `photo`, `phone`, `edna`, `tile` (strings of inline SVG using `currentColor`), and `person: {birling, sybil, sheila, gerald, eric, inspector, eva, edna, _}` (silhouette on its mount, with its prop; `{{i}}` and `{{name}}` are replaced; `_` is the fallback). Missing keys draw nothing. The engine inserts `ART.person[id]` inside `.mount`; `ART.bell` into `#bell`; `ART.edna` into `#edna-peek`.
+`const ART` (`src/art/`): `cover` {home,1,2,3,end}, `era` {1912,1945,priestley,form,after}, `plate` {collage.<id>, person.<id>, idea.<id>, ctx.<id>, …}, `page` {route}, `loom`, `poster` (optional), `idea` {R,C,W,Y,H} (read with `artOf(k, sub)`), `lens`, `pin`, `pinned`, `bell`, `ring`, `photo`, `phone`, `edna`, `tile` (strings of inline SVG using `currentColor`), and `person: {birling, sybil, sheila, gerald, eric, inspector, eva, edna, _}` (silhouette on its mount, with its prop; `{{i}}` and `{{name}}` are replaced; `_` is the fallback). Missing keys draw nothing. The engine inserts `ART.person[id]` inside `.mount`; `ART.bell` into `#bell`; `ART.edna` into `#edna-peek`.
 
 ## Checks
 - `tools/check.mjs`: the quotation bank (every quotation and reference, every `ex` has the full field set, `QUOTES_ONLY=1` runs this alone), then every view at 1280 and 390 at Must know and Stretch, Look closer on each quotation, Recall, no console errors, no sideways scroll, no stray text (`[object …]`, `undefined`, `null`, `NaN`, field names) and no empty panels, and that every secret’s `how` is understood.

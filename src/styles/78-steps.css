@@ -41,7 +41,7 @@
 .sbv .ph3{font-size:1.35rem;margin:0 0 6px}
 .sbcard,.sbbox,.sbmc,.sbcheck,.sbsolo,.sblens{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px;margin:14px 0;box-shadow:0 10px 24px -20px var(--shadow)}
 .sbbox{background:var(--paper-2)}
-.sbv .h3{font-family:var(--f-poster);font-weight:400;font-size:1.6rem;margin:0 0 10px}
+.sbv .h3{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.6rem;margin:0 0 10px}
 
 /* the start: the five steps as a list of big buttons */
 .sbpath{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:12px}

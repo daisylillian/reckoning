@@ -1,8 +1,7 @@
 /* LATER ROOMS AND HOOKS: Morning, folds inside panels, labels, the glossary, mix-ups, debates, timelines, paths, holding Eva */
 /* Morning: the next day. Daylight through the window, the lamp out, the paper a little paler, the decanter empty */
 html[data-morning]{--sky-1:#fff6dc;--sky-2:#bcd6e6;--glow:rgba(255,255,255,0);--pf:0;--chill:12%}
-html[data-morning] .proscenium::before{-webkit-mask-image:var(--art-view-day);mask-image:var(--art-view-day)}
-html[data-morning] .proscenium{filter:saturate(.8) brightness(1.06)}
+html[data-morning] .proscenium .scene{filter:saturate(.75) brightness(1.12) sepia(.12)}
 /* folds inside a panel */
 details.fold{border-top:1px dashed var(--rule-2);margin:10px 0 0;padding-top:4px}
 details.fold>summary{cursor:pointer;font-family:var(--f-type);color:var(--port);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}

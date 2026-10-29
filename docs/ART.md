@@ -6,7 +6,8 @@ An evening in 1912, seen from 1945, and investigated. Five sources, mixed with r
 - **1940s print**: Labour posters, utility type, ration-book coupons and identity-card forms.
 - **Vintage theatre**: the proscenium, the programme, ticket stubs, playbills, footlights, the curtain call, the acting edition with pencil in its margins.
 - **Murder mystery and investigation**: case files, evidence bags and tags, typed statements, pinned photographs with red string, fingerprints, a magnifying glass, a line-up, Exhibit A, rubber stamps.
-- **Daisy's visual references** (`AIC/aic_visual_references.pdf`): scrapbook collage, photo-collage, Art Nouveau, New Yorker covers, mid-century interiors, 1945 Labour posters, the red thread and the loom of people, linked figures, the silhouette album, the annotated acting edition. Steer by them; never copy or embed them.
+- **Daisy's visual references** (`AIC/aic_visual_references.pdf`): scrapbook collage, photo-collage, Art Nouveau, New Yorker covers, mid-century interiors, 1945 Labour posters, the red thread and the loom of people, linked figures, the silhouette album, the annotated acting edition. Steer by them.
+- **Daisy's own pictures** (`src/img/`, made from those references, Oct 2026): character collages, concept plates in flat screen-print colour, theatre engravings, Labour emblems, the three lamplit posters and the three drawing-room banners. Each was checked by eye and those with drawing errors were left out (pointing hands, cigar door, the looped phone, the searchlights, Sybil pointing, the house tray). The banner's 1930s dial telephone was replaced with a 1912 candlestick. Hybrid rule: her pictures carry the illustration; code draws the frames, icons, cast silhouettes (traced from her improved silhouettes into vectors), the evidence board and everything that moves.
 
 Never borrow Hereafter's folio and woodcut or Commonplace's navy cloth, dot grid, red margin, crayon emblems, ✳ or ☞.
 
@@ -23,11 +24,13 @@ Never borrow Hereafter's folio and woodcut or Commonplace's navy cloth, dot grid
 | `src/styles/01-tokens.css` | Every colour, font and size token; the four lightings; act cooling; Clear reading; the registered colours for the cross-fade; aliases the engine's defaults read (`--line`, `--ok`, `--p-<id>`) |
 | `src/styles/10-base.css` | Type, buttons, forms, focus rings, the paper grain |
 | `src/styles/20-stage.css` | The masthead: velvet band, crest, divider, bell, wordmark, the toy-theatre stage, serif tabs, Menu, tools strip, Settings |
-| `src/styles/30-page.css` | Crumbs, heads, programme panels, cards, the three arched doors, the book hero (spine, endpaper, Ex libris, acting-edition title page, ribbon), Did you know?, Next step tickets, colophon |
+| `src/styles/30-page.css` | Crumbs, heads, programme panels, cards, the three arched doors, Did you know?, Next step tickets, colophon |
+| `src/styles/32-programme.css` | The title page as a 1945 theatre programme: poster cover with its price roundel, the inside leaf (running order, Your seat, ribbon), the cast in order of appearance, the line of the day as a ticket |
 | `src/styles/40-quotes.css` | Acting-edition quotation slips, the Look closer case file, the five lenses, search, Edna's note |
 | `src/styles/50-cast.css` | Mounts and silhouettes, the album, the chain, the evidence board, beats |
 | `src/styles/60-rooms.css` | Ideas, context, exam, games, notebook, Test soon, planner, classroom, toast |
-| `src/styles/65-art.css` | The `.k-*` fill classes for the colour art, cover framing |
+| `src/styles/65-art.css` | The `.k-*` fill classes for the evidence board, cover framing |
+| `src/styles/66-plates.css` | Picture plates on poster stock (`figure.plate`: `.side`, `.collage`, `.ctx-plate`, `.eng-plate`), act and era plates, idea-card headers, the engraving beside each page title (`.head.has-art`) |
 | `src/styles/70-additions.css` | Morning, folds, labels, paths, timeline, debate, glossary, later classes |
 | `src/styles/75-case.css` | The investigation layer: folder tabs, rubber stamps, line-up, evidence bags, ticket games, ration coupons, typed statements, fingerprints, the seating plan, postcards, the form organiser, Trace's red thread |
 | `src/styles/78-steps.css` | Step by step, the calmer route: running-order dots, a big numeral head, roomy cards, the five lens buttons round one quotation, big tick boxes, the four essay stages |
@@ -36,8 +39,8 @@ Never borrow Hereafter's folio and woodcut or Commonplace's navy cloth, dot grid
 | `src/art/00-art.js` | `const ART`: contract icons (lens, pin, pinned, bell, ring, photo, phone, edna, tile), `ART.lens5` and `ART.lensIcon`, `ART.idea`, `ART.stairs` |
 | `src/art/10-cast.js` | `ART.person`: the eight silhouettes and the fallback |
 | `src/art/20-scenery.js` | Drawings painted by CSS as masks, injected as `--art-*` and `--sil-*` |
-| `src/art/30-covers.js` | `ART.cover`: home, 1, 2, 3, end |
-| `src/art/40-collage.js` | `ART.era` (1912, 1945, priestley, form, after) and `ART.poster` |
+| `src/img/*` | Daisy's pictures as WebP (engravings as single-colour alpha masks). The manifest line `= PICS src/img` makes the build write them into `const PICS` as data URIs |
+| `src/art/30-pictures.js` | `ART.cover`, `ART.era`, `ART.plate`, `ART.page` from `PICS`, and `--pic-banner-<lighting>`, `--eng-<name>` on `:root`. Each picture becomes a blob URL on first use |
 | `src/art/50-loom.js` | `ART.loom`: the evidence board |
 
 ## Lightings (tokens on `:root`)
@@ -52,16 +55,17 @@ Never borrow Hereafter's folio and woodcut or Commonplace's navy cloth, dot grid
 Each lighting defines the same token set, including `--cork`, `--cork-2`, `--photo`, `--photo-in`, `--string` (the evidence board and postcards), `--ticket-1..3` (tickets), `--album*` (the line-up), `--l-m/i/f/a/l` (the five lenses), `--w-<person>` (each person's thread colour, set as `--who-c` wherever `data-who` is).
 
 ## Type
-Alfa Slab One for poster heads (title case or sentence case, never all caps); Archivo (variable width) for subheads and controls; Literata for reading; Special Elite for typed case notes, dates, stamps and form labels; Kalam for handwriting (notes, the Inspector's notebook, postcards). Fallbacks are in the tokens.
+Playfair Display for titles and heads (`--f-poster`, `--f-head`; a high-contrast Didone at weight `--w-poster`, as on a 1912 bill), Anton for numerals, prices and 1945 headlines (`--f-bill`, sentence case only), Literata for reading and controls, Courier Prime for typed case notes, dates, stamps and form labels (`--f-type`), Kalam for handwriting. Clear reading swaps them all for Atkinson Hyperlegible. Fallbacks are in the tokens.
 
 ## The pieces, and the reference each draws on
 | Piece | Where | Reference |
 |---|---|---|
 | Masthead: velvet band, crest, bell, wordmark, italic subtitle, serif tabs, patterned rule | `20-stage.css` | Family pattern (sisters), vintage theatre |
 | The toy-theatre stage (dining room under the proscenium) | `--art-set`, `20-stage.css` | Mid-century interiors; Daisy likes it: refine only |
-| Book hero: spine, tulip-tile endpaper, Ex libris card, acting-edition title page, ribbon | `30-page.css`, `--art-endpaper-a/b` | Family pattern; Art Nouveau; the acting edition |
-| Covers for home and each act | `ART.cover` | New Yorker covers, mid-century interiors |
-| Context collages and the 1945 poster | `ART.era`, `ART.poster` | Scrapbook and photo-collage; 1945 Labour posters |
+| Title page as a 1945 programme: poster cover, price roundel, inside leaf with the running order, Your seat, the cast in order of appearance, the line of the day as a ticket; the leaf unfolds once on a first visit | `32-programme.css`, `ART.cover.home` | Vintage theatre programmes; New Yorker covers |
+| Plates for each act, era, person (collage and concept plate), idea and context card | `ART.cover`, `ART.era`, `ART.plate`, `66-plates.css` | Scrapbook and photo-collage; screen prints; 1945 Labour posters |
+| An engraving beside every page title | `ART.page`, `.head.has-art` | Theatre engravings |
+| The drawing-room banner, one picture per lighting, cross-faded | `.scene-*`, `--pic-banner-*`, `20-stage.css` | Daisy's banner; mid-century interiors |
 | The evidence board (chain of events) | `ART.loom` | Red thread and linked figures; a corkboard with pinned photographs |
 | The cast as a line-up (height chart, booking board), silhouette album | `50-cast.css`, `75-case.css` | Silhouette album; the line-up |
 | Rubber stamps (labels such as "Advice, not an AQA rule"; Changes / Does not change) | `75-case.css` | Rubber stamps, case files |
@@ -85,13 +89,13 @@ Alfa Slab One for poster heads (title case or sentence case, never all caps); Ar
 640 × 440. Cork with a speckle and a wooden frame; a photograph of each person, tilted, with a typed label; Eva's in the middle holds only a dashed outline; red string from the five who had a part to Eva's pin, with numbered tags in the order it happened (Birling, Sheila, Gerald, Eric, Sybil); the Inspector joined by a loose dotted thread; Edna pinned with none; a magnifying glass, a fingerprint, an Exhibit A tag. Hooks: `.lm-p`, `.lm-t`, `.lm-n`, `.lm-tag`, `.lm-pin`, each with `data-who`; `figure.loom-art[data-hl="<id>"]` fades the rest.
 
 ## The cast (`ART.person`)
-Profiles in a 120 × 150 box on a cream oval mount with a gilt frame and a nail. One prop each, from the play (Birling's port glass, Sybil's plumes, Sheila's ring on her palm, Gerald's ring case, Eric's tumbler, the Inspector's homburg and photograph, Edna's cap and tray); Eva is a dotted cutting line with a pencilled question mark. Without mounts they become masks (`--sil-<id>`, `--sil-sd`) for quotation slips, chain cards and the Interrogation.
+Daisy's improved silhouettes, traced to vector paths (evenodd fill, gilt and accent layers as their own paths), in a 120 × 150 box on a cream oval mount with a gilt frame. One prop each, from the play (Birling's port glass, Sheila's ring on her palm, and so on); Eva is an empty mount, only the outline where she should be. Without mounts they become masks (`--sil-<id>`, `--sil-sd`) for quotation slips, chain cards and the Interrogation.
 
 ## Scenery (`--art-*`)
-All flat black, used as `mask-image` so tokens colour them: `set`, `doorman`, `phone`, `port`, `view-day`, `view-night`, `torn`, `deckle`, `stamp`, `clip`, `thread`, `tangle`, `tile`, `border`, `corner`, `perf`, `door-*`, `endpaper-a`, `endpaper-b`, `bow` (the curtain call), `print` (a fingerprint), `wear` (worn ink for stamps), `icon-phone`, `icon-bell`. Stage drawings share a 1200 × 170 box; what a phone must see sits between x 260 and 940.
+The stage itself is now Daisy's banner (`.proscenium .scene`); these masks remain for everything else. All flat black, used as `mask-image` so tokens colour them: `set`, `doorman`, `phone`, `port`, `view-day`, `view-night`, `torn`, `deckle`, `stamp`, `clip`, `thread`, `tangle`, `tile`, `border`, `corner`, `perf`, `door-*`, `endpaper-a`, `endpaper-b`, `bow` (the curtain call), `print` (a fingerprint), `wear` (worn ink for stamps), `icon-phone`, `icon-bell`. Stage drawings share a 1200 × 170 box; what a phone must see sits between x 260 and 940.
 
 ## Family patterns carried over, and what stays Reckoning's own
-Carried over from Hereafter and Commonplace: the band masthead with crest, divider, icon, wordmark and italic subtitle; serif tab row with group separators and a patterned rule; the light tools strip (Show, hint, Step by step, Class, Present, Recall, How to use, Search, Settings) that stays in view; the full-width Menu button on smaller screens; the open-book home with spine, endpaper, Ex libris and title page, and a ribbon; red first letter on page heads; folding panels; a colophon with the crest. Reckoning's own: velvet and gaslight instead of cloth or folio; the toy-theatre stage and the doorbell; poster slab type; tulip tiles instead of ogee or crowns; the acting-edition title page; magazine covers; the investigation (case folders, stamps, evidence board, line-up, bags); 1945 poster lighting; the curtain call.
+Carried over from Hereafter and Commonplace: the band masthead with crest, divider, icon, wordmark and italic subtitle; serif tab row with group separators and a patterned rule; the light tools strip (Show, hint, Step by step, Class, Present, Recall, How to use, Search, Settings) that stays in view; the full-width Menu button on smaller screens; a home page that is an object (here a theatre programme, not a book) with a ribbon; red first letter on page heads; folding panels; a colophon with the crest. Reckoning's own: velvet and gaslight instead of cloth or folio; the toy-theatre stage and the doorbell; poster slab type; tulip tiles instead of ogee or crowns; the 1945 programme and ticket; Daisy's collages, plates and engravings; the investigation (case folders, stamps, evidence board, line-up, bags); 1945 poster lighting; the curtain call.
 
 ## Layout
 Phone first at 390 with a 16 px gutter and no sideways scroll. Tabs show from 1240 px; below that the Menu button names the page. The tools strip sticks from 641 px; on phones the whole masthead scrolls away. An act's cover floats beside its first panel (`display:flow-root` on panels next to it).
