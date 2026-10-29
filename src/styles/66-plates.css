@@ -1,55 +1,68 @@
-/* PLATES AND ENGRAVINGS (src/art/30-pictures.js). Daisy's flat-colour plates are tipped in like the plates of a 1945
-   programme: cream stock, a hairline rule, a little lift. The theatre engravings are single-colour masks, inked in the
-   lighting's ink, so a page title can have its small picture without a box round it. */
-.pic{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.eng{display:block;width:100%;height:100%;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* PRINTS (src/art/30-prints.js): every picture is an inline SVG drawn as a two-ink lithograph. The inks come from the
+   lighting: --lp-paper the stock, --lp-ink the key, --lp-red the one spot colour, --lp-gold the gaslight, --lp-blue
+   dusk, --lp-rose blush, --lp-dusk the mid-tone. One drawing serves every lighting, and a change of lighting
+   cross-fades the inks with the page. */
+:root{--lp-paper:#f3e6cf;--lp-ink:#2a1219;--lp-red:#b0263a;--lp-gold:#e8ac45;--lp-blue:#34506f;--lp-rose:#e6b1a6;--lp-dusk:#6e3d52;--lp-sky0:#3a4e72;--lp-sky1:#c97a78;--lp-sky2:#f0b98a;--lp-wp:rgba(122,26,46,.13);--lp-glow:rgba(255,206,120,.85)}
+:root:is([data-theme="hard"],[data-theme="light"]){--lp-paper:#f7f3e8;--lp-ink:#121212;--lp-red:#c8102e;--lp-gold:#f1bf2a;--lp-blue:#1f3f8a;--lp-rose:#f1d7cf;--lp-dusk:#55586a;--lp-sky0:#1f3f8a;--lp-sky1:#9aa7c6;--lp-sky2:#f7f3e8;--lp-wp:rgba(0,0,0,.06);--lp-glow:rgba(255,220,90,.7)}
+:root:is([data-theme="black"],[data-theme="dark"]){--lp-paper:#262338;--lp-ink:#0b0a11;--lp-red:#e0544c;--lp-gold:#f2c46a;--lp-blue:#2b3d63;--lp-rose:#3d3049;--lp-dusk:#3a3552;--lp-sky0:#070a1a;--lp-sky1:#15213f;--lp-sky2:#2c3a63;--lp-wp:rgba(255,255,255,.04);--lp-glow:rgba(255,196,110,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--lp-paper:#262338;--lp-ink:#0b0a11;--lp-red:#e0544c;--lp-gold:#f2c46a;--lp-blue:#2b3d63;--lp-rose:#3d3049;--lp-dusk:#3a3552;--lp-sky0:#070a1a;--lp-sky1:#15213f;--lp-sky2:#2c3a63;--lp-wp:rgba(255,255,255,.04);--lp-glow:rgba(255,196,110,.7)}}
+:root[data-theme="curtain"]{--lp-paper:#fbefd2;--lp-ink:#2b0d12;--lp-red:#a8102a;--lp-gold:#e0a62a;--lp-blue:#45577a;--lp-rose:#f2cba4;--lp-dusk:#7a4a3a;--lp-sky0:#5a3a5a;--lp-sky1:#e0946a;--lp-sky2:#ffd98a;--lp-wp:rgba(168,16,42,.1);--lp-glow:rgba(255,220,130,.95)}
 
-/* the plate: cream stock, whatever the lighting (the plates are printed for a light ground) */
-figure.plate{margin:0 0 16px;padding:10px;background:var(--poster-cream);border:1px solid color-mix(in oklab,var(--poster-cream),#000 14%);box-shadow:0 14px 22px -16px rgba(30,10,20,.55);transform:rotate(calc(var(--tilt) * .8deg))}
-figure.plate .pic{border-radius:1px}
-figure.plate.side{float:right;width:min(42%,250px);margin:2px 0 14px 20px}
-figure.plate.side:nth-of-type(even){transform:rotate(calc(var(--tilt) * -1deg))}
-@media (max-width:640px){figure.plate.side{float:none;width:min(78%,280px);margin:4px auto 16px}}
-/* the collage beside a person's cameo: the photographs with the red thread, taped on */
-.person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(250px,100%);margin:0 0 0 auto;padding:6px;background:#fffaf0;transform:rotate(calc(var(--tilt) * 1.4deg))}
-.person-top figure.plate.collage::before{content:"";position:absolute;left:50%;top:-9px;width:78px;height:20px;margin-left:-39px;background:color-mix(in oklab,var(--hl),transparent 20%);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+svg.lp{display:block;width:100%;height:auto;overflow:hidden}
+svg.lp path{fill-rule:evenodd}
+svg.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
+.lp .xp,.lp-defs .xp{fill:var(--lp-paper)}.lp .xk,.lp-defs .xk{fill:var(--lp-ink)}.lp .xr,.lp-defs .xr{fill:var(--lp-red)}.lp .xg,.lp-defs .xg{fill:var(--lp-gold)}
+.lp .xb{fill:var(--lp-blue)}.lp .xo,.lp-defs .xo{fill:var(--lp-rose)}.lp .xd{fill:var(--lp-dusk)}
+.lp .hk{fill:url(#lp-dk);opacity:.5}.lp .hr{fill:url(#lp-dr)}.lp .hg{fill:url(#lp-dg)}
+.lp .gl{fill:url(#lp-glow)}.lp .bm{fill:url(#lp-beam)}.lp .sk{fill:url(#lp-sky)}.lp .wp{fill:url(#lp-stripe);opacity:.55}
+.lp-defs .s-g0{stop-color:var(--lp-glow)}.lp-defs .s-g1{stop-color:var(--lp-glow);stop-opacity:.35}.lp-defs .s-g2{stop-color:var(--lp-glow);stop-opacity:0}
+.lp-defs .s-b0{stop-color:var(--lp-gold);stop-opacity:.6}.lp-defs .s-b1{stop-color:var(--lp-gold);stop-opacity:0}
+.lp-defs .s-k0{stop-color:var(--lp-sky0)}.lp-defs .s-k1{stop-color:var(--lp-sky1)}.lp-defs .s-k2{stop-color:var(--lp-sky2)}
+.lp .sk1{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.lp .sp{fill:none;stroke:var(--lp-paper);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.lp .sr{fill:none;stroke:var(--lp-red);stroke-width:1.6;stroke-linecap:round}
+.lp .sg{fill:none;stroke:var(--lp-gold);stroke-width:2.2;stroke-linecap:round}
+.lp .th{fill:none;stroke:var(--lp-red);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.lp .ghost{fill:none;stroke:var(--lp-ink);stroke-width:.7;stroke-dasharray:2 2;opacity:.7}
+.lp .keyl{fill:none;stroke:var(--lp-ink);stroke-width:1;opacity:.5}
+.lp .keyc{fill:none;stroke:var(--lp-paper);stroke-width:.8;opacity:.7}
+.lp .star{opacity:.8}
+.lp .t-wm{font-family:var(--f-poster);font-weight:600;font-size:46px;fill:var(--lp-paper);letter-spacing:-.01em}
+.lp .t-sub{font-family:var(--f-poster);font-style:italic;font-size:15px;fill:var(--lp-paper);opacity:.9}
+/* the act cools the prints a little, as it cools the page */
+.lp{filter:saturate(calc(1 - var(--chill,0%) * .9))}
+
+/* the plate: printed on its own stock and tipped in with a hairline and a little lift */
+figure.plate{margin:0 0 16px;padding:0;background:var(--lp-paper);border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 14px 24px -18px rgba(20,8,14,.6);overflow:hidden}
+figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
+@media (max-width:640px){figure.plate.side{float:none;width:min(72%,260px);margin:4px auto 18px}}
+.person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(230px,100%);margin:0 0 0 auto}
 .person-top{position:relative}
-@media (max-width:760px){.person-top figure.plate.collage{order:0;margin:0 auto;width:min(300px,86%)}}
-/* an engraving used as a plate (some context cards) */
-figure.plate:has(.eng-plate){background:none;border:0;box-shadow:none;transform:none;padding:0;color:var(--ink);opacity:.86}
-.eng-plate{aspect-ratio:1;height:auto}
-/* context cards: a small plate in the corner */
-.ctx-card figure.ctx-plate{float:right;width:112px;margin:-2px -4px 8px 14px;padding:5px;transform:rotate(calc(var(--tilt) * 1.6deg))}
-.ctx-card:nth-child(even) figure.ctx-plate{transform:rotate(calc(var(--tilt) * -1.4deg))}
-@media (max-width:640px){.ctx-card figure.ctx-plate{width:88px}}
+@media (max-width:760px){.person-top figure.plate.collage{order:0;margin:0 auto;width:min(260px,80%)}}
+.ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
+@media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
 
-/* act plates (ART.cover): the same plate treatment */
-figure.cover-art{background:var(--poster-cream);padding:10px;border:1px solid color-mix(in oklab,var(--poster-cream),#000 14%)}
-.act-card .act-cov{width:70px;padding:4px;background:var(--poster-cream);box-shadow:0 6px 12px -6px rgba(30,10,20,.5);transform:rotate(calc(var(--tilt) * 3deg))}
-.act-card .act-cov .pic{display:block}
-/* era plates on Context */
-div.era-art{max-width:300px;padding:10px;background:var(--poster-cream)}
-.era-art .eng{aspect-ratio:3/2;height:auto;color:var(--ink)}
+/* act plates and the cover */
+figure.cover-art{position:relative;margin:0 0 20px;max-width:300px;padding:0;background:var(--lp-paper);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 22px 34px -22px rgba(20,8,14,.7)}
+#v-act figure.cover-art,.view>figure.cover-art{float:right;width:min(34%,240px);margin:0 0 16px 22px}
+@media (max-width:640px){#v-act figure.cover-art,.view>figure.cover-art{float:none;width:auto;max-width:240px;margin:6px auto 22px}}
+.act-card .act-cov{display:block;flex:none;width:64px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 80%)}
+div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%)}
 
-/* the five ideas each carry their plate, as the head of the card; the idea's symbol sits on its corner */
-.idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:12px 14px 16px}
-.idea-card .idea-pl{order:-1;display:block;margin:0 0 8px;padding:6px;background:var(--poster-cream);box-shadow:0 8px 14px -10px rgba(30,10,20,.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.idea-card .idea-pl .pic{aspect-ratio:1;object-fit:contain}
-.idea-card:hover .idea-pl{transform:rotate(calc(var(--tilt) * -1.2deg)) scale(1.03)}
-.idea-card:has(.idea-pl) .idea-sym{left:6px;top:6px;width:40px;height:40px;z-index:2}
-.idea-card:has(.idea-pl) .idea-sym svg{width:24px;height:24px}
-.idea-card:has(.idea-pl) .idea-sym::before{display:none}
-.idea-card:has(.idea-pl) .idea-k{display:none}
+/* the five ideas each carry their plate at the head of the card */
+.idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:0 0 16px;overflow:hidden}
+.idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:16px;margin-right:16px}
+.idea-card .idea-pl{order:-1;display:block;margin:0 0 10px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.idea-card .idea-pl svg{aspect-ratio:2/1;object-fit:cover}
+.idea-card:hover .idea-pl{transform:scale(1.03)}
+.idea-card:has(.idea-pl) .idea-sym,.idea-card:has(.idea-pl) .idea-k{display:none}
 .idea-card:has(.idea-pl) b{font-size:1.15rem}
 
-/* a page title's small engraving, in the lighting's ink */
-.head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:end}
+/* a page title's emblem */
+.head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
 .head.has-art>:not(.page-art){grid-column:1}
-.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:end;margin:0;width:clamp(84px,13vw,150px);height:clamp(70px,10vw,118px);color:var(--ink);opacity:.82}
-.head.has-art .page-art .eng{background:linear-gradient(170deg,var(--ink),color-mix(in oklab,var(--ink),var(--port) 45%))}
-@media (max-width:640px){.head.has-art .page-art{width:72px;height:60px;opacity:.7}}
+.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;margin:4px 0 0;width:clamp(56px,9vw,84px)}
+@media (max-width:640px){.head.has-art .page-art{width:52px}}
+svg.emb{border-radius:50%}
 
-/* lightings */
-:root:is([data-theme="hard"],[data-theme="light"]) :is(figure.plate,figure.cover-art,.era-art,.idea-pl,.act-cov){transform:none;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-:root:is([data-theme="hard"],[data-theme="light"]) figure.plate:has(.eng-plate){border:0;box-shadow:none}
 @media print{figure.plate,.page-art{display:none}}

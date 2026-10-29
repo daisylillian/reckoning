@@ -93,7 +93,7 @@ details.panel:nth-of-type(4n+2){--tab-x:calc(14px + 22%)}details.panel:nth-of-ty
 .pc-stamp{position:absolute;right:22px;top:20px;align-self:auto;border:0;border-radius:0;opacity:1;font-size:.78rem;font-family:var(--f-type);background:var(--ticket-1);color:var(--ink);padding:9px 10px;transform:rotate(4deg);outline:4px dotted var(--photo-in);outline-offset:-2px}
 .pc-stamp i{font-style:normal;display:block;border:1px solid currentColor;padding:4px 7px}
 .pc-back{background-image:linear-gradient(90deg,transparent calc(100% - 4px),var(--rule-2) calc(100% - 4px));position:relative}
-.pc-dear,.pc-sig{font-family:var(--f-hand);font-size:1.1rem;margin:0}
+.pc-dear,.pc-sig{font-family:var(--f-hand);font-style:italic;font-size:1.1rem;margin:0}
 .pc-sig{text-align:right;color:var(--muted)}
 :root:is([data-theme="hard"],[data-theme="light"]) .pc-stamp{outline:0;border:2px solid var(--ink)}
 

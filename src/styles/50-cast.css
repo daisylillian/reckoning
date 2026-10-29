@@ -24,7 +24,7 @@
 .pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}
 .pc-main b{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;margin-top:6px}
 .pc-main .mount{margin-bottom:4px}
-.tag{font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;color:var(--port)}
+.tag{font-family:var(--f-hand);font-style:italic;font-size:1.02rem;line-height:1.35;color:var(--port)}
 .person-card .arc{margin-top:4px}
 .person-card .photo-show{margin:0 14px 14px}
 .role{font-size:1.1rem}
@@ -36,7 +36,7 @@
 .arc-col{border-top:3px solid var(--red);padding-top:8px}
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
-.prop{font-family:var(--f-hand);font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
+.prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
 .prop .lab{font-family:var(--f-type);color:var(--ink)}
 .byact{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
 .byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
@@ -50,7 +50,7 @@
 /* the chain of events: a red thread pinned through each card */
 .chain-wrap{margin-top:6px}
 .chain-toggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.chain-toggle .lab{font-family:var(--f-hand);font-size:1.02rem}
+.chain-toggle .lab{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}
 .chain{list-style:none;padding:0;margin:0;position:relative}
 .chain::before{content:"";position:absolute;left:calc(1.2em - 12px);top:10px;bottom:10px;width:24px;background:var(--red);-webkit-mask:var(--art-thread) 0 0/24px 96px repeat-y;mask:var(--art-thread) 0 0/24px 96px repeat-y;pointer-events:none}
 .chain.revealed::before{-webkit-mask-image:var(--art-tangle);mask-image:var(--art-tangle)}
@@ -64,7 +64,7 @@
 .chain-when{font-family:var(--f-type);font-size:.95rem;color:var(--red)}
 .chain-who{font-family:var(--f-head);font-weight:750;font-stretch:88%}
 .chain-who .link{color:var(--ink)}
-.when{font-family:var(--f-hand);font-size:.95rem;color:var(--muted)}
+.when{font-family:var(--f-hand);font-style:italic;font-size:.95rem;color:var(--muted)}
 /* acts as ticket stubs: punched notches, a perforated line, a stub with the act */
 .acts{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .act-card{--tk:var(--ticket-1);--stub:4.4rem;display:grid;grid-template-columns:var(--stub) 1fr;column-gap:14px;align-content:start;padding:14px 84px 14px 0;overflow:visible;border:0;border-radius:4px;
@@ -98,7 +98,7 @@
 .album .people{gap:18px 12px}
 .album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
 .album .person-card .pc-main{padding:10px 8px 8px}
-.album .pc-main b{font-family:var(--f-hand);font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
+.album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
 .album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .tag{color:var(--who-c,var(--port))}

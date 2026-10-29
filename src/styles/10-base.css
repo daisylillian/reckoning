@@ -28,7 +28,7 @@ kbd{font-family:var(--f-type)}
 .link:hover{text-decoration-thickness:2px}
 /* forms: a fountain-pen line on good paper */
 .ta,.inp,select,input[type=date],input[type=text],input[type=search]{width:100%;border:1.5px solid var(--rule-2);background:var(--card);border-radius:var(--radius);padding:9px 11px;min-height:42px;color:var(--ink)}
-.ta{font-family:var(--f-hand);font-size:1.08rem;line-height:1.7;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.7em - 1px),var(--index-rule) calc(1.7em - 1px) 1.7em);background-attachment:local;background-position:0 9px}
+.ta{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;line-height:1.7;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.7em - 1px),var(--index-rule) calc(1.7em - 1px) 1.7em);background-attachment:local;background-position:0 9px}
 .ta::placeholder,.inp::placeholder{color:var(--muted);opacity:.85}
 input[type=range]{width:100%;accent-color:var(--pri)}
 input[type=checkbox],input[type=radio]{accent-color:var(--pri);width:1.1em;height:1.1em}

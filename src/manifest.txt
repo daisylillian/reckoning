@@ -10,7 +10,6 @@ src/markup/01-body.html
 > <script>
 src/core/00-open.js
 src/features/savedwork-version.js
-= PICS src/img
 src/art/*.js
 src/content/*.js
 src/core/01-app-core.js
