@@ -1,5 +1,5 @@
 const SOON={
-intro:"Test coming up? Good news: you do not need to read everything. You need the shape of the play, a handful of lines you can explain, and a way to turn them into an argument. Pick the length that matches your time.",
+intro:"With a test coming up, you do not need to read everything. You need the shape of the play, a handful of lines you can explain, and a way to turn them into an argument. Pick the length that matches your time.",
 plans:[
 {id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
 "Read the play in six sentences below, out loud.",
@@ -12,11 +12,11 @@ plans:[
 "Explode two lines (use Look closer), covering meaning, method, feeling, link and aim.",
 "Plan one past question in five minutes: stance, three moments, one complication.",
 "Write one paragraph from your plan in ten minutes. Then add one rival reading."]},
-{id:"night",title:"The night before",tag:"Calm, not heroic",steps:[
+{id:"night",title:"The night before",tag:"Keep it calm",steps:[
 "Read the six sentences and say each character’s arc (smug, rattled, relieved; spoilt, ashamed, independent; and so on).",
 "Do one retrieval round on quotations: read a line, say who, which act, what method.",
 "Plan two different questions in five minutes each, using different moments.",
-"Stop. Sleep. Your memory files things properly when you rest."]},
+"Then stop and go to bed: sleep helps your memory hold on to what you did."]},
 {id:"morning",title:"The morning of",tag:"One warm-up",steps:[
 "Say the six sentences once, quietly.",
 "Look at your three favourite lines and name the word you would zoom in on.",
@@ -63,7 +63,7 @@ checklist:[
 panic:[
 "Breathe out slowly. You only need one idea to start.",
 "Write the question’s key word at the top (power, class, responsibility, change).",
-"Ask: who has it, who lacks it, what changes? You have a plan.",
+"Ask: who has it, who lacks it, what changes? That gives you a plan.",
 "If you cannot recall a quotation exactly, describe the moment accurately and explain it. Do not invent.",
 "Write one paragraph well before writing three badly."]
 };

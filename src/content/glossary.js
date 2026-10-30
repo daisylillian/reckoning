@@ -23,7 +23,7 @@ const TERMS={
 
 /* Language methods: what the words do */
 "diction":{term:"diction",g:"Language",def:"The words a writer chooses. Ask what this word does that a near-synonym would not.",eg:"q20",use:"The plain verb “Burnt” refuses any softening."},
-"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows the household hierarchy in two words."},
+"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows where she stands in the household."},
 "tone":{term:"tone",g:"Language",def:"The feeling in a voice: scornful, anxious, sarcastic, flat. Specify it; ‘negative’ will not do.",eg:"q36",use:"Sheila’s sarcastic tone turns Gerald’s romance into a fairy tale."},
 "euphemism":{term:"euphemism",g:"Language",def:"A soft phrase for something harsh. Eric’s “turns nasty” is the key example: polite words hiding a threat.",eg:"q45",use:"The euphemism lets Eric say the least he can about what he did."},
 "colloquialism":{term:"colloquialism",g:"Language",def:"Everyday, informal speech (‘chap’, ‘nasty’, ‘sport’). In this play, the casual voice often disguises serious conduct.",eg:"q45",use:"The colloquial “a chap” spreads Eric’s blame over a type."},
@@ -56,7 +56,7 @@ const TERMS={
 "anaphora":{term:"anaphora",g:"Language",def:"Starting several phrases with the same word. “their lives, their hopes and fears, their suffering” is built on it.",eg:"q53",use:"The anaphora of “their” builds a litany for the poor."},
 "antithesis":{term:"antithesis",g:"Language",def:"Opposites set in balanced phrasing: ‘ask’ against ‘take’, ‘responsibilities’ against ‘privileges’.",eg:"q25",use:"The antithesis turns Birling’s idiom into a charge against him."},
 "parallelism":{term:"parallelism",g:"Language",def:"Matching sentence shapes that invite comparison. Eric’s ‘higher wages’ and ‘highest possible prices’ are the same pattern for different sides.",eg:"q23",use:"The parallel structure makes the double standard visible."},
-"contrast":{term:"contrast",g:"Language",def:"Two things set against each other so each shows the other more clearly: ‘cheap labour’ and ‘people’.",eg:"q26",use:"The contrast between labour and people is the whole social argument in miniature."},
+"contrast":{term:"contrast",g:"Language",def:"Two things set against each other so each shows the other more clearly: ‘cheap labour’ and ‘people’.",eg:"q26",use:"Setting ‘cheap labour’ against ‘people’ puts the play’s argument about class into two phrases."},
 "juxtaposition":{term:"juxtaposition",g:"Language",def:"Two things placed side by side so the clash shows. Champagne and a death, pink light and hard light.",eg:"q17",use:"The juxtaposition of the two lightings turns a room from welcome to interrogation."},
 "tricolon":{term:"tricolon",g:"Language",def:"A list of three. It sounds complete and weighty; “massiveness, solidity and purposefulness” is one.",eg:"q18",use:"The tricolon gives the Inspector’s description the sound of a verdict."},
 "listing":{term:"listing",g:"Language",def:"A run of items. A list can build, pile up or slow a speech.",eg:"q53",use:"The list moves from bare lives to inner hopes to what is at stake."},

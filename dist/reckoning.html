@@ -4331,9 +4331,9 @@ why:"It never retells the plot; every paragraph begins with a claim about change
 const WHOSAID=["q08","q09","q10","q11","q12","q13","q14","q16","q20","q21","q22","q23","q24","q25","q26","q27","q28","q30","q31","q32","q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52","q53","q54","q55","q56","q57","q58","q59","q60","q61"];
 
 const WHOSAID_HINTS={
-q08:"A toast that sounds like a spreadsheet.",
+q08:"A toast that sounds like a set of accounts.",
 q10:"Modesty so casual it needs a megaphone.",
-q11:"A prediction that had one job and failed.",
+q11:"A forecast the audience already knows is wrong.",
 q12:"An old-fashioned word for a very big mistake.",
 q13:"A creed with a doorbell ready to answer it.",
 q16:"Four words from the person who is never asked.",
@@ -4372,7 +4372,7 @@ share:"A decision about money for him, about survival for her."},
 {id:"sheila",who:"Sheila Birling",did:"Had Eva dismissed from Milwards after a jealous complaint.",power:"Customer: a shop’s goodwill rested on people like her.",
 prompts:["Was it a moment of temper or a pattern?","Did she understand what her complaint would cost?","What does she do next?"],
 rv:[
-{label:"One reading: petty cruelty with a heavy price",text:"A small, spiteful act became a lost livelihood, and that gap is the point."},
+{label:"One reading: petty cruelty with a heavy price",text:"A small, spiteful act cost Eva her living, and the play wants us to see how far apart those are."},
 {label:"Another reading: guilt that she is willing to feel",text:"What separates her is her response. She admits, and keeps admitting after the Inspector has gone."}],
 share:"A harm of insecurity and status, not of calculation."},
 {id:"gerald",who:"Gerald Croft",did:"Rescued Daisy Renton from Meggarty, then kept her as his mistress and ended it when it suited him.",power:"Money, rooms, discretion, and the ability to leave.",
@@ -4399,7 +4399,7 @@ const INTERROGATE=[
 {qid:"q13",ask:"Mr Birling, you say “a man has to mind his own business”. Who, exactly, counts as “his own”?",model:"His own means his family, his firm and his reputation: a short circle. The word ‘own’ appears again and again, so the circle tightens while the doorbell rings outside it."},
 {qid:"q11",ask:"You said the ship was “unsinkable, absolutely unsinkable”. How did that confidence feel at the time?",model:"Certain, which is the problem. ‘Absolutely’ stacks an extreme on an extreme. The audience knows the Titanic sank, so Priestley makes his certainty a reason not to trust him on other things."},
 {qid:"q22",ask:"You called it “my duty to keep labour costs down”. Whose duty, and to whom?",model:"His duty to himself and his firm. ‘Duty’ borrows a moral word for a money decision, and ‘labour costs’ turns Eva into a figure. The Inspector’s question exposes how little the phrase thinks of her."},
-{qid:"q26",ask:"Miss Birling, you said “these girls aren’t cheap labour – they’re people”. Why did you say it, and what did it cost you?",model:"It came out of instinct: the dash separates his phrase from mine. It cost nothing then, which is the point, because minutes later I learn I did the same thing to Eva."},
+{qid:"q26",ask:"Miss Birling, you said “these girls aren’t cheap labour – they’re people”. Why did you say it, and what did it cost you?",model:"It came out of instinct: the dash separates his phrase from mine. It cost me nothing to say, and minutes later I learn I did the same thing to Eva."},
 {qid:"q36",ask:"Miss Birling, you called Mr Croft “the wonderful Fairy Prince”. What were you doing with that phrase?",model:"I was exposing the story he tells about himself. A fairy prince saves a helpless girl; it flatters him and leaves out what he gained. Sarcasm let me say it without shouting."},
 {qid:"q35",ask:"Mr Croft, you say you did not “install her there so that I could make love to her”. Why “install”?",model:"It is a word for fittings, and it shows how I treated her: arranged, placed where I could manage her. I meant it kindly, which does not change what the word reveals."},
 {qid:"q41",ask:"Mrs Birling, you said, “As if a girl of that sort would ever refuse money!” What did you know about that girl?",model:"Nothing that I had checked. I filed her under a category. The audience learns she did refuse money, so my certainty about “that sort” was ignorance dressed as principle."},
@@ -4465,7 +4465,7 @@ const TERMS={
 
 /* Language methods: what the words do */
 "diction":{term:"diction",g:"Language",def:"The words a writer chooses. Ask what this word does that a near-synonym would not.",eg:"q20",use:"The plain verb “Burnt” refuses any softening."},
-"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows the household hierarchy in two words."},
+"register":{term:"register",g:"Language",def:"The level of formality in speech. Edna’s polite “Please, sir”, Eric’s schoolboy slang, Sybil’s committee-room English: each register places a speaker.",eg:"q16",use:"Edna’s deferential register shows where she stands in the household."},
 "tone":{term:"tone",g:"Language",def:"The feeling in a voice: scornful, anxious, sarcastic, flat. Specify it; ‘negative’ will not do.",eg:"q36",use:"Sheila’s sarcastic tone turns Gerald’s romance into a fairy tale."},
 "euphemism":{term:"euphemism",g:"Language",def:"A soft phrase for something harsh. Eric’s “turns nasty” is the key example: polite words hiding a threat.",eg:"q45",use:"The euphemism lets Eric say the least he can about what he did."},
 "colloquialism":{term:"colloquialism",g:"Language",def:"Everyday, informal speech (‘chap’, ‘nasty’, ‘sport’). In this play, the casual voice often disguises serious conduct.",eg:"q45",use:"The colloquial “a chap” spreads Eric’s blame over a type."},
@@ -4498,7 +4498,7 @@ const TERMS={
 "anaphora":{term:"anaphora",g:"Language",def:"Starting several phrases with the same word. “their lives, their hopes and fears, their suffering” is built on it.",eg:"q53",use:"The anaphora of “their” builds a litany for the poor."},
 "antithesis":{term:"antithesis",g:"Language",def:"Opposites set in balanced phrasing: ‘ask’ against ‘take’, ‘responsibilities’ against ‘privileges’.",eg:"q25",use:"The antithesis turns Birling’s idiom into a charge against him."},
 "parallelism":{term:"parallelism",g:"Language",def:"Matching sentence shapes that invite comparison. Eric’s ‘higher wages’ and ‘highest possible prices’ are the same pattern for different sides.",eg:"q23",use:"The parallel structure makes the double standard visible."},
-"contrast":{term:"contrast",g:"Language",def:"Two things set against each other so each shows the other more clearly: ‘cheap labour’ and ‘people’.",eg:"q26",use:"The contrast between labour and people is the whole social argument in miniature."},
+"contrast":{term:"contrast",g:"Language",def:"Two things set against each other so each shows the other more clearly: ‘cheap labour’ and ‘people’.",eg:"q26",use:"Setting ‘cheap labour’ against ‘people’ puts the play’s argument about class into two phrases."},
 "juxtaposition":{term:"juxtaposition",g:"Language",def:"Two things placed side by side so the clash shows. Champagne and a death, pink light and hard light.",eg:"q17",use:"The juxtaposition of the two lightings turns a room from welcome to interrogation."},
 "tricolon":{term:"tricolon",g:"Language",def:"A list of three. It sounds complete and weighty; “massiveness, solidity and purposefulness” is one.",eg:"q18",use:"The tricolon gives the Inspector’s description the sound of a verdict."},
 "listing":{term:"listing",g:"Language",def:"A run of items. A list can build, pile up or slow a speech.",eg:"q53",use:"The list moves from bare lives to inner hopes to what is at stake."},
@@ -4535,8 +4535,8 @@ const TERMS={
 };
 
 const HELP=[
-{id:"what",title:"What Reckoning is",body:[
-"A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around how you actually get marks: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
+{id:"what",title:"What this guide is",body:[
+"A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around what the marks are given for: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
 "Nothing here replaces your copy of the play. Use the guide to decide what to look at, then look at it in your edition."]},
 {id:"closer",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
@@ -4546,7 +4546,7 @@ const HELP=[
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
 "If you clear your browser data, your work goes too, so export now and then."]},
 {id:"quotes",title:"About the quotations",body:[
-"The play is still in copyright, so Reckoning does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
+"The play is still in copyright, so this guide does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
 "Some fragments appear in your teacher’s notes. A few are marked ‘check’: they are well-known lines written from memory, so check the wording against your class edition before you use them in a mock or exam. If you cannot remember a line exactly, describe the moment accurately and explain it. Never invent a quotation.",
 "Stage directions are marked as such. Remember that a director chooses how to stage them."]},
 {id:"readings",title:"Readings and facts",body:[
@@ -4555,12 +4555,12 @@ const HELP=[
 {id:"light",title:"Two lightings, and a third",body:[
 "The page begins in ‘Pink and intimate’ light: warm, soft, a little too comfortable. After the first doorbell ring it changes to ‘Brighter and harder’, with stark paper white, ink and one red. You can change it yourself in Settings.",
 "A third option, Black-out, is a night-time version for dark rooms. If your device is set to dark mode, the page can follow it.",
-"The page also gets a little colder as you move through the acts. That is deliberate."]},
+"The page also gets a little colder as you move through the acts, as the evening does."]},
 {id:"calm",title:"Calmer motion, and sound",body:[
 "The page has small animations: a curtain rising, a lamp that dims, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear a doorbell and a telephone made by your browser. No audio files are used."]},
 {id:"thread",title:"The red thread",body:[
-"The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
+"The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same order, and Priestley chose the second one."]},
 {id:"games",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
 "The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
@@ -4583,9 +4583,9 @@ const HELP=[
 ];
 
 const ABOUT={
-title:"About Reckoning",
+title:"About this guide",
 body:[
-"Reckoning was made for Year 11 pupils preparing for AQA GCSE English Literature Paper 2. It draws on department notes about the play, its contexts, its language and stagecraft, and the AQA exam.",
+"This guide was made for Year 11 pupils preparing for AQA GCSE English Literature Paper 2. It draws on department notes about the play, its contexts, its language and stagecraft, and the AQA exam.",
 "Interpretations are labelled as interpretations. Context points are the ones that change how a line reads. The model answers are written as teaching illustrations.",
 "Spell it: Priestley, Birling, Goole, Croft."]
 };
@@ -4674,7 +4674,7 @@ pastq:["2017-01","2024-01","2020-01","2026-a"]}
 
 const PEOPLE=[
 {id:"inspector",name:"Inspector Goole",also:"The Inspector; the play’s conscience",nick:"The mouthpiece and the puzzle",
-tag:"Turns the lights up and the tone down.",
+tag:"Brings a harder light and a photograph.",
 role:"A plain-suited visitor who investigates a death one person at a time, then speaks for everyone who was never asked.",
 arc:"unchanged",path:["arrives","interrogates","warns"],
 prop:"The photograph, shown to one person at a time and never to the whole room",
@@ -4706,7 +4706,7 @@ byAct:{
 key:["q03","q08","q10","q11","q12","q13","q14","q22","q24","q27","q58","q61"],
 readings:[
 {label:"One reading: a satire of complacency",text:"Priestley makes him wrong about everything the audience can check (a ship, a war), so that his certainty about what the audience cannot check (responsibility) loses its authority."},
-{label:"Another reading: a recognisable man",text:"He is not a monster. He believes what many successful people believed, and that is the danger: his errors are the errors of respectable common sense."}],
+{label:"Another reading: a recognisable man",text:"He is not a monster. He believes what many successful people believed, which is why he is dangerous: his errors are the errors of respectable common sense."}],
 stretch:"Birling is proud of civic office but unwilling to accept civic obligation. Can both be true of one person?",
 foil:{id:"inspector",why:"Birling measures people by what they cost; the Inspector measures costs by whom they fall on."}},
 
@@ -4749,7 +4749,7 @@ stretch:"Is Sheila changed by guilt about Eva, or by shock about Gerald? What wo
 foil:{id:"sybil",why:"Mother and daughter share a house and a class and face the same facts. One looks for reasons to stay the same; the other looks for reasons to change."}},
 
 {id:"gerald",name:"Gerald Croft",also:"The man in between",nick:"The man in between",
-tag:"Charming, clever, and first to spot the exit.",
+tag:"Always the first to find the way out.",
 role:"Sheila’s fiancé, son of Sir George Croft, whose older, larger firm Arthur Birling hopes to link with his own; he was Daisy Renton’s protector and then her lover.",
 arc:"between",path:["charming","moved","escapes"],
 prop:"The engagement ring, held out again in Act 3",
@@ -4767,7 +4767,7 @@ stretch:"Most sympathetic elder, or most dangerous: he finds the escape route. W
 foil:{id:"sheila",why:"They go through the same evening and leave it in different places. Sheila follows the guilt; Gerald follows the way out."}},
 
 {id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
-tag:"Cannot hold his drink or his tongue, which proves the honest part.",
+tag:"Says too much when he drinks, and in the end says something true.",
 role:"The Birlings’ son, who drinks too much, forces his way into Eva’s lodgings, makes her pregnant and steals from his father’s firm to support her.",
 arc:"changes",path:["resentful","exposed","accusing"],
 prop:"The glass and the decanter: the habit the family minimises",
@@ -4803,22 +4803,22 @@ stretch:"If there were several girls, does Priestley’s point still stand?",
 foil:{id:"sheila",why:"They are close in age but opposite in power: one can end a career by complaining; the other loses everything by being complained about."}},
 
 {id:"edna",name:"Edna",also:"The parlourmaid",nick:"The one who serves",
-tag:"Says almost nothing, runs almost everything.",
+tag:"Opens the door, and is never asked what she thinks.",
 role:"The Birlings’ maid, who clears the table, brings the news and is not asked what she thinks.",
 arc:"unchanged",path:["serves","announces","watches"],
 prop:"The tray of glasses and the port decanter she clears",
 first:"q16",
 summary:"Priestley uses Edna to make the labour behind the family’s comfort visible. She clears the table and announces the Inspector, and she is hardly given a line. She is not Eva, and her silence tells us about class-based invisibility, not about whether she agrees or disagrees with what happens. Reading her as significant is an inference, but a fair one: the person who announces the reckoning is the person nobody asks.",
 byAct:{
-1:"She clears the dinner things and announces the Inspector. Her deferential register shows the household hierarchy in two words.",
+1:"She clears the dinner things and announces the Inspector. “Please, sir” is all it takes to show who serves whom.",
 2:"The family’s debate goes on without her; the work that keeps the house running stays off the stage.",
 3:"The family argues about guilt, and the person who keeps their house is not asked to join in."},
 key:["q16"],
 readings:[
-{label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, which is the play’s whole argument in miniature."},
+{label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, and the play keeps that order in view."},
 {label:"Another reading: only a plot function",text:"She may simply be the person who opens the door. Do not invent an attitude for her."}],
 stretch:"What might Edna think? Why does the play never say?",
-foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Their relationship is the class system in a room."}}
+foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Between them they show who does the work and who gives the orders."}}
 ];
 
 /* The newer games. GAPLINES (Fill the gap), PINKHARD (Pink or hard?), SEATING (Seating plan), DIRECT (Direct it), WHOAMI (Which character are you?).
@@ -4957,7 +4957,7 @@ results:{
  eric:{line:"You feel things strongly, and you are hardest on yourself. Eric’s story is of someone who does wrong and cannot simply move on.",qid:"q49"},
  gerald:{line:"You smooth things over and you are good company. Gerald is helpful in a crisis, and slow to look at his own part.",qid:"q60"},
  birling:{line:"You trust your own judgement, perhaps too much. Birling is the voice that will not take responsibility.",qid:"q27"},
- sybil:{line:"You keep your standards high and your guard higher. Sybil is certain of her own good judgement, and what it costs others is the point.",qid:"q44"},
+ sybil:{line:"You keep your standards high and your guard higher. Sybil is certain of her own good judgement, and seldom counts what it costs other people.",qid:"q44"},
  edna:{line:"You notice more than you say. Edna is the one who opens the door, and what she sees we are never told.",qid:"q16"}},
 joke:"The Inspector does not take quizzes. He sets them. Nobody gets to be him, but you leaned his way: that means you ask questions before you judge."
 };
@@ -6824,7 +6824,7 @@ const SBS_Q=[
   w:"Priestley shows that Eric has changed. He says “the girl’s dead and we all helped to kill her”, which shows that he accepts shared guilt. He says this even after the Inspector has left, so his change feels real.",
   gap:"Priestley shows that Eric has [[changed]]. He says “the girl’s dead and we all helped to kill her”, which shows that he accepts [[shared guilt]]. He says this even after the Inspector has [[left]], so his change feels real.",
   use:[["R","“we all helped to kill her”: shared responsibility."],["Y","The young still care after the Inspector goes."],["H","His parents care about how things look."]],
-  up:"The dash separates the fact from the verdict: “and that’s what matters”. That matters because Eric ranks the death above his father’s reputation."},
+  up:"The dash separates the fact from the verdict: “and that’s what matters”. This is important because Eric ranks the death above his father’s reputation."},
  {qid:"q54",tier:"m",quote:"We don’t live alone. We are members of one body. We are responsible for each other.",learn:"We are members of one body",
   say:"The Inspector says people are joined together, and each of us is answerable to the rest.",
   k:[["members","parts of a group"],["responsible","answerable for something; having a duty to care"]],
@@ -7102,7 +7102,7 @@ reveal:"Priestley was fascinated by time: he wrote several ‘time plays’. In 
 ];
 
 const SOON={
-intro:"Test coming up? Good news: you do not need to read everything. You need the shape of the play, a handful of lines you can explain, and a way to turn them into an argument. Pick the length that matches your time.",
+intro:"With a test coming up, you do not need to read everything. You need the shape of the play, a handful of lines you can explain, and a way to turn them into an argument. Pick the length that matches your time.",
 plans:[
 {id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
 "Read the play in six sentences below, out loud.",
@@ -7115,11 +7115,11 @@ plans:[
 "Explode two lines (use Look closer), covering meaning, method, feeling, link and aim.",
 "Plan one past question in five minutes: stance, three moments, one complication.",
 "Write one paragraph from your plan in ten minutes. Then add one rival reading."]},
-{id:"night",title:"The night before",tag:"Calm, not heroic",steps:[
+{id:"night",title:"The night before",tag:"Keep it calm",steps:[
 "Read the six sentences and say each character’s arc (smug, rattled, relieved; spoilt, ashamed, independent; and so on).",
 "Do one retrieval round on quotations: read a line, say who, which act, what method.",
 "Plan two different questions in five minutes each, using different moments.",
-"Stop. Sleep. Your memory files things properly when you rest."]},
+"Then stop and go to bed: sleep helps your memory hold on to what you did."]},
 {id:"morning",title:"The morning of",tag:"One warm-up",steps:[
 "Say the six sentences once, quietly.",
 "Look at your three favourite lines and name the word you would zoom in on.",
@@ -7166,13 +7166,13 @@ checklist:[
 panic:[
 "Breathe out slowly. You only need one idea to start.",
 "Write the question’s key word at the top (power, class, responsibility, change).",
-"Ask: who has it, who lacks it, what changes? You have a plan.",
+"Ask: who has it, who lacks it, what changes? That gives you a plan.",
 "If you cannot recall a quotation exactly, describe the moment accurately and explain it. Do not invent.",
 "Write one paragraph well before writing three badly."]
 };
 
 const STEPS=[
-{n:1,id:"read",title:"Read the question",tag:"Underline before you panic.",
+{n:1,id:"read",title:"Read the question",tag:"Find the task words and the focus.",
 what:[
 "Underline the task words: how does / how far, the character or idea, and ‘Priestley’.",
 "Split it into three jobs: how (his methods and purpose), who or what (a character is a construct, an idea is your argument), and a limit word (‘how far’ asks for a judgement).",
@@ -7199,12 +7199,12 @@ example:{pq:"2024-01",lines:[
 slip:"A thesis that cannot be disagreed with, such as ‘Priestley uses Mrs Birling to explore social class’, which only repeats the question.",
 teacher:"Ask pupils to swap stances and write one sentence arguing the opposite. If they can’t, the stance is not yet arguable."},
 
-{n:3,id:"moments",title:"Pick three moments",tag:"Three well chosen beat ten remembered.",
+{n:3,id:"moments",title:"Pick three moments",tag:"Each one should do a different job.",
 what:[
 "Choose start, turning point, end, or three moments that each add something different.",
 "Spread them across the play if you can, and say why each belongs to this question.",
 "Pair each moment with the method that matters (a word, a stage direction, an entrance) so you know what you will analyse.",
-"Ask what changes between your moments. Development is where marks live."],
+"Ask what changes between your moments, so that your answer follows a development and does not just list."],
 example:{pq:"2024-01",moments:[
 {q:"q40",why:"Start: her language turns Eva into a category."},
 {q:"q43",why:"Turning point: her principle becomes a trap."},
@@ -7213,7 +7213,7 @@ lines:["Three moments, three jobs: how she thinks, how it rebounds, what it leav
 slip:"Telling the plot in order instead of choosing moments that prove your stance.",
 teacher:"Give pupils six quotations on cards and a question. They discard three and justify keeping three. Rotate the question and repeat."},
 
-{n:4,id:"closer",title:"Look closer",tag:"Explode it. Then say why it matters.",
+{n:4,id:"closer",title:"Look closer",tag:"Explode one line and say what it does.",
 what:[
 "Quick notes first: meaning, imagery, feeling, link, writer’s aims. Not all five every time.",
 "Zoom to one word or one choice (a pronoun, a dash, a stage direction). Name the method only after you know what it does.",
@@ -7243,7 +7243,7 @@ example:{pq:"2024-01",lines:[
 slip:"A beautiful quotation followed by ‘this shows she is unkind’ and nothing more.",
 teacher:"Give pupils a paragraph with the analysis missing and ask them to supply the sentence that says what the choice does. Compare versions aloud."},
 
-{n:6,id:"stretch",title:"Stretch it",tag:"Add the awkward truth.",
+{n:6,id:"stretch",title:"Stretch it",tag:"Add what complicates your answer.",
 what:[
 "Ask what complicates your claim: another reading, a limit, a counter-example from the play.",
 "Only add a reading the evidence supports. Do not invent an opposite view for show.",
@@ -7260,11 +7260,11 @@ teacher:"Give pupils a finished paragraph and ask for one sentence beginning ‘
 /* Small things the shell uses: QUIPS (toast lines in character), NOWUSE (the task after a game), CNOTES (content notes, off by default).
    Quotations in « » must be in the bank (tools/check.mjs). */
 const QUIPS={
-keep:["Pinned into the Inspector’s notebook.","Kept. He does like to write things down.","Edna has put it somewhere safe.","Kept: a good line, a better reason."],
+keep:["Pinned into the Inspector’s notebook.","Kept. He does like to write things down.","Edna has put it somewhere safe.","Kept. Now say why you kept it."],
 right:["Yes. The Inspector makes a small mark.","Right. Sheila would be pleased.","Correct. Even Mr Birling would have to agree.","Yes, and no fiddlesticks about it."],
 wrong:["Not quite. Edna would have known.","Not that one. Mrs Birling is not impressed.","Close, but the Inspector is looking at you.","No. Have another look, and the line will tell you."],
 read:["One act down. The evening has moved on.","Marked as read. The light has changed.","Done. The curtain has come down on that one."],
-done:["That is revision banked.","Done. Mr Birling would call that good business.","Banked. Nobody can say you did nothing."],
+done:["Done, and ticked off.","Done. Mr Birling would call that good business.","Banked. Nobody can say you did nothing."],
 ribbon:["The ribbon is in this page. The title page will offer it back.","Ribbon in. You can come back to this."],
 found:["Edna smiles. She does not say a word.","One more for Edna’s list."],
 strike:["The clock in the hall strikes. Time.","Time. The clock has struck."],
@@ -8166,7 +8166,7 @@ const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const photoBar=eggHas("photo")?`<div class="row photo-bar"><button type="button" class="btn sm" data-act="takePhoto" aria-pressed="${!!V.photo}">${art("photo")}<span>${V.photo?"Put the photograph away":"Take the Inspector’s photograph"}</span></button>${V.photo?`<span class="note">Show it to each of the family: ${photoGot()} of ${SUSPECTS.filter(id=>PERSON(id)).length}.</span>`:""}</div>`:"";
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
-  return `${head("An Inspector Calls","People","Eight people, one evening. Some are changed by it and some are not, and that is where the marks are.")}
+  return `${head("An Inspector Calls","People","Eight people, one evening. Some are changed by it and some are not. Ask which, and why.")}
   ${panel("cast","The cast",PPL.length?`${photoBar}<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No people written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
@@ -8192,7 +8192,7 @@ VIEWS.person=a=>{
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Look closer at a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
-VIEWS.ideas=()=>`${head("An Inspector Calls","Ideas","Five ideas run through the play. Every good essay is really about one of them.")}
+VIEWS.ideas=()=>`${head("An Inspector Calls","Ideas","Five ideas run through the play. Whatever the question, your essay will be arguing about at least one of them.")}
   ${panel("five","The five ideas",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
   ${panel("matrix","How the ideas connect",IDL.length?`<p class="note">Most quotations carry more than one idea. Numbers show how many lines in the quotation bank carry each idea in each act.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Idea</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${[1,2,3].map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the play leaves open",DBT.length?`<p class="note">Questions the play leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
@@ -8282,7 +8282,7 @@ const isNumYear=y=>/^\d+$/.test(String(y));
 const yearsOf=list=>[...new Set(list.map(p=>String(p.year)))].sort((a,b)=>(isNumYear(b)?+b:-1)-(isNumYear(a)?+a:-1));
 const pqLine=p=>p.practice?"Practice question"+(p.g?" · "+p.g:""):[p.series,p.series&&String(p.series).includes(String(p.year))?"":p.year,p.paper,p.n&&p.n!=="?"?"Question "+p.n:""].filter(Boolean).join(" · ");
 const pqName=p=>p.practice?"Practice "+p.id.slice(3)+" ("+p.g+")":String(p.year)+" "+(p.n&&p.n!=="?"?"Q"+p.n:"("+String(p.id).split("-").pop()+")");
-const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for Reckoning">Practice, not an AQA past question</span>`:p.verified===false?`<span class="badge pend" title="This question was reported but has not been checked against the paper">Reported, not checked against the paper</span>`:"";
+const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for this guide">Practice, not an AQA past question</span>`:p.verified===false?`<span class="badge pend" title="This question was reported but has not been checked against the paper">Reported, not checked against the paper</span>`:"";
 const pqText=(p,len)=>p.q.length>len?p.q.slice(0,len)+"…":p.q;
 /* the question as a block: its line, its words, any "write about" bullets and any note */
 const pqBlock=p=>`<blockquote class="pq-focus"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
@@ -8304,17 +8304,17 @@ VIEWS.exam=()=>{
   ${panel("lenses","Five lenses for any line",`<p class="note">The department’s quote explosion: five questions, each with an icon. The same five drive Step 4 and the Look closer box, where the prompts fade as you get better at asking them yourself.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
   ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> Summarised in our words from examiners’ reports as relayed in the department’s notes. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
-  ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for Reckoning to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
+  ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
   ${panel("tools","Tools for the exam",`<div class="cards tools"><button type="button" class="card" data-go="pastq"><b>Past questions</b><span>Every question to choose from, with a plan button.</span></button><button type="button" class="card" data-go="decode"><b>Question decoder</b><span>Find the command and the focus.</span></button><button type="button" class="card" data-go="models"><b>Model answers</b><span>Annotated by objective, a full essay, and a guess-the-grade game.</span></button><button type="button" class="card" data-go="write.thesis"><b>Plan an essay</b><span>Build a thesis, plan paragraphs, and see worked examples fade away.</span></button><button type="button" class="card" data-go="steps"><b>Step by step</b><span>The calmer route, one small step at a time.</span></button></div>`)}
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
 VIEWS.pastq=()=>{
   const years=yearsOf(PQL);
   return `${head("Paper 2, Section A","Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
   ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
-  ${PRL.length?nextStep([["Practice questions","More questions written for Reckoning, not from the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
+  ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
-  return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word. Most lost marks are lost here.")}
+  return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
   ${p?pqBlock(p):""}
   ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
@@ -8674,7 +8674,7 @@ VIEWS.games=a=>{
   const g=a&&VIEW_GAMES[a];
   if(g){const NU={who:()=>GS.who&&GS.who.i>=GS.who.list.length,tf:()=>GS.tf&&GS.tf.i>=GS.tf.list.length,order:()=>GS.order&&GS.order.checked,ledger:()=>GS.ledger&&GS.ledger.shown,interrogate:()=>GS.int&&GS.int.show};
     return g(a)+(NU[a]&&NU[a]()?nowUse(a):"")}
-  return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
+  return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
 const choices=(opts,chosen,right,act,extra)=>`<div class="choices" role="group">${opts.map(([v,l])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${esc(l)}</button>`).join("")}</div>`;
@@ -8832,7 +8832,7 @@ VIEW_GAMES.review=()=>{
   const st=gstate("rev",()=>revBuild());
   if(!st.list.length)return `${gameHead("Review today","Questions you miss come back after a day, then three, then a week.")}<section class="panel flat">${empty("Nothing is due, and nothing new is open","Play Who said it? or Fill the gap, and anything you miss will wait here.")}</section>`;
   if(st.i>=st.list.length){
-    return `${gameHead("Review today","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.wrong.length?`${st.wrong.length} will be back tomorrow. That is the point of it.`:"Every one. Come back tomorrow and the hard ones will be waiting."}</p>
+    return `${gameHead("Review today","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.wrong.length?`${st.wrong.length} will be back tomorrow, while they are still fresh.`:"Every one. Come back tomorrow and the hard ones will be waiting."}</p>
     <div class="row"><button type="button" class="btn pri" data-act="revAgain">Another round</button>${goBtn("games","All games")}${goBtn("book","My notebook")}</div></section>${nowUse("review")}`}
   const it=ITEMS[st.list[st.i]];
   return `${gameHead("Review today",`Question ${st.i+1} of ${st.list.length}. ${st.dueN>st.i?"Due today.":"New today."}`)}<section class="panel flat">${itemHTML(it,st,"revAns",`<div class="row"><button type="button" class="btn pri" data-act="revNext">${st.i+1>=st.list.length?"See how it went":"Next"}</button></div>`)}</section>`};
@@ -9285,7 +9285,7 @@ VIEWS.arcs=()=>{
   const sel=V.mapSel||"",rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
   const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
   return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and not measurements of it.")}
-  ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. Argue with the numbers: that is the point.</p>
+  ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
    <div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
    <h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
@@ -9473,18 +9473,18 @@ WRITE_VIEWS.drc=()=>{
   return `${head("Write","Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc"><div class="row">${questionPick("dr-q")}</div>${qBlock()}
    <div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",6,"Your draft")}</div>
-   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one. One move done well beats five done in a hurry.</p>`}
-    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your revised paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your revised paragraph")}</div>
-   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?`<div class="drc-compare"><div><p class="mono">Draft</p><p>${esc(a)}</p><p class="note">${stat(a)}</p></div><div><p class="mono">Revised</p><p>${esc(b)}</p><p class="note">${stat(b)}</p></div></div>`:`<p class="note">Write both versions and they will sit side by side here.</p>`}
+   <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one move and do it properly.</p>`}
+    <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}</div>
+   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?`<div class="drc-compare"><div><p class="mono">Draft</p><p>${esc(a)}</p><p class="note">${stat(a)}</p></div><div><p class="mono">Rewritten</p><p>${esc(b)}</p><p class="note">${stat(b)}</p></div></div>`:`<p class="note">Write both versions and they will sit side by side here.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
-    <div class="row">${goBtn("write.check","Scan the revised paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
+    <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
 /* ---------- 45-minute practice: plan, write, check against the clock (timed tasks) ---------- */
 WRITE_VIEWS.timed=()=>{
   if(!timedOn())return `${head("Write","45-minute practice","")}<section class="panel flat">${empty("Timed tasks are off","Year 10 meets timed writing later. Switch it on when you are ready.")}<div class="row"><button type="button" class="btn pri" data-act="tglTimed">Turn timed tasks on</button>${goBtn("write.plan","Plan an essay instead")}</div></section>`;
   const qid=wqid(),path="notes.timed."+qid+".text",txt=nb("timed."+qid+".text")||"";
-  return `${head("Write","45-minute practice","One question, one essay, one clock. Plan, write, then check.")}
+  return `${head("Write","45-minute practice","One question and 45 minutes. Plan, write, then check.")}
   <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> About five minutes to plan, thirty-five to write and five to check is one way to spend forty-five minutes. Use what suits you.</p>
   <section class="panel flat timed"><div class="row">${questionPick("tm-q")}</div>${qBlock()}
    <div class="row clockrow">${clockHTML("timed45",45,"45 minutes")}</div>
@@ -9592,7 +9592,7 @@ ABOUT_LINKS.push(["shelf","Resources","Videos and links your teacher recommends"
 /* ---------- Who knows what? ---------- */
 VIEWS.knows=()=>{
   if(!KN_L.length)return head("The play","Who knows what?","")+empty("Nothing here yet");
-  return `${head("The play","Who knows what?","Four moments when the people on stage know different things, and the audience know more than any of them. That gap is dramatic irony, and it is where Priestley does his persuading.")}
+  return `${head("The play","Who knows what?","Four moments when the people on stage know different things, and the audience know more than any of them. That gap is dramatic irony, and Priestley uses it to persuade.")}
   ${KN_L.map(k=>panel("kn-"+k.id,`${actLabel(k.act)}: ${k.title}`,knowsHTML(k),{cls:"kn"})).join("")}`};
 function knowsHTML(k){
   if(!frAllowed(k.act))return `<p class="note">This moment is in ${esc(actLabel(k.act))}, under wraps while First reading is on.</p>`;
@@ -9663,7 +9663,7 @@ const GAME_GROUPS=[
   const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
    return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
-  return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
+  return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
   ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}
   ${rest.length?panel("g-more","More",`<div class="cards games">${rest.map(card).join("")}</div>`):""}`}}
 SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];
@@ -9822,7 +9822,7 @@ VIEWS.soon=()=>{
   ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Look closer at each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
 ACT.soonModel=()=>{V.soon.m=null;rerender()};
 ACT.soonNew=()=>{V.soon.dn=soonDoNow();rerender()};
-ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Well done: that is revision banked");rerender()};
+ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Ticked. Tomorrow’s job is waiting.");rerender()};
 CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.dataset.i]=true;else delete w.ck[t.dataset.i];nbSet("soon",w);save()};
 /* ---------- planner ---------- */
 function rpTasks(){const T=[];
@@ -9971,7 +9971,7 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 const DOORS3=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0});
  return [
  ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
- ["practise","Practise","A little each day beats a lot the night before.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
+ ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
@@ -10020,7 +10020,7 @@ VIEWS.home=()=>{
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
-  <p class="pg-play">A play in three acts, first staged in 1945. <i>Reckoning</i> is the English Department’s guide to it.</p>
+  <p class="pg-play">A play in three acts, first staged in 1945. This is the English Department’s guide to it.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>An evening in spring, 1912, seen from 1945. <span>A house on the hill in Brumley, a lamp in the street, and a visitor on his way.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>

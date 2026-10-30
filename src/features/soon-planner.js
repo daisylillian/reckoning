@@ -35,7 +35,7 @@ VIEWS.soon=()=>{
   ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Look closer at each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
 ACT.soonModel=()=>{V.soon.m=null;rerender()};
 ACT.soonNew=()=>{V.soon.dn=soonDoNow();rerender()};
-ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Well done: that is revision banked");rerender()};
+ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Ticked. Tomorrow’s job is waiting.");rerender()};
 CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.dataset.i]=true;else delete w.ck[t.dataset.i];nbSet("soon",w);save()};
 /* ---------- planner ---------- */
 function rpTasks(){const T=[];

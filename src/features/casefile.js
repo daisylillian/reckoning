@@ -19,7 +19,7 @@ ABOUT_LINKS.push(["shelf","Resources","Videos and links your teacher recommends"
 /* ---------- Who knows what? ---------- */
 VIEWS.knows=()=>{
   if(!KN_L.length)return head("The play","Who knows what?","")+empty("Nothing here yet");
-  return `${head("The play","Who knows what?","Four moments when the people on stage know different things, and the audience know more than any of them. That gap is dramatic irony, and it is where Priestley does his persuading.")}
+  return `${head("The play","Who knows what?","Four moments when the people on stage know different things, and the audience know more than any of them. That gap is dramatic irony, and Priestley uses it to persuade.")}
   ${KN_L.map(k=>panel("kn-"+k.id,`${actLabel(k.act)}: ${k.title}`,knowsHTML(k),{cls:"kn"})).join("")}`};
 function knowsHTML(k){
   if(!frAllowed(k.act))return `<p class="note">This moment is in ${esc(actLabel(k.act))}, under wraps while First reading is on.</p>`;
@@ -90,7 +90,7 @@ const GAME_GROUPS=[
   const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
    return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
-  return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
+  return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
   ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}
   ${rest.length?panel("g-more","More",`<div class="cards games">${rest.map(card).join("")}</div>`):""}`}}
 SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];

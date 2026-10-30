@@ -5,7 +5,7 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 const DOORS3=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0});
  return [
  ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
- ["practise","Practise","A little each day beats a lot the night before.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
+ ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
@@ -54,7 +54,7 @@ VIEWS.home=()=>{
   <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
-  <p class="pg-play">A play in three acts, first staged in 1945. <i>Reckoning</i> is the English Department’s guide to it.</p>
+  <p class="pg-play">A play in three acts, first staged in 1945. This is the English Department’s guide to it.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>An evening in spring, 1912, seen from 1945. <span>A house on the hill in Brumley, a lamp in the street, and a visitor on his way.</span></figcaption></figure>
   <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>

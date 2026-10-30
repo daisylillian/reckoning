@@ -184,7 +184,7 @@ const SBS_Q=[
   w:"Priestley shows that Eric has changed. He says “the girl’s dead and we all helped to kill her”, which shows that he accepts shared guilt. He says this even after the Inspector has left, so his change feels real.",
   gap:"Priestley shows that Eric has [[changed]]. He says “the girl’s dead and we all helped to kill her”, which shows that he accepts [[shared guilt]]. He says this even after the Inspector has [[left]], so his change feels real.",
   use:[["R","“we all helped to kill her”: shared responsibility."],["Y","The young still care after the Inspector goes."],["H","His parents care about how things look."]],
-  up:"The dash separates the fact from the verdict: “and that’s what matters”. That matters because Eric ranks the death above his father’s reputation."},
+  up:"The dash separates the fact from the verdict: “and that’s what matters”. This is important because Eric ranks the death above his father’s reputation."},
  {qid:"q54",tier:"m",quote:"We don’t live alone. We are members of one body. We are responsible for each other.",learn:"We are members of one body",
   say:"The Inspector says people are joined together, and each of us is answerable to the rest.",
   k:[["members","parts of a group"],["responsible","answerable for something; having a duty to care"]],
