@@ -76,7 +76,7 @@
  --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
- transition:--paper-0 1.3s ease,--card-0 1.3s ease,--ink 1.3s ease,--muted 1.3s ease,--port 1.3s ease,--red 1.3s ease,--pri 1.3s ease,--pri-ink 1.3s ease,--rule 1.3s ease,--rule-2 1.3s ease,--band 1.3s ease,--band-ink 1.3s ease,--gilt 1.3s ease,--gilt-ink 1.3s ease,--blush 1.3s ease,--set 1.3s ease,--wall 1.3s ease,--wall-2 1.3s ease,--wainscot 1.3s ease,--sky-1 1.3s ease,--sky-2 1.3s ease,--velvet 1.3s ease,--velvet-d 1.3s ease,--velvet-l 1.3s ease,--fringe 1.3s ease,--doorlight 1.3s ease,--index 1.3s ease,--paper-2 1.3s ease,--hl 1.3s ease;
+ transition:--paper-0 .5s ease,--card-0 .5s ease,--ink .5s ease,--muted .5s ease,--port .5s ease,--red .5s ease,--pri .5s ease,--pri-ink .5s ease,--rule .5s ease,--rule-2 .5s ease,--band .5s ease,--band-ink .5s ease,--gilt .5s ease,--gilt-ink .5s ease,--blush .5s ease,--set .5s ease,--wall .5s ease,--wall-2 .5s ease,--wainscot .5s ease,--sky-1 .5s ease,--sky-2 .5s ease,--velvet .5s ease,--velvet-d .5s ease,--velvet-l .5s ease,--fringe .5s ease,--doorlight .5s ease,--index .5s ease,--paper-2 .5s ease,--hl .5s ease;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:light;
 }

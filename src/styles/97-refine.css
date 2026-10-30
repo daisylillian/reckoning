@@ -1,0 +1,122 @@
+/* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
+   controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
+   and Close all, and quieter cards. It sits last so it can settle older layers without rewriting them. */
+
+/* ---------- stock: programme paper, not pink wash ---------- */
+:root[data-theme="pink"]{--paper-0:#f2e8de;--paper-2:#e7d8ca;--hl:#f3e2cf;--ticket-1:#fbf3e7;--ticket-2:#f6ead2;--ticket-3:#f3ece2}
+@media not (prefers-color-scheme:dark){:root:not([data-theme]){--paper-0:#f2e8de;--paper-2:#e7d8ca;--hl:#f3e2cf;--ticket-1:#fbf3e7;--ticket-2:#f6ead2;--ticket-3:#f3ece2}}
+:root{--f-mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace}
+html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
+
+/* ---------- controls: compact typewriter, sentence case ---------- */
+.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-size:.78rem;font-weight:500;letter-spacing:.01em}
+.tools{gap:6px 8px;padding-top:7px;padding-bottom:7px}
+.tools .tog{min-height:32px;padding:4px 10px;border-width:1px;border-color:color-mix(in oklab,var(--ink),transparent 60%)}
+.tools .seg{border-width:1px}
+.tools .seg button{min-height:30px;padding:3px 11px}
+.tools .lab{font-size:.9rem}
+.tools .tog kbd{font-family:var(--f-mono)}
+@media (max-width:640px){
+ .tools .grp-show .seg button{font-size:.74rem;padding:3px 4px;white-space:nowrap}
+ .tools>.tog,.tools>.disp>.tog{min-height:36px;font-size:.76rem}
+}
+
+/* ---------- masthead: the tabs stay in view on any laptop ---------- */
+@media (min-width:900px){.tabs{display:flex}.menu-btn{display:none!important}}
+/* the tabs are set like the sister books': the display face at reading size, regular weight, room between words */
+.tabs{--tg-gap:clamp(18px,2vw,30px);column-gap:var(--tg-gap);row-gap:0}
+.tabs .tg-b{column-gap:clamp(10px,1.1vw,18px)}
+.tabs .ntab{font-family:var(--f-poster);font-weight:400;font-size:1.14rem;letter-spacing:.005em;padding:6px 0;opacity:.92;font-optical-sizing:auto}
+.tabs .ntab::after{left:0;right:0;bottom:4px}
+.tgrp,.tgrp:first-child{padding:0}
+.tgrp+.tgrp::before{left:calc(var(--tg-gap) / -2)}
+/* the bell beside the wordmark: a stamped bell on the band, no disc */
+.mast .bell{background:none!important;box-shadow:none!important;color:var(--band-acc)}
+.mast .bell .ic{width:26px;height:26px}
+/* the banner: flat walls, and the same hand-printed edge as the plates */
+.stage-svg .wp{display:none}
+.stage-svg>.lp-ink{filter:url(#st-p)}
+html[data-calm] .stage-svg>.lp-ink{filter:none}
+
+/* ---------- page heads: a plain kicker, the emblem stamped beside the title ---------- */
+.head>.kick{display:block;padding:0;margin:0 0 6px;background:none!important;border:0;color:var(--red);font-family:var(--f-poster);font-style:italic;font-size:1.02rem}
+.head.has-art .page-art{width:clamp(56px,8vw,76px)}
+.page-art .stamp-ring circle{opacity:.5}
+
+/* ---------- On this page, with Open all and Close all ---------- */
+.otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.otp-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
+.otp-j{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 280px}
+.otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
+.otp .link:hover{color:var(--red);border-bottom-color:currentColor}
+.otp>.link{font-size:1rem}
+.pn-all{display:inline-flex;gap:6px;margin:0 0 0 auto;flex:none}
+.pn-all .tog{min-height:32px;padding:4px 10px;background:var(--card);border:1px solid color-mix(in oklab,var(--ink),transparent 55%);border-radius:2px;color:var(--ink)}
+.pn-all .tog:hover{border-color:var(--ink)}
+@media (max-width:640px){.otp-j{display:none}.otp{border-top:0;padding-top:0}.pn-all{margin:0}}
+
+/* ---------- folded sections: a numeral and a rule, no tabs ---------- */
+details.panel>summary::before{min-width:1.8em;padding:0;background:none!important;border:0!important;border-radius:0;font-size:1rem;opacity:.9}
+
+/* ---------- the title page: the start card sits at the top of its leaf ---------- */
+.bk-card{justify-content:flex-start}
+.bk-emb{width:64px;margin:4px auto 4px}
+
+/* ---------- the catalogue ---------- */
+.cat-h{letter-spacing:.01em;font-weight:500;font-size:clamp(1.9rem,4.4vw,2.5rem)}
+.cat-em{width:44px}
+.cat-e{grid-template-columns:44px 1fr}
+.cat-t b{font-weight:500}
+
+/* ---------- quotations: an index card, the speaker named in colour ---------- */
+.quote::before,.quote::after{display:none}
+.quote.kept::before{display:block}
+.quote{padding:18px 20px 14px;transform:none;box-shadow:0 1px 0 var(--rule),0 10px 18px -16px var(--shadow)}
+.quote.sd{border-left:3px solid var(--sage)}
+
+/* ---------- games: one stock, the emblem does the work ---------- */
+.cards.games .game-card{--tk:var(--card)!important;border:1px solid var(--rule-2);border-left:2px dashed color-mix(in oklab,var(--ink),transparent 60%)}
+.cards.games .game-card:hover:not([disabled]){border-color:var(--ink)}
+.game-card .gc-e{width:44px}
+
+/* ---------- plates: tipped in flat, no tape ---------- */
+.ctx-card figure.ctx-plate{box-shadow:0 0 0 1px var(--rule-2)}
+.era-art::after{display:none}
+.era-art,div.era-art{transform:none;box-shadow:0 0 0 1px var(--rule-2)}
+figure.cover-art::before{display:none}
+.ctx-card .lh{font-weight:600}
+
+/* ---------- Edna's card: a slip in the corner, never over the page ---------- */
+.eggcard{left:auto;right:max(12px,env(safe-area-inset-right));width:min(300px,calc(100vw - 24px));grid-template-columns:36px 1fr auto;gap:10px;padding:10px 6px 10px 10px;font-size:.88rem}
+.eggcard .ec-art svg{width:36px}
+.eggcard .ec-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 8px}
+
+/* ---------- the cameos: the same hand-printed edge, a single gilt line, no lift ---------- */
+.mount .cut{filter:url(#st-e)}
+html[data-calm] .mount .cut{filter:none}
+.mount{filter:none}
+.mount .m-fr{stroke-width:2}
+
+/* ---------- small fixes ---------- */
+figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
+.bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
+.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+
+/* ---------- emblems in the menu: kept small ---------- */
+.menu .mg-h svg.st-emb{width:30px;height:30px;flex:none}
+.menu .ntab .nt-e svg{width:28px;height:28px}
+
+/* ---------- Did you know?: a fact with its stamp, and the slip that sprinkles them through the guide ---------- */
+.dyk-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.dyk-item p{margin:0}
+.list.dyk .dyk-item{list-style:none;margin-bottom:12px}
+.dyk-em svg{width:44px;height:44px}
+.dyk-slip{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;max-width:760px;margin:26px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--rule-2);border-left:3px solid var(--red)}
+.dyk-slip .dyk-em svg{width:52px;height:52px}
+.dyk-slip .dyk-h{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red)}
+.dyk-slip p{margin:0}
+@media print{.dyk-slip{display:none}}
+ul.list.dyk{padding:0;margin:0;background:none;box-shadow:none;border:0;transform:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var(--rule-2)}
+#pn-dyk~.dyk-item,details.panel .dyk-item:not(li){background:none;border:0;padding:0;transform:none}
+.tgrp.row-start::before{display:none}

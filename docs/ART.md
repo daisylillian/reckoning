@@ -1,11 +1,11 @@
 # Reckoning: the art guide
 
-An evening in 1912, seen from 1945, and investigated. Every picture on the site is drawn in code as a two-ink print, in the manner of 1940s picture books and Labour posters.
+An evening in 1912, seen from 1945, and investigated. Every picture on the site is a stamp: a few strong symbols in one ink, the red thread, and gaslight gold only where there is light, printed with a hand-made edge. This is the sister books' standard of abstraction (Hereafter's chalk, Commonplace's crayon) in Reckoning's own object, the evidence stamp and the programme.
 
 ## The rule: no pasted pictures
 - No raster pictures in the build: no PNG, JPG, WebP or data URI pictures. `src/img/` is gone, and `const PICS` no longer exists.
-- Daisy's own pictures (`tools/art-src/*.webp`) are tracing sources: `tools/trace-art.py` turns them into flat vector screen-prints. The webp files never reach the page. Her visual references (`AIC/aic_visual_references.pdf`) are inspiration only.
-- Drawings are SVG: drawn in code in `src/art/30-prints.js`, or traced into `src/art/40-screenprints.js`. Colour comes only from the ink classes and tokens described below.
+- The stamps are drawn in code in `src/art/45-stamps.js`. The traced screen-prints (29 Oct 2026) are retired: their pictures read as busy and blotchy beside the sister books. `tools/trace-art.py` and `tools/art-src/` stay only for reference and nothing in the build reads them. Daisy's visual references (`AIC/aic_visual_references.pdf`) are inspiration only.
+- Drawings are SVG. Colour comes only from the ink classes and tokens described below.
 - Never borrow Hereafter's folio and woodcut, or Commonplace's navy cloth, dot grid, red margin, crayon emblems, ✳ or ☞.
 
 ## What the look draws on
@@ -16,7 +16,7 @@ An evening in 1912, seen from 1945, and investigated. Every picture on the site 
 - **Daisy's visual references**: New Yorker covers, mid-century interiors, the red thread, the silhouette album, the annotated acting edition. Steer by them.
 
 ## Three rules that outrank everything else
-1. **Nothing flashes.** No white flicker, no strobe, nothing above three changes a second. A change of lighting is a slow cross-fade of the colour tokens (about 1.3 s; `01-tokens.css` registers them with `@property`). The lamp secret dims the room gently and brings it back (`html[data-dim]`, 2.4 s, never darker than a 22% veil). All motion stops under `html[data-calm]` and `prefers-reduced-motion`, and every resting state is the final state.
+1. **Nothing flashes.** No white flicker, no strobe, nothing above three changes a second. A change of lighting is a slow cross-fade of the colour tokens (about half a second, quick but never a flash; `01-tokens.css` registers them with `@property`). The lamp secret dims the room gently and brings it back (`html[data-dim]`, 2.4 s, never darker than a 22% veil). All motion stops under `html[data-calm]` and `prefers-reduced-motion`, and every resting state is the final state.
 2. **Legibility first.** Text sits on plain paper. Folder tabs, stamps, bags, perforations and pins dress the edges only. Every text pair should meet WCAG AA in every lighting. No automated check does this yet (see Checks).
 3. **Sentence case.** No all-caps labels or eyebrows, anywhere, including stamps.
 
@@ -150,18 +150,15 @@ The engine marks what prints (`html[data-printing]`, `data-print`). The organise
 - Anything that moves gets an `an-*` class and a rule in `90-motion.css`. It must stop under Calmer motion and reduced motion. Nothing flashes.
 - Look at it in all four lightings, at 390 and 1280 px.
 
-## Screen-prints traced from Daisy's pictures
+## Stamps (`src/art/45-stamps.js`, `src/styles/67-stamps.css`)
 
-`tools/trace-art.py` (needs `pip install opencv-python-headless potracer pillow numpy`) reads `tools/art-src/*.webp` and writes `const SPR={key:{v:[w,h],l:[[inkClass,pathData],…]}}` to `src/art/40-screenprints.js`. Do not edit that file by hand. `python3 tools/trace-art.py` remakes every print; `python3 tools/trace-art.py person.gerald emb.help` remakes only those and keeps the rest. Then `npm run build`.
-
-Each job in `JOBS` is `key: (file, colours, size, crop, mode)`:
-- `"print"`: the picture is doubled in size and smoothed with a mean shift (drops paper grain, keeps edges), then cut to a few flat colours (k-means), each traced to curves (potrace), each snapped to an ink (`xk xb xr xg xo xp xd`). Layers stack largest first, so there are no gaps. `SMOOTH` softens a busy picture.
-- `("engrave", tint, (midCut, inkCut))`: for the black-and-white engravings (`t-*`). Mid tones become a tint ink, dark lines the key ink: a two-ink line print.
-- `("glyph", cut[, fill])`: an emblem. One ink, cropped to the drawing; `fill` makes enclosed pale shapes solid.
-
-`src/art/41-screenprints-use.js` puts them in place: `ART.plate` (`idea.*`, `chain`, `trace`, `steps`, `collage.*` lower on each person's page, and any `ctx.*` context tile, drawn square), `ART.cover` 1, 2, 3 and end (on their coloured stock), `ART.era`, the poster maker's `ART.motif`, and the emblems (`ART.emblem`, swapped through `ART.page` and `ART.game`). The title-page cover (`ART.cover.home`) stays the drawn house at dusk. Every colour is a `.ly` path numbered `--n`, so a plate prints one colour at a time as it arrives (`.lp.spr .ly`, `rk-pass` in `66-plates.css`), off under Calmer motion and reduced motion.
-
-To add one: put the picture in `tools/art-src/`, add a job, run the script, and if the key is new, place it in `41-screenprints-use.js`.
+The house art since the refinement of 29 Oct 2026. Rules:
+- **Symbols, not scenes.** `S` holds about fifty symbols drawn in a 64 by 64 box (bell, door, photograph, ring, lens, port glass, decanter, telephone, notebook, ticket, scales, masks, empty chair, lamp, house, chain, spool, nib, envelope, calendar, case file, stairs, fingerprint, coins, Labour sun, top hat, trilby, cameo, hourglass, mask on a stick, clock, stage, key, rosette, book, blackboard, tray, cut-out letters, blackout page, case board, ship, factory, ballot box, roof, poppy, charter, spanner, flame, helmet, signpost, microphone, house on stilts, bust). Every emblem, plate and motif is built from them, so the site is one family. `ART.symbol[k]` gives any one as an emblem.
+- **One ink and the red.** Classes: `qk` ink, `qr` red, `qg` gold (light only), `qp` paper knock-out, `qgl` a soft gold disc of light; strokes `qs`, `qsr`, `qsp`; `qt` the red thread, drawn in once (`an-th`). Inks are the lighting's `--lp-*` tokens. Emblems take the page's ink and card; plates stay paper under the black-out.
+- **A hand-printed edge.** Two displacement filters, injected once: `#st-e` for emblems and the cameo silhouettes, `#st-p` for plates and the banner. No speckle, no gradient, no halftone.
+- **Plates** (`plate(w, h, body)`): paper, a printer's double rule (outside the filter, so it stays crisp), then the symbols. Squares (200) for ideas, people and context tiles (drawn for the round crop, no rule); programme leaves (200 by 280) for the acts; 300 by 190 for the eras; 300 by 420 for the title-page cover.
+- **Mapping.** Emblems per route in `EM`, per game in `GM`, context tiles in `CX`. To add one: draw a symbol in `S` (64 box, centred on 32, 32), then map it.
+- **Motion.** The thread draws once; the gold light breathes slowly (`an-gl`). Both stop under Calmer motion and reduced motion. Nothing flashes.
 
 ## Identity touches (`src/styles/95-identity.css`)
 
