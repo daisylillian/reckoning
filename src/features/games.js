@@ -31,7 +31,7 @@ VIEWS.games=a=>{
   const g=a&&VIEW_GAMES[a];
   if(g){const NU={who:()=>GS.who&&GS.who.i>=GS.who.list.length,tf:()=>GS.tf&&GS.tf.i>=GS.tf.list.length,order:()=>GS.order&&GS.order.checked,ledger:()=>GS.ledger&&GS.ledger.shown,interrogate:()=>GS.int&&GS.int.show};
     return g(a)+(NU[a]&&NU[a]()?nowUse(a):"")}
-  return `${head("An Inspector Calls","Games","Short and quick. Each one trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
+  return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
 const choices=(opts,chosen,right,act,extra)=>`<div class="choices" role="group">${opts.map(([v,l])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${esc(l)}</button>`).join("")}</div>`;

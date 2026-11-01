@@ -1,11 +1,11 @@
 /* Small things the shell uses: QUIPS (toast lines in character), NOWUSE (the task after a game), CNOTES (content notes, off by default).
    Quotations in « » must be in the bank (tools/check.mjs). */
 const QUIPS={
-keep:["Pinned into the Inspector’s notebook.","Kept. He does like to write things down.","Edna has put it somewhere safe.","Kept: a good line, a better reason."],
+keep:["Pinned into the Inspector’s notebook.","Kept. He does like to write things down.","Edna has put it somewhere safe.","Kept. Now say why you kept it."],
 right:["Yes. The Inspector makes a small mark.","Right. Sheila would be pleased.","Correct. Even Mr Birling would have to agree.","Yes, and no fiddlesticks about it."],
 wrong:["Not quite. Edna would have known.","Not that one. Mrs Birling is not impressed.","Close, but the Inspector is looking at you.","No. Have another look, and the line will tell you."],
 read:["One act down. The evening has moved on.","Marked as read. The light has changed.","Done. The curtain has come down on that one."],
-done:["That is revision banked.","Done. Mr Birling would call that good business.","Banked. Nobody can say you did nothing."],
+done:["Done, and ticked off.","Done. Mr Birling would call that good business.","Banked. Nobody can say you did nothing."],
 ribbon:["The ribbon is in this page. The title page will offer it back.","Ribbon in. You can come back to this."],
 found:["Edna smiles. She does not say a word.","One more for Edna’s list."],
 strike:["The clock in the hall strikes. Time.","Time. The clock has struck."],

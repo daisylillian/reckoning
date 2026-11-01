@@ -1,5 +1,5 @@
 const STEPS=[
-{n:1,id:"read",title:"Read the question",tag:"Underline before you panic.",
+{n:1,id:"read",title:"Read the question",tag:"Find the task words and the focus.",
 what:[
 "Underline the task words: how does / how far, the character or idea, and ‘Priestley’.",
 "Split it into three jobs: how (his methods and purpose), who or what (a character is a construct, an idea is your argument), and a limit word (‘how far’ asks for a judgement).",
@@ -26,12 +26,12 @@ example:{pq:"2024-01",lines:[
 slip:"A thesis that cannot be disagreed with, such as ‘Priestley uses Mrs Birling to explore social class’, which only repeats the question.",
 teacher:"Ask pupils to swap stances and write one sentence arguing the opposite. If they can’t, the stance is not yet arguable."},
 
-{n:3,id:"moments",title:"Pick three moments",tag:"Three well chosen beat ten remembered.",
+{n:3,id:"moments",title:"Pick three moments",tag:"Each one should do a different job.",
 what:[
 "Choose start, turning point, end, or three moments that each add something different.",
 "Spread them across the play if you can, and say why each belongs to this question.",
 "Pair each moment with the method that matters (a word, a stage direction, an entrance) so you know what you will analyse.",
-"Ask what changes between your moments. Development is where marks live."],
+"Ask what changes between your moments, so that your answer follows a development and does not just list."],
 example:{pq:"2024-01",moments:[
 {q:"q40",why:"Start: her language turns Eva into a category."},
 {q:"q43",why:"Turning point: her principle becomes a trap."},
@@ -40,7 +40,7 @@ lines:["Three moments, three jobs: how she thinks, how it rebounds, what it leav
 slip:"Telling the plot in order instead of choosing moments that prove your stance.",
 teacher:"Give pupils six quotations on cards and a question. They discard three and justify keeping three. Rotate the question and repeat."},
 
-{n:4,id:"closer",title:"Look closer",tag:"Explode it. Then say why it matters.",
+{n:4,id:"closer",title:"Look closer",tag:"Explode one line and say what it does.",
 what:[
 "Quick notes first: meaning, imagery, feeling, link, writer’s aims. Not all five every time.",
 "Zoom to one word or one choice (a pronoun, a dash, a stage direction). Name the method only after you know what it does.",
@@ -70,7 +70,7 @@ example:{pq:"2024-01",lines:[
 slip:"A beautiful quotation followed by ‘this shows she is unkind’ and nothing more.",
 teacher:"Give pupils a paragraph with the analysis missing and ask them to supply the sentence that says what the choice does. Compare versions aloud."},
 
-{n:6,id:"stretch",title:"Stretch it",tag:"Add the awkward truth.",
+{n:6,id:"stretch",title:"Stretch it",tag:"Add what complicates your answer.",
 what:[
 "Ask what complicates your claim: another reading, a limit, a counter-example from the play.",
 "Only add a reading the evidence supports. Do not invent an opposite view for show.",

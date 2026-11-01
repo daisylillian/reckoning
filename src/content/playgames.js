@@ -134,7 +134,7 @@ results:{
  eric:{line:"You feel things strongly, and you are hardest on yourself. Eric’s story is of someone who does wrong and cannot simply move on.",qid:"q49"},
  gerald:{line:"You smooth things over and you are good company. Gerald is helpful in a crisis, and slow to look at his own part.",qid:"q60"},
  birling:{line:"You trust your own judgement, perhaps too much. Birling is the voice that will not take responsibility.",qid:"q27"},
- sybil:{line:"You keep your standards high and your guard higher. Sybil is certain of her own good judgement, and what it costs others is the point.",qid:"q44"},
+ sybil:{line:"You keep your standards high and your guard higher. Sybil is certain of her own good judgement, and seldom counts what it costs other people.",qid:"q44"},
  edna:{line:"You notice more than you say. Edna is the one who opens the door, and what she sees we are never told.",qid:"q16"}},
 joke:"The Inspector does not take quizzes. He sets them. Nobody gets to be him, but you leaned his way: that means you ask questions before you judge."
 };

@@ -1,9 +1,9 @@
 const WHOSAID=["q08","q09","q10","q11","q12","q13","q14","q16","q20","q21","q22","q23","q24","q25","q26","q27","q28","q30","q31","q32","q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52","q53","q54","q55","q56","q57","q58","q59","q60","q61"];
 
 const WHOSAID_HINTS={
-q08:"A toast that sounds like a spreadsheet.",
+q08:"A toast that sounds like a set of accounts.",
 q10:"Modesty so casual it needs a megaphone.",
-q11:"A prediction that had one job and failed.",
+q11:"A forecast the audience already knows is wrong.",
 q12:"An old-fashioned word for a very big mistake.",
 q13:"A creed with a doorbell ready to answer it.",
 q16:"Four words from the person who is never asked.",
@@ -42,7 +42,7 @@ share:"A decision about money for him, about survival for her."},
 {id:"sheila",who:"Sheila Birling",did:"Had Eva dismissed from Milwards after a jealous complaint.",power:"Customer: a shop’s goodwill rested on people like her.",
 prompts:["Was it a moment of temper or a pattern?","Did she understand what her complaint would cost?","What does she do next?"],
 rv:[
-{label:"One reading: petty cruelty with a heavy price",text:"A small, spiteful act became a lost livelihood, and that gap is the point."},
+{label:"One reading: petty cruelty with a heavy price",text:"A small, spiteful act cost Eva her living, and the play wants us to see how far apart those are."},
 {label:"Another reading: guilt that she is willing to feel",text:"What separates her is her response. She admits, and keeps admitting after the Inspector has gone."}],
 share:"A harm of insecurity and status, not of calculation."},
 {id:"gerald",who:"Gerald Croft",did:"Rescued Daisy Renton from Meggarty, then kept her as his mistress and ended it when it suited him.",power:"Money, rooms, discretion, and the ability to leave.",
@@ -69,7 +69,7 @@ const INTERROGATE=[
 {qid:"q13",ask:"Mr Birling, you say “a man has to mind his own business”. Who, exactly, counts as “his own”?",model:"His own means his family, his firm and his reputation: a short circle. The word ‘own’ appears again and again, so the circle tightens while the doorbell rings outside it."},
 {qid:"q11",ask:"You said the ship was “unsinkable, absolutely unsinkable”. How did that confidence feel at the time?",model:"Certain, which is the problem. ‘Absolutely’ stacks an extreme on an extreme. The audience knows the Titanic sank, so Priestley makes his certainty a reason not to trust him on other things."},
 {qid:"q22",ask:"You called it “my duty to keep labour costs down”. Whose duty, and to whom?",model:"His duty to himself and his firm. ‘Duty’ borrows a moral word for a money decision, and ‘labour costs’ turns Eva into a figure. The Inspector’s question exposes how little the phrase thinks of her."},
-{qid:"q26",ask:"Miss Birling, you said “these girls aren’t cheap labour – they’re people”. Why did you say it, and what did it cost you?",model:"It came out of instinct: the dash separates his phrase from mine. It cost nothing then, which is the point, because minutes later I learn I did the same thing to Eva."},
+{qid:"q26",ask:"Miss Birling, you said “these girls aren’t cheap labour – they’re people”. Why did you say it, and what did it cost you?",model:"It came out of instinct: the dash separates his phrase from mine. It cost me nothing to say, and minutes later I learn I did the same thing to Eva."},
 {qid:"q36",ask:"Miss Birling, you called Mr Croft “the wonderful Fairy Prince”. What were you doing with that phrase?",model:"I was exposing the story he tells about himself. A fairy prince saves a helpless girl; it flatters him and leaves out what he gained. Sarcasm let me say it without shouting."},
 {qid:"q35",ask:"Mr Croft, you say you did not “install her there so that I could make love to her”. Why “install”?",model:"It is a word for fittings, and it shows how I treated her: arranged, placed where I could manage her. I meant it kindly, which does not change what the word reveals."},
 {qid:"q41",ask:"Mrs Birling, you said, “As if a girl of that sort would ever refuse money!” What did you know about that girl?",model:"Nothing that I had checked. I filed her under a category. The audience learns she did refuse money, so my certainty about “that sort” was ignorance dressed as principle."},

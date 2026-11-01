@@ -1,6 +1,6 @@
 const PEOPLE=[
 {id:"inspector",name:"Inspector Goole",also:"The Inspector; the play’s conscience",nick:"The mouthpiece and the puzzle",
-tag:"Turns the lights up and the tone down.",
+tag:"Brings a harder light and a photograph.",
 role:"A plain-suited visitor who investigates a death one person at a time, then speaks for everyone who was never asked.",
 arc:"unchanged",path:["arrives","interrogates","warns"],
 prop:"The photograph, shown to one person at a time and never to the whole room",
@@ -32,7 +32,7 @@ byAct:{
 key:["q03","q08","q10","q11","q12","q13","q14","q22","q24","q27","q58","q61"],
 readings:[
 {label:"One reading: a satire of complacency",text:"Priestley makes him wrong about everything the audience can check (a ship, a war), so that his certainty about what the audience cannot check (responsibility) loses its authority."},
-{label:"Another reading: a recognisable man",text:"He is not a monster. He believes what many successful people believed, and that is the danger: his errors are the errors of respectable common sense."}],
+{label:"Another reading: a recognisable man",text:"He is not a monster. He believes what many successful people believed, which is why he is dangerous: his errors are the errors of respectable common sense."}],
 stretch:"Birling is proud of civic office but unwilling to accept civic obligation. Can both be true of one person?",
 foil:{id:"inspector",why:"Birling measures people by what they cost; the Inspector measures costs by whom they fall on."}},
 
@@ -75,7 +75,7 @@ stretch:"Is Sheila changed by guilt about Eva, or by shock about Gerald? What wo
 foil:{id:"sybil",why:"Mother and daughter share a house and a class and face the same facts. One looks for reasons to stay the same; the other looks for reasons to change."}},
 
 {id:"gerald",name:"Gerald Croft",also:"The man in between",nick:"The man in between",
-tag:"Charming, clever, and first to spot the exit.",
+tag:"Always the first to find the way out.",
 role:"Sheila’s fiancé, son of Sir George Croft, whose older, larger firm Arthur Birling hopes to link with his own; he was Daisy Renton’s protector and then her lover.",
 arc:"between",path:["charming","moved","escapes"],
 prop:"The engagement ring, held out again in Act 3",
@@ -93,7 +93,7 @@ stretch:"Most sympathetic elder, or most dangerous: he finds the escape route. W
 foil:{id:"sheila",why:"They go through the same evening and leave it in different places. Sheila follows the guilt; Gerald follows the way out."}},
 
 {id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
-tag:"Cannot hold his drink or his tongue, which proves the honest part.",
+tag:"Says too much when he drinks, and in the end says something true.",
 role:"The Birlings’ son, who drinks too much, forces his way into Eva’s lodgings, makes her pregnant and steals from his father’s firm to support her.",
 arc:"changes",path:["resentful","exposed","accusing"],
 prop:"The glass and the decanter: the habit the family minimises",
@@ -129,20 +129,20 @@ stretch:"If there were several girls, does Priestley’s point still stand?",
 foil:{id:"sheila",why:"They are close in age but opposite in power: one can end a career by complaining; the other loses everything by being complained about."}},
 
 {id:"edna",name:"Edna",also:"The parlourmaid",nick:"The one who serves",
-tag:"Says almost nothing, runs almost everything.",
+tag:"Opens the door, and is never asked what she thinks.",
 role:"The Birlings’ maid, who clears the table, brings the news and is not asked what she thinks.",
 arc:"unchanged",path:["serves","announces","watches"],
 prop:"The tray of glasses and the port decanter she clears",
 first:"q16",
 summary:"Priestley uses Edna to make the labour behind the family’s comfort visible. She clears the table and announces the Inspector, and she is hardly given a line. She is not Eva, and her silence tells us about class-based invisibility, not about whether she agrees or disagrees with what happens. Reading her as significant is an inference, but a fair one: the person who announces the reckoning is the person nobody asks.",
 byAct:{
-1:"She clears the dinner things and announces the Inspector. Her deferential register shows the household hierarchy in two words.",
+1:"She clears the dinner things and announces the Inspector. “Please, sir” is all it takes to show who serves whom.",
 2:"The family’s debate goes on without her; the work that keeps the house running stays off the stage.",
 3:"The family argues about guilt, and the person who keeps their house is not asked to join in."},
 key:["q16"],
 readings:[
-{label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, which is the play’s whole argument in miniature."},
+{label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, and the play keeps that order in view."},
 {label:"Another reading: only a plot function",text:"She may simply be the person who opens the door. Do not invent an attitude for her."}],
 stretch:"What might Edna think? Why does the play never say?",
-foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Their relationship is the class system in a room."}}
+foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Between them they show who does the work and who gives the orders."}}
 ];

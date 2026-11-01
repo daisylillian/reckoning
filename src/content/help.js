@@ -1,6 +1,6 @@
 const HELP=[
-{id:"what",title:"What Reckoning is",body:[
-"A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around how you actually get marks: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
+{id:"what",title:"What this guide is",body:[
+"A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around what the marks are given for: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
 "Nothing here replaces your copy of the play. Use the guide to decide what to look at, then look at it in your edition."]},
 {id:"closer",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
@@ -10,7 +10,7 @@ const HELP=[
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
 "If you clear your browser data, your work goes too, so export now and then."]},
 {id:"quotes",title:"About the quotations",body:[
-"The play is still in copyright, so Reckoning does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
+"The play is still in copyright, so this guide does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
 "Some fragments appear in your teacher’s notes. A few are marked ‘check’: they are well-known lines written from memory, so check the wording against your class edition before you use them in a mock or exam. If you cannot remember a line exactly, describe the moment accurately and explain it. Never invent a quotation.",
 "Stage directions are marked as such. Remember that a director chooses how to stage them."]},
 {id:"readings",title:"Readings and facts",body:[
@@ -19,12 +19,12 @@ const HELP=[
 {id:"light",title:"Two lightings, and a third",body:[
 "The page begins in ‘Pink and intimate’ light: warm, soft, a little too comfortable. After the first doorbell ring it changes to ‘Brighter and harder’, with stark paper white, ink and one red. You can change it yourself in Settings.",
 "A third option, Black-out, is a night-time version for dark rooms. If your device is set to dark mode, the page can follow it.",
-"The page also gets a little colder as you move through the acts. That is deliberate."]},
+"The page also gets a little colder as you move through the acts, as the evening does."]},
 {id:"calm",title:"Calmer motion, and sound",body:[
 "The page has small animations: a curtain rising, a lamp that dims, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear a doorbell and a telephone made by your browser. No audio files are used."]},
 {id:"thread",title:"The red thread",body:[
-"The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same, and the difference is a dramatic choice."]},
+"The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same order, and Priestley chose the second one."]},
 {id:"games",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
 "The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
@@ -47,9 +47,9 @@ const HELP=[
 ];
 
 const ABOUT={
-title:"About Reckoning",
+title:"About this guide",
 body:[
-"Reckoning was made for Year 11 pupils preparing for AQA GCSE English Literature Paper 2. It draws on department notes about the play, its contexts, its language and stagecraft, and the AQA exam.",
+"This guide was made for Year 11 pupils preparing for AQA GCSE English Literature Paper 2. It draws on department notes about the play, its contexts, its language and stagecraft, and the AQA exam.",
 "Interpretations are labelled as interpretations. Context points are the ones that change how a line reads. The model answers are written as teaching illustrations.",
 "Spell it: Priestley, Birling, Goole, Croft."]
 };
