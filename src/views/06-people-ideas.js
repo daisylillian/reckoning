@@ -27,7 +27,7 @@ VIEWS.person=a=>{
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc?`<p><span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span> <span class="note">${esc(ARC_NOTE[p.arc]||"")}</span></p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
-  ${hatPegHTML(p.id)}${panel("about","Who they are",plateArt("collage."+p.id,"side")+spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
+  ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact">${byAct.map(([k,t])=>`<dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd>`).join("")}</dl>`:"")}
   ${panel("quotes","Lines to know",qcards(p.key))}
   ${panel("chain","Their part in Eva’s story",events.length?`${loomArt(p.id)}<ol class="chain happened">${events.map((c,k)=>chainItem(c,k,"happened")).join("")}</ol>`:"")}

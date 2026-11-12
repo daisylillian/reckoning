@@ -54,6 +54,7 @@ const JOURNEYS = {
     ok(await page.$$eval("#dlg .xp-l", b => b.filter(x => x.offsetParent).length) === 5, "the five lenses show");
     ok(await page.$$eval("#dlg .ex-box", b => b.filter(x => x.offsetParent).length) >= 1, "the method box shows at Must know");
     ok(await page.$$eval("#dlg .ex-stretch", b => b.every(x => !x.offsetParent)), "the Stretch box is hidden at Must know");
+    await page.click('#dlg .ex-set > summary');
     await page.click('#dlg [data-act="setShow"][data-v="3"]');
     ok(await page.$$eval("#dlg .ex-stretch", b => b.length > 0 && b.every(x => x.offsetParent)), "Stretch inside the dialog shows two readings, a word and a question");
     ok(await page.$$eval("#dlg .ex-context", b => b.every(x => x.offsetParent)), "Useful parts show at Stretch too");
@@ -463,6 +464,8 @@ const JOURNEYS = {
     await page.locator('#main .quote [data-act="explode"]').first().click();
     ok(await page.$$eval("#dlg .xp-l", l => l.length) === 5, "five lenses");
     ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "1", "the first level is Guided");
+    ok(await page.$eval("#dlg .ex-set", d => !d.open), "the dialog's controls start folded, so the quotation comes first");
+    await page.click('#dlg .ex-set > summary');
     await page.click('#dlg [data-act="exLvl"][data-v="4"]');
     ok(await page.$eval("#dlg .xp", x => x.dataset.lvl) === "4", "On your own sets level 4");
     await page.click('#dlg [data-act="exZoom"][data-v="whole"]');

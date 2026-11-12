@@ -1,5 +1,5 @@
 /* ================= SHELL =================
-   The small things every page shares: breadcrumbs, the ribbon bookmark, focus and the live announcement when a page opens,
+   The small things every page shares: Your trail, the ribbon bookmark, focus and the live announcement when a page opens,
    a Next step at the foot of every page, keyboard shortcuts, First reading (later acts stay hidden), content notes,
    toast quips in character, and the “Now use it” task after a game. Content: QUIPS, NOWUSE, CNOTES (src/content/support.js). */
 
@@ -7,19 +7,22 @@
 function quip(kind,fallback){const l=arr(QPS[kind]).filter(Boolean);return l.length?l[Math.floor(Math.random()*l.length)]:(fallback||"")}
 const toastQ=(kind,fallback)=>toast(quip(kind,fallback));
 
-/* ---------- breadcrumbs: Title page › group › section › this page ---------- */
+/* ---------- Your trail (Hereafter's): the places opened in this visit, newest last, up to six. Going back to one
+   drops the places after it and restores where you were on that page. Memory only: nothing is saved, no key. ---------- */
+const TRAIL=[];let TRAIL_Y=null;
 function crumbs(r){
   const n=$("#crumbs");if(!n)return;
-  if(r.v==="home"){n.hidden=true;n.innerHTML="";return}
-  const tab=TABOF[r.v]||r.v;let gi=-1,ti=null;
-  TABS.forEach((g,i)=>g.forEach(t=>{if(t[0]===tab){gi=i;ti=t}}));
-  const about=ABOUT_LINKS.find(x=>x[0]===r.v);
-  const title=routeTitle(r);const out=[`<li><button type="button" class="link" data-go="home">Title page</button></li>`];
-  if(gi>=0)out.push(`<li><span class="crumb-g">${esc(GROUP_NAMES[gi])}</span></li>`);
-  else if(about)out.push(`<li><span class="crumb-g">About the book</span></li>`);
-  if(ti&&ti[1]!==title)out.push(`<li><button type="button" class="link" data-go="${ti[0]}">${esc(ti[1])}</button></li>`);
-  out.push(`<li><span class="crumb-here" aria-current="page">${esc(title)}</span></li>`);
-  n.hidden=false;n.innerHTML=`<ol>${out.join("")}</ol>`}
+  const cur=TRAIL[TRAIL.length-1];if(cur&&cur.key!==r.key)cur.y=V.lastY||0;
+  const at=TRAIL.findIndex(x=>x.key===r.key);
+  if(r.v==="home")TRAIL.length=0;
+  else if(at>=0)TRAIL.length=at+1;
+  else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
+  if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
+  n.hidden=false;
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`}
+ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
+ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
+addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
 
 /* ---------- arriving on a page: focus goes to the heading, and a live region says where you are ---------- */
 function arrive(r){

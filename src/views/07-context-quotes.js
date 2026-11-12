@@ -32,16 +32,21 @@ VIEWS.context=()=>{
 /* ---------- quotations: filter by character, act, idea ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
   return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!s||(q.text+" "+whoName(q.who)+" "+(q.moment||"")).toLowerCase().includes(s)))}
-function qfBody(){const l=qfList();return `<p class="note" id="qf-count" role="status">${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?`<div class="quotes">${l.map(q=>qcard(q.id)).join("")}</div>`:empty("Nothing matches those filters","Try clearing one.")}`}
-const qfSel=(id,label,cur,opts)=>`<label class="qf-f" for="${id}"><span class="lab">${label}</span><select id="${id}" data-ch="${id}"><option value="">All</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(cur)===String(v)?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?`<div class="quotes">${l.map(q=>qcard(q.id)).join("")}</div>`:empty("Nothing matches those filters","Try clearing one.")}`}
+/* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
+const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
 VIEWS.quotes=()=>{
-  const whos=[...new Set(QB.map(q=>q.who))];const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
-  return `${head("An Inspector Calls","Quotations","Short lines from the play, in order. Press the lens to look closer, and the pin to keep a line in your notebook. Every line here is short enough to learn.")}
-  ${panel("filters","Filter",`<div class="qf">${qfSel("qf-ch","Character",V.qf.ch,whos.map(w=>[w,whoName(w)]))}${qfSel("qf-act","Act",V.qf.act,acts.map(a=>[a,actLabel(a)]))}${qfSel("qf-th","Idea",V.qf.th,IDL.map(i=>[i.id,i.name]))}<label class="qf-f" for="qf-q"><span class="lab">Words</span><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"></label>
-   <button type="button" class="tog" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="btn sm" data-act="qfClear">Clear filters</button></div>`)}
-  ${panel("list","The lines",`<div id="qf-body">${qfBody()}</div>`)}`};
+  const WO=["inspector","birling","sybil","sheila","gerald","eric","eva","edna"],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
+  return `${head("","Quotations","Short lines from the play, in order. Tap the lens to look closer, and the pin to keep a line in your notebook.")}
+  <div class="qfc" role="search" aria-label="Filter the quotations">
+   ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
+   ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
+   ${qfRow("th","Idea","Any idea",V.qf.th,IDL.map(i=>[i.id,i.name]))}
+   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
+  </div>
+  <div id="qf-body">${qfBody()}</div>`};
 const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
-CH["qf-ch"]=t=>{V.qf.ch=t.value;qfRedraw()};CH["qf-act"]=t=>{V.qf.act=t.value;qfRedraw()};CH["qf-th"]=t=>{V.qf.th=t.value;qfRedraw()};
+ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
 ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};rerender()};
