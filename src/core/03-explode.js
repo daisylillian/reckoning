@@ -51,9 +51,11 @@ function exHTML(id){
   const zoomLine={word:e.w&&e.w.word?`Take one word: <b>${esc(e.w.word)}</b>. What does it mean, suggest and do here?`:"Pick one word. What does it mean, suggest and do here?",passage:"Take the whole line. What is it doing, and how?",whole:"Step back to the whole play. Where else does this idea, image or choice appear?"}[z];
   const nums=EX_LVLS.map(([v,l])=>[v,l]);
   return `<div class="dlg-top">${PERSON(q.who)?`<span class="ex-cameo" aria-hidden="true">${personArt(q.who,"ex-m")}</span>`:""}<div><p class="mono">Look closer · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p><h2 class="h2s" id="ex-title" tabindex="-1">${esc(whoName(q.who))}</h2></div><button type="button" class="x" data-act="closeDlg">Close</button></div>
+  <details class="ex-set"${V.exSet?" open":""}><summary><span class="ex-set-h">Show, help and zoom</span><span class="ex-set-now">${esc(["","Must know","Useful","Stretch"][S.show]||"")} · ${esc((EX_LVLS.find(x=>x[0]===lvl)||[,""])[1])} · ${esc({word:"A word",passage:"The passage",whole:"The whole text"}[z]||"")}</span></summary>
   <div class="ex-lvl"><span class="lab" id="ex-lab">Show</span><span class="seg" role="group" aria-labelledby="ex-lab">${showBtns()}</span><button type="button" class="tog" data-act="setRecall" aria-pressed="${!!S.recall}">Recall</button></div>
   <div class="ex-help"><span class="lab" id="ex-help-lab">How much help</span><span class="seg xp-lvls" role="group" aria-labelledby="ex-help-lab">${nums.map(([v,l])=>`<button type="button" data-act="exLvl" data-v="${v}" aria-pressed="${lvl===v}">${l}</button>`).join("")}</span>
    <span class="lab" id="ex-zoom-lab">Zoom</span><span class="seg xp-zoom" role="group" aria-labelledby="ex-zoom-lab">${segBtns("exZoom",z,[["word","A word"],["passage","The passage"],["whole","The whole text"]])}</span></div>
+  </details>
   <div class="xp" data-lvl="${lvl}" data-zoom="${z}">
    <div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q"><p>${exQuoteHTML(q,e)}</p></blockquote><p class="xp-zoomline note">${zoomLine}</p>${z==="whole"?chain:""}<div class="ex-meta">${themeChips(q.themes)}</div></div>
    ${LENSES.map(L=>lensBox(q,L[0])).join("")}
@@ -82,6 +84,8 @@ function openExplode(id,opener){
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;
   d.innerHTML=exHTML(V.exId);d.scrollTop=y;if(k){const el=$$(`#dlg [data-act="${k[0]}"]`).find(x=>x.dataset.v===k[1]);if(el)try{el.focus({preventScroll:true})}catch(e){}}}}
 ACT.explode=b=>{openExplode(b.dataset.q,b)};
+/* the dialog's controls fold into one line under the title, so the quotation comes first; open or shut is kept for the visit */
+document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.matches&&t.matches("#dlg .ex-set"))V.exSet=t.open},true);
 ACT.exGo=b=>{openExplode(b.dataset.q)};
 ACT.exStep=b=>{if(b.dataset.q&&!b.disabled)openExplode(b.dataset.q)};
 ACT.showModel=b=>{const m=b.nextElementSibling;m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));

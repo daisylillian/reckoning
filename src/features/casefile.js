@@ -86,13 +86,15 @@ const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","tf","pink","ransom"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
+/* The hub, Hereafter's way: every game on one screen, in its three groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
-  const card=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
-   return `<button type="button" class="card game-card" data-go="games.${k}" data-game="${k}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span>${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+  const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
+   const due=k==="review"&&on&&dueToday()>0;
+   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b>${s?`<span class="chip">${esc(s)}</span>`:""}<span class="sr">. ${esc(d)}</span></button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
-  return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, how to argue about blame, and looking hard at words.")}
-  ${GAME_GROUPS.map(([id,t,d,ks])=>panel("g-"+id,t,`<p class="note">${esc(d)}</p><div class="cards games">${ks.map(card).join("")}</div>`)).join("")}
-  ${rest.length?panel("g-more","More",`<div class="cards games">${rest.map(card).join("")}</div>`):""}`}}
+  const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
+  return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
+  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>`}}
 SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];
   const c=ROUTE.v==="games"&&ROUTE.a&&ROUTE.a!=="review"&&gameCards.find(x=>x[0]===ROUTE.a);return c?base.concat([["games."+c[0],c[1]]]):base};
 

@@ -113,7 +113,7 @@ function drawTools(){
   const ae=document.activeElement,fk=ae&&t.contains(ae)?{id:ae.id,a:ae.dataset.act,k:ae.dataset.k,v:ae.dataset.v}:null;
   t.innerHTML=`
   <span class="grp grp-show"><span class="lab" id="lab-show">Show</span><span class="seg" role="group" aria-labelledby="lab-show">${showBtns()}</span><span class="showhint ph-hide">${SHOWHINT[S.show]}</span></span>
-  <button type="button" class="tog tool-steps" id="t-steps" data-act="stepsBtn" aria-pressed="${onSteps}" title="${onSteps?"Leave Step by step":"A calmer route: one question, six small steps"}">${STAIRS_IC}<span>Step by step</span></button>
+  <button type="button" class="tog tool-steps" id="t-steps" data-act="stepsBtn" aria-pressed="${onSteps}" title="${onSteps?"Back to the full guide, where you were":"A calmer route: one thing at a time"}">${STAIRS_IC}<span>${onSteps?"Full site":"Step by step"}</span></button>
   <span class="sp"></span>
   <span class="grp grp-year ph-hide"><span class="lab" id="lab-yr">Class</span><span class="seg" role="group" aria-labelledby="lab-yr">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span></span>
   <button type="button" class="tog ph-hide" id="t-present" data-act="tglS" data-k="present" aria-pressed="${!!S.present}" title="Larger text for the board"><i class="dot" aria-hidden="true"></i>Present</button>
@@ -198,7 +198,7 @@ let RENDERS=0;
 function render(keep){
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
-  ROUTE=r;LASTKEY=r.key;
+  ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
   if(r.v!=="steps")V.fullKey=r.key;
   let html="";try{html=VIEWS[r.v](r.a,r.b)}catch(e){console.error(e);html='<div class="empty"><b>Something went wrong</b>This page could not be drawn. Try the title page.</div>'}
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
@@ -217,11 +217,12 @@ function render(keep){
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
-  const st=$("#t-steps");if(st){st.setAttribute("aria-pressed",String(r.v==="steps"))}
+  const st=$("#t-steps");if(st){const on=r.v==="steps";st.setAttribute("aria-pressed",String(on));st.title=on?"Back to the full guide, where you were":"A calmer route: one thing at a time";const sl=$("span",st);if(sl)sl.textContent=on?"Full site":"Step by step"}
   setStick();
   if(keep||same)window.scrollTo(0,y);
   else if(r.b&&document.getElementById("pn-"+r.b)){const el=document.getElementById("pn-"+r.b),d=el.closest("details");if(d)d.open=true;el.scrollIntoView()}
   else window.scrollTo(0,0);
+  if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
   if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
 }
 const rerender=()=>render(true);
