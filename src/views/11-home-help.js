@@ -77,10 +77,17 @@ const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);ret
 VIEWS.help=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);
-  return `${head("A short guide","How to use","Tap a heading to open it, or filter the list.")}
+  return `${head("A short guide","How to use","Three things to start with. Everything else is below: tap a heading to open it, or filter the list.")}
+  ${helpStart()}
   <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
   <div id="hp-list">${all.map(helpHTML).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
+/* the three first moves, numbered, as Hereafter's How to use opens */
+const helpStart=()=>`<ol class="hp-start">${[
+  ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
+  ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="toggleDisp">Open Settings</button>`]
+ ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
 IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true})};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};

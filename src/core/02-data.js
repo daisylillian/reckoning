@@ -126,7 +126,11 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
    <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${o.extra||""}</div></figure>`}
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
-const qcards=(ids,o)=>{ids=arr(ids).filter(i=>QUOTE(i));return ids.length?`<div class="quotes">${ids.map(i=>qcard(i,o)).join("")}</div>`:""};
+/* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
+   o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
+const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)return "";const lim=o.limit==null?8:o.limit,cut=lim>0&&ids.length>lim+2;
+  return `<div class="quotes${cut?" q-few":""}">${ids.map((i,k)=>cut&&k>=lim?qcard(i,Object.assign({},o,{cls:((o.cls||"")+" q-x").trim()})):qcard(i,o)).join("")}</div>${cut?qMoreBtn(ids.length):""}`};
+const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">Show all ${n} lines</button>`;
 
 /* ---------- pages and panels ---------- */
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */

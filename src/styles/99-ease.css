@@ -1,0 +1,74 @@
+/* EASE (12 Nov 2026), from a side-by-side walk through Hereafter and Commonplace: less header, a wider page, quotation
+   cards in a grid, and less to read at Must know.
+   - The drawing room is no longer a band above the masthead: it is a framed stage in the masthead, beside the wordmark,
+     on every page (still lit by the lighting, still tappable). On phones it is a slim strip under the wordmark.
+   - The tabs fit on one row from 1180px (Step by step lives in the tools strip, Planner under Test soon); below that, Menu.
+   - The page is as wide as Commonplace's (1280px); running text keeps a comfortable measure.
+   - Quotation cards sit three or four to a row; a long list shows its first few, then Show all. */
+
+/* ---------- the stage in the masthead ---------- */
+.mast{--stage-h:72px}
+.bar-in{row-gap:4px}
+.bar-in>.tabs{order:10}
+.bar-in .proscenium{order:4;flex:none;align-self:center;margin:2px 0 2px auto;height:var(--stage-h);width:auto;aspect-ratio:1200/170;max-width:none;
+ border-radius:2px;outline:1px solid color-mix(in oklab,var(--fringe),transparent 35%);outline-offset:3px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.bar-in .proscenium .stage-svg{left:0;top:0;bottom:auto;width:100%;height:100%;min-width:0;min-height:0;transform:none}
+@media (min-width:900px) and (max-width:1179px){.mast{--stage-h:60px}}
+/* below 900px the Menu button takes the brand's row, so the stage is a strip of its own, the room's middle band */
+@media (max-width:899px){
+ .bar-in .proscenium{order:6;flex:1 1 100%;width:100%;height:auto;aspect-ratio:1200/170;max-height:64px;margin:2px 0 4px;outline-offset:2px}
+ .bar-in .proscenium .stage-svg{left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:1200/170}
+}
+@media (max-width:640px){.bar-in .proscenium{max-height:52px}}
+
+/* ---------- the tabs on one row; Menu below 1180px ---------- */
+@media (min-width:900px) and (max-width:1179px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
+@media (min-width:1180px){
+ .tabs{flex-wrap:nowrap;--tg-gap:clamp(16px,1.6vw,26px);margin-top:0}
+ .tabs .tg-b{column-gap:clamp(9px,1vw,16px)}
+ .tabs .ntab{font-size:1.06rem;white-space:nowrap;min-height:36px;padding:4px 0}
+}
+
+/* ---------- the tools strip on one row from 1180px: the Show note goes first when room is short ---------- */
+@media (min-width:1180px){.tools{flex-wrap:nowrap}.tools .grp{flex-wrap:nowrap}.tools .tog{white-space:nowrap}}
+@media (max-width:1380px){.tools .showhint{display:none}}
+@media (min-width:641px) and (max-width:1240px){.tools .tog kbd{display:none}.tools .lab{display:none}}
+
+/* ---------- a wider page; running text keeps its measure ---------- */
+main{max-width:1280px}
+.subnav,.crumbs{max-width:1280px}
+.view .panel :is(p,li,dd):not(.quote *,.cards *,.chain *,.hp-start *),.view>p,.view .lede{max-width:78ch}
+.view .byact.by3 dd{max-width:none}
+
+/* ---------- quotation cards: a grid of compact cards, then Show all ---------- */
+.quotes{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 16px;align-items:start}
+.quotes>.quote{padding:14px 16px 12px;height:100%;display:flex;flex-direction:column}
+.quotes>.quote .q-text{font-size:1.06rem;line-height:1.42;margin:0 0 6px}
+.quotes>.quote .q-meta{font-size:.8rem;gap:3px 8px;margin:0 0 8px}
+.quotes>.quote .q-meta .chip{font-size:.7rem;padding:1px 6px}
+.quotes>.quote .q-actions{margin-top:auto;gap:6px}
+.quotes>.quote .q-actions .btn{min-height:30px;padding:3px 9px;font-size:.74rem}
+html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
+.quotes.q-few>.q-x{display:none}
+.btn.q-more{margin:14px 0 4px}
+/* a quotation on its own (How Priestley first presents them, a Look closer pick) keeps a card's width, not the page's */
+.view :is(.panel,.lv,details)>figure.quote{max-width:720px}
+@media print{.quotes.q-few>.q-x{display:flex}.btn.q-more{display:none}}
+
+/* ---------- the glossary: three to a row; how you might use it waits for + Useful ---------- */
+.glossary{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+
+/* ---------- a person, act by act: three columns side by side ---------- */
+.byact.by3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 24px}
+.byact.by3 .ba{border-top:2px solid var(--rule-2);padding-top:8px;min-width:0}
+.byact.by3 dt{margin:0 0 4px}
+
+/* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
+.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
+ border:1px solid color-mix(in oklab,var(--ink),transparent 72%);border-left:3px dashed color-mix(in oklab,var(--red),transparent 40%);border-radius:2px}
+.hp-start li>:not(.hp-n){grid-column:2}
+.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem}
+.hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
+.hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
+.hp-start .btn{justify-self:start;margin-top:6px}
