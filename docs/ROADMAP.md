@@ -5,7 +5,7 @@ Standing test link for every set: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y
 
 0. ✓ Refinement set: stamps instead of traced prints, family controls and navigation. Live as version 6, 30 Oct 2026 (PR #7).
 0. Copy pass (30 Oct 2026): trite and AI-sounding phrasing rewritten across content and UI strings; “Reckoning” now only the site title on pupil pages; no “revised” (the Write tool says “rewritten”). Live as version 7, 1 Nov 2026 (PR #8).
-0. Wayfinding set (12 Nov 2026), from a side-by-side walk through Hereafter: pages open on their content (slim stage on inner pages, compact head, chip section views, Your trail), one-tap quotation filters, every game on one screen, Step by step as a calm mode with Full site, person pages with the cameo only, Look closer quotation first. On the test link; live after Daisy says yes.
+0. Wayfinding set (12 Nov 2026), from a side-by-side walk through Hereafter: pages open on their content (slim stage on inner pages, compact head, chip section views, Your trail), one-tap quotation filters, every game on one screen, Step by step as a calm mode with Full site, person pages with the cameo only, Look closer quotation first. Live as version 8, 12 Nov 2026 (PR #9).
 1. Next from the same comparison: a trophy shelf on the games hub; Hereafter's people map at the top of People; Copy with reference on quotation cards; "Whose line is it?" on the title page; chip filters on the Glossary.
 1. Second set, its own PR on main: bring over the games and revision features from Hereafter and Commonplace, with the same engine rules and no copied look (house rule 8).
 2. Daisy checks the `src:"check"` quotations against her class edition (`quotes-to-check.md` in the project files).
