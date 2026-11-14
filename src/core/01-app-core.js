@@ -126,11 +126,11 @@ function drawTools(){
 }
 const TABS=[
  [["play","The play","Acts, stagecraft and the chain of events"],["people","People","Who they are, how they change and who is tied to whom"],["ideas","Ideas","The big ideas, and the readings that compete"],["context","Context","1912, 1945 and Priestley"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a person or an idea through the whole play"],["glossary","Glossary","Every term, with a line to show it"]],
- [["steps","Step by step","A calmer route: the play, the people, the ideas, the quotations, then one paragraph"],["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before"],["planner","Planner","A revision plan to a date"]],
+ [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
-const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam"};
+const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -169,14 +169,15 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"",planner:"",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
  quotes:()=>[["quotes","The bank"],["quotes.weigh","Weigh the evidence"],["quotes.clinic","Interpretation clinic"]],
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
  exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
 };

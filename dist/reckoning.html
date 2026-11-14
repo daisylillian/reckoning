@@ -2320,13 +2320,7 @@ ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var
    the door still lit and still tappable). Your trail replaces the breadcrumbs; section views are a row of chips; the page
    head is one line of title with a small stamp; On this page is one ruled line. */
 
-/* ---------- the slim stage on inner pages ---------- */
-html[data-view]:not([data-view="home"]) .mast{--stage-h:56px}
-html[data-view]:not([data-view="home"]) .stage-svg{bottom:auto;top:50%;height:calc(min(100vw,1280px) * 170 / 1200);min-height:120px;transform:translate(-50%,-56%)}
-@media (max-width:640px){
- html[data-view]:not([data-view="home"]) .mast{--stage-h:38px}
- html[data-view]:not([data-view="home"]) .stage-svg{height:120px;transform:translate(-41%,-56%)}
-}
+/* (the slim stage on inner pages was replaced by the stage in the masthead: 99-ease.css) */
 
 /* ---------- Your trail: a typed line, as Hereafter's ---------- */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1040px;margin:0 auto;padding:12px var(--gutter) 0}
@@ -2422,10 +2416,84 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set .ex-lvl{margin:2px 0 8px}
 .ex-set .ex-help{margin:0 0 10px}
 
+/* EASE (12 Nov 2026), from a side-by-side walk through Hereafter and Commonplace: less header, a wider page, quotation
+   cards in a grid, and less to read at Must know.
+   - The drawing room is no longer a band above the masthead: it is a framed stage in the masthead, beside the wordmark,
+     on every page (still lit by the lighting, still tappable). On phones it is a slim strip under the wordmark.
+   - The tabs fit on one row from 1180px (Step by step lives in the tools strip, Planner under Test soon); below that, Menu.
+   - The page is as wide as Commonplace's (1280px); running text keeps a comfortable measure.
+   - Quotation cards sit three or four to a row; a long list shows its first few, then Show all. */
+
+/* ---------- the stage in the masthead ---------- */
+.mast{--stage-h:72px}
+.bar-in{row-gap:4px}
+.bar-in>.tabs{order:10}
+.bar-in .proscenium{order:4;flex:none;align-self:center;margin:2px 0 2px auto;height:var(--stage-h);width:auto;aspect-ratio:1200/170;max-width:none;
+ border-radius:2px;outline:1px solid color-mix(in oklab,var(--fringe),transparent 35%);outline-offset:3px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.bar-in .proscenium .stage-svg{left:0;top:0;bottom:auto;width:100%;height:100%;min-width:0;min-height:0;transform:none}
+@media (min-width:900px) and (max-width:1179px){.mast{--stage-h:60px}}
+/* below 900px the Menu button takes the brand's row, so the stage is a strip of its own, the room's middle band */
+@media (max-width:899px){
+ .bar-in .proscenium{order:6;flex:1 1 100%;width:100%;height:auto;aspect-ratio:1200/170;max-height:64px;margin:2px 0 4px;outline-offset:2px}
+ .bar-in .proscenium .stage-svg{left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:1200/170}
+}
+@media (max-width:640px){.bar-in .proscenium{max-height:52px}}
+
+/* ---------- the tabs on one row; Menu below 1180px ---------- */
+@media (min-width:900px) and (max-width:1179px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
+@media (min-width:1180px){
+ .tabs{flex-wrap:nowrap;--tg-gap:clamp(16px,1.6vw,26px);margin-top:0}
+ .tabs .tg-b{column-gap:clamp(9px,1vw,16px)}
+ .tabs .ntab{font-size:1.06rem;white-space:nowrap;min-height:36px;padding:4px 0}
+}
+
+/* ---------- the tools strip on one row from 1180px: the Show note goes first when room is short ---------- */
+@media (min-width:1180px){.tools{flex-wrap:nowrap}.tools .grp{flex-wrap:nowrap}.tools .tog{white-space:nowrap}}
+@media (max-width:1380px){.tools .showhint{display:none}}
+@media (min-width:641px) and (max-width:1240px){.tools .tog kbd{display:none}.tools .lab{display:none}}
+
+/* ---------- a wider page; running text keeps its measure ---------- */
+main{max-width:1280px}
+.subnav,.crumbs{max-width:1280px}
+.view .panel :is(p,li,dd):not(.quote *,.cards *,.chain *,.hp-start *),.view>p,.view .lede{max-width:78ch}
+.view .byact.by3 dd{max-width:none}
+
+/* ---------- quotation cards: a grid of compact cards, then Show all ---------- */
+.quotes{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 16px;align-items:start}
+.quotes>.quote{padding:14px 16px 12px;height:100%;display:flex;flex-direction:column}
+.quotes>.quote .q-text{font-size:1.06rem;line-height:1.42;margin:0 0 6px}
+.quotes>.quote .q-meta{font-size:.8rem;gap:3px 8px;margin:0 0 8px}
+.quotes>.quote .q-meta .chip{font-size:.7rem;padding:1px 6px}
+.quotes>.quote .q-actions{margin-top:auto;gap:6px}
+.quotes>.quote .q-actions .btn{min-height:30px;padding:3px 9px;font-size:.74rem}
+html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
+.quotes.q-few>.q-x{display:none}
+.btn.q-more{margin:14px 0 4px}
+/* a quotation on its own (How Priestley first presents them, a Look closer pick) keeps a card's width, not the page's */
+.view :is(.panel,.lv,details)>figure.quote{max-width:720px}
+@media print{.quotes.q-few>.q-x{display:flex}.btn.q-more{display:none}}
+
+/* ---------- the glossary: three to a row; how you might use it waits for + Useful ---------- */
+.glossary{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
+
+/* ---------- a person, act by act: three columns side by side ---------- */
+.byact.by3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 24px}
+.byact.by3 .ba{border-top:2px solid var(--rule-2);padding-top:8px;min-width:0}
+.byact.by3 dt{margin:0 0 4px}
+
+/* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
+.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
+ border:1px solid color-mix(in oklab,var(--ink),transparent 72%);border-left:3px dashed color-mix(in oklab,var(--red),transparent 40%);border-radius:2px}
+.hp-start li>:not(.hp-n){grid-column:2}
+.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem}
+.hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
+.hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
+.hp-start .btn{justify-self:start;margin-top:6px}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
-  <div class="proscenium" aria-hidden="true"><i class="curtain curtain-l"></i><i class="curtain curtain-r"></i></div>
   <div class="bar">
     <div class="bar-in">
       <a class="crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" aria-label="Fisher More RC High School website (opens in a new tab)"></a>
@@ -2433,6 +2501,7 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
       <button type="button" class="bell" id="bell" data-act="bell" data-egg="bell" aria-label="Ring the doorbell" title="Ring the doorbell"></button>
       <button type="button" class="brand" data-go="home" data-egg="brand" aria-label="Reckoning: back to the title page">
         <span class="brand-t"><span class="wm">Reckoning</span><small>A guide to <i>An Inspector Calls</i></small></span></button>
+      <div class="proscenium" aria-hidden="true"><i class="curtain curtain-l"></i><i class="curtain curtain-r"></i></div>
       <button type="button" class="tog menu-btn" id="menu-btn" data-act="menu" aria-expanded="false" aria-controls="menu">Menu<span class="mb-now"></span></button>
       <nav class="tabs" id="tabs" aria-label="Views"></nav>
       <nav class="menu" id="menu" aria-label="All views" hidden></nav>
@@ -7596,11 +7665,11 @@ function drawTools(){
 }
 const TABS=[
  [["play","The play","Acts, stagecraft and the chain of events"],["people","People","Who they are, how they change and who is tied to whom"],["ideas","Ideas","The big ideas, and the readings that compete"],["context","Context","1912, 1945 and Priestley"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a person or an idea through the whole play"],["glossary","Glossary","Every term, with a line to show it"]],
- [["steps","Step by step","A calmer route: the play, the people, the ideas, the quotations, then one paragraph"],["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before"],["planner","Planner","A revision plan to a date"]],
+ [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
-const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam"};
+const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -7639,14 +7708,15 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"",planner:"",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
+const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
  quotes:()=>[["quotes","The bank"],["quotes.weigh","Weigh the evidence"],["quotes.clinic","Interpretation clinic"]],
  write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
  exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
 };
@@ -7886,7 +7956,11 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
    <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${o.extra||""}</div></figure>`}
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
-const qcards=(ids,o)=>{ids=arr(ids).filter(i=>QUOTE(i));return ids.length?`<div class="quotes">${ids.map(i=>qcard(i,o)).join("")}</div>`:""};
+/* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
+   o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
+const qcards=(ids,o)=>{o=o||{};ids=arr(ids).filter(i=>QUOTE(i));if(!ids.length)return "";const lim=o.limit==null?8:o.limit,cut=lim>0&&ids.length>lim+2;
+  return `<div class="quotes${cut?" q-few":""}">${ids.map((i,k)=>cut&&k>=lim?qcard(i,Object.assign({},o,{cls:((o.cls||"")+" q-x").trim()})):qcard(i,o)).join("")}</div>${cut?qMoreBtn(ids.length):""}`};
+const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">Show all ${n} lines</button>`;
 
 /* ---------- pages and panels ---------- */
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
@@ -8298,8 +8372,8 @@ VIEWS.person=a=>{
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc?`<p><span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span> <span class="note">${esc(ARC_NOTE[p.arc]||"")}</span></p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
-  ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact">${byAct.map(([k,t])=>`<dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd>`).join("")}</dl>`:"")}
-  ${panel("quotes","Lines to know",qcards(p.key))}
+  ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
+  ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id)))}
   ${panel("chain","Their part in Eva’s story",events.length?`${loomArt(p.id)}<ol class="chain happened">${events.map((c,k)=>chainItem(c,k,"happened")).join("")}</ol>`:"")}
   ${panel("readings","Readings",readingsHTML(p.readings)+(themes.length?`<p class="note">Ideas this person helps to carry: ${themes.map(k=>`<button type="button" class="link" data-go="idea.${k}">${esc(themeName(k))}</button>`).join(", ")}.</p>`:""),{d:2})}
   ${panel("foil","Set beside",foil?`<p>${esc(p.name)} is set against <b>${esc(foil.person.name)}</b>${foil.why?": "+rich(foil.why):""}</p>${foil.person.tag?`<p class="note">${rich(foil.person.name+": "+foil.person.tag)}</p>`:""}${goBtn("person."+foil.id,"See "+foil.person.name,"sm")}`:"",{d:2})}
@@ -8361,7 +8435,9 @@ VIEWS.context=()=>{
 /* ---------- quotations: filter by character, act, idea ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
   return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!s||(q.text+" "+whoName(q.who)+" "+(q.moment||"")).toLowerCase().includes(s)))}
-function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?`<div class="quotes">${l.map(q=>qcard(q.id)).join("")}</div>`:empty("Nothing matches those filters","Try clearing one.")}`}
+function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qcards(l.map(q=>q.id),{limit:V.qfAll?0:12}):empty("Nothing matches those filters","Try clearing one.")}`}
+/* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
+ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
 const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
 VIEWS.quotes=()=>{
@@ -8382,7 +8458,7 @@ ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};rerender()};
 
 /* ---------- glossary: TERMS {id: {term, g (group), def, eg (a quotation id), use (a sentence showing it in an answer)}} ---------- */
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
-const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
+const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with a line from the play to see it in. Name a method only to explain what it does here.")}
@@ -10165,10 +10241,17 @@ const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);ret
 VIEWS.help=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);
-  return `${head("A short guide","How to use","Tap a heading to open it, or filter the list.")}
+  return `${head("A short guide","How to use","Three things to start with. Everything else is below: tap a heading to open it, or filter the list.")}
+  ${helpStart()}
   <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
   <div id="hp-list">${all.map(helpHTML).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
+/* the three first moves, numbered, as Hereafter's How to use opens */
+const helpStart=()=>`<ol class="hp-start">${[
+  ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
+  ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="toggleDisp">Open Settings</button>`]
+ ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
 IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true})};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};

@@ -3,13 +3,7 @@
    the door still lit and still tappable). Your trail replaces the breadcrumbs; section views are a row of chips; the page
    head is one line of title with a small stamp; On this page is one ruled line. */
 
-/* ---------- the slim stage on inner pages ---------- */
-html[data-view]:not([data-view="home"]) .mast{--stage-h:56px}
-html[data-view]:not([data-view="home"]) .stage-svg{bottom:auto;top:50%;height:calc(min(100vw,1280px) * 170 / 1200);min-height:120px;transform:translate(-50%,-56%)}
-@media (max-width:640px){
- html[data-view]:not([data-view="home"]) .mast{--stage-h:38px}
- html[data-view]:not([data-view="home"]) .stage-svg{height:120px;transform:translate(-41%,-56%)}
-}
+/* (the slim stage on inner pages was replaced by the stage in the masthead: 99-ease.css) */
 
 /* ---------- Your trail: a typed line, as Hereafter's ---------- */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1040px;margin:0 auto;padding:12px var(--gutter) 0}
