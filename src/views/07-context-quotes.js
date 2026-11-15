@@ -51,17 +51,21 @@ const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
 ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
-ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};rerender()};
+ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};V.qfAll=false;rerender()};
 
 /* ---------- glossary: TERMS {id: {term, g (group), def, eg (a quotation id), use (a sentence showing it in an answer)}} ---------- */
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
-const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
+/* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
+const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
+const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${(()=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""})()}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with a line from the play to see it in. Name a method only to explain what it does here.")}
-  <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.length} terms</span></p>
-  ${gs.map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
+  <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
+  <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
+  ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
   ${nextStep([["Look closer at a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
+ACT.glGroup=b=>{V.glG=b.dataset.k||"";rerender()};
 IN.glFilter=t=>{const q=t.value.trim().toLowerCase();let n=0;$$("#main .gl-item").forEach(d=>{const on=!q||d.dataset.t.includes(q);d.hidden=!on;if(on)n++});
   $$("#main details.panel").forEach(p=>{const any=!!$$(".gl-item",p).some(x=>!x.hidden);p.hidden=!any;if(q&&any)p.open=true});
   const c=$("#gl-count");if(c)c.textContent=n+" term"+(n===1?"":"s")};

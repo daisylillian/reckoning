@@ -2491,6 +2491,64 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
 .hp-start .btn{justify-self:start;margin-top:6px}
 
+/* ================= Recall and reference set =================
+   Copy on quotation cards, Glossary group chips and "every line", the people map on People, Whose line is it? on the ticket,
+   the trophy shelf under the games hub, and From the prompt corner. Flat ink, no shine; nothing moves under Calmer motion. */
+
+/* Copy with reference: a quiet third button on the card */
+.q-actions .btn.copyq{background:transparent;border-style:dashed}
+.q-actions .btn.copyq:hover{border-style:solid}
+
+/* Glossary: one row of group chips, then the lines a term is named in */
+.gl-chips{margin:0 0 12px}
+.gl-more{margin:6px 0 0}
+.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+
+/* People: the map beside who is tied to whom */
+.pmap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.pmap .map-wrap{max-width:520px}
+.pmap .people-map{width:100%;height:auto;display:block}
+.pmap .map-node text{font-size:15px}
+.pmap .map-node circle{r:30px}
+.pmap-who{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--f-head);font-size:1.15rem}
+.pmap-who .pmap-mount{width:44px;flex:none}
+.pmap .rel-list{margin:0 0 8px;padding-left:1.1em;font-size:.92rem}
+@media (max-width:720px){.pmap{grid-template-columns:1fr}.pmap .map-node text{font-size:19px}}
+
+/* Whose line is it? on the line-of-the-day ticket */
+.lot-who{margin:8px 0 4px}
+.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.lot-opts{display:flex;flex-wrap:wrap;gap:6px}
+.lot-who.said .lot-said{animation:rk-ink-in .6s ease-out both}
+@keyframes rk-ink-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* The trophy shelf under the games hub: pressed stamps on a plain shelf edge */
+.tshelf{margin:22px 0 0}
+.ts-row{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0 0 10px;border-bottom:3px double var(--rule-2)}
+.ts-item{display:grid;justify-items:center;gap:2px;width:112px;padding:8px 6px;background:transparent;border:1px solid var(--rule-2);border-radius:4px;color:var(--ink);cursor:pointer;text-align:center}
+.ts-item:hover{border-color:var(--ink)}
+.ts-item:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ts-stamp{width:40px;height:40px;transform:rotate(-6deg)}
+.ts-row li:nth-child(even) .ts-stamp{transform:rotate(5deg)}
+.ts-stamp svg{width:100%;height:100%;display:block}
+.ts-item b{font-family:var(--f-head);font-size:.86rem;font-weight:500;line-height:1.15}
+.ts-item span:last-child{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
+
+/* From the prompt corner: a page of the prompter's book */
+.pc-book{border:1px solid var(--rule-2);border-left:3px solid var(--red);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
+.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
+.pc-who{font-weight:600}
+.pc-where{color:var(--muted)}
+.pc-hint{margin:0;font-family:var(--f-mono);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}
+.pc-w b{font-weight:600}
+.pc-line{margin:12px 0 0}
+.pc-try{width:100%;min-height:3.2em}
+
+html[data-calm] .lot-who.said .lot-said{animation:none}
+@media (prefers-reduced-motion:reduce){.lot-who.said .lot-said{animation:none}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -3432,7 +3490,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
 
@@ -7945,6 +8003,11 @@ ACT.undoKeep=()=>{const u=V.undoKeep;if(!u)return;V.undoKeep=null;if(!U.saved.so
 function syncKeep(id){$$(`[data-act="keep"][data-q="${id}"]`).forEach(b=>{const on=isKept(id);b.setAttribute("aria-pressed",String(on));const s=$("span",b);if(s)s.textContent=on?"Kept":"Keep";const ic=$(".ic",b);if(ic)ic.outerHTML=on?IC.pinned:IC.pin;const f=b.closest(".quote");f&&f.classList.toggle("kept",on)})}
 ACT.keep=b=>{toggleKeep(b.dataset.q);syncKeep(b.dataset.q)};
 const keepBtn=id=>`<button type="button" class="btn keep" data-act="keep" data-q="${id}" aria-pressed="${isKept(id)}">${isKept(id)?IC.pinned:IC.pin}<span>${isKept(id)?"Kept":"Keep"}</span></button>`;
+/* Copy with reference: the line, then who says it and where, ready to paste into notes */
+const qRef=q=>`${q.sd?q.text:"“"+q.text+"”"} (${q.sd?"stage direction":whoName(q.who)}, ${actLabel(q.act)}${q.moment?", "+q.moment:""})`;
+const copyBtn=id=>`<button type="button" class="btn copyq" data-act="copyQ" data-q="${id}" title="Copy the line with who says it and where"><span>Copy</span></button>`;
+ACT.copyQ=b=>{const q=QUOTE(b.dataset.q);if(q)copyText(qRef(q))};
+ACT.copyInto=b=>{const q=QUOTE(b.dataset.q);if(q&&q.ex&&q.ex.into)copyText(q.ex.into)};
 const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.lens}<span>Look closer</span></button>`:""};
 
 /* ---------- quotation cards ---------- */
@@ -7954,7 +8017,7 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
   return `<figure class="quote${q.sd?" sd":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
-   <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${o.extra||""}</div></figure>`}
+   <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
    o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
@@ -8071,7 +8134,7 @@ function exHTML(id){
    ${exBox("ex-context","Context","AO3",e.context?`<p>${rich(e.context,{plain:true})}</p>`:"",2)}
    ${exBox("ex-arg","It helps prove","AO1",e.arg?`<p class="xb-claim">${cover(rich(e.arg,{plain:true}))}</p>`:"",1)}
    ${exBox("ex-chain","Earlier and later","AO1",z==="whole"?"":chain,2)}
-   ${exBox("ex-into","Into writing","AO1",e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Try it first</span> Turn your notes into two or three sentences. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model to adapt, not the only answer</p><p>${rich(e.into,{plain:true})}</p></div>`:"",2)}
+   ${exBox("ex-into","Into writing","AO1",e.into?`<button type="button" class="xb-rev" data-act="showModel" data-lab="Tap to compare with a model" aria-expanded="false"><span class="mono">Try it first</span> Turn your notes into two or three sentences. Then tap to compare with a model.</button><div class="xb-into" hidden><p class="lab">A model to adapt, not the only answer</p><p>${rich(e.into,{plain:true})}</p><p class="row"><button type="button" class="btn sm" data-act="copyInto" data-q="${esc(q.id)}">Copy this sentence</button></p></div>`:"",2)}
    ${exBox("ex-stretch","Two readings, a word, a question","AO1",rv+w+st,3)}
   </div>
   <div class="dlg-foot"><span class="row">${keepBtn(id)}<button type="button" class="btn" data-go="${q.act!=null&&ACTN(q.act)?"act."+q.act:"play"}">See it in ${esc(actLabel(q.act))}</button></span><span class="row">
@@ -8285,7 +8348,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts"],act:["onstage","key"],person:["about","quotes"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-detect","g-make"],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["acts"],act:["onstage","key"],person:["about","quotes"],people:["map","cast"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-detect","g-make"],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
   if(ps.length<3)return;
@@ -8356,10 +8419,14 @@ VIEWS.people=()=>{
   const photoBar=eggHas("photo")?`<div class="row photo-bar"><button type="button" class="btn sm" data-act="takePhoto" aria-pressed="${!!V.photo}">${art("photo")}<span>${V.photo?"Put the photograph away":"Take the Inspector’s photograph"}</span></button>${V.photo?`<span class="note">Show it to each of the family: ${photoGot()} of ${SUSPECTS.filter(id=>PERSON(id)).length}.</span>`:""}</div>`:"";
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
   return `${head("An Inspector Calls","People","Eight people, one evening. Some are changed by it and some are not. Ask which, and why.")}
+  ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The cast",PPL.length?`${photoBar}<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No people written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the person.",`data-go="games.who"`],["See the chain of events","Who did what to Eva, and when.",`data-go="chain"`]])}`};
+/* the people map at the top of People: tap a figure to see only their ties, then open their page */
+const peopleMapHTML=()=>{const sel=V.mapSel||"",rels=sel?REL.filter(r=>r.a===sel||r.b===sel):[];
+  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status">${sel?`<p class="pmap-who">${personArt(sel,"pmap-mount")}<b>${esc(whoName(sel))}</b></p><ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}">${esc(whoName(r.a===sel?r.b:r.a))}: ${esc(r.label)}</li>`).join("")}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button></p>`:`<p class="note">Tap a name to see only that person’s ties. The full map, with a key, is with the arcs.</p><p class="row">${goBtn("arcs","Arcs and the map","sm")}</p>`}</div></div>`};
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("People","Not found")}${empty("That person is not in the guide yet","Try the list of people.")}${goBtn("people","People")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
@@ -8454,17 +8521,21 @@ const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
 ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
-ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};rerender()};
+ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,q:""};V.qfAll=false;rerender()};
 
 /* ---------- glossary: TERMS {id: {term, g (group), def, eg (a quotation id), use (a sentence showing it in an answer)}} ---------- */
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
-const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
+/* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
+const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
+const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${(()=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""})()}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with a line from the play to see it in. Name a method only to explain what it does here.")}
-  <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.length} terms</span></p>
-  ${gs.map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
+  <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
+  <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
+  ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
   ${nextStep([["Look closer at a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
+ACT.glGroup=b=>{V.glG=b.dataset.k||"";rerender()};
 IN.glFilter=t=>{const q=t.value.trim().toLowerCase();let n=0;$$("#main .gl-item").forEach(d=>{const on=!q||d.dataset.t.includes(q);d.hidden=!on;if(on)n++});
   $$("#main details.panel").forEach(p=>{const any=!!$$(".gl-item",p).some(x=>!x.hidden);p.hidden=!any;if(q&&any)p.open=true});
   const c=$("#gl-count");if(c)c.textContent=n+" term"+(n===1?"":"s")};
@@ -9852,7 +9923,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","pink","ransom"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its three groups, as small ticket stubs with the best score. */
@@ -9863,7 +9934,14 @@ const GAME_GROUPS=[
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
-  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>`}}
+  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>${trophyShelf()}`}}
+/* The trophy shelf, under the hub: each game you have a score or a saved piece for is pressed here as a stamp, with the seals beside it */
+function trophyShelf(){
+  const got=gameCards.filter(c=>{try{return c[0]!=="review"&&c[3]()&&c[4]()}catch(e){return false}});
+  const sl=typeof sealsEarned==="function"?sealsEarned():[],tot=typeof SEALS!=="undefined"?SEALS.length:0;
+  return `<section class="tshelf" aria-labelledby="ts-h"><h3 class="ghub-h" id="ts-h">Your shelf</h3>
+   ${got.length?`<ul class="ts-row">${got.map(c=>`<li><button type="button" class="ts-item" data-go="games.${c[0]}"><span class="ts-stamp" aria-hidden="true">${artOf("game",c[0])||""}</span><b>${esc(c[1])}</b><span>${esc(c[4]())}</span></button></li>`).join("")}</ul>`:`<p class="note">Play a game and your best score is pressed here.</p>`}
+   ${tot?`<p class="ts-seals"><span>${sl.length} of ${tot} seals${sl.length?": "+sl.slice(-3).map(id=>esc((SEALS.find(x=>x[0]===id)||[])[1]||"")).join(", "):""}.</span> ${goBtn("book","See them all in My notebook","sm")}</p>`:""}</section>`}
 SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];
   const c=ROUTE.v==="games"&&ROUTE.a&&ROUTE.a!=="review"&&gameCards.find(x=>x[0]===ROUTE.a);return c?base.concat([["games."+c[0],c[1]]]):base};
 
@@ -9983,6 +10061,44 @@ IN.fpName=t=>{nbSet("fp.name",t.value);saveSoon();const n=$(".wr-name");if(n)n.t
 VIEWS.shelf=()=>`${head("Your notebook","Resources","Videos, podcasts and links your teacher recommends. Each opens in a new tab.")}
   ${RES_L.length?`<ul class="shelf">${RES_L.map(r=>`<li class="shelf-item" data-kind="${esc(r.kind||"link")}"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>${r.note?`<p class="note">${esc(r.note)}</p>`:""}<span class="chip">${esc(r.kind==="video"?"Video":r.kind==="audio"?"Listen":"Link")}</span></li>`).join("")}</ul>`
    :`<section class="panel flat">${empty("The shelf is empty for now","Your teacher will add videos and links here.")}</section>`}`;
+/* ================= FROM THE PROMPT CORNER =================
+   games.prompt: the prompter's book shows who speaks, when, and the first letter of each word. Say or type the line, then see it.
+   Lines come from the bank only (spoken lines of sixteen words or fewer). A line you miss is marked wrong in the review queue
+   (its Who said it? item), so it comes back in Review today. The best score lives under U.notes.play.prompt, which saved work covers. */
+const PC_N=6;
+const pcPool=()=>QB.filter(q=>!q.sd&&frAllowed(q.act)&&q.text.split(/\s+/).length>=4&&q.text.split(/\s+/).length<=16).map(q=>q.id);
+/* each word to its first letter, keeping its punctuation: “Ask for the earth” becomes A f t e */
+const pcHint=t=>t.split(/\s+/).map(w=>{const m=w.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])[\p{L}\p{N}’'-]*(.*)$/u);return m?`<span class="pc-w">${esc(m[1])}<b>${esc(m[2])}</b>${esc(m[3])}</span>`:`<span class="pc-w">${esc(w)}</span>`}).join(" ");
+const pcWords=t=>String(t||"").toLowerCase().replace(/[‘’]/g,"'").replace(/[^\p{L}\p{N}' ]+/gu," ").split(/\s+/).filter(Boolean);
+/* how many of the line's words the pupil's try has, in order (a longest common run, so a small slip does not lose the rest) */
+function pcMatch(line,tryT){const a=pcWords(line),b=pcWords(tryT);if(!b.length)return null;
+  const L=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)L[i][j]=a[i-1]===b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
+  return {got:L[a.length][b.length],of:a.length}}
+VIEW_GAMES.prompt=()=>{
+  const pool=pcPool();if(pool.length<4)return `${gameHead("From the prompt corner","")}${empty("Not enough lines yet")}`;
+  const st=gstate("prompt",()=>({list:shuffle(pool).slice(0,Math.min(PC_N,pool.length)),i:0,score:0,shown:false,tryT:"",res:null}));
+  if(st.i>=st.list.length){const P=nb("play.prompt")||{};
+    return `${gameHead("From the prompt corner","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Word perfect. You could prompt the whole cast.":"The lines you missed come back in Review today."}</p>${P.best?`<p class="note">Your best: ${P.best}.</p>`:""}
+    <div class="row"><button type="button" class="btn pri" data-act="pcAgain">Six more lines</button>${goBtn("games","All games")}</div></section>${nowUse("who")}`}
+  const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
+  return `${gameHead("From the prompt corner",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}
+  <section class="panel flat pc-game"><div class="pc-book">
+   <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
+   <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
+   ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>
+   ${st.shown?`<div class="gfb" role="status">${m?`<p>Your try had <b>${m.got} of ${m.of}</b> words in the right order.</p>`:""}<p>Did you have it, word for word?</p>
+     <div class="row"><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button><button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button>${lensBtn(id)}</div></div>`
+   :`<p class="note">Say the line aloud, or type it. Then check.</p><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="pcTry" placeholder="Type the line, if you like">${esc(st.tryT)}</textarea>
+     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}
+  </section>`};
+IN.pcTry=t=>{const st=GS.prompt;if(st)st.tryT=t.value};
+ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;const q=QUOTE(st.list[st.i]);st.res=pcMatch(q.text,st.tryT);st.shown=true;rerender()};
+ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i],ok=b.dataset.k==="1";if(ok)st.score++;
+  if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");st.i++;st.shown=false;st.tryT="";st.res=null;
+  if(st.i>=st.list.length){const P=nb("play.prompt")||{};if(st.score>(+P.best||0))nbSet("play.prompt",{best:st.score});bump("prompt");save()}rerender()};
+ACT.pcAgain=()=>{delete GS.prompt;rerender()};
+gameCards.push(["prompt","From the prompt corner","The prompter’s book gives you the first letter of each word. Can you say the line?",()=>pcPool().length>3,()=>{const b=best("prompt","best");return b?`Best: ${b}`:""}]);
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
    soon: SOON {intro, plans[{id,title,tag,steps[]}], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
    Every part is optional; the page makes its own Do Now and recall from the quotation bank and the people if they are missing.
@@ -10166,14 +10282,14 @@ CH.clsP=t=>{V.clsP=t.value;rerender()};
 const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 /* the three doors: Learn the play, Practise, The exam */
-const DOORS3=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0});
+const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
  return [
  ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
  ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
-const CATALOGUE=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0}),ng=typeof gameCards!=="undefined"?gameCards.length:0;
+const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the play","Act by act: what happens onstage, the staging and the lines to know"],["people","people","Meet the people","Eight people, one evening, and who changes"],
  ["ideas","ideas","The five ideas","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
  ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or idea, all the way through"],
@@ -10190,11 +10306,11 @@ VIEWS.home=()=>{
   const res=resumeTarget();const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
-  const due=typeof dueToday==="function"?dueToday():{due:0,fresh:0};
+  const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["birling","gerald","sheila","sybil","edna","eric","inspector","eva"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
   const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the play","play","Three acts, and the chain of events behind them",!res],
-   due.due||due.fresh?["Review today","games.review",(due.due?due.due+" due, ":"")+due.fresh+" to meet"]:null,
+   due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
   const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
@@ -10229,10 +10345,16 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
+  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
+/* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */
+const lotWhoHTML=lot=>{const a=(V.lotAns||{})[lot.id];
+  if(a==null)return `<p class="lot-ask" id="lot-ask">Whose line is it?</p><div class="lot-opts" role="group" aria-labelledby="lot-ask">${whoOptions(lot.id).filter(([w])=>w!=="sd").map(([w,l])=>`<button type="button" class="qchipf" data-act="lotWho" data-q="${esc(lot.id)}" data-k="${esc(w)}">${esc(whoFirst(w))}</button>`).join("")}</div>`;
+  return `<p class="tp-src lot-said"><b>${a===lot.who?"Yes.":"Not this time."}</b> ${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}${lot.moment?" · "+esc(lot.moment):""}</p>`};
+ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.k===q.who;(V.lotAns||(V.lotAns={}))[id]=b.dataset.k;
+  if(typeof ITEMS!=="undefined"&&ITEMS["who."+id])mark("who."+id,ok);const w=$("#lot-who");if(w){w.innerHTML=lotWhoHTML(q);w.classList.add("said")}};
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */

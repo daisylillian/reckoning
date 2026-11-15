@@ -115,6 +115,11 @@ ACT.undoKeep=()=>{const u=V.undoKeep;if(!u)return;V.undoKeep=null;if(!U.saved.so
 function syncKeep(id){$$(`[data-act="keep"][data-q="${id}"]`).forEach(b=>{const on=isKept(id);b.setAttribute("aria-pressed",String(on));const s=$("span",b);if(s)s.textContent=on?"Kept":"Keep";const ic=$(".ic",b);if(ic)ic.outerHTML=on?IC.pinned:IC.pin;const f=b.closest(".quote");f&&f.classList.toggle("kept",on)})}
 ACT.keep=b=>{toggleKeep(b.dataset.q);syncKeep(b.dataset.q)};
 const keepBtn=id=>`<button type="button" class="btn keep" data-act="keep" data-q="${id}" aria-pressed="${isKept(id)}">${isKept(id)?IC.pinned:IC.pin}<span>${isKept(id)?"Kept":"Keep"}</span></button>`;
+/* Copy with reference: the line, then who says it and where, ready to paste into notes */
+const qRef=q=>`${q.sd?q.text:"“"+q.text+"”"} (${q.sd?"stage direction":whoName(q.who)}, ${actLabel(q.act)}${q.moment?", "+q.moment:""})`;
+const copyBtn=id=>`<button type="button" class="btn copyq" data-act="copyQ" data-q="${id}" title="Copy the line with who says it and where"><span>Copy</span></button>`;
+ACT.copyQ=b=>{const q=QUOTE(b.dataset.q);if(q)copyText(qRef(q))};
+ACT.copyInto=b=>{const q=QUOTE(b.dataset.q);if(q&&q.ex&&q.ex.into)copyText(q.ex.into)};
 const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class="btn lens" data-act="explode" data-q="${id}">${IC.lens}<span>Look closer</span></button>`:""};
 
 /* ---------- quotation cards ---------- */
@@ -124,7 +129,7 @@ function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
   return `<figure class="quote${q.sd?" sd":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
-   <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${o.extra||""}</div></figure>`}
+   <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).
    o.limit: how many to show first (default 8, two rows of four; 0 shows them all). Lists only two or three longer than the limit show whole. */
