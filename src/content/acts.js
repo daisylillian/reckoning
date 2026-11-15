@@ -41,7 +41,7 @@ key:["q34","q35","q36","q37","q38","q39","q40","q41","q42","q43","q44"],
 irony:[
 "Dramatic irony through delay: the audience, and Sheila, see where Sybil’s principle leads before she does.",
 "Sybil says “As if a girl of that sort would ever refuse money!” while the audience is about to learn that Eva refused Eric’s stolen money.",
-"Sybil claims she did nothing “I’m ashamed of, or that won’t bear investigation”, in front of an Inspector who is investigating her.",
+"Sybil claims she did nothing “I’m ashamed of or that won’t bear investigation”, in front of an Inspector who is investigating her.",
 "Gerald’s account of himself as rescuer is undercut by Sheila’s sarcasm: the narrator is also the accused."],
 stretch:"Gerald’s harm was cushioned by kindness; Sybil’s was bureaucratic. Is Act 2 best described as a chain, a trap or a trial? Argue for the image that fits Sybil’s scene, and say what the other two miss."},
 

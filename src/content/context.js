@@ -44,7 +44,7 @@ why:"Distinguish setting (1912), composition (1944 to 1945) and first performanc
 src:"notes"},
 {id:"c-wars",era:"1945",title:"Thirty-three years and two world wars",
 fact:"Between the play’s setting and its first audiences came the First World War (1914 to 1918) and the Second (1939 to 1945).",
-why:"Birling’s “Fiddlesticks!” about war and his talk of a peaceful 1940 are exposed twice over. The audience sees the irony and feels the cost.",
+why:"Birling’s “fiddlesticks!” about war and his talk of a peaceful 1940 are exposed twice over. The audience sees the irony and feels the cost.",
 src:"notes"},
 {id:"c-beveridge",era:"1945",title:"Beveridge and the welfare state",
 fact:"The Beveridge Report appeared in 1942, and a coalition White Paper on health followed in 1944. Labour won the 1945 general election by a landslide. The NHS began on 5 July 1948, after the play’s first London staging.",
