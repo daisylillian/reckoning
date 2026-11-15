@@ -2,14 +2,14 @@
 const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 /* the three doors: Learn the play, Practise, The exam */
-const DOORS3=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0});
+const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
  return [
  ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
  ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
-const CATALOGUE=()=>{const due=(typeof dueToday==="function"?dueToday():{due:0,fresh:0}),ng=typeof gameCards!=="undefined"?gameCards.length:0;
+const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the play","Act by act: what happens onstage, the staging and the lines to know"],["people","people","Meet the people","Eight people, one evening, and who changes"],
  ["ideas","ideas","The five ideas","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
  ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or idea, all the way through"],
@@ -26,11 +26,11 @@ VIEWS.home=()=>{
   const res=resumeTarget();const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
-  const due=typeof dueToday==="function"?dueToday():{due:0,fresh:0};
+  const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["birling","gerald","sheila","sybil","edna","eric","inspector","eva"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
   const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the play","play","Three acts, and the chain of events behind them",!res],
-   due.due||due.fresh?["Review today","games.review",(due.due?due.due+" due, ":"")+due.fresh+" to meet"]:null,
+   due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
   const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
@@ -65,10 +65,16 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><p class="tp-src">${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}</p><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
+  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
+/* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */
+const lotWhoHTML=lot=>{const a=(V.lotAns||{})[lot.id];
+  if(a==null)return `<p class="lot-ask" id="lot-ask">Whose line is it?</p><div class="lot-opts" role="group" aria-labelledby="lot-ask">${whoOptions(lot.id).filter(([w])=>w!=="sd").map(([w,l])=>`<button type="button" class="qchipf" data-act="lotWho" data-q="${esc(lot.id)}" data-k="${esc(w)}">${esc(whoFirst(w))}</button>`).join("")}</div>`;
+  return `<p class="tp-src lot-said"><b>${a===lot.who?"Yes.":"Not this time."}</b> ${esc(whoName(lot.who))} · ${esc(actLabel(lot.act))}${lot.moment?" · "+esc(lot.moment):""}</p>`};
+ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.k===q.who;(V.lotAns||(V.lotAns={}))[id]=b.dataset.k;
+  if(typeof ITEMS!=="undefined"&&ITEMS["who."+id])mark("who."+id,ok);const w=$("#lot-who");if(w){w.innerHTML=lotWhoHTML(q);w.classList.add("said")}};
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */

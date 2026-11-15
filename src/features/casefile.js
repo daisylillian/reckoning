@@ -83,7 +83,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","pink","ransom"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its three groups, as small ticket stubs with the best score. */
@@ -94,7 +94,14 @@ const GAME_GROUPS=[
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
-  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>`}}
+  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>${trophyShelf()}`}}
+/* The trophy shelf, under the hub: each game you have a score or a saved piece for is pressed here as a stamp, with the seals beside it */
+function trophyShelf(){
+  const got=gameCards.filter(c=>{try{return c[0]!=="review"&&c[3]()&&c[4]()}catch(e){return false}});
+  const sl=typeof sealsEarned==="function"?sealsEarned():[],tot=typeof SEALS!=="undefined"?SEALS.length:0;
+  return `<section class="tshelf" aria-labelledby="ts-h"><h3 class="ghub-h" id="ts-h">Your shelf</h3>
+   ${got.length?`<ul class="ts-row">${got.map(c=>`<li><button type="button" class="ts-item" data-go="games.${c[0]}"><span class="ts-stamp" aria-hidden="true">${artOf("game",c[0])||""}</span><b>${esc(c[1])}</b><span>${esc(c[4]())}</span></button></li>`).join("")}</ul>`:`<p class="note">Play a game and your best score is pressed here.</p>`}
+   ${tot?`<p class="ts-seals"><span>${sl.length} of ${tot} seals${sl.length?": "+sl.slice(-3).map(id=>esc((SEALS.find(x=>x[0]===id)||[])[1]||"")).join(", "):""}.</span> ${goBtn("book","See them all in My notebook","sm")}</p>`:""}</section>`}
 SUB.games=()=>{const base=[["games","All games"],["games.review","Review today"]];
   const c=ROUTE.v==="games"&&ROUTE.a&&ROUTE.a!=="review"&&gameCards.find(x=>x[0]===ROUTE.a);return c?base.concat([["games."+c[0],c[1]]]):base};
 

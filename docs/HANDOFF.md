@@ -191,3 +191,13 @@ From a side-by-side walk through Hereafter: every page now opens on its content.
 - **Step by step mode**: CSS on `html[data-view="steps"]`; `render()` relabels `#t-steps` (Full site goes back to `V.fullKey`).
 - **Person pages**: the collage plate is gone from Who they are; the cameo sits beside the facts on phones.
 - **Look closer**: Show, Recall, How much help and Zoom sit in `details.ex-set` (closed at first, open state kept for the visit in `V.exSet`), so the quotation comes first. The journeys open it before clicking the levels.
+
+## Recall and reference set (15 Nov 2026)
+- `src/features/recall.js` (after `casefile.js` in the manifest): `games.prompt`, From the prompt corner. Spoken bank lines of 4 to 16 words; first letters by `pcHint`, an in-order word match by `pcMatch`; self-marked, and the line's `who.<id>` review item is marked. Best under `U.notes.play.prompt`. In the Remember it group; its stamp is `book` (`GM.prompt` in `45-stamps.js`).
+- Quotation cards: `copyBtn` / `ACT.copyQ` copy `qRef(q)` (line, speaker, act, moment). Look closer's Into writing model has `ACT.copyInto` (copies `ex.into`). Both in `02-data.js`.
+- Glossary: `V.glG` group chips (`ACT.glGroup`); `glLines(term)` lists bank lines whose `ex.method` names the term (`.gl-more`, at Useful).
+- People: `peopleMapHTML()` (first panel, `pn-map`) reuses `relationMap` and `V.mapSel`.
+- Title page: Whose line is it? (`lotWhoHTML`, `ACT.lotWho`, `V.lotAns`) on the line of the day; marks `who.<id>`.
+- Games hub: `trophyShelf()` in `casefile.js` (games with a stat, and seals).
+- Fixed: `dueToday()` returns a number, so the title page's Review today row and the “(n due)” notes now show. `ACT.qfClear` resets `V.qfAll`.
+- Look: `src/styles/99-recall.css`.

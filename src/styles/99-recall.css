@@ -1,0 +1,57 @@
+/* ================= Recall and reference set =================
+   Copy on quotation cards, Glossary group chips and "every line", the people map on People, Whose line is it? on the ticket,
+   the trophy shelf under the games hub, and From the prompt corner. Flat ink, no shine; nothing moves under Calmer motion. */
+
+/* Copy with reference: a quiet third button on the card */
+.q-actions .btn.copyq{background:transparent;border-style:dashed}
+.q-actions .btn.copyq:hover{border-style:solid}
+
+/* Glossary: one row of group chips, then the lines a term is named in */
+.gl-chips{margin:0 0 12px}
+.gl-more{margin:6px 0 0}
+.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+
+/* People: the map beside who is tied to whom */
+.pmap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.pmap .map-wrap{max-width:520px}
+.pmap .people-map{width:100%;height:auto;display:block}
+.pmap .map-node text{font-size:15px}
+.pmap .map-node circle{r:30px}
+.pmap-who{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--f-head);font-size:1.15rem}
+.pmap-who .pmap-mount{width:44px;flex:none}
+.pmap .rel-list{margin:0 0 8px;padding-left:1.1em;font-size:.92rem}
+@media (max-width:720px){.pmap{grid-template-columns:1fr}.pmap .map-node text{font-size:19px}}
+
+/* Whose line is it? on the line-of-the-day ticket */
+.lot-who{margin:8px 0 4px}
+.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.lot-opts{display:flex;flex-wrap:wrap;gap:6px}
+.lot-who.said .lot-said{animation:rk-ink-in .6s ease-out both}
+@keyframes rk-ink-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* The trophy shelf under the games hub: pressed stamps on a plain shelf edge */
+.tshelf{margin:22px 0 0}
+.ts-row{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0 0 10px;border-bottom:3px double var(--rule-2)}
+.ts-item{display:grid;justify-items:center;gap:2px;width:112px;padding:8px 6px;background:transparent;border:1px solid var(--rule-2);border-radius:4px;color:var(--ink);cursor:pointer;text-align:center}
+.ts-item:hover{border-color:var(--ink)}
+.ts-item:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ts-stamp{width:40px;height:40px;transform:rotate(-6deg)}
+.ts-row li:nth-child(even) .ts-stamp{transform:rotate(5deg)}
+.ts-stamp svg{width:100%;height:100%;display:block}
+.ts-item b{font-family:var(--f-head);font-size:.86rem;font-weight:500;line-height:1.15}
+.ts-item span:last-child{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
+
+/* From the prompt corner: a page of the prompter's book */
+.pc-book{border:1px solid var(--rule-2);border-left:3px solid var(--red);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
+.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
+.pc-who{font-weight:600}
+.pc-where{color:var(--muted)}
+.pc-hint{margin:0;font-family:var(--f-mono);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}
+.pc-w b{font-weight:600}
+.pc-line{margin:12px 0 0}
+.pc-try{width:100%;min-height:3.2em}
+
+html[data-calm] .lot-who.said .lot-said{animation:none}
+@media (prefers-reduced-motion:reduce){.lot-who.said .lot-said{animation:none}}
