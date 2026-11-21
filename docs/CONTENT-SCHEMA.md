@@ -178,11 +178,11 @@ Older forms still work (used by the test fixture): `type:word`, `tap:<target>`, 
 ## Newer content files (engine overhaul)
 Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with a guarded alias in `src/core/02-data.js`; a missing file means the feature hides itself. `npm run check` tests their shape, and every quotation inside them must be a bank substring (use ‘ ’ for non-bank phrases).
 - `support.js`: `QUIPS` (toast lines by moment: seal, keep, read, strike …), `NOWUSE` (a task offered after each game), `CNOTES` (content notes, shown only when the pupil turns them on).
-- `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
+- `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
 - `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
 - `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices and what each may do), `WHOAMI` (questions, characters, `ins` the joke result).
-- `classroom.js`: `HINGES` (one right answer and misconceptions), `CLS_DEBATES`.
+- `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
 ## `sbs.js`: Step by step (`SBS_*`)

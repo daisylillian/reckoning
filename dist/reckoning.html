@@ -4036,7 +4036,7 @@ const HINGES=[
  why:"The audience knows more than Birling does, so his certainty works against him. The wrong answers all treat him as a reliable source."},
 {id:"h2",who:"sheila",act:"3",q:"Which sentence best describes how Sheila changes?",
  opts:["She does not change at all.","She becomes more like her mother.","She learns to question her parents, and keeps it up when they want to forget.","She leaves the house."],right:2,
- why:"Her «It frightens me the way you talk.» shows she sees what the others will not. Option B swaps her for Sybil, and option A ignores the play’s shape."},
+ why:"Her «It frightens me the way you talk.» shows she sees what the others will not. The answer that makes her like her mother swaps her for Sybil, and the one that says she does not change ignores the play’s shape."},
 {id:"h3",who:"inspector",act:"3",q:"The Inspector says «We are members of one body.» What is the speech mostly for?",
  opts:["To threaten the family.","To speak to the audience about shared responsibility.","To prove he is a policeman.","To end the evening politely."],right:1,
  why:"He widens it from one family to everyone. It is the play’s argument, spoken aloud."},
@@ -9581,13 +9581,13 @@ ACT.rvPick=b=>{nbSet("rv."+b.dataset.r+"."+b.dataset.q,b.dataset.k);save();reren
   const pn=panel("rivals","Rival readings",`<p class="note">Questions where two readings both have evidence. Sort the lines for each, then compare.</p>${rivalsHTML()}`,{d:2});
   return i<0?h+pn:h.slice(0,i)+pn+h.slice(i)}}
 
-/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------- */
+/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------(lines shown in a shuffled order per claim, so the odd one out is not always in the same place) ---------- */
 const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)));
 function weighView(){
   const pool=weighPool();if(!pool.length)return `${head("Quotations","Weigh the evidence","")}${empty("No claims yet")}`;
   const st=gstate("weigh",()=>({i:0,ans:null,score:0}));st.i=Math.min(st.i,pool.length);
   if(st.i>=pool.length)return `${head("Quotations","Weigh the evidence","")}<section class="panel flat gend"><p class="big">${st.score} of ${pool.length}</p><p>Tentative words and a fairer claim do more work than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`;
-  const w=pool[st.i],shown=w.lines.map((id,i)=>({id,i}));
+  const w=pool[st.i];if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};const shown=st.ord.o.map(i=>({id:w.lines[i],i}));
   return `${head("Quotations","Weigh the evidence","Here is a claim that says too much. Three lines might support it, but one of them argues against it. Find the one, then say the claim more fairly.")}
   <section class="panel flat weigh"><p class="count">Claim ${st.i+1} of ${pool.length}. Score ${st.score}.</p><p class="weigh-claim">${rich(w.claim)}</p>
    <p class="note">Which line argues against it?</p>
@@ -10235,8 +10235,8 @@ function boardBody(k){
   if(k==="chain")return `<p class="note">Ask: what comes next, and why does Priestley hold it back?</p>${chainWrap()}`;
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
     return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${PQL.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+" "+(x.n?"Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label><blockquote class="pq-focus board-big"><p class="pq-q">${rich(p.q)}</p></blockquote><ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`}
-  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];
-    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${h.opts.map((o,i)=>`<li class="hinge-opt">${esc(o)}</li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look at the room before you say anything.</p><p>${hold(`<b>${"ABCD"[h.right]}.</b> ${rich(h.why)}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
+  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
+    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt">${esc(h.opts[i])}</li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look at the room before you say anything.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
   if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];
     return `<p class="board-big">${rich(d.s)}</p><div class="debate-line" aria-hidden="true"><span>Strongly agree</span><span>Agree</span><span>Not sure</span><span>Disagree</span><span>Strongly disagree</span></div><p class="note">Stand on the line. Then give one reason, with a line from the play.</p><div class="xb-rv"><div><p class="mono">Lines that support it</p>${arr(d.for).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div><div><p class="mono">Lines that push back</p>${arr(d.against).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div></div><p class="note">${rich(d.push||"")}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="debate">Another statement</button></p>`}
   if(k==="exit"){const q=QUOTE(V.clsX)&&inFocus(QUOTE(V.clsX))?QUOTE(V.clsX):shuffle(focusQ(true))[0];if(!q)return empty("No lines yet");V.clsX=q.id;

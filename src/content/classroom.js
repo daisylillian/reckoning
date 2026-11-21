@@ -6,7 +6,7 @@ const HINGES=[
  why:"The audience knows more than Birling does, so his certainty works against him. The wrong answers all treat him as a reliable source."},
 {id:"h2",who:"sheila",act:"3",q:"Which sentence best describes how Sheila changes?",
  opts:["She does not change at all.","She becomes more like her mother.","She learns to question her parents, and keeps it up when they want to forget.","She leaves the house."],right:2,
- why:"Her «It frightens me the way you talk.» shows she sees what the others will not. Option B swaps her for Sybil, and option A ignores the play’s shape."},
+ why:"Her «It frightens me the way you talk.» shows she sees what the others will not. The answer that makes her like her mother swaps her for Sybil, and the one that says she does not change ignores the play’s shape."},
 {id:"h3",who:"inspector",act:"3",q:"The Inspector says «We are members of one body.» What is the speech mostly for?",
  opts:["To threaten the family.","To speak to the audience about shared responsibility.","To prove he is a policeman.","To end the evening politely."],right:1,
  why:"He widens it from one family to everyone. It is the play’s argument, spoken aloud."},
