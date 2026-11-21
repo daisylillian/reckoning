@@ -44,7 +44,7 @@ QUOTES.forEach(q => {
   if (!q.text || typeof q.text !== "string") bad(`${at}: no text`);
   if (!WHOS.includes(q.who)) bad(`${at}: who “${q.who}” is not one of ${WHOS.join(", ")}`);
   if (![1, 2, 3].includes(q.act)) bad(`${at}: act must be 1, 2 or 3`);
-  if (!["notes", "check"].includes(q.src)) bad(`${at}: src must be "notes" or "check"`);
+  if (!["notes", "text", "check"].includes(q.src)) bad(`${at}: src must be "notes", "text" or "check"`);
   if (q.who === "sd" && q.sd !== true) bad(`${at}: stage directions need sd:true`);
   (q.themes || []).forEach(t => { if (IDEA_IDS.size && !IDEA_IDS.has(t)) bad(`${at}: unknown theme ${t}`); });
   if (!q.ex) { if (!q.sd) console.log(`  note: ${q.id} has no ex (no Look closer for it)`); return; }

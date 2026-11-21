@@ -36,7 +36,7 @@ const ARCS=[
 const RELATIONS=[
 {a:"birling",b:"sybil",kind:"family",label:"Husband and wife",note:"She is «her husband’s social superior». The marriage is part of how the family sees its own status."},
 {a:"birling",b:"sheila",kind:"family",label:"Father and daughter",note:"He is proud of her engagement, because it joins his firm to the Crofts."},
-{a:"birling",b:"eric",kind:"family",label:"Father and son",note:"Eric says «You’re not the kind of father a chap could go to when he’s in trouble»."},
+{a:"birling",b:"eric",kind:"family",label:"Father and son",note:"Eric says «you’re not the kind of father a chap could go to when he’s in trouble»."},
 {a:"sybil",b:"sheila",kind:"family",label:"Mother and daughter",note:"They are foils: the mother holds to her certainty, the daughter learns to question."},
 {a:"sybil",b:"eric",kind:"family",label:"Mother and son",note:"Sybil condemns the father of the child before she knows it is her own son."},
 {a:"sheila",b:"eric",kind:"family",label:"Sister and brother",note:"They stand together against their parents in Act 3."},

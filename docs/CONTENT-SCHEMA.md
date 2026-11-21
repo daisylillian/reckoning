@@ -16,7 +16,7 @@ const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; k
   act:3,                // 1 | 2 | 3
   moment:"The Inspector’s final speech",   // short locator, shown on the card
   sd:false,             // true for stage directions (then who is "sd")
-  src:"notes",          // "notes": verbatim in Daisy’s AIC files · "check": a well-known line written from memory, to be checked against the class edition
+  src:"notes",          // "notes": verbatim in Daisy’s AIC files · "text": checked word for word against a full printed text of the play · "check": a well-known line written from memory, to be checked against the class edition
   themes:["R","C"],     // the idea ids: one of R, C, W, Y, H (named in the IDEAS file)
   ex:{                  // Look closer. Every field below is required when ex is present
     says:"Plain meaning.",                         // Must know. Covered in Recall

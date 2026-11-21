@@ -16,7 +16,7 @@ const HINGES=[
 {id:"h5",who:"gerald",act:"2",q:"Which description of Gerald best fits what the play shows?",
  opts:["A villain and nothing else.","A rescuer and nothing else.","Someone who does real kindness and real harm.","Someone who does not matter to the plot."],right:2,
  why:"He rescues Daisy, then ends the affair and leaves. The play asks us to hold both in mind."},
-{id:"h6",who:"eric",act:"3",q:"What does «You’re not the kind of father a chap could go to when he’s in trouble» show?",
+{id:"h6",who:"eric",act:"3",q:"What does «you’re not the kind of father a chap could go to when he’s in trouble» show?",
  opts:["That Eric hates drink.","That Eric could not go to his father, and that is a failure of the family as well as of Eric.","That Eric is lying.","That Eric is proud of his father."],right:1,
  why:"The line points at the household as well as at the speaker."},
 {id:"h7",who:"",act:"end",q:"What does the final telephone call do?",

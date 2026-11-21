@@ -102,7 +102,7 @@ summary:"Priestley uses Eric to expose what respectable men hide: drink, sexual 
 byAct:{
 1:"Awkward, drinking, a little out of place. He asks why workers should not ask for higher wages when the firm asks for the highest possible prices, which shows his early sympathy but is not evidence of innocence.",
 2:"He is absent for most of the act. His entrance at the very end, pale and distressed, is the cliffhanger: we see him under everyone’s gaze before he can explain.",
-3:"He confesses, with embarrassment and euphemism. He turns on his father (“You’re not the kind of father…”) and mother, and tells them that what matters is that a girl is dead and they all helped to kill her. He refuses the plan to deny everything."},
+3:"He confesses, with embarrassment and euphemism. He turns on his father (“you’re not the kind of father…”) and mother, and tells them that what matters is that a girl is dead and they all helped to kill her. He refuses the plan to deny everything."},
 key:["q07","q23","q45","q46","q47","q48","q49"],
 readings:[
 {label:"One reading: genuine remorse",text:"He holds to the moral lesson when it is no longer enforced, and his anger at his parents is partly anger at what they made possible."},
