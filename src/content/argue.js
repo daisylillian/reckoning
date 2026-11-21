@@ -42,7 +42,7 @@ why:"‘Obviously’ is gone. The repair offers the rival readings and treats th
 fix:"Mrs Birling’s «Girls of that class –» shows a person reduced to a category; the play may be suggesting that this habit, more than wealth itself, is what blinds her.",
 why:"One character cannot prove something about everyone. The repair stays with the line and says what it does."},
 {id:"c05",bad:"Eric is weak because he drinks.",
-fix:"Eric’s drinking may show a young man with no one to talk to: «You’re not the kind of father a chap could go to when he’s in trouble» points at the family as much as at him.",
+fix:"Eric’s drinking may show a young man with no one to talk to: «you’re not the kind of father a chap could go to when he’s in trouble» points at the family as much as at him.",
 why:"The repair turns a judgement into a reading and brings in the line that explains it."},
 {id:"c06",bad:"Gerald is the only one who really loved Eva.",
 fix:"Gerald says Eva was «intensely grateful», which may suggest kindness, but gratitude can also describe a relationship where one person holds all the power.",

@@ -1212,7 +1212,7 @@ m:"Literally Eric says that when he was drunk he became aggressive. The phrase �
 i:"The slang paints a schoolboy picture, which sits against the picture of Eva alone in her room.",
 f:"Eric sounds ashamed and evasive, and the audience is positioned to hear the gap between the casual register and the seriousness of the act.",
 a:"Priestley shows respectable speech hiding harm, and this may encourage us to listen for what polite words leave out.",
-l:"It links to Eric’s later “You’re not the kind of father a chap could go to when he’s in trouble”, where “a chap” returns as an excuse. In 1911 a drunken son of the family could expect leniency while a working woman living alone had little protection."}},
+l:"It links to Eric’s later “you’re not the kind of father a chap could go to when he’s in trouble”, where “a chap” returns as an excuse. In 1911 a drunken son of the family could expect leniency while a working woman living alone had little protection."}},
 
 {id:"q46",text:"she was pretty and a good sport",who:"eric",act:3,moment:"Eric describes Eva",sd:false,src:"text",themes:["W","H"],
 ex:{
@@ -1239,9 +1239,9 @@ m:"Literally Eric says Eva was attractive and easy-going. The word “pretty” 
 i:"The image is of an amusing companion, a girl glimpsed in a bar, with no inner life.",
 f:"Eric sounds fond and clumsy, and the audience is positioned to hear how little the description holds.",
 a:"Priestley lets a single phrase reveal the limits of Eric’s understanding, and this may encourage us to notice the gap between his view and her dignity.",
-l:"Against it stands the Inspector’s “their lives, their hopes and fears, their suffering and chance of happiness”. In 1911 a young man of his class could treat a working girl as an amusement."}},
+l:"Against it stands the Inspector’s “their lives, their hopes and fears, their suffering, and chance of happiness”. In 1911 a young man of his class could treat a working girl as an amusement."}},
 
-{id:"q47",text:"You’re not the kind of father a chap could go to when he’s in trouble",who:"eric",act:3,moment:"Eric turns on Birling after his confession",sd:false,src:"notes",themes:["Y","H","R"],
+{id:"q47",text:"you’re not the kind of father a chap could go to when he’s in trouble",who:"eric",act:3,moment:"Eric turns on Birling after his confession",sd:false,src:"notes",themes:["Y","H","R"],
 ex:{
 says:"Eric tells his father he is not someone a son could trust with a problem.",
 method:["direct-address","colloquialism","pronoun"],
@@ -1249,7 +1249,7 @@ how:"A son’s direct address to his father, with the second person “You’re�
 context:"1912: a middle-class father expected obedience and often distance from his children’s emotional lives. 1945: after a war fought by sons, this generational gap carried sharp meaning for audiences.",
 arg:"The family’s failures are domestic as well as social: Birling’s inability to listen is part of what hurt Eric and, through him, Eva.",
 earlier:["q13","q45"],later:["q48","q49"],
-into:"Eric’s accusation “You’re not the kind of father a chap could go to when he’s in trouble” shows a father’s failure of care, so Priestley links family silence to social harm.",
+into:"Eric’s accusation “you’re not the kind of father a chap could go to when he’s in trouble” shows a father’s failure of care, so Priestley links family silence to social harm.",
 rv:[
 {label:"One reading: a justified charge",text:"Birling’s attitude of self-interest has made him a bad father as well as a bad employer. The two failures come from the same root."},
 {label:"Another reading: blame-shifting",text:"The knowledge organiser asks whether Eric’s remorse is about Eva or about blaming his parents. This line may be partly a way to avoid facing himself."}],
@@ -1403,22 +1403,22 @@ f:"The tone is urgent and large, and the audience is positioned to see itself am
 a:"Priestley makes Eva representative, and this may encourage us to apply the argument beyond one case or one town.",
 l:"It answers “labour costs” and “cheap labour”, turning cost into people. In 1912 working lives were out of sight of the rich; in 1945 Britain was debating how a government should care for millions."}},
 
-{id:"q53",text:"their lives, their hopes and fears, their suffering and chance of happiness",who:"inspector",act:3,moment:"The Inspector’s closing speech, filling out what the millions are",sd:false,src:"text",themes:["R","C"],
+{id:"q53",text:"their lives, their hopes and fears, their suffering, and chance of happiness",who:"inspector",act:3,moment:"The Inspector’s closing speech, filling out what the millions are",sd:false,src:"text",themes:["R","C"],
 ex:{
 says:"The Inspector says each of these people has a full inner life, with hopes, fears, pain and the chance to be happy.",
 method:["listing","anaphora","possessive-pronoun"],
-how:"The list begins with a repeated “their”, so each item is a possession of the people he is describing, not of the Birlings. The list moves from “lives” (the bare fact) to “hopes and fears” (inner feeling) to “suffering and chance of happiness” (what is at stake), so it deepens as it goes. The balanced pairs, hopes and fears, suffering and chance, give it the shape of a litany. It supplies what “cheap labour” (q26) left out.",
+how:"The list begins with a repeated “their”, so each item is a possession of the people he is describing, not of the Birlings. The list moves from “lives” (the bare fact) to “hopes and fears” (inner feeling) to “suffering, and chance of happiness” (what is at stake), so it deepens as it goes. The balanced pairs, hopes and fears, suffering and chance, give it the shape of a litany. It supplies what “cheap labour” (q26) left out.",
 context:"1912: to an employer, workers could be a number on a wage list. 1945: the war had made ordinary lives matter to the nation as never before, and the language of lives, hopes and fears is the language of humane reconstruction.",
 arg:"Eva’s inner life matters as much as the Birlings’, which reverses their habit of treating the poor as costs.",
 earlier:["q22","q26","q52"],later:["q54","q55"],
-into:"The Inspector’s list of “their lives, their hopes and fears, their suffering and chance of happiness” restores what “cheap labour” erased, so Priestley gives the working poor an inner life.",
+into:"The Inspector’s list of “their lives, their hopes and fears, their suffering, and chance of happiness” restores what “cheap labour” erased, so Priestley gives the working poor an inner life.",
 rv:[
 {label:"One reading: humane rhetoric",text:"The pairs make the poor fully human in a few phrases, and the rhythm carries it."},
 {label:"Another reading: speaker, not author",text:"Dialogue is not the author’s direct statement. The Inspector is a character, and his sermon is also a tactic."}],
 w:{word:"chance",note:"The phrase “chance of happiness” is a modest phrase: the poor are not promised joy, only a chance, and the play says even that was withheld."},
 st:"Some critics say the Inspector’s lyrical lists humanise Eva; others say they turn her into a symbol again. Whose voice is still missing, and does Priestley want us to notice?"},
 ask:{
-m:"How does the list move from “lives” to “hopes and fears” to “suffering and chance of happiness”?",
+m:"How does the list move from “lives” to “hopes and fears” to “suffering, and chance of happiness”?",
 i:"What does the repeated “their” paint around these people?",
 f:"How does the rhythm position us, and what attitude does it ask us to take towards the poor?",
 a:"Why might Priestley fill in what “cheap labour” left out?",
@@ -1511,7 +1511,7 @@ f:"Sheila feels fear and alienation, and the tone is plain and quiet. The audien
 a:"Priestley presents the young testing their elders, and this may encourage us to see learning as shown in what people do once the pressure lifts.",
 l:"It connects to the warning of “fire and blood and anguish” and contrasts with her opening stage direction, “very pleased with life and rather excited”. In 1912 a daughter deferred to her parents; in 1945 the young were less ready to accept old certainties."}},
 
-{id:"q57",text:"Between us we drove that girl to commit suicide.",who:"sheila",act:3,moment:"Sheila insists on the shared fact",sd:false,src:"check",themes:["R","Y"],
+{id:"q57",text:"Between us we drove that girl to commit suicide.",who:"sheila",act:3,moment:"Sheila insists on the shared fact",sd:false,src:"text",themes:["R","Y"],
 ex:{
 says:"Sheila states plainly that together they caused Eva’s death.",
 method:["pronoun","declarative","verb-choice"],
@@ -1538,7 +1538,7 @@ f:"Sheila speaks bluntly and with moral courage, and the audience is positioned 
 a:"Priestley shows the young refusing euphemism, and this may encourage us to hear Sheila taking over the Inspector’s plainness. It is a moral summary, not a legal finding.",
 l:"It echoes “each of you helped to kill her.” and Eric’s “we all helped to kill her”. In 1912 suicide was still a crime in Britain and a source of shame, spoken of in whispers if at all."}},
 
-{id:"q58",text:"the famous younger generation who know it all",who:"birling",act:3,moment:"Birling gloats once the Inspector looks like a fraud",sd:false,src:"check",themes:["Y","C","H"],
+{id:"q58",text:"the famous younger generation who know it all",who:"birling",act:3,moment:"Birling gloats once the Inspector looks like a fraud",sd:false,src:"text",themes:["Y","C","H"],
 ex:{
 says:"Birling sneers at Sheila and Eric as young people who think they know everything.",
 method:["sarcasm","stereotype","tone"],
@@ -1565,7 +1565,7 @@ f:"Birling’s tone is sneering and relieved, and the audience is positioned to 
 a:"Priestley shows Birling relapsing into certainty, and this may encourage us to see that he has learned nothing.",
 l:"It returns to “unsinkable, absolutely unsinkable”, since it is Birling who has claimed to know it all. In 1945 the generation mocked here was the one that had fought and wanted change."}},
 
-{id:"q59",text:"No, not yet. It’s too soon. I must think.",who:"sheila",act:3,moment:"Sheila refuses to take back the ring",sd:false,src:"check",themes:["Y","W","R"],
+{id:"q59",text:"No, not yet. It’s too soon. I must think.",who:"sheila",act:3,moment:"Sheila refuses to take back the ring",sd:false,src:"text",themes:["Y","W","R"],
 ex:{
 says:"Sheila will not accept the ring again, because she needs time to think.",
 method:["prop","short-sentences","modal-verb"],
@@ -1619,7 +1619,7 @@ f:"Gerald is relieved and kindly, and the audience is positioned in dramatic iro
 a:"Priestley shows that even the likeable younger man chooses relief over reflection, and this may encourage us to see that age is not the only divide.",
 l:"It echoes the older generation’s relief and is contradicted by the telephone. In 1945 hopes of a return to pre-war normality were common, which Priestley doubts."}},
 
-{id:"q61",text:"a police inspector is on his way here",who:"birling",act:3,moment:"Birling repeats the telephone message",sd:false,src:"check",themes:["R","H"],
+{id:"q61",text:"a police inspector is on his way here",who:"birling",act:3,moment:"Birling repeats the telephone message",sd:false,src:"text",themes:["R","H"],
 ex:{
 says:"Birling tells the others that a real inspector is coming to question them.",
 method:["cyclical-structure","sound-cue","cliffhanger"],
@@ -1646,7 +1646,7 @@ f:"The mood turns from relief to dread, and the audience is positioned inside th
 a:"Priestley ends on an arrival and no answer, and this may encourage us to carry the question out of the theatre.",
 l:"It echoes the doorbell and “Please, sir, an inspector’s called.”, bringing the play full circle. In 1945 the ending warned that peace might be fragile."}},
 
-{id:"q62",text:"As they stare guiltily and dumbfounded, the curtain falls.",who:"sd",act:3,moment:"The play’s final stage direction",sd:true,src:"check",themes:["R","H"],
+{id:"q62",text:"As they stare guiltily and dumbfounded, the curtain falls.",who:"sd",act:3,moment:"The play’s final stage direction",sd:true,src:"text",themes:["R","H"],
 ex:{
 says:"The last image is the family frozen, looking guilty and stunned, as the play ends.",
 method:["stage-direction","tableau","cyclical-structure"],
