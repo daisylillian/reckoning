@@ -146,22 +146,23 @@ function dispPanel(){
    <div class="dp-g"><span class="dp-h">Quick set-ups</span><div class="row">${[["first","First time through","Must know, Recall off"],["revise","Revising","Useful, Recall on"],["plain","Plain and steady","Clear reading, calmer motion"]].map(([k,l,t])=>`<button type="button" class="btn sm" data-act="preset" data-k="${k}" title="${t}">${l}</button>`).join("")}</div><p class="note">Each one changes only what it says. You can change anything afterwards.</p></div>
    <div class="dp-g"><span class="dp-h">Who’s reading</span><span class="seg" role="group" aria-label="Year group">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span><p class="note">${S.year==="10"?"Year 10: timed tasks wait until you switch them on below.":"Year 11: timed tasks are on."}</p></div>
    <div class="dp-g"><span class="dp-h">How much help</span><div class="dp-tg">
-     ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}
+     ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}
      ${tgBtn("tglS","first","First reading",S.first,"Hide what happens later until you have marked each act as read")}${tgBtn("tglS","cnotes","Content notes",S.cnotes,"A short note before pages that deal with death, abuse of power or pregnancy")}
-     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}</div>
+     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}</div>
      <p class="note">Recall hides key words and covers answers: say it first, then tap to check. First reading keeps later acts under wraps.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
-   <div class="disp-row"><span class="lab">Lighting</span><span class="seg" role="group" aria-label="Lighting">${segBtns("setTheme",S.theme,themeNames())}</span></div>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
+   <div class="disp-row"><span class="lab">Lighting</span><span class="seg" role="group" aria-label="Lighting">${segBtns("setTheme",S.theme,themeNames())}</span></div>
    <div class="dp-tg">
+     ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
      ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Morning light, for a page that is not an evening")}</div>
    </div>
-   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
+   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
   </div>`;
 }
 
@@ -183,7 +184,7 @@ const SUB={
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
-function go(h){if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Ideas",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
@@ -197,6 +198,7 @@ function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
 let RENDERS=0;
 function render(keep){
+  if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
@@ -250,7 +252,7 @@ const ACT={},IN={},CH={};
 document.addEventListener("click",e=>{
   const eg=e.target.closest("[data-egg]");if(eg)try{eggTap(eg.dataset.egg,eg)}catch(x){console.error(x)}
   const g=e.target.closest("[data-go]");
-  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();if($("#dlg").open)$("#dlg").close();go(g.dataset.go);return}
+  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();if($("#dlg").open)$("#dlg").close();if(g.dataset.go!=="help"&&$("#hdlg").open)$("#hdlg").close();go(g.dataset.go);return}
   const a=e.target.closest("[data-act]");
   if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);return}
   if(V.disp&&!e.target.closest(".disp")){V.disp=false;drawTools()}

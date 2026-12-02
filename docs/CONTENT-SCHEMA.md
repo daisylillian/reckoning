@@ -144,7 +144,7 @@ Without ORDER the chain game is made from CHAIN; without LEDGER the five the Ins
 `const TEACH=[{k:"starters", h:"Lesson starters", note:"…", items:[{t:"Title", how:"How."}]}, …]`. Practical adaptations for SEND and EAL pupils go here and nowhere else.
 
 ## `help.js`: `HELP`, `ABOUT`
-`const HELP=[{id:"what", title:"…", body:["paragraph", …]}]` (filterable on How to use); `const ABOUT={title, body:[…]}` closes that page.
+`const HELP=[{id:"what", g:"Start here", title:"…", body:["paragraph", …]}]` (filterable on How to use, which opens over the page you are on); items with the same `g` sit under one heading, in the order the groups first appear (Hereafter’s order: Start here, Quotations, the play and its people, revision and the exam, finding your way); no `g` means “More”. `const ABOUT={title, body:[…]}` closes the guide.
 
 ## `secrets.js`: `EDNA` (Edna’s list)
 ```js

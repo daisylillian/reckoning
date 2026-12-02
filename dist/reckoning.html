@@ -1254,6 +1254,12 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .board .quote{transform:none}
 .board-timers{display:flex;gap:14px;flex-wrap:wrap}
 .cls-pick{margin-bottom:12px}
+.cls-tools{margin:0 0 12px}
+.board-exit{display:none!important}
+html[data-boardmode] .board-exit{display:inline-flex!important;position:fixed;top:12px;right:12px;z-index:60}
+html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom>:is(.head,.cls-focus,.cls-pick,.cls-tools){display:none!important}
+#hdlg{max-width:min(860px,calc(100vw - 24px))}#hdlg .lede{margin:0 0 14px}
+.hp-grp{margin:0 0 14px}.hp-gh{font-family:var(--f-ui);font-weight:600;font-size:.95rem;letter-spacing:.02em;color:var(--muted);margin:0 0 8px}
 .hp{border:1px solid var(--rule);border-radius:2px;padding:9px 13px;margin:0 0 8px;background:var(--card)}.hp summary{cursor:pointer;font-weight:700;font-family:var(--f-head);min-height:32px}
 /* My work dialog and the storage warning */
 .sw-sec{border-top:1px dashed var(--rule-2);padding-top:12px;margin-top:12px}.sw-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
@@ -2576,6 +2582,7 @@ html[data-calm] .lot-who.said .lot-said{animation:none}
 </footer>
 <dialog id="dlg" aria-label="Look closer at a quotation"></dialog>
 <dialog id="sdlg" aria-label="Search"></dialog>
+<dialog id="hdlg" class="hdlg" aria-labelledby="hp-title"></dialog>
 <dialog id="edlg" aria-label="A secret"></dialog>
 <div id="overlay" class="overlay" hidden aria-hidden="true"></div>
 <div id="ruler" class="ruler" hidden aria-hidden="true"></div>
@@ -4769,50 +4776,50 @@ const TERMS={
 };
 
 const HELP=[
-{id:"what",title:"What this guide is",body:[
+{id:"what",g:"Start here",title:"What this guide is",body:[
 "A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around what the marks are given for: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
 "Nothing here replaces your copy of the play. Use the guide to decide what to look at, then look at it in your edition."]},
-{id:"closer",title:"Look closer",body:[
+{id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
 "At the bottom is the Stretch layer: two rival readings (always labelled as readings), a word to zoom in on, and a question to argue about. Start with the quick notes and add the Stretch layer when you want more."]},
-{id:"keep",title:"Keep a line, and My work",body:[
+{id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
 "Tap the pin to keep a quotation or a term in My work, like pinning something into the Inspector’s notebook.",
 "My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
 "If you clear your browser data, your work goes too, so export now and then."]},
-{id:"quotes",title:"About the quotations",body:[
+{id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "The play is still in copyright, so this guide does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
 "Some fragments appear in your teacher’s notes. A few are marked ‘check’: they are well-known lines written from memory, so check the wording against your class edition before you use them in a mock or exam. If you cannot remember a line exactly, describe the moment accurately and explain it. Never invent a quotation.",
 "Stage directions are marked as such. Remember that a director chooses how to stage them."]},
-{id:"readings",title:"Readings and facts",body:[
+{id:"readings",g:"Quotations",title:"Readings and facts",body:[
 "When you see ‘One reading’ or ‘Another reading’, you are being shown an interpretation, not a fact. Good essays hold more than one reading when the play supports it, and say which is stronger.",
 "Facts about the exam (what the objectives are worth, how many marks) come from the AQA information in your teacher’s notes. Timings are advice, labelled as advice, and the grade you get comes from your whole qualification."]},
-{id:"light",title:"Two lightings, and a third",body:[
+{id:"light",g:"Finding your way, and comfort",title:"Two lightings, and a third",body:[
 "The page begins in ‘Pink and intimate’ light: warm, soft, a little too comfortable. After the first doorbell ring it changes to ‘Brighter and harder’, with stark paper white, ink and one red. You can change it yourself in Settings.",
 "A third option, Black-out, is a night-time version for dark rooms. If your device is set to dark mode, the page can follow it.",
 "The page also gets a little colder as you move through the acts, as the evening does."]},
-{id:"calm",title:"Calmer motion, and sound",body:[
+{id:"calm",g:"Finding your way, and comfort",title:"Calmer motion, and sound",body:[
 "The page has small animations: a curtain rising, a lamp that dims, a thread stitching between characters. Switch on Calmer motion in Settings to turn them all off. If your device asks for reduced motion, the page respects that automatically.",
 "Sound is off by default. If you switch it on, you will hear a doorbell and a telephone made by your browser. No audio files are used."]},
-{id:"thread",title:"The red thread",body:[
+{id:"thread",g:"The play and its people",title:"The red thread",body:[
 "The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same order, and Priestley chose the second one."]},
-{id:"games",title:"Games",body:[
+{id:"games",g:"Revision and the exam",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
 "The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
 "They are short on purpose. Use them for retrieval, not as a substitute for reading the play."]},
-{id:"casefile",title:"Who knows what?, Echoes and Old line, new question",body:[
+{id:"casefile",g:"The play and its people",title:"Who knows what?, Echoes and Old line, new question",body:[
 "Who knows what? (under The play) takes four moments and shows what each person on stage knows, then asks what the audience know that they do not. That gap is dramatic irony.",
 "Echoes (under Quotations) puts two lines side by side that answer each other across the play. A pair of echoes makes a strong paragraph because it covers the whole play.",
 "Old line, new question (under Quotations) asks an unexpected question about a line you know. Tap the words that answer it, then compare with one reading.",
 "In the Essay planner, Read my argument shows only your stance and the first sentence of each box, so you can check the argument holds together without the evidence."]},
-{id:"test",title:"I have a test soon",body:[
+{id:"test",g:"Revision and the exam",title:"I have a test soon",body:[
 "A route for when time is short: choose ten minutes, thirty minutes, the night before, or the morning of. Each gives you a short plan, a Do now bank to answer without notes, and a few lines to say out loud."]},
-{id:"edna",title:"Edna’s list",body:[
+{id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",body:[
 "Somewhere in the house Edna keeps a list of secrets. Some are words to type, some are things to tap, hold or give back, and one only happens after everything else has been found. Each reveals something true about a real line in the play.",
 "If you are stuck, each secret has a hint."]},
-{id:"write",title:"Write the essay",body:[
+{id:"write",g:"Revision and the exam",title:"Write the essay",body:[
 "Write has a thesis builder, a paragraph plan, worked examples on a real past question (the example fades as you get the hang of it), an upgrade tool, a checker and a timed practice. Step by step is a calmer route in short pieces: the play, the people, the ideas, the quotations, then one paragraph. The models show the same question answered at four levels, with notes on what would lift each one.",
 "The models are teaching illustrations, not AQA-marked scripts. Use them to see what changes between levels, then write your own."]},
-{id:"care",title:"A note on the play’s subject",body:[
+{id:"care",g:"Start here",title:"A note on the play’s subject",body:[
 "The play deals with a death by suicide, with a pregnant woman refused help and with coercion. You do not have to write about it in more detail than the question needs. If anything in the play or the guide weighs on you, speak to a teacher or someone you trust."]}
 ];
 
@@ -7743,22 +7750,23 @@ function dispPanel(){
    <div class="dp-g"><span class="dp-h">Quick set-ups</span><div class="row">${[["first","First time through","Must know, Recall off"],["revise","Revising","Useful, Recall on"],["plain","Plain and steady","Clear reading, calmer motion"]].map(([k,l,t])=>`<button type="button" class="btn sm" data-act="preset" data-k="${k}" title="${t}">${l}</button>`).join("")}</div><p class="note">Each one changes only what it says. You can change anything afterwards.</p></div>
    <div class="dp-g"><span class="dp-h">Who’s reading</span><span class="seg" role="group" aria-label="Year group">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span><p class="note">${S.year==="10"?"Year 10: timed tasks wait until you switch them on below.":"Year 11: timed tasks are on."}</p></div>
    <div class="dp-g"><span class="dp-h">How much help</span><div class="dp-tg">
-     ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}
+     ${tgBtn("setRecall","","Recall",S.recall,"Hide key words and answers so you can test yourself")}
      ${tgBtn("tglS","first","First reading",S.first,"Hide what happens later until you have marked each act as read")}${tgBtn("tglS","cnotes","Content notes",S.cnotes,"A short note before pages that deal with death, abuse of power or pregnancy")}
-     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}</div>
+     ${tgBtn("tglTimed","","Timed tasks",timedOn(),"Show the 45-minute practice and timers")}</div>
      <p class="note">Recall hides key words and covers answers: say it first, then tap to check. First reading keeps later acts under wraps.</p></div>
    <div class="dp-g"><span class="dp-h">How it looks</span>
-   <div class="disp-row"><span class="lab">Lighting</span><span class="seg" role="group" aria-label="Lighting">${segBtns("setTheme",S.theme,themeNames())}</span></div>
    <div class="disp-row"><span class="lab">Text size</span><span class="seg" role="group" aria-label="Text size">${segBtns("setSize",S.size,[["s","A−"],["m","A"],["l","A+"],["xl","A++"]])}</span></div>
    <div class="disp-row"><span class="lab" id="lab-ov">Colour overlay</span><span class="ov-sw" role="group" aria-labelledby="lab-ov">${Object.keys(OVC).map(k=>`<button type="button" data-act="setOv" data-v="${k}" aria-pressed="${S.ov===k}" aria-label="${k} overlay" title="${k}" style="--sw:${OVC[k]}"></button>`).join("")}</span>
      <label class="row" for="ov-str"><span class="lab">Strength</span><input type="range" id="ov-str" data-in="ovStr" min="10" max="100" step="5" value="${S.ovA}" ${S.ov==="off"?"disabled":""}><output class="mono">${S.ovA}%</output></label></div>
+   <div class="disp-row"><span class="lab">Lighting</span><span class="seg" role="group" aria-label="Lighting">${segBtns("setTheme",S.theme,themeNames())}</span></div>
    <div class="dp-tg">
+     ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
      ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Morning light, for a page that is not an evening")}</div>
    </div>
-   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
+   <div class="dp-g"><span class="dp-h">About the book</span><div class="row">${ABOUT_LINKS.map(([v,l])=>`<button type="button" class="btn sm" data-go="${v}">${l}</button>`).join("")}</div></div>
   </div>`;
 }
 
@@ -7780,7 +7788,7 @@ const SUB={
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
-function go(h){if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
+function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Ideas",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
@@ -7794,6 +7802,7 @@ function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
 let RENDERS=0;
 function render(keep){
+  if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
   const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
@@ -7847,7 +7856,7 @@ const ACT={},IN={},CH={};
 document.addEventListener("click",e=>{
   const eg=e.target.closest("[data-egg]");if(eg)try{eggTap(eg.dataset.egg,eg)}catch(x){console.error(x)}
   const g=e.target.closest("[data-go]");
-  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();if($("#dlg").open)$("#dlg").close();go(g.dataset.go);return}
+  if(g){e.preventDefault();if($("#sdlg").open)$("#sdlg").close();if($("#dlg").open)$("#dlg").close();if(g.dataset.go!=="help"&&$("#hdlg").open)$("#hdlg").close();go(g.dataset.go);return}
   const a=e.target.closest("[data-act]");
   if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);return}
   if(V.disp&&!e.target.closest(".disp")){V.disp=false;drawTools()}
@@ -8325,8 +8334,8 @@ document.addEventListener("keydown",e=>{
     if(e.code==="KeyM"){e.preventDefault();ACT.menu($("#menu-btn"));return}
     return}
   if(typing(t)||e.altKey)return;
-  if($("#dlg").open||$("#sdlg").open||$("#edlg").open||$("#dlg-sw").open)return;
-  if(e.key==="?"){e.preventDefault();go("help");return}
+  if($("#dlg").open||$("#sdlg").open||$("#edlg").open||$("#dlg-sw").open||$("#hdlg").open)return;
+  if(e.key==="?"){e.preventDefault();openHelp();return}
   if(e.key==="["){stepPage(-1);return}
   if(e.key==="]"){stepPage(1);return}
 });
@@ -10253,10 +10262,18 @@ function boardBody(k){
   if(k==="timer")return `<div class="board-timers">${[1,3,5,10].map(m=>clockHTML("cls"+m,m,m+" minute"+(m>1?"s":""))).join("")}</div>`;
   return ""}
 VIEWS.classroom=()=>`${head("In the classroom","Classroom","Big, plain boards for the front of the room. Press Present in the bar for larger text. Answers stay covered until you tap them.")}
+  <div class="row cls-tools"><button type="button" class="btn pri" data-act="clsBoardMode">Board mode</button><button type="button" class="btn" data-act="clsFull">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="printPage" data-what="board">Print</button></div>
+  <button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button>
   <div class="row cls-focus" role="group" aria-label="What the boards follow"><span class="lab">Boards follow</span><span class="seg">${segBtns("clsFocusKind",clsFocus().k,[["all","The whole play"],["person","A person"],["act","An act"]])}</span>${clsFocus().k==="person"?`<label class="sr" for="cls-fid">Person</label><select id="cls-fid" data-ch="clsFocusId">${PPL.map(p=>`<option value="${p.id}"${clsFocus().id===p.id?" selected":""}>${esc(p.name)}</option>`).join("")}</select>`:clsFocus().k==="act"?`<label class="sr" for="cls-fid">Act</label><select id="cls-fid" data-ch="clsFocusId">${ACTL.map(a=>`<option value="${a.n}"${String(clsFocus().id)===String(a.n)?" selected":""}>${esc(actLabel(a.n))}</option>`).join("")}</select>`:""}</div>
   <div class="row cls-pick" role="group" aria-label="Boards">${BOARDS.map(([k,l])=>`<button type="button" class="tog" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`).join("")}<button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}">Present</button></div>
   <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}>${boardBody(V.cls)}</section>`;
 ACT.clsPick=b=>{V.cls=b.dataset.k;rerender()};
+/* Board mode hides everything but the board (Escape or the button leaves it); Full screen asks the browser, and falls back to Board mode */
+ACT.clsBoardMode=()=>{if(R.dataset.boardmode!==undefined)delete R.dataset.boardmode;else{R.dataset.boardmode="";toast("Press Escape to leave board mode")}};
+ACT.clsFull=()=>{const el=$("#board");const no=()=>toast("Full screen isn’t available here: try Board mode");try{const p=el&&el.requestFullscreen?el.requestFullscreen():null;if(!p)no();else if(p.catch)p.catch(no)}catch(e){no()}};
+ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&R.dataset.boardmode!==undefined)delete R.dataset.boardmode});
+window.addEventListener("hashchange",()=>{if(R.dataset.boardmode!==undefined&&!/^#classroom/.test(location.hash))delete R.dataset.boardmode});
 ACT.clsFocusKind=b=>{V.clsF={k:b.dataset.v,id:b.dataset.v==="person"?"birling":b.dataset.v==="act"?"1":""};V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsFocusId=t=>{V.clsF=Object.assign({},clsFocus(),{id:t.value});V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerender()};
@@ -10358,23 +10375,31 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
-const KEYS_HELP=[{id:"keys",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the play, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
+const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the play, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
 const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
-VIEWS.help=()=>{
+/* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
+   Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */
+const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});return out};
+const helpBody=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
-  const all=list.concat(KEYS_HELP);
-  return `${head("A short guide","How to use","Three things to start with. Everything else is below: tap a heading to open it, or filter the list.")}
+  const all=list.concat(KEYS_HELP);let n=0;
+  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
+  <p class="lede">Three things to start with. Everything else is below: tap a heading to open it, or filter the list.</p>
   ${helpStart()}
   <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
-  <div id="hp-list">${all.map(helpHTML).join("")||empty("Help is not written yet")}</div>
+  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp"><h3 class="hp-gh">${esc(g)}</h3>${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
+function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
+ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
+ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
 /* the three first moves, numbered, as Hereafter's How to use opens */
 const helpStart=()=>`<ol class="hp-start">${[
   ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
   ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
-  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="toggleDisp">Open Settings</button>`]
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
  ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
-IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true})};
+IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true});
+  $$("#hp-list .hp-grp").forEach(s=>{s.hidden=!s.querySelector("details:not([hidden])")})};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
 /* ================= SAVED WORK · MY WORK ================= */

@@ -121,8 +121,8 @@ document.addEventListener("keydown",e=>{
     if(e.code==="KeyM"){e.preventDefault();ACT.menu($("#menu-btn"));return}
     return}
   if(typing(t)||e.altKey)return;
-  if($("#dlg").open||$("#sdlg").open||$("#edlg").open||$("#dlg-sw").open)return;
-  if(e.key==="?"){e.preventDefault();go("help");return}
+  if($("#dlg").open||$("#sdlg").open||$("#edlg").open||$("#dlg-sw").open||$("#hdlg").open)return;
+  if(e.key==="?"){e.preventDefault();openHelp();return}
   if(e.key==="["){stepPage(-1);return}
   if(e.key==="]"){stepPage(1);return}
 });
