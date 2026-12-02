@@ -5,7 +5,7 @@ Read this first in any new session. It is loaded automatically when this reposit
 ## What this is
 Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature (8702) Paper 2, Section A: one essay from a choice of two, no extract, 30 marks plus 4 for AO4. The whole site is **one self-contained HTML page**, `dist/reckoning.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
-- Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026; carries version 10, the recall and reference set, since 15 Nov 2026). Only versions Daisy has approved go here.
+- Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026; carries version 11, the quotation fixes and answer shuffle, since 2 Dec 2026). Only versions Daisy has approved go here.
 - Test link: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1. **The standing test link for every set from now on (Daisy, 29 Oct 2026): never make a new one.** A new thread republishes to it by passing it as `url` (the Artifact tool reads it first); redeploys leave `capabilities` out. (Made for the refinement set, PR #7; earlier test links were LwnytKSw3vKZiuR2fFVQ1M, XmiWhSxUFMqwnSGfwbAoie, HYaHeFKZQrWQoJbvhwYigZ and BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
 - Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
@@ -29,10 +29,10 @@ Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Insp
 11. **Naming**: “Reckoning” is the site title only (the masthead wordmark and the page title). Everywhere else, say “An Inspector Calls”.
 
 ## Workflow for every change
-1. Edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
+1. If the live artifact may have changed since the last commit, read it with the Artifact tool and run `npm run live-check -- <saved file>`; if live matches no build, run it again with `--save` and commit `live-copy.html` first. Then edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
 2. `npm run check:quotes` (instant), then `npm run check:views` (build, every view at 1280 and 390 at Must know and Stretch, Look closer on every quotation, Recall). `npm run check:journeys` (real clicks; `JOURNEY=name` runs some). `npm run check:savedwork` when touching storage or saved work. Run the quick checks locally and let CI run the rest.
 3. Commit `src/` and the rebuilt `dist/reckoning.html` together (`npm run verify` fails in CI otherwise). One PR per set of work.
-4. Publish to the test link first. Go live only after Daisy says yes. The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
+4. Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
 5. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
 
 ## Code gotchas
