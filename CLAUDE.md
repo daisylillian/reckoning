@@ -29,10 +29,10 @@ Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Insp
 11. **Naming**: “Reckoning” is the site title only (the masthead wordmark and the page title). Everywhere else, say “An Inspector Calls”.
 
 ## Workflow for every change
-1. Edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
+1. If the live artifact may have changed since the last commit, read it with the Artifact tool and run `npm run live-check -- <saved file>`; if live matches no build, run it again with `--save` and commit `live-copy.html` first. Then edit the right piece in `src/` (`grep -rn "text" src/`), with exact, unique replacements. LF line endings.
 2. `npm run check:quotes` (instant), then `npm run check:views` (build, every view at 1280 and 390 at Must know and Stretch, Look closer on every quotation, Recall). `npm run check:journeys` (real clicks; `JOURNEY=name` runs some). `npm run check:savedwork` when touching storage or saved work. Run the quick checks locally and let CI run the rest.
 3. Commit `src/` and the rebuilt `dist/reckoning.html` together (`npm run verify` fails in CI otherwise). One PR per set of work.
-4. Publish to the test link first. Go live only after Daisy says yes. The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
+4. Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
 5. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
 
 ## Code gotchas

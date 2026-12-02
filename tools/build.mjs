@@ -1,17 +1,20 @@
-// Builds dist/reckoning.html from the pieces listed in src/manifest.txt.
-// Run: node tools/build.mjs            (writes dist/reckoning.html)
-//      node tools/build.mjs --verify   (fails unless dist/reckoning.html is exactly what the build gives now)
+// Builds dist/<site>.html from the pieces listed in src/manifest.txt. <site> is the "name" in package.json.
+// Shared tool: the same file in Hereafter, Commonplace and Reckoning. Change it in all three together.
+// Run: node tools/build.mjs            (writes dist/<site>.html)
+//      node tools/build.mjs --verify   (fails unless dist/<site>.html is exactly what the build gives now)
 // Plain Node, no dependencies. Files are read and written as bytes, so no line endings or encodings change.
 // Manifest lines: a path inserts that file byte for byte; a path ending in /*.css or /*.js inserts every such file in
 // that folder, sorted by name (so a content or art piece can be added or replaced without touching the manifest);
 // a line starting ">" is literal text; "#" starts a comment; "= NAME folder" writes `const NAME={file:"data:…"}` holding every
-// image in that folder (webp, png, jpg, svg) as a data URI, keyed by its name without the extension (src/img: the look's pictures).
+// image in that folder (webp, png, jpg, svg) as a data URI, keyed by its name without the extension.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join, extname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "dist", "reckoning.html");
+export const SITE = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).name;
+export const PAGE = `dist/${SITE}.html`;
+const OUT = join(ROOT, PAGE);
 
 export function build(opts = {}) {
   const manifest = readFileSync(join(ROOT, "src", "manifest.txt"), "utf8").split("\n");
@@ -28,7 +31,7 @@ export function build(opts = {}) {
       const body = files.map(f => JSON.stringify(f.slice(0, -extname(f).length)) + ":\"data:" + MIME[extname(f)] + ";base64," + readFileSync(join(ROOT, dir, f)).toString("base64") + "\"").join(",\n");
       parts.push(Buffer.from(`const ${name}={\n${body}};\n`, "utf8"));
     } else if (opts.contentDir && line === "src/content/*.js") {
-      // test fixtures: build with another folder of content (tools/fixtures/content), same engine and look
+      // test fixtures: build with another folder of content, same engine and look
       for (const f of readdirSync(opts.contentDir).filter(f => f.endsWith(".js")).sort()) parts.push(readFileSync(join(opts.contentDir, f)), Buffer.from("\n"));
     } else if (line.includes("*")) {
       const m = line.match(/^(.*)\/\*(\.\w+)$/);
@@ -48,14 +51,14 @@ if (isMain && process.argv.includes("--verify")) {
   let current;
   try { current = readFileSync(OUT); } catch { current = Buffer.alloc(0); }
   if (built.equals(current)) {
-    console.log(`verify: dist/reckoning.html is identical to the build (${built.length.toLocaleString("en-GB")} bytes)`);
+    console.log(`verify: ${PAGE} is identical to the build (${built.length.toLocaleString("en-GB")} bytes)`);
   } else {
-    console.log(`verify: FAILED. dist/reckoning.html is not the current build. Run: npm run build`);
+    console.log(`verify: FAILED. ${PAGE} is not the current build. Run: npm run build`);
     process.exit(1);
   }
 } else if (isMain) {
   const built = build();
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, built);
-  console.log(`built dist/reckoning.html (${built.length.toLocaleString("en-GB")} bytes)`);
+  console.log(`built ${PAGE} (${built.length.toLocaleString("en-GB")} bytes)`);
 }

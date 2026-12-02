@@ -202,3 +202,7 @@ From a side-by-side walk through Hereafter: every page now opens on its content.
 - Games hub: `trophyShelf()` in `casefile.js` (games with a stat, and seals).
 - Fixed: `dueToday()` returns a number, so the title page's Review today row and the “(n due)” notes now show. `ACT.qfClear` resets `V.qfAll`.
 - Look: `src/styles/99-recall.css`.
+
+
+## Shared tools (2 Dec 2026)
+`tools/build.mjs`, `tools/live-check.mjs` and `tools/from-artifact.py` are the same file in Hereafter, Commonplace and Reckoning (each starts "Shared tool"); change them in all three together. They read the site name from `package.json`. `npm run live-check -- <saved artifact>` says whether the live page is this build, an earlier commit (and lists what is merged but not live), or no recent build (`--save` writes `live-copy.html`). CI skips commits that change only `docs/` and Markdown files.
