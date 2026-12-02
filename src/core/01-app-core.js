@@ -106,7 +106,8 @@ const showBtns=()=>[[1,"Must know"],[2,"+ Useful"],[3,"+ Stretch"]].map(([v,l])=
 const segBtns=(act,cur,opts)=>opts.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("");
 const SHOWHINT={1:"The core first.",2:"More notes, more models.",3:"Argue about it."};
 const SRCH_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.8 12.8 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-const STAIRS_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 18h5v-4h4v-4h4V6h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+/* the Step by step stairs: the same drawing as in the sister books */
+const STAIRS_IC=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 21H18V6H14V10H10V14H6V18H2Z"/><path fill="currentColor" opacity=".55" d="M18 2H22V21H18Z"/></svg>`;
 /* the bar: on a phone (640px and under) only Show, Step by step, Search and Settings stay (.ph-hide); Year, Present and Recall live in Settings there */
 function drawTools(){
   const t=$("#tools"),onSteps=ROUTE.v==="steps";
@@ -122,8 +123,14 @@ function drawTools(){
   <span class="disp"><button type="button" class="tog" id="t-settings" data-act="toggleDisp" aria-expanded="${V.disp}" aria-controls="disp-panel"><span>Settings</span></button>${V.disp?dispPanel():""}</span>
   <button type="button" class="tog tool-help ph-hide" id="t-help" data-go="help" aria-keyshortcuts="?" title="Every tool, explained (press ?)"><span>How to use</span></button>
 `;
+  fitHint();
   if(fk){let el=fk.id?document.getElementById(fk.id):null;if(!el&&fk.a)el=$$(`#tools [data-act="${fk.a}"]`).find(x=>x.dataset.k===fk.k&&x.dataset.v===fk.v);if(el)try{el.focus({preventScroll:true})}catch(e){}}
 }
+/* the hint after Show shows only while the whole strip fits on one row without spilling, as in the sister books */
+function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
+  const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16||t.scrollWidth>t.clientWidth+1)h.classList.add("hint-off")}
+addEventListener("resize",()=>fitHint(),{passive:true});
+try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 const TABS=[
  [["play","The play","Acts, stagecraft and the chain of events"],["people","People","Who they are, how they change and who is tied to whom"],["ideas","Ideas","The big ideas, and the readings that compete"],["context","Context","1912, 1945 and Priestley"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a person or an idea through the whole play"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],

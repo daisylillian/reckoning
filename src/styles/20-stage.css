@@ -123,8 +123,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .seg button{border:0;border-radius:0;min-height:34px;padding:4px 14px;background:none;font-weight:500}.seg button+button{border-left:1px solid var(--rule-2)}
 .seg button[aria-pressed="true"]{box-shadow:none}
 .tools .grp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
-.showhint{display:none;font-family:var(--f-hand);font-style:italic;color:var(--muted)}
-@media (min-width:1100px){.showhint{display:inline;font-size:1rem}}
+.showhint{display:inline;font-size:1rem;font-family:var(--f-hand);font-style:italic;color:var(--muted);white-space:nowrap}
 @media (max-width:640px){
  .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px var(--gutter)}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}

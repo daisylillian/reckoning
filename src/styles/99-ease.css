@@ -29,10 +29,11 @@
  .tabs .ntab{font-size:1.06rem;white-space:nowrap;min-height:36px;padding:4px 0}
 }
 
-/* ---------- the tools strip on one row from 1180px: the Show note goes first when room is short ---------- */
-@media (min-width:1180px){.tools{flex-wrap:nowrap}.tools .grp{flex-wrap:nowrap}.tools .tog{white-space:nowrap}}
-@media (max-width:1380px){.tools .showhint{display:none}}
-@media (min-width:641px) and (max-width:1240px){.tools .tog kbd{display:none}.tools .lab{display:none}}
+/* ---------- the tools strip on one row from 1180px: the Show note goes first when room is short (fitHint) ---------- */
+@media (min-width:1180px){.tools{flex-wrap:nowrap}.tools .grp{flex-wrap:nowrap}.tools .tog,.tools .seg button{white-space:nowrap}}
+@media (min-width:641px) and (max-width:1240px){.tools .tog kbd{display:none}}
+@media (min-width:1180px) and (max-width:1240px){.tools .lab{display:none}}
+.tools .showhint.hint-off{display:none}
 
 /* ---------- a wider page; running text keeps its measure ---------- */
 main{max-width:1280px}
@@ -72,3 +73,9 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
 .hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
 .hp-start .btn{justify-self:start;margin-top:6px}
+
+/* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:.7rem}
+.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.menu-btn .mb-now{text-transform:none;letter-spacing:0}

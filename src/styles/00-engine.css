@@ -65,7 +65,6 @@ details.fold>.fold-body{padding:2px 12px 12px}
 .xp-l .xp-ic svg{width:1.6em;height:1.6em}
 mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .1em}
 .lmodel[hidden],.xb-into[hidden]{display:none}
-@media (max-width:1500px){.tools .showhint{display:none}}
 
 /* ---------- working defaults for the newer pieces (the look restyles them; these keep every one usable and drawn) ---------- */
 .arc-chart,.people-map{width:100%;height:auto;max-width:720px;display:block}
