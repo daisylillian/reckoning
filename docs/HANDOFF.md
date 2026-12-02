@@ -204,5 +204,5 @@ From a side-by-side walk through Hereafter: every page now opens on its content.
 - Look: `src/styles/99-recall.css`.
 
 
-## Shared tools (2 Dec 2026)
-`tools/build.mjs`, `tools/live-check.mjs` and `tools/from-artifact.py` are the same file in Hereafter, Commonplace and Reckoning (each starts "Shared tool"); change them in all three together. They read the site name from `package.json`. `npm run live-check -- <saved artifact>` says whether the live page is this build, an earlier commit (and lists what is merged but not live), or no recent build (`--save` writes `live-copy.html`). CI skips commits that change only `docs/` and Markdown files.
+## Shared tools: the kit (2 Dec 2026)
+`tools/build.mjs`, `tools/live-check.mjs`, `tools/from-artifact.py`, `tools/sync-kit.mjs`, the CI workflow, its Playwright setup and `.gitattributes` are kit files from `daisylillian/revision-kit` (each starts "Kit file"; the list and their hashes are in `kit.lock.json`). Change them in the kit, then run `npm run sync-kit` in every site with the kit cloned beside it; CI's `npm run kit-check` fails if one is edited here. `site.json` holds the site's links, storage prefix and quotation source. They read the site name from `package.json`. `npm run live-check -- <saved artifact>` says whether the live page is this build, an earlier commit (and lists what is merged but not live), or no recent build (`--save` writes `live-copy.html`). CI skips commits that change only `docs/` and Markdown files.

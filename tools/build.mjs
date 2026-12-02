@@ -1,5 +1,5 @@
 // Builds dist/<site>.html from the pieces listed in src/manifest.txt. <site> is the "name" in package.json.
-// Shared tool: the same file in Hereafter, Commonplace and Reckoning. Change it in all three together.
+// Kit file from revision-kit: change it there, then run `npm run sync-kit` in each site. `npm run kit-check` fails on local edits.
 // Run: node tools/build.mjs            (writes dist/<site>.html)
 //      node tools/build.mjs --verify   (fails unless dist/<site>.html is exactly what the build gives now)
 // Plain Node, no dependencies. Files are read and written as bytes, so no line endings or encodings change.

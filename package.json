@@ -12,7 +12,9 @@
     "check:quotes": "QUOTES_ONLY=1 node tools/check.mjs",
     "check:views": "node tools/build.mjs && node tools/check.mjs",
     "check:savedwork": "node tools/build.mjs && node tools/check-savedwork.mjs",
-    "check:journeys": "node tools/build.mjs && node tools/check-journeys.mjs"
+    "check:journeys": "node tools/build.mjs && node tools/check-journeys.mjs",
+    "sync-kit": "node tools/sync-kit.mjs",
+    "kit-check": "node tools/sync-kit.mjs --check"
   },
   "devDependencies": {
     "playwright": "1.56.1"

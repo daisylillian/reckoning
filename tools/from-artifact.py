@@ -1,6 +1,6 @@
 """Turn a saved copy of the live artifact (Artifact tool, action "read") back into a plain page.
 
-Shared tool: the same file in Hereafter, Commonplace and Reckoning. For the usual check, prefer
+Kit file from revision-kit: change it there, then run `npm run sync-kit` in each site. For the usual check, prefer
 `npm run live-check -- <saved file>`, which also says which commit is live.
 
 The artifact host wraps the page in its own skeleton (<!doctype html><html><head>…</head><body> … </body></html>).

@@ -1,5 +1,5 @@
 // Compares a saved copy of the live artifact with the built page, and says which build is live.
-// Shared tool: the same file in Hereafter, Commonplace and Reckoning. Change it in all three together.
+// Kit file from revision-kit: change it there, then run `npm run sync-kit` in each site. `npm run kit-check` fails on local edits.
 // 1. Read the live artifact with the Artifact tool (action "read"); it saves the page to a file.
 // 2. npm run live-check -- <saved-artifact.html>
 // Answers one of: live matches dist/ on this branch; live matches an earlier commit (merged but not yet live:
@@ -14,7 +14,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).name;
 const PAGE = `dist/${SITE}.html`;
 const saved = process.argv.slice(2).find(a => !a.startsWith("--"));
-if (!saved) { console.log("Usage: npm run live-check -- <saved-artifact.html> [--save]"); process.exit(2); }
+if (!saved) {
+  console.log("Usage: npm run live-check -- <saved-artifact.html> [--save]");
+  try { const s = JSON.parse(readFileSync(join(ROOT, "site.json"), "utf8")); console.log(`Live: ${s.live}\nTest: ${s.test}`); } catch {}
+  process.exit(2);
+}
 
 // the artifact host wraps the page in its own skeleton; the page starts at its <title> line and ends before </body></html>
 const dist = readFileSync(join(ROOT, PAGE), "utf8");

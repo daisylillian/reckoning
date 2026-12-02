@@ -1,9 +1,10 @@
 name: Set up Playwright
 description: Install the npm dependencies and Chromium, with the browser cached between runs.
+# Kit file from revision-kit: change it there, then run `npm run sync-kit` in each site.
 runs:
   using: composite
   steps:
-    - run: npm ci --no-audit --no-fund
+    - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       shell: bash
     - id: pw
       run: echo "v=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
