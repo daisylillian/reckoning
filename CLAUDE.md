@@ -8,6 +8,7 @@ Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Insp
 - Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026; carries version 11, the quotation fixes and answer shuffle, since 2 Dec 2026). Only versions Daisy has approved go here.
 - Test link: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1. **The standing test link for every set from now on (Daisy, 29 Oct 2026): never make a new one.** A new thread republishes to it by passing it as `url` (the Artifact tool reads it first); redeploys leave `capabilities` out. (Made for the refinement set, PR #7; earlier test links were LwnytKSw3vKZiuR2fFVQ1M, XmiWhSxUFMqwnSGfwbAoie, HYaHeFKZQrWQoJbvhwYigZ and BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
 - Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
+- Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
 
 ## Three layers, kept apart

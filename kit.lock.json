@@ -1,0 +1,14 @@
+{
+  "kit": "daisylillian/revision-kit",
+  "version": "1.0.0",
+  "commit": "2f69464",
+  "files": {
+    ".gitattributes": "4318b688909108b0",
+    ".github/actions/setup-playwright/action.yml": "5bfb954a7a8b98e3",
+    ".github/workflows/check.yml": "7d57896703d27121",
+    "tools/build.mjs": "1ba7c33128242288",
+    "tools/from-artifact.py": "af057f341a720ec5",
+    "tools/live-check.mjs": "d0190159b8f68002",
+    "tools/sync-kit.mjs": "16d92dda3b132e84"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "reckoning",
+  "title": "Reckoning",
+  "text": "An Inspector Calls",
+  "exam": "AQA GCSE English Literature (8702) Paper 2, Section A",
+  "page": "dist/reckoning.html",
+  "prefix": "rk",
+  "live": "https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN",
+  "test": "https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1",
+  "source": "the QUOTES bank (src/content/quotes.js)"
+}
