@@ -92,13 +92,13 @@ ACT.rvPick=b=>{nbSet("rv."+b.dataset.r+"."+b.dataset.q,b.dataset.k);save();reren
   const pn=panel("rivals","Rival readings",`<p class="note">Questions where two readings both have evidence. Sort the lines for each, then compare.</p>${rivalsHTML()}`,{d:2});
   return i<0?h+pn:h.slice(0,i)+pn+h.slice(i)}}
 
-/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------- */
+/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------(lines shown in a shuffled order per claim, so the odd one out is not always in the same place) ---------- */
 const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)));
 function weighView(){
   const pool=weighPool();if(!pool.length)return `${head("Quotations","Weigh the evidence","")}${empty("No claims yet")}`;
   const st=gstate("weigh",()=>({i:0,ans:null,score:0}));st.i=Math.min(st.i,pool.length);
   if(st.i>=pool.length)return `${head("Quotations","Weigh the evidence","")}<section class="panel flat gend"><p class="big">${st.score} of ${pool.length}</p><p>Tentative words and a fairer claim do more work than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`;
-  const w=pool[st.i],shown=w.lines.map((id,i)=>({id,i}));
+  const w=pool[st.i];if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};const shown=st.ord.o.map(i=>({id:w.lines[i],i}));
   return `${head("Quotations","Weigh the evidence","Here is a claim that says too much. Three lines might support it, but one of them argues against it. Find the one, then say the claim more fairly.")}
   <section class="panel flat weigh"><p class="count">Claim ${st.i+1} of ${pool.length}. Score ${st.score}.</p><p class="weigh-claim">${rich(w.claim)}</p>
    <p class="note">Which line argues against it?</p>
