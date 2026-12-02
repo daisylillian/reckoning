@@ -76,10 +76,18 @@ function boardBody(k){
   if(k==="timer")return `<div class="board-timers">${[1,3,5,10].map(m=>clockHTML("cls"+m,m,m+" minute"+(m>1?"s":""))).join("")}</div>`;
   return ""}
 VIEWS.classroom=()=>`${head("In the classroom","Classroom","Big, plain boards for the front of the room. Press Present in the bar for larger text. Answers stay covered until you tap them.")}
+  <div class="row cls-tools"><button type="button" class="btn pri" data-act="clsBoardMode">Board mode</button><button type="button" class="btn" data-act="clsFull">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="printPage" data-what="board">Print</button></div>
+  <button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button>
   <div class="row cls-focus" role="group" aria-label="What the boards follow"><span class="lab">Boards follow</span><span class="seg">${segBtns("clsFocusKind",clsFocus().k,[["all","The whole play"],["person","A person"],["act","An act"]])}</span>${clsFocus().k==="person"?`<label class="sr" for="cls-fid">Person</label><select id="cls-fid" data-ch="clsFocusId">${PPL.map(p=>`<option value="${p.id}"${clsFocus().id===p.id?" selected":""}>${esc(p.name)}</option>`).join("")}</select>`:clsFocus().k==="act"?`<label class="sr" for="cls-fid">Act</label><select id="cls-fid" data-ch="clsFocusId">${ACTL.map(a=>`<option value="${a.n}"${String(clsFocus().id)===String(a.n)?" selected":""}>${esc(actLabel(a.n))}</option>`).join("")}</select>`:""}</div>
   <div class="row cls-pick" role="group" aria-label="Boards">${BOARDS.map(([k,l])=>`<button type="button" class="tog" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`).join("")}<button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}">Present</button></div>
   <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}>${boardBody(V.cls)}</section>`;
 ACT.clsPick=b=>{V.cls=b.dataset.k;rerender()};
+/* Board mode hides everything but the board (Escape or the button leaves it); Full screen asks the browser, and falls back to Board mode */
+ACT.clsBoardMode=()=>{if(R.dataset.boardmode!==undefined)delete R.dataset.boardmode;else{R.dataset.boardmode="";toast("Press Escape to leave board mode")}};
+ACT.clsFull=()=>{const el=$("#board");const no=()=>toast("Full screen isn’t available here: try Board mode");try{const p=el&&el.requestFullscreen?el.requestFullscreen():null;if(!p)no();else if(p.catch)p.catch(no)}catch(e){no()}};
+ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&R.dataset.boardmode!==undefined)delete R.dataset.boardmode});
+window.addEventListener("hashchange",()=>{if(R.dataset.boardmode!==undefined&&!/^#classroom/.test(location.hash))delete R.dataset.boardmode});
 ACT.clsFocusKind=b=>{V.clsF={k:b.dataset.v,id:b.dataset.v==="person"?"birling":b.dataset.v==="act"?"1":""};V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsFocusId=t=>{V.clsF=Object.assign({},clsFocus(),{id:t.value});V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerender()};

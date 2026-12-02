@@ -375,9 +375,29 @@ const JOURNEYS = {
     await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     await page.locator('#main .soon-ck input').first().check(); await page.waitForTimeout(450);
     ok(/"ck"/.test(await store(page, "rk-u-notes") || ""), "a checklist tick is saved under rk-u-notes");
-    await goto(page, "help"); ok(await count("#hp-list details.hp") >= C.HELP.length, "How to use opens a heading for each help item");
-    ok((await page.textContent("#main")).includes(C.ABOUT.title), "the About text closes the help page");
+    await goto(page, "help"); ok(await page.evaluate(() => document.querySelector("#hdlg").open && location.hash === "#soon"), "an old #help link opens How to use over the same page");
+    ok(await count("#hp-list details.hp") >= C.HELP.length, "How to use opens a heading for each help item");
+    ok((await page.textContent("#hdlg")).includes(C.ABOUT.title), "the About text closes the guide");
+    await page.fill("#hp-q", "Recall"); ok(await page.$$eval("#hp-list .hp-grp", s => s.some(x => x.hidden) && s.some(x => !x.hidden)), "filtering hides the groups with nothing left");
+    await page.click('#hdlg [data-act="closeHelp"]'); ok(!(await page.evaluate(() => document.querySelector("#hdlg").open)), "Close shuts the guide");
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press("?"); ok(await page.evaluate(() => document.querySelector("#hdlg").open && location.hash === "#soon"), "? opens it over the page too");
+    await page.keyboard.press("Escape");
     clean(errors); await ctx.close();
+  },
+  async "Classroom board controls"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await goto(page, "classroom");
+      ok((await page.$$eval("#main .cls-tools button", b => b.map(x => x.textContent.trim()))).join(",") === "Board mode,Full screen,Copy text,Print", `${w}px: the four board controls, in order`);
+      await page.click('#main [data-act="clsBoardMode"]');
+      ok(await page.evaluate(() => document.documentElement.dataset.boardmode !== undefined && getComputedStyle(document.querySelector(".mast")).display === "none"), `${w}px: Board mode hides the bar`);
+      await page.keyboard.press("Escape");
+      ok(await page.evaluate(() => document.documentElement.dataset.boardmode === undefined), `${w}px: Escape leaves board mode`);
+      await page.click('#main [data-act="clsBoardMode"]'); await page.click(".board-exit");
+      ok(await page.evaluate(() => document.documentElement.dataset.boardmode === undefined), `${w}px: the button leaves it too`);
+      clean(errors); await ctx.close();
+    }
   },
   async "games: Who said it? and the ledger"() {
     const { ctx, page, errors } = await fresh();
