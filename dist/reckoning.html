@@ -2497,10 +2497,19 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start .btn{justify-self:start;margin-top:6px}
 
 /* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
-.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:.7rem}
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:.74rem}
 .tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
 .menu-btn .mb-now{text-transform:none;letter-spacing:0}
+
+/* proportions matched with the sister books (Daisy, 3 Dec 2026): on phones every button is a full tap target, as in Hereafter
+   (44px, small buttons and chips 40px, the toolbar 40px); the toolbar lettering above is at Hereafter's size (.74rem here, where the root is 16px) */
+@media (max-width:640px){
+ .seg button,.tog,.btn,.opt{min-height:44px}
+ .btn.sm,button.chip,.chip{min-height:40px}
+ .tools .tog,.tools .seg button,.tools>.disp>.tog{min-height:40px}
+ .quotes>.quote .q-actions .btn{min-height:40px}
+}
 
 /* ================= Recall and reference set =================
    Copy on quotation cards, Glossary group chips and "every line", the people map on People, Whose line is it? on the ticket,
