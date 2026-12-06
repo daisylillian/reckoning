@@ -53,10 +53,6 @@ function progressStats(){
   const parts=[Math.min(1,acts/tot)*25,Math.min(1,looked/20)*20,Math.min(1,cnt("review")/10)*20,Math.min(1,wrote/6)*20,Math.min(1,sealsEarned().length/SEALS.length)*15];
   return {acts,tot,looked,kept,wrote,reviews:cnt("review"),pct:Math.round(parts.reduce((a,b)=>a+b,0)),eggs:U.eggs.length,eggsTot:EGGS.length,
   lines:[`Acts read: ${acts} of ${ACTL.length}`,`Lines looked at closely: ${looked} of ${QB.filter(q=>q.ex).length}`,`Due for review today: ${dueToday()}`,`Seals: ${sealsEarned().length} of ${SEALS.length}`,`Edna’s list: ${U.eggs.length} of ${EGGS.length}`]}}
-const PORT_LINES=[[0,"The glass is empty. Edna has not poured yet."],[15,"Edna has started to pour."],[40,"Half a glass: Mr Birling would call that a good start."],[70,"Nearly full. Do not spill it."],[95,"Full to the brim. Raise it to the Inspector."]];
-function portLevel(P){
-  P=P||progressStats();const line=PORT_LINES.filter(x=>P.pct>=x[0]).pop()[1];
-  return `<div class="port-level" style="--level:${P.pct}%;--lv:${P.pct/100}" data-pct="${P.pct}" data-egg="glass"><span class="pl-art" aria-hidden="true">${art("glass")||art("decanter")||""}</span><span class="pl-bar" role="img" aria-label="Port level: ${P.pct} out of 100"><i style="width:${P.pct}%"></i></span><p class="pl-t"><b>Port level ${P.pct}%.</b> ${esc(line)} <span class="note">A rough picture of what you have done, not a prediction of a mark.</span></p></div>`}
 /* Curtain call: what finding everything on Edna’s list gives (Settings, Lighting) */
 function curtainRise(){if(S.calm||matchMedia("(prefers-reduced-motion: reduce)").matches){R.dataset.curtain="up";return}
   R.dataset.curtain="rising";setTimeout(()=>{R.dataset.curtain="up"},1600)}

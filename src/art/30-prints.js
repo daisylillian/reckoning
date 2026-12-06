@@ -380,7 +380,7 @@
   /* the sideboard: the decanter drains act by act; the telephone */
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+
-   at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
+   `<g data-egg="glass">${at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))}<rect x="766" y="84" width="40" height="30" fill="transparent"/></g>`+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
    `<g data-egg="portrait">${E("xg",800,52,15,19)}${E("xd",800,52,12,16)}${P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z")}</g>`,"st-side")+
   /* the door: once the bell has rung, someone is standing in it */
   G("",R("xk",944,30,128,6)+R("xk",950,36,116,130)+R("st-doorlight",960,46,96,120)+`<path class="xk st-leaf" d="M960 46L1030 40V166L960 166Z"/>`+C("xg",1022,108,2.2)+

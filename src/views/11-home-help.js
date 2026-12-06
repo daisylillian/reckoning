@@ -1,5 +1,4 @@
 /* ================= VIEWS: title page and How to use ================= */
-const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 /* the three doors: Learn the play, Practise, The exam */
 const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
@@ -23,7 +22,7 @@ const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},n
  ["edna","edna","Edna’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
+  const res=resumeTarget();
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
   const due={due:typeof dueToday==="function"?dueToday():0};
@@ -45,13 +44,12 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">${P.pct}% of the port poured · ${n} of ${EGGS.length} secrets found</p>`:""}
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>
  <div class="bk-title prog-leaf">
   ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
-  <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
   <p class="pg-play">A play in three acts, first staged in 1945. This is the English Department’s guide to it.</p>
@@ -65,7 +63,7 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
+  ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};

@@ -31,6 +31,8 @@ button.iq{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
 button.iq:hover{background:var(--hl);border-bottom-style:solid}
 .qchip{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--round);padding:3px 11px;font-size:.92rem;text-align:left;min-height:34px}
 .th{border-color:currentColor;background:var(--card)}.th-R{color:var(--th-R)}.th-C{color:var(--th-C)}.th-W{color:var(--th-W)}.th-Y{color:var(--th-Y)}.th-H{color:var(--th-H)}
+/* on quotation cards the idea tags are plain labels, as on the other sites: one ink, a hairline, no colour per idea (6 Dec 2026) */
+figure.quote .chip.th{color:var(--muted);border-color:var(--rule-2);background:transparent;border-radius:2px}
 /* dialogs */
 dialog.ex-dlg,dialog#sdlg,dialog#edlg,dialog.sw-dlg{color:var(--ink);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:18px;background:var(--card);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}

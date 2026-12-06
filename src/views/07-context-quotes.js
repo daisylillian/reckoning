@@ -6,8 +6,9 @@ const dykItem=x=>typeof x==="string"?{title:"",text:x,label:"",sym:""}:{title:x&
 const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol[d.sym];return s?`<span class="dyk-em" aria-hidden="true">${s}</span>`:""};
 const dykText=x=>dykItem(x).text;
 const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
-/* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
-const DYK_ON=["home","play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+/* a fact slip at the foot of a page: no page has one now (6 Dec 2026). The facts live on Context, under Did you know?,
+   as on the other sites. Add a route here to bring a slip back to that page. */
+const DYK_ON=[];
 function dykSlip(r){
   const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
   const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;

@@ -879,6 +879,8 @@ button.iq{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
 button.iq:hover{background:var(--hl);border-bottom-style:solid}
 .qchip{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--round);padding:3px 11px;font-size:.92rem;text-align:left;min-height:34px}
 .th{border-color:currentColor;background:var(--card)}.th-R{color:var(--th-R)}.th-C{color:var(--th-C)}.th-W{color:var(--th-W)}.th-Y{color:var(--th-Y)}.th-H{color:var(--th-H)}
+/* on quotation cards the idea tags are plain labels, as on the other sites: one ink, a hairline, no colour per idea (6 Dec 2026) */
+figure.quote .chip.th{color:var(--muted);border-color:var(--rule-2);background:transparent;border-radius:2px}
 /* dialogs */
 dialog.ex-dlg,dialog#sdlg,dialog#edlg,dialog.sw-dlg{color:var(--ink);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:18px;background:var(--card);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
@@ -3296,7 +3298,7 @@ const ART={
   /* the sideboard: the decanter drains act by act; the telephone */
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+
-   at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
+   `<g data-egg="glass">${at(776,112,1,PR.glass())+at(794,112,1,PR.glass(false))}<rect x="766" y="84" width="40" height="30" fill="transparent"/></g>`+`<g class="st-phone">${at(850,112,1,PR.phone())}</g>`+
    `<g data-egg="portrait">${E("xg",800,52,15,19)}${E("xd",800,52,12,16)}${P("xk","M800 40a5.6 5.6 0 1 0 .01 0zM790.6 66q9.4-12 18.8 0z")}</g>`,"st-side")+
   /* the door: once the bell has rung, someone is standing in it */
   G("",R("xk",944,30,128,6)+R("xk",950,36,116,130)+R("st-doorlight",960,46,96,120)+`<path class="xk st-leaf" d="M960 46L1030 40V166L960 166Z"/>`+C("xg",1022,108,2.2)+
@@ -7354,11 +7356,11 @@ reveal:"«pink and intimate» is the room before the Inspector. Priestley asks f
 reveal:"The doorbell opens the evening and the telephone closes it: «a police inspector is on his way here». The play ends where it could begin again, which may be a warning."},
 {id:"s32",riddle:"He left in a hurry, or perhaps he did not. Look for what he did not take.",how:"tap",arg:"hat",hint:"It appears on his page once you have read the act in which he goes.",
 reveal:"The play does not tell us whether the Inspector was a policeman at all. A hat on a peg would make him an ordinary visitor, which is one reading of him. This hat is Edna’s idea, not Priestley’s."},
-{id:"s33",riddle:"Raise the glass: port, champagne and cigars begin the evening.",how:"tap",arg:"glass",hint:"On the title page, in the picture of how far you have got.",qid:"q08",
+{id:"s33",riddle:"Raise the glass: port, champagne and cigars begin the evening.",how:"tap",arg:"glass",hint:"In the drawing room at the top of the page, on the sideboard.",qid:"q08",
 reveal:"The evening starts with a toast «for lower costs and higher prices». A dinner party that begins with business, and ends with a death, is the play’s whole shape."},
 {id:"s34",riddle:"Press the badge of the school this book was made for.",how:"tap",arg:"crest",hint:"At the very bottom of the page, and at the very top.",
 reveal:"Fisher More’s motto is Fides, Labore, Caritas: faith, work and love. The last word is the root of the English word charity, which is exactly what the committee in the play withheld."},
-{id:"s35",riddle:"Come back after six in the evening: the play has only one.",how:"evening",arg:"",hint:"It depends on when you open the page.",
+{id:"s35",riddle:"Put the evening back in the order it really happened.",how:"visit",arg:"chain",hint:"A page that tells the story twice, in two orders.",
 reveal:"The dinner in the play is in spring 1912, and Sybil’s committee refused help about two weeks before it. The whole evening depends on timing, and so does the Inspector’s arrival."},
 {id:"s36",riddle:"Share the blame out equally, and read it two ways.",how:"ledger-equal",arg:"",hint:"In the Responsibility ledger, give everyone the same share.",qid:"q51",
 reveal:"The Inspector will not rank them: «each of you helped to kill her.» Giving everyone the same share is the opposite of ranking, and the ledger reads it as one of two possible readings."},
@@ -8506,7 +8508,7 @@ VIEWS.person=a=>{
   const first=p.first&&QUOTE(p.first);
   const ringTok=p.id==="sheila"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="takeRing" aria-pressed="${!!V.ring}">${art("ring")}<span>${V.ring?"You are holding the ring":"Take off the ring"}</span></button>`:p.id==="gerald"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="giveRing"${V.ring?"":" disabled"}>${art("ring")}<span>${V.ring?"Hand the ring back":"Hold out your hand"}</span></button>`:"";
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc?`<p><span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span> <span class="note">${esc(ARC_NOTE[p.arc]||"")}</span></p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
+  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
@@ -8546,8 +8548,9 @@ const dykItem=x=>typeof x==="string"?{title:"",text:x,label:"",sym:""}:{title:x&
 const dykSym=d=>{const s=d.sym&&typeof ART!=="undefined"&&ART.symbol&&ART.symbol[d.sym];return s?`<span class="dyk-em" aria-hidden="true">${s}</span>`:""};
 const dykText=x=>dykItem(x).text;
 const dykHTML=x=>{const d=dykItem(x);return d.text?`<li class="dyk-item">${dykSym(d)}<span>${d.title?`<b>${esc(d.title)}.</b> `:""}${rich(d.text)}</span></li>`:""};
-/* fun facts sprinkled through the guide: one slip at the foot of these pages, a different fact per page and per day */
-const DYK_ON=["home","play","act","people","person","ideas","idea","quotes","glossary","games","exam","organiser","trace","write","soon","planner","book"];
+/* a fact slip at the foot of a page: no page has one now (6 Dec 2026). The facts live on Context, under Did you know?,
+   as on the other sites. Add a route here to bring a slip back to that page. */
+const DYK_ON=[];
 function dykSlip(r){
   const m=$("#main .view");if(!m||!DYK_ON.includes(r.v)||(r.a&&SUBROUTES.includes(r.v))||$(".dyk-slip",m))return;
   const dyk=DYKS.filter(x=>dykText(x));if(!dyk.length)return;
@@ -9553,10 +9556,6 @@ function progressStats(){
   const parts=[Math.min(1,acts/tot)*25,Math.min(1,looked/20)*20,Math.min(1,cnt("review")/10)*20,Math.min(1,wrote/6)*20,Math.min(1,sealsEarned().length/SEALS.length)*15];
   return {acts,tot,looked,kept,wrote,reviews:cnt("review"),pct:Math.round(parts.reduce((a,b)=>a+b,0)),eggs:U.eggs.length,eggsTot:EGGS.length,
   lines:[`Acts read: ${acts} of ${ACTL.length}`,`Lines looked at closely: ${looked} of ${QB.filter(q=>q.ex).length}`,`Due for review today: ${dueToday()}`,`Seals: ${sealsEarned().length} of ${SEALS.length}`,`Edna’s list: ${U.eggs.length} of ${EGGS.length}`]}}
-const PORT_LINES=[[0,"The glass is empty. Edna has not poured yet."],[15,"Edna has started to pour."],[40,"Half a glass: Mr Birling would call that a good start."],[70,"Nearly full. Do not spill it."],[95,"Full to the brim. Raise it to the Inspector."]];
-function portLevel(P){
-  P=P||progressStats();const line=PORT_LINES.filter(x=>P.pct>=x[0]).pop()[1];
-  return `<div class="port-level" style="--level:${P.pct}%;--lv:${P.pct/100}" data-pct="${P.pct}" data-egg="glass"><span class="pl-art" aria-hidden="true">${art("glass")||art("decanter")||""}</span><span class="pl-bar" role="img" aria-label="Port level: ${P.pct} out of 100"><i style="width:${P.pct}%"></i></span><p class="pl-t"><b>Port level ${P.pct}%.</b> ${esc(line)} <span class="note">A rough picture of what you have done, not a prediction of a mark.</span></p></div>`}
 /* Curtain call: what finding everything on Edna’s list gives (Settings, Lighting) */
 function curtainRise(){if(S.calm||matchMedia("(prefers-reduced-motion: reduce)").matches){R.dataset.curtain="up";return}
   R.dataset.curtain="rising";setTimeout(()=>{R.dataset.curtain="up"},1600)}
@@ -10277,7 +10276,7 @@ VIEWS.book=()=>{
   ${panel("notes","Your notes and drafts",(noted.length||doneSteps()||answered?`<ul class="list">${noted.length?`<li>${noted.length} note${noted.length===1?"":"s"} on quotations: ${noted.slice(0,8).map(id=>`<button type="button" class="qchip" data-act="explode" data-q="${esc(id)}">${QUOTE(id)?esc(QUOTE(id).text.slice(0,36))+"…":esc(id)}</button>`).join(" ")}</li>`:""}${doneSteps()?`<li>${doneSteps()} step${doneSteps()===1?"":"s"} written in Step by step. ${goBtn("steps","Open","sm")}</li>`:""}${answered?`<li>${answered} Interrogation answer${answered===1?"":"s"}. ${goBtn("games.interrogate","Open","sm")}</li>`:""}</ul>`:`<p class="note">Notes you write in Look closer, Step by step and the Interrogation will gather here.</p>`)+(ledgerSet?`<p class="note">Your Responsibility ledger is saved. ${goBtn("games.ledger","Open it","sm")}</p>`:""))}
   ${panel("words",`Terms (${w.length})`,w.length?`<ul class="list words">${w.map((x,i)=>`<li><b>${esc(x.w)}</b> ${esc(x.m)} <button type="button" class="link" data-act="dropWord" data-i="${i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Press “Keep term” next to a method in Look closer to collect it here.</p>`,{d:2})}
   ${panel("seals","Seals",sealsHTML())}
-  ${panel("progress","Your progress",`${portLevel()}<ul class="list progress"><li>Acts read: ${acts} of ${ACTL.length}</li><li>Quotations looked closer at: ${looked} of ${QB.filter(q=>q.ex).length}</li><li>Lines kept: ${kept.length}</li><li>Games: ${[["who","Who said it?"],["tf","True or false"],["order","Order the chain"],["gap","Fill the gap"],["pink","Pink or hard?"]].map(([k,l])=>best(k,"best")?l+" best "+best(k,"best"):"").filter(Boolean).join(", ")||"not played yet"}</li><li>Reviews due: ${dueToday()} ${goBtn("games.review","Review today","sm")}</li><li>Reviews finished: ${cnt("review")}</li><li>Edna’s list: ${U.eggs.length} of ${EGGS.length} found ${goBtn("edna","Open","sm")}</li></ul>`)}
+  ${panel("progress","Your progress",`<ul class="list progress"><li>Acts read: ${acts} of ${ACTL.length}</li><li>Quotations looked closer at: ${looked} of ${QB.filter(q=>q.ex).length}</li><li>Lines kept: ${kept.length}</li><li>Games: ${[["who","Who said it?"],["tf","True or false"],["order","Order the chain"],["gap","Fill the gap"],["pink","Pink or hard?"]].map(([k,l])=>best(k,"best")?l+" best "+best(k,"best"):"").filter(Boolean).join(", ")||"not played yet"}</li><li>Reviews due: ${dueToday()} ${goBtn("games.review","Review today","sm")}</li><li>Reviews finished: ${cnt("review")}</li><li>Edna’s list: ${U.eggs.length} of ${EGGS.length} found ${goBtn("edna","Open","sm")}</li></ul>`)}
   ${panel("trail","Your trail",trail.length?`<ol class="trail">${trail.slice(0,12).map(([k,t,iso])=>`<li><button type="button" class="link" data-go="${esc(k)}">${esc(t)}</button> <span class="note">${esc(ago(iso))}</span></li>`).join("")}</ol>`:`<p class="note">The pages you open will appear here.</p>`)}
   ${panel("mywork","My work",`<div class="bp-sw"><p>Save everything in this notebook to a file, or bring it back from one. Do this before you clear your browser, and to move to another computer.</p><div class="row"><button type="button" class="btn pri" data-sw-open>Save or move my work</button></div></div>`)}`};
 ACT.dropWord=b=>{const i=+b.dataset.i;if(U.words[i]){U.words.splice(i,1);save();rerender()}};
@@ -10369,7 +10368,6 @@ function boardRefresh(){if(ROUTE.v==="classroom"&&V.cls==="explode")rerender()}
 CH.clsP=t=>{V.clsP=t.value;rerender()};
 
 /* ================= VIEWS: title page and How to use ================= */
-const greeting=()=>{const h=new Date().getHours();return h<5?"Late, then.":h<12?"Good morning.":h<18?"Good afternoon.":"Good evening."};
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 /* the three doors: Learn the play, Practise, The exam */
 const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
@@ -10393,7 +10391,7 @@ const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},n
  ["edna","edna","Edna’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();const dyk=DYKS.filter(x=>dykText(x));const fact=dyk.length?dykItem(dyk[dayIndex()%dyk.length]):null;
+  const res=resumeTarget();
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
   const due={due:typeof dueToday==="function"?dueToday():0};
@@ -10415,13 +10413,12 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">${P.pct}% of the port poured · ${n} of ${EGGS.length} secrets found</p>`:""}
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>
  <div class="bk-title prog-leaf">
   ${res?`<button type="button" class="ribbon" data-go="${esc(res.key)}" aria-label="Ribbon: continue reading at ${esc(res.title)}"></button>`:`<i class="ribbon" aria-hidden="true"></i>`}
-  <p class="tp-top"><span class="tp-greet">${greeting()}</span><span class="tp-ed">Tonight, at eight</span></p>
   <p class="pg-pres">J. B. Priestley’s</p>
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
   <p class="pg-play">A play in three acts, first staged in 1945. This is the English Department’s guide to it.</p>
@@ -10435,7 +10432,7 @@ VIEWS.home=()=>{
  <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
-  ${lot?panel("lot","Line of the day",`<div class="tp-lot ticket" data-who="${esc(lot.who)}"><p class="tk-stub" aria-hidden="true"><span>Admit one</span><b>No. ${String(dayIndex()%1000).padStart(3,"0")}</b></p><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
+  ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
