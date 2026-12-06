@@ -212,3 +212,5 @@ Small changes so the three sites behave alike (audit: https://claude.ai/artifact
 
 ## Header and toolbar set (2 Dec 2026)
 The three sites' headers now behave alike. Here: the toolbar buttons, labels (Show, Class) and the Menu word use Hereafter's spaced capitals (Daisy, 2 Dec 2026; the one exception to the no-capitals rule, noted in CLAUDE.md), in `99-ease.css`. The Step by step stairs (`STAIRS_IC`) is the same drawing as on the sister sites. The hint after Show (`.showhint`) now appears whenever the strip fits on one row without spilling (`fitHint()` in `01-app-core.js`, from `drawTools`, resize and font load) instead of only above 1500px; the Show and Class labels stay on tablets (hidden only at 1180–1240px, where the one-row strip is tight). The Look closer lens stays Reckoning's own icon (rule 8: no ✳).
+
+- **Proportions (6 Dec 2026).** On phones (max 640px) buttons are full tap targets as in Hereafter (44px; small buttons, chips and the toolbar 40px) and the toolbar capitals are Hereafter's size (about 11.9px). Rules at the end of the stylesheet that holds the toolbar style.
