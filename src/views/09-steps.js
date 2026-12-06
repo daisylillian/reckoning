@@ -48,7 +48,7 @@ ACT.sbRetry=b=>{delete V.sb.mc[b.dataset.k];rerender()};
 function sbBar(cur){const on=sbTeachOn();
   return `<nav class="sbbar" aria-label="Step by step"><ol class="sbdots"><li><button type="button" data-go="steps" class="sbdot sbhome${cur==="start"?" cur":""}" aria-current="${cur==="start"?"page":"false"}" title="The start"><span class="n" aria-hidden="true">⌂</span><span class="t">Start</span></button></li>${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" data-go="steps.${s.id}" class="sbdot${d===3?" done":d?" part":""}${cur===s.id?" cur":""}" aria-current="${cur===s.id?"page":"false"}" title="Step ${s.n}: ${esc(s.t)}${d===3?" (kept)":""}">${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<span class="n" aria-hidden="true">${d===3?"✓":s.n}</span><span class="t">${esc(s.t)}</span></button></li>`}).join("")}</ol><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${on}">Teachers</button></nav>`}
 ACT.sbTeach=()=>{sbPut("teach",!sbTeachOn());save();rerender();sbRefocus(".sbteach");toast(sbTeachOn()?"Teacher notes are on":"Teacher notes are off")};
-function sbHead(st){return `<header class="sbhead head"><div class="sbnum" aria-hidden="true">${st.n}</div><div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
+function sbHead(st){return `<header class="sbhead head">${artOf("sbs",st.id)?`<span class="sbhead-ic" aria-hidden="true">${artOf("sbs",st.id)}</span>`:`<div class="sbnum" aria-hidden="true">${st.n}</div>`}<div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
   <div class="sbshort"><p class="lab">In short</p><p class="sbsl">${st.short.map(s=>`<span>${esc(s)}</span>`).join(" ")}</p>${sbSay(st.short.join(" "))}</div>`}
 function sbWords(st,extra){const w=arr(st.words).concat(arr(extra));return w.length?fold("Words to know",`<dl class="sbwords">${w.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`,{cls:"sbfold"}):""}
 function sbFoot(st){const c=sbCk(st.id),i=SBST.indexOf(st),prev=SBST[i-1],next=SBST[i+1],all=sbDone(st.id)===3;
@@ -63,21 +63,33 @@ ACT.sbChk=b=>{const [id,j]=b.dataset.k.split(":"),a=sbCk(id).slice();while(a.len
 const sbPage=(body,cur)=>`<div class="sbv" data-sb="${esc(cur)}">${sbBar(cur)}${body}</div>`;
 
 /* ---------- start ---------- */
+/* Laid out like Hereafter's start (title with a line from the play and a drawing, In short, five tickets in a row, the grade,
+   the examiner and the levels side by side, teacher notes), drawn in this site's own stamps and type. */
+const SB_LEVELS=[["m","The core. Everyone learns this first."],["u","Learn this next. It helps you move up."],["x","For pupils working towards a 5."]];
 function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last)&&last!=="steps"&&last!=="steps.teachers";
   const nextStep=SBST.find(s=>sbDone(s.id)<3);
-  const aim=[[1,"From a 3 to a 4","Must know: the core of every step."],[3,"From a 4 to a 5","Everything: more quotations and a sentence to push each one."]];
-  const ao=arr(EXM.aos);
-  return `<header class="sbhero head"><p class="sbkick">Calm, step by step</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
-   <p class="lede">A calmer way through An Inspector Calls. The play, the people, the ideas and the quotations, in small pieces, then one paragraph of your own.</p>
-   <p class="sbsl sbthree"><span>Five steps.</span> <span>One thing on the screen at a time.</span> <span>Three ticks to keep a step.</span></p>${sbSay("A calmer way through An Inspector Calls. Five steps. One thing on the screen at a time. Three ticks to keep a step.")}</header>
-  <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Each ends with three ticks.</p>
-   <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}">${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<span class="n" aria-hidden="true">${s.n}</span><b>${esc(s.h)}</b><span>${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
+  const aim=[[1,"4","Working towards a 4","Get the core of every step secure.","Shows: Must know. Add Useful when you are ready."],[3,"5","Working towards a 5","More quotations, and a sentence to push each one.","Shows: everything, including Stretch."]];
+  const ao=arr(EXM.aos),ep=QUOTE("q21");
+  return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
+   ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who))}, Act ${ep.act}</cite></blockquote>`:""}
+   <p class="lede">The Inspector takes one person at a time. So can you: the play, the people, the ideas and the quotations in small pieces, then one paragraph of your own.</p></div>
+   ${artOf("sbhero")?`<figure class="sbhero-art" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
+  <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through An Inspector Calls.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through An Inspector Calls. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
+  <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
+   <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}"><span class="n" aria-hidden="true">${s.n}</span>${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<b>${esc(s.h)}</b><span class="sbgoal">${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
    <div class="row sbgo">${nextStep?`<button type="button" class="btn pri big" data-go="steps.${nextStep.id}">${sbDone(nextStep.id)||nextStep.n>1?"Carry on with":"Start with"} Step ${nextStep.n}: ${esc(nextStep.t)} →</button>`:`<button type="button" class="btn pri big" data-go="write.worked">All five kept. Practise a full essay →</button>`}${lastOK?`<button type="button" class="btn" data-go="${esc(last)}">Back to where you were</button>`:""}</div></section>
   <section class="sbsec sbaim" aria-labelledby="sb-aim"><h3 class="ph3" id="sb-aim">Which grade are you working towards?</h3>
-   <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,t,d])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
-   <p class="note">This sets Show at the top of the page. You can change it any time: Must know, + Useful or + Stretch.</p></section>
-  ${fold("What the examiner wants",`<ul class="sbaol">${ao.map(a=>`<li><span class="ao-tag">${esc(a.ao)}</span> <b>${esc(a.marks)} marks.</b> ${rich(a.means||"")}</li>`).join("")}</ul><p class="note">${rich((EXM.paper&&arr(EXM.paper.facts)[2])||"")}</p>`,{cls:"sbfold"})}
-  <section class="sbbox sbtcta"><h3 class="ph3">Teacher notes</h3><p>Notes for each step, a quick diagnosis table and a plan for six sessions sit behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></section>`}
+   <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
+   <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
+  <div class="sbtwo">
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">Four things</h3>
+    <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
+    <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
+   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
+    <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
+    <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
+  </div>
+  <section class="sbbox sbtcta"><span class="sbtc-em" aria-hidden="true">${artOf("emblem","classroom")}</span><div><h3 class="ph3">Teacher notes</h3><p>A note for each step, a quick diagnosis table and a plan for six sessions, behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></div></section>`}
 
 /* ---------- step 1: the story, ten moments, one on screen ---------- */
 function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),i=n-1,m=SBSP[i];if(!m)return empty("The story is not written yet");
@@ -85,7 +97,7 @@ function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),
   const act=m.act==="end"?"The end":"Act "+m.act;
   const opts=shuffleStable([(next||prev).t].concat(SBSP.filter(x=>x!==m&&x!==(next||prev)).map(x=>x.t).slice(i%3,i%3+2)),i);
   const ask=next?`Which moment comes next after ‘${esc(m.t)}’?`:`Which moment comes just before ‘${esc(m.t)}’?`;
-  const dots=`<ol class="sbspine" aria-label="The ten moments">${SBSP.map((x,k)=>`<li${k&&x.act!==SBSP[k-1].act?` class="newact"`:""}><button type="button" data-go="steps.story.${k+1}" class="sbsp${k===i?" cur":""}" aria-current="${k===i}" aria-label="Moment ${k+1}: ${esc(x.t)}"><span class="n">${k+1}</span><span class="t">${esc(x.t)}</span></button></li>`).join("")}</ol>`;
+  const dots=`<ol class="sbspine" aria-label="The ten moments">${SBSP.map((x,k)=>`<li${k&&x.act!==SBSP[k-1].act?` class="newact"`:""}><button type="button" data-go="steps.story.${k+1}" class="sbsp${k===i?" cur":""}" aria-current="${k===i}" aria-label="Moment ${k+1}: ${esc(x.t)}">${artOf("sbm",x.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbm",x.id)}</span>`:""}<span class="n">${k+1}</span><span class="t">${esc(x.t)}</span></button></li>`).join("")}</ol>`;
   return sbHead(st)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
    <article class="sbcard"><p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
    <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
