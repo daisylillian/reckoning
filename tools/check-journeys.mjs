@@ -420,6 +420,8 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh(390);
     await page.click("#menu-btn");
     ok(await page.isVisible("#menu"), "the Menu opens");
+    ok(await page.isVisible('#menu [data-go="play"]') && !(await page.isVisible('#menu [data-go="exam"]')), "the Menu opens on its first group, the rest folded");
+    await page.locator("#menu .mg", { has: page.locator('[data-go="exam"]') }).locator(".mg-h").click();
     await page.click('#menu [data-go="exam"]');
     ok(await until(page, () => location.hash === "#exam"), "Menu opens the exam room");
     ok(await noOverflow(page), "the exam room fits a phone");
@@ -533,6 +535,21 @@ const JOURNEYS = {
     }
     await goto(page, "arcs"); await page.locator('#main [data-act="mapPick"]').first().click(); await page.waitForTimeout(100);
     ok(!/Birling Birling/.test(await page.textContent("#main")), "the people map labels are first names");
+    clean(errors); await ctx.close();
+  },
+  async "trace: a person's thread, step by step"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "trace");
+    await page.click('#main [data-go="trace.person.sheila"]');
+    ok(await until(page, () => location.hash === "#trace.person.sheila"), "a person opens their thread");
+    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "the thread lists their lines, step by step");
+    ok(await page.$$eval("#main .tr-wide .tr-dot", d => d.length) >= 3, "their lines light up on the whole play");
+    await page.locator('#main .tr-step [data-act="explode"]').first().click();
+    ok(await page.isVisible("#dlg"), "Look closer opens from a step");
+    await page.keyboard.press("Escape");
+    await goto(page, "trace.idea.R");
+    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too");
+    ok(/Trace: Responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
     clean(errors); await ctx.close();
   },
 };
