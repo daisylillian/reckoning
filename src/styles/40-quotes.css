@@ -13,7 +13,7 @@
 .quote::after{content:"";position:absolute;right:12px;top:12px;width:36px;height:44px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat;pointer-events:none}
 [data-who="birling"]{--who-art:var(--sil-birling)}[data-who="sybil"]{--who-art:var(--sil-sybil)}[data-who="sheila"]{--who-art:var(--sil-sheila)}[data-who="gerald"]{--who-art:var(--sil-gerald)}
 [data-who="eric"]{--who-art:var(--sil-eric)}[data-who="inspector"]{--who-art:var(--sil-inspector)}[data-who="eva"]{--who-art:var(--sil-eva)}[data-who="edna"]{--who-art:var(--sil-edna)}[data-who="sd"]{--who-art:var(--sil-sd)}
-.quote.sd{background:color-mix(in oklab,var(--card),var(--sage) 9%);border-left:4px dashed var(--sage)}
+.quote.sd{background:color-mix(in oklab,var(--card),var(--sage) 9%)}
 .quote.sd .q-text{font-family:var(--f-body);font-style:italic}
 .q-text{margin:0 0 8px;font-size:1.2rem;line-height:1.5;font-weight:500}
 .q-text p{margin:0}
@@ -31,6 +31,10 @@ button.iq{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
 button.iq:hover{background:var(--hl);border-bottom-style:solid}
 .qchip{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--round);padding:3px 11px;font-size:.92rem;text-align:left;min-height:34px}
 .th{border-color:currentColor;background:var(--card)}.th-R{color:var(--th-R)}.th-C{color:var(--th-C)}.th-W{color:var(--th-W)}.th-Y{color:var(--th-Y)}.th-H{color:var(--th-H)}
+/* idea tags are plain labels, as on the other sites: one ink, a hairline, no colour per idea (6 Dec 2026). The idea cards and pages keep their colours. */
+.chip.th{color:var(--ink);border-color:var(--rule-2);background:transparent;border-radius:2px}
+figure.quote .chip.th{color:var(--muted)}
+.sbtab.th:not([aria-pressed="true"]){color:var(--ink);border-color:var(--rule-2)}
 /* dialogs */
 dialog.ex-dlg,dialog#sdlg,dialog#edlg,dialog.sw-dlg{color:var(--ink);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:18px;background:var(--card);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
@@ -61,13 +65,13 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .xb-terms{list-style:none;padding:0}.xb-terms li{margin:0 0 .5em}.xb-terms b{font-family:var(--f-head);font-stretch:88%;color:var(--port)}
 .xb-claim{font-weight:600}
 .xb-chain{display:grid;gap:10px}@media (min-width:640px){.xb-chain{grid-template-columns:1fr 1.4fr}}
-.xb-here{border-left:4px solid var(--red);padding-left:10px}
+.xb-here{}
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
 .xb-lk:hover{transform:translateX(3px);border-color:var(--ink)}
 .xb-lk small{display:block;color:var(--muted);font-family:var(--f-type)}
 .xb-rev{display:block;width:100%;text-align:left;border:1.5px dashed var(--rule-2);background:var(--card);border-radius:2px;padding:10px 13px;line-height:1.5}
 .xb-rev .mono{color:var(--red);margin-right:6px}
-.xb-into{border-left:4px solid var(--sage);padding-left:12px;margin-top:10px}
+.xb-into{margin-top:10px}
 /* Stretch: the Inspector's notebook, off the record */
 .ex-box.ex-stretch{--ink:var(--note-ink);--muted:var(--note-muted);--port:var(--note-acc);--card:color-mix(in oklab,var(--note-bg),var(--note-ink) 8%);--rule:color-mix(in oklab,var(--note-bg),var(--note-ink) 25%);--rule-2:var(--note-muted);
  color:var(--note-ink);background:var(--note-bg);background-image:none;border:0;border-top:3px solid var(--note-acc);line-height:1.6;padding:16px 16px 18px;transform:rotate(calc(var(--tilt) * -.4deg))}

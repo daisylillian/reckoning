@@ -71,8 +71,8 @@ details.panel>summary::before{min-width:1.8em;padding:0;background:none!importan
 /* ---------- quotations: an index card, the speaker named in colour ---------- */
 .quote::before,.quote::after{display:none}
 .quote.kept::before{display:block}
-.quote{padding:18px 20px 14px;transform:none;box-shadow:0 1px 0 var(--rule),0 10px 18px -16px var(--shadow)}
-.quote.sd{border-left:3px solid var(--sage)}
+.quote{padding:18px 20px 14px;transform:none;box-shadow:none}
+.quote.sd{border-left-width:1px}
 
 /* ---------- games: one stock, the emblem does the work ---------- */
 .cards.games .game-card{--tk:var(--card)!important;border:1px solid var(--rule-2);border-left:2px dashed color-mix(in oklab,var(--ink),transparent 60%)}
@@ -111,7 +111,7 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 .dyk-item p{margin:0}
 .list.dyk .dyk-item{list-style:none;margin-bottom:12px}
 .dyk-em svg{width:44px;height:44px}
-.dyk-slip{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;max-width:760px;margin:26px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--rule-2);border-left:3px solid var(--red)}
+.dyk-slip{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;max-width:760px;margin:26px 0 8px;padding:14px 16px;background:var(--card);border:1px solid var(--rule-2)}
 .dyk-slip .dyk-em svg{width:52px;height:52px}
 .dyk-slip .dyk-h{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red)}
 .dyk-slip p{margin:0}

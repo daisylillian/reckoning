@@ -169,6 +169,12 @@
   seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
+ /* Step by step: a stamp for each of the five steps, one for each of the ten moments, and the plate on the start page
+    (the Inspector at the foot of the stairs, the red thread climbing them one step at a time) */
+ const SBS={story:"chain",people:"bust",ideas:"spool",quotes:"lens",essay:"nib"};
+ ART.sbs={};for(const k in SBS)ART.sbs[k]=emb(S[SBS[k]](),"em-"+SBS[k]);
+ const SBM={dinner:"glass",bell:"bell",sacked:"factory",milwards:"cameo",gerald:"coupe",sybil:"gavel",eric:"tumbler",speech:"trilby",hoax:"masks",phone:"phone"};
+ ART.sbm={};for(const k in SBM)ART.sbm[k]=emb(S[SBM[k]](),"em-"+SBM[k]);
 
  /* ================= PLATES: paper, a printer's double rule, the symbols ================= */
  const rule=(w,h)=>`<rect class="qs st-rule" x="5" y="5" width="${w-10}" height="${h-10}" style="stroke-width:1.6"/><rect class="qs st-rule" x="9" y="9" width="${w-18}" height="${h-18}" style="stroke-width:.6"/>`;
@@ -264,4 +270,5 @@
 <filter id="st-e" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
+ ART.sbhero=plate(240,200,C("qgl an-gl",168,64,62)+at(150,122,2.5,S.stairs())+figure(44,182,70)+TH("M58 176C92 170 104 150 126 146S150 124 168 118S186 98 196 74",2.6,1),{cls:"sb-hero"});
 })();
