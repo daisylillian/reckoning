@@ -2234,19 +2234,21 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 /* Through the year (src/features/year.js): a charm hanging from the foot of the masthead. The red thread, gaslight gold, one ink. */
 .yr{position:absolute;left:0;right:0;bottom:-30px;height:30px;pointer-events:none;z-index:31}
 .yr button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;color:inherit;min-height:0}
-.yr-wire{position:absolute;left:7%;width:86%;top:0;height:22px;overflow:visible}
+.yr-wire{position:absolute;left:7%;width:86%;top:2px;height:22px;overflow:visible}
+/* an Edwardian picture rail, the string pinned to it: the trim always hangs from something */
+.yr-advent::before,.yr-christmas::before,.yr-newyear::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(#8a5a2a,#5a3418 60%,#3b2210);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 .yr-wire path{fill:none;stroke:var(--string);stroke-width:1.4}
 .yr-b{position:absolute;top:13px;width:22px;height:24px;margin-left:-11px;display:grid;justify-items:center;align-content:start}
 .yr-b i{display:block;width:8px;height:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;border:1px solid var(--rule-2);background:var(--card-0);position:relative;box-sizing:border-box}
 .yr-b i::before{content:"";position:absolute;left:1px;right:1px;top:-3px;height:3px;background:var(--gilt-ink)}
 .yr-b.lit i{--yr-core:#f2b33d;--yr-hi:#fff0c2;--yr-halo:rgba(255,186,72,.66);background:radial-gradient(circle at 38% 34%,#fffdf4 0 16%,var(--yr-hi) 32%,var(--yr-core) 76%);border-color:#d9962a;box-shadow:0 0 3px 1px var(--yr-halo),0 0 11px 3px var(--yr-halo);animation:yr-glow calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
 .yr-b.lit i::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:radial-gradient(circle,var(--yr-halo) 0,rgba(255,186,72,.2) 38%,transparent 68%);pointer-events:none;animation:yr-halo calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
-@keyframes yr-glow{0%,100%{filter:brightness(1.1)}50%{filter:brightness(.6) saturate(.8);box-shadow:0 0 1px 0 var(--yr-halo)}}
+@keyframes yr-glow{0%,100%{filter:brightness(1.1)}50%{filter:brightness(.82) saturate(.85);box-shadow:0 0 1px 0 var(--yr-halo)}}
 @keyframes yr-halo{0%,100%{opacity:1;transform:scale(1.1)}50%{opacity:.2;transform:scale(.6)}}
 /* festive details: gilt baubles at three of the hooks, and mistletoe where the string ends */
-.yr-orn{position:absolute;top:0;width:12px;height:20px;margin-left:-6px;pointer-events:none}
+.yr-orn{position:absolute;top:0;width:16px;height:24px;margin-left:-8px;pointer-events:none}
 .yr-orn svg,.yr-mist svg{width:100%;height:100%;display:block}
-.yr-chain{width:9px;height:26px;margin-left:-4.5px;top:1px}
+.yr-chain{width:12px;height:36px;margin-left:-6px;top:1px}
 .yr-mist{position:absolute;right:calc(7% - 16px);top:-2px;width:32px;height:30px;pointer-events:none}
 .yr-leaf{fill:#5f7a45}.yr-berry{fill:#fbf4e2;stroke:#c9b98f;stroke-width:.6}
 .yr-b.today i{width:10px;height:13px}
@@ -2284,6 +2286,15 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 @media print{.yr{display:none!important}}
 .mast:has(#menu:not([hidden])) .yr,.mast:has(.menu-btn[aria-expanded="true"]) .yr{display:none}
 .mast:has([aria-expanded="true"]) .yr{display:none}
+
+/* the title page at Christmas (html.yr-xmas, 1 Dec to 6 Jan): holly on the programme, and snow falling past the cover */
+:root.yr-xmas .bk-card::after{content:"";position:absolute;left:-10px;top:-14px;width:60px;height:39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='%233f5a36' d='M3 9C7 7 9 4 9 1C12 4 15 4 18 3C17 6 18 9 21 11C17 11 14 13 13 16C10 13 6 12 3 9Z'/%3E%3Cpath fill='%233f5a36' d='M37 9C33 7 31 4 31 1C28 4 25 4 22 3C23 6 22 9 19 11C23 11 26 13 27 16C30 13 34 12 37 9Z'/%3E%3Cpath fill='none' stroke='%2322351d' stroke-width='.7' d='M5 9C10 9 15 10 19 11M35 9C30 9 25 10 21 11'/%3E%3Ccircle fill='%23c8233a' cx='17' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='23' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='20' cy='20.5' r='3.2'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='16' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='22' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='19' cy='19.5' r='.9'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:2}
+:root.yr-xmas .bk-cover::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2.2px 2.2px at 18px 24px,rgba(246,240,228,.9) 50%,transparent 60%),radial-gradient(1.6px 1.6px at 70px 80px,rgba(246,240,228,.75) 50%,transparent 60%),radial-gradient(2.6px 2.6px at 110px 40px,rgba(246,240,228,.85) 50%,transparent 60%),radial-gradient(1.4px 1.4px at 40px 150px,rgba(246,240,228,.7) 50%,transparent 60%),radial-gradient(2px 2px at 140px 120px,rgba(246,240,228,.8) 50%,transparent 60%);background-size:120px 120px,180px 180px,180px 180px,120px 120px,180px 180px;animation:yr-snow 36s linear infinite;opacity:.9}
+@keyframes yr-snow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:20px 360px,-30px 360px,30px 360px,-20px 360px,10px 360px}}
+:root[data-calm] :root.yr-xmas .bk-cover::after{display:none}
+@media (prefers-reduced-motion:reduce){:root.yr-xmas .bk-cover::after{display:none}}
+:root.yr-xmas .bk-card{z-index:1}
+@media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
    controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
@@ -9604,16 +9615,16 @@ const YR_ART={
  clock:'<svg viewBox="0 0 34 34"><circle class="yr-ink" cx="17" cy="17" r="15"/><circle class="yr-face" cx="17" cy="17" r="12"/><path class="yr-hand" d="M17 17V7M17 17V8.5"/><circle class="yr-ink" cx="17" cy="17" r="1.6"/></svg>',
  ring:'<svg viewBox="0 0 30 36"><path class="yr-gold" d="M10 10L15 3L20 10L15 14Z"/><circle class="yr-band" cx="15" cy="23" r="10"/></svg>',
  liner:'<svg viewBox="0 0 48 24"><path class="yr-ink" d="M2 14H46L41 22H8Z"/><path class="yr-ink" d="M10 9H38V14H10Z"/><path class="yr-gold" d="M13 2H17V9H13ZM20 2H24V9H20ZM27 2H31V9H27ZM34 2H38V9H34Z"/></svg>'};
-const YR_BAUBLE='<svg viewBox="0 0 12 20"><path class="yr-gold" d="M4.5 3H7.5V6H4.5Z"/><circle class="yr-gold" cx="6" cy="12.5" r="5.5"/><path d="M3 11.5C4 10 8 10 9 11.5" fill="none" stroke="#fff4d6" stroke-width=".8" opacity=".8"/></svg>';
-const YR_CHAIN='<svg viewBox="0 0 12 34"><g fill="none" stroke-width="2.4"><ellipse cx="6" cy="5" rx="3.6" ry="4.6" stroke="#c8233a"/><ellipse cx="6" cy="13" rx="3.6" ry="4.6" stroke="#e2b75a"/><ellipse cx="6" cy="21" rx="3.6" ry="4.6" stroke="#2f6b6a"/><ellipse cx="6" cy="29" rx="3.6" ry="4.6" stroke="#c8233a"/></g></svg>';
+const YR_BAUBLE='<svg viewBox="0 0 16 24"><path d="M8 0V5" stroke="#8a6420" stroke-width="1"/><path d="M5.5 4H10.5V7.5H5.5Z" fill="#b88a2e"/><circle cx="8" cy="15" r="7.5" fill="var(--bb,#c8233a)"/><path d="M1.5 13.5C4 11.5 12 11.5 14.5 13.5" fill="none" stroke="#f7e3a0" stroke-width="1.2" opacity=".9"/><path d="M1.6 17C4 19 12 19 14.4 17" fill="none" stroke="#f7e3a0" stroke-width="1" opacity=".7"/><ellipse cx="5.2" cy="12" rx="1.8" ry="2.6" fill="#fff" opacity=".55"/></svg>';
+const YR_CHAIN='<svg viewBox="0 0 16 48"><ellipse cx="8" cy="6" rx="5.5" ry="5.2" fill="none" stroke="#c8233a" stroke-width="3"/><rect x="6.3" y="9.5" width="3.4" height="11" rx="1.7" fill="#e2b75a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="24" rx="5.5" ry="5.2" fill="none" stroke="#2f6b6a" stroke-width="3"/><rect x="6.3" y="27.5" width="3.4" height="11" rx="1.7" fill="#c8233a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="42" rx="5.5" ry="5.2" fill="none" stroke="#e2b75a" stroke-width="3"/></svg>';
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
-function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();if(!T)return;const host=$("#mast");if(!host)return;let h="";
+function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="newyear"){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
   for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i,cls="yr-b"+(i<=lit?" lit":"");
    h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-act="yrDoor" data-n="'+i+'" style="'+st+'" aria-label="A light for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="'+st+'" aria-hidden="true"><i></i></span>'}
   /* an Edwardian parlour: paper chains looped from the rail, gilt baubles between */
-  for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-chain':'')+'" style="left:'+(7+k*(86/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_CHAIN:YR_BAUBLE)+'</span>'}
+  for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-chain':'')+'" style="left:'+(7+k*(86/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_CHAIN:YR_BAUBLE.replace("var(--bb,#c8233a)",k===12?"#d9a43a":"#c8233a"))+'</span>'}
   h+='<span class="yr-mist" aria-hidden="true">'+YR_MIST+'</span>';
   h+=T.k==="advent"?'<span class="yr-end" aria-hidden="true">'+YR_ART.cracker+'</span>':'<button type="button" class="yr-end yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="A Christmas cracker. Pull it">'+YR_ART.cracker+'</button>'}
  else{const D=YD[T.k];if(!D||!QUOTE(D.qid))return;h='<button type="button" class="yr-hang yr-'+esc(D.charm)+'" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': something hanging from the masthead"><i class="yr-str" aria-hidden="true"></i>'+(YR_ART[D.charm]||"")+'</button>'}
