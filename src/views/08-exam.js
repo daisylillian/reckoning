@@ -36,7 +36,7 @@ VIEWS.exam=()=>{
 VIEWS.pastq=()=>{
   const years=yearsOf(PQL);
   return `${head("Paper 2, Section A","Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
-  ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
+  ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm"):"")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;

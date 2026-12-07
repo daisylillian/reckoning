@@ -1,0 +1,26 @@
+/* Pick the evidence (games.pick) and Link it (games.link): src/features/evidence.js.
+   The eight lines sit as case-file slips in two columns; a chosen slip takes the red thread down its edge.
+   After Compare, the guide's lines keep the thread in gaslight gold and the rest fade back. */
+.pk .pq-focus{margin:6px 0 12px}
+.pk-count,.pk-sum{font-family:var(--f-ui);margin:8px 0}
+.pk-count{color:var(--muted)}
+.pk-lines{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.pk-lines{grid-template-columns:1fr 1fr}}
+.pk-li{display:flex;flex-direction:column;gap:6px;margin:0}
+.pk-line,.lk-opt{display:flex;flex-direction:column;gap:4px;height:100%;border-left-width:4px}
+.pk-q{font-family:var(--f-body);font-size:1.02rem;line-height:1.4}
+.pk-who{font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.pk-line.on{border-color:var(--string);background:color-mix(in oklab,var(--string) 7%,var(--card));outline:none}
+.pk-line[disabled]{opacity:1}
+.pk-li.ours .pk-line,.pk-li.right .pk-line{border-left-color:var(--gilt)}
+.pk-li.right .pk-line{border-color:var(--good);background:color-mix(in oklab,var(--good) 12%,var(--card))}
+.pk-li.wrong .pk-line{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--card))}
+.pk-li.dim .pk-line{opacity:.55}
+.pk-v{font-size:.95rem;line-height:1.45;padding:0 4px 0 8px;border-left:2px solid var(--rule)}
+.pk-tag{display:inline-block;font-family:var(--f-ui);font-size:.78rem;padding:1px 7px;border:1.5px solid currentColor;border-radius:var(--radius);margin-right:4px;vertical-align:1px}
+.pk-tag.pk-best{color:var(--gilt-ink)}
+.pk-tag.pk-alt{color:var(--sage-ink)}
+.pk-tag.pk-trap{color:var(--bad)}
+.lk .game-q figcaption{margin-top:4px}
+.lk-ask{margin:14px 0 8px}
+.lk .choices{display:grid;gap:10px}
