@@ -93,5 +93,5 @@ Daisy's pictures and the references were the inspiration, not the artwork: the p
 - A second guide on the same engine, if wanted: the engine already reads one play from `src/content/`.
 
 ## Like Hereafter: Menu and Trace (Daisy, 7 Dec 2026)
-- [x] The Menu folds like Hereafter's: Title page, then one heading per group that opens a grid of cards; the group holding the current page opens with it. No full-screen sheet on phones. Built 7 Dec 2026, on the test link.
-- [x] Trace works like Hereafter's: the whole play on one line at the top with the traced lines lit and joined, the picker, then the thread step by step (act headings with the person's act summary, each line with what it shows and Look closer), How it changes and an essay question. Your trail names what was traced. Built 7 Dec 2026, on the test link.
+- [x] The Menu folds like Hereafter's: Title page, then one heading per group that opens a grid of cards; the group holding the current page opens with it. No full-screen sheet on phones. Built 7 Dec 2026. Live as version 18, 7 Dec 2026 (PR #21).
+- [x] Trace works like Hereafter's: the whole play on one line at the top with the traced lines lit and joined, the picker, then the thread step by step (act headings with the person's act summary, each line with what it shows and Look closer), How it changes and an essay question. Your trail names what was traced. Built 7 Dec 2026. Live as version 18, 7 Dec 2026 (PR #21).
