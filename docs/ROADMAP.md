@@ -83,7 +83,7 @@ Daisy's pictures and the references were the inspiration, not the artwork: the p
 - [ ] Daisy looks at the drawings on phones and in each lighting, and says what to change.
 
 ## Through the year (Daisy, 7 Dec 2026)
-- [x] Seasonal charms that reward coming back: advent lights (a line a day to place, 1 to 24 December), Christmas, New Year, Halloween (Goole and ‘ghoul’), Remembrance, Valentine’s Day and the Titanic, each opening one bank quotation. Built 7 Dec 2026.
+- [x] Seasonal charms that reward coming back: advent lights (a line a day to place, 1 to 24 December), Christmas, New Year, Halloween (Goole and ‘ghoul’), Remembrance, Valentine’s Day and the Titanic, each opening one bank quotation. Built 7 Dec 2026. Live as version 16, 7 Dec 2026 (PR #20).
 
 ## Later
 - Self-assessment ticks (`U.self`), plans (`U.plan`) and a Resources shelf, if wanted.
