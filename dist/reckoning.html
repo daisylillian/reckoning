@@ -2265,6 +2265,13 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 .yr-q{font-family:var(--f-body);font-style:italic;margin-bottom:2px}
 .yr-who{margin:0 0 6px;font-family:var(--f-ui);font-size:.82rem;color:var(--muted)}
 .yr-which summary{cursor:pointer;font-family:var(--f-ui);font-size:.85rem;color:var(--red);margin-bottom:6px}
+/* the Through the year list on Edna’s list: plain ruled rows (not secrets, so not counted or struck through) */
+.yr-sec{margin-top:22px}
+.yr-ul{list-style:none;margin:0;padding:0}
+.yr-li{padding:10px 4px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
+.yr-li p{margin:0}
+.yr-li-t{font-family:var(--f-head);font-size:1.02rem}
+.yr-li.got .yr-li-t{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.yr,.yr *,.yr *::after{animation:none!important}}
 @media print{.yr{display:none!important}}
 
@@ -9612,11 +9619,11 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
  const body=frAllowed(q.act)?`<p class="ec-t yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</p><details class="yr-which"><summary>${q.sd?"Where is it?":"Who said it?"}</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-row">${yrLook(q)}${nav}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}</p>`;
  yrCard(YR_ART.cracker,`Advent <b>door ${n} of 24</b>`,body)};
 
-/* ---------- Through the year, on Edna's list ---------- */
+/* ---------- Through the year, on Edna's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
- const row=(ok,t,r)=>`<li class="secret${ok?" found":""}"><p class="riddle">${ok?"✓ "+t:t}</p><p class="${ok?"reveal":"note"}">${r}</p></li>`;
- return _e(a,b)+panel("year","Through the year",`<p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="secrets">`+
-  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a light for each day, and a line to place"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when)):"").join("")+`</ul>`)}}
+ const row=(ok,t,r)=>`<li class="yr-li${ok?" got":""}"><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
+ return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+
+  YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a light for each day, and a line to place"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when)):"").join("")+`</ul></section>`}}
 yrTrim();
 /* ================= PROGRESS: counters, seals, the port level, Curtain call =================
    Counters live in U.notes.n.<name> (bump("review") adds one), so saved work already covers them. Seals are worked out from the counters and the rest of
