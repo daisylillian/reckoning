@@ -117,10 +117,54 @@ details.fold>summary{padding:8px 12px}
 .th-node:hover:not([disabled]){transform:scale(1.25);border-color:var(--ink)}
 .th-node.lit{background:var(--who-c,var(--string));border-color:color-mix(in oklab,var(--who-c,var(--string)),#000 25%);transform:scale(1.2)}
 .th-node[disabled]{opacity:.3}
-.trace-pick .row{gap:6px;margin-bottom:8px}
-.trace-detail .trace-acts{padding-left:1.2em}
-.trace-step{margin-bottom:12px}
-.trace-step h4{font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--port)}
+/* Trace (Hereafter's model): the whole play on one line, the picker, then the thread step by step */
+.tr-scope{margin:4px 0 18px;padding:12px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tr-scope-h{margin:0 0 2px;font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
+.tr-scope-h b{color:var(--ink);font-weight:500}
+.tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-base{stroke:var(--rule-2);stroke-width:1.5}
+.tr-sep{stroke:var(--rule-2);stroke-width:1.5}
+.tr-tick{stroke:var(--rule-2);stroke-width:1}
+.tr-al{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:15px;fill:var(--ink)}
+.tr-at{font-family:var(--f-body);font-style:italic;font-size:13px;fill:var(--muted)}
+.tr-band.locked{opacity:.35}
+.tr-ph{display:none}
+.tr-ph .tr-al{font-size:14px}
+@media (max-width:640px){.tr-wide{display:none}.tr-ph{display:block}}
+.tr-arc{fill:none;stroke:var(--string);stroke-width:2}
+.tr-dot{fill:var(--string);stroke:var(--card);stroke-width:2}
+.tr-pick{display:grid;gap:10px;margin:0 0 6px}
+.tr-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
+.tr-lab{margin:6px 0 0;font-family:var(--f-ui);font-weight:500;color:var(--ink)}
+.tr-lab em{display:block;font-family:var(--f-body);font-weight:400;font-size:.82rem;color:var(--muted)}
+.tr-opts{display:flex;flex-wrap:wrap;gap:6px}
+.tr-empty{margin-top:14px}
+.tr-trail{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.tr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:8px}
+.tr-kind{margin:0;font-family:var(--f-body);font-style:italic;color:var(--port)}
+.tr-name{margin:2px 0 4px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--ink)}
+.tr-thesis{margin:0;max-width:62ch;font-size:1.05rem}
+.tr-count{margin:0;text-align:right;font-family:var(--f-ui);font-size:.85rem;color:var(--muted);flex:none}
+.tr-count b{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2.2rem;line-height:1;color:var(--string)}
+.tr-steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.tr-steps::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:0;border-left:2px dotted var(--string)}
+.tr-act{position:relative;padding:14px 0 4px 58px}
+.tr-act .locked{margin:0}
+.tr-act-h{margin:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.25rem;color:var(--port)}
+.tr-act-h span{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
+.tr-act-p{margin:4px 0 0;max-width:70ch;color:var(--muted)}
+.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start;padding:14px 0 14px 58px;border-bottom:1px solid var(--rule)}
+.tr-no{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--string);background:var(--card);display:grid;place-items:center;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--string)}
+.tr-body h5{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:1.02rem;color:var(--ink)}
+.tr-body blockquote{margin:0 0 4px;padding:0;font-family:var(--f-body);font-size:1.08rem;color:var(--port)}
+.tr-body cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.tr-body p{margin:0;max-width:70ch}
+.tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 14px}
+.tr-essay>div{border:1px solid var(--ink);padding:14px 16px;background:var(--card)}
+.tr-essay h4{margin:2px 0 6px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
+.tr-essay p{margin:0 0 6px}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:52px}.tr-act{padding-left:52px}.tr-no{width:38px;height:38px;font-size:1rem}.tr-steps::before{left:18px}.tr-essay{grid-template-columns:1fr}.tr-head{align-items:flex-start}}
+@media print{.tr-scope{display:none}}
 
 /* an act's cover is floated beside the opening; panels make room for it rather than sliding underneath */
 :is(#v-act,.view):has(>figure.cover-art) .panel{display:flow-root}

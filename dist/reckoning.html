@@ -456,16 +456,24 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .menu-btn::before{content:"";width:16px;height:10px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 50%/72% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1.6px no-repeat}
 .menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
 .mb-now{display:inline;font-family:var(--f-poster);font-style:italic;font-weight:400;font-size:1.02rem;opacity:.85;padding-left:12px;margin-left:2px;border-left:1px solid color-mix(in oklab,currentColor,transparent 65%)}.mb-now:empty{display:none}
-.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:18px var(--gutter) 22px;max-height:min(80vh,680px);overflow:auto;box-shadow:0 26px 44px -14px rgba(0,0,0,.45);display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+/* the Menu folds like Hereafter's: Title page, then group headings that open a grid of cards */
+.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:12px var(--gutter) 16px;max-height:min(84vh,760px);overflow:auto;box-shadow:0 18px 30px -18px rgba(0,0,0,.45)}
 .menu[hidden]{display:none}
-.menu .mg{margin-bottom:6px}.menu .mg-h{display:flex;align-items:center;gap:10px;font-family:var(--f-poster);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--port);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
-.menu .mg-h svg.emb{width:30px;height:30px;flex:none}
-.menu .ntab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:6px;background:none;padding:7px 8px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
+.menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
+.menu .mg{margin-top:6px}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.menu .mg-h:hover{border-color:var(--port)}
+.menu .mg-l{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.menu .mg-l[hidden]{display:none}
+.menu .ntab{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:2px;background:none;padding:8px 10px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
 .menu .ntab .nt-e{width:28px;height:28px;flex:none}
 .menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.3}
-.menu .ntab:hover{background:var(--hl)}
-.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink)}
-.menu .ntab[aria-current="true"] small{color:inherit;opacity:.85}
+.menu .ntab:hover{background:var(--hl);border-color:var(--rule-2)}
+.menu .ntab[aria-current="true"]{border-color:var(--port);box-shadow:inset 0 0 0 1px var(--port);color:var(--port)}
+@media (min-width:360px) and (max-width:640px){.menu .mg-l{grid-template-columns:1fr 1fr}}
+@media (max-width:359px){.menu .mg-l{grid-template-columns:1fr}}
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
@@ -520,8 +528,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
-/* on a phone the Menu opens as a full sheet, as in the sister books */
-@media (max-width:640px){.menu{position:fixed;top:0;bottom:0;max-height:none;z-index:85;border-top:0}}
+
 
 /* PAGES: poster heads, programme pages (the folding sections), cards, the title page (now a programme: 32-programme.css), the colophon.
    The family shape (Commonplace, Hereafter): a small italic kicker, a big title with a red first letter, a lede; folding
@@ -1621,10 +1628,54 @@ details.fold>summary{padding:8px 12px}
 .th-node:hover:not([disabled]){transform:scale(1.25);border-color:var(--ink)}
 .th-node.lit{background:var(--who-c,var(--string));border-color:color-mix(in oklab,var(--who-c,var(--string)),#000 25%);transform:scale(1.2)}
 .th-node[disabled]{opacity:.3}
-.trace-pick .row{gap:6px;margin-bottom:8px}
-.trace-detail .trace-acts{padding-left:1.2em}
-.trace-step{margin-bottom:12px}
-.trace-step h4{font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--port)}
+/* Trace (Hereafter's model): the whole play on one line, the picker, then the thread step by step */
+.tr-scope{margin:4px 0 18px;padding:12px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tr-scope-h{margin:0 0 2px;font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
+.tr-scope-h b{color:var(--ink);font-weight:500}
+.tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
+.tr-base{stroke:var(--rule-2);stroke-width:1.5}
+.tr-sep{stroke:var(--rule-2);stroke-width:1.5}
+.tr-tick{stroke:var(--rule-2);stroke-width:1}
+.tr-al{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:15px;fill:var(--ink)}
+.tr-at{font-family:var(--f-body);font-style:italic;font-size:13px;fill:var(--muted)}
+.tr-band.locked{opacity:.35}
+.tr-ph{display:none}
+.tr-ph .tr-al{font-size:14px}
+@media (max-width:640px){.tr-wide{display:none}.tr-ph{display:block}}
+.tr-arc{fill:none;stroke:var(--string);stroke-width:2}
+.tr-dot{fill:var(--string);stroke:var(--card);stroke-width:2}
+.tr-pick{display:grid;gap:10px;margin:0 0 6px}
+.tr-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
+.tr-lab{margin:6px 0 0;font-family:var(--f-ui);font-weight:500;color:var(--ink)}
+.tr-lab em{display:block;font-family:var(--f-body);font-weight:400;font-size:.82rem;color:var(--muted)}
+.tr-opts{display:flex;flex-wrap:wrap;gap:6px}
+.tr-empty{margin-top:14px}
+.tr-trail{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.tr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:8px}
+.tr-kind{margin:0;font-family:var(--f-body);font-style:italic;color:var(--port)}
+.tr-name{margin:2px 0 4px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--ink)}
+.tr-thesis{margin:0;max-width:62ch;font-size:1.05rem}
+.tr-count{margin:0;text-align:right;font-family:var(--f-ui);font-size:.85rem;color:var(--muted);flex:none}
+.tr-count b{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2.2rem;line-height:1;color:var(--string)}
+.tr-steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.tr-steps::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:0;border-left:2px dotted var(--string)}
+.tr-act{position:relative;padding:14px 0 4px 58px}
+.tr-act .locked{margin:0}
+.tr-act-h{margin:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.25rem;color:var(--port)}
+.tr-act-h span{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
+.tr-act-p{margin:4px 0 0;max-width:70ch;color:var(--muted)}
+.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start;padding:14px 0 14px 58px;border-bottom:1px solid var(--rule)}
+.tr-no{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--string);background:var(--card);display:grid;place-items:center;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--string)}
+.tr-body h5{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:1.02rem;color:var(--ink)}
+.tr-body blockquote{margin:0 0 4px;padding:0;font-family:var(--f-body);font-size:1.08rem;color:var(--port)}
+.tr-body cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.tr-body p{margin:0;max-width:70ch}
+.tr-essay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 14px}
+.tr-essay>div{border:1px solid var(--ink);padding:14px 16px;background:var(--card)}
+.tr-essay h4{margin:2px 0 6px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
+.tr-essay p{margin:0 0 6px}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:52px}.tr-act{padding-left:52px}.tr-no{width:38px;height:38px;font-size:1rem}.tr-steps::before{left:18px}.tr-essay{grid-template-columns:1fr}.tr-head{align-items:flex-start}}
+@media print{.tr-scope{display:none}}
 
 /* an act's cover is floated beside the opening; panels make room for it rather than sliding underneath */
 :is(#v-act,.view):has(>figure.cover-art) .panel{display:flow-root}
@@ -2401,7 +2452,6 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 .q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
 
 /* ---------- emblems in the menu: kept small ---------- */
-.menu .mg-h svg.st-emb{width:30px;height:30px;flex:none}
 .menu .ntab .nt-e svg{width:28px;height:28px}
 
 /* ---------- Did you know?: a fact with its stamp, and the slip that sprinkles them through the guide ---------- */
@@ -7885,7 +7935,11 @@ const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles 
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
 const MENU_EMB=["learn","practise","examroom","notebook"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
-const menuHTML=()=>TABS.map((g,i)=>`<div class="mg"><p class="mg-h">${artOf("emblem",MENU_EMB[i])}${GROUP_NAMES[i]}</p>${g.map(mItem).join("")}</div>`).join("")+`<div class="mg"><p class="mg-h">${artOf("emblem","help")}About the book</p>${ABOUT_LINKS.map(mItem).join("")}</div>`;
+/* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
+const mGroup=(i,name,items)=>`<div class="mg"><button type="button" class="mg-h" id="mg-h-${i}" data-act="mgTog" aria-expanded="false" aria-controls="mg-l-${i}">${name}</button><div class="mg-l" id="mg-l-${i}" role="group" aria-labelledby="mg-h-${i}" hidden>${items.map(mItem).join("")}</div></div>`;
+const menuHTML=()=>`<button type="button" class="ntab m-top" data-tab="home" data-go="home">Title page</button>`+TABS.map((g,i)=>mGroup(i,GROUP_NAMES[i],g)).join("")+mGroup(TABS.length,"About the book",ABOUT_LINKS);
+function mgSet(g,on){const h=g&&g.querySelector(".mg-h"),l=g&&g.querySelector(".mg-l");if(!h||!l)return;h.setAttribute("aria-expanded",String(on));l.hidden=!on}
+function mgOpenCurrent(){const m=$("#menu");if(!m)return;const cur=m.querySelector('.mg [aria-current="true"]'),gc=cur&&cur.closest(".mg");m.querySelectorAll(".mg").forEach((g,i)=>mgSet(g,gc?g===gc:i===0))}
 function syncTabs(r){const cur=TABOF[r.v]||r.v;$$("[data-tab]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===cur)));const mb=$("#menu-btn");if(mb){const t=$(`#tabs [data-tab="${cur}"]`);$(".mb-now",mb).textContent=t?t.textContent:r.v==="home"?"Title page":""}}
 function closeMenu(){const m=$("#menu");if(m&&!m.hidden){m.hidden=true;$$('[data-act="menu"]').forEach(x=>x.setAttribute("aria-expanded","false"))}}
 const tgBtn=(act,k,label,on,title)=>`<button type="button" class="tog" data-act="${act}"${k?` data-k="${k}"`:""} aria-pressed="${!!on}" title="${esc(title||"")}">${label}</button>`;
@@ -7939,6 +7993,7 @@ function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Ideas"}
+  if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
   if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
   return PAGE_TITLES[r.v]||r.v}
@@ -8011,13 +8066,14 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();ACT.openSearch()}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act],[role="link"][data-go]')){e.preventDefault();e.target.click()}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools();const sb=$("#t-settings");if(sb)sb.focus()}
-  if(e.key==="Escape")closeMenu();
+  if(e.key==="Escape"){const m=$("#menu"),inside=m&&!m.hidden&&m.contains(document.activeElement);closeMenu();if(inside)$("#menu-btn").focus()}
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.store){setPath(t.dataset.store,t.value)}if(t.dataset.in&&IN[t.dataset.in])IN[t.dataset.in](t,e)});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ch&&CH[t.dataset.ch])CH[t.dataset.ch](t,e)});
 
 ACT.setShow=b=>{S.show=+b.dataset.v;S.chosen=true;V.exLvl=null;applySettings();rerender();if($("#dlg").open)exRedraw()};
-ACT.menu=b=>{const m=$("#menu"),open=m.hidden;m.hidden=!open;$$('[data-act="menu"]').forEach(x=>x.setAttribute("aria-expanded",String(open)));if(open){const f=m.querySelector("button");f&&f.focus()}};
+ACT.mgTog=b=>mgSet(b.closest(".mg"),b.getAttribute("aria-expanded")!=="true");
+ACT.menu=b=>{const m=$("#menu"),open=m.hidden;if(open)mgOpenCurrent();m.hidden=!open;$$('[data-act="menu"]').forEach(x=>x.setAttribute("aria-expanded",String(open)));if(open){const f=m.querySelector("button");f&&f.focus()}};
 ACT.preset=b=>{const k=b.dataset.k;
   if(k==="first")Object.assign(S,{show:1,recall:false});
   else if(k==="revise")Object.assign(S,{show:2,recall:true});
@@ -9726,10 +9782,67 @@ function whoFirst(w){return MAP_FIRST[w]||String(whoName(w)||w).split(" ")[0]}
    Content: ARCS, ARC_STOPS, RELATIONS (arcs.js), RIVALS, WEIGH, CLINIC (argue.js). Choices are kept in U.notes.rv / U.notes.weigh / U.notes.clinic.
    Arcs and the map are readings, never measurements, and say so. */
 
-/* ---------- Trace: follow a person or an idea through the whole play. The thread has a node for every quotation in the bank, in order, and the ones you trace light up ---------- */
+/* ---------- Trace (Hereafter's model, 7 Dec 2026): the whole play as one line at the top, the traced lines lit and joined; pick a person or an idea; then the thread itself, step by step, each line with what it shows and Look closer; then How it changes and an essay question. A person's thread is their key lines (PEOPLE key, else the lines they speak); an idea's is its curated moments (IDEAS through, else every line tagged with it). ---------- */
 const TRACE_WHO=["birling","sybil","sheila","gerald","eric","inspector","eva","edna"];
 function traceMatch(kind,id){return QB.filter(q=>kind==="person"?q.who===id:arr(q.themes).includes(id)).map(q=>q.id)}
 function traceTitle(kind,id){return kind==="person"?whoName(id):themeName(id)}
+/* the steps of a thread, in play order: {q, act, moment, note} */
+function traceSteps(kind,id){
+  const ord=x=>QB.indexOf(QUOTE(x));
+  if(kind==="idea"){const i=IDEA(id),th=i?arr(i.through).filter(t=>t&&t.qid&&QUOTE(t.qid)):[];
+    if(th.length)return th.map(t=>({q:t.qid,act:t.act==="end"?"end":+QUOTE(t.qid).act,moment:t.moment||QUOTE(t.qid).moment||""}));}
+  const p=kind==="person"?PERSON(id):null,key=p?arr(p.key).filter(x=>QUOTE(x)):[];
+  const ids=key.length?key.slice().sort((a,b)=>ord(a)-ord(b)):traceMatch(kind,id);
+  return ids.map(x=>{const q=QUOTE(x);return {q:x,act:+q.act,moment:q.moment||""}})}
+/* the telescope: every line in the bank as a tick along one line, act by act; the traced lines are dots, joined by arcs */
+function traceScope(steps,W,ph){
+  const L=14,R=14,Y=70,acts=[1,2,3],n=acts.map(a=>QB.filter(q=>+q.act===a).length),endW=ph?46:70,tot=n.reduce((s,x)=>s+x,0)||1,pw=W-L-R-endW;
+  const x0=[];let acc=L;acts.forEach((a,k)=>{x0.push(acc);acc+=pw*n[k]/tot});
+  const pos=id=>{const q=QUOTE(id);if(!q)return null;const k=acts.indexOf(+q.act);if(k<0)return null;const qs=QB.filter(z=>+z.act===+q.act),j=qs.indexOf(q);return x0[k]+(j+.5)*(pw*n[k]/tot)/qs.length};
+  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} 100" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L}" x2="${W-R}" y1="${Y}" y2="${Y}"/>`;
+  acts.forEach((a,k)=>{const w=pw*n[k]/tot,A=ACTN(a),lock=!frAllowed(a);
+    s+=`<g class="tr-band${lock?" locked":""}"><line class="tr-sep" x1="${x0[k]}" x2="${x0[k]}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${x0[k]+w/2}" y="18" text-anchor="middle">${esc(actLabel(a))}</text>${A&&A.title&&!ph?`<text class="tr-at" x="${x0[k]+w/2}" y="34" text-anchor="middle">${esc(A.title)}</text>`:""}`;
+    QB.filter(q=>+q.act===a).forEach(q=>{const x=pos(q.id);s+=`<line class="tr-tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y-4}" y2="${Y+4}"/>`});s+=`</g>`});
+  s+=`<line class="tr-sep" x1="${W-R-endW}" x2="${W-R-endW}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${W-R-endW/2}" y="18" text-anchor="middle">The end</text>`;
+  const pts=steps.filter(st=>frAllowed(st.act)).map(st=>[st.act==="end"?W-R-endW/2:pos(st.q),QUOTE(st.q).who]).filter(p=>p[0]!=null);
+  for(let k=1;k<pts.length;k++){const a=pts[k-1][0],b=pts[k][0];if(Math.abs(b-a)<1)continue;const h=Math.min(26,6+Math.abs(b-a)*.25);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
+  s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
+  return s+`</svg>`}
+VIEWS.trace=(kind,id)=>{
+  const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
+  const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
+  const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
+  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
+  const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
+   ${row("Ideas","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole play${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  let trail="";
+  if(ok){
+    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,name=traceTitle(k,tid);
+    const byAct=n=>{if(!p||!p.byAct)return "";const b=Array.isArray(p.byAct)?p.byAct[n-1]:p.byAct[n];return b||""};
+    let lastAct=null,locked=new Set(),num=0;
+    const items=steps.map(st=>{let h="";
+      if(st.act!==lastAct){lastAct=st.act;const A=ACTN(st.act),b=byAct(st.act);
+        if(!frAllowed(st.act)){if(locked.has(st.act))return "";locked.add(st.act);return `<li class="tr-act">${frLocked(st.act)}</li>`}
+        h+=`<li class="tr-act"><h4 class="tr-act-h">${esc(actLabel(st.act))}${A&&A.title?` <span>${esc(A.title)}</span>`:""}</h4>${b?`<p class="tr-act-p">${rich(b)}</p>`:""}</li>`}
+      if(!frAllowed(st.act))return h;
+      const q=QUOTE(st.q),says=q.ex&&q.ex.says;num++;
+      return h+`<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true">${num}</span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}<cite>${esc(q.sd?"Stage direction":whoName(q.who))}</cite></blockquote>${says?`<p>${cover(esc(says))}</p>`:""}</div><button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></li>`}).join("");
+    const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
+    const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
+    const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase().replace(/ and /," and ")} in An Inspector Calls?`;
+    trail=`<section class="tr-trail" aria-labelledby="tr-name">
+     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace an idea"}${p&&p.nick?" · "+esc(p.nick):""}</p><h3 class="tr-name" id="tr-name">${esc(name)}</h3><p class="tr-thesis">${esc(p?(p.tag||p.role||""):(i.line||""))}</p></div><p class="tr-count"><b>${open.length}</b>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</p></div>
+     ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in acts you have not read yet.</p>`:""}
+     <ol class="tr-steps">${items}</ol>
+     ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole play</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
+      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
+     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+    if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
+  }
+  return `${head("An Inspector Calls","Trace","Pick a person or an idea and follow the thread through the whole play, one line at a time.")}
+  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or an idea above. Their lines light up on the play, and the thread opens below.</p>`}`};
+/* the bead thread: one node per bank line, act by act (The play page) */
 function threadHTML(lit){
   const L=new Set(lit);
   const acts=[1,2,3];
@@ -9737,29 +9850,6 @@ function threadHTML(lit){
    const qs=QB.filter(q=>+q.act===n),a=ACTN(n);const on=qs.filter(q=>L.has(q.id)).length;
    return `<li class="thread-act${on?" lit":""}" data-act-n="${n}"><div class="thread-head"><span class="thread-dot" aria-hidden="true"></span><b>${esc(actLabel(n))}</b>${a&&a.title?` <span class="note">${esc(a.title)}</span>`:""}${on?` <span class="chip">${on} line${on===1?"":"s"}</span>`:""}</div>
    <ul class="thread-nodes">${qs.map(q=>`<li><button type="button" class="th-node${L.has(q.id)?" lit":""}" data-act="explode" data-q="${q.id}" data-who="${esc(q.who)}" title="${esc(whoName(q.who)+": "+q.text)}"${frAllowed(q.act)?"":" disabled"}><span class="sr">${esc(whoName(q.who)+": "+q.text)}</span></button></li>`).join("")}</ul></li>`}).join("")}<li class="thread-act end${L.size&&U.studied["act.end"]?" lit":""}" data-act-n="end"><div class="thread-head"><span class="thread-dot" aria-hidden="true"></span><b>The end</b> <span class="note">The telephone rings.</span></div></li></ol>`}
-VIEWS.trace=(kind,id)=>{
-  const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
-  const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
-  const lit=ok?traceMatch(k,tid).filter(i=>frAllowed(QUOTE(i).act)):[];
-  const chips=`<div class="trace-pick"><div class="row" role="group" aria-label="Follow a person"><span class="lab">A person</span>${TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join("")}</div>
-   <div class="row" role="group" aria-label="Follow an idea"><span class="lab">An idea</span>${IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join("")}</div></div>`;
-  let detail="";
-  if(ok){
-    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
-    const byAct=p&&p.byAct&&(Array.isArray(p.byAct)?p.byAct.map((t,n)=>[n+1,t]):Object.keys(p.byAct).map(n=>[n,p.byAct[n]]));
-    const through=i?arr(i.through).filter(t=>t&&(t.qid||t.moment)):[];
-    detail=`<section class="panel flat trace-detail" data-who="${esc(k==="person"?tid:"")}"><h3 class="lh">${esc(traceTitle(k,tid))}, act by act</h3><p class="note">${lit.length} line${lit.length===1?"":"s"} in the bank light up on the thread above.</p>
-    <ol class="trace-acts">${[1,2,3].map(n=>{const here=lit.filter(x=>+QUOTE(x).act===n);
-      const txt=p?(byAct||[]).find(x=>String(x[0])===String(n)):null,th=i?through.filter(t=>+t.act===n):[];
-      if(!frAllowed(n))return `<li class="trace-step" data-act-n="${n}">${frLocked(n)}</li>`;
-      return `<li class="trace-step${here.length?" lit":""}" data-act-n="${n}"><h4 class="lh">${esc(actLabel(n))}</h4>${txt?`<p>${rich(txt[1])}</p>`:""}${th.map(t=>`<p>${rich(t.moment||"")}</p>`).join("")}${here.length?`<p>${here.map(qchip).join(" ")}</p>`:`<p class="note">No line in the bank for this act.</p>`}</li>`}).join("")}</ol>
-    <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+traceTitle(k,tid),"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
-    if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
-  }
-  return `${head("An Inspector Calls","Trace","Pick a person or an idea. The thread runs through the whole play, and every line that carries it lights up.")}
-  ${chips}
-  ${panel("thread",ok?"The thread: "+traceTitle(k,tid):"The thread",`${threadHTML(lit)}${ok?"":`<p class="note">Choose someone above to light their lines. Every dot is a quotation in the bank, in order.</p>`}`)}
-  ${ok?panel("detail","What the thread shows",detail):""}`};
 
 /* ---------- Arcs: how far each person accepts responsibility, at five points in the evening (a reading, not a measurement) ---------- */
 const ARC_COL=["sheila","eric","gerald","birling","sybil"];

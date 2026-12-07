@@ -90,16 +90,24 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .menu-btn::before{content:"";width:16px;height:10px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 50%/72% 1.6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1.6px no-repeat}
 .menu-btn[aria-expanded="true"]{background:color-mix(in oklab,var(--band),#fff 10%)!important}
 .mb-now{display:inline;font-family:var(--f-poster);font-style:italic;font-weight:400;font-size:1.02rem;opacity:.85;padding-left:12px;margin-left:2px;border-left:1px solid color-mix(in oklab,currentColor,transparent 65%)}.mb-now:empty{display:none}
-.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:18px var(--gutter) 22px;max-height:min(80vh,680px);overflow:auto;box-shadow:0 26px 44px -14px rgba(0,0,0,.45);display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+/* the Menu folds like Hereafter's: Title page, then group headings that open a grid of cards */
+.menu{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--card);color:var(--ink);border-top:1px solid var(--fringe);padding:12px var(--gutter) 16px;max-height:min(84vh,760px);overflow:auto;box-shadow:0 18px 30px -18px rgba(0,0,0,.45)}
 .menu[hidden]{display:none}
-.menu .mg{margin-bottom:6px}.menu .mg-h{display:flex;align-items:center;gap:10px;font-family:var(--f-poster);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--port);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
-.menu .mg-h svg.emb{width:30px;height:30px;flex:none}
-.menu .ntab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:6px;background:none;padding:7px 8px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
+.menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
+.menu .mg{margin-top:6px}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.menu .mg-h:hover{border-color:var(--port)}
+.menu .mg-l{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.menu .mg-l[hidden]{display:none}
+.menu .ntab{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:2px;background:none;padding:8px 10px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
 .menu .ntab .nt-e{width:28px;height:28px;flex:none}
 .menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.3}
-.menu .ntab:hover{background:var(--hl)}
-.menu .ntab[aria-current="true"]{background:var(--pri);color:var(--pri-ink)}
-.menu .ntab[aria-current="true"] small{color:inherit;opacity:.85}
+.menu .ntab:hover{background:var(--hl);border-color:var(--rule-2)}
+.menu .ntab[aria-current="true"]{border-color:var(--port);box-shadow:inset 0 0 0 1px var(--port);color:var(--port)}
+@media (min-width:360px) and (max-width:640px){.menu .mg-l{grid-template-columns:1fr 1fr}}
+@media (max-width:359px){.menu .mg-l{grid-template-columns:1fr}}
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
@@ -154,5 +162,4 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
-/* on a phone the Menu opens as a full sheet, as in the sister books */
-@media (max-width:640px){.menu{position:fixed;top:0;bottom:0;max-height:none;z-index:85;border-top:0}}
+

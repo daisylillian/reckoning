@@ -103,7 +103,6 @@ figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
 .q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
 
 /* ---------- emblems in the menu: kept small ---------- */
-.menu .mg-h svg.st-emb{width:30px;height:30px;flex:none}
 .menu .ntab .nt-e svg{width:28px;height:28px}
 
 /* ---------- Did you know?: a fact with its stamp, and the slip that sprinkles them through the guide ---------- */
