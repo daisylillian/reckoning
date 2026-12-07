@@ -51,13 +51,13 @@
 /* sections and cards: plenty of air */
 .sbsec{margin:30px 0}
 .sbv .ph3{font-size:1.35rem;margin:0 0 6px}
-.sbcard,.sbbox,.sbmc,.sbcheck,.sbsolo,.sblens{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px;margin:14px 0;box-shadow:0 10px 24px -20px var(--shadow)}
+.sbcard,.sbbox,.sbmc,.sbcheck,.sbsolo,.sblens{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:22px 24px;margin:14px 0}
 .sbbox{background:var(--paper-2)}
 .sbv .h3{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.6rem;margin:0 0 10px}
 
 /* the start: the five steps as a row of tickets, each with its stamp (a list below 900px) */
 .sbpath{list-style:none;margin:14px 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.sbstep{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;height:100%;text-align:center;background:var(--card);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:16px 12px 14px;color:var(--ink);position:relative;box-shadow:0 10px 24px -22px var(--shadow)}
+.sbstep{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;height:100%;text-align:center;background:var(--card);border:1.5px solid var(--rule-2);border-radius:var(--radius);padding:16px 12px 14px;color:var(--ink);position:relative}
 .sbstep::before,.sbstep::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule-2)}
 .sbstep::before{left:-7px;clip-path:inset(0 0 0 50%)}.sbstep::after{right:-7px;clip-path:inset(0 50% 0 0)}
 .sbstep:hover{border-color:var(--ink)}
@@ -86,8 +86,8 @@
 .sblevs .sbt{justify-self:start}
 .sbtcta{display:flex;gap:20px;align-items:flex-start}.sbtc-em{flex:none;width:72px;height:72px}.sbtc-em svg{width:100%;height:100%}.sbtcta p{margin:4px 0 10px}
 @media (max-width:560px){.sbtc-em{display:none}}
-.sbt{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-ui);font-size:.78rem;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;vertical-align:middle;color:var(--port)}
-.sbt i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.sbt{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-type);font-size:.78rem;font-weight:400;border:1px solid currentColor;border-radius:2px;padding:1px 9px;vertical-align:middle;color:var(--port)}
+.sbt i{width:7px;height:7px;background:currentColor}
 .sbt[data-t="u"]{color:var(--teal)}.sbt[data-t="x"]{color:var(--plum)}
 
 /* the story: ten moments as dots, one moment on screen */
@@ -130,8 +130,8 @@
 .sbpc{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:var(--card);border:1.5px solid var(--rule-2);border-top:4px solid var(--who-c,var(--rule-2));border-radius:var(--radius);padding:14px 10px;color:var(--ink);text-align:center;min-height:44px}
 .sbpc .mount{width:84px}
 .sbpc b{font-family:var(--f-head);font-size:1.05rem}
-.sbchg{font-family:var(--f-type);font-size:.85rem;border:2px solid currentColor;border-radius:3px;padding:1px 8px}
-.sbchg-yes{color:var(--teal)}.sbchg-no{color:var(--red)}.sbchg-little{color:var(--plum);border-style:dashed}
+.sbchg{font-family:var(--f-type);font-size:.85rem;border:1px solid var(--rule-2);border-radius:2px;padding:1px 8px;color:var(--ink)}
+
 .sbpt{display:flex;gap:18px;align-items:center;margin:0 0 12px}
 .sbq1 .lab{display:block}
 
@@ -142,7 +142,7 @@
 .sbtab[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .sbit{display:flex;gap:14px;align-items:center;margin:0 0 10px}.sbit .h3{margin:0}
 .sbone{font-size:1.3rem;line-height:1.5;margin:0 0 8px}
-.sbask{background:var(--index);border-left:4px solid var(--gilt);padding:10px 16px;border-radius:var(--radius)}
+.sbask{background:var(--index);border:1px solid var(--rule-2);padding:10px 16px;border-radius:var(--radius)}
 .sbsee{padding-left:1.2em}
 
 /* the quotations */
@@ -150,9 +150,9 @@
 .sbhow li{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .sbhow .n,.sbjh .n,.sbsess .n,.sbstage .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--port);color:var(--card);font-family:var(--f-ui);font-weight:700;font-size:.95rem;flex:none}
 .sbhow b{font-family:var(--f-head);font-size:1.1rem}.sbhow span:not(.n){color:var(--muted);font-size:.98rem;line-height:1.45}
-.sbforget{background:var(--index);border-left:4px solid var(--gilt);border-radius:var(--radius);padding:12px 18px;margin:12px 0}
+.sbforget{background:var(--index);border:1px solid var(--rule-2);border-radius:var(--radius);padding:12px 18px;margin:12px 0}
 .sbquotes{list-style:none;padding:0;margin:12px 0;display:grid;gap:14px}
-.sbqc{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--who-c,var(--rule-2));border-radius:var(--radius);padding:16px 20px}
+.sbqc{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:16px 20px}
 .sbqc .q-text,.sbqc blockquote{margin:0}.sbqc .q-text p{font-family:var(--f-body);font-style:italic;font-size:1.25rem;line-height:1.45;margin:0 0 4px}
 .sbqsay{color:var(--muted)}
 .sbuse{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sbuse .lab{display:inline;margin:0 4px 0 0}
@@ -161,7 +161,7 @@
 /* one quotation: the quote in the middle, five lens buttons round it, one lens open at a time */
 .sbcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
 .sbexp{display:grid;gap:18px}
-.sbexq{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--who-c,var(--rule-2));border-radius:var(--radius);padding:20px 24px;text-align:center}
+.sbexq{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 24px;text-align:center}
 .sbexq .ex-q{margin:0}.sbexq .ex-q p{font-family:var(--f-body);font-style:italic;font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.4;margin:0 0 6px}
 .sbexq .row{justify-content:center}
 .sbexs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}

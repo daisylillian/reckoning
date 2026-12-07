@@ -44,7 +44,7 @@
 .ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
 
 /* From the prompt corner: a page of the prompter's book */
-.pc-book{border:1px solid var(--rule-2);border-left:3px solid var(--red);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
+.pc-book{border:1px solid var(--rule-2);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
 .pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
 .pc-who{font-weight:600}
 .pc-where{color:var(--muted)}

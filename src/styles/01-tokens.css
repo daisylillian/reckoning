@@ -61,7 +61,7 @@
  /* the covers and collage: flat mid-century colour (src/art/30-covers.js, 40-collage.js) */
  --cv-sky:#2c3a63;--cv-sky-2:#c7607a;--cv-dusk:#f2a46b;--cv-brick:#9c3b2e;--cv-brick-2:#7b2c24;--cv-win:#ffd36b;--cv-win-2:#ffb347;
  --cv-ink:#1d1424;--cv-wall:#d98b8b;--cv-wall-2:#b86a72;--cv-floor:#6a3040;--cv-cream:#f6e8cf;--cv-teal:#2f6b6a;--cv-sage:#8fa585;--cv-plum:#5e2f5b;--cv-red:#c8233a;--cv-gold:#e2b75a;--cv-blue:#3c5a9a;--cv-sepia:#c7a77a;--cv-sepia-2:#8a6a46;--cv-paper:#efe4cc;
- --lift:0 12px 24px -16px rgba(80,25,35,.55),0 2px 4px -2px rgba(80,25,35,.18);
+ --lift:none;
  --tilt:1;--orn:1;--radius:3px;--round:4px;
  --chill:0%;--pf:.85;
  /* type, one job each: Bodoni Moda for titles, heads and the pencil notes in its italic (a Didone, like a 1912 bill),
@@ -132,7 +132,7 @@
  --w-birling:#ff8f9f;--w-sybil:#d6a3e6;--w-sheila:#ff9cc0;--w-gerald:#7fd0cf;--w-eric:#f0c060;--w-inspector:#a8c0f0;--w-eva:#9fd0a0;--w-edna:#c4c4d4;--w-sd:#b5caae;
  --cv-sky:#0b1530;--cv-sky-2:#22365a;--cv-dusk:#3a2f52;--cv-brick:#5a2a2a;--cv-brick-2:#3a1a1c;--cv-win:#e8b850;--cv-win-2:#c48a30;
  --cv-ink:#050408;--cv-wall:#3a2c3c;--cv-wall-2:#2e2232;--cv-floor:#1c121a;--cv-cream:#e9dfcb;--cv-teal:#244e52;--cv-sage:#4e5e4c;--cv-plum:#3e2240;--cv-red:#c8233a;--cv-gold:#d4ae62;--cv-blue:#2a3e6a;--cv-sepia:#7a6448;--cv-sepia-2:#4a3a28;--cv-paper:#c9bfa8;
- --lift:0 14px 28px -14px rgba(0,0,0,.9);--tilt:1;--orn:1;--radius:3px;--round:4px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --lift:none;--tilt:1;--orn:1;--radius:3px;--round:4px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme]){
@@ -156,7 +156,7 @@
  --w-birling:#ff8f9f;--w-sybil:#d6a3e6;--w-sheila:#ff9cc0;--w-gerald:#7fd0cf;--w-eric:#f0c060;--w-inspector:#a8c0f0;--w-eva:#9fd0a0;--w-edna:#c4c4d4;--w-sd:#b5caae;
  --cv-sky:#0b1530;--cv-sky-2:#22365a;--cv-dusk:#3a2f52;--cv-brick:#5a2a2a;--cv-brick-2:#3a1a1c;--cv-win:#e8b850;--cv-win-2:#c48a30;
  --cv-ink:#050408;--cv-wall:#3a2c3c;--cv-wall-2:#2e2232;--cv-floor:#1c121a;--cv-cream:#e9dfcb;--cv-teal:#244e52;--cv-sage:#4e5e4c;--cv-plum:#3e2240;--cv-red:#c8233a;--cv-gold:#d4ae62;--cv-blue:#2a3e6a;--cv-sepia:#7a6448;--cv-sepia-2:#4a3a28;--cv-paper:#c9bfa8;
- --lift:0 14px 28px -14px rgba(0,0,0,.9);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --lift:none;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:dark;
 }}
 /* Curtain call: the reward once Edna's list is complete. Footlights on champagne, crimson velvet, the company bowing on the stage. */

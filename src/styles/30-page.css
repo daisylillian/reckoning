@@ -42,7 +42,7 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .recall-ban{background:var(--pri);color:var(--pri-ink);padding:9px 14px;border-radius:var(--radius);font-family:var(--f-ui)}.recall-ban button{color:inherit;background:none;border:1.5px solid currentColor;border-radius:var(--round);margin-left:6px;padding:2px 10px;min-height:32px}
 /* panels are pages of a theatre programme; closed, they read like its contents list, numbered in italic; open, the page
    lies flat with a hairline under its title */
-.panel{position:relative;background:var(--card);border:0;border-radius:4px;padding:16px 20px;margin:0 0 12px;box-shadow:0 0 0 1px var(--rule),0 14px 26px -24px rgba(40,10,20,.55)}
+.panel{position:relative;background:var(--card);border:0;border-radius:4px;padding:16px 20px;margin:0 0 12px;box-shadow:0 0 0 1px var(--rule)}
 details.panel{counter-increment:prog;padding:0 20px}
 details.panel>summary{display:flex;align-items:center;gap:12px;margin:0 -20px;padding:12px 20px;min-height:56px;border-radius:4px;transition:background-color .2s}
 details.panel>summary:hover{background:color-mix(in oklab,var(--card),var(--blush) 26%)}
@@ -129,21 +129,21 @@ button.card.door:hover{transform:none}
 .dyk-sec::before{top:-11px}.dyk-sec::after{bottom:-11px;transform:scaleY(-1)}
 .dyk-sec .h3{font-family:var(--f-body);font-weight:800;font-size:1.25rem;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
 .dyk-sec p{font-size:1.06rem;column-width:min(22em,100%);column-gap:28px;column-rule:1px solid var(--rule)}
-.resume{border-left:4px solid var(--red);padding-left:12px}
+.resume{}
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}
 .ns-row{display:grid;gap:10px}@media (min-width:640px){.ns-row{grid-template-columns:1fr 1fr}}
-.ns-go{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:4px;padding:14px 56px 14px 18px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 12px 22px -20px rgba(40,10,20,.6);font-family:var(--f-poster);font-weight:600;font-size:1.12rem;transition:transform .25s,box-shadow .25s}
+.ns-go{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:4px;padding:14px 56px 14px 18px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--rule);font-family:var(--f-poster);font-weight:600;font-size:1.12rem;transition:transform .25s,box-shadow .25s}
 .ns-go::after{content:"→";position:absolute;right:16px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--pri-ink);font-family:var(--f-ui);font-size:1rem;transition:transform .25s}
 .ns-go span{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.92rem;font-weight:400}
 .ns-go:hover{box-shadow:0 0 0 1px var(--red),0 14px 24px -18px rgba(40,10,20,.6)}.ns-go:hover::after{transform:translateX(3px)}
 /* shared page furniture from the shell: content notes, things under wraps, Now use it */
-.content-note{border:1.5px solid var(--rule-2);border-left:5px solid var(--plum);background:var(--card);padding:10px 14px;margin:0 0 16px;border-radius:var(--radius);font-size:.98rem}
+.content-note{border:1.5px solid var(--rule-2);border-color:var(--rule-2);background:var(--card);padding:10px 14px;margin:0 0 16px;border-radius:var(--radius);font-size:.98rem}
 .content-note p{margin:0 0 .4em}.content-note p:last-child{margin:0}
 .locked{position:relative;border:2px dashed var(--rule-2);padding:18px 18px 14px 74px;background:repeating-linear-gradient(-45deg,var(--card) 0 10px,color-mix(in oklab,var(--card),var(--blush) 40%) 10px 20px);border-radius:var(--radius);margin:0 0 14px}
 .locked::before{content:"";position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--port);-webkit-mask:radial-gradient(circle at 50% 38%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 50% 38%,transparent 5px,#000 5.5px)}
 details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;color:var(--red)!important}
-.now-use{margin-top:22px;padding:14px 16px!important;background:var(--index)!important;border:1px solid var(--rule)!important;border-left:5px solid var(--red)!important;box-shadow:var(--lift)!important}
+.now-use{margin-top:22px;padding:14px 16px!important;background:var(--index)!important;border:1px solid var(--rule)!important;border-color:var(--rule-2)!important;box-shadow:var(--lift)!important}
 .now-use .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--red)}
 /* the colophon: the back page of the programme. A small print of the house at night, the school's seal, the imprint */
 .colophon{position:relative;max-width:760px;margin:40px auto 0;padding:0 var(--gutter) 46px;color:var(--muted);font-size:.9rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
