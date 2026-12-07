@@ -29,6 +29,7 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `views/08-exam.js` | `exam` (paper, AOs, levels, advice, lenses, frames, examiners, practice), `pastq` (by year), `decode`, `models` (model note, annotated by AO, Guess the grade, the full essay); `PRL` practice questions live in `02-data.js` |
 | `views/09-steps.js` | Step by step, the calmer route: `steps` (start), `steps.story[.<n>]`, `steps.people[.<id>]`, `steps.ideas[.<id>]`, `steps.quotes[.<quote id>]`, `steps.essay[.<question id>]`, `steps.teachers`. Content `SBS_*` in `content/sbs.js` |
 | `features/games.js` | `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review` |
+| `features/evidence.js` | Pick the evidence (`games.pick[.<past question id>]`: eight lines shuffled the same way per question, choose three, Compare with ours, a linking sentence; `U.notes.pick.<id>` {c, done, good, line}) and Link it (`games.link`: six rounds, alternating “sets up” and “answers”, two distractors kept away from the line’s own links; `U.notes.play.link`). Both join Detective work on the hub. Content `PICKS`, `LINKS` in `content/evidence.js`; look in `styles/99-evidence.css` (`.pk`, `.pk-lines`, `.pk-li` `.on` `.ours` `.right` `.wrong` `.mine` `.dim`, `.pk-line`, `.pk-q`, `.pk-who`, `.pk-v`, `.pk-tag.pk-best|alt|trap`, `.pk-sum`, `.pk-count`, `.lk`, `.lk-opt`, `.lk-ask`); stamps `ART.game.pick` (the case file) and `ART.game.link` (the spool) |
 | `features/secrets.js` | Edna’s list (`edna`), every secret mechanic, doorbell, sound |
 | `features/soon-planner.js` | `soon`, `planner` |
 | `views/10-book-classroom.js` | `book` (My notebook, Your trail, My work), `classroom` |
@@ -69,7 +70,7 @@ Hash routes, `#view.a.b`. Tabs (`TABS`; below 1100px they fold into a Menu): `pl
 | `soon` | Plans by time (ten, thirty, night before, morning of), six sentences, Do Now, recall, five lines, one model, checklist, if you panic, a next step |
 | `glossary` | Every term by group, with its example line and a sentence using it |
 | `planner` | A date, then a day-by-day plan built from the content |
-| `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards` | Games hub; Who said it?; Order the chain; the Responsibility ledger; Interrogation; True or false; the review queue; Fill the gap; Pink or hard?; Seating plan; Direct it; Guess the grade; Which character are you?; Postcards |
+| `games`, `games.who`, `.order`, `.ledger`, `.interrogate`, `.tf`, `.review`, `.gap`, `.pink`, `.seat`, `.direct`, `.grade`, `.quiz`, `.cards` | Games hub; Who said it?; Order the chain; the Responsibility ledger; Interrogation; True or false; the review queue; Fill the gap; Pink or hard?; Seating plan; Direct it; Guess the grade; Which character are you?; Postcards. `games.pick[.<past question id>]` Pick the evidence; `games.link` Link it |
 | `book` | My notebook: kept lines (with notes), notes and drafts, terms, progress, Your trail, My work |
 | `classroom` | Boards: Do Now, A line, Argue it, Cold call, The chain, A question, Timer |
 | `help`, `edna` | How to use (filterable, then About), Edna’s list (hints from the content). The standalone `teachers` route and its content (`TEACH`, `src/content/teachers.js`) were removed in Phase 4; the teacher notes are `steps.teachers` |

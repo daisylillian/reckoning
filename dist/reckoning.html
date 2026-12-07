@@ -2611,6 +2611,33 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
  .quotes>.quote .q-actions .btn{min-height:40px}
 }
 
+/* Pick the evidence (games.pick) and Link it (games.link): src/features/evidence.js.
+   The eight lines sit as case-file slips in two columns; a chosen slip takes the red thread down its edge.
+   After Compare, the guide's lines keep the thread in gaslight gold and the rest fade back. */
+.pk .pq-focus{margin:6px 0 12px}
+.pk-count,.pk-sum{font-family:var(--f-ui);margin:8px 0}
+.pk-count{color:var(--muted)}
+.pk-lines{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.pk-lines{grid-template-columns:1fr 1fr}}
+.pk-li{display:flex;flex-direction:column;gap:6px;margin:0}
+.pk-line,.lk-opt{display:flex;flex-direction:column;gap:4px;height:100%;border-left-width:4px}
+.pk-q{font-family:var(--f-body);font-size:1.02rem;line-height:1.4}
+.pk-who{font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.pk-line.on{border-color:var(--string);background:color-mix(in oklab,var(--string) 7%,var(--card));outline:none}
+.pk-line[disabled]{opacity:1}
+.pk-li.ours .pk-line,.pk-li.right .pk-line{border-left-color:var(--gilt)}
+.pk-li.right .pk-line{border-color:var(--good);background:color-mix(in oklab,var(--good) 12%,var(--card))}
+.pk-li.wrong .pk-line{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--card))}
+.pk-li.dim .pk-line{opacity:.55}
+.pk-v{font-size:.95rem;line-height:1.45;padding:0 4px 0 8px;border-left:2px solid var(--rule)}
+.pk-tag{display:inline-block;font-family:var(--f-ui);font-size:.78rem;padding:1px 7px;border:1.5px solid currentColor;border-radius:var(--radius);margin-right:4px;vertical-align:1px}
+.pk-tag.pk-best{color:var(--gilt-ink)}
+.pk-tag.pk-alt{color:var(--sage-ink)}
+.pk-tag.pk-trap{color:var(--bad)}
+.lk .game-q figcaption{margin-top:4px}
+.lk-ask{margin:14px 0 8px}
+.lk .choices{display:grid;gap:10px}
+
 /* ================= Recall and reference set =================
    Copy on quotation cards, Glossary group chips and "every line", the people map on People, Whose line is it? on the ticket,
    the trophy shelf under the games hub, and From the prompt corner. Flat ink, no shine; nothing moves under Calmer motion. */
@@ -3611,7 +3638,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments, and the plate on the start page
@@ -4355,6 +4382,173 @@ const FIXES=[
 {wrong:"The Titanic prediction proves Birling is wrong about everything.",right:"It exposes the danger of turning experience into certainty. His moral ideas have to be argued against, not dismissed by one factual error."}
 ];
 
+/* Pick the evidence (games.pick) and Link it (games.link). Shape in docs/CONTENT-SCHEMA.md.
+   PICKS: one entry per past question (pq is a PASTQ id). best: three lines with a role and why; alt: lines that also serve well;
+   trap: one line that looks right and does less; other: the rest of the eight. The engine shuffles the eight the same way every time.
+   LINKS: a is the earlier line, b the later one. kind is a short label; how says what the link does. */
+const PICKS=[
+{pq:"spec-01",
+ best:[{id:"q05",role:"Where she starts",why:"The stage direction gives you Sheila before the Inspector: happy, excited and thinking about nothing outside the room. Change needs a starting point, and this is it."},
+  {id:"q32",role:"The turn",why:"This is her first promise to be different, made at the end of Act 1 when she sees what she did at Milwards. The doubled «never» shows how hard she means it."},
+  {id:"q59",role:"Where she ends",why:"When Gerald offers the ring back, she refuses to go back to the start of the evening. The short sentences show her thinking for herself, which is the change Priestley wants us to see."}],
+ alt:[{id:"q37",why:"Sheila says the change aloud in Act 2, and it works as the hinge of a paragraph on how far she has come."}],
+ trap:{id:"q58",why:"Birling is sneering at Sheila and Eric. But it is his line, so it tells you more about him than about how she changes. Use it in a sentence to show what she is up against."},
+ other:["q09","q41","q14"]},
+{pq:"spec-02",
+ best:[{id:"q13",role:"The view Priestley attacks",why:"Birling states the opposite of responsibility before the Inspector arrives. Start here, because the whole play answers it."},
+  {id:"q28",role:"How responsibility works",why:"The Inspector’s phrase turns blame from one person into a sequence. Each Birling adds a link, so no one can say it was only someone else."},
+  {id:"q54",role:"Priestley’s answer",why:"The final speech gives the idea in its plainest words. Set it against Birling’s line and you have the argument of the play."}],
+ alt:[{id:"q49",why:"Eric shows one of the family accepting responsibility, so the idea reaches a character as well as the Inspector."}],
+ trap:{id:"q21",why:"It is the Inspector, but this line is about his method of questioning. It says little about responsibility itself."},
+ other:["q10","q36","q46"]},
+{pq:"2017-01",
+ best:[{id:"q04",role:"First impressions",why:"Priestley tells us she is cold and that she married beneath her before she speaks. The question asks how he presents her, and the stage direction is his own voice."},
+  {id:"q41",role:"Her prejudice",why:"Her contempt for Eva as «a girl of that sort» is the moment many in an audience turn against her completely. It shows class prejudice in her own words."},
+  {id:"q44",role:"She will not change",why:"At the end of Act 2 she still refuses all blame. When a question asks how far, this is the line that shows how fixed she is."}],
+ alt:[{id:"q43",why:"The irony of blaming the father before she knows it is Eric makes her look worse, and it lets you write about structure."}],
+ trap:{id:"q27",why:"It sounds just like her. But it is Mr Birling’s line, so it only helps if you are comparing husband and wife."},
+ other:["q05","q23","q34"]},
+{pq:"2017-02",
+ best:[{id:"q25",role:"He answers back",why:"In Act 1 the Inspector takes Birling’s phrase about workers and turns it round. It is his first suggestion that society could be fairer."},
+  {id:"q39",role:"The powerful owe more",why:"He tells Birling that public men have responsibilities as well as privileges. It names one way society could improve: the people with power accept what they owe."},
+  {id:"q54",role:"His last word",why:"The final speech gives the improvement as a principle for everyone. End a plan here."}],
+ alt:[{id:"q52",why:"The «millions» make Eva one of many, so the improvement the Inspector wants is for a whole class of people."}],
+ trap:{id:"q16",why:"It announces him. But it is Edna’s line and tells you nothing about how society could be improved."},
+ other:["q11","q46","q36"]},
+{pq:"2018-01",
+ best:[{id:"q07",role:"Where he starts",why:"The stage direction says Eric is uneasy and divided before anything happens. It gives you a starting attitude to measure the change against."},
+  {id:"q47",role:"He turns on his father",why:"In Act 3 he blames Birling for being a father he could not go to. His attitude to his parents has changed, and so has his honesty about himself."},
+  {id:"q49",role:"What he accepts",why:"He says «we all helped to kill her», which puts himself inside the blame. This is the change in his attitude to others."}],
+ alt:[{id:"q48",why:"His scorn for the knighthood shows he now judges his father’s values."}],
+ trap:{id:"q20",why:"It is one of the most vivid lines in the play. But it is about Eva’s death, not about Eric, so it cannot show him changing."},
+ other:["q10","q36","q42"]},
+{pq:"2018-02",
+ best:[{id:"q04",role:"Class inside the family",why:"Priestley tells us Mrs Birling is her husband’s social superior. Class matters even at the dinner table, before Eva is mentioned."},
+  {id:"q26",role:"A young voice against it",why:"Sheila sees the girls at Milwards as «people», not as labour. The line sets class prejudice against plain human feeling."},
+  {id:"q52",role:"The whole working class",why:"The Inspector makes Eva one of «millions». Class becomes a question for the whole of society, and for the 1945 audience."}],
+ alt:[{id:"q41",why:"Mrs Birling’s contempt for «a girl of that sort» is class prejudice in its sharpest form."}],
+ trap:{id:"q11",why:"It is Birling at his most foolish. But the Titanic line is about his confidence and the dramatic irony, not class. It needs a lot of work to fit this question."},
+ other:["q35","q59","q21"]},
+{pq:"2019-01",
+ best:[{id:"q13",role:"Selfishness as a creed",why:"Birling turns selfishness into advice for the young. The question asks how Priestley presents it, and here it is presented as common sense."},
+  {id:"q31",role:"Its effect on Eva",why:"Four blunt words from the Inspector show where selfishness ends. Sheila’s wish comes too late."},
+  {id:"q55",role:"Its effect on everyone",why:"The Inspector warns of «fire and blood and anguish» if people will not learn. Selfishness has effects beyond one family."}],
+ alt:[{id:"q44",why:"Mrs Birling still refuses blame, which shows selfishness surviving even after its effects are known."}],
+ trap:{id:"q10",why:"Birling is thinking of himself. But the knighthood shows ambition, and the line has no effect on anyone else in it. It works as a small detail, not a main piece of evidence."},
+ other:["q05","q33","q37"]},
+{pq:"2019-02",
+ best:[{id:"q26",role:"A lesson about society",why:"Early in Act 1 Sheila already sees workers as people. It is the first sign of what she will learn about society."},
+  {id:"q32",role:"A lesson about herself",why:"Her promise comes after she admits her jealousy at Milwards. She learns something about her own character."},
+  {id:"q57",role:"She has learned",why:"In Act 3 she says «Between us», so she shares the blame. The lesson about herself and the lesson about society have joined up."}],
+ alt:[{id:"q37",why:"She tells Gerald they are no longer the same people, which shows the lesson changing how she sees others."}],
+ trap:{id:"q36",why:"It is Sheila and it is sharp. But the line mocks Gerald’s story more than it shows a lesson she has learned."},
+ other:["q12","q43","q60"]},
+{pq:"2020-01",
+ best:[{id:"q08",role:"Family as business",why:"Birling’s toast treats Sheila’s engagement as a merger. He does care for his family, but in the language of profit."},
+  {id:"q22",role:"Himself before workers",why:"He calls keeping wages down his «duty». Eva’s sacking comes from this view, so it shows what his self-interest costs others."},
+  {id:"q58",role:"Unchanged at the end",why:"He sneers at his own children in Act 3. When a question asks how far, this shows even his care for family has limits."}],
+ alt:[{id:"q27",why:"His refusal of responsibility in Act 1 shows the same attitude in a single sentence."}],
+ trap:{id:"q03",why:"It is Priestley describing Birling. But it describes how he looks and speaks, not what he cares about. Use it as a detail, not as the main evidence."},
+ other:["q19","q36","q46"]},
+{pq:"2020-02",
+ best:[{id:"q22",role:"Mr Birling",why:"He sacks Eva to keep wages down and calls it his duty. His irresponsibility is dressed up as good business."},
+  {id:"q35",role:"Gerald",why:"He insists he did not take Daisy to make love to her. One reading is that the denial is too quick and shows him excusing himself."},
+  {id:"q45",role:"Eric",why:"Eric blames the drink for the way he treated Eva. He admits the behaviour but uses a «state» to excuse it."}],
+ alt:[{id:"q60",why:"Gerald’s «Everything’s all right now» shows him escaping responsibility at the end."}],
+ trap:{id:"q39",why:"It is about men and responsibility. But the Inspector says it, so it shows a responsible man judging, not an irresponsible one. It can frame an introduction."},
+ other:["q05","q41","q26"]},
+{pq:"2021-01",
+ best:[{id:"q06",role:"Who he is",why:"Priestley’s stage direction makes Gerald a polished, privileged young man. That ease is what he must give up if he takes responsibility."},
+  {id:"q35",role:"His half-confession",why:"He admits the affair in Act 2 but puts the best light on it. He takes some responsibility and protects himself at the same time."},
+  {id:"q60",role:"He lets it go",why:"Once the Inspector seems to be a hoax, Gerald says everything is all right. He has taken no lasting responsibility."}],
+ alt:[{id:"q34",why:"He remembers Daisy as «intensely grateful», which shows how he saw himself in the story."}],
+ trap:{id:"q28",why:"It is about responsibility. But it is the Inspector’s general idea, so it does not show you anything about Gerald."},
+ other:["q11","q41","q47"]},
+{pq:"2021-02",
+ best:[{id:"q22",role:"Unfair at work",why:"Birling keeps wages low and calls it his duty. The unfairness is built into the way the factory is run."},
+  {id:"q41",role:"Unfair in charity",why:"Mrs Birling refuses help to a desperate girl because of her class. Even the system meant to help is unfair."},
+  {id:"q52",role:"Unfair for millions",why:"The Inspector makes Eva one of millions. The unfairness belongs to society as a whole."}],
+ alt:[{id:"q53",why:"The list of «their lives, their hopes and fears» shows what an unfair society takes away."}],
+ trap:{id:"q62",why:"It is the ending. But it shows the family’s guilt and shock, not unfairness in society."},
+ other:["q07","q36","q59"]},
+{pq:"2022-01",
+ best:[{id:"q23",role:"An early instinct",why:"Eric questions his father about wages in Act 1. He has a sense of unfairness before he learns anything."},
+  {id:"q48",role:"Old values rejected",why:"He asks what the knighthood matters now. He has learned that his father’s rewards mean nothing beside a death."},
+  {id:"q49",role:"The lesson learned",why:"He says «we all helped to kill her», which shows he accepts shared responsibility, which is the lesson about society."}],
+ alt:[{id:"q47",why:"His attack on his father shows the lesson reaching the family itself."}],
+ trap:{id:"q45",why:"It is Eric confessing. But it is about his own behaviour that night, not a lesson about society."},
+ other:["q12","q38","q04"]},
+{pq:"2022-02",
+ best:[{id:"q22",role:"The cause",why:"Birling’s «duty» to keep costs down is where the chain begins. Inequality at work starts Eva’s fall."},
+  {id:"q41",role:"The second door shut",why:"Mrs Birling refuses help because of who Eva is. Inequality closes the last door open to her."},
+  {id:"q20",role:"The tragedy",why:"The Inspector’s description of Eva’s death is deliberately brutal. It shows where inequality leads."}],
+ alt:[{id:"q52",why:"The «millions» argue that the tragedy is not a one-off."}],
+ trap:{id:"q11",why:"The Titanic was a tragedy. But Priestley uses it for dramatic irony about Birling, not to show inequality causing a tragedy. It needs a lot of explaining to fit."},
+ other:["q06","q37","q46"]},
+{pq:"2023-01",
+ best:[{id:"q26",role:"Working women",why:"Sheila calls the shop girls «people», not cheap labour. It shows what working women’s lives were worth to their employers."},
+  {id:"q41",role:"Judged by class",why:"Mrs Birling assumes a poor young woman would take any money. A woman like Eva is judged by her class before she speaks."},
+  {id:"q46",role:"Seen by men",why:"Eric remembers her as «pretty and a good sport». Even his kinder memory treats her as company for a man."}],
+ alt:[{id:"q09",why:"Sheila’s complaint about last summer shows a wealthy woman expected to wait while her fiancé does as he likes."}],
+ trap:{id:"q05",why:"It is about Sheila. On its own it only shows her mood at dinner. It needs to be linked to her engagement to say much about women’s lives."},
+ other:["q13","q50","q61"]},
+{pq:"2023-02",
+ best:[{id:"q27",role:"The old refuse",why:"Birling meets the Inspector with a flat refusal. It is the older generation’s first response."},
+  {id:"q37",role:"The young change",why:"Sheila sees that the evening has changed them. Her response is to accept it."},
+  {id:"q58",role:"The gap at the end",why:"Birling mocks the young for being changed. The line shows both responses at once."}],
+ alt:[{id:"q44",why:"Mrs Birling’s refusal matches her husband’s, which shows the older generation responding as one."},{id:"q60",why:"Gerald is young but responds like the parents, which complicates a simple split between old and young."}],
+ trap:{id:"q07",why:"Eric is one of the young. But this stage direction comes before the Inspector arrives, so it cannot show how he responds to him."},
+ other:["q01","q20"]},
+{pq:"2024-01",
+ best:[{id:"q04",role:"Above her husband",why:"Priestley tells us she is her husband’s social superior. Class is part of how he presents her from the start."},
+  {id:"q40",role:"The broken-off phrase",why:"«Girls of that class –» shows her sorting people by class. The dash suggests she does not even need to finish the thought."},
+  {id:"q41",role:"Prejudice in action",why:"She assumes Eva would take any money. Her class prejudice is what made her refuse help."}],
+ alt:[{id:"q43",why:"Her confident judgement of the father, before she knows it is Eric, shows how sure her class makes her."}],
+ trap:{id:"q44",why:"It is Mrs Birling. But it is about blame, not class. It fits a responsibility question better."},
+ other:["q14","q23","q56"]},
+{pq:"2024-02",
+ best:[{id:"q25",role:"The first challenge",why:"He turns Birling’s words against him in Act 1. The need for change starts as a correction of the employer."},
+  {id:"q52",role:"Change for millions",why:"The Inspector widens Eva into millions. Social change is needed for a whole class, not one girl."},
+  {id:"q54",role:"The principle",why:"«We are responsible for each other» is the change he asks for, stated plainly."}],
+ alt:[{id:"q55",why:"The warning of «fire and blood and anguish» gives the cost of refusing change."}],
+ trap:{id:"q19",why:"It describes the Inspector. But it is about his manner, not the change he argues for."},
+ other:["q10","q34","q46"]},
+{pq:"2025-01",
+ best:[{id:"q09",role:"The start",why:"Sheila’s playful complaint about last summer hints that something is wrong. The relationship starts with a secret."},
+  {id:"q36",role:"Mockery in Act 2",why:"Sheila mocks Gerald’s version of himself as a «Fairy Prince». She now sees him clearly."},
+  {id:"q60",role:"The ring offered back",why:"Gerald thinks the relationship can go back to the start of the evening. It shows that he has not changed."}],
+ alt:[{id:"q37",why:"Sheila tells Gerald they are not the same people, which names the change in the relationship."},{id:"q59",why:"Her reply to the ring shows she now decides for herself."}],
+ trap:{id:"q34",why:"It is Gerald talking about the affair. But it is about Daisy’s feelings, so it says little about him and Sheila."},
+ other:["q13","q50"]},
+{pq:"2025-02",
+ best:[{id:"q22",role:"Power over workers",why:"Birling has the power to keep wages down and to sack Eva. He calls it duty."},
+  {id:"q41",role:"Power over the poor",why:"Mrs Birling has the power to refuse charity, and she uses it out of prejudice."},
+  {id:"q39",role:"What power owes",why:"The Inspector says power brings «responsibilities as well as privileges». It is Priestley’s answer to how power should be used."}],
+ alt:[{id:"q18",why:"The stage direction gives the Inspector his own kind of power, solid and purposeful, set against Birling’s."}],
+ trap:{id:"q12",why:"Birling is speaking with authority. But «fiddlesticks» is about his confidence that there will be no war, not about power over others."},
+ other:["q05","q30","q57"]}
+];
+
+/* Link it: sixteen pairs, none of them the Echoes pairs */
+const LINKS=[
+{a:"q11",b:"q55",kind:"A contrast",how:"Birling promises a safe future; the Inspector warns of «fire and blood and anguish». The 1945 audience knew which of them was right."},
+{a:"q05",b:"q37",kind:"Change",how:"Sheila starts the evening «very pleased with life». By Act 2 she says they are not the same people who sat down to dinner, so the second line measures how far she has come."},
+{a:"q06",b:"q60",kind:"No change",how:"Gerald starts easy and well-bred, and ends trying to make «Everything» all right again. One reading: the Inspector has not reached him."},
+{a:"q14",b:"q52",kind:"An idea that grows",how:"The «community» Birling calls nonsense comes back as «millions and millions» of Eva Smiths and John Smiths. Priestley gives the Inspector the number that answers the sneer."},
+{a:"q22",b:"q50",kind:"A consequence",how:"Birling saved money by sacking Eva. In Act 3 he offers money to make it right, and the Inspector tells him it is too late."},
+{a:"q26",b:"q53",kind:"An idea that grows",how:"Sheila’s sense that the girls are «people» becomes the Inspector’s list of «their lives, their hopes and fears». Her feeling in Act 1 grows into his argument."},
+{a:"q04",b:"q41",kind:"A character confirmed",how:"Priestley calls Mrs Birling cold and socially superior before she speaks. Her contempt for «a girl of that sort» proves the stage direction right."},
+{a:"q07",b:"q47",kind:"Cause and effect",how:"Eric is «not quite at ease» at the start. In Act 3 he gives one reason: he could not go to his father when he was in trouble."},
+{a:"q15",b:"q61",kind:"A frame",how:"A doorbell brings the first Inspector. At the end a telephone call says another is on his way, so the play begins again for a family that has not learned."},
+{a:"q09",b:"q35",kind:"A secret explained",how:"Sheila teases Gerald about last summer «when you never came near me». In Act 2 the audience learn where he was."},
+{a:"q20",b:"q57",kind:"Change",how:"The Inspector forces the fact of the death on the family. By Act 3 Sheila says it herself, and with «Between us» she shares the blame."},
+{a:"q30",b:"q31",kind:"A contrast",how:"Sheila wishes she could help Eva now. The Inspector’s reply is short and final, so her pity arrives too late to matter."},
+{a:"q43",b:"q45",kind:"Irony",how:"Mrs Birling demands that the father of the child be found and blamed. In Act 3 the father turns out to be her own son."},
+{a:"q12",b:"q58",kind:"No change",how:"Birling dismisses talk of war in Act 1 and dismisses his own children in Act 3. The confident dismissal never leaves him."},
+{a:"q03",b:"q18",kind:"A contrast",how:"Both men are described as heavy. Birling is «heavy-looking» and «portentous», trying to look important; the Inspector has «massiveness» and «purposefulness», a weight that comes from what he is for."},
+{a:"q01",b:"q62",kind:"A frame",how:"The play opens on a room that is «not cosy and homelike» and closes on the family staring «guiltily and dumbfounded». The comfort that shut the world out has not protected them."}
+];
+
 const EXAM={
 paper:{
 name:"AQA GCSE English Literature (8702), Paper 2: Modern texts and poetry",
@@ -4925,7 +5119,7 @@ const HELP=[
 "The thread links the chain of events, from Birling to Sheila to Gerald to Eric to Sybil. Use the toggle to see the order things happened, then the order Priestley reveals them. They are not the same order, and Priestley chose the second one."]},
 {id:"games",g:"Revision and the exam",title:"Games",body:[
 "Who said it? matches a line to the character. The chain game asks you to put the events in order, twice. The ledger helps you weigh each character’s share of responsibility, with two readings of each. Interrogate lets the Inspector question you about a line, with a model answer to compare. True or false tests the facts and corrects the common mistakes.",
-"The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
+"The games are in three groups. Remember it is quick recall, including the Anonymous note, a line cut out of newspapers. Detective work includes Pick the evidence, where you choose three lines for a past question and compare them with the guide’s, Link it, where you find the line a quotation looks back to or sets up, the Case board, where you pin each member of the family to a clue and a red thread joins them, and the Fingerprint hunt: seven faint prints hidden on pages of the guide, which earn a printable warrant card. Make something includes Blackout (black out a character’s words until a message is left) and Make a 1945 poster.",
 "They are short on purpose. Use them for retrieval, not as a substitute for reading the play."]},
 {id:"casefile",g:"The play and its people",title:"Who knows what?, Echoes and Old line, new question",body:[
 "Who knows what? (under The play) takes four moments and shows what each person on stage knows, then asks what the audience know that they do not. That gap is dramatic irony.",
@@ -8732,7 +8926,7 @@ VIEWS.exam=()=>{
 VIEWS.pastq=()=>{
   const years=yearsOf(PQL);
   return `${head("Paper 2, Section A","Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
-  ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
+  ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm"):"")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
@@ -9104,10 +9298,10 @@ const gameCards=[
  ["interrogate","Interrogation","The Inspector asks about a line. Answer, then reveal a model.",()=>INT_L.length>0,()=>{const n=Object.keys(nb("interrogate")||{}).length;return n?n+" answered":""}],
  ["tf","True or false","Short claims about the play: spot the false ones.",()=>TF_L.length>0,()=>{const b=best("tf","best");return b?`Best: ${b}`:""}],
  ];
-VIEWS.games=a=>{
+VIEWS.games=(a,b)=>{
   const g=a&&VIEW_GAMES[a];
   if(g){const NU={who:()=>GS.who&&GS.who.i>=GS.who.list.length,tf:()=>GS.tf&&GS.tf.i>=GS.tf.list.length,order:()=>GS.order&&GS.order.checked,ledger:()=>GS.ledger&&GS.ledger.shown,interrogate:()=>GS.int&&GS.int.show};
-    return g(a)+(NU[a]&&NU[a]()?nowUse(a):"")}
+    return g(a,b)+(NU[a]&&NU[a]()?nowUse(a):"")}
   return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
@@ -10293,6 +10487,93 @@ IN.fpName=t=>{nbSet("fp.name",t.value);saveSoon();const n=$(".wr-name");if(n)n.t
 VIEWS.shelf=()=>`${head("Your notebook","Resources","Videos, podcasts and links your teacher recommends. Each opens in a new tab.")}
   ${RES_L.length?`<ul class="shelf">${RES_L.map(r=>`<li class="shelf-item" data-kind="${esc(r.kind||"link")}"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>${r.note?`<p class="note">${esc(r.note)}</p>`:""}<span class="chip">${esc(r.kind==="video"?"Video":r.kind==="audio"?"Listen":"Link")}</span></li>`).join("")}</ul>`
    :`<section class="panel flat">${empty("The shelf is empty for now","Your teacher will add videos and links here.")}</section>`}`;
+/* ================= EVIDENCE =================
+   games.pick[.<past question id>] (Pick the evidence) · games.link (Link it). Both sit under Detective work on the games hub.
+   Content: PICKS, LINKS (src/content/evidence.js, shape in docs/CONTENT-SCHEMA.md).
+   Kept under U.notes, so saved work covers it: pick.<past question id> {c:[quote ids], done, good, line} and play.pick {best},
+   play.link {best, plays}. Each past question with a PICKS entry gets a Pick evidence button on #pastq. */
+const PK_L=typeof PICKS!=="undefined"?PICKS:[],LK_L=typeof LINKS!=="undefined"?LINKS:[];
+function pkOf(id){return PK_L.find(p=>p.pq===id&&PQ(p.pq))}
+const pkSeed=s=>[...String(s)].reduce((n,c)=>(n*31+c.charCodeAt(0))%9973,7);
+/* the eight lines, in an order that is the same every visit but different for each question */
+const pkIds=p=>[...arr(p.best).map(x=>x.id),...arr(p.alt).map(x=>x.id),p.trap&&p.trap.id,...arr(p.other)].filter(id=>id&&QUOTE(id));
+const pkLines=p=>shuffleStable(pkIds(p),pkSeed(p.pq));
+function pkKind(p,id){const b=arr(p.best).find(x=>x.id===id);if(b)return {k:"best",tag:b.role||"One of ours",why:b.why};
+  const a=arr(p.alt).find(x=>x.id===id);if(a)return {k:"alt",tag:"Also strong",why:a.why};
+  if(p.trap&&p.trap.id===id)return {k:"trap",tag:"Tempting",why:p.trap.why};return {k:"other",tag:"",why:""}}
+const pkState=id=>nb("pick."+id)||{};
+const pkDone=()=>PK_L.filter(p=>pkState(p.pq).done).length;
+
+/* ---------- Pick the evidence ---------- */
+VIEW_GAMES.pick=(a,b)=>{
+  const list=PK_L.filter(p=>PQ(p.pq));
+  if(!list.length)return gameHead("Pick the evidence","")+empty("Nothing here yet");
+  const cur=pkOf(b)||pkOf(V.pkq)||list[0];V.pkq=cur.pq;
+  const p=PQ(cur.pq),st=pkState(cur.pq),chosen=arr(st.c),done=!!st.done;
+  const ids=pkLines(cur),shown=ids.filter(id=>frAllowed(QUOTE(id).act)),hidden=ids.length-shown.length;
+  const line=id=>{const q=QUOTE(id),on=chosen.includes(id),v=done?pkKind(cur,id):null;
+    const cls=v?(v.k==="best"||v.k==="alt"?(on?" right":" ours"):v.k==="trap"&&on?" wrong":on?" mine":" dim"):on?" on":"";
+    return `<li class="pk-li${cls}"><button type="button" class="opt pk-line${on?" on":""}" data-act="pkTog" data-k="${esc(id)}" aria-pressed="${on}"${done?" disabled":""}>
+      <span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>
+      ${v&&(v.tag||on)?`<div class="pk-v">${v.tag?`<span class="pk-tag pk-${v.k}">${esc(v.tag)}</span> `:""}${v.why?rich(v.why):on?"It could support a point, but it does less for this question than the lines marked above.":""}</div>`:""}</li>`};
+  const good=done?chosen.filter(id=>{const k=pkKind(cur,id).k;return k==="best"||k==="alt"}).length:0;
+  const sel=`<label class="qf-f" for="pk-q"><span class="lab">Question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
+  return `${gameHead("Pick the evidence","Eight lines from the guide. Choose the three that would carry an answer to this question, then compare with ours.")}
+  <section class="panel flat pk">
+   <div class="row">${sel}</div>
+   ${pqBlock(p)}
+   ${done?`<p class="pk-sum" role="status"><b>${good===3?"All three are strong choices.":good?good+" of your three are among the strongest.":"None of your three are among the strongest this time."}</b> ${good<3?"Read why the marked lines work, then try another question.":"Now say how they fit together."}</p>`
+         :`<p class="pk-count" aria-live="polite">${chosen.length} of 3 chosen</p>
+   <details class="hint"><summary>A hint</summary><p>Look for one line near the start of the play, one at a turning point and one near the end. If the question names more than one person, try a line for each.</p></details>`}
+   <ul class="pk-lines">${shown.map(line).join("")}</ul>
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
+   <div class="row">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div>
+   ${done?`<h4 class="lh">One sentence that links your three lines to the question</h4>${ta("notes.pick."+cur.pq+".line","Priestley presents … from … to …, so that …",2,"Your sentence")}`:""}
+  </section>
+  ${done?nextStep([["Plan this question","Take your three lines into Step by step.",`data-go="steps.essay.${cur.pq}"`],["Another question","Eight new lines to choose from.",`data-act="pkNext"`]]):""}`};
+ACT.pkTog=b=>{const id=V.pkq,st=pkState(id);if(st.done)return;let c=arr(st.c).slice();const k=b.dataset.k;
+  if(c.includes(k))c=c.filter(x=>x!==k);else{if(c.length>=3){toast("Three is enough. Tap one to swap it out.");return}c.push(k)}
+  nbSet("pick."+id,Object.assign({},st,{c}));save();rerender()};
+ACT.pkCheck=()=>{const id=V.pkq,st=pkState(id),p=pkOf(id);if(!p||arr(st.c).length!==3)return;
+  const good=st.c.filter(x=>{const k=pkKind(p,x).k;return k==="best"||k==="alt"}).length;
+  nbSet("pick."+id,Object.assign({},st,{done:true,good}));const pl=nb("play.pick")||{};nbSet("play.pick",{best:Math.max(pl.best||0,pkDone())});save();rerender()};
+ACT.pkAgain=()=>{const id=V.pkq,st=pkState(id);nbSet("pick."+id,Object.assign({},st,{c:[],done:false}));save();rerender()};
+ACT.pkNext=()=>{const list=PK_L.filter(p=>PQ(p.pq));const i=list.findIndex(p=>p.pq===V.pkq);
+  const next=list.slice(i+1).concat(list.slice(0,i+1)).find(p=>!pkState(p.pq).done)||list[(i+1)%list.length];go("games.pick."+next.pq)};
+CH["pk-q"]=t=>go("games.pick."+t.value);
+
+/* ---------- Link it ---------- */
+function lkRound(L,dir){
+  const shown=dir==="later"?L.a:L.b,want=dir==="later"?L.b:L.a,s=QUOTE(shown),w=QUOTE(want);
+  const near=new Set([shown,want,...arr(s.ex&&s.ex.earlier),...arr(s.ex&&s.ex.later)]);
+  LK_L.forEach(x=>{if(x.a===shown)near.add(x.b);if(x.b===shown)near.add(x.a)});
+  const pool=QB.filter(q=>!near.has(q.id)&&frAllowed(q.act)&&(dir==="later"?q.id>shown:q.id<shown));
+  const back=QB.filter(q=>!near.has(q.id)&&frAllowed(q.act));
+  const fill=shuffle(pool.length>=2?pool:back).slice(0,2).map(q=>q.id);
+  return {L,dir,shown,want,opts:shuffle([want,...fill])}}
+function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOTE(L.a).act)&&frAllowed(QUOTE(L.b).act));
+  return shuffle(ok).slice(0,6).map((L,i)=>lkRound(L,i%2?"earlier":"later"))}
+VIEW_GAMES.link=()=>{
+  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null}));
+  if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
+  if(st.i>=st.list.length)return `${gameHead("Link it","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every link found. Two linked lines make a strong paragraph, because they cover the play.":"Each pair is worth a paragraph. Play again for different pairs."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="link">Play again</button>${goBtn("quotes.echoes","Echoes")}${goBtn("games","All games")}</div></section>`;
+  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
+  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>`};
+  return `${gameHead("Link it",`Pair ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat lk">
+   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${esc(whoName(s.who))}, ${esc(actLabel(s.act))}</figcaption></figure>
+   <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
+   <div class="choices" role="group">${r.opts.map(opt).join("")}</div>
+   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
+   <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
+  </section>`};
+ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;if(st.ans===r.want)st.score++;rerender()};
+ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+
+/* ---------- on the hub, under Detective work ---------- */
+gameCards.push(
+ ["pick","Pick the evidence","A past question and eight lines. Choose the three that answer it best.",()=>PK_L.length>0,()=>{const n=pkDone();return n?n+" of "+PK_L.length+" done":""}],
+ ["link","Link it","Find the earlier or later line that a quotation connects to.",()=>LK_L.length>2,()=>{const b=best("link","best");return b?`Best: ${b}`:""}]);
+{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("pick","link")}
 /* ================= FROM THE PROMPT CORNER =================
    games.prompt: the prompter's book shows who speaks, when, and the first letter of each word. Say or type the line, then see it.
    Lines come from the bank only (spoken lines of sixteen words or fewer). A line you miss is marked wrong in the review queue

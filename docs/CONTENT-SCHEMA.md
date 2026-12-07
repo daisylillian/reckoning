@@ -185,6 +185,17 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
+## `evidence.js`: `PICKS`, `LINKS`
+```js
+const PICKS=[{pq:"2024-01",                       // a PASTQ id; one entry per past question
+  best:[{id:"q04",role:"Above her husband",why:"…"}, …],   // exactly three: the guide’s picks, with a short role and why
+  alt:[{id:"q43",why:"…"}],                        // optional: lines that also serve well (count as strong)
+  trap:{id:"q44",why:"…"},                         // one line that looks right and does less, and why
+  other:["q14","q23","q56"]}];                     // the rest: eight different lines in all
+const LINKS=[{a:"q11",b:"q55",kind:"A contrast",how:"…"}];   // a before b in the bank; none should repeat an ECHOES pair
+```
+Used by Pick the evidence (`games.pick[.<past question id>]`, and a Pick evidence button on each past question) and Link it (`games.link`). `npm run check:views` checks the ids, the eight lines and the order of each pair.
+
 ## `sbs.js`: Step by step (`SBS_*`)
 Plain-English, chunked content for the calmer route (no “SEND”, “EAL” or “lower attainers”). Quotations follow the golden rules: `quote` and `learn` are short exact phrases of the bank entry named by `qid`; “ ” inside any string must be in the bank; a `[[word]]` marks a gap in a model sentence.
 ```js

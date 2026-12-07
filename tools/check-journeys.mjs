@@ -437,6 +437,24 @@ const JOURNEYS = {
     ok(await noOverflow(page), "models fit a phone");
     clean(errors); await ctx.close();
   },
+  async "games: pick the evidence and link it"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "pastq");
+    ok(await page.locator('[data-go^="games.pick."]').count() === (C.PICKS || []).length, "every past question with picks has a Pick evidence button");
+    const pq = ((C.PICKS || [])[0] || {}).pq;
+    await goto(page, "games.pick." + pq);
+    ok(await page.locator(".pk-line").count() === 8, "eight lines to choose from");
+    for (let i = 0; i < 3; i++) await page.locator(".pk-line").nth(i).click();
+    await page.click('[data-act="pkCheck"]');
+    ok(await until(page, () => !!document.querySelector(".pk-sum")), "Compare with ours shows the guide's three");
+    ok(await page.locator(".pk-tag.pk-trap").count() === 1, "the tempting line is explained");
+    ok(await until(page, pq => { try { return JSON.parse(localStorage.getItem("rk-u-notes") || "{}").pick[pq].done === true; } catch { return false; } }, pq), "the picks are saved under notes");
+    await goto(page, "games.link");
+    await page.locator(".lk-opt").first().click();
+    ok(await until(page, () => !!document.querySelector(".lk .gfb")), "Link it explains the link after an answer");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");
