@@ -6,8 +6,16 @@
 .yr-b{position:absolute;top:13px;width:22px;height:24px;margin-left:-11px;display:grid;justify-items:center;align-content:start}
 .yr-b i{display:block;width:8px;height:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;border:1px solid var(--rule-2);background:var(--card-0);position:relative;box-sizing:border-box}
 .yr-b i::before{content:"";position:absolute;left:1px;right:1px;top:-3px;height:3px;background:var(--gilt-ink)}
-.yr-b.lit i{background:var(--doorlight);border-color:var(--ochre);box-shadow:0 0 8px 2px var(--glow);animation:yr-tw calc(3.6s + var(--i) * .21s) ease-in-out calc(var(--i) * -.57s) infinite}
-@keyframes yr-tw{0%,100%{opacity:1}50%{opacity:.62}}
+.yr-b.lit i{--yr-core:#f2b33d;--yr-hi:#fff0c2;--yr-halo:rgba(255,186,72,.66);background:radial-gradient(circle at 38% 34%,#fffdf4 0 16%,var(--yr-hi) 32%,var(--yr-core) 76%);border-color:#d9962a;box-shadow:0 0 3px 1px var(--yr-halo),0 0 11px 3px var(--yr-halo);animation:yr-glow calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
+.yr-b.lit i::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:radial-gradient(circle,var(--yr-halo) 0,rgba(255,186,72,.2) 38%,transparent 68%);pointer-events:none;animation:yr-halo calc(2.6s + var(--i) * .07s) ease-in-out calc(var(--i) * -.33s) infinite}
+@keyframes yr-glow{0%,100%{filter:brightness(1.1)}50%{filter:brightness(.6) saturate(.8);box-shadow:0 0 1px 0 var(--yr-halo)}}
+@keyframes yr-halo{0%,100%{opacity:1;transform:scale(1.1)}50%{opacity:.2;transform:scale(.6)}}
+/* festive details: gilt baubles at three of the hooks, and mistletoe where the string ends */
+.yr-orn{position:absolute;top:0;width:12px;height:20px;margin-left:-6px;pointer-events:none}
+.yr-orn svg,.yr-mist svg{width:100%;height:100%;display:block}
+.yr-chain{width:9px;height:26px;margin-left:-4.5px;top:1px}
+.yr-mist{position:absolute;right:calc(7% - 16px);top:-2px;width:32px;height:30px;pointer-events:none}
+.yr-leaf{fill:#5f7a45}.yr-berry{fill:#fbf4e2;stroke:#c9b98f;stroke-width:.6}
 .yr-b.today i{width:10px;height:13px}
 .yr-b.today::after{content:"";position:absolute;top:-3px;width:22px;height:22px;border-radius:50%;border:1px dashed var(--red);opacity:.7;animation:yr-breathe 4s ease-in-out infinite}
 @keyframes yr-breathe{0%,100%{transform:scale(.85)}50%{transform:scale(1.08)}}
@@ -41,3 +49,5 @@
 .yr-li.got .yr-li-t{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.yr,.yr *,.yr *::after{animation:none!important}}
 @media print{.yr{display:none!important}}
+.mast:has(#menu:not([hidden])) .yr,.mast:has(.menu-btn[aria-expanded="true"]) .yr{display:none}
+.mast:has([aria-expanded="true"]) .yr{display:none}
