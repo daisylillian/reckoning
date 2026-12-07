@@ -26,6 +26,7 @@ src/views/09-steps.js
 src/features/games.js
 src/features/newgames.js
 src/features/secrets.js
+src/features/year.js
 src/features/progress.js
 src/views/12-trace-arcs.js
 src/views/13-write.js

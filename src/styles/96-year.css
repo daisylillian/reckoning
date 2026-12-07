@@ -1,0 +1,36 @@
+/* Through the year (src/features/year.js): a charm hanging from the foot of the masthead. The red thread, gaslight gold, one ink. */
+.yr{position:absolute;left:0;right:0;bottom:-30px;height:30px;pointer-events:none;z-index:31}
+.yr button{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;color:inherit;min-height:0}
+.yr-wire{position:absolute;left:7%;width:86%;top:0;height:22px;overflow:visible}
+.yr-wire path{fill:none;stroke:var(--string);stroke-width:1.4}
+.yr-b{position:absolute;top:13px;width:22px;height:24px;margin-left:-11px;display:grid;justify-items:center;align-content:start}
+.yr-b i{display:block;width:8px;height:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;border:1px solid var(--rule-2);background:var(--card-0);position:relative;box-sizing:border-box}
+.yr-b i::before{content:"";position:absolute;left:1px;right:1px;top:-3px;height:3px;background:var(--gilt-ink)}
+.yr-b.lit i{background:var(--doorlight);border-color:var(--ochre);box-shadow:0 0 8px 2px var(--glow);animation:yr-tw calc(3.6s + var(--i) * .21s) ease-in-out calc(var(--i) * -.57s) infinite}
+@keyframes yr-tw{0%,100%{opacity:1}50%{opacity:.62}}
+.yr-b.today i{width:10px;height:13px}
+.yr-b.today::after{content:"";position:absolute;top:-3px;width:22px;height:22px;border-radius:50%;border:1px dashed var(--red);opacity:.7;animation:yr-breathe 4s ease-in-out infinite}
+@keyframes yr-breathe{0%,100%{transform:scale(.85)}50%{transform:scale(1.08)}}
+.yr-end{position:absolute;left:max(4px,calc(7% - 48px));top:4px;width:40px;height:18px;transform:rotate(-8deg)}
+.yr-end svg,.yr-hang svg{width:100%;height:auto;display:block;overflow:visible}
+.yr-ink{fill:var(--cut)}.yr-red{fill:var(--red)}.yr-gold{fill:var(--gilt)}.yr-hole{fill:var(--paper-0)}.yr-face{fill:var(--card-0)}
+.yr-hand{stroke:var(--cut);stroke-width:1.8;stroke-linecap:round;fill:none}
+.yr-band{fill:none;stroke:var(--gilt);stroke-width:2.6}
+.yr-hang{position:absolute;top:0;left:80%;width:34px;margin-left:-17px;display:grid;justify-items:center;transform-origin:50% 0;animation:yr-sway 7s ease-in-out infinite}
+.yr-str{display:block;width:1.4px;height:8px;background:var(--string)}
+.yr-liner{width:46px;margin-left:-23px}.yr-cracker{width:44px;margin-left:-22px}
+.yr-poppy{animation:none}
+@keyframes yr-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.yr .rung{animation:yr-ring .7s ease-out}
+@keyframes yr-ring{0%{transform:rotate(0)}30%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+.yr-end.rung{animation:yr-pull .7s ease-out}
+@keyframes yr-pull{0%,100%{transform:rotate(-8deg)}40%{transform:rotate(-8deg) scaleX(1.12)}}
+.yr button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.yr-art svg{width:44px;height:auto}
+.eggcard .yr-ec .ec-t{display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible}
+.yr-title{margin:0 0 4px;font-family:var(--f-head);font-size:1.15rem}
+.yr-q{font-family:var(--f-body);font-style:italic;margin-bottom:2px}
+.yr-who{margin:0 0 6px;font-family:var(--f-ui);font-size:.82rem;color:var(--muted)}
+.yr-which summary{cursor:pointer;font-family:var(--f-ui);font-size:.85rem;color:var(--red);margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.yr,.yr *,.yr *::after{animation:none!important}}
+@media print{.yr{display:none!important}}
