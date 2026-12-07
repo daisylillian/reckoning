@@ -3,6 +3,7 @@
 ## Next up
 Standing test link for every set: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1 (republish to it; never make a new one).
 
+0. ✓ In line with the others (6 Dec 2026): Step by step laid out like Hereafter's, with a stamp for each step and each moment; extras that read as bolted on cut (clock greeting, port meter, evening pop-up, ticket number, Did you know on every page, doubled taglines); a plainer look (no soft shadows, no coloured stripes, plain tags, no stamp ring). On the test link first.
 0. ✓ Consistency set (2 Dec 2026): How to use over the page (grouped like Hereafter's), Classroom board controls and Settings order matching the other sites. Live as version 12.
 0. ✓ Refinement set: stamps instead of traced prints, family controls and navigation. Live as version 6, 30 Oct 2026 (PR #7).
 0. Copy pass (30 Oct 2026): trite and AI-sounding phrasing rewritten across content and UI strings; “Reckoning” now only the site title on pupil pages; no “revised” (the Write tool says “rewritten”). Live as version 7, 1 Nov 2026 (PR #8).
