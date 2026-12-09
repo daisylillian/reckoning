@@ -85,7 +85,7 @@ let EGGT=null;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
-  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Edna’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Edna’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
    <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();

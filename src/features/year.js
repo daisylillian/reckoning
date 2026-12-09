@@ -46,20 +46,23 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
 
 /* ---------- the card: Edna's calling card, with its own words ---------- */
-function yrCard(art,top,body){const c=$("#eggcard");if(!c)return;
- c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+/* laid out as in Hereafter, Commonplace and Tidings (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left,
+   a small label line, a heading, the line, then what to do with it and the buttons */
+function yrCard(art,top,body,title){const c=$("#eggcard");if(!c)return;
+ c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${title?`<h3 class="ec-h">${esc(title)}</h3>`:""}${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");clearTimeout(EGGT);
  const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},16000)};go();
  c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 function yrRing(b){if(b&&b.closest(".yr")&&!$("html").hasAttribute("data-calm")){b.classList.remove("rung");void b.offsetWidth;b.classList.add("rung")}}
 const yrLook=q=>`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`;
 ACT.yrDay=b=>{const k=b.dataset.k,D=YD[k],q=D&&QUOTE(D.qid);if(!q)return;yrRing(b);const isNew=yrKeep(k);
- const body=frAllowed(q.act)?`<p class="ec-t yr-q">“${esc(q.text)}”</p><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}</p><p class="ec-t">${rich(D.note)}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p>`;
- yrCard(YR_ART[D.charm]||"",`${esc(D.name)} <b>${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}</b>`,`<p class="yr-title">${esc(D.title)}</p>${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`)};
+ const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">“${esc(q.text)}”</blockquote><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}</p><p class="ec-t">${rich(D.note)}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p>`;
+ yrCard(YR_ART[D.charm]||"",`${esc(D.name)} · ${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}`,`${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`,D.title)};
 ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.max(1,Math.min(+b.dataset.n||1,max));const q=yrDoorQ(n);if(!q)return;yrRing(b);yrKeep("a"+n);
  const nav=(n>1?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n-1}">← Door ${n-1}</button>`:"")+(n<max?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n+1}">Door ${n+1} →</button>`:"");
- const body=frAllowed(q.act)?`<p class="ec-t yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</p><details class="yr-which"><summary>${q.sd?"Where is it?":"Who said it?"}</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-row">${yrLook(q)}${nav}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}</p>`;
- yrCard(YR_ART.cracker,`Advent <b>door ${n} of 24</b>`,body)};
+ const close=`<button type="button" class="btn sm" data-act="closeE">Close</button>`;
+ const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</blockquote><details class="yr-which"><summary>Name ${q.sd?"the moment":"the speaker"}, then check</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-t">Then say what one word in it does.</p><p class="ec-row">${yrLook(q)}${nav}${close}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}${close}</p>`;
+ yrCard(YR_ART.cracker,`Advent · door ${n} of 24`,body,q.sd?"Where is it?":"Who said it?")};
 
 /* ---------- Through the year, on Edna's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);

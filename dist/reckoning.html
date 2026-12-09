@@ -2746,6 +2746,28 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 html[data-calm] .lot-who.said .lot-said{animation:none}
 @media (prefers-reduced-motion:reduce){.lot-who.said .lot-said{animation:none}}
 
+/* ================= the advent and secret cards, laid out as in Hereafter, Commonplace and Tidings (Daisy, 9 Dec 2026) =================
+   Bottom left, framed with a double gilt rule on the drawing-room wine: a small italic label line, a heading, the line,
+   then what to do with it and the buttons. Reckoning's own type and colours; the label stays in italic, not capitals. */
+.eggcard{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;width:min(440px,calc(100vw - 32px))!important;grid-template-columns:52px minmax(0,1fr)!important;gap:14px!important;
+ padding:18px 44px 18px 18px!important;font-size:1rem!important;background:var(--band);color:var(--band-ink);border:1px solid var(--band-acc);outline:1px solid color-mix(in oklab,var(--band-acc),transparent 35%);outline-offset:-6px;border-radius:0!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}
+.eggcard .ec-art{align-self:start;padding:5px;background:var(--paper);outline:1px solid var(--band-acc);outline-offset:2px;line-height:0}
+.eggcard .ec-art svg{width:42px!important;height:auto}
+.eggcard .ec-top{margin:0 0 4px;font-family:var(--f-poster);font-style:italic;font-size:.98rem;color:var(--band-acc)}
+.eggcard .ec-top b{font:inherit;color:inherit;margin:0}
+.eggcard .ec-h{margin:0 0 8px;font-family:var(--f-head);font-weight:500;font-size:1.3rem;line-height:1.18;color:var(--band-ink)}
+.eggcard .ec-q{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid color-mix(in oklab,var(--red),#fff 30%);font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
+.eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
+.eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--band-acc);margin:0 0 8px}
+.eggcard .yr-who{font-family:var(--f-ui);font-size:.86rem;color:var(--band-muted)}
+.eggcard .ec-row{gap:8px}
+.eggcard .btn{background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 25%)!important;box-shadow:none!important}
+.eggcard .btn:hover{border-color:var(--band-acc)!important;color:var(--band-acc)!important}
+.eggcard .ec-x{position:absolute;top:8px;right:8px;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 50%)!important;min-height:28px!important;padding:0 8px!important;font-size:1rem!important}
+.eggcard .iq,.eggcard .ec-t a{color:inherit}
+.eggcard button.iq{display:inline!important;width:auto!important;min-height:0!important;text-align:left;padding:0!important}
+@media (max-width:640px){.eggcard{grid-template-columns:40px minmax(0,1fr)!important;padding:14px 40px 14px 14px!important}.eggcard .ec-art svg{width:30px!important}.eggcard .ec-h{font-size:1.25rem}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -9728,7 +9750,7 @@ let EGGT=null;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
-  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Edna’s list <b>${U.eggs.length} of ${EGGS.length}</b></p><p class="ec-t">${rich(e.reveal||e.riddle||"You found one.")}</p>
+  c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Edna’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
    <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
   c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
@@ -9881,20 +9903,23 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
 
 /* ---------- the card: Edna's calling card, with its own words ---------- */
-function yrCard(art,top,body){const c=$("#eggcard");if(!c)return;
- c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
+/* laid out as in Hereafter, Commonplace and Tidings (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left,
+   a small label line, a heading, the line, then what to do with it and the buttons */
+function yrCard(art,top,body,title){const c=$("#eggcard");if(!c)return;
+ c.innerHTML=`<span class="ec-art yr-art" aria-hidden="true">${art}</span><div class="ec-body yr-ec"><p class="ec-top">${top}</p>${title?`<h3 class="ec-h">${esc(title)}</h3>`:""}${body}</div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");clearTimeout(EGGT);
  const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},16000)};go();
  c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 function yrRing(b){if(b&&b.closest(".yr")&&!$("html").hasAttribute("data-calm")){b.classList.remove("rung");void b.offsetWidth;b.classList.add("rung")}}
 const yrLook=q=>`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`;
 ACT.yrDay=b=>{const k=b.dataset.k,D=YD[k],q=D&&QUOTE(D.qid);if(!q)return;yrRing(b);const isNew=yrKeep(k);
- const body=frAllowed(q.act)?`<p class="ec-t yr-q">“${esc(q.text)}”</p><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}</p><p class="ec-t">${rich(D.note)}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p>`;
- yrCard(YR_ART[D.charm]||"",`${esc(D.name)} <b>${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}</b>`,`<p class="yr-title">${esc(D.title)}</p>${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`)};
+ const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">“${esc(q.text)}”</blockquote><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}</p><p class="ec-t">${rich(D.note)}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p>`;
+ yrCard(YR_ART[D.charm]||"",`${esc(D.name)} · ${isNew?yrDays(yrGot())+" of "+YR_ORDER.length+" days found":"found before"}`,`${body}<p class="ec-row">${frAllowed(q.act)?yrLook(q):""}<button type="button" class="btn sm" data-go="edna">Through the year</button></p>`,D.title)};
 ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.max(1,Math.min(+b.dataset.n||1,max));const q=yrDoorQ(n);if(!q)return;yrRing(b);yrKeep("a"+n);
  const nav=(n>1?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n-1}">← Door ${n-1}</button>`:"")+(n<max?`<button type="button" class="btn sm" data-act="yrDoor" data-n="${n+1}">Door ${n+1} →</button>`:"");
- const body=frAllowed(q.act)?`<p class="ec-t yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</p><details class="yr-which"><summary>${q.sd?"Where is it?":"Who said it?"}</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-row">${yrLook(q)}${nav}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}</p>`;
- yrCard(YR_ART.cracker,`Advent <b>door ${n} of 24</b>`,body)};
+ const close=`<button type="button" class="btn sm" data-act="closeE">Close</button>`;
+ const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</blockquote><details class="yr-which"><summary>Name ${q.sd?"the moment":"the speaker"}, then check</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-t">Then say what one word in it does.</p><p class="ec-row">${yrLook(q)}${nav}${close}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}${close}</p>`;
+ yrCard(YR_ART.cracker,`Advent · door ${n} of 24`,body,q.sd?"Where is it?":"Who said it?")};
 
 /* ---------- Through the year, on Edna's list (a plain section, not a panel: a third panel would fold the list) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
