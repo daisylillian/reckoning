@@ -3,7 +3,7 @@
 ## Next up
 Standing test link for every set: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1 (republish to it; never make a new one).
 
-0. ✓ Advent and secret cards (9 Dec 2026): laid out like Hereafter's, Commonplace's and Tidings' (bottom left, framed, label line, heading, the line, then what to do), in Reckoning's own colours.
+0. ✓ Advent and secret cards (9 Dec 2026): laid out like Hereafter's, Commonplace's and Tidings' (bottom left, framed, label line, heading, the line, then what to do), in Reckoning's own colours. Live as version 19, 9 Dec 2026.
 0. ✓ Evidence set (7 Dec 2026), the first two of Fable’s list: Pick the evidence for every checked past question (`PICKS`) and Link it (`LINKS`, 16 pairs), both under Detective work, with a Pick evidence button on each past question. Live as version 17, 7 Dec 2026 (PR #22).
 0. ✓ In line with the others (6 Dec 2026): Step by step laid out like Hereafter's, with a stamp for each step and each moment; extras that read as bolted on cut (clock greeting, port meter, evening pop-up, ticket number, Did you know on every page, doubled taglines); a plainer look (no soft shadows, no coloured stripes, plain tags, no stamp ring). Live as version 15, 7 Dec 2026 (PR #19).
 0. ✓ Consistency set (2 Dec 2026): How to use over the page (grouped like Hereafter's), Classroom board controls and Settings order matching the other sites. Live as version 12.
