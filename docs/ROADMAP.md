@@ -96,3 +96,8 @@ Daisy's pictures and the references were the inspiration, not the artwork: the p
 ## Like Hereafter: Menu and Trace (Daisy, 7 Dec 2026)
 - [x] The Menu folds like Hereafter's: Title page, then one heading per group that opens a grid of cards; the group holding the current page opens with it. No full-screen sheet on phones. Built 7 Dec 2026. Live as version 18, 7 Dec 2026 (PR #21).
 - [x] Trace works like Hereafter's: the whole play on one line at the top with the traced lines lit and joined, the picker, then the thread step by step (act headings with the person's act summary, each line with what it shows and Look closer), How it changes and an essay question. Your trail names what was traced. Built 7 Dec 2026. Live as version 18, 7 Dec 2026 (PR #21).
+
+## Cross-site alignment (Daisy, 11 Dec 2026)
+From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
+- ✓ Set A, names and wayfinding (live 11 Dec 2026): Ideas is Themes and Quotations is Quotes (tabs, Menu, page titles, Trace, organiser, Step by step; route ids unchanged); kept lines go to My notebook and the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 20.
+- ☐ Set E: AQA fixes. ☐ Set B: page shape and proportions. ☐ Set C: shared tools. ☐ Set D: Classroom and teachers. ☐ Set F: small faults and kit checks. ☐ More its own.
