@@ -32,8 +32,8 @@ function knowsHTML(k){
 
 /* ---------- Echoes ---------- */
 function echoesView(){
-  if(!ECH_L.length)return head("Quotations","Echoes","")+empty("Nothing here yet");
-  return `${head("Quotations","Echoes","Priestley makes lines answer each other across the play. Read the pair, answer the question, then compare with one reading. A pair of echoes makes a strong paragraph, because it covers the whole play.")}
+  if(!ECH_L.length)return head("Quotes","Echoes","")+empty("Nothing here yet");
+  return `${head("Quotes","Echoes","Priestley makes lines answer each other across the play. Read the pair, answer the question, then compare with one reading. A pair of echoes makes a strong paragraph, because it covers the whole play.")}
   ${ECH_L.map(e=>{const A=QUOTE(e.a),B=QUOTE(e.b);if(!A||!B)return "";
    const locked=!frAllowed(A.act)||!frAllowed(B.act);
    return panel("ec-"+e.id,e.title,locked?`<p class="note">This pair reaches ${esc(actLabel(Math.max(+A.act||0,+B.act||0)||3))}, under wraps while First reading is on.</p>`:
@@ -46,9 +46,9 @@ function nqWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\
 function nqSugg(n,words){const t=QUOTE(n.qid).text,R=[];arr(n.pick).forEach(p=>{const s=t.indexOf(p);if(s>=0)R.push([s,s+p.length])});return words.map(w=>R.some(([s,e])=>w.s<e&&w.e>s))}
 function newqView(){
   const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act));
-  if(!pool.length)return head("Quotations","Old line, new question","")+empty("Nothing here yet");
+  if(!pool.length)return head("Quotes","Old line, new question","")+empty("Nothing here yet");
   const i=Math.min(+V.nqI||0,pool.length-1),n=pool[i],q=QUOTE(n.qid),words=nqWords(q.text),mine=arr(nb("newq."+n.qid+".w")),shown=!!V.nqShow,sug=nqSugg(n,words);
-  return `${head("Quotations","Old line, new question","You know this line. The exam may ask about it in a way you have not practised. Tap the words that answer the new question, then compare.")}
+  return `${head("Quotes","Old line, new question","You know this line. The exam may ask about it in a way you have not practised. Tap the words that answer the new question, then compare.")}
   <section class="panel flat nq"><p class="count">Line ${i+1} of ${pool.length}</p><p class="nq-ask">${rich(n.ask)}</p>
    <figure class="quote nq-q"><blockquote class="q-text"><p>${q.sd?"":"“"}${words.map((w,j)=>`<button type="button" class="nq-w${mine.includes(j)?" on":""}${shown&&sug[j]?" sug":""}" data-act="nqTap" data-j="${j}" aria-pressed="${mine.includes(j)}">${esc(w.w)}</button>`).join(" ")}${q.sd?"":"”"}</p></blockquote>
    <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></figcaption></figure>

@@ -40,7 +40,7 @@ ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-bo
 const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
 VIEWS.quotes=()=>{
   const WO=["inspector","birling","sybil","sheila","gerald","eric","eva","edna"],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
-  return `${head("","Quotations","Short lines from the play, in order. Tap the lens to look closer, and the pin to keep a line in your notebook.")}
+  return `${head("","Quotes","Short lines from the play, in order. Tap the lens to look closer, and the pin to keep a line in your notebook.")}
   <div class="qfc" role="search" aria-label="Filter the quotations">
    ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
    ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
