@@ -2346,6 +2346,9 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .bk-cover::after{display:none}}
 :root.yr-xmas .bk-card{z-index:1}
 @media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
+/* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
+.mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
+.mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
    controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
@@ -2767,6 +2770,17 @@ html[data-calm] .lot-who.said .lot-said{animation:none}
 .eggcard .iq,.eggcard .ec-t a{color:inherit}
 .eggcard button.iq{display:inline!important;width:auto!important;min-height:0!important;text-align:left;padding:0!important}
 @media (max-width:640px){.eggcard{grid-template-columns:40px minmax(0,1fr)!important;padding:14px 40px 14px 14px!important}.eggcard .ec-art svg{width:30px!important}.eggcard .ec-h{font-size:1.25rem}}
+
+/* Cross-site set B (Dec 2026): phrase headings, after Hereafter's manner. The page's name is the italic kicker above;
+   the phrase is a little smaller than a one-word title so it sits on one or two lines. */
+.head.has-ph .h2{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08}
+@media (max-width:640px){.head.has-ph .h2{font-size:clamp(1.7rem,7.4vw,2.1rem)}}
+/* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
+.bk-btn b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
+/* Phone header nearer the sisters' height (cross-site set B): a slimmer drawing-room banner. */
+@media (max-width:640px){.bar-in .proscenium{max-height:34px}}
+/* 40px touch targets on phones for the quotation filter chips (cross-site set B). */
+@media (max-width:640px){.qchipf{min-height:40px}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -5455,6 +5469,48 @@ readings:[
 stretch:"What might Edna think? Why does the play never say?",
 foil:{id:"sybil",why:"Sybil gives orders from the table; Edna carries out the work it needs. Between them they show who does the work and who gives the orders."}}
 ];
+
+/* Page phrases, after Hereafter's manner (cross-site set B, Dec 2026): the page's name becomes the small kicker above,
+   and the phrase, ending in a full stop, is the heading. Keyed by the page's name as the engine passes it to head().
+   A page with no phrase keeps its name as the heading. */
+const PHRASES={
+  "The play":"Three acts, one evening.",
+  "People":"Everyone in the room, and one who never arrives.",
+  "Themes":"Five arguments around one dinner table.",
+  "Context":"1912, seen from 1945.",
+  "Arcs and the map":"Who changes, and who refuses to.",
+  "Chain of events":"One life, and the links in the chain.",
+  "Who knows what?":"Who knows what, and when.",
+  "Trace":"Follow one thread through the evening.",
+  "Quotations":"Short lines, learnt by heart.",
+  "Weigh the evidence":"Test the claim against the lines.",
+  "Interpretation clinic":"Make the claim fair.",
+  "Echoes":"Lines that answer each other.",
+  "Old line, new question":"A line you know, a question you don’t.",
+  "Glossary":"Words for the method.",
+  "Write":"From notes to an argument.",
+  "Thesis builder":"One sentence that answers.",
+  "Essay planner":"Plan it before you write it.",
+  "Worked examples":"Watch an essay being built.",
+  "Sentence upgrade":"Make one sentence work harder.",
+  "AO check":"What your paragraph is doing.",
+  "Draft, revise, compare":"Write it, then improve it.",
+  "45-minute practice":"Forty-five minutes, one essay.",
+  "Games":"Short games that train the exam.",
+  "I have a test soon":"When time is short.",
+  "Revision planner":"A plan to the day of the test.",
+  "Exam room":"Know what each mark is for.",
+  "Past questions":"Every question so far.",
+  "Question decoder":"Read the question twice.",
+  "Model answers":"Paragraphs to learn from.",
+  "Knowledge organiser":"The whole play on one page.",
+  "Flashcards":"Say it before you turn it.",
+  "Word hunt":"Find the word that matters.",
+  "My notebook":"Everything you have kept.",
+  "Classroom":"For the front of the room.",
+  "Edna’s list":"What Edna noticed.",
+  "Resources":"More to watch, read and hear."
+};
 
 /* The newer games. GAPLINES (Fill the gap), PINKHARD (Pink or hard?), SEATING (Seating plan), DIRECT (Direct it), WHOAMI (Which character are you?).
    Every qid must be in the bank. Quotations in « » must be exact bank fragments. Readings are labelled as readings; where a fact is certain, it says so. */
@@ -8463,7 +8519,8 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
 const STAMP_RING=`<svg class="stamp-ring" viewBox="0 0 120 120" focusable="false"><defs><path id="stamp-arc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="41"/><text><textPath href="#stamp-arc" textLength="300">Brumley · case file · spring 1912 · Brumley · case file ·</textPath></text></svg>`;
-const head=(kick,title,lede)=>{const pa=pageArt();return `<header class="head${pa?" has-art":""}">${pa}${kick&&kick!=="An Inspector Calls"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
+const head=(kick,title,lede)=>{const pa=pageArt();const ph=PHR[title];if(ph){kick=title;title=ph}return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="An Inspector Calls"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
