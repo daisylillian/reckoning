@@ -19,6 +19,13 @@ advice:[
 {label:"Advice, not an AQA rule",text:"Choose the question by the argument and evidence you can bring, not by one familiar quotation. Test both questions in a minute: can I say something clear, and support several different points?"},
 {label:"Advice, not an AQA rule",text:"Three body paragraphs, a conclusion and an alternative reading are useful options, not requirements. A chronological argument can work if it explains development."},
 {label:"Advice, not an AQA rule",text:"Quotations are not compulsory. If you cannot remember the words, describe the moment accurately and explain it; never invent a quotation or analyse a synonym as if Priestley chose it."}],
+check:[
+"Have I answered the question on the paper, every part of it, and not one I prepared earlier?",
+"Have I made an argument, and supported each point with a quotation or a precise reference to a moment?",
+"Have I explained how Priestley’s choices (stagecraft, the Inspector, the order of the revelations) shape the meaning, not just named them?",
+"Is my context about this question, not a history lesson?",
+"Have I checked spelling, punctuation and grammar? Four AO4 marks are for clear, accurate writing.",
+"Have I left time for the poetry? Sections B and C come after this essay on the same paper."],
 levels:"The 30-mark response is placed in one of six levels by best fit. The grade you get for the whole GCSE comes from your total across both papers, not from this essay alone."};
 
 const LEVELS=[
