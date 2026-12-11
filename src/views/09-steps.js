@@ -130,7 +130,7 @@ ACT.sbNextQ=()=>{V.sb.pi++;rerender()};
 
 /* ---------- step 3: five ideas, one at a time ---------- */
 function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0];if(!cur)return empty("The ideas are not written yet");
-  const tabs=`<div class="sbtabs" role="group" aria-label="The five ideas">${SBID.map(x=>`<button type="button" class="sbtab th th-${pcls(x.id)}" data-go="steps.ideas.${x.id}" aria-pressed="${x.id===cur.id}"><span class="sb-sym" aria-hidden="true">${artOf("idea",x.id)}</span><span>${esc(sbIdeaName(x.id))}</span></button>`).join("")}</div>`;
+  const tabs=`<div class="sbtabs" role="group" aria-label="The five themes">${SBID.map(x=>`<button type="button" class="sbtab th th-${pcls(x.id)}" data-go="steps.ideas.${x.id}" aria-pressed="${x.id===cur.id}"><span class="sb-sym" aria-hidden="true">${artOf("idea",x.id)}</span><span>${esc(sbIdeaName(x.id))}</span></button>`).join("")}</div>`;
   const q0=SBQ.find(q=>q.qid===cur.qids[0]),useIds=q0?q0.use.map(u=>u[0]):[],pool=SBID.filter(x=>x.id!==cur.id&&!useIds.includes(x.id)),
     opts=shuffleStable([cur].concat(pool.slice(0,2)).map(x=>sbIdeaName(x.id)),SBID.indexOf(cur));
   return sbHead(st)+`<section class="sbsec sbidea" aria-labelledby="sb-i" data-idea="${esc(cur.id)}">${tabs}

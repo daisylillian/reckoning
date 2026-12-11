@@ -62,3 +62,6 @@
 @media (prefers-reduced-motion:reduce){:root.yr-xmas .bk-cover::after{display:none}}
 :root.yr-xmas .bk-card{z-index:1}
 @media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
+/* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
+.mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
+.mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}

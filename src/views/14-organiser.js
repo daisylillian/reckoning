@@ -8,7 +8,7 @@ function organiserSheets(){
   const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
    <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
-   <section class="org-box"><h4 class="lh">The five ideas</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The five themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
   const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">An Inspector Calls: lines, context and the exam</h3>
@@ -20,7 +20,7 @@ function organiserSheets(){
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
   L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
-  L.push("","The five ideas");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
+  L.push("","The five themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
   L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who)+", "+actLabel(q.act)+")")});
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
@@ -39,7 +39,7 @@ const DECKS={
  people:{n:"The people",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who is ${p.name}, in a sentence?`,b:p.tag||p.role||""})) },
  lines:{n:"Who said it, and when",items:()=>QB.filter(q=>!q.sd&&qOK(q.id)).map(q=>({id:"l."+q.id,f:qtext(q),b:`${whoName(q.who)}, ${actLabel(q.act)}${q.moment?". "+q.moment:""}`,raw:1}))},
  terms:{n:"Terms",items:()=>termList().map(t=>({id:"t."+t.id,f:`What is ${t.term}?`,b:t.def||""}))},
- ideas:{n:"The five ideas",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
+ ideas:{n:"The five themes",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
  chain:{n:"Eva’s story",items:()=>chainSorted("happened").map(c=>({id:"c."+c.n,f:`${c.when||""}: who is involved?`,b:`${whoName(c.who)}. ${c.what||""}`}))}};
 function deckState(){const d=V.fc||(V.fc={deck:"people",i:0,flip:false,seen:{}});const D=DECKS[d.deck],items=D.items();if(!d.order||d.order.deck!==d.deck){d.order={deck:d.deck,ids:shuffle(items.map(x=>x.id))}}return {d,items}}
 function cardsView(){
