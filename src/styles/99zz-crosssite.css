@@ -8,3 +8,10 @@
 @media (max-width:640px){.bar-in .proscenium{max-height:34px}}
 /* 40px touch targets on phones for the quotation filter chips (cross-site set B). */
 @media (max-width:640px){.qchipf{min-height:40px}}
+/* Comfort settings shared by all four sites (cross-site set C): line and letter spacing, high contrast. */
+:root[data-spacing="wide"] :is(p,li,dd,dt,blockquote,label,td,th):not(.mono){line-height:1.85;letter-spacing:.03em;word-spacing:.1em}
+:root[data-spacing="wider"] :is(p,li,dd,dt,blockquote,label,td,th):not(.mono){line-height:2.1;letter-spacing:.06em;word-spacing:.18em}
+:root[data-contrast]:not([data-theme="black"]):not([data-theme="dark"]){--paper:#fff;--paper-0:#fff;--paper-2:#f0f0f0;--card:#fff;--card-0:#fff;--ink:#000;--muted:#1a1a1a;--rule:#000;--rule-2:#333;--red:#9c0000;--pri:#9c0000;--pri-ink:#fff}
+:root[data-contrast][data-theme="black"],:root[data-contrast][data-theme="dark"]{--paper:#000;--paper-0:#000;--paper-2:#151515;--card:#000;--card-0:#000;--ink:#fff;--muted:#e6e6e6;--rule:#fff;--rule-2:#ccc;--red:#ff8a80;--pri:#ff8a80;--pri-ink:#000}
+:root[data-contrast] body,:root[data-contrast] #main{background-image:none}
+:root[data-contrast] :focus-visible{outline:3px solid currentColor;outline-offset:2px}

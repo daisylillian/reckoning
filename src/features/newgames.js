@@ -160,7 +160,7 @@ VIEW_GAMES.cards=()=>{
   const i=((V.pcI||0)%L.length+L.length)%L.length,id=L[i],q=QUOTE(id);
   return `${gameHead("Postcards","A line on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself. Print the ones worth keeping.")}
   <div class="row no-print"><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"all",[["all","Any line"]].concat(kept?[["kept","My kept lines ("+kept+")"]]:[]))}</span>
-   ${V.pcSrc==="kept"&&kept?"":`<label class="qf-f" for="pc-th"><span class="lab">Idea</span><select id="pc-th" data-ch="pcTh"><option value="">All</option>${IDL.map(x=>`<option value="${x.id}"${V.pcTh===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}</div>
+   ${V.pcSrc==="kept"&&kept?"":`<label class="qf-f" for="pc-th"><span class="lab">Theme</span><select id="pc-th" data-ch="pcTh"><option value="">All</option>${IDL.map(x=>`<option value="${x.id}"${V.pcTh===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}</div>
   <div class="pc-wrap" data-print="postcard"><div class="pc${V.pcFlip?" flip":""}" data-who="${esc(q.who)}">
    <div class="pc-face pc-front"><span class="pc-stamp"><i>${esc(actLabel(q.act))}</i></span><p class="pc-q">${qtext(q)}</p><p class="pc-by">${esc(whoName(q.who))}${q.moment?", "+esc(q.moment):""}</p></div>
    <div class="pc-face pc-back"><p class="pc-dear">Dear future me,</p>${ta("notes.cards."+id,"What does this line show? Which one word would you zoom in on, and why?",5,"Your note on the back")}<p class="pc-sig">Love, me (revising, ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})})</p></div></div></div>
