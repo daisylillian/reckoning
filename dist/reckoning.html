@@ -5169,9 +5169,9 @@ const HELP=[
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
 "At the bottom is the Stretch layer: two rival readings (always labelled as readings), a word to zoom in on, and a question to argue about. Start with the quick notes and add the Stretch layer when you want more."]},
-{id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
-"Tap the pin to keep a quotation or a term in My work, like pinning something into the Inspector’s notebook.",
-"My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
+{id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
+"Tap the pin to keep a quotation or a term in My notebook, like pinning something into the Inspector’s notebook.",
+"Your notebook lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work, on the title page or at the foot of My notebook. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
 "If you clear your browser data, your work goes too, so export now and then."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "The play is still in copyright, so this guide does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",
@@ -7284,7 +7284,7 @@ const SBS_STEPS=[
   chk:["I can say who each person is.","I can say what each person wants.","I can say who changes and who does not."],
   chk5:"I can say why a person does or does not change.",
   words:[["want","something a person is trying to get"],["foil","a person who shows up another by being different"],["change","become a different person"],["respectable","seen as proper and decent"]]},
- {id:"ideas",n:3,t:"Ideas",h:"Know the five big ideas",goal:"You can say each big idea in one sentence and show it in the play.",
+ {id:"ideas",n:3,t:"Themes",h:"Know the five themes",goal:"You can say each theme in one sentence and show it in the play.",
   short:["The play is about five big ideas.","Each one fits in a sentence.","Each one shows up in more than one moment."],
   chk:["I can say each idea in one sentence.","I can name a moment for each idea.","I can name a person for each idea."],
   chk5:"I can say how two ideas are linked.",
@@ -7606,7 +7606,7 @@ const SBS_TEACH={
   ["Names devices only","Ask ‘so what does it make us feel?’","Step 4: feeling and writer’s aims","quotes"],
   ["Writes about one moment only","Ask for a link to an earlier or later moment.","Step 4: link, and Step 5: pick three","essay"],
   ["Adds context that does not fit","Take the context out. Does the paragraph still work? Then say how it changes the meaning.","Step 5: the link job","essay"]],
- sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five ideas, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
+ sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five themes, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
  more:"The Classroom page has big, plain boards for the front of the room."
 };
 
@@ -8140,7 +8140,7 @@ function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.clas
 addEventListener("resize",()=>fitHint(),{passive:true});
 try{document.fonts&&document.fonts.ready.then(()=>fitHint())}catch(e){}
 const TABS=[
- [["play","The play","Acts, stagecraft and the chain of events"],["people","People","Who they are, how they change and who is tied to whom"],["ideas","Ideas","The big ideas, and the readings that compete"],["context","Context","1912, 1945 and Priestley"],["quotes","Quotations","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a person or an idea through the whole play"],["glossary","Glossary","Every term, with a line to show it"]],
+ [["play","The play","Acts, stagecraft and the chain of events"],["people","People","Who they are, how they change and who is tied to whom"],["ideas","Themes","The big ideas, and the readings that compete"],["context","Context","1912, 1945 and Priestley"],["quotes","Quotes","Every quotation to look closer at, keep and weigh"],["trace","Trace","Follow a person or a theme through the whole play"],["glossary","Glossary","Every term, with a line to show it"]],
  [["write","Write","Thesis, plan, upgrade, check, draft and time it"],["games","Games","Review today, who said it, fill the gap and more"],["soon","Test soon","Ten minutes, thirty, or the night before, and a planner to a date"]],
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
@@ -8190,7 +8190,7 @@ function dispPanel(){
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
 const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotations",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
@@ -8204,11 +8204,11 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Ideas",context:"Context",quotes:"Quotations",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
-  if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Ideas"}
+  if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
   if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
   if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
@@ -8874,13 +8874,13 @@ VIEWS.person=a=>{
   ${nextStep([["Play Who said it?","Test yourself on "+p.name+" and the rest.",`data-go="games.who"`],p.key&&QUOTE(arr(p.key)[0])?["Look closer at a line","Take apart "+p.name+"’s key line.",`data-act="explode" data-q="${arr(p.key)[0]}"`]:null])}`};
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
-VIEWS.ideas=()=>`${head("An Inspector Calls","Ideas","Five ideas run through the play. Whatever the question, your essay will be arguing about at least one of them.")}
-  ${panel("five","The five ideas",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
+VIEWS.ideas=()=>`${head("An Inspector Calls","Themes","Five themes run through the play. Whatever the question, your essay will be arguing about at least one of them.")}
+  ${panel("five","The five themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
   ${panel("matrix","How the ideas connect",IDL.length?`<p class="note">Most quotations carry more than one idea. Numbers show how many lines in the quotation bank carry each idea in each act.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Idea</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${[1,2,3].map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the play leaves open",DBT.length?`<p class="note">Questions the play leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
 VIEWS.idea=a=>{
-  const i=IDEA(a);if(!i)return `${head("Ideas","Not found")}${empty("That idea is not in the guide yet","Try the list of ideas.")}${goBtn("ideas","Ideas")}`;
+  const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in the guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
   const through=arr(i.through).filter(t=>t&&(t.qid||t.moment));
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
@@ -9196,7 +9196,7 @@ ACT.sbNextQ=()=>{V.sb.pi++;rerender()};
 
 /* ---------- step 3: five ideas, one at a time ---------- */
 function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0];if(!cur)return empty("The ideas are not written yet");
-  const tabs=`<div class="sbtabs" role="group" aria-label="The five ideas">${SBID.map(x=>`<button type="button" class="sbtab th th-${pcls(x.id)}" data-go="steps.ideas.${x.id}" aria-pressed="${x.id===cur.id}"><span class="sb-sym" aria-hidden="true">${artOf("idea",x.id)}</span><span>${esc(sbIdeaName(x.id))}</span></button>`).join("")}</div>`;
+  const tabs=`<div class="sbtabs" role="group" aria-label="The five themes">${SBID.map(x=>`<button type="button" class="sbtab th th-${pcls(x.id)}" data-go="steps.ideas.${x.id}" aria-pressed="${x.id===cur.id}"><span class="sb-sym" aria-hidden="true">${artOf("idea",x.id)}</span><span>${esc(sbIdeaName(x.id))}</span></button>`).join("")}</div>`;
   const q0=SBQ.find(q=>q.qid===cur.qids[0]),useIds=q0?q0.use.map(u=>u[0]):[],pool=SBID.filter(x=>x.id!==cur.id&&!useIds.includes(x.id)),
     opts=shuffleStable([cur].concat(pool.slice(0,2)).map(x=>sbIdeaName(x.id)),SBID.indexOf(cur));
   return sbHead(st)+`<section class="sbsec sbidea" aria-labelledby="sb-i" data-idea="${esc(cur.id)}">${tabs}
@@ -10033,7 +10033,7 @@ VIEWS.trace=(kind,id)=>{
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
   const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
   const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
-   ${row("Ideas","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
+   ${row("Themes","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
   const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole play${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
@@ -10059,8 +10059,8 @@ VIEWS.trace=(kind,id)=>{
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `${head("An Inspector Calls","Trace","Pick a person or an idea and follow the thread through the whole play, one line at a time.")}
-  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or an idea above. Their lines light up on the play, and the thread opens below.</p>`}`};
+  return `${head("An Inspector Calls","Trace","Pick a person or a theme and follow the thread through the whole play, one line at a time.")}
+  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, act by act (The play page) */
 function threadHTML(lit){
   const L=new Set(lit);
@@ -10313,7 +10313,7 @@ function organiserSheets(){
   const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
    <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
-   <section class="org-box"><h4 class="lh">The five ideas</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
+   <section class="org-box"><h4 class="lh">The five themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
   const s2=`<article class="org-sheet" data-sheet="2"><h3 class="lh">An Inspector Calls: lines, context and the exam</h3>
@@ -10325,7 +10325,7 @@ function organiserSheets(){
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
   L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
-  L.push("","The five ideas");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
+  L.push("","The five themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
   L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who)+", "+actLabel(q.act)+")")});
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
@@ -10344,7 +10344,7 @@ const DECKS={
  people:{n:"The people",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who is ${p.name}, in a sentence?`,b:p.tag||p.role||""})) },
  lines:{n:"Who said it, and when",items:()=>QB.filter(q=>!q.sd&&qOK(q.id)).map(q=>({id:"l."+q.id,f:qtext(q),b:`${whoName(q.who)}, ${actLabel(q.act)}${q.moment?". "+q.moment:""}`,raw:1}))},
  terms:{n:"Terms",items:()=>termList().map(t=>({id:"t."+t.id,f:`What is ${t.term}?`,b:t.def||""}))},
- ideas:{n:"The five ideas",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
+ ideas:{n:"The five themes",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
  chain:{n:"Eva’s story",items:()=>chainSorted("happened").map(c=>({id:"c."+c.n,f:`${c.when||""}: who is involved?`,b:`${whoName(c.who)}. ${c.what||""}`}))}};
 function deckState(){const d=V.fc||(V.fc={deck:"people",i:0,flip:false,seen:{}});const D=DECKS[d.deck],items=D.items();if(!d.order||d.order.deck!==d.deck){d.order={deck:d.deck,ids:shuffle(items.map(x=>x.id))}}return {d,items}}
 function cardsView(){
@@ -10818,14 +10818,14 @@ VIEWS.book=()=>{
   const answered=Object.keys(nb("interrogate")||{}).filter(k=>String((nb("interrogate")||{})[k]||"").trim()).length;
   const ledgerSet=Object.keys(nb("ledger")||{}).length;
   const w=U.words;
-  return `${head("Yours","My notebook","What you keep: lines, notes, words and the pages you have been to. It lives in this browser. Save it to a file from My work below.")}
+  return `${head("Yours","My notebook","What you keep: lines, notes, words and the pages you have been to. It lives in this browser. Save it to a file from Save or move my work, below.")}
   ${panel("kept",`Kept lines (${kept.length})`,kept.length?`<div class="quotes">${kept.map(keptCard).join("")}</div>`:`<p class="note">Nothing kept yet. Press the pin beside a quotation to keep it.</p><p class="row">${goBtn("quotes","Find lines to keep","sm")}</p>`)}
   ${panel("notes","Your notes and drafts",(noted.length||doneSteps()||answered?`<ul class="list">${noted.length?`<li>${noted.length} note${noted.length===1?"":"s"} on quotations: ${noted.slice(0,8).map(id=>`<button type="button" class="qchip" data-act="explode" data-q="${esc(id)}">${QUOTE(id)?esc(QUOTE(id).text.slice(0,36))+"…":esc(id)}</button>`).join(" ")}</li>`:""}${doneSteps()?`<li>${doneSteps()} step${doneSteps()===1?"":"s"} written in Step by step. ${goBtn("steps","Open","sm")}</li>`:""}${answered?`<li>${answered} Interrogation answer${answered===1?"":"s"}. ${goBtn("games.interrogate","Open","sm")}</li>`:""}</ul>`:`<p class="note">Notes you write in Look closer, Step by step and the Interrogation will gather here.</p>`)+(ledgerSet?`<p class="note">Your Responsibility ledger is saved. ${goBtn("games.ledger","Open it","sm")}</p>`:""))}
   ${panel("words",`Terms (${w.length})`,w.length?`<ul class="list words">${w.map((x,i)=>`<li><b>${esc(x.w)}</b> ${esc(x.m)} <button type="button" class="link" data-act="dropWord" data-i="${i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Press “Keep term” next to a method in Look closer to collect it here.</p>`,{d:2})}
   ${panel("seals","Seals",sealsHTML())}
   ${panel("progress","Your progress",`<ul class="list progress"><li>Acts read: ${acts} of ${ACTL.length}</li><li>Quotations looked closer at: ${looked} of ${QB.filter(q=>q.ex).length}</li><li>Lines kept: ${kept.length}</li><li>Games: ${[["who","Who said it?"],["tf","True or false"],["order","Order the chain"],["gap","Fill the gap"],["pink","Pink or hard?"]].map(([k,l])=>best(k,"best")?l+" best "+best(k,"best"):"").filter(Boolean).join(", ")||"not played yet"}</li><li>Reviews due: ${dueToday()} ${goBtn("games.review","Review today","sm")}</li><li>Reviews finished: ${cnt("review")}</li><li>Edna’s list: ${U.eggs.length} of ${EGGS.length} found ${goBtn("edna","Open","sm")}</li></ul>`)}
   ${panel("trail","Your trail",trail.length?`<ol class="trail">${trail.slice(0,12).map(([k,t,iso])=>`<li><button type="button" class="link" data-go="${esc(k)}">${esc(t)}</button> <span class="note">${esc(ago(iso))}</span></li>`).join("")}</ol>`:`<p class="note">The pages you open will appear here.</p>`)}
-  ${panel("mywork","My work",`<div class="bp-sw"><p>Save everything in this notebook to a file, or bring it back from one. Do this before you clear your browser, and to move to another computer.</p><div class="row"><button type="button" class="btn pri" data-sw-open>Save or move my work</button></div></div>`)}`};
+  ${panel("mywork","Save or move my work",`<div class="bp-sw"><p>Save everything in this notebook to a file, or bring it back from one. Do this before you clear your browser, and to move to another computer.</p><div class="row"><button type="button" class="btn pri" data-sw-open>Save or move my work</button></div></div>`)}`};
 ACT.dropWord=b=>{const i=+b.dataset.i;if(U.words[i]){U.words.splice(i,1);save();rerender()}};
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m||"",h:""});save();toast("Added to your terms")}else toast("Already in your terms")};
 
@@ -10919,15 +10919,15 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 /* the three doors: Learn the play, Practise, The exam */
 const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
  return [
- ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
+ ["learn","Learn the play","Three acts, eight people, five themes and the world that made them.",[["play","The play"],["people","People"],["ideas","Themes"],["context","Context"],["quotes","Quotes"],["trace","Trace"]]],
  ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the play","Act by act: what happens onstage, the staging and the lines to know"],["people","people","Meet the people","Eight people, one evening, and who changes"],
- ["ideas","ideas","The five ideas","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or idea, all the way through"],
+ ["ideas","ideas","The five themes","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
+ ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or theme, all the way through"],
  ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to a 1945 poster":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
@@ -11011,7 +11011,7 @@ ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
 /* the three first moves, numbered, as Hereafter's How to use opens */
 const helpStart=()=>`<ol class="hp-start">${[
-  ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
+  ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
   ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
   ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
  ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;

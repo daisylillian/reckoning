@@ -16,7 +16,7 @@ const SBS_STEPS=[
   chk:["I can say who each person is.","I can say what each person wants.","I can say who changes and who does not."],
   chk5:"I can say why a person does or does not change.",
   words:[["want","something a person is trying to get"],["foil","a person who shows up another by being different"],["change","become a different person"],["respectable","seen as proper and decent"]]},
- {id:"ideas",n:3,t:"Ideas",h:"Know the five big ideas",goal:"You can say each big idea in one sentence and show it in the play.",
+ {id:"ideas",n:3,t:"Themes",h:"Know the five themes",goal:"You can say each theme in one sentence and show it in the play.",
   short:["The play is about five big ideas.","Each one fits in a sentence.","Each one shows up in more than one moment."],
   chk:["I can say each idea in one sentence.","I can name a moment for each idea.","I can name a person for each idea."],
   chk5:"I can say how two ideas are linked.",
@@ -338,6 +338,6 @@ const SBS_TEACH={
   ["Names devices only","Ask ‘so what does it make us feel?’","Step 4: feeling and writer’s aims","quotes"],
   ["Writes about one moment only","Ask for a link to an earlier or later moment.","Step 4: link, and Step 5: pick three","essay"],
   ["Adds context that does not fit","Take the context out. Does the paragraph still work? Then say how it changes the meaning.","Step 5: the link job","essay"]],
- sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five ideas, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
+ sessions:[["1","Steps 1 and 2","The ten moments, then the seven people."],["2","Step 3","The five themes, with a moment and a person for each."],["3","Step 4, part one","Three Must know quotations, five lenses each."],["4","Step 4, part two","The other three, then the gap sentences."],["5","Step 5","Read a question, pick three quotations, write one paragraph."],["6","Step 5 again","A new question with less help."]],
  more:"The Classroom page has big, plain boards for the front of the room."
 };

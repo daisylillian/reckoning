@@ -3,15 +3,15 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 /* the three doors: Learn the play, Practise, The exam */
 const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
  return [
- ["learn","Learn the play","Three acts, eight people, five ideas and the world that made them.",[["play","The play"],["people","People"],["ideas","Ideas"],["context","Context"],["quotes","Quotations"],["trace","Trace"]]],
+ ["learn","Learn the play","Three acts, eight people, five themes and the world that made them.",[["play","The play"],["people","People"],["ideas","Themes"],["context","Context"],["quotes","Quotes"],["trace","Trace"]]],
  ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
  ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["play","play","Begin the play","Act by act: what happens onstage, the staging and the lines to know"],["people","people","Meet the people","Eight people, one evening, and who changes"],
- ["ideas","ideas","The five ideas","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
- ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or idea, all the way through"],
+ ["ideas","ideas","The five themes","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
+ ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or theme, all the way through"],
  ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to a 1945 poster":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
@@ -95,7 +95,7 @@ ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
 /* the three first moves, numbered, as Hereafter's How to use opens */
 const helpStart=()=>`<ol class="hp-start">${[
-  ["Choose how much to show.","<i>Must know</i> is the core; <i>+ Useful</i> and <i>+ Stretch</i> add more. It sits in the bar at the top, with your year beside it (on a phone, your year is in <i>Settings</i>).",""],
+  ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
   ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
   ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
  ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;

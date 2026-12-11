@@ -5,9 +5,9 @@ const HELP=[
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
 "At the bottom is the Stretch layer: two rival readings (always labelled as readings), a word to zoom in on, and a question to argue about. Start with the quick notes and add the Stretch layer when you want more."]},
-{id:"keep",g:"Start here",title:"Keep a line, and My work",body:[
-"Tap the pin to keep a quotation or a term in My work, like pinning something into the Inspector’s notebook.",
-"My work lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Export in My work. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
+{id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
+"Tap the pin to keep a quotation or a term in My notebook, like pinning something into the Inspector’s notebook.",
+"Your notebook lives in your browser, on this device, so it will not follow you to another phone or computer. To move it, use Save or move my work, on the title page or at the foot of My notebook. The file is called reckoning-my-work followed by the date, and you can import it on another device.",
 "If you clear your browser data, your work goes too, so export now and then."]},
 {id:"quotes",g:"Quotations",title:"About the quotations",body:[
 "The play is still in copyright, so this guide does not reproduce it. Every quotation is a short fragment, shown with who says it, which act and where.",

@@ -37,7 +37,7 @@ VIEWS.trace=(kind,id)=>{
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
   const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
   const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
-   ${row("Ideas","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
+   ${row("Themes","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
   const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole play${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
@@ -63,8 +63,8 @@ VIEWS.trace=(kind,id)=>{
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `${head("An Inspector Calls","Trace","Pick a person or an idea and follow the thread through the whole play, one line at a time.")}
-  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or an idea above. Their lines light up on the play, and the thread opens below.</p>`}`};
+  return `${head("An Inspector Calls","Trace","Pick a person or a theme and follow the thread through the whole play, one line at a time.")}
+  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, act by act (The play page) */
 function threadHTML(lit){
   const L=new Set(lit);
