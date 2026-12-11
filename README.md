@@ -41,3 +41,4 @@ npm run check          # build, then views, journeys and saved work
 | 21 | 11 Dec 2026 | 1796995602-b08d | AQA set (cross-site set E): the Exam room gains Before you finish (`EXAM.check`), six questions for the last minutes, including AO4 and leaving time for the poetry. |
 | 22 | 11 Dec 2026 | 1797006296-1d0d | Page shape (cross-site set B): phrase headings (`PHRASES`), Start here buttons in spaced capitals, chips and headings clear the Christmas trim, a slimmer banner on phones, 40px quote chips on phones. |
 | 23 | 11 Dec 2026 | 1797006931-3369 | Plainer page phrases: each heading now says what the page is for (Daisy found the first set read like AI); quotation pages say Quotes, as the tab does. |
+| 24 | 11 Dec 2026 | 1797008245-73da | Small fixes (cross-site set F): How to use shows Shortcuts once (a group with one item of the same name has no second heading); a viewport tag in the page head. |
