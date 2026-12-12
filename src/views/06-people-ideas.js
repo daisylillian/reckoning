@@ -11,15 +11,16 @@ const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const photoBar=eggHas("photo")?`<div class="row photo-bar"><button type="button" class="btn sm" data-act="takePhoto" aria-pressed="${!!V.photo}">${art("photo")}<span>${V.photo?"Put the photograph away":"Take the Inspector’s photograph"}</span></button>${V.photo?`<span class="note">Show it to each of the family: ${photoGot()} of ${SUSPECTS.filter(id=>PERSON(id)).length}.</span>`:""}</div>`:"";
   const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
-  return `${head("An Inspector Calls","People","Eight people, one evening. Some are changed by it and some are not. Ask which, and why.")}
+  return `${head("An Inspector Calls","People","Everyone in the play, and how each of them changes or refuses to. Choose anyone on the map to see their ties; each person has a full page below.")}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
   ${panel("cast","The cast",PPL.length?`${photoBar}<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No people written yet"))}
   ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the person.",`data-go="games.who"`],["See the chain of events","Who did what to Eva, and when.",`data-go="chain"`]])}`};
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
-const peopleMapHTML=()=>{const sel=V.mapSel||"",rels=sel?REL.filter(r=>r.a===sel||r.b===sel):[];
-  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status">${sel?`<p class="pmap-who">${personArt(sel,"pmap-mount")}<b>${esc(whoName(sel))}</b></p><ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}">${esc(whoName(r.a===sel?r.b:r.a))}: ${esc(r.label)}</li>`).join("")}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button></p>`:`<p class="note">Tap a name to see only that person’s ties. The full map, with a key, is with the arcs.</p><p class="row">${goBtn("arcs","Arcs and the map","sm")}</p>`}</div></div>`};
+const peopleMapHTML=()=>{const sel=V.mapSel||"inspector",rels=REL.filter(r=>r.a===sel||r.b===sel);
+  /* as on Hereafter and Tidings: one person chosen, and their ties listed beside the map */
+  return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><p class="pmap-who">${personArt(sel,"pmap-mount")}<b class="pmap-name">${esc(whoName(sel))}</b></p><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs","Arcs and the full key","sm")}</p></div></div>`};
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("People","Not found")}${empty("That person is not in the guide yet","Try the list of people.")}${goBtn("people","People")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
@@ -31,6 +32,7 @@ VIEWS.person=a=>{
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
   <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
+  ${dossierHTML(p,byAct)}
   ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
   ${panel("byact","Act by act",byAct&&byAct.length?`<dl class="byact by3">${byAct.map(([k,t])=>`<div class="ba"><dt>${esc(actLabel(k))}</dt><dd>${rich(t)}</dd></div>`).join("")}</dl>`:"")}
   ${panel("quotes","Lines to know",qcards(arr(p.key).filter(k=>!first||k!==first.id)))}
@@ -61,3 +63,18 @@ VIEWS.idea=a=>{
   ${panel("stretch","Stretch",i.stretch?`<p class="xb-q">${rich(i.stretch)}</p>`:"",{d:3})}
   ${nextStep([pqs[0]?["Plan a question on "+i.name.toLowerCase(),"Take it through Step by step.",`data-go="steps.essay.${pqs[0].id}"`]:null,["Look at the quotations","Filter by this idea.",`data-act="qfIdea" data-k="${i.id}"`]])}`};
 ACT.qfIdea=b=>{V.qf.th=b.dataset.k;go("quotes")};
+
+const DOS_WRITER="Priestley";
+/* the top of a character's page, in Hereafter's shape (Daisy, 12 Dec 2026): what the writer uses them for and two ways to
+   read them on the left; their journey down the right, act by act, each step with its word and a line to explode */
+const sentences=(t,n)=>{const s=String(t||"").match(/[^.!?]+[.!?]+(\s|$)/g)||[String(t||"")];return s.slice(0,n).join("").trim()};
+function dossierHTML(p,byAct){
+  const firstName=whoFirst(p.id),reads=arr(p.readings).slice(0,2);
+  const keyIn=k=>arr(p.key).map(QUOTE).find(q=>q&&String(q.act)===String(k));
+  const steps=arr(byAct).map(([k,t],i)=>{const q=keyIn(k),w=arr(p.path)[i];
+    return `<li><span class="dos-a">${esc(actLabel(k))}${w?` · <b>${esc(w)}</b>`:""}</span>${q?`<button type="button" class="dos-q" data-act="explode" data-q="${q.id}">“${esc(q.text)}”</button>`:""}<span class="dos-t">${rich(sentences(t,1))}</span></li>`}).join("");
+  const use=sentences(p.summary,2);
+  return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
+    ${use?`<p class="dos-lab">What ${DOS_WRITER} uses ${esc(firstName)} for</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div>`:""}
+    ${reads.length?`<p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div>`:""}
+   </div>${steps?`<aside class="dos-j"><p class="dos-lab">Their journey</p><ol>${steps}</ol></aside>`:""}</section>`}

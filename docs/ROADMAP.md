@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Next up
+
+- [x] Like Hereafter (12 Dec 2026): Timeline page, numbered folding sections, person dossiers, plainer ledes.
 Standing test link for every set: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1 (republish to it; never make a new one).
 
 0. ✓ Advent and secret cards (9 Dec 2026): laid out like Hereafter's, Commonplace's and Tidings' (bottom left, framed, label line, heading, the line, then what to do), in Reckoning's own colours. Live as version 19, 9 Dec 2026.

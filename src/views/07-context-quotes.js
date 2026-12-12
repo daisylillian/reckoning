@@ -55,7 +55,7 @@ VIEWS.context=()=>{
     else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
     else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
       <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
-  return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
+  return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Every card gives a fact, what it changes, and how to weave it into a sentence.")}
   <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
   <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
   <div class="cx-body" role="tabpanel">${body}</div>

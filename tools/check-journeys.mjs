@@ -44,9 +44,9 @@ const JOURNEYS = {
   async "title page to an act and Look closer"() {
     const { ctx, page, errors } = await fresh();
     await page.click('.cat-e[data-go="play"]');
-    ok(await until(page, () => location.hash === "#play"), "the play door opens the acts list");
-    await page.click(".act-card");
-    ok(await until(page, () => /^#act\./.test(location.hash)), "an act card opens the act");
+    ok(await until(page, () => location.hash === "#play"), "the play door opens the timeline");
+    await page.click('#main .tl-go [data-go^="act."]');
+    ok(await until(page, () => /^#act\./.test(location.hash)), "the timeline opens the act page");
     await page.waitForTimeout(250);
     ok(await page.$$eval("#main .quote", q => q.length) > 0, "the act shows its key quotations");
     await page.click('#main .quote [data-act="explode"]');
