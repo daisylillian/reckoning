@@ -1,0 +1,82 @@
+/* ---------- Settings, laid out as in Hereafter (Daisy, 12 Dec 2026) ----------
+   The same panel on every site: it hangs under the Settings button, a small spaced-capital title and group heads,
+   ruled groups, segmented rows that fill the width with their label above, and toggles with a radio circle in two columns. */
+.tools .disp{position:relative}
+.disp-panel{right:0;top:calc(100% + 8px);margin-top:0;width:min(400px,calc(100vw - 32px));max-height:min(calc(100vh - 150px),720px);padding:0 16px 16px;border:1px solid var(--ink);border-top:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;border-radius:2px;box-shadow:none;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.disp-panel .dp-top{margin:0 -16px;padding:12px 16px 8px;border-bottom:0;top:0}
+.disp-panel .dp-t,.disp-panel .dp-h,.disp-panel .lab{font-family:var(--f-mono);font-variant-caps:normal;font-weight:400;font-stretch:normal;text-transform:uppercase;letter-spacing:.1em;line-height:1.3}
+.disp-panel .dp-t{font-size:.8rem;color:var(--muted)}
+.disp-panel .dp-h{font-size:.7rem;color:var(--ink);margin:0}
+.disp-panel .lab{font-size:.64rem;color:var(--muted)}
+.disp-panel .dp-g{margin:0;display:grid;gap:8px}
+.disp-panel .dp-g+.dp-g{border-top:1px solid var(--rule);padding-top:10px}
+.disp-panel .note{margin:0;font-family:var(--f-body);font-style:italic;font-size:.88rem;line-height:1.35;color:var(--muted)}
+.disp-panel .dp-g>.row:not(.dp-tg){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.disp-panel .dp-g>.row .btn{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;min-height:38px;margin:0}
+.disp-panel .disp-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0}
+.disp-panel .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;border-radius:2px}
+.disp-panel .seg button{text-align:center;justify-content:center;white-space:normal;line-height:1.2;min-height:36px;padding:6px 8px}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button{border-right:1px solid var(--ink)}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button:nth-child(2n){border-right:0}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+.disp-panel .ov-sw{display:flex;flex-wrap:wrap;gap:6px}
+.disp-panel .disp-row label.row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:0}
+.disp-panel .disp-row label.row input{width:100%}
+.disp-panel .dp-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.disp-panel .dp-tg .tog{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;min-height:38px;padding:6px 10px;border:1px solid var(--rule-2);border-radius:2px;background:transparent;color:var(--ink)}
+.disp-panel .dp-tg .tog::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+.disp-panel .dp-tg .tog[aria-pressed="true"]{background:color-mix(in oklab,var(--ink),transparent 92%);color:var(--ink);border-color:var(--ink)}
+.disp-panel .dp-tg .tog[aria-pressed="true"]::before{background:var(--pri);border-color:var(--pri)}
+@media (pointer:coarse){.disp-panel :is(.seg button,.dp-tg .tog,.row .btn){min-height:44px}}
+@media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:min(80vh,680px)}}
+@media (max-width:360px){.disp-panel .dp-tg,.disp-panel .dp-g>.row:not(.dp-tg){grid-template-columns:1fr}}
+
+/* ---------- motion that does not repeat itself, as in Hereafter (Daisy, 12 Dec 2026) ----------
+   A page fades in once when you arrive; when the same page is redrawn by a click it stays still.
+   A fold you open yourself fades in, and only then. */
+.view{animation:rk-arrive .24s ease-out}
+@keyframes rk-arrive{from{opacity:.25}to{opacity:1}}
+.view.still{animation:none}
+details.panel[open]>:not(summary){animation:none}
+details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
+.view.still :is(.pg-cast li,.pg-c,.chain-item,.lot-said),.view.still :is(.chain,.through)::before{animation:none!important}
+
+/* ---------- Trace, laid out and moving as in Hereafter (Daisy, 12 Dec 2026) ----------
+   The telescope (a point for every moment, the thread's moments lit and joined, act brackets), the picker, then the thread
+   as moments with a round act badge, the line, who says it, what it shows, and Open the act / Look closer on the right.
+   When a thread is chosen its arcs draw in order and each lit moment pops, as Hereafter's scene nodes do. */
+.tr-scope{border-top:0;padding-top:4px}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-follow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--string);background:none;border:1px solid var(--string);border-radius:2px;padding:6px 10px;min-height:32px;cursor:default}
+.tr-brk{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
+.tr-al{font-size:16px}
+.tr-at{font-size:14px}
+.tr-pt{fill:var(--card);stroke:color-mix(in oklab,var(--ink),transparent 55%);stroke-width:1.2}
+.tr-arc{stroke-width:2.4;stroke-linecap:round;opacity:.9;stroke-dasharray:1;stroke-dashoffset:0}
+.tr-dot{stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%}
+.view:not(.still) .tr-arc{animation:rk-trdraw .5s ease-in-out var(--d,0s) both}
+.view:not(.still) .tr-dot{animation:rk-trpop .45s ease-out var(--d,0s) both}
+@keyframes rk-trdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
+.tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab em{font-style:italic}
+.tr-opts .tog[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:#fff}
+.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--string)}
+.tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
+.tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
+.tr-count b{font-size:2.6rem;font-style:italic}
+.tr-count span{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.tr-steps::before{left:31px;top:20px;bottom:20px}
+.tr-step{align-items:center;padding:14px 0 14px 84px;min-height:92px}
+.tr-no{top:50%;transform:translateY(-50%);width:62px;height:62px;font-size:1rem}
+.tr-no b{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--string)}
+.tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-body);font-style:italic;font-size:1.12rem;line-height:1.35;color:var(--string)}
+.tr-q i{font-style:italic}
+.tr-who{margin:0 0 4px;font-family:var(--f-body);font-style:italic;font-size:.86rem;color:var(--muted)}
+.tr-says{margin:0;max-width:64ch}
+.tr-go{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tr-qn{font-family:var(--f-body);font-style:italic}
+@media (max-width:640px){.tr-step{grid-template-columns:1fr;padding-left:68px;align-items:start}.tr-no{width:52px;height:52px;top:16px;transform:none}.tr-steps::before{left:26px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
+/* moving within one page (another thread, another person) does not fade the whole page again: only what changed moves */
+.view.within{animation:none}
