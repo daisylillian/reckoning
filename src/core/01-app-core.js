@@ -111,7 +111,9 @@ const SRCH_IC=`<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><ci
 /* the Step by step stairs: the same drawing as in the sister books */
 const STAIRS_IC=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 21H18V6H14V10H10V14H6V18H2Z"/><path fill="currentColor" opacity=".55" d="M18 2H22V21H18Z"/></svg>`;
 /* the bar: on a phone (640px and under) only Show, Step by step, Search and Settings stay (.ph-hide); Year, Present and Recall live in Settings there */
-function drawTools(){
+/* redrawing the toolbar keeps your place in an open Settings panel (on a phone it used to jump to the top; Daisy, 12 Dec 2026) */
+function drawTools(){const dp=$("#disp-panel"),sy=dp?dp.scrollTop:0;drawToolsNow();const d2=$("#disp-panel");if(d2&&sy)d2.scrollTop=sy}
+function drawToolsNow(){
   const t=$("#tools"),onSteps=ROUTE.v==="steps";
   const ae=document.activeElement,fk=ae&&t.contains(ae)?{id:ae.id,a:ae.dataset.act,k:ae.dataset.k,v:ae.dataset.v}:null;
   t.innerHTML=`
