@@ -248,3 +248,6 @@ Did you know facts sit on their context cards (`ctx:` on each `DYK` item names t
 
 ## Set C part 2: shared tools (12 Dec 2026)
 Quotes: `core:true` on sixteen bank lines, ◆ on the card (`.q-core`) and a ◆ Core lines only filter (`V.qf.core`). Look closer: lenses placed as on Hereafter (Meaning, Imagery; Feeling, Writer's aims; Link across the foot), AO tags (`LENS_AO`), help levels Guided, Prompted, Icons, Alone. Games hub: each stub shows its one-line description (`.gc-d`).
+
+## Set D: Classroom and teacher notes (12 Dec 2026)
+Classroom: We have read up to (`V.clsUp`, `upOk`): boards never use a line from beyond the act the class has reached; it narrows `inFocus`, `tagFocus` and `focusQ`.
