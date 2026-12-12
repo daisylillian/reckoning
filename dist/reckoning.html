@@ -3150,6 +3150,32 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 /* filter pills a size smaller, as on Hereafter and Tidings */
 .qchipf{font-size:.92rem!important;min-height:34px!important;padding:3px 11px!important}
 
+/* Chain of events: a plain ruled case board and a numbered list, like the Timeline (12 Dec 2026) */
+.view figure.loom-art{border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--rule-2);padding:14px;margin:6px 0 22px}
+.loom-svg{filter:none}
+.loom-svg .lm-cork{fill:none}
+.loom-svg .lm-frame{stroke:none}
+.loom-svg :is(.lm-speck,.lm-glass,.lm-print){display:none}
+.loom-svg .lm-p{filter:none}
+.loom-svg .lm-card{stroke:var(--rule-2)}
+.chain-toggle{border-top:1px solid var(--rule);padding-top:14px}
+.chain-toggle .lab{font-family:var(--hl-label);font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chain::before{width:1px;left:calc(16px - .5px);background:var(--rule);-webkit-mask:none;mask:none;animation:none}
+.chain-item{gap:18px;margin:0;animation:none}
+.chain-no{width:32px;height:26px;border-radius:0;margin-top:14px;background:var(--red);color:var(--paper);border:0;box-shadow:none;font-family:var(--hl-label);font-size:.74rem;font-weight:600;letter-spacing:.04em}
+.chain-card{border:0;border-bottom:1px solid var(--rule-2);border-radius:0;background:none;box-shadow:none;padding:12px 0 14px;transform:none!important}
+.chain-card::after{display:none}
+.chain-when{border:0;padding:0;font-family:var(--hl-label);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.chain-who{font-family:var(--hl-title);font-size:1.3rem;font-weight:500;font-stretch:normal;margin:2px 0 4px!important}
+.chain-who .link{text-decoration:none;border-bottom:1px solid var(--rule)}
+.chain-card .when{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
+.view section.panel.flat:has(>figure.loom-art)>figure.loom-art{max-width:680px;margin-left:auto;margin-right:auto}
+@media (min-width:1100px){.view section.panel.flat:has(>figure.loom-art){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px;align-items:start}
+ .view section.panel.flat:has(>figure.loom-art)>figure.loom-art{position:sticky;top:16px;margin:0;max-width:none}
+ .view section.panel.flat:has(>figure.loom-art)>.chain-wrap{margin-top:0}
+ .view section.panel.flat:has(>figure.loom-art) .chain-toggle{border-top:0;padding-top:0}}
+@media (max-width:640px){.view figure.loom-art{padding:6px;box-shadow:none}.chain-item{gap:12px}.chain::before{left:calc(14px - .5px)}.chain-no{width:28px;height:24px}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
