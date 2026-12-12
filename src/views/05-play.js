@@ -4,8 +4,7 @@ const actCard=a=>{const done=U.studied["act."+a.n];
 VIEWS.play=(a,b)=>{
   if(a==="games")return VIEWS.games(b,"");
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);
-  return `${head("An Inspector Calls","The play","A one-set play in three acts, set in 1912 and first staged in 1945. Open an act to see what happens onstage, what the staging does, and the lines to know.")}
-  ${panel("acts","The acts",ACTL.length?`<div class="cards acts">${ACTL.map(actCard).join("")}</div>`:empty("No acts written yet"))}
+  return `${timelineHTML(a,b)}
   ${panel("ways","Ways in",`<p class="note">There is more than one way into a play. Start where you are most curious.</p><div class="cards tools"><button type="button" class="card" data-go="people"><b>A person</b><span>Who they are, and who is tied to whom.</span></button><button type="button" class="card" data-go="quotes"><b>A line</b><span>Pick one and look closer.</span></button><button type="button" class="card" data-go="ideas"><b>An idea</b><span>Responsibility, class, gender, age, hypocrisy.</span></button><button type="button" class="card" data-go="trace"><b>A thread</b><span>Follow one person or idea through every act.</span></button><button type="button" class="card" data-go="steps"><b>A question</b><span>Start from an exam question and work backwards.</span></button></div>`)}
   ${panel("whole","The whole play on one thread",`<p class="note">Every dot is a line in the quotation bank, in order, act by act. Choose a person or an idea in Trace and their lines light up.</p>${threadHTML([])}<p class="row">${goBtn("trace","Trace something","sm pri")}</p>`)}
   ${panel("chain","Eva Smith’s story: the chain of events",`<p class="note">The family learns about Eva one person at a time. Switch between the order it happened and the order Priestley reveals it, and notice what the second order does to the audience.</p>${loomArt()}${chainWrap()}`)}

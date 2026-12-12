@@ -251,3 +251,9 @@ Quotes: `core:true` on sixteen bank lines, ◆ on the card (`.q-core`) and a ◆
 
 ## Set D: Classroom and teacher notes (12 Dec 2026)
 Classroom: We have read up to (`V.clsUp`, `upOk`): boards never use a line from beyond the act the class has reached; it narrows `inFocus`, `tagFocus` and `focusQ`.
+
+## Like Hereafter (12 Dec 2026)
+- `#play` is now a Timeline in Hereafter's shape: the whole the play as a line of acts and lit moment dots, then the act heading, a big question, moment cards and one open moment (what happens, lines, Look closer, previous/next). Code in `src/views/04-timeline.js`; moments in `src/content/moments.js` (`MOMENTS`). Route `#play.<n>.<i>`, last pick kept in `V.tl`.
+- Long pages fold into numbered sections (`src/features/fold.js`): number, title, a one-line note from `PANEL_NOTES` (`src/content/sections.js`, keyed `view.panelId`), Open/Close label. The old "On this page" list is a Sections bar.
+- Person pages open with a dossier (`dossierHTML` in `06-people-ideas.js`): what the writer uses them for, two readings, their path per act.
+- Styles for all of this: the last style file (`*-hlike.css`).
