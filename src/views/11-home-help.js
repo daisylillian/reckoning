@@ -88,7 +88,7 @@ const helpBody=()=>{
   <p class="lede">Three things to start with. Everything else is below: tap a heading to open it, or filter the list.</p>
   ${helpStart()}
   <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
-  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp"><h3 class="hp-gh">${esc(g)}</h3>${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
+  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp">${xs.length===1&&xs[0].title===g?"":`<h3 class="hp-gh">${esc(g)}</h3>`}${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
 ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};

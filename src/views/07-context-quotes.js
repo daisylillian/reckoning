@@ -44,7 +44,7 @@ VIEWS.quotes=()=>{
   <div class="qfc" role="search" aria-label="Filter the quotations">
    ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
    ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
-   ${qfRow("th","Idea","Any idea",V.qf.th,IDL.map(i=>[i.id,i.name]))}
+   ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
    <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
   </div>
   <div id="qf-body">${qfBody()}</div>`};

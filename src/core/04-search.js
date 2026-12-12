@@ -6,7 +6,7 @@ function buildIndex(){
   INDEX.push({k:"Page",t:"Title page",s:"",go:"home"});
   ACTL.forEach(a=>INDEX.push({k:"Act",t:a.title||actLabel(a.n),s:arr(a.onstage).map(b=>typeof b==="string"?b:(pick(b,"t","text","beat","what")||"")).join(" ").slice(0,160),go:"act."+a.n,a:a.n}));
   PPL.forEach(p=>INDEX.push({k:"Person",t:p.name,s:[p.also,p.tag,p.role].filter(Boolean).join(" · "),go:"person."+p.id}));
-  IDL.forEach(i=>INDEX.push({k:"Idea",t:i.name,s:i.line||"",go:"idea."+i.id}));
+  IDL.forEach(i=>INDEX.push({k:"Theme",t:i.name,s:i.line||"",go:"idea."+i.id}));
   CTX.forEach(c=>INDEX.push({k:"Context",t:c.title,s:c.fact||"",go:"context"}));
   QB.forEach(q=>INDEX.push({k:"Quotation",t:q.text,s:whoName(q.who)+", "+actLabel(q.act)+(q.moment?", "+q.moment:""),q:q.ex?q.id:"",go:q.ex?"":"quotes",a:q.act}));
   Object.keys(SUB).forEach(sec=>SUB[sec]().forEach(([go,l])=>{if(!INDEX.some(x=>x.go===go))INDEX.push({k:"Tool",t:l,s:"",go})}));

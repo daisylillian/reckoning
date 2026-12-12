@@ -32,6 +32,10 @@ function traceScope(steps,W,ph){
   s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
+  /* with nothing chosen, open on the Inspector's thread, as Hereafter and Tidings open on a thread, never an empty picker (cross-site set C);
+     the opening thread is not something the pupil did, so it earns nothing */
+  const chose=!!kind;
+  if(!kind&&PERSON("inspector")){kind="person";id="inspector"}
   const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
@@ -61,7 +65,7 @@ VIEWS.trace=(kind,id)=>{
      ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole play</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
       <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
      <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
-    if(!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
+    if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
   return `${head("An Inspector Calls","Trace","Pick a person or a theme and follow the thread through the whole play, one line at a time.")}
   ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
