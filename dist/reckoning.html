@@ -2789,6 +2789,9 @@ html[data-calm] .lot-who.said .lot-said{animation:none}
 :root[data-contrast][data-theme="black"],:root[data-contrast][data-theme="dark"]{--paper:#000;--paper-0:#000;--paper-2:#151515;--card:#000;--card-0:#000;--ink:#fff;--muted:#e6e6e6;--rule:#fff;--rule-2:#ccc;--red:#ff8a80;--pri:#ff8a80;--pri-ink:#000}
 :root[data-contrast] body,:root[data-contrast] #main{background-image:none}
 :root[data-contrast] :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* Lighting (Daisy, 12 Dec 2026): Settings changes it at once, as on the sister sites; the secret ways in (the bell) still fade. */
+body{transition:color .4s}
+html[data-fade] body{transition:background-color 1.4s ease,color .4s}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -9899,7 +9902,7 @@ function dim(){if(S.calm||window.matchMedia&&matchMedia("(prefers-reduced-motion
 ACT.bell=()=>{
   playBell();const now=Date.now();bellTaps=bellTaps.filter(t=>now-t<3000);bellTaps.push(now);
   R.dataset.bell="";setTimeout(()=>{delete R.dataset.bell},700);
-  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";applySettings();toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
+  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";R.dataset.fade="";applySettings();setTimeout(()=>{delete R.dataset.fade},1700);toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
   EGGS.filter(e=>e.mech==="doorbell"&&!eggFound(e.id)&&bellTaps.length>=(e.need||3)).forEach(e=>{bellTaps=[];eggFind(e)})};
 /* the ring and the photograph */
 ACT.takeRing=()=>{V.ring=!V.ring;toast(V.ring?"You are holding Sheila’s ring. Someone should have it back.":"You put the ring down.");rerender()};
