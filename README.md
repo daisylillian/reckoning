@@ -50,3 +50,4 @@ npm run check          # build, then views, journeys and saved work
 | 30 | 12 Dec 2026 | 1797109894-8be5 | Set C part 2: ◆ core lines and a Core lines only filter; Look closer lenses placed as on Hereafter with AO tags and the same help levels; each game says what it trains. |
 | 31 | 12 Dec 2026 | 1797110669-7458 | Set D: We have read up to on Classroom, so boards never use a line from beyond the act reached. |
 | 32 | 12 Dec 2026 | 1797111716-7ae7 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. |
+| 33 | 12 Dec 2026 | 1797118872-299a | Pages more like Hereafter: Timeline of moments, numbered folding sections, person pages open with what Priestley uses them for, People map ties. |
