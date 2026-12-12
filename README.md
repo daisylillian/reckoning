@@ -43,3 +43,4 @@ npm run check          # build, then views, journeys and saved work
 | 23 | 11 Dec 2026 | 1797006931-3369 | Plainer page phrases: each heading now says what the page is for (Daisy found the first set read like AI); quotation pages say Quotes, as the tab does. |
 | 24 | 11 Dec 2026 | 1797008245-73da | Small fixes (cross-site set F): How to use shows Shortcuts once (a group with one item of the same name has no second heading); a viewport tag in the page head. |
 | 25 | 12 Dec 2026 | 1797096165-dafd | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing and High contrast; Trace opens on the Inspector’s thread (opening it earns no seal); leftover “Idea” labels now say Theme. |
+| 26 | 12 Dec 2026 | 1797097399-480d | Changing a setting on a phone keeps your place in Settings (it used to jump to the top). |
