@@ -80,3 +80,68 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 @media (max-width:640px){.tr-step{grid-template-columns:1fr;padding-left:68px;align-items:start}.tr-no{width:52px;height:52px;top:16px;transform:none}.tr-steps::before{left:26px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
 /* moving within one page (another thread, another person) does not fade the whole page again: only what changed moves */
 .view.within{animation:none}
+
+/* ---------- Context, as Hereafter's (12 Dec 2026): tabs, search and era chips, a list of cards beside one open card ---------- */
+.cx-prog{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:-6px 0 14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-dots{display:flex;flex-wrap:wrap;gap:4px}
+.cx-dots i{width:11px;height:11px;border-radius:50%;border:1.2px solid color-mix(in oklab,var(--ink),transparent 45%)}
+.cx-dots i.seen{background:color-mix(in oklab,var(--ink),transparent 85%)}
+.cx-dots i.cx-m1{background:var(--bad);border-color:var(--bad)}.cx-dots i.cx-m2{background:var(--gilt);border-color:var(--gilt)}.cx-dots i.cx-m3{background:var(--good);border-color:var(--good)}
+.cx-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.cx-tab{display:block;text-align:left;padding:10px 14px 9px;background:none;border:0;border-bottom:3px solid transparent;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);cursor:pointer}
+.cx-tab+.cx-tab{border-left:1px solid var(--rule)}
+.cx-tab small{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-tab[aria-selected="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-bottom-color:var(--pri);color:var(--pri)}
+.cx-filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.cx-q{flex:1 1 220px;max-width:340px;min-height:38px}
+.cx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cx-mode{margin-left:auto}
+.cx-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.cx-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-list ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cx-li{display:grid;grid-template-columns:30px 1fr 12px;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 8px 8px 6px;background:none;border:0;border-bottom:1px solid var(--rule);border-left:3px solid transparent;color:var(--ink);font-family:var(--f-head);font-size:1.02rem;line-height:1.2;cursor:pointer}
+.cx-li small{display:block;margin-top:2px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-li[aria-current="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-left-color:var(--pri);color:var(--pri)}
+.cx-li:hover{background:color-mix(in oklab,var(--ink),transparent 94%)}
+.cx-li-e{width:30px;height:30px;display:block;overflow:hidden;border-radius:50%}
+.cx-li-e svg{width:100%;height:100%;display:block}
+.cx-li-m{width:10px;height:10px;border-radius:50%;border:1.2px solid color-mix(in oklab,var(--ink),transparent 50%)}
+.cx-li-m.cx-m1{background:var(--bad);border-color:var(--bad)}.cx-li-m.cx-m2{background:var(--gilt);border-color:var(--gilt)}.cx-li-m.cx-m3{background:var(--good);border-color:var(--good)}
+.cx-card{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;background:var(--card);padding:22px 26px 18px;display:grid;gap:14px}
+.cx-top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cx-top .cx-plate{margin:0;width:76px;height:76px;padding:0;box-shadow:none}
+.cx-top .cx-plate svg{width:100%;height:100%;display:block}
+.cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
+.cx-fact{margin:0;font-size:1.12rem;line-height:1.5}
+.cx-so{background:color-mix(in oklab,var(--ink),transparent 93%);border:1px solid var(--rule);padding:12px 14px}
+.cx-so .cx-lab{color:var(--good)}
+.cx-so p:last-child{margin:0}
+.cx-see .row{display:flex;flex-wrap:wrap;gap:6px}
+.cx-weave{border:1px dashed var(--rule-2);padding:10px 12px}
+.cx-weave summary{cursor:pointer;font-family:var(--f-body);font-style:italic}
+.cx-weave summary .cx-lab{display:inline;margin-right:6px;font-style:normal;color:var(--pri)}
+.cx-weave .ta{margin-top:8px;width:100%}
+.cx-use{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-top:1px solid var(--rule);padding-top:12px}
+.cx-use .cx-lab{margin:0 6px 0 0}
+.cx-use .tog{min-height:34px}
+.cx-use .tog::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.cx-use .cx-m1::before{background:var(--bad)}.cx-use .cx-m2::before{background:var(--gilt)}.cx-use .cx-m3::before{background:var(--good)}
+.cx-use .tog[aria-pressed="true"]{background:color-mix(in oklab,var(--ink),transparent 90%);color:var(--ink);border-color:var(--ink)}
+.cx-next{margin:0;border-top:2px solid var(--ink);padding-top:10px;text-align:right}
+.cx-nb{background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);text-align:right}
+.cx-nb span{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-nb span::after{content:" →"}
+@media (max-width:760px){
+ .cx-wrap{grid-template-columns:minmax(0,1fr)}
+ .cx-list,.cx-open{min-width:0}
+ .cx-list ul{display:flex;gap:6px;overflow-x:auto;border:0;padding-bottom:6px;scroll-snap-type:x proximity}
+ .cx-list li{flex:none;scroll-snap-align:start}
+ .cx-li{grid-template-columns:24px auto 10px;border:1px solid var(--rule);border-radius:2px;padding:6px 10px;font-size:.95rem;white-space:nowrap}
+ .cx-li small{display:none}.cx-li-e{width:24px;height:24px}
+ .cx-li[aria-current="true"]{border-color:var(--pri)}
+ .cx-card{padding:16px 16px 14px}
+ .cx-top .cx-plate{width:56px;height:56px}
+ .cx-mode{margin-left:0}
+ .cx-tabs{grid-template-columns:repeat(3,1fr)}.cx-tab{padding:8px 8px;font-size:.95rem;line-height:1.15}.cx-tab small{font-size:.58rem;letter-spacing:.06em}
+}
