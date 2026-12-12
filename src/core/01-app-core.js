@@ -40,7 +40,7 @@ const nb=p=>getPath("notes."+p);
 const nbSet=(p,v)=>setPath("notes."+p,v);
 
 /* view state kept in memory */
-const V={disp:false,qf:{ch:"",act:"",th:"",kept:false,q:""},fold:{},chain:"happened",cls:"donow",game:{},exLvl:null,ring:false,photo:false,steps:{},era:"",pq:"",mg:"",mq:"",gs:{},crumbs:null};
+const V={disp:false,qf:{ch:"",act:"",th:"",kept:false,core:false,q:""},fold:{},chain:"happened",cls:"donow",game:{},exLvl:null,ring:false,photo:false,steps:{},era:"",pq:"",mg:"",mq:"",gs:{},crumbs:null};
 
 /* ---------- art and icons (the look layer supplies ART, see src/art) ---------- */
 const art=k=>(typeof ART!=="undefined"&&ART[k])||"";

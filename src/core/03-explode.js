@@ -1,7 +1,7 @@
 /* ================= LOOK CLOSER: the five-lens explosion dialog =================
    The department’s quote explosion: five lenses around the quotation, each with an icon: ? Meaning, eye Imagery, heart Feeling, dartboard Writer’s aims,
-   chain Link. Pupils choose how much scaffold they want and it fades: 1 Guided (a prompt, a note box and a model note per lens), 2 Icons and labels,
-   3 Icons only, 4 On your own (the quotation and one box). The level is remembered in Settings (S.exl). A zoom control moves between a word,
+   chain Link. Pupils choose how much scaffold they want and it fades: 1 Guided (a prompt, a note box and a model note per lens), 2 Prompted,
+   3 Icons, 4 Alone (the quotation and one box). The level is remembered in Settings (S.exl). A zoom control moves between a word,
    the passage and the whole text. Notes save under U.notes.lens.<quote id>.<m|i|f|a|l|solo>.
    Per quotation the content may give lens:{m,i,f,a,l} (model notes) and ask:{m,i,f,a,l} (guided prompts), on the entry or inside ex;
    when they are missing the engine falls back to the older ex fields and to the default prompts below.
@@ -13,7 +13,9 @@ const LENSES=[
  ["f","Feeling","♥","What feelings are created?","How does the character feel? What is the tone and the mood? How does the play position the audience?"],
  ["a","Writer’s aims","🎯","Why present it like this?","What is Priestley doing here? What is he criticising, exposing or asking the audience to notice?"],
  ["l","Link","🔗","How does it connect beyond this line?","Where does this idea appear again? Does it link to a theme, to the structure, or to context that changes how we read it?"]];
-const EX_LVLS=[[1,"Guided"],[2,"Icons and labels"],[3,"Icons only"],[4,"On your own"]];
+const EX_LVLS=[[1,"Guided"],[2,"Prompted"],[3,"Icons"],[4,"Alone"]];
+/* the marks each lens earns, as on Hereafter and Tidings */
+const LENS_AO={m:["AO1","AO2"],i:["AO2"],f:["AO1","AO2"],a:["AO2","AO1"],l:["AO1","AO3"]};
 const exLvl=()=>{const n=+S.exl;return n>=1&&n<=4?n:1};
 const exZoom=()=>V.exZoom||"passage";
 /* an icon from the look (ART.lens5, or ART.lens used as an object), else a plain character */
@@ -36,7 +38,7 @@ function exChainHTML(q,e){
   return earlier||later?`<div class="xb-chain">${earlier?`<div><p class="mono">Earlier: what sets it up</p>${earlier}</div>`:""}<div class="xb-here"><p class="mono">Here · ${esc(actLabel(q.act))}</p><p>${q.sd?"<i>":"“"}${esc(exShort(q))}${q.sd?"</i>":"”"}</p></div>${later?`<div><p class="mono">Later: where it pays off</p>${later}</div>`:""}</div>`:""}
 function lensBox(q,k){
   const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id;
-  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4>
+  return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4><span class="xp-ao">${(LENS_AO[k]||[]).map(a=>`<span class="ao-tag">${a}</span>`).join("")}</span>
    <p class="xp-p">${esc(lensAsk(q,k))}</p><p class="xp-core">${esc(L[3])}</p>
    <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note",3,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
