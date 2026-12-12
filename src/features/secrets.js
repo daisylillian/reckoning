@@ -154,7 +154,7 @@ function dim(){if(S.calm||window.matchMedia&&matchMedia("(prefers-reduced-motion
 ACT.bell=()=>{
   playBell();const now=Date.now();bellTaps=bellTaps.filter(t=>now-t<3000);bellTaps.push(now);
   R.dataset.bell="";setTimeout(()=>{delete R.dataset.bell},700);
-  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";applySettings();toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
+  if(!S.rung){S.rung=true;S.theme=S.theme==="hard"?"pink":"hard";R.dataset.fade="";applySettings();setTimeout(()=>{delete R.dataset.fade},1700);toast(S.theme==="hard"?"The Inspector has arrived: brighter and harder. Settings changes the lighting back.":"The lighting is pink and intimate again.")}
   EGGS.filter(e=>e.mech==="doorbell"&&!eggFound(e.id)&&bellTaps.length>=(e.need||3)).forEach(e=>{bellTaps=[];eggFind(e)})};
 /* the ring and the photograph */
 ACT.takeRing=()=>{V.ring=!V.ring;toast(V.ring?"You are holding Sheila’s ring. Someone should have it back.":"You put the ring down.");rerender()};
