@@ -22,6 +22,8 @@ plans:[
 "Look at your three favourite lines and name the word you would zoom in on.",
 "In the exam: choose the question by your argument, not by one remembered quotation."]}
 ],
+/* the big question the organiser opens on (12 Dec 2026) */
+bigQ:"Will the Birlings learn that “We are members of one body”, or go back to minding “his own business”?",
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",

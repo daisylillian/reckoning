@@ -351,8 +351,16 @@ const JOURNEYS = {
     await page.locator("#main details.debate-fold summary").first().click();
     ok(await page.locator("#main details.debate-fold[open] dd").count() === 3, "a debate opens to what is known, unknown and a line to defend");
     await goto(page, "context"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
+    ok(await count("#main .cx-card") === 1 && await count("#main .cx-li") === C.CONTEXT.length, "Context lists every card beside one open card");
+    await page.locator('#main [data-act="cxOpen"]').nth(1).click();
+    ok((await page.locator("#main .cx-title").textContent()).trim() === C.CONTEXT[1].title, "a card in the list opens");
+    await page.locator('#main [data-act="cxMark"][data-v="3"]').click();
+    ok(await page.evaluate(() => /1 got it/.test(document.querySelector("#main .cx-prog").textContent)), "Could you use it marks the card");
+    await page.locator('#main [data-act="cxTab"][data-k="fixes"]').click();
     ok(await count("#main .fix") === C.FIXES.length, "Context lists every common mix-up");
+    await page.locator('#main [data-act="cxTab"][data-k="dyk"]').click();
     ok(await count("#main .dyk-item") === C.DYK.length, "Context lists every Did you know");
+    await page.locator('#main [data-act="cxTab"][data-k="cards"]').click();
     await goto(page, "play"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     ok(await count("#main .tl-item") === C.TIMELINE.length, "the play page shows the whole timeline");
     await goto(page, "models.2024-02"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));

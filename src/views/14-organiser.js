@@ -26,11 +26,21 @@ function organiserText(){
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
+/* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
+   it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
+const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
-  return `${head("Revise from one page","Knowledge organiser","Two A4 pages: the play, the people, the ideas, five lines, the context and the exam. Print it, cover the answers, or copy it as text.")}
-  <div class="row no-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}" title="Cover the answers so you can test yourself, and print it as a cloze sheet">Cover the answers</button></div>
-  <div class="org" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
+  const bq=SOONC&&SOONC.bigQ;
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
+  ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
+  <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>
+   <div class="og-tiles">${orgTile("organiser.cards","","Flashcards","Say it, turn it, sort it")}${orgTile("organiser.hunt","","Word hunt","The word a line turns on")}${orgTile("games","","Games","Review today, who said it")}${orgTile("soon","","Test soon","Ten minutes to the night before")}</div></section>
+  <div class="og-secs">${spoilGate(secs,"This organiser tells the whole story. Open it when you have read the play.")}</div>
+  <div class="row no-print og-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button></div>
+  <div class="org org-print" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
 ACT.orgCover=()=>{V.orgCover=!V.orgCover;rerender()};
 ACT.orgCopy=()=>copyText(organiserText());
 

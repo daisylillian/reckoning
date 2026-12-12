@@ -45,3 +45,4 @@ npm run check          # build, then views, journeys and saved work
 | 25 | 12 Dec 2026 | 1797096165-dafd | Comfort settings (cross-site set C, part 1): Settings gains line and letter spacing and High contrast; Trace opens on the Inspector’s thread (opening it earns no seal); leftover “Idea” labels now say Theme. |
 | 26 | 12 Dec 2026 | 1797097399-480d | Changing a setting on a phone keeps your place in Settings (it used to jump to the top). |
 | 27 | 12 Dec 2026 | 1797104059-095f | Lighting changes at once from Settings, as on the sister sites; ringing the bell (the secret way in) still fades it (Daisy, 12 Dec 2026). |
+| 28 | 12 Dec 2026 | 1797108460-c0b4 | Shared pages like Hereafter's (Daisy, 12 Dec 2026): Settings laid out as Hereafter's; pages fade in quietly; Trace on Hereafter's layout with arcs that draw in order; Context as a card viewer; the Organiser opens on a big question with numbered folds. |

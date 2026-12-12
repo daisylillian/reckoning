@@ -19,16 +19,52 @@ function dykSlip(r){
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
+/* ---------- Context, as Hereafter's (Daisy, 12 Dec 2026): tabs (Cards, Common mix-ups, Did you know?), a search and one-tap
+   era filters, then a list of cards beside one open card (or All cards). Each card: its plate, the facts, “So what? How it
+   changes the reading”, the lines it touches, a sentence to weave it in yourself, and Could you use it in an essay?
+   Kept in U.notes: ctx.<id> (1 not yet, 2 shaky, 3 got it), ctxseen.<id>, ctxw.<id> (your woven sentence). ---------- */
+V.cx=V.cx||{tab:"cards",cur:"",era:"",mode:"one",q:""};
+const cxEraLab=k=>{const e=ERAS.find(([x])=>x===k);return e?String(e[1]).split(":")[0]:"More"};
+const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase();return CTX.filter(c=>(!V.cx.era||c.era===V.cx.era)&&(!s||(c.title+" "+c.fact+" "+(c.why||"")).toLowerCase().includes(s)))};
+/* the bank lines a card quotes, in its facts or its So what */
+const cxLines=c=>{const out=[],t=(c.fact||"")+" "+(c.why||"");(t.match(/[“«]([^”»]{3,})[”»]/g)||[]).forEach(m=>{const s=m.slice(1,-1).trim();const q=QB.find(q=>q.text.includes(s)||s.includes(q.text));if(q&&!out.includes(q.id))out.push(q.id)});return out};
+const cxMark=id=>+nb("ctx."+id)||0;
+const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
+  return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
+   <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
+   <p class="cx-fact">${rich(c.fact||"")}</p>
+   ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
+   ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the play</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
+   <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
+   <div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
+   ${nx?`<p class="cx-next"><button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button></p>`:""}
+  </article>`};
 VIEWS.context=()=>{
-  const eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));const other=CTX.filter(c=>!ERAS.some(([k])=>k===c.era));
-  const dyk=DYKS.filter(x=>dykText(x));
+  const dyk=DYKS.filter(x=>dykText(x)),eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));
+  if(V.cx.tab==="cards"&&V.cx.mode!=="all"){const L0=cxList(),c0=L0.find(c=>c.id===V.cx.cur)||L0[0];if(c0&&!nb("ctxseen."+c0.id))nbSet("ctxseen."+c0.id,1)}
+  const seen=CTX.filter(c=>nb("ctxseen."+c.id)).length,got=CTX.filter(c=>cxMark(c.id)===3).length;
+  const tab=(k,l,sub)=>`<button type="button" class="cx-tab" role="tab" data-act="cxTab" data-k="${k}" aria-selected="${V.cx.tab===k}">${l}<small>${sub}</small></button>`;
+  let body="";
+  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
+  else if(V.cx.tab==="dyk")body=dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:empty("Nothing here yet");
+  else{const L=cxList();let cur=L.find(c=>c.id===V.cx.cur)||L[0];
+    const chips=`<div class="cx-filt"><label class="sr" for="cx-q">Search the context cards</label><input class="inp cx-q" id="cx-q" type="search" data-in="cxQ" value="${esc(V.cx.q||"")}" placeholder="Search the cards"><span class="cx-chips" role="group" aria-label="Which context">${[["","All"]].concat(eras.map(([k])=>[k,cxEraLab(k)])).map(([k,l])=>`<button type="button" class="qchipf" data-act="cxEra" data-k="${esc(k)}" aria-pressed="${V.cx.era===k}">${esc(l)}</button>`).join("")}</span>
+     <span class="seg cx-mode" role="group" aria-label="How many cards"><button type="button" data-act="cxMode" data-k="one" aria-pressed="${V.cx.mode!=="all"}">One card</button><button type="button" data-act="cxMode" data-k="all" aria-pressed="${V.cx.mode==="all"}">All cards</button></span></div>`;
+    if(!L.length)body=chips+empty("No card matches","Try another word or All.");
+    else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
+    else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
+      <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
   return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
-  ${eras.map(([k,l])=>panel("era-"+k,l,`${artOf("era",k)?`<div class="era-art" data-era="${esc(k)}" aria-hidden="true">${artOf("era",k)}</div>`:""}${k==="1945"&&artOf("poster")?`<figure class="poster-art" aria-hidden="true">${artOf("poster")}</figure>`:""}<div class="ctx-list">${CTX.filter(c=>c.era===k).map(ctxCard).join("")}</div>`)).join("")}
-  ${other.length?panel("era-more","More context",`<div class="ctx-list">${other.map(ctxCard).join("")}</div>`):""}
-  ${CTX.length?"":empty("No context cards written yet")}
-  ${panel("fixes","Common mix-ups",FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:"")}
-  ${panel("dyk","Did you know?",dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:"")}
+  <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
+  <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
+  <div class="cx-body" role="tabpanel">${body}</div>
   ${nextStep([["Explode a line with its context","Context belongs in the Look closer box too.",`data-go="quotes"`],["Past questions","See which ones ask for context.",`data-go="pastq"`]])}`};
+ACT.cxTab=b=>{V.cx.tab=b.dataset.k;rerender()};
+ACT.cxEra=b=>{V.cx.era=b.dataset.k;rerender()};
+ACT.cxMode=b=>{V.cx.mode=b.dataset.k;rerender()};
+ACT.cxOpen=b=>{V.cx.cur=b.dataset.k;V.cx.mode="one";rerender();const li=$('.cx-li[aria-current="true"]');if(li&&li.parentElement.parentElement.scrollWidth>li.parentElement.parentElement.clientWidth){const ul=li.closest("ul");ul.scrollLeft=li.offsetLeft-ul.offsetLeft-8}const o=$("#cx-open");if(o){const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)o.scrollIntoView({block:"start"});const h=$(".cx-title",o);if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}};
+ACT.cxMark=b=>{const id=b.dataset.k,v=+b.dataset.v;nbSet("ctx."+id,cxMark(id)===v?0:v);saveSoon();rerender()};
+IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const pos=t.selectionStart;rerender();const n=$("#cx-q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)};
 
 /* ---------- quotations: filter by character, act, idea ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();

@@ -17,19 +17,26 @@ function traceSteps(kind,id){
   const p=kind==="person"?PERSON(id):null,key=p?arr(p.key).filter(x=>QUOTE(x)):[];
   const ids=key.length?key.slice().sort((a,b)=>ord(a)-ord(b)):traceMatch(kind,id);
   return ids.map(x=>{const q=QUOTE(x);return {q:x,act:+q.act,moment:q.moment||""}})}
-/* the telescope: every line in the bank as a tick along one line, act by act; the traced lines are dots, joined by arcs */
+/* the telescope (Hereafter's, 12 Dec 2026): the whole play on one line, act by act, one point for every moment in the bank;
+   the moments on the thread are lit and joined by arcs, which draw themselves in order when a thread is chosen, as in Hereafter */
+const TR_PTS=(()=>{let m=null;return ()=>{if(m)return m;m={};[1,2,3].forEach(a=>{const seen=[];QB.filter(q=>+q.act===a).forEach(q=>{const k=q.moment||q.id;if(!seen.includes(k))seen.push(k)});m[a]=seen});return m}})();
 function traceScope(steps,W,ph){
-  const L=14,R=14,Y=70,acts=[1,2,3],n=acts.map(a=>QB.filter(q=>+q.act===a).length),endW=ph?46:70,tot=n.reduce((s,x)=>s+x,0)||1,pw=W-L-R-endW;
-  const x0=[];let acc=L;acts.forEach((a,k)=>{x0.push(acc);acc+=pw*n[k]/tot});
-  const pos=id=>{const q=QUOTE(id);if(!q)return null;const k=acts.indexOf(+q.act);if(k<0)return null;const qs=QB.filter(z=>+z.act===+q.act),j=qs.indexOf(q);return x0[k]+(j+.5)*(pw*n[k]/tot)/qs.length};
-  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} 100" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L}" x2="${W-R}" y1="${Y}" y2="${Y}"/>`;
-  acts.forEach((a,k)=>{const w=pw*n[k]/tot,A=ACTN(a),lock=!frAllowed(a);
-    s+=`<g class="tr-band${lock?" locked":""}"><line class="tr-sep" x1="${x0[k]}" x2="${x0[k]}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${x0[k]+w/2}" y="18" text-anchor="middle">${esc(actLabel(a))}</text>${A&&A.title&&!ph?`<text class="tr-at" x="${x0[k]+w/2}" y="34" text-anchor="middle">${esc(A.title)}</text>`:""}`;
-    QB.filter(q=>+q.act===a).forEach(q=>{const x=pos(q.id);s+=`<line class="tr-tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y-4}" y2="${Y+4}"/>`});s+=`</g>`});
-  s+=`<line class="tr-sep" x1="${W-R-endW}" x2="${W-R-endW}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${W-R-endW/2}" y="18" text-anchor="middle">The end</text>`;
-  const pts=steps.filter(st=>frAllowed(st.act)).map(st=>[st.act==="end"?W-R-endW/2:pos(st.q),QUOTE(st.q).who]).filter(p=>p[0]!=null);
-  for(let k=1;k<pts.length;k++){const a=pts[k-1][0],b=pts[k][0];if(Math.abs(b-a)<1)continue;const h=Math.min(26,6+Math.abs(b-a)*.25);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
-  s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
+  const L=ph?12:24,R=ph?12:24,Y=ph?70:80,acts=[1,2,3],P=TR_PTS(),cnt=acts.map(a=>P[a].length||1),endW=ph?40:64,gap=ph?10:22,tot=cnt.reduce((s,x)=>s+x,0);
+  const step=(W-L-R-endW-gap*acts.length)/tot,X={};let x=L;
+  acts.forEach((a,i)=>{P[a].forEach((m,j)=>{X[a+"|"+m]=x+step*(j+.5)});x+=step*cnt[i]+gap});
+  const endX=x+endW/2;
+  const at=st=>{if(st.act==="end")return endX;const q=QUOTE(st.q);return q?X[(+q.act)+"|"+(q.moment||q.id)]:null};
+  const lit=new Set(steps.filter(st=>frAllowed(st.act)).map(at).filter(v=>v!=null).map(v=>v.toFixed(1)));
+  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} ${ph?96:116}" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L-10}" x2="${W-R+10}" y1="${Y}" y2="${Y}"/>`;
+  x=L;acts.forEach((a,i)=>{const A=ACTN(a),lock=!frAllowed(a),a0=x,a1=x+step*cnt[i];
+    s+=`<g class="tr-band${lock?" locked":""}"><path class="tr-brk" d="M${(a0+3).toFixed(1)} ${ph?30:40}V${ph?24:32}H${(a1-3).toFixed(1)}V${ph?30:40}"/><text class="tr-al" x="${((a0+a1)/2).toFixed(1)}" y="${ph?18:24}" text-anchor="middle">${esc(actLabel(a))}${A&&A.title&&!ph?` <tspan class="tr-at">${esc(A.title)}</tspan>`:""}</text>`;
+    P[a].forEach(m=>{const cx=X[a+"|"+m],on=!lock&&lit.has(cx.toFixed(1));if(!on)s+=`<circle class="tr-pt" cx="${cx.toFixed(1)}" cy="${Y}" r="${ph?2.4:3.4}"/>`});
+    s+=`</g>`;x=a1+gap});
+  s+=`<text class="tr-al" x="${endX.toFixed(1)}" y="${ph?18:24}" text-anchor="middle">The end</text>`;
+  const pts=[];steps.filter(st=>frAllowed(st.act)).forEach(st=>{const v=at(st);if(v!=null&&(!pts.length||Math.abs(pts[pts.length-1]-v)>.5))pts.push(v)});
+  const T=k=>(.15+k*.28).toFixed(2)+"s";
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:32,7+Math.abs(b-a)*.2);s+=`<path class="tr-arc" pathLength="1" style="--d:${T(k-1)}" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
+  s+=pts.map((v,k)=>`<circle class="tr-dot" style="--d:${T(Math.max(0,k-1))}" cx="${v.toFixed(1)}" cy="${Y}" r="${ph?4.4:6}"/>`).join("");
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
   /* with nothing chosen, open on the Inspector's thread, as Hereafter and Tidings open on a thread, never an empty picker (cross-site set C);
@@ -39,36 +46,31 @@ VIEWS.trace=(kind,id)=>{
   const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
-  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
-  const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
-   ${row("Themes","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
-  const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole play${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  const name=ok?traceTitle(k,tid):"";
+  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab"><span>${lab}</span><em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
+  const tog=(go,on,label)=>`<button type="button" class="tog" data-go="${go}" aria-pressed="${on}">${esc(label)}</button>`;
+  const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>tog("trace.person."+w,k==="person"&&tid===w,whoName(w))).join(""))}
+   ${row("Themes","what the play argues",IDL.map(i=>tog("trace.idea."+i.id,k==="idea"&&tid===i.id,i.name)).join(""))}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>Telescope · the whole play</span>${ok?`<span class="tr-follow">Following: ${esc(name)}</span>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
-    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,name=traceTitle(k,tid);
-    const byAct=n=>{if(!p||!p.byAct)return "";const b=Array.isArray(p.byAct)?p.byAct[n-1]:p.byAct[n];return b||""};
-    let lastAct=null,locked=new Set(),num=0;
-    const items=steps.map(st=>{let h="";
-      if(st.act!==lastAct){lastAct=st.act;const A=ACTN(st.act),b=byAct(st.act);
-        if(!frAllowed(st.act)){if(locked.has(st.act))return "";locked.add(st.act);return `<li class="tr-act">${frLocked(st.act)}</li>`}
-        h+=`<li class="tr-act"><h4 class="tr-act-h">${esc(actLabel(st.act))}${A&&A.title?` <span>${esc(A.title)}</span>`:""}</h4>${b?`<p class="tr-act-p">${rich(b)}</p>`:""}</li>`}
-      if(!frAllowed(st.act))return h;
-      const q=QUOTE(st.q),says=q.ex&&q.ex.says;num++;
-      return h+`<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true">${num}</span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}<cite>${esc(q.sd?"Stage direction":whoName(q.who))}</cite></blockquote>${says?`<p>${cover(esc(says))}</p>`:""}</div><button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></li>`}).join("");
+    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
+    const line=p?(p.tag||p.role||""):i?(i.line||""):"";
+    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
+      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${end?"End":"Act "+n}</b></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</blockquote><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div><div class="tr-go">${end?"":`<button type="button" class="btn sm" data-go="act.${n}">Open the act →</button>`}<button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></div></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
-    const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase().replace(/ and /," and ")} in An Inspector Calls?`;
+    const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
     trail=`<section class="tr-trail" aria-labelledby="tr-name">
-     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace an idea"}${p&&p.nick?" · "+esc(p.nick):""}</p><h3 class="tr-name" id="tr-name">${esc(name)}</h3><p class="tr-thesis">${esc(p?(p.tag||p.role||""):(i.line||""))}</p></div><p class="tr-count"><b>${open.length}</b>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</p></div>
+     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace a theme"}</p><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${esc(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in acts you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole play</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
-      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
-     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+     ${f?`<div class="tr-essay"><div><p class="tr-kind">Telescope</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
+      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p class="tr-qn">“${esc(qn)}”</p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
+     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `${head("An Inspector Calls","Trace","Pick a person or a theme and follow the thread through the whole play, one line at a time.")}
-  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
+  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, act by act (The play page) */
 function threadHTML(lit){
   const L=new Set(lit);

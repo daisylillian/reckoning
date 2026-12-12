@@ -2793,6 +2793,172 @@ html[data-calm] .lot-who.said .lot-said{animation:none}
 body{transition:color .4s}
 html[data-fade] body{transition:background-color 1.4s ease,color .4s}
 
+/* ---------- Settings, laid out as in Hereafter (Daisy, 12 Dec 2026) ----------
+   The same panel on every site: it hangs under the Settings button, a small spaced-capital title and group heads,
+   ruled groups, segmented rows that fill the width with their label above, and toggles with a radio circle in two columns. */
+.tools .disp{position:relative}
+.disp-panel{right:0;top:calc(100% + 8px);margin-top:0;width:min(400px,calc(100vw - 32px));max-height:min(calc(100vh - 150px),720px);padding:0 16px 16px;border:1px solid var(--ink);border-top:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;border-radius:2px;box-shadow:none;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.disp-panel .dp-top{margin:0 -16px;padding:12px 16px 8px;border-bottom:0;top:0}
+.disp-panel .dp-t,.disp-panel .dp-h,.disp-panel .lab{font-family:var(--f-mono);font-variant-caps:normal;font-weight:400;font-stretch:normal;text-transform:uppercase;letter-spacing:.1em;line-height:1.3}
+.disp-panel .dp-t{font-size:.8rem;color:var(--muted)}
+.disp-panel .dp-h{font-size:.7rem;color:var(--ink);margin:0}
+.disp-panel .lab{font-size:.64rem;color:var(--muted)}
+.disp-panel .dp-g{margin:0;display:grid;gap:8px}
+.disp-panel .dp-g+.dp-g{border-top:1px solid var(--rule);padding-top:10px}
+.disp-panel .note{margin:0;font-family:var(--f-body);font-style:italic;font-size:.88rem;line-height:1.35;color:var(--muted)}
+.disp-panel .dp-g>.row:not(.dp-tg){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.disp-panel .dp-g>.row .btn{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;min-height:38px;margin:0}
+.disp-panel .disp-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0}
+.disp-panel .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;border-radius:2px}
+.disp-panel .seg button{text-align:center;justify-content:center;white-space:normal;line-height:1.2;min-height:36px;padding:6px 8px}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button{border-right:1px solid var(--ink)}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button:nth-child(2n){border-right:0}
+.disp-panel .seg[aria-label="Lighting"]:has(>button:nth-child(4))>button:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+.disp-panel .ov-sw{display:flex;flex-wrap:wrap;gap:6px}
+.disp-panel .disp-row label.row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:0}
+.disp-panel .disp-row label.row input{width:100%}
+.disp-panel .dp-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.disp-panel .dp-tg .tog{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;min-height:38px;padding:6px 10px;border:1px solid var(--rule-2);border-radius:2px;background:transparent;color:var(--ink)}
+.disp-panel .dp-tg .tog::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}
+.disp-panel .dp-tg .tog[aria-pressed="true"]{background:color-mix(in oklab,var(--ink),transparent 92%);color:var(--ink);border-color:var(--ink)}
+.disp-panel .dp-tg .tog[aria-pressed="true"]::before{background:var(--pri);border-color:var(--pri)}
+@media (pointer:coarse){.disp-panel :is(.seg button,.dp-tg .tog,.row .btn){min-height:44px}}
+@media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:min(80vh,680px)}}
+@media (max-width:360px){.disp-panel .dp-tg,.disp-panel .dp-g>.row:not(.dp-tg){grid-template-columns:1fr}}
+
+/* ---------- motion that does not repeat itself, as in Hereafter (Daisy, 12 Dec 2026) ----------
+   A page fades in once when you arrive; when the same page is redrawn by a click it stays still.
+   A fold you open yourself fades in, and only then. */
+.view{animation:rk-arrive .24s ease-out}
+@keyframes rk-arrive{from{opacity:.25}to{opacity:1}}
+.view.still{animation:none}
+details.panel[open]>:not(summary){animation:none}
+details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
+.view.still :is(.pg-cast li,.pg-c,.chain-item,.lot-said),.view.still :is(.chain,.through)::before{animation:none!important}
+
+/* ---------- Trace, laid out and moving as in Hereafter (Daisy, 12 Dec 2026) ----------
+   The telescope (a point for every moment, the thread's moments lit and joined, act brackets), the picker, then the thread
+   as moments with a round act badge, the line, who says it, what it shows, and Open the act / Look closer on the right.
+   When a thread is chosen its arcs draw in order and each lit moment pops, as Hereafter's scene nodes do. */
+.tr-scope{border-top:0;padding-top:4px}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-follow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--string);background:none;border:1px solid var(--string);border-radius:2px;padding:6px 10px;min-height:32px;cursor:default}
+.tr-brk{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
+.tr-al{font-size:16px}
+.tr-at{font-size:14px}
+.tr-pt{fill:var(--card);stroke:color-mix(in oklab,var(--ink),transparent 55%);stroke-width:1.2}
+.tr-arc{stroke-width:2.4;stroke-linecap:round;opacity:.9;stroke-dasharray:1;stroke-dashoffset:0}
+.tr-dot{stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%}
+.view:not(.still) .tr-arc{animation:rk-trdraw .5s ease-in-out var(--d,0s) both}
+.view:not(.still) .tr-dot{animation:rk-trpop .45s ease-out var(--d,0s) both}
+@keyframes rk-trdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
+.tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab em{font-style:italic}
+.tr-opts .tog[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:#fff}
+.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--string)}
+.tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
+.tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
+.tr-count b{font-size:2.6rem;font-style:italic}
+.tr-count span{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.tr-steps::before{left:31px;top:20px;bottom:20px}
+.tr-step{align-items:center;padding:14px 0 14px 84px;min-height:92px}
+.tr-no{top:50%;transform:translateY(-50%);width:62px;height:62px;font-size:1rem}
+.tr-no b{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--string)}
+.tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-body);font-style:italic;font-size:1.12rem;line-height:1.35;color:var(--string)}
+.tr-q i{font-style:italic}
+.tr-who{margin:0 0 4px;font-family:var(--f-body);font-style:italic;font-size:.86rem;color:var(--muted)}
+.tr-says{margin:0;max-width:64ch}
+.tr-go{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tr-qn{font-family:var(--f-body);font-style:italic}
+@media (max-width:640px){.tr-step{grid-template-columns:1fr;padding-left:68px;align-items:start}.tr-no{width:52px;height:52px;top:16px;transform:none}.tr-steps::before{left:26px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
+/* moving within one page (another thread, another person) does not fade the whole page again: only what changed moves */
+.view.within{animation:none}
+
+/* ---------- Context, as Hereafter's (12 Dec 2026): tabs, search and era chips, a list of cards beside one open card ---------- */
+.cx-prog{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:-6px 0 14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-dots{display:flex;flex-wrap:wrap;gap:4px}
+.cx-dots i{width:11px;height:11px;border-radius:50%;border:1.2px solid color-mix(in oklab,var(--ink),transparent 45%)}
+.cx-dots i.seen{background:color-mix(in oklab,var(--ink),transparent 85%)}
+.cx-dots i.cx-m1{background:var(--bad);border-color:var(--bad)}.cx-dots i.cx-m2{background:var(--gilt);border-color:var(--gilt)}.cx-dots i.cx-m3{background:var(--good);border-color:var(--good)}
+.cx-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.cx-tab{display:block;text-align:left;padding:10px 14px 9px;background:none;border:0;border-bottom:3px solid transparent;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);cursor:pointer}
+.cx-tab+.cx-tab{border-left:1px solid var(--rule)}
+.cx-tab small{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-tab[aria-selected="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-bottom-color:var(--pri);color:var(--pri)}
+.cx-filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.cx-q{flex:1 1 220px;max-width:340px;min-height:38px}
+.cx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cx-mode{margin-left:auto}
+.cx-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.cx-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-list ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cx-li{display:grid;grid-template-columns:30px 1fr 12px;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 8px 8px 6px;background:none;border:0;border-bottom:1px solid var(--rule);border-left:3px solid transparent;color:var(--ink);font-family:var(--f-head);font-size:1.02rem;line-height:1.2;cursor:pointer}
+.cx-li small{display:block;margin-top:2px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-li[aria-current="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-left-color:var(--pri);color:var(--pri)}
+.cx-li:hover{background:color-mix(in oklab,var(--ink),transparent 94%)}
+.cx-li-e{width:30px;height:30px;display:block;overflow:hidden;border-radius:50%}
+.cx-li-e svg{width:100%;height:100%;display:block}
+.cx-li-m{width:10px;height:10px;border-radius:50%;border:1.2px solid color-mix(in oklab,var(--ink),transparent 50%)}
+.cx-li-m.cx-m1{background:var(--bad);border-color:var(--bad)}.cx-li-m.cx-m2{background:var(--gilt);border-color:var(--gilt)}.cx-li-m.cx-m3{background:var(--good);border-color:var(--good)}
+.cx-card{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;background:var(--card);padding:22px 26px 18px;display:grid;gap:14px}
+.cx-top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cx-top .cx-plate{margin:0;width:76px;height:76px;padding:0;box-shadow:none}
+.cx-top .cx-plate svg{width:100%;height:100%;display:block}
+.cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
+.cx-fact{margin:0;font-size:1.12rem;line-height:1.5}
+.cx-so{background:color-mix(in oklab,var(--ink),transparent 93%);border:1px solid var(--rule);padding:12px 14px}
+.cx-so .cx-lab{color:var(--good)}
+.cx-so p:last-child{margin:0}
+.cx-see .row{display:flex;flex-wrap:wrap;gap:6px}
+.cx-weave{border:1px dashed var(--rule-2);padding:10px 12px}
+.cx-weave summary{cursor:pointer;font-family:var(--f-body);font-style:italic}
+.cx-weave summary .cx-lab{display:inline;margin-right:6px;font-style:normal;color:var(--pri)}
+.cx-weave .ta{margin-top:8px;width:100%}
+.cx-use{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-top:1px solid var(--rule);padding-top:12px}
+.cx-use .cx-lab{margin:0 6px 0 0}
+.cx-use .tog{min-height:34px}
+.cx-use .tog::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.cx-use .cx-m1::before{background:var(--bad)}.cx-use .cx-m2::before{background:var(--gilt)}.cx-use .cx-m3::before{background:var(--good)}
+.cx-use .tog[aria-pressed="true"]{background:color-mix(in oklab,var(--ink),transparent 90%);color:var(--ink);border-color:var(--ink)}
+.cx-next{margin:0;border-top:2px solid var(--ink);padding-top:10px;text-align:right}
+.cx-nb{background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);text-align:right}
+.cx-nb span{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-nb span::after{content:" →"}
+@media (max-width:760px){
+ .cx-wrap{grid-template-columns:minmax(0,1fr)}
+ .cx-list,.cx-open{min-width:0}
+ .cx-list ul{display:flex;gap:6px;overflow-x:auto;border:0;padding-bottom:6px;scroll-snap-type:x proximity}
+ .cx-list li{flex:none;scroll-snap-align:start}
+ .cx-li{grid-template-columns:24px auto 10px;border:1px solid var(--rule);border-radius:2px;padding:6px 10px;font-size:.95rem;white-space:nowrap}
+ .cx-li small{display:none}.cx-li-e{width:24px;height:24px}
+ .cx-li[aria-current="true"]{border-color:var(--pri)}
+ .cx-card{padding:16px 16px 14px}
+ .cx-top .cx-plate{width:56px;height:56px}
+ .cx-mode{margin-left:0}
+ .cx-tabs{grid-template-columns:repeat(3,1fr)}.cx-tab{padding:8px 8px;font-size:.95rem;line-height:1.15}.cx-tab small{font-size:.58rem;letter-spacing:.06em}
+}
+
+/* ---------- the organiser on screen, as Hereafter's (12 Dec 2026): big question, Revise it strip, numbered folds; the A4 sheets print ---------- */
+@media screen{.org-print{display:none!important}}
+.og-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.og-bq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0 16px;margin:4px 0 18px}
+.og-q{margin:0;max-width:30ch;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;color:var(--ink)}
+.og-rev{border:1px solid var(--ink);background:var(--card);padding:14px 16px 16px;margin:0 0 18px}
+.og-rev-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.og-rev-top .og-lab{margin:0}
+.og-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.og-tile{display:block;text-align:left;padding:10px 12px;min-height:64px;background:color-mix(in oklab,var(--ink),transparent 95%);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer;color:var(--ink)}
+.og-tile b{display:block;font-family:var(--f-head);font-weight:400;font-size:1.12rem}
+.og-tile small{display:block;margin-top:2px;font-size:.84rem;color:var(--muted)}
+.og-tile:hover{border-color:var(--ink);background:color-mix(in oklab,var(--ink),transparent 90%)}
+.og-box .list,.og-box .six{margin:0}
+.og-box .list li,.og-box .six li{margin:0 0 6px;max-width:72ch}
+.og-print{margin-top:14px}
+@media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -7828,6 +7994,8 @@ plans:[
 "Look at your three favourite lines and name the word you would zoom in on.",
 "In the exam: choose the question by your argument, not by one remembered quotation."]}
 ],
+/* the big question the organiser opens on (12 Dec 2026) */
+bigQ:"Will the Birlings learn that “We are members of one body”, or go back to minding “his own business”?",
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
@@ -8299,7 +8467,7 @@ function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=
 let RENDERS=0;
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
-  const r=parse();const same=r.key===LASTKEY;const y=window.scrollY;
+  const r=parse();const same=r.key===LASTKEY,within=!same&&ROUTE&&ROUTE.v===r.v;const y=window.scrollY;
   if(!same&&T&&!keep&&ROUTE.v!==r.v){T.running=false}
   ROUTE=r;LASTKEY=r.key;R.dataset.view=r.v;
   if(r.v!=="steps")V.fullKey=r.key;
@@ -8307,7 +8475,7 @@ function render(keep){
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
-  $("#main").innerHTML=`<div class="view${keep||same?" still":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
+  $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
   subnav(r);syncTabs(r);closeMenu();
@@ -8866,7 +9034,8 @@ function foldPanels(r){
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
     const sum=document.createElement("summary");sum.append(head);d.append(sum);while(s.firstChild)d.append(s.firstChild);
     d.open=id in st?st[id]:FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
-    d.addEventListener("toggle",()=>{st[id]=d.open});
+    d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
+    sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
   /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
@@ -8997,16 +9166,52 @@ function dykSlip(r){
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
+/* ---------- Context, as Hereafter's (Daisy, 12 Dec 2026): tabs (Cards, Common mix-ups, Did you know?), a search and one-tap
+   era filters, then a list of cards beside one open card (or All cards). Each card: its plate, the facts, “So what? How it
+   changes the reading”, the lines it touches, a sentence to weave it in yourself, and Could you use it in an essay?
+   Kept in U.notes: ctx.<id> (1 not yet, 2 shaky, 3 got it), ctxseen.<id>, ctxw.<id> (your woven sentence). ---------- */
+V.cx=V.cx||{tab:"cards",cur:"",era:"",mode:"one",q:""};
+const cxEraLab=k=>{const e=ERAS.find(([x])=>x===k);return e?String(e[1]).split(":")[0]:"More"};
+const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase();return CTX.filter(c=>(!V.cx.era||c.era===V.cx.era)&&(!s||(c.title+" "+c.fact+" "+(c.why||"")).toLowerCase().includes(s)))};
+/* the bank lines a card quotes, in its facts or its So what */
+const cxLines=c=>{const out=[],t=(c.fact||"")+" "+(c.why||"");(t.match(/[“«]([^”»]{3,})[”»]/g)||[]).forEach(m=>{const s=m.slice(1,-1).trim();const q=QB.find(q=>q.text.includes(s)||s.includes(q.text));if(q&&!out.includes(q.id))out.push(q.id)});return out};
+const cxMark=id=>+nb("ctx."+id)||0;
+const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
+  return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
+   <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
+   <p class="cx-fact">${rich(c.fact||"")}</p>
+   ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
+   ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the play</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
+   <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
+   <div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
+   ${nx?`<p class="cx-next"><button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button></p>`:""}
+  </article>`};
 VIEWS.context=()=>{
-  const eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));const other=CTX.filter(c=>!ERAS.some(([k])=>k===c.era));
-  const dyk=DYKS.filter(x=>dykText(x));
+  const dyk=DYKS.filter(x=>dykText(x)),eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));
+  if(V.cx.tab==="cards"&&V.cx.mode!=="all"){const L0=cxList(),c0=L0.find(c=>c.id===V.cx.cur)||L0[0];if(c0&&!nb("ctxseen."+c0.id))nbSet("ctxseen."+c0.id,1)}
+  const seen=CTX.filter(c=>nb("ctxseen."+c.id)).length,got=CTX.filter(c=>cxMark(c.id)===3).length;
+  const tab=(k,l,sub)=>`<button type="button" class="cx-tab" role="tab" data-act="cxTab" data-k="${k}" aria-selected="${V.cx.tab===k}">${l}<small>${sub}</small></button>`;
+  let body="";
+  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
+  else if(V.cx.tab==="dyk")body=dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:empty("Nothing here yet");
+  else{const L=cxList();let cur=L.find(c=>c.id===V.cx.cur)||L[0];
+    const chips=`<div class="cx-filt"><label class="sr" for="cx-q">Search the context cards</label><input class="inp cx-q" id="cx-q" type="search" data-in="cxQ" value="${esc(V.cx.q||"")}" placeholder="Search the cards"><span class="cx-chips" role="group" aria-label="Which context">${[["","All"]].concat(eras.map(([k])=>[k,cxEraLab(k)])).map(([k,l])=>`<button type="button" class="qchipf" data-act="cxEra" data-k="${esc(k)}" aria-pressed="${V.cx.era===k}">${esc(l)}</button>`).join("")}</span>
+     <span class="seg cx-mode" role="group" aria-label="How many cards"><button type="button" data-act="cxMode" data-k="one" aria-pressed="${V.cx.mode!=="all"}">One card</button><button type="button" data-act="cxMode" data-k="all" aria-pressed="${V.cx.mode==="all"}">All cards</button></span></div>`;
+    if(!L.length)body=chips+empty("No card matches","Try another word or All.");
+    else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
+    else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
+      <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
   return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Use it as a reason, not as a decoration.")}
-  ${eras.map(([k,l])=>panel("era-"+k,l,`${artOf("era",k)?`<div class="era-art" data-era="${esc(k)}" aria-hidden="true">${artOf("era",k)}</div>`:""}${k==="1945"&&artOf("poster")?`<figure class="poster-art" aria-hidden="true">${artOf("poster")}</figure>`:""}<div class="ctx-list">${CTX.filter(c=>c.era===k).map(ctxCard).join("")}</div>`)).join("")}
-  ${other.length?panel("era-more","More context",`<div class="ctx-list">${other.map(ctxCard).join("")}</div>`):""}
-  ${CTX.length?"":empty("No context cards written yet")}
-  ${panel("fixes","Common mix-ups",FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:"")}
-  ${panel("dyk","Did you know?",dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:"")}
+  <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
+  <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
+  <div class="cx-body" role="tabpanel">${body}</div>
   ${nextStep([["Explode a line with its context","Context belongs in the Look closer box too.",`data-go="quotes"`],["Past questions","See which ones ask for context.",`data-go="pastq"`]])}`};
+ACT.cxTab=b=>{V.cx.tab=b.dataset.k;rerender()};
+ACT.cxEra=b=>{V.cx.era=b.dataset.k;rerender()};
+ACT.cxMode=b=>{V.cx.mode=b.dataset.k;rerender()};
+ACT.cxOpen=b=>{V.cx.cur=b.dataset.k;V.cx.mode="one";rerender();const li=$('.cx-li[aria-current="true"]');if(li&&li.parentElement.parentElement.scrollWidth>li.parentElement.parentElement.clientWidth){const ul=li.closest("ul");ul.scrollLeft=li.offsetLeft-ul.offsetLeft-8}const o=$("#cx-open");if(o){const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)o.scrollIntoView({block:"start"});const h=$(".cx-title",o);if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}};
+ACT.cxMark=b=>{const id=b.dataset.k,v=+b.dataset.v;nbSet("ctx."+id,cxMark(id)===v?0:v);saveSoon();rerender()};
+IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const pos=t.selectionStart;rerender();const n=$("#cx-q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)};
 
 /* ---------- quotations: filter by character, act, idea ---------- */
 function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
@@ -10096,19 +10301,26 @@ function traceSteps(kind,id){
   const p=kind==="person"?PERSON(id):null,key=p?arr(p.key).filter(x=>QUOTE(x)):[];
   const ids=key.length?key.slice().sort((a,b)=>ord(a)-ord(b)):traceMatch(kind,id);
   return ids.map(x=>{const q=QUOTE(x);return {q:x,act:+q.act,moment:q.moment||""}})}
-/* the telescope: every line in the bank as a tick along one line, act by act; the traced lines are dots, joined by arcs */
+/* the telescope (Hereafter's, 12 Dec 2026): the whole play on one line, act by act, one point for every moment in the bank;
+   the moments on the thread are lit and joined by arcs, which draw themselves in order when a thread is chosen, as in Hereafter */
+const TR_PTS=(()=>{let m=null;return ()=>{if(m)return m;m={};[1,2,3].forEach(a=>{const seen=[];QB.filter(q=>+q.act===a).forEach(q=>{const k=q.moment||q.id;if(!seen.includes(k))seen.push(k)});m[a]=seen});return m}})();
 function traceScope(steps,W,ph){
-  const L=14,R=14,Y=70,acts=[1,2,3],n=acts.map(a=>QB.filter(q=>+q.act===a).length),endW=ph?46:70,tot=n.reduce((s,x)=>s+x,0)||1,pw=W-L-R-endW;
-  const x0=[];let acc=L;acts.forEach((a,k)=>{x0.push(acc);acc+=pw*n[k]/tot});
-  const pos=id=>{const q=QUOTE(id);if(!q)return null;const k=acts.indexOf(+q.act);if(k<0)return null;const qs=QB.filter(z=>+z.act===+q.act),j=qs.indexOf(q);return x0[k]+(j+.5)*(pw*n[k]/tot)/qs.length};
-  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} 100" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L}" x2="${W-R}" y1="${Y}" y2="${Y}"/>`;
-  acts.forEach((a,k)=>{const w=pw*n[k]/tot,A=ACTN(a),lock=!frAllowed(a);
-    s+=`<g class="tr-band${lock?" locked":""}"><line class="tr-sep" x1="${x0[k]}" x2="${x0[k]}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${x0[k]+w/2}" y="18" text-anchor="middle">${esc(actLabel(a))}</text>${A&&A.title&&!ph?`<text class="tr-at" x="${x0[k]+w/2}" y="34" text-anchor="middle">${esc(A.title)}</text>`:""}`;
-    QB.filter(q=>+q.act===a).forEach(q=>{const x=pos(q.id);s+=`<line class="tr-tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y-4}" y2="${Y+4}"/>`});s+=`</g>`});
-  s+=`<line class="tr-sep" x1="${W-R-endW}" x2="${W-R-endW}" y1="${Y-10}" y2="${Y+10}"/><text class="tr-al" x="${W-R-endW/2}" y="18" text-anchor="middle">The end</text>`;
-  const pts=steps.filter(st=>frAllowed(st.act)).map(st=>[st.act==="end"?W-R-endW/2:pos(st.q),QUOTE(st.q).who]).filter(p=>p[0]!=null);
-  for(let k=1;k<pts.length;k++){const a=pts[k-1][0],b=pts[k][0];if(Math.abs(b-a)<1)continue;const h=Math.min(26,6+Math.abs(b-a)*.25);s+=`<path class="tr-arc" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
-  s+=pts.map(p=>`<circle class="tr-dot" data-who="${esc(p[1])}" cx="${p[0].toFixed(1)}" cy="${Y}" r="6"/>`).join("");
+  const L=ph?12:24,R=ph?12:24,Y=ph?70:80,acts=[1,2,3],P=TR_PTS(),cnt=acts.map(a=>P[a].length||1),endW=ph?40:64,gap=ph?10:22,tot=cnt.reduce((s,x)=>s+x,0);
+  const step=(W-L-R-endW-gap*acts.length)/tot,X={};let x=L;
+  acts.forEach((a,i)=>{P[a].forEach((m,j)=>{X[a+"|"+m]=x+step*(j+.5)});x+=step*cnt[i]+gap});
+  const endX=x+endW/2;
+  const at=st=>{if(st.act==="end")return endX;const q=QUOTE(st.q);return q?X[(+q.act)+"|"+(q.moment||q.id)]:null};
+  const lit=new Set(steps.filter(st=>frAllowed(st.act)).map(at).filter(v=>v!=null).map(v=>v.toFixed(1)));
+  let s=`<svg class="tr-scope-svg${ph?" tr-ph":" tr-wide"}" viewBox="0 0 ${W} ${ph?96:116}" aria-hidden="true" focusable="false"><line class="tr-base" x1="${L-10}" x2="${W-R+10}" y1="${Y}" y2="${Y}"/>`;
+  x=L;acts.forEach((a,i)=>{const A=ACTN(a),lock=!frAllowed(a),a0=x,a1=x+step*cnt[i];
+    s+=`<g class="tr-band${lock?" locked":""}"><path class="tr-brk" d="M${(a0+3).toFixed(1)} ${ph?30:40}V${ph?24:32}H${(a1-3).toFixed(1)}V${ph?30:40}"/><text class="tr-al" x="${((a0+a1)/2).toFixed(1)}" y="${ph?18:24}" text-anchor="middle">${esc(actLabel(a))}${A&&A.title&&!ph?` <tspan class="tr-at">${esc(A.title)}</tspan>`:""}</text>`;
+    P[a].forEach(m=>{const cx=X[a+"|"+m],on=!lock&&lit.has(cx.toFixed(1));if(!on)s+=`<circle class="tr-pt" cx="${cx.toFixed(1)}" cy="${Y}" r="${ph?2.4:3.4}"/>`});
+    s+=`</g>`;x=a1+gap});
+  s+=`<text class="tr-al" x="${endX.toFixed(1)}" y="${ph?18:24}" text-anchor="middle">The end</text>`;
+  const pts=[];steps.filter(st=>frAllowed(st.act)).forEach(st=>{const v=at(st);if(v!=null&&(!pts.length||Math.abs(pts[pts.length-1]-v)>.5))pts.push(v)});
+  const T=k=>(.15+k*.28).toFixed(2)+"s";
+  for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],h=Math.min(ph?22:32,7+Math.abs(b-a)*.2);s+=`<path class="tr-arc" pathLength="1" style="--d:${T(k-1)}" d="M${a.toFixed(1)} ${Y} Q${((a+b)/2).toFixed(1)} ${(Y-2*h).toFixed(1)} ${b.toFixed(1)} ${Y}"/>`}
+  s+=pts.map((v,k)=>`<circle class="tr-dot" style="--d:${T(Math.max(0,k-1))}" cx="${v.toFixed(1)}" cy="${Y}" r="${ph?4.4:6}"/>`).join("");
   return s+`</svg>`}
 VIEWS.trace=(kind,id)=>{
   /* with nothing chosen, open on the Inspector's thread, as Hereafter and Tidings open on a thread, never an empty picker (cross-site set C);
@@ -10118,36 +10330,31 @@ VIEWS.trace=(kind,id)=>{
   const k=kind==="idea"?"idea":kind==="person"?"person":"",tid=k?id:"";
   const ok=k==="person"?!!PERSON(tid)||TRACE_WHO.includes(tid):k==="idea"?!!IDEA(tid):false;
   const steps=ok?traceSteps(k,tid):[],open=steps.filter(st=>frAllowed(st.act)),hid=steps.length-open.length;
-  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab">${lab}<em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
-  const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>`<button type="button" class="tog" data-go="trace.person.${w}" aria-pressed="${k==="person"&&tid===w}">${esc(whoName(w))}</button>`).join(""))}
-   ${row("Themes","what the play argues",IDL.map(i=>`<button type="button" class="tog" data-go="trace.idea.${i.id}" aria-pressed="${k==="idea"&&tid===i.id}">${esc(i.name)}</button>`).join(""))}</div>`;
-  const scope=`<div class="tr-scope"><p class="tr-scope-h">The whole play${ok?`: <b>${esc(traceTitle(k,tid))}</b>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  const name=ok?traceTitle(k,tid):"";
+  const row=(lab,sub,items)=>`<div class="tr-row"><p class="tr-lab"><span>${lab}</span><em>${sub}</em></p><div class="tr-opts" role="group" aria-label="${lab}">${items}</div></div>`;
+  const tog=(go,on,label)=>`<button type="button" class="tog" data-go="${go}" aria-pressed="${on}">${esc(label)}</button>`;
+  const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>tog("trace.person."+w,k==="person"&&tid===w,whoName(w))).join(""))}
+   ${row("Themes","what the play argues",IDL.map(i=>tog("trace.idea."+i.id,k==="idea"&&tid===i.id,i.name)).join(""))}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>Telescope · the whole play</span>${ok?`<span class="tr-follow">Following: ${esc(name)}</span>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
-    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null,name=traceTitle(k,tid);
-    const byAct=n=>{if(!p||!p.byAct)return "";const b=Array.isArray(p.byAct)?p.byAct[n-1]:p.byAct[n];return b||""};
-    let lastAct=null,locked=new Set(),num=0;
-    const items=steps.map(st=>{let h="";
-      if(st.act!==lastAct){lastAct=st.act;const A=ACTN(st.act),b=byAct(st.act);
-        if(!frAllowed(st.act)){if(locked.has(st.act))return "";locked.add(st.act);return `<li class="tr-act">${frLocked(st.act)}</li>`}
-        h+=`<li class="tr-act"><h4 class="tr-act-h">${esc(actLabel(st.act))}${A&&A.title?` <span>${esc(A.title)}</span>`:""}</h4>${b?`<p class="tr-act-p">${rich(b)}</p>`:""}</li>`}
-      if(!frAllowed(st.act))return h;
-      const q=QUOTE(st.q),says=q.ex&&q.ex.says;num++;
-      return h+`<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true">${num}</span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}<cite>${esc(q.sd?"Stage direction":whoName(q.who))}</cite></blockquote>${says?`<p>${cover(esc(says))}</p>`:""}</div><button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></li>`}).join("");
+    const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
+    const line=p?(p.tag||p.role||""):i?(i.line||""):"";
+    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
+      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${end?"End":"Act "+n}</b></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</blockquote><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div><div class="tr-go">${end?"":`<button type="button" class="btn sm" data-go="act.${n}">Open the act →</button>`}<button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></div></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
-    const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase().replace(/ and /," and ")} in An Inspector Calls?`;
+    const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
     trail=`<section class="tr-trail" aria-labelledby="tr-name">
-     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace an idea"}${p&&p.nick?" · "+esc(p.nick):""}</p><h3 class="tr-name" id="tr-name">${esc(name)}</h3><p class="tr-thesis">${esc(p?(p.tag||p.role||""):(i.line||""))}</p></div><p class="tr-count"><b>${open.length}</b>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</p></div>
+     <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace a theme"}</p><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${esc(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in acts you have not read yet.</p>`:""}
      <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><p class="tr-kind">The whole play</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
-      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p><q>${esc(qn)}</q></p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
-     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this idea","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+     ${f?`<div class="tr-essay"><div><p class="tr-kind">Telescope</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
+      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p class="tr-qn">“${esc(qn)}”</p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
+     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
-  return `${head("An Inspector Calls","Trace","Pick a person or a theme and follow the thread through the whole play, one line at a time.")}
-  ${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
+  return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};
 /* the bead thread: one node per bank line, act by act (The play page) */
 function threadHTML(lit){
   const L=new Set(lit);
@@ -10418,11 +10625,21 @@ function organiserText(){
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
+/* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
+   it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
+const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
-  return `${head("Revise from one page","Knowledge organiser","Two A4 pages: the play, the people, the ideas, five lines, the context and the exam. Print it, cover the answers, or copy it as text.")}
-  <div class="row no-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}" title="Cover the answers so you can test yourself, and print it as a cloze sheet">Cover the answers</button></div>
-  <div class="org" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
+  const bq=SOONC&&SOONC.bigQ;
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
+  ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
+  <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>
+   <div class="og-tiles">${orgTile("organiser.cards","","Flashcards","Say it, turn it, sort it")}${orgTile("organiser.hunt","","Word hunt","The word a line turns on")}${orgTile("games","","Games","Review today, who said it")}${orgTile("soon","","Test soon","Ten minutes to the night before")}</div></section>
+  <div class="og-secs">${spoilGate(secs,"This organiser tells the whole story. Open it when you have read the play.")}</div>
+  <div class="row no-print og-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button></div>
+  <div class="org org-print" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
 ACT.orgCover=()=>{V.orgCover=!V.orgCover;rerender()};
 ACT.orgCopy=()=>copyText(organiserText());
 

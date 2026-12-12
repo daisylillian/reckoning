@@ -12,7 +12,8 @@ function foldPanels(r){
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
     const sum=document.createElement("summary");sum.append(head);d.append(sum);while(s.firstChild)d.append(s.firstChild);
     d.open=id in st?st[id]:FOLD_OPEN[r.v]?FOLD_OPEN[r.v].includes(id):i<1;
-    d.addEventListener("toggle",()=>{st[id]=d.open});
+    d.addEventListener("toggle",()=>{st[id]=d.open;if(!d.open)d.classList.remove("opening")});
+    sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
   /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
