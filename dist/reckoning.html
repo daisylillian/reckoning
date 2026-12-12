@@ -213,7 +213,6 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
- transition:--paper-0 .5s ease,--card-0 .5s ease,--ink .5s ease,--muted .5s ease,--port .5s ease,--red .5s ease,--pri .5s ease,--pri-ink .5s ease,--rule .5s ease,--rule-2 .5s ease,--band .5s ease,--band-ink .5s ease,--gilt .5s ease,--gilt-ink .5s ease,--blush .5s ease,--set .5s ease,--wall .5s ease,--wall-2 .5s ease,--wainscot .5s ease,--sky-1 .5s ease,--sky-2 .5s ease,--velvet .5s ease,--velvet-d .5s ease,--velvet-l .5s ease,--fringe .5s ease,--doorlight .5s ease,--index .5s ease,--paper-2 .5s ease,--hl .5s ease;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  color-scheme:light;
 }
@@ -325,6 +324,9 @@ html[data-read="clear"]{--f-poster:"Atkinson Hyperlegible",system-ui,sans-serif;
 @media (min-width:1100px){:root{--stage-h:84px}}
 html[data-calm]{transition:none!important}
 @media (prefers-reduced-motion:reduce){:root{transition:none!important}}
+
+/* Lighting changes at once, as on the sister sites (12 Dec 2026): the tokens cross-fade only when html[data-fade] is set (the bell secret), never on load */
+html[data-fade]{transition:--paper-0 .5s ease,--card-0 .5s ease,--ink .5s ease,--muted .5s ease,--port .5s ease,--red .5s ease,--pri .5s ease,--pri-ink .5s ease,--rule .5s ease,--rule-2 .5s ease,--band .5s ease,--band-ink .5s ease,--gilt .5s ease,--gilt-ink .5s ease,--blush .5s ease,--set .5s ease,--wall .5s ease,--wall-2 .5s ease,--wainscot .5s ease,--sky-1 .5s ease,--sky-2 .5s ease,--velvet .5s ease,--velvet-d .5s ease,--velvet-l .5s ease,--fringe .5s ease,--doorlight .5s ease,--index .5s ease,--paper-2 .5s ease,--hl .5s ease}
 
 /* BASE: type, buttons, forms, focus */
 html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -2351,6 +2353,13 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 .mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
 .mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
 
+/* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
+   space, and the page below clears the bulbs instead of meeting them */
+@media (max-width:640px){
+ .yr-orn{display:none}
+ :root:has(.yr .yr-b) #main{padding-top:14px}
+}
+
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
    controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
    and Close all, and quieter cards. It sits last so it can settle older layers without rewriting them. */
@@ -2908,7 +2917,14 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-top .cx-plate svg{width:100%;height:100%;display:block}
 .cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
 .cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
-.cx-fact{margin:0;font-size:1.12rem;line-height:1.5}
+.cx-sum{margin:0;font-family:var(--f-head);font-size:1.3rem;line-height:1.4;color:var(--ink)}
+.cx-facts summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-facts p{margin:6px 0 0;line-height:1.55;color:var(--ink)}
+.cx-dyk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 88%);padding:12px 14px}
+.cx-dyk:not(:has(.dyk-em)){grid-template-columns:1fr}
+.cx-dyk .dyk-em{width:40px;height:40px;display:block}
+.cx-dyk .dyk-em svg{width:100%;height:100%}
+.cx-dyk p:last-child{margin:0;font-size:1.05rem}
 .cx-so{background:color-mix(in oklab,var(--ink),transparent 93%);border:1px solid var(--rule);padding:12px 14px}
 .cx-so .cx-lab{color:var(--good)}
 .cx-so p:last-child{margin:0}
@@ -4607,18 +4623,19 @@ why:"A British audience could hear the play as live politics. The 1946 productio
 src:"notes"}
 ];
 
+/* ctx: the context card a fact also sits on, as Hereafter's cards each carry a Did you know (12 Dec 2026) */
 const DYK=[
-{id:"d01",sym:"signpost",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
-{id:"d02",sym:"hood",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector.",label:"documented"},
-{id:"d03",sym:"scarf",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
-{id:"d04",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
-{id:"d05",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
-{id:"d06",sym:"mic",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
-{id:"d07",sym:"stage",title:"He saved a show by acting in it",text:"In 1938 Priestley stepped into his own comedy When We Are Married when Frank Pettingell was hurt in a car accident. He played Ormonroyd, a drunken photographer, and Bradford’s archive keeps the slip announcing the change.",label:"documented"},
-{id:"d08",sym:"book",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971, a reminder that he wrote far beyond earnest family interrogations.",label:"documented"},
-{id:"d09",sym:"books",title:"A library he opened himself",text:"Bradford’s J. B. Priestley Library was opened by its namesake in 1975. The archive keeps scripts, letters, photographs and some of his distinctive pipes.",label:"documented"},
-{id:"d10",sym:"lamp",title:"York had it first",text:"The famous 1992 revival had a less famous predecessor: lighting designer Rick Fisher records that Daldry, MacNeil and he worked on a 1989 Theatre Royal York production first, in which the raised house already appeared.",label:"documented"},
-{id:"d11",sym:"rain",title:"The rain that got phone calls",text:"Designers and production managers from around the world contacted the team to ask how the onstage rain worked. That belongs to Daldry’s production, not to Priestley’s script.",label:"documented (producer’s recollection)"},
+{id:"d01",ctx:"c-written",sym:"signpost",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
+{id:"d02",ctx:"c-1946",sym:"hood",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector.",label:"documented"},
+{id:"d03",ctx:"c-thriller",sym:"scarf",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
+{id:"d04",ctx:"c-bradford",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
+{id:"d05",ctx:"c-respect",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
+{id:"d06",ctx:"c-postscripts",sym:"mic",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
+{id:"d07",ctx:"c-wellmade",sym:"stage",title:"He saved a show by acting in it",text:"In 1938 Priestley stepped into his own comedy When We Are Married when Frank Pettingell was hurt in a car accident. He played Ormonroyd, a drunken photographer, and Bradford’s archive keeps the slip announcing the change.",label:"documented"},
+{id:"d08",ctx:"c-time",sym:"book",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971, a reminder that he wrote far beyond earnest family interrogations.",label:"documented"},
+{id:"d09",ctx:"c-journey",sym:"books",title:"A library he opened himself",text:"Bradford’s J. B. Priestley Library was opened by its namesake in 1975. The archive keeps scripts, letters, photographs and some of his distinctive pipes.",label:"documented"},
+{id:"d10",ctx:"c-daldry",sym:"lamp",title:"York had it first",text:"The famous 1992 revival had a less famous predecessor: lighting designer Rick Fisher records that Daldry, MacNeil and he worked on a 1989 Theatre Royal York production first, in which the raised house already appeared.",label:"documented"},
+{id:"d11",ctx:"c-domestic",sym:"rain",title:"The rain that got phone calls",text:"Designers and production managers from around the world contacted the team to ask how the onstage rain worked. That belongs to Daldry’s production, not to Priestley’s script.",label:"documented (producer’s recollection)"},
 {id:"d12",sym:"stilts",title:"The same house in 2018",text:"A 2018 report says the touring production was still using the house built in 1992, extensively refurbished, with its hydraulics replaced several times. It is a dated report, not a claim about today.",label:"documented (dated report)"},
 {id:"d13",sym:"music",title:"Piano and cello",text:"The original National Theatre music budget stretched to two instruments: Stephen Warbeck chose piano and cello for the Lyttelton run, and a trumpet player and percussionist were added in the larger Olivier Theatre.",label:"documented"},
 {id:"d14",sym:"rosette",title:"Awards on both sides of the Atlantic",text:"The revival won the 1993 Olivier Award for Best Revival and the 1994 Tony Award for Best Revival of a Play.",label:"documented"}
@@ -9179,10 +9196,11 @@ const cxMark=id=>+nb("ctx."+id)||0;
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
-   <p class="cx-fact">${rich(c.fact||"")}</p>
+   ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
    ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
-   ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the play</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
    <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
+   ${(()=>{const d=DYKS.find(x=>x&&x.ctx===c.id);if(!d)return "";const it=dykItem(d);return `<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`})()}
+   ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the play</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
    <div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
    ${nx?`<p class="cx-next"><button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button></p>`:""}
   </article>`};
@@ -11615,8 +11633,8 @@ function boot(){
   $("#menu").innerHTML=menuHTML();
   $("#bell").innerHTML=art("bell");
   applySettings();
-  /* the curtain rises once per visit (the look decides what that means; calm motion skips it) */
-  try{if(!sessionStorage.getItem("rk-curtain")){sessionStorage.setItem("rk-curtain","1");R.dataset.curtain="rising";setTimeout(()=>{R.dataset.curtain="up"},S.calm?0:1600)}else R.dataset.curtain="up"}catch(e){R.dataset.curtain="up"}
+  /* the page opens with the curtain already up, as the sister sites open at once (Daisy, 12 Dec 2026: Reckoning seemed slower and faded in); the curtain still rises for Curtain call */
+  R.dataset.curtain="up";
   render(false);
   V.booted=true;
   eggTime();eggPhone();

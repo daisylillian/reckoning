@@ -242,3 +242,6 @@ Daisy asked for the shared pages and Settings to work the same on every site, He
 
 ## Shared pages, set 3: Organiser (12 Dec 2026)
 `VIEWS.organiser` (`14-organiser.js`) on screen is Hereafter's shape: the big question (`SOON.bigQ` in `soon.js`), a Revise it strip (Cover the answers, Flashcards, Word hunt, Games, Test soon), then each box of the A4 sheets as a numbered fold (`orgSecs()` reads them out of `organiserSheets()`, so the sheets stay the one source). The sheets themselves (`.org-print`) are hidden on screen and are what Print the organiser prints. CSS in `99zzz-shared.css`. The Glossary already works the same on Reckoning and Tidings (Hereafter has no glossary page), so it is unchanged.
+
+## Shared pages follow-ups (12 Dec 2026)
+Did you know facts sit on their context cards (`ctx:` on each `DYK` item names the card). A card shows its first sentence as a summary, then the rest of the fact in an open fold, The facts, then So what?, the weave box, Did you know?, See it in and Could you use it?. Colour tokens change at once; only `html[data-fade]` (the bell secret) cross-fades them. The arrival curtain is gone: the page shows at once (Curtain call still raises it). On phones (640px and under) the side ornaments hide and the page drops a little lower when the advent lights hang, so the bulbs clear the cover (12 Dec 2026).

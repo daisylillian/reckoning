@@ -113,7 +113,14 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-top .cx-plate svg{width:100%;height:100%;display:block}
 .cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
 .cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
-.cx-fact{margin:0;font-size:1.12rem;line-height:1.5}
+.cx-sum{margin:0;font-family:var(--f-head);font-size:1.3rem;line-height:1.4;color:var(--ink)}
+.cx-facts summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-facts p{margin:6px 0 0;line-height:1.55;color:var(--ink)}
+.cx-dyk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 88%);padding:12px 14px}
+.cx-dyk:not(:has(.dyk-em)){grid-template-columns:1fr}
+.cx-dyk .dyk-em{width:40px;height:40px;display:block}
+.cx-dyk .dyk-em svg{width:100%;height:100%}
+.cx-dyk p:last-child{margin:0;font-size:1.05rem}
 .cx-so{background:color-mix(in oklab,var(--ink),transparent 93%);border:1px solid var(--rule);padding:12px 14px}
 .cx-so .cx-lab{color:var(--good)}
 .cx-so p:last-child{margin:0}
