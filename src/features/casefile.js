@@ -90,7 +90,7 @@ const GAME_GROUPS=[
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
    const due=k==="review"&&on&&dueToday()>0;
-   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b>${s?`<span class="chip">${esc(s)}</span>`:""}<span class="sr">. ${esc(d)}</span></button>`};
+   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}

@@ -46,3 +46,5 @@ npm run check          # build, then views, journeys and saved work
 | 26 | 12 Dec 2026 | 1797097399-480d | Changing a setting on a phone keeps your place in Settings (it used to jump to the top). |
 | 27 | 12 Dec 2026 | 1797104059-095f | Lighting changes at once from Settings, as on the sister sites; ringing the bell (the secret way in) still fades it (Daisy, 12 Dec 2026). |
 | 28 | 12 Dec 2026 | 1797108460-c0b4 | Shared pages like Hereafter's (Daisy, 12 Dec 2026): Settings laid out as Hereafter's; pages fade in quietly; Trace on Hereafter's layout with arcs that draw in order; Context as a card viewer; the Organiser opens on a big question with numbered folds. |
+| 29 | 12 Dec 2026 | 1797108950-709a | Context cards laid out like Hereafter's, with their Did you know facts; the page shows at once (no arrival curtain or slow colour fade; the bell still fades); the advent lights fit on phones. |
+| 30 | 12 Dec 2026 | 1797109894-8be5 | Set C part 2: ◆ core lines and a Core lines only filter; Look closer lenses placed as on Hereafter with AO tags and the same help levels; each game says what it trains. |

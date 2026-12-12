@@ -126,9 +126,9 @@ const lensBtn=id=>{const q=QUOTE(id);return q&&q.ex?`<button type="button" class
 function qtext(q){return q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}
 function qcard(id,o){o=o||{};const q=QUOTE(id);if(!q)return "";
   if(!frAllowed(q.act))return `<figure class="quote locked-q" data-act-n="${esc(q.act)}"><p class="note">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p></figure>`;
-  return `<figure class="quote${q.sd?" sd":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
+  return `<figure class="quote${q.sd?" sd":""}${q.core?" core":""}${isKept(id)?" kept":""}${o.cls?" "+o.cls:""}" data-q="${id}" data-who="${esc(q.who)}" data-act-n="${esc(q.act)}">
    <blockquote class="q-text" data-egg="q.${id}"><p>${qtext(q)}</p></blockquote>
-   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
+   <figcaption class="q-meta">${q.core?`<span class="q-core" title="Core line: it answers the most questions">◆<span class="sr"> Core line</span></span>`:""}<span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span>${o.themes===false?"":themeChips(q.themes)}</figcaption>
    <div class="q-actions">${lensBtn(id)}${keepBtn(id)}${copyBtn(id)}${o.extra||""}</div></figure>`}
 const qchip=id=>{const q=QUOTE(id);if(!q)return "";if(!frAllowed(q.act))return `<span class="qchip locked-chip">A line from ${esc(actLabel(q.act))}</span>`;const t=q.text.length>70?q.text.slice(0,68)+"…":q.text;return `<button type="button" class="qchip" data-act="explode" data-q="${id}" title="Look closer">${q.sd?`<i>${esc(t)}</i>`:`“${esc(t)}”`}</button>`};
 /* a list of quotation cards, in a grid; a long list shows its first few, then the rest on request (Hereafter's way).

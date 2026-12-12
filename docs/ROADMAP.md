@@ -101,4 +101,4 @@ Daisy's pictures and the references were the inspiration, not the artwork: the p
 From the four-site brainstorm (https://claude.ai/artifact/WsQeYqX8iwQQLCMJ2oEXxv): align what a pupil has to learn to use, keep and sharpen each site's look. Sets A to F, one PR per site per set.
 - ✓ Set A, names and wayfinding (live 11 Dec 2026): Ideas is Themes and Quotations is Quotes (tabs, Menu, page titles, Trace, organiser, Step by step; route ids unchanged); kept lines go to My notebook and the saving panel is Save or move my work; How to use opens with "Choose your year and how much to show". Version 20.
 - ✓ Set E, AQA (live 11 Dec 2026): Before you finish in the exam room (`EXAM.check`).
-- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☐ Set C: shared tools. ☐ Set D: Classroom and teachers. ☑ Set F: small faults (live 11 Dec 2026; kit checks still to do). ☐ More its own.
+- ☑ Set B: page shape and proportions (live 11 Dec 2026). ☑ Set C: shared tools (live 12 Dec 2026). ☐ Set D: Classroom and teachers. ☑ Set F: small faults (live 11 Dec 2026; kit checks still to do). ☐ More its own.

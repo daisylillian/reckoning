@@ -113,7 +113,14 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-top .cx-plate svg{width:100%;height:100%;display:block}
 .cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
 .cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
-.cx-fact{margin:0;font-size:1.12rem;line-height:1.5}
+.cx-sum{margin:0;font-family:var(--f-head);font-size:1.3rem;line-height:1.4;color:var(--ink)}
+.cx-facts summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-facts p{margin:6px 0 0;line-height:1.55;color:var(--ink)}
+.cx-dyk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 88%);padding:12px 14px}
+.cx-dyk:not(:has(.dyk-em)){grid-template-columns:1fr}
+.cx-dyk .dyk-em{width:40px;height:40px;display:block}
+.cx-dyk .dyk-em svg{width:100%;height:100%}
+.cx-dyk p:last-child{margin:0;font-size:1.05rem}
 .cx-so{background:color-mix(in oklab,var(--ink),transparent 93%);border:1px solid var(--rule);padding:12px 14px}
 .cx-so .cx-lab{color:var(--good)}
 .cx-so p:last-child{margin:0}
@@ -163,3 +170,19 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .og-box .list li,.og-box .six li{margin:0 0 6px;max-width:72ch}
 .og-print{margin-top:14px}
 @media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}
+
+/* Set C part 2: the core-line mark, Hereafter's ★ and Tidings' ❦ in Reckoning's programme diamond */
+.q-core{color:var(--red);font-size:.9em;margin-right:6px;line-height:1}
+
+/* Set C part 2: the five lenses sit where Hereafter's do (Meaning and Imagery, Feeling and Writer's aims, Link across the foot), each with its AO tags */
+@media (min-width:760px){.ex-dlg .xp,.xp{grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
+.xp-l .xp-ao{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.xp-l .xp-ao .ao-tag{font-size:.66rem;padding:0 6px;background:transparent}
+.xp-l .xp-h{padding-right:92px}
+.xp[data-lvl="3"] .xp-ao{display:none}
+
+/* Set C part 2: each game says in one line what it trains, as on Tidings */
+.ghub .gstub .gc-e{grid-row:1/span 2;align-self:center}
+.ghub .gstub b{grid-row:1;align-self:end}
+.ghub .gstub .gc-d{grid-column:2;grid-row:2;font-size:.86rem;line-height:1.35;color:var(--muted);margin:1px 0 0;align-self:start}
+.ghub .gstub .chip{grid-row:1/span 2;align-self:center;max-width:12em;overflow:hidden;text-overflow:ellipsis}

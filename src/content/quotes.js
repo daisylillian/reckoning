@@ -269,7 +269,7 @@ f:"Birling feels pride with some insecurity under it, and the tone is falsely ca
 a:"Priestley exposes a man who craves status and hides it badly, and this may encourage us to doubt his judgement on larger matters.",
 l:"His fear that scandal will cost the honour returns when Eric asks, “What does it matter now whether they give you a knighthood or not?” In 1912 honours rewarded wealth and public standing; by 1945 service to others looked more admirable than a title."}},
 
-{id:"q11",text:"unsinkable, absolutely unsinkable",who:"birling",act:1,moment:"Birling on the Titanic, in his after-dinner speech",sd:false,src:"notes",themes:["C","H"],
+{id:"q11",core:true,text:"unsinkable, absolutely unsinkable",who:"birling",act:1,moment:"Birling on the Titanic, in his after-dinner speech",sd:false,src:"notes",themes:["C","H"],
 ex:{
 says:"Birling brags that the great new ship cannot sink, and says it twice to be sure.",
 method:["dramatic-irony","repetition","hyperbole"],
@@ -323,7 +323,7 @@ f:"Birling’s tone is brisk, impatient and dismissive. The audience is position
 a:"Priestley exposes how confidence can shut out warnings, and this may encourage us to see Birling’s later dismissal of the Inspector as part of a habit.",
 l:"Together with “unsinkable, absolutely unsinkable”, it makes him a man who is wrong twice before the doorbell. In 1912 many people did think war unlikely, so the habit is a warning and not only a joke; in 1945 the audience had lived through the second war."}},
 
-{id:"q13",text:"a man has to mind his own business and look after himself and his own",who:"birling",act:1,moment:"Birling’s advice to Gerald and Eric, just before the doorbell",sd:false,src:"notes",themes:["R","C"],
+{id:"q13",core:true,text:"a man has to mind his own business and look after himself and his own",who:"birling",act:1,moment:"Birling’s advice to Gerald and Eric, just before the doorbell",sd:false,src:"notes",themes:["R","C"],
 ex:{
 says:"Birling tells the young men that each man should look after himself and his family, and nobody else.",
 method:["modal-verb","repetition","sound-cue"],
@@ -350,7 +350,7 @@ f:"Birling sounds comfortable, lecturing and sure he is right. The audience is p
 a:"Priestley sets up the creed that the rest of the play will test, and this may encourage us to hear the Inspector’s arrival as an answer in action.",
 l:"The Inspector’s “We are members of one body” replies directly, and the Birlings’ treatment of Eva shows the creed at work. In 1912 self-reliance was a strong business belief; after the Beveridge Report and wartime shared effort, in 1945 it sounded old."}},
 
-{id:"q14",text:"community and all that nonsense",who:"birling",act:1,moment:"Birling mocks the idea that people are connected",sd:false,src:"text",themes:["R","C"],
+{id:"q14",core:true,text:"community and all that nonsense",who:"birling",act:1,moment:"Birling mocks the idea that people are connected",sd:false,src:"text",themes:["R","C"],
 ex:{
 says:"Birling laughs at the idea that people should care about each other as a community.",
 method:["diction","tone","contrast"],
@@ -674,7 +674,7 @@ f:"The tone is calm and cutting, and the audience is positioned to enjoy a first
 a:"Priestley reframes who is greedy, and this may encourage us to see the powerful as takers and the powerless as askers.",
 l:"The contrast returns when Eva asked for a small rise and was dismissed, and again in the Inspector’s final speech about shared responsibility. In 1912 workers had few legal protections and could mostly only ask; by 1945 voters had brought in a Labour government."}},
 
-{id:"q26",text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila protests while Birling defends the sacking",sd:false,src:"notes",themes:["C","W","Y"],
+{id:"q26",core:true,text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila protests while Birling defends the sacking",sd:false,src:"notes",themes:["C","W","Y"],
 ex:{
 says:"Sheila corrects her father: the girls who work for him are human beings, not goods bought cheap.",
 method:["contrast","interruption","punctuation"],
@@ -701,7 +701,7 @@ f:"Sheila speaks with quick, instinctive indignation, and the audience is positi
 a:"Priestley presents the young as able to challenge the language of capitalism, and this may encourage us to see Sheila as the family’s first learner.",
 l:"Her protest is true and incomplete, since she soon admits she had Eva sacked from Milwards, and it anticipates the Inspector’s “millions and millions and millions of Eva Smiths and John Smiths”. In 1912 a young woman rarely contradicted her father on business."}},
 
-{id:"q27",text:"I can’t accept any responsibility.",who:"birling",act:1,moment:"Birling refuses to share responsibility",sd:false,src:"notes",themes:["R","C"],
+{id:"q27",core:true,text:"I can’t accept any responsibility.",who:"birling",act:1,moment:"Birling refuses to share responsibility",sd:false,src:"notes",themes:["R","C"],
 ex:{
 says:"Birling says he cannot take on any blame for what happened to Eva.",
 method:["modal-verb","abstract-noun","declarative"],
@@ -728,7 +728,7 @@ f:"Birling sounds defensive and firm, and the audience is positioned to hear the
 a:"Priestley exposes self-interest disguised as inability, and this may encourage us to ask what Birling is protecting.",
 l:"The Inspector answers with “Public men, Mr Birling, have responsibilities as well as privileges”, and the play ends on “We are responsible for each other.” In 1912 Birling had broken no law, which is why Priestley asks whether legal innocence is moral innocence."}},
 
-{id:"q28",text:"A chain of events.",who:"inspector",act:1,moment:"The Inspector describes how Eva’s story links the family",sd:false,src:"notes",themes:["R"],
+{id:"q28",core:true,text:"A chain of events.",who:"inspector",act:1,moment:"The Inspector describes how Eva’s story links the family",sd:false,src:"notes",themes:["R"],
 ex:{
 says:"The Inspector says each person’s act is a link, and together they led to a death.",
 method:["metaphor","minor-sentence","structure"],
@@ -971,7 +971,7 @@ f:"Sheila is hurt and clear-sighted at once. The audience is positioned to see h
 a:"Priestley presents Sheila as able to read stories critically, and this may encourage us to see how flattering narratives hide power.",
 l:"Her insight leads towards “You and I aren’t the same people who sat down to dinner here.” and the returned ring. In 1912 stories of gallant men and grateful women shaped how such relationships were understood; in 1945 women who had served in the war were less likely to accept the part of the rescued."}},
 
-{id:"q37",text:"You and I aren’t the same people who sat down to dinner here.",who:"sheila",act:2,moment:"Sheila returns the ring",sd:false,src:"notes",themes:["Y","R"],
+{id:"q37",core:true,text:"You and I aren’t the same people who sat down to dinner here.",who:"sheila",act:2,moment:"Sheila returns the ring",sd:false,src:"notes",themes:["Y","R"],
 ex:{
 says:"Sheila tells Gerald that the evening has changed them, so they cannot go back to how things were.",
 method:["pronoun","motif","contrast"],
@@ -1025,7 +1025,7 @@ f:"Sheila’s tone is nervous and perceptive; the audience is positioned alongsi
 a:"Priestley makes Sheila the audience’s guide, and this may encourage us to trust her reading ahead of her parents’.",
 l:"It prepares for the revelations about Gerald and Sybil, and for the later question of what the Inspector really is. In 1945 secrecy and censorship had made the idea of an authority knowing more than he says familiar."}},
 
-{id:"q39",text:"Public men, Mr Birling, have responsibilities as well as privileges.",who:"inspector",act:2,moment:"The Inspector answers Birling’s protest on his wife’s behalf",sd:false,src:"notes",themes:["R","C"],
+{id:"q39",core:true,text:"Public men, Mr Birling, have responsibilities as well as privileges.",who:"inspector",act:2,moment:"The Inspector answers Birling’s protest on his wife’s behalf",sd:false,src:"notes",themes:["R","C"],
 ex:{
 says:"The Inspector tells Birling that powerful people owe duties as well as enjoying benefits.",
 method:["antithesis","address","abstract-noun"],
@@ -1052,7 +1052,7 @@ f:"The tone is controlled and firm, and the audience is positioned to hear a reb
 a:"Priestley rejects status as an excuse and ties it to duty, and this may encourage us to see power as a debt.",
 l:"It answers “I can’t accept any responsibility.” and prepares “We are responsible for each other.” In 1912 a former Lord Mayor expected deference; in 1945, arguments for a fairer society stressed that privilege carries obligation."}},
 
-{id:"q40",text:"Girls of that class –",who:"sybil",act:2,moment:"Sybil dismisses Eva’s appeal to the committee",sd:false,src:"notes",themes:["C","W","H"],
+{id:"q40",core:true,text:"Girls of that class –",who:"sybil",act:2,moment:"Sybil dismisses Eva’s appeal to the committee",sd:false,src:"notes",themes:["C","W","H"],
 ex:{
 says:"Mrs Birling lumps Eva into a social group she does not respect, and cuts her sentence short.",
 method:["stereotype","punctuation","pronoun"],
@@ -1133,7 +1133,7 @@ f:"Sybil sounds composed and above reproach, and the audience is positioned to f
 a:"Priestley sets up a claim of innocence the play will test, and this may encourage us to wait for it to fail.",
 l:"The claim leads straight into “Go and look for the father of the child. It’s his responsibility.”, where her own words trap her. In 1912 a spotless name was a respectable woman’s capital."}},
 
-{id:"q43",text:"Go and look for the father of the child. It’s his responsibility.",who:"sybil",act:2,moment:"Sybil demands the unknown father be found",sd:false,src:"notes",themes:["R","W","H"],
+{id:"q43",core:true,text:"Go and look for the father of the child. It’s his responsibility.",who:"sybil",act:2,moment:"Sybil demands the unknown father be found",sd:false,src:"notes",themes:["R","W","H"],
 ex:{
 says:"Mrs Birling tells the Inspector to hunt down the man who got Eva pregnant, and says the blame is his.",
 method:["imperative","dramatic-irony","structure"],
@@ -1295,7 +1295,7 @@ f:"Eric is furious and the mood is raw; the audience is positioned to agree with
 a:"Priestley completes a pattern by making what Birling wanted most look trivial, and this may encourage us to see status as hollow beside human cost.",
 l:"It answers “Just a knighthood, of course.” from Act 1. In 1945, after a war, titles looked small beside what ordinary people had faced."}},
 
-{id:"q49",text:"the girl’s dead and we all helped to kill her – and that’s what matters",who:"eric",act:3,moment:"Eric to his parents, as they try to move on",sd:false,src:"notes",themes:["R","Y"],
+{id:"q49",core:true,text:"the girl’s dead and we all helped to kill her – and that’s what matters",who:"eric",act:3,moment:"Eric to his parents, as they try to move on",sd:false,src:"notes",themes:["R","Y"],
 ex:{
 says:"Eric says the one fact that counts is that a girl died and every one of them helped cause it.",
 method:["pronoun","punctuation","declarative"],
@@ -1376,7 +1376,7 @@ f:"The tone is stern and final. The audience is positioned inside the circle of 
 a:"Priestley turns a verdict into a duty, and this may encourage us to hear the order as addressed beyond the stage.",
 l:"It sets up the ending’s test of whether anyone remembers, and links to Eric’s “we all helped to kill her”. In 1945 ‘never forget’ carried a heavier moral weight after a war."}},
 
-{id:"q52",text:"millions and millions and millions of Eva Smiths and John Smiths",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["C","R"],
+{id:"q52",core:true,text:"millions and millions and millions of Eva Smiths and John Smiths",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["C","R"],
 ex:{
 says:"There are countless people like Eva, and the Inspector says they all deserve care.",
 method:["repetition","polysyndeton","symbolism"],
@@ -1430,7 +1430,7 @@ f:"The tone is humane and rhythmic, almost a litany, and it positions the audien
 a:"Priestley gives the working poor an inner life, and this may encourage us to treat them as full people. The Inspector is also a character, so the sermon is his tactic as well.",
 l:"It supplies what “cheap labour” and “labour costs” left out, and leads into “We are members of one body”. In 1945 the war had made ordinary lives matter to the nation as never before."}},
 
-{id:"q54",text:"We don’t live alone. We are members of one body. We are responsible for each other.",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["R","C"],
+{id:"q54",core:true,text:"We don’t live alone. We are members of one body. We are responsible for each other.",who:"inspector",act:3,moment:"The Inspector’s closing speech",sd:false,src:"notes",themes:["R","C"],
 ex:{
 says:"The Inspector says people are joined together and each is answerable to the rest.",
 method:["metaphor","pronoun","rhetoric"],
@@ -1457,7 +1457,7 @@ f:"The tone is steady and persuasive, and the repeated “We” pulls the audien
 a:"Priestley states the play’s central argument, and this may encourage us to see Birling’s creed as mistaken as well as unkind.",
 l:"It answers “a man has to mind his own business and look after himself and his own” and gathers up the chain of events. In 1945 the Beveridge Report (1942), wartime shared effort and the Labour victory gave it real political force."}},
 
-{id:"q55",text:"fire and blood and anguish",who:"inspector",act:3,moment:"The Inspector’s warning at the end of his speech",sd:false,src:"notes",themes:["R","Y"],
+{id:"q55",core:true,text:"fire and blood and anguish",who:"inspector",act:3,moment:"The Inspector’s warning at the end of his speech",sd:false,src:"notes",themes:["R","Y"],
 ex:{
 says:"The Inspector warns that if people will not learn to care, they will be taught by war and suffering.",
 method:["polysyndeton","prophecy","tricolon"],
@@ -1538,7 +1538,7 @@ f:"Sheila speaks bluntly and with moral courage, and the audience is positioned 
 a:"Priestley shows the young refusing euphemism, and this may encourage us to hear Sheila taking over the Inspector’s plainness. It is a moral summary, not a legal finding.",
 l:"It echoes “each of you helped to kill her.” and Eric’s “we all helped to kill her”. In 1912 suicide was still a crime in Britain and a source of shame, spoken of in whispers if at all."}},
 
-{id:"q58",text:"the famous younger generation who know it all",who:"birling",act:3,moment:"Birling gloats once the Inspector looks like a fraud",sd:false,src:"text",themes:["Y","C","H"],
+{id:"q58",core:true,text:"the famous younger generation who know it all",who:"birling",act:3,moment:"Birling gloats once the Inspector looks like a fraud",sd:false,src:"text",themes:["Y","C","H"],
 ex:{
 says:"Birling sneers at Sheila and Eric as young people who think they know everything.",
 method:["sarcasm","stereotype","tone"],
@@ -1592,7 +1592,7 @@ f:"Sheila is steady and thoughtful, and the audience is positioned to admire a r
 a:"Priestley shows change as a process, not a performance, and this may encourage us to see her as independent.",
 l:"It echoes “You and I aren’t the same people who sat down to dinner here.” and contrasts with Gerald’s “Everything’s all right now, Sheila.” In 1912 breaking an engagement was a serious social act; by 1945 women who had taken on new roles questioned old expectations."}},
 
-{id:"q60",text:"Everything’s all right now, Sheila.",who:"gerald",act:3,moment:"Gerald offers the ring again after the telephone check",sd:false,src:"notes",themes:["Y","H"],
+{id:"q60",core:true,text:"Everything’s all right now, Sheila.",who:"gerald",act:3,moment:"Gerald offers the ring again after the telephone check",sd:false,src:"notes",themes:["Y","H"],
 ex:{
 says:"Gerald tells Sheila that the danger is over and things can return to normal.",
 method:["declarative","tone","dramatic-irony"],

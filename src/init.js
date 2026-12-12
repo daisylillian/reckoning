@@ -4,8 +4,8 @@ function boot(){
   $("#menu").innerHTML=menuHTML();
   $("#bell").innerHTML=art("bell");
   applySettings();
-  /* the curtain rises once per visit (the look decides what that means; calm motion skips it) */
-  try{if(!sessionStorage.getItem("rk-curtain")){sessionStorage.setItem("rk-curtain","1");R.dataset.curtain="rising";setTimeout(()=>{R.dataset.curtain="up"},S.calm?0:1600)}else R.dataset.curtain="up"}catch(e){R.dataset.curtain="up"}
+  /* the page opens with the curtain already up, as the sister sites open at once (Daisy, 12 Dec 2026: Reckoning seemed slower and faded in); the curtain still rises for Curtain call */
+  R.dataset.curtain="up";
   render(false);
   V.booted=true;
   eggTime();eggPhone();
