@@ -2357,7 +2357,16 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
    space, and the page below clears the bulbs instead of meeting them */
 @media (max-width:640px){
  .yr-orn{display:none}
- :root:has(.yr .yr-b) #main{padding-top:14px}
+ :root:has(.yr .yr-b) #main{padding-top:28px}
+}
+/* on a phone the 24 bulbs sit close, so a steady step in timing reads as a wave running along the string. Scatter
+   the start of each bulb (--j, a shuffled place in the cycle, YR_J in year.js) so a few glow at a time, as on a wide screen. */
+@media (max-width:640px){.yr-b.lit i,.yr-b.lit i::after{animation-delay:calc(var(--j) * -.115s)}}
+/* the end pieces sat over the first and last bulbs on a phone (Daisy, 12 Dec 2026): the string runs between them instead */
+@media (max-width:640px){
+ .yr:has(.yr-b){left:20px;right:10px}
+ .yr .yr-end{left:-17px}
+ .yr .yr-mist{right:-8px}
 }
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
@@ -10215,10 +10224,12 @@ const YR_ART={
 const YR_BAUBLE='<svg viewBox="0 0 16 24"><path d="M8 0V5" stroke="#8a6420" stroke-width="1"/><path d="M5.5 4H10.5V7.5H5.5Z" fill="#b88a2e"/><circle cx="8" cy="15" r="7.5" fill="var(--bb,#c8233a)"/><path d="M1.5 13.5C4 11.5 12 11.5 14.5 13.5" fill="none" stroke="#f7e3a0" stroke-width="1.2" opacity=".9"/><path d="M1.6 17C4 19 12 19 14.4 17" fill="none" stroke="#f7e3a0" stroke-width="1" opacity=".7"/><ellipse cx="5.2" cy="12" rx="1.8" ry="2.6" fill="#fff" opacity=".55"/></svg>';
 const YR_CHAIN='<svg viewBox="0 0 16 48"><ellipse cx="8" cy="6" rx="5.5" ry="5.2" fill="none" stroke="#c8233a" stroke-width="3"/><rect x="6.3" y="9.5" width="3.4" height="11" rx="1.7" fill="#e2b75a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="24" rx="5.5" ry="5.2" fill="none" stroke="#2f6b6a" stroke-width="3"/><rect x="6.3" y="27.5" width="3.4" height="11" rx="1.7" fill="#c8233a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="42" rx="5.5" ry="5.2" fill="none" stroke="#e2b75a" stroke-width="3"/></svg>';
 const YR_MIST='<svg viewBox="0 0 32 30"><path d="M16 0V9" stroke="var(--string)" stroke-width="1.2"/><path class="yr-leaf" d="M16 9C11 9 5 12 3 18C8 18 13 15 16 9ZM16 9C21 9 27 12 29 18C24 18 19 15 16 9ZM16 9C14 14 13 20 15 27C18 21 18 14 16 9Z"/><circle class="yr-berry" cx="13" cy="12" r="2.2"/><circle class="yr-berry" cx="19" cy="12" r="2.2"/><circle class="yr-berry" cx="16" cy="14.5" r="2.2"/></svg>';
+/* each bulb's place in the twinkle: scattered so neighbours never glow in step */
+const YR_J=[3,19,7,17,11,20,9,2,21,14,1,12,6,16,10,5,23,15,4,22,13,0,8,18];
 function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();const T=yrToday();document.documentElement.classList.toggle("yr-xmas",!!T&&["advent","christmas","hogmanay","newyear"].includes(T.k));if(!T)return;const host=$("#mast");if(!host)return;let h="";
  if(T.k==="advent"||T.k==="christmas"||T.k==="newyear"){const lit=T.k==="advent"?T.door:24;let w="M0 3";for(let i=0;i<24;i++)w+="Q"+(i*100+50)+" 22 "+(i*100+100)+" 3";
   h='<svg class="yr-wire" viewBox="0 0 2400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="'+w+'" vector-effect="non-scaling-stroke"/></svg>';
-  for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i,cls="yr-b"+(i<=lit?" lit":"");
+  for(let i=1;i<=24;i++){const x=(7+(i-.5)*(86/24)).toFixed(2),st='left:'+x+'%;--i:'+i+';--j:'+YR_J[i-1],cls="yr-b"+(i<=lit?" lit":"");
    h+=(T.k==="advent"&&i===lit)?'<button type="button" class="'+cls+' today" data-act="yrDoor" data-n="'+i+'" style="'+st+'" aria-label="A light for '+i+' December. Open today’s door"><i></i></button>':'<span class="'+cls+'" style="'+st+'" aria-hidden="true"><i></i></span>'}
   /* an Edwardian parlour: paper chains looped from the rail, gilt baubles between */
   for(const k of [3,6,9,12,15,18,21]){h+='<span class="yr-orn'+(k%6?' yr-chain':'')+'" style="left:'+(7+k*(86/24)).toFixed(2)+'%" aria-hidden="true">'+(k%6?YR_CHAIN:YR_BAUBLE.replace("var(--bb,#c8233a)",k===12?"#d9a43a":"#c8233a"))+'</span>'}
