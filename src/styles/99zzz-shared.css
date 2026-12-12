@@ -145,3 +145,21 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
  .cx-mode{margin-left:0}
  .cx-tabs{grid-template-columns:repeat(3,1fr)}.cx-tab{padding:8px 8px;font-size:.95rem;line-height:1.15}.cx-tab small{font-size:.58rem;letter-spacing:.06em}
 }
+
+/* ---------- the organiser on screen, as Hereafter's (12 Dec 2026): big question, Revise it strip, numbered folds; the A4 sheets print ---------- */
+@media screen{.org-print{display:none!important}}
+.og-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.og-bq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0 16px;margin:4px 0 18px}
+.og-q{margin:0;max-width:30ch;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;color:var(--ink)}
+.og-rev{border:1px solid var(--ink);background:var(--card);padding:14px 16px 16px;margin:0 0 18px}
+.og-rev-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.og-rev-top .og-lab{margin:0}
+.og-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.og-tile{display:block;text-align:left;padding:10px 12px;min-height:64px;background:color-mix(in oklab,var(--ink),transparent 95%);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer;color:var(--ink)}
+.og-tile b{display:block;font-family:var(--f-head);font-weight:400;font-size:1.12rem}
+.og-tile small{display:block;margin-top:2px;font-size:.84rem;color:var(--muted)}
+.og-tile:hover{border-color:var(--ink);background:color-mix(in oklab,var(--ink),transparent 90%)}
+.og-box .list,.og-box .six{margin:0}
+.og-box .list li,.og-box .six li{margin:0 0 6px;max-width:72ch}
+.og-print{margin-top:14px}
+@media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}

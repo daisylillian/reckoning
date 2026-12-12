@@ -2941,6 +2941,24 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
  .cx-tabs{grid-template-columns:repeat(3,1fr)}.cx-tab{padding:8px 8px;font-size:.95rem;line-height:1.15}.cx-tab small{font-size:.58rem;letter-spacing:.06em}
 }
 
+/* ---------- the organiser on screen, as Hereafter's (12 Dec 2026): big question, Revise it strip, numbered folds; the A4 sheets print ---------- */
+@media screen{.org-print{display:none!important}}
+.og-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.og-bq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0 16px;margin:4px 0 18px}
+.og-q{margin:0;max-width:30ch;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;color:var(--ink)}
+.og-rev{border:1px solid var(--ink);background:var(--card);padding:14px 16px 16px;margin:0 0 18px}
+.og-rev-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.og-rev-top .og-lab{margin:0}
+.og-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.og-tile{display:block;text-align:left;padding:10px 12px;min-height:64px;background:color-mix(in oklab,var(--ink),transparent 95%);border:1px solid var(--rule-2);border-radius:2px;cursor:pointer;color:var(--ink)}
+.og-tile b{display:block;font-family:var(--f-head);font-weight:400;font-size:1.12rem}
+.og-tile small{display:block;margin-top:2px;font-size:.84rem;color:var(--muted)}
+.og-tile:hover{border-color:var(--ink);background:color-mix(in oklab,var(--ink),transparent 90%)}
+.og-box .list,.og-box .six{margin:0}
+.og-box .list li,.og-box .six li{margin:0 0 6px;max-width:72ch}
+.og-print{margin-top:14px}
+@media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -7976,6 +7994,8 @@ plans:[
 "Look at your three favourite lines and name the word you would zoom in on.",
 "In the exam: choose the question by your argument, not by one remembered quotation."]}
 ],
+/* the big question the organiser opens on (12 Dec 2026) */
+bigQ:"Will the Birlings learn that “We are members of one body”, or go back to minding “his own business”?",
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
@@ -10605,11 +10625,21 @@ function organiserText(){
   L.push("","The exam");arr(EXM.aos).forEach(a=>L.push("- "+a.ao+" ("+a.marks+"): "+a.means));
   return L.join("\n").replace(/[«»]/g,"")}
 const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["organiser.hunt","Word hunt"]];
+/* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
+   it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
+const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
-  return `${head("Revise from one page","Knowledge organiser","Two A4 pages: the play, the people, the ideas, five lines, the context and the exam. Print it, cover the answers, or copy it as text.")}
-  <div class="row no-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}" title="Cover the answers so you can test yourself, and print it as a cloze sheet">Cover the answers</button></div>
-  <div class="org" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
+  const bq=SOONC&&SOONC.bigQ;
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
+  ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
+  <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>
+   <div class="og-tiles">${orgTile("organiser.cards","","Flashcards","Say it, turn it, sort it")}${orgTile("organiser.hunt","","Word hunt","The word a line turns on")}${orgTile("games","","Games","Review today, who said it")}${orgTile("soon","","Test soon","Ten minutes to the night before")}</div></section>
+  <div class="og-secs">${spoilGate(secs,"This organiser tells the whole story. Open it when you have read the play.")}</div>
+  <div class="row no-print og-print"><button type="button" class="btn pri" data-act="printPage" data-what="organiser">Print the organiser</button><button type="button" class="btn" data-act="orgCopy">Copy as text</button></div>
+  <div class="org org-print" data-print="organiser">${spoilGate(organiserSheets(),"This organiser tells the whole story. Open it when you have read the play.")}</div>`};
 ACT.orgCover=()=>{V.orgCover=!V.orgCover;rerender()};
 ACT.orgCopy=()=>copyText(organiserText());
 
