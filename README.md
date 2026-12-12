@@ -49,3 +49,4 @@ npm run check          # build, then views, journeys and saved work
 | 29 | 12 Dec 2026 | 1797108950-709a | Context cards laid out like Hereafter's, with their Did you know facts; the page shows at once (no arrival curtain or slow colour fade; the bell still fades); the advent lights fit on phones. |
 | 30 | 12 Dec 2026 | 1797109894-8be5 | Set C part 2: ◆ core lines and a Core lines only filter; Look closer lenses placed as on Hereafter with AO tags and the same help levels; each game says what it trains. |
 | 31 | 12 Dec 2026 | 1797110669-7458 | Set D: We have read up to on Classroom, so boards never use a line from beyond the act reached. |
+| 32 | 12 Dec 2026 | 1797111716-7ae7 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. |
