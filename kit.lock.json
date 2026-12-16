@@ -1,10 +1,10 @@
 {
   "kit": "daisylillian/revision-kit",
-  "version": "1.0.0",
-  "commit": "2f69464",
+  "version": "1.0.1",
+  "commit": "e6307c7",
   "files": {
     ".gitattributes": "4318b688909108b0",
-    ".github/actions/setup-playwright/action.yml": "5bfb954a7a8b98e3",
+    ".github/actions/setup-playwright/action.yml": "ab8554ccb0bc1999",
     ".github/workflows/check.yml": "7d57896703d27121",
     "tools/build.mjs": "1ba7c33128242288",
     "tools/from-artifact.py": "af057f341a720ec5",
