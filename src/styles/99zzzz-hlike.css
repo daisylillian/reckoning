@@ -102,7 +102,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .tl-mo .qcards,.tl-mo .qgrid{margin-top:4px}
 @media (max-width:900px){.tl-mo{grid-template-columns:1fr}.tl-side{border-left:0;padding-left:0;border-top:1px solid var(--rule-2);padding-top:12px;margin-top:16px}}
 @media (max-width:760px){
- .tl-line{gap:8px}.tl-d{min-width:0;padding:4px 0}.tl-d span{display:none}.tl-gh{font-size:.6rem}.tl-gh .tl-r{display:block;margin:0}
+ .tl-line{gap:8px}.tl-dots{padding-top:5px}.tl-d{min-width:0;flex:1 1 0;padding:11px 0}.tl-d span{display:none}.tl-gh{font-size:.6rem}.tl-gh .tl-r{display:block;margin:0}
  .tl-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);overflow-x:auto;scroll-snap-type:x mandatory}
  .tl-card{scroll-snap-align:start}
  .tl-mo{padding:18px 16px 14px;box-shadow:none}

@@ -77,29 +77,37 @@ ACT.lotWho=b=>{const id=b.dataset.q,q=QUOTE(id);if(!q)return;const ok=b.dataset.
 /* ---------- How to use ----------
    HELP[] {id, title, body[]}: each is a heading that opens. ABOUT {title, body[]} closes the page. */
 const KEYS_HELP=[{id:"keys",g:"Shortcuts",title:"Shortcuts",body:["/ opens Search, and Enter in Search opens the first result.","? opens this page.","Escape closes Look closer, Search and Settings.","In Look closer, the left and right arrow keys move to the previous or next quotation.","[ and ] go to the previous or next page in the same part of the site.","Hold Alt and press H for the title page, S for Step by step, G for Games, W for Write, Q for Quotations, P for the play, T for Trace, R for Review today, O for the Organiser and B for My notebook. Alt and C turns Recall on or off, and Alt and M opens the Menu."]}];
-const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);return `<details class="hp" id="hp-${esc(x.id||i)}"${i<2?" open":""}><summary>${esc(title)}</summary>${arr(x.body).map(t=>para(t)).join("")||loose(x)}</details>`};
+/* Each item reads as one numbered line, as in Hereafter's guide: its title in bold, then its text. go opens a page ("@settings" opens Settings). */
+const helpEnd=t=>/[.?!:]$/.test(t)?t:t+".";
+const helpHTML=(x,i)=>{const title=pick(x,"title","h","name")||"Help "+(i+1);const b=arr(x.body);
+  const go=x.go?(x.go==="@settings"?` <button type="button" class="hp-go" data-act="helpSettings">Open</button>`:` <button type="button" class="hp-go" data-go="${esc(x.go)}">Open</button>`):"";
+  return `<li id="hp-${esc(x.id||i)}"><p><b>${esc(helpEnd(title))}</b> ${b.length?rich(b[0]):""}${b.length<2?go:""}</p>${b.slice(1).map((t,k)=>`<p>${rich(t)}${k===b.length-2?go:""}</p>`).join("")}${b.length?"":loose(x)}</li>`};
 /* How to use opens over the page you are on (as Hereafter's does): from the bar, the Menu, Search or the ? key; old #help links open it too.
-   Items with the same g sit under one heading, in the order they first appear; items without one go under "More". */
-const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});return out};
+   Items with the same g fold under one heading with a count, in Hereafter's order; any other group follows in the order it first appears. */
+const HELP_ORDER=["Start here","Quotations","The play and its people","The novella and its people","Revision and the exam","Teaching with it","Finding your way, and comfort","Shortcuts"];
+const helpGroups=all=>{const out=[];all.forEach(x=>{const g=x.g||"More";let e=out.find(o=>o[0]===g);if(!e)out.push(e=[g,[]]);e[1].push(x)});
+  const at=g=>{const k=HELP_ORDER.indexOf(g);return k<0?HELP_ORDER.length:k};return out.map((e,i)=>[e,i]).sort((x,y)=>at(x[0][0])-at(y[0][0])||x[1]-y[1]).map(x=>x[0])};
 const helpBody=()=>{
   const list=Array.isArray(HLP)?HLP:HLP?[HLP]:[];
   const all=list.concat(KEYS_HELP);let n=0;
-  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
-  <p class="lede">Three things to start with. Everything else is below: tap a heading to open it, or filter the list.</p>
+  return `<div class="dlg-top"><div><p class="mono">A short guide</p><h2 class="h2s" id="hp-title">How to use</h2><p class="note">Three things to do first, then everything else, folded away. Tap a heading to open it.</p></div><button type="button" class="x" data-act="closeHelp">Close</button></div>
   ${helpStart()}
-  <p class="row"><label class="sr" for="hp-q">Filter help</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Filter, for example Recall"></p>
-  <div id="hp-list">${helpGroups(all).map(([g,xs])=>`<section class="hp-grp">${xs.length===1&&xs[0].title===g?"":`<h3 class="hp-gh">${esc(g)}</h3>`}${xs.map(x=>helpHTML(x,n++)).join("")}</section>`).join("")||empty("Help is not written yet")}</div>
+  <p class="hp-search"><label class="sr" for="hp-q">Find a feature</label><input class="inp" id="hp-q" type="search" data-in="hpFilter" placeholder="Find a feature, for example Recall, overlay, timer" autocomplete="off"></p><p class="note hp-none" hidden>Nothing matches. Try a shorter word.</p>
+  <div id="hp-list">${helpGroups(all).map(([g,xs],gi)=>{const one=xs.length===1&&xs[0].title===g;
+    return `<details class="hp-g"${gi===0?" open":""}><summary><span class="hp-gn">${esc(g)}</span>${one?"":` <span class="hp-c">${xs.length}</span>`}</summary>${one?`<div class="hp-one">${arr(xs[0].body).map(t=>para(t)).join("")}</div>`:`<ol class="hp-items">${xs.map(x=>helpHTML(x,n++)).join("")}</ol>`}</details>`}).join("")||empty("Help is not written yet")}</div>
   ${ABT&&(ABT.title||arr(ABT.body).length)?`<section class="panel flat about"><h3 class="ph3">${esc(ABT.title||"About")}</h3>${arr(ABT.body).map(t=>para(t)).join("")}</section>`:""}`};
 function openHelp(){const d=$("#hdlg");if(!d||d.open)return;d.innerHTML=helpBody();try{d.showModal()}catch(e){d.setAttribute("open","")}}
 ACT.closeHelp=()=>{const d=$("#hdlg");if(d&&d.open)d.close()};
 ACT.helpSettings=b=>{ACT.closeHelp();ACT.toggleDisp(b)};
-/* the three first moves, numbered, as Hereafter's How to use opens */
 const helpStart=()=>`<ol class="hp-start">${[
   ["Choose your year and how much to show.","Year 10 or 11, then <i>Must know</i>, <i>+ Useful</i> or <i>+ Stretch</i>, in the bar at the top (on a phone, your year is in <i>Settings</i>). <i>Must know</i> is the core; the others add more.",""],
   ["Pick a way in.","Each line of the programme on the title page opens one part of the guide. The tabs along the top (on a phone, <i>Menu</i>) do the same.",`<button type="button" class="btn sm" data-go="home">Title page</button>`],
-  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, a reading ruler and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
+  ["Make it comfortable.","<i>Settings</i> has quick set-ups, text size, a colour overlay, spacing, high contrast and calmer motion.",`<button type="button" class="btn sm" data-act="helpSettings">Open Settings</button>`]
  ].map(([h,t,b],i)=>`<li><span class="hp-n" aria-hidden="true">${i+1}</span><b>${h}</b><span>${t}</span>${b}</li>`).join("")}</ol>`;
-IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();$$("#hp-list details").forEach(d=>{const on=!q||d.textContent.toLowerCase().includes(q);d.hidden=!on;if(q&&on)d.open=true});
-  $$("#hp-list .hp-grp").forEach(s=>{s.hidden=!s.querySelector("details:not([hidden])")})};
+IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
+  $$("#hp-list .hp-g").forEach((d,i)=>{const gm=!!q&&d.querySelector("summary").textContent.toLowerCase().includes(q);let n=0;
+    $$(".hp-items > li, .hp-one",d).forEach(li=>{const m=!q||gm||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m)n++});
+    d.hidden=!n;d.open=q?n>0:i===0;if(n)any=true});
+  const no=$("#hdlg .hp-none");if(no)no.hidden=any};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};

@@ -14,6 +14,10 @@ runs:
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ steps.pw.outputs.v }}
+    # The runner image lists Microsoft's apt repository, which nothing here needs; when it refuses
+    # (403, "no longer signed", 16 Dec 2026) apt-get update fails and so does install-deps. Drop it first.
+    - run: sudo find /etc/apt/sources.list.d -maxdepth 1 -name 'microsoft-prod*' -delete
+      shell: bash
     - if: steps.cache.outputs.cache-hit != 'true'
       run: npx playwright install --with-deps chromium
       shell: bash

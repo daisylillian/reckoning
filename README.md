@@ -52,3 +52,4 @@ npm run check          # build, then views, journeys and saved work
 | 32 | 12 Dec 2026 | 1797111716-7ae7 | Advent lights on phones: a few glow at a time (no wave), and the end pieces and the page no longer overlap the bulbs. |
 | 33 | 12 Dec 2026 | 1797118872-299a | Pages more like Hereafter: Timeline of moments, numbered folding sections, person pages open with what Priestley uses them for, People map ties. |
 | 34 | 12 Dec 2026 | 1797119135-525f | Chain of events: a plain ruled case board beside a numbered list, like the Timeline (no cork, tilted cards or coloured stripes). |
+| 35 | 16 Dec 2026 | 1797423308-25d7 | How to use laid out like Hereafter's (three first steps in a row, Find a feature, folding groups with numbered lines) with new entries for Step by step, Search, Your trail, Settings and teaching; bigger tap areas on phones for the Timeline dots and today's advent light. |

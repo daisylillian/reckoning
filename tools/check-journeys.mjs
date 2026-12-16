@@ -384,9 +384,10 @@ const JOURNEYS = {
     await page.locator('#main .soon-ck input').first().check(); await page.waitForTimeout(450);
     ok(/"ck"/.test(await store(page, "rk-u-notes") || ""), "a checklist tick is saved under rk-u-notes");
     await goto(page, "help"); ok(await page.evaluate(() => document.querySelector("#hdlg").open && location.hash === "#soon"), "an old #help link opens How to use over the same page");
-    ok(await count("#hp-list details.hp") >= C.HELP.length, "How to use opens a heading for each help item");
+    ok(await count("#hp-list .hp-items > li") >= C.HELP.length, "How to use lists a numbered line for each help item");
+    ok(await count("#hp-list details.hp-g") >= 3 && await count("#hp-list details.hp-g[open]") === 1, "the groups fold, with only the first open");
     ok((await page.textContent("#hdlg")).includes(C.ABOUT.title), "the About text closes the guide");
-    await page.fill("#hp-q", "Recall"); ok(await page.$$eval("#hp-list .hp-grp", s => s.some(x => x.hidden) && s.some(x => !x.hidden)), "filtering hides the groups with nothing left");
+    await page.fill("#hp-q", "Recall"); ok(await page.$$eval("#hp-list .hp-g", s => s.some(x => x.hidden) && s.some(x => !x.hidden && x.open)), "filtering hides the groups with nothing left and opens the rest");
     await page.click('#hdlg [data-act="closeHelp"]'); ok(!(await page.evaluate(() => document.querySelector("#hdlg").open)), "Close shuts the guide");
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press("?"); ok(await page.evaluate(() => document.querySelector("#hdlg").open && location.hash === "#soon"), "? opens it over the page too");
