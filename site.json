@@ -7,5 +7,17 @@
   "prefix": "rk",
   "live": "https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN",
   "test": "https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1",
-  "source": "the QUOTES bank (src/content/quotes.js)"
+  "source": "the QUOTES bank (src/content/quotes.js)",
+  "a11y": {
+    "small": [
+      {
+        "sel": ".tl-d",
+        "why": "the Timeline dots: one per moment across the whole play, so they share the phone width; every moment is also a numbered section below"
+      },
+      {
+        "sel": ".th-node",
+        "why": "the bead thread: one bead per quotation across the whole play; every line is also in Quotes"
+      }
+    ]
+  }
 }
