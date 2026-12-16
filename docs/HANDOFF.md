@@ -257,3 +257,6 @@ Classroom: We have read up to (`V.clsUp`, `upOk`): boards never use a line from 
 - Long pages fold into numbered sections (`src/features/fold.js`): number, title, a one-line note from `PANEL_NOTES` (`src/content/sections.js`, keyed `view.panelId`), Open/Close label. The old "On this page" list is a Sections bar.
 - Person pages open with a dossier (`dossierHTML` in `06-people-ideas.js`): what the writer uses them for, two readings, their path per act.
 - Styles for all of this: the last style file (`*-hlike.css`).
+
+## How to use like Hereafter's (16 Dec 2026)
+How to use is laid out as Hereafter's and Commonplace's: three first steps in one row, a Find a feature box, then folding groups (`details.hp-g`, first open, with a count) holding numbered lines (`.hp-items > li`, title in bold, then the text). Groups follow `HELP_ORDER` in `views/11-home-help.js`; a help item may carry `go` (a route, or `@settings`), drawn as a small Open button. New items: Go step by step, Find anything, Retrace your steps, Make it comfortable, and a Teaching with it group (Classroom, Present, Teacher notes). On phones the Timeline moment dots and today's advent light have taller tap areas.

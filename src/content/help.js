@@ -2,6 +2,12 @@ const HELP=[
 {id:"what",g:"Start here",title:"What this guide is",body:[
 "A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around what the marks are given for: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
 "Nothing here replaces your copy of the play. Use the guide to decide what to look at, then look at it in your edition."]},
+{id:"steps",g:"Start here",title:"Go step by step",go:"steps",body:[
+"A calmer route through the play for grades 4 and 5: five short steps from the story to a paragraph, in plain English, with sentence starters, Hear it and three ticks to keep each step. The stairs button in the bar opens it; press it again to return to the full guide."]},
+{id:"search",g:"Start here",title:"Find anything",body:[
+"Search (or the / key) finds any quotation, person, term or page in this guide. Press Enter to open the top result."]},
+{id:"trail",g:"Start here",title:"Retrace your steps",body:[
+"The row at the top of each page, Your trail, lists the pages you have just opened. Tap one to go back to the same place on that page. It lasts until you close the tab."]},
 {id:"closer",g:"Quotations",title:"Look closer",body:[
 "Tap the lens beside a quotation to explode it. You will see what it says in plain English, the method Priestley uses, how it works, the context behind it, what it helps prove, how it links to other lines, and a sentence you can adapt for your own writing.",
 "At the bottom is the Stretch layer: two rival readings (always labelled as readings), a word to zoom in on, and a question to argue about. Start with the quick notes and add the Stretch layer when you want more."]},
@@ -43,7 +49,15 @@ const HELP=[
 "Write has a thesis builder, a paragraph plan, worked examples on a real past question (the example fades as you get the hang of it), an upgrade tool, a checker and a timed practice. Step by step is a calmer route in short pieces: the play, the people, the ideas, the quotations, then one paragraph. The models show the same question answered at four levels, with notes on what would lift each one.",
 "The models are teaching illustrations, not AQA-marked scripts. Use them to see what changes between levels, then write your own."]},
 {id:"care",g:"Start here",title:"A note on the play’s subject",body:[
-"The play deals with a death by suicide, with a pregnant woman refused help and with coercion. You do not have to write about it in more detail than the question needs. If anything in the play or the guide weighs on you, speak to a teacher or someone you trust."]}
+"The play deals with a death by suicide, with a pregnant woman refused help and with coercion. You do not have to write about it in more detail than the question needs. If anything in the play or the guide weighs on you, speak to a teacher or someone you trust."]},
+{id:"settings",g:"Finding your way, and comfort",title:"Make it comfortable",go:"@settings",body:[
+"Settings holds quick set-ups, Who’s reading, Recall and the display choices: text size, line and letter spacing, a colour overlay and its strength, Lighting, High contrast, Bigger buttons, Clear reading (a plainer font), a reading ruler and Calmer motion. Your choices are remembered on this device."]},
+{id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
+"Classroom puts one board on the screen at a time, sized for the back row. Board mode hides everything else; Full screen, Copy text and Print sit beside it."]},
+{id:"present",g:"Teaching with it",title:"Present",body:[
+"Present, in the bar on a computer and in Settings on a phone, makes the text larger for a board."]},
+{id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
+"Step by step has a Teachers switch: a short note for each step, then practical moves for lessons."]}
 ];
 
 const ABOUT={

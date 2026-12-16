@@ -65,7 +65,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .byact.by3 dt{margin:0 0 4px}
 
 /* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
-.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
  border:1px solid color-mix(in oklab,var(--ink),transparent 72%);;border-radius:2px}
 .hp-start li>:not(.hp-n){grid-column:2}

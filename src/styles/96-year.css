@@ -81,3 +81,6 @@
  .yr .yr-end{left:-17px}
  .yr .yr-mist{right:-8px}
 }
+/* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
+.yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
+.yr-b.today::after{left:5px}
