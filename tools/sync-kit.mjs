@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LOCK = join(ROOT, "kit.lock.json");
-const SCRIPTS = { "sync-kit": "node tools/sync-kit.mjs", "kit-check": "node tools/sync-kit.mjs --check" };
+const SCRIPTS = { "sync-kit": "node tools/sync-kit.mjs", "kit-check": "node tools/sync-kit.mjs --check", "check:a11y": "node tools/build.mjs && node tools/check-a11y.mjs" };
 const hash = buf => createHash("sha256").update(buf).digest("hex").slice(0, 16);
 const read = p => { try { return readFileSync(p); } catch { return null; } };
 const args = process.argv.slice(2);

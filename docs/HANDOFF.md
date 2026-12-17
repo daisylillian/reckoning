@@ -260,3 +260,6 @@ Classroom: We have read up to (`V.clsUp`, `upOk`): boards never use a line from 
 
 ## How to use like Hereafter's (16 Dec 2026)
 How to use is laid out as Hereafter's and Commonplace's: three first steps in one row, a Find a feature box, then folding groups (`details.hp-g`, first open, with a count) holding numbered lines (`.hp-items > li`, title in bold, then the text). Groups follow `HELP_ORDER` in `views/11-home-help.js`; a help item may carry `go` (a route, or `@settings`), drawn as a small Open button. New items: Go step by step, Find anything, Retrace your steps, Make it comfortable, and a Teaching with it group (Classroom, Present, Teacher notes). On phones the Timeline moment dots and today's advent light have taller tap areas.
+
+## Phone and motion check (16 Dec 2026)
+- `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.

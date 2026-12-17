@@ -1,14 +1,15 @@
 {
   "kit": "daisylillian/revision-kit",
-  "version": "1.0.1",
-  "commit": "e6307c7",
+  "version": "1.1.0",
+  "commit": "b0d178d",
   "files": {
     ".gitattributes": "4318b688909108b0",
     ".github/actions/setup-playwright/action.yml": "ab8554ccb0bc1999",
-    ".github/workflows/check.yml": "7d57896703d27121",
+    ".github/workflows/check.yml": "a6c438e815d68bd4",
     "tools/build.mjs": "1ba7c33128242288",
+    "tools/check-a11y.mjs": "58edc9b3dd1b8481",
     "tools/from-artifact.py": "af057f341a720ec5",
     "tools/live-check.mjs": "d0190159b8f68002",
-    "tools/sync-kit.mjs": "16d92dda3b132e84"
+    "tools/sync-kit.mjs": "6cfcfaeb5c5dad26"
   }
 }
