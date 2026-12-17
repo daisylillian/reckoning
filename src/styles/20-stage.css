@@ -59,7 +59,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .crest:active{filter:drop-shadow(0 0 8px rgba(142,108,196,.8));transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 28}
 .brand small{display:block;color:var(--band-muted);font-family:var(--f-poster);font-style:italic;font-size:.88rem;margin-top:4px;letter-spacing:.01em}
 /* the bell push: brass, worn bright where thumbs go */
 .bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);

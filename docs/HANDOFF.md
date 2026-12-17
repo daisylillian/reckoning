@@ -263,3 +263,8 @@ How to use is laid out as Hereafter's and Commonplace's: three first steps in on
 
 ## Phone and motion check (16 Dec 2026)
 - `tools/check-a11y.mjs` (kit 1.1.0, `npm run check:a11y`, its own CI job) walks the page at 390px from the title page, opens every fold, and fails on a control with no name, a control under 24 × 24px that is not inline in text, a console error, or anything still animating with reduced motion on. Deliberate exceptions live in `site.json` `a11y.small`, each with its reason.
+
+## Visual polish pass (17 Dec 2026)
+- `--gutter` is `clamp(16px,3vw,38px)` (was 16px), so the masthead, toolbar, trail and page sit 38px in on a laptop, as on Hereafter and Commonplace; phones keep 16px.
+- Bodoni Moda headings use a lower optical size so hairlines (the 4 in 1945, the e in the wordmark) stay visible: `h1–h4` and `.h2` at `"opsz" 16`, the wordmark at 28. `.home-title` keeps 36.
+- Dark and black-out themes: the title page's main button (`.bk-btn.pri`) is deep red (#a8262e) behind cream type, as Tidings does; the coral was 2.6:1.

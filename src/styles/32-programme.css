@@ -113,6 +113,9 @@ button.ribbon:hover{height:104px}
 .bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%);transform:translateY(-1px)}
 .bk-btn.pri{background:var(--red);border-color:var(--red);color:#fff8ec}.bk-btn.pri span{color:inherit;opacity:.88}
 .bk-btn.pri:hover{background:color-mix(in oklab,var(--red),#000 10%)}
+/* dark rooms: the bright coral is too pale behind cream type, so the main button takes a deep red, as on the other sites */
+:root:is([data-theme="dark"],[data-theme="black"]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
 .bk-card .seg{margin:0 auto 6px}
 .bk-prog{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);margin:10px 0 12px;padding-top:10px;border-top:1px dotted var(--rule-2)}
