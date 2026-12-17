@@ -210,7 +210,7 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --f-body:"Literata",Georgia,"Times New Roman",serif;
  --f-type:"Jost","Futura","Century Gothic",system-ui,sans-serif;
  --f-hand:"Bodoni Moda","Bodoni 72",Georgia,serif;
- --gutter:16px;--stage-h:88px;--u:calc(var(--stage-h) / 170);
+ --gutter:clamp(16px,3vw,38px);--stage-h:88px;--u:calc(var(--stage-h) / 170);
  --paper:color-mix(in oklab,var(--paper-0),var(--cold) var(--chill));
  --card:color-mix(in oklab,var(--card-0),var(--cold) calc(var(--chill) * .6));
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .18 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -331,7 +331,7 @@ html[data-fade]{transition:--paper-0 .5s ease,--card-0 .5s ease,--ink .5s ease,-
 /* BASE: type, buttons, forms, focus */
 html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--paper)}
 body{margin:0;background:var(--paper) var(--grain);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.62;overflow-wrap:break-word;overflow-x:clip;transition:background-color 1.4s ease,color .4s;font-optical-sizing:auto}
-h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em;font-variation-settings:"opsz" 16}
 p{margin:0 0 .8em}ul,ol{padding-left:1.3em;margin:0 0 .8em}
 a{color:var(--port)}
 b,strong{font-weight:650}
@@ -428,7 +428,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .crest:active{filter:drop-shadow(0 0 8px rgba(142,108,196,.8));transform:scale(1.06) rotate(-4deg)}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+.brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 28}
 .brand small{display:block;color:var(--band-muted);font-family:var(--f-poster);font-style:italic;font-size:.88rem;margin-top:4px;letter-spacing:.01em}
 /* the bell push: brass, worn bright where thumbs go */
 .bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);
@@ -560,7 +560,7 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .kick{font-family:var(--f-poster);font-style:italic;color:var(--red);margin:0 0 4px;font-size:1.05rem}
 .h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;letter-spacing:.003em;color:var(--ink);text-wrap:balance}
 .head .h2::first-letter{color:var(--red)}
-.h2{font-variation-settings:"opsz" 36;letter-spacing:-.012em}
+.h2{font-variation-settings:"opsz" 16;letter-spacing:-.012em}
 .head .h2::after{content:"";display:block;width:64px;height:7px;margin-top:14px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
 :root:is([data-theme="hard"],[data-theme="light"]) .head .h2::after{width:72px;height:6px;background:var(--red);-webkit-mask:none;mask:none}
 .h2s{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.45rem;line-height:1.1;margin:0}
@@ -816,6 +816,9 @@ button.ribbon:hover{height:104px}
 .bk-btn:hover{background:color-mix(in oklab,var(--card),var(--hl) 70%);transform:translateY(-1px)}
 .bk-btn.pri{background:var(--red);border-color:var(--red);color:#fff8ec}.bk-btn.pri span{color:inherit;opacity:.88}
 .bk-btn.pri:hover{background:color-mix(in oklab,var(--red),#000 10%)}
+/* dark rooms: the bright coral is too pale behind cream type, so the main button takes a deep red, as on the other sites */
+:root:is([data-theme="dark"],[data-theme="black"]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
 .bk-card .seg{margin:0 auto 6px}
 .bk-prog{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);margin:10px 0 12px;padding-top:10px;border-top:1px dotted var(--rule-2)}
