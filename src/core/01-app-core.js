@@ -277,7 +277,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();ACT.openSearch()}
-  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act],[role="link"][data-go]')){e.preventDefault();e.target.click()}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-act],[role="link"][data-go]')&&e.target.click){e.preventDefault();e.target.click()}
   if(e.key==="Escape"&&V.disp){V.disp=false;drawTools();const sb=$("#t-settings");if(sb)sb.focus()}
   if(e.key==="Escape"){const m=$("#menu"),inside=m&&!m.hidden&&m.contains(document.activeElement);closeMenu();if(inside)$("#menu-btn").focus()}
 });

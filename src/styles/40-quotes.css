@@ -27,8 +27,8 @@
 .btn.lens .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .btn.keep[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
 .iq{background:none;border:0;border-bottom:1.5px dotted var(--gilt);padding:0;font:inherit;color:inherit;cursor:default}
-button.iq{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
-button.iq:hover{background:var(--hl);border-bottom-style:solid}
+.iq[role="button"]{cursor:pointer;color:var(--port);font-style:italic;border-radius:2px}
+.iq[role="button"]:hover{background:var(--hl);border-bottom-style:solid}
 .qchip{background:var(--card);border:1px solid var(--rule-2);border-radius:var(--round);padding:3px 11px;font-size:.92rem;text-align:left;min-height:34px}
 .th{border-color:currentColor;background:var(--card)}.th-R{color:var(--th-R)}.th-C{color:var(--th-C)}.th-W{color:var(--th-W)}.th-Y{color:var(--th-Y)}.th-H{color:var(--th-H)}
 /* idea tags are plain labels, as on the other sites: one ink, a hairline, no colour per idea (6 Dec 2026). The idea cards and pages keep their colours. */
@@ -82,7 +82,7 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .ex-stretch .xb-rv>div:first-child{transform:rotate(calc(var(--tilt) * -.6deg))}.ex-stretch .xb-rv>div:last-child{transform:rotate(calc(var(--tilt) * .6deg))}
 .ex-stretch .mono{color:var(--note-acc)}
 .ex-stretch .xb-q{font-family:var(--f-hand);font-style:italic;font-size:1.12rem;margin:10px 0 0}
-.ex-stretch button.iq{color:var(--note-ink)}
+.ex-stretch .iq[role="button"]{color:var(--note-ink)}
 .xb-rv{display:grid;gap:12px}@media (min-width:640px){.xb-rv{grid-template-columns:1fr 1fr}}
 .xb-zoom{margin-top:12px}
 .ex-notes{margin-top:12px}

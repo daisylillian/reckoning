@@ -82,21 +82,29 @@ function threadHTML(lit){
 
 /* ---------- Arcs: how far each person accepts responsibility, at five points in the evening (a reading, not a measurement) ---------- */
 const ARC_COL=["sheila","eric","gerald","birling","sybil"];
+/* drawn to the width of the screen, so the words stay readable on a phone; each line carries its own name at the end */
 function arcChart(on){
-  const W=640,H=260,L=44,B=34,T=14,Rg=16,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
+  const ph=innerWidth<720,W=ph?360:780,H=ph?300:380,L=26,B=ph?28:52,T=14,Rg=18+Math.max(...ARCS_L.map(a=>a.label.length))*7.6,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;
   const X=i=>L+(xs>1?i*iw/(xs-1):0),Y=v=>T+ih-(v/10)*ih;
   const grid=[0,5,10].map(v=>`<line class="arc-grid" x1="${L}" x2="${W-Rg}" y1="${Y(v)}" y2="${Y(v)}"/><text class="arc-y" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
-  const labs=ARC_ST.map((s,i)=>`<text class="arc-x" x="${X(i)}" y="${H-12}" text-anchor="${i===0?"start":i===xs-1?"end":"middle"}">${i+1}</text>`).join("");
-  const lines=ARCS_L.filter(a=>on[a.who]).map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i)}" cy="${Y(p.v)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}</g>`).join("");
+  const two=s=>{const w=s.split(" ");let k=1,best=1e9;for(let n=1;n<w.length;n++){const d=Math.abs(w.slice(0,n).join(" ").length-w.slice(n).join(" ").length);if(d<best){best=d;k=n}}return [w.slice(0,k).join(" "),w.slice(k).join(" ")]};
+  const labs=ARC_ST.map((s,i)=>{const [a,b]=two(s),x=X(i).toFixed(1),an=i===0?"start":"middle",x0=i===0?L:x;return ph?`<text class="arc-x" x="${x}" y="${H-8}" text-anchor="middle">${i+1}</text>`:`<text class="arc-x" text-anchor="${an}"><tspan x="${x0}" y="${H-28}">${esc(a)}</tspan><tspan x="${x0}" y="${H-12}">${esc(b)}</tspan></text>`}).join("");
+  const shown=ARCS_L.filter(a=>on[a.who]),ends=shown.map(a=>({a,y:Y(a.pts[a.pts.length-1].v)})).sort((p,q)=>p.y-q.y),gap=ph?15:18;
+  ends.forEach((e,i)=>{if(i)e.y=Math.max(e.y,ends[i-1].y+gap)});
+  for(let i=ends.length-1,lim=T+ih+4;i>=0;i--){if(ends[i].y>lim)ends[i].y=lim;lim=ends[i].y-gap}
+  const lines=shown.map(a=>`<g class="arc-g" data-who="${esc(a.who)}"><polyline class="arc-line" fill="none" points="${a.pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")}"/>${a.pts.map((p,i)=>`<circle class="arc-pt" cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5"><title>${esc(a.label+", "+ARC_ST[i]+": "+p.v+" out of 10")}</title></circle>`).join("")}<text class="arc-end" x="${(X(xs-1)+11).toFixed(1)}" y="${(ends.find(e=>e.a===a).y+4).toFixed(1)}">${esc(a.label)}</text></g>`).join("");
   return `<svg class="arc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="A reading of how far each chosen person accepts responsibility, from 0 to 10, at five points in the play">${grid}${labs}${lines}</svg>`}
+/* the people map: Eva's empty mount in the middle, because everybody is tied to her, and the cast in their cameos round her */
 function relationMap(sel){
-  const nodes=["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].filter(w=>PERSON(w)||REL.some(r=>r.a===w||r.b===w));
-  const W=560,H=420,cx=W/2,cy=H/2,rx=W/2-70,ry=H/2-44;const pos={};nodes.forEach((w,i)=>{const t=-Math.PI/2+i*2*Math.PI/nodes.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
-  const edges=REL.filter(r=>pos[r.a]&&pos[r.b]&&(!sel||r.a===sel||r.b===sel));
-  const dim=r=>sel&&r.a!==sel&&r.b!==sel;
-  return `<svg class="people-map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a person to see their ties">
-   ${REL.filter(r=>pos[r.a]&&pos[r.b]).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
-   ${nodes.map(w=>`<g class="map-node${sel===w?" on":""}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${sel===w}" aria-label="${esc(whoName(w))}"><circle cx="${pos[w][0].toFixed(0)}" cy="${pos[w][1].toFixed(0)}" r="26"/><text x="${pos[w][0].toFixed(0)}" y="${(pos[w][1]+4).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`).join("")}</svg>`}
+  const all=["inspector","sheila","gerald","edna","eric","sybil","birling","eva"].filter(w=>PERSON(w)||REL.some(r=>r.a===w||r.b===w)),hub=all.includes("eva")?"eva":"",rest=all.filter(w=>w!==hub);
+  const W=600,H=560,cx=W/2,cy=H/2-8,rx=W/2-52,ry=H/2-68,pos={};if(hub)pos[hub]=[cx,cy];
+  rest.forEach((w,i)=>{const t=-Math.PI/2+i*2*Math.PI/rest.length;pos[w]=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]});
+  const size=w=>w===hub?[96,120]:[72,90],near=w=>!sel||w===sel||REL.some(r=>(r.a===sel&&r.b===w)||(r.b===sel&&r.a===w));
+  const dim=r=>sel&&r.a!==sel&&r.b!==sel,P=typeof ART!=="undefined"&&ART.person||{},ties=REL.filter(r=>pos[r.a]&&pos[r.b]);
+  const face=w=>{const [a,b]=size(w),[x,y]=pos[w];return (P[w]||P._||"").replace(/ role="img"/,"").replace(/ aria-label="[^"]*"/,"").replace("<svg ",`<svg x="${(x-a/2).toFixed(0)}" y="${(y-b/2).toFixed(0)}" width="${a}" height="${b}" aria-hidden="true" `)};
+  return `<svg class="people-map pm3" viewBox="0 0 ${W} ${H}" role="group" aria-label="Who is tied to whom: choose a person to see their ties">
+   ${ties.slice().sort((a,b)=>(dim(b)?1:0)-(dim(a)?1:0)).map(r=>`<line class="rel rel-${esc(r.kind)}${dim(r)?" dim":""}" data-kind="${esc(r.kind)}" x1="${pos[r.a][0].toFixed(0)}" y1="${pos[r.a][1].toFixed(0)}" x2="${pos[r.b][0].toFixed(0)}" y2="${pos[r.b][1].toFixed(0)}"><title>${esc(whoName(r.a)+" and "+whoName(r.b)+": "+r.label)}</title></line>`).join("")}
+   ${all.map(w=>{const [a,b]=size(w),[x,y]=pos[w];return `<g class="map-node${sel===w?" on":""}${near(w)?"":" faint"}" data-who="${w}" data-act="mapPick" role="button" tabindex="0" aria-pressed="${sel===w}" aria-label="${esc(whoName(w))}"><ellipse class="mn-ring" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${a/2+4}" ry="${b/2+4}"/>${face(w)}<text x="${x.toFixed(0)}" y="${(y+b/2+20).toFixed(0)}" text-anchor="middle">${esc(whoFirst(w))}</text></g>`}).join("")}</svg>`}
 const REL_KINDS={family:"Family",romance:"Engaged",power:"Business and power",harm:"What each did to Eva",inquiry:"Questioned by the Inspector",service:"Below stairs"};
 VIEWS.arcs=()=>{
   const on=isObj(V.arcOn)?V.arcOn:(V.arcOn={sheila:true,eric:true,gerald:true,birling:true,sybil:true});
@@ -105,9 +113,9 @@ VIEWS.arcs=()=>{
   return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and not measurements of it.")}
   ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   <div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
-   <h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
-   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}
+   <div class="arc-two"><div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
+   <div class="arc-say"><h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
+   ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}</div></div>
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Person</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
   ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties. Lines are coloured by kind.</p>
    <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
