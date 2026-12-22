@@ -3281,8 +3281,8 @@ html{scroll-padding-top:calc(var(--mast-v,46px) + 10px)}
 @media (min-width:1180px) and (min-height:481px){#menu{max-height:calc(100dvh - 150px);overflow:auto}}
 @media (max-width:1179px),(max-height:480px){html[data-stick] .mast{position:relative;top:auto}}
 .view section.panel.flat:has(>figure.loom-art)>figure.loom-art{top:calc(var(--mast-v,46px) + 14px)!important}
-/* the trail on a phone: one line, the last place and this one */
-@media (max-width:640px){.crumbs .tr-h,.crumbs li:not(:nth-last-child(-n+2)){display:none}.crumbs li:nth-last-child(2)::before{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs li{flex:0 1 auto}.crumbs .link,.crumbs .crumb-here{max-width:100%}.crumbs .tr-x{flex:none}}
+/* the trail on a phone: one line, swiped sideways, with this page in view */
+@media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -9450,7 +9450,7 @@ function crumbs(r){
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
-  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`}
+  n.innerHTML=`<span class="tr-h">Your trail</span><ol>${TRAIL.map((x,i)=>i===TRAIL.length-1?`<li><span class="crumb-here" aria-current="page">${esc(x.t)}</span></li>`:`<li><button type="button" class="link" data-act="trailGo" data-k="${i}">${esc(x.t)}</button></li>`).join("")}</ol><button type="button" class="tr-x" data-act="trailClear" title="Clear the trail">Clear</button>`;{const o=n.querySelector("ol");o.scrollLeft=o.scrollWidth}}
 ACT.trailGo=b=>{const x=TRAIL[+b.dataset.k];if(!x)return;TRAIL_Y=x.y||0;go(x.key)};
 ACT.trailClear=()=>{TRAIL.splice(0,TRAIL.length-1);crumbs(ROUTE)};
 addEventListener("scroll",()=>{V.lastY=window.scrollY},{passive:true});
