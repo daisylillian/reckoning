@@ -268,3 +268,10 @@ How to use is laid out as Hereafter's and Commonplace's: three first steps in on
 - `--gutter` is `clamp(16px,3vw,38px)` (was 16px), so the masthead, toolbar, trail and page sit 38px in on a laptop, as on Hereafter and Commonplace; phones keep 16px.
 - Bodoni Moda headings use a lower optical size so hairlines (the 4 in 1945, the e in the wordmark) stay visible: `h1–h4` and `.h2` at `"opsz" 16`, the wordmark at 28. `.home-title` keeps 36.
 - Dark and black-out themes: the title page's main button (`.bk-btn.pri`) is deep red (#a8262e) behind cream type, as Tidings does; the coral was 2.6:1.
+
+## Craft pass (22 Dec 2026)
+- Section numbers on folding panels are CSS counters (`.pn-n::before`), so sections hidden by the Show level leave no gap.
+- Quotations inside sentences (`rich()`) are now `<span role="button" tabindex="0" class="iq">`, because a `<button>` cannot wrap across lines and left holes in paragraphs. Style and select them as `.iq[role="button"]`, never `button.iq`. Enter and Space still open them (`01-app-core.js`).
+- `arcChart` (`src/views/12-trace-arcs.js`) is drawn for the width it has, with each name at the end of its line, and sits beside the reasons on a laptop.
+- The people map (`relationMap`) uses the cameos, with Eva's empty mount in the middle and everyone else round it. People opens on Eva's ties (it was the Inspector's).
+- Styles for all of this: `src/styles/99zzzzz-craft.css`. Journeys: "people map", "reading: section numbers…".

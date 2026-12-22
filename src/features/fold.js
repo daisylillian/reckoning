@@ -13,7 +13,7 @@ function foldPanels(r){
     const head=s.firstElementChild,id=head.id.replace(/^pn-/,"");
     const sum=document.createElement("summary");
     /* numbered as Hereafter numbers its sections, with a line under the title saying what is inside */
-    const num=document.createElement("span");num.className="pn-n";num.setAttribute("aria-hidden","true");num.textContent=String(i+1).padStart(2,"0");
+    const num=document.createElement("span");num.className="pn-n";num.setAttribute("aria-hidden","true");   /* the figure is a CSS counter (craft.css): sections hidden by the Show level leave no gap */
     sum.append(num,head);const note=PNOTES[r.v+"."+id]||PNOTES[id];
     if(note){const n=document.createElement("span");n.className="pn-note";n.textContent=note;sum.append(n)}
     d.append(sum);while(s.firstChild)d.append(s.firstChild);

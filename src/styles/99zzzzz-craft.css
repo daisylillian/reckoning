@@ -1,0 +1,32 @@
+/* ================= Craft pass (22 Dec 2026) ================= */
+/* sections counted here, so one hidden by the Show level never leaves a gap in the numbers */
+#main{counter-reset:pn}
+#main details.panel{counter-increment:pn}
+details.panel>summary .pn-n::before{content:counter(pn,decimal-leading-zero)}
+
+/* a quotation inside a sentence breaks across lines like the rest of the sentence */
+.iq{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Arcs: the chart beside its reasons, each line named where it ends */
+.arc-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,2fr);gap:10px 34px;align-items:start;margin-top:14px}
+.arc-two .arc-chart{max-width:none}
+.arc-two .arc-say>.lh{margin-top:0}
+.arc-end{fill:var(--arc,currentColor);font-family:var(--f-body);font-size:14px;font-weight:600}
+.arc-two .arc-x,.arc-two .arc-y{font-family:var(--f-body);font-size:12.5px;opacity:.85}
+@media (min-width:720px){.arc-two .arc-key{display:none}}
+@media (max-width:1000px){.arc-two{grid-template-columns:minmax(0,1fr)}}
+
+/* theme cards two to a row on a phone */
+@media (max-width:560px){.cards.ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (min-width:1000px){.cards.ideas{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:560px){.cards.ideas .idea-card .idea-pl svg{height:118px}.cards.ideas .idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:11px;margin-right:11px}.cards.ideas .idea-card:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* the people map in cameos */
+.pmap:has(.pm3) .map-wrap,.map-wrap:has(.pm3){max-width:620px}
+.pm3 .mn-ring{fill:var(--paper,#fff);stroke:none}
+.pm3 .map-node.on .mn-ring{stroke:var(--red);stroke-width:3}
+.pm3 .map-node:hover .mn-ring{stroke:var(--red);stroke-width:2}
+.pm3 .map-node.faint{opacity:.42}
+.pmap .pm3 .map-node text,.pm3 .map-node text{font-family:var(--f-head);font-size:19px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.pm3 .map-node.on text{fill:var(--red)}
+.pm3 .map-node:focus-visible{outline:none}.pm3 .map-node:focus-visible .mn-ring{stroke:var(--focus,currentColor);stroke-width:4}

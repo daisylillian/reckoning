@@ -17,5 +17,5 @@
 .eggcard .btn:hover{border-color:var(--band-acc)!important;color:var(--band-acc)!important}
 .eggcard .ec-x{position:absolute;top:8px;right:8px;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 50%)!important;min-height:28px!important;padding:0 8px!important;font-size:1rem!important}
 .eggcard .iq,.eggcard .ec-t a{color:inherit}
-.eggcard button.iq{display:inline!important;width:auto!important;min-height:0!important;text-align:left;padding:0!important}
+.eggcard .iq[role="button"]{display:inline!important;width:auto!important;min-height:0!important;text-align:left;padding:0!important}
 @media (max-width:640px){.eggcard{grid-template-columns:40px minmax(0,1fr)!important;padding:14px 40px 14px 14px!important}.eggcard .ec-art svg{width:30px!important}.eggcard .ec-h{font-size:1.25rem}}

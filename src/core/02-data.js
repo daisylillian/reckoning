@@ -92,7 +92,7 @@ function bankFind(seg){const n=NORMQ(seg);if(!n)return null;if(n in bankCache)re
 function rich(s,o){s=String(s??"");let out="",i=0;const re=/«([^»]*)»|“([^”]*)”/g;let m;
   while((m=re.exec(s))){out+=esc(s.slice(i,m.index));const seg=m[1]!=null?m[1]:m[2],shown=m[1]!=null?"“"+seg+"”":m[0];
     const hit=o&&o.plain?null:bankFind(seg);
-    out+=hit?`<button type="button" class="iq" data-act="explode" data-q="${hit.id}" title="Look closer">${esc(shown)}</button>`:`<span class="iq">${esc(shown)}</span>`;
+    out+=hit?`<span role="button" tabindex="0" class="iq" data-act="explode" data-q="${hit.id}" title="Look closer">${esc(shown)}</span>`:`<span class="iq">${esc(shown)}</span>`;
     i=m.index+m[0].length}
   return out+esc(s.slice(i))}
 const para=(s,cls)=>s?`<p${cls?` class="${cls}"`:""}>${rich(s)}</p>`:"";

@@ -59,7 +59,7 @@
 .empty::after,.locked::after{content:"";position:absolute;right:12px;bottom:10px;width:40px;height:46px;background:var(--rule-2);opacity:.5;-webkit-mask:var(--art-print) center/contain no-repeat;mask:var(--art-print) center/contain no-repeat;pointer-events:none}
 
 /* ---------- the Interrogation: the Inspector's words on dark paper; quotations inside stay readable ---------- */
-.inspector-asks :is(.iq,button.iq){color:var(--note-acc);text-decoration-color:currentColor}
+.inspector-asks :is(.iq,.iq[role="button"]){color:var(--note-acc);text-decoration-color:currentColor}
 .interrogate .ta{font-family:var(--f-type);font-size:.98rem}
 
 /* ---------- the seating plan: chairs round the Birlings' dining table, seen from above ---------- */

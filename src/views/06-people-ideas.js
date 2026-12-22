@@ -18,7 +18,7 @@ VIEWS.people=()=>{
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the person.",`data-go="games.who"`],["See the chain of events","Who did what to Eva, and when.",`data-go="chain"`]])}`};
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
-const peopleMapHTML=()=>{const sel=V.mapSel||"inspector",rels=REL.filter(r=>r.a===sel||r.b===sel);
+const peopleMapHTML=()=>{const sel=V.mapSel||"eva",rels=REL.filter(r=>r.a===sel||r.b===sel);
   /* as on Hereafter and Tidings: one person chosen, and their ties listed beside the map */
   return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><p class="pmap-who">${personArt(sel,"pmap-mount")}<b class="pmap-name">${esc(whoName(sel))}</b></p><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs","Arcs and the full key","sm")}</p></div></div>`};
 VIEWS.person=a=>{

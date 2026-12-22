@@ -561,6 +561,31 @@ const JOURNEYS = {
     ok(/Trace: Responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
     clean(errors); await ctx.close();
   },
+  async "reading: section numbers have no gaps, a quotation opens from the keyboard"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "act.1");
+    await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => { d.open = true; }));
+    const iq = page.locator('#main .iq[role="button"]:visible').first();
+    await iq.focus(); await page.keyboard.press("Enter");
+    ok(await until(page, () => document.querySelector("#dlg").open), "Enter on a quotation inside a sentence opens it");
+    await page.keyboard.press("Escape");
+    ok(await page.$$eval("#main details.panel .pn-n", n => n.length > 2 && n.every(x => /counter/.test(getComputedStyle(x, "::before").content))), "section numbers are counted by the page");
+    clean(errors); await ctx.close();
+  },
+  async "people map: portraits you can choose"() {
+    for (const w of [1280, 390]) {
+      const { ctx, page, errors } = await fresh(w);
+      await goto(page, "arcs.x.map");
+      await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => { d.open = true; }));
+      ok(await page.$$eval("#main .pm3 .map-node", g => g.length) >= 6, `${w}px: the map shows the people`);
+      const all = await page.$$eval("#main .rel-item", l => l.length);
+      await page.locator('#main .pm3 .map-node[data-who="sheila"]').click();
+      ok(await until(page, () => document.querySelector('#main .pm3 .map-node[data-who="sheila"]').getAttribute("aria-pressed") === "true"), `${w}px: a portrait can be chosen`);
+      ok(await page.$$eval("#main .rel-item", l => l.length) < all, `${w}px: only that person's ties are listed`);
+      ok(await noOverflow(page), `${w}px: no sideways scroll`);
+      clean(errors); await ctx.close();
+    }
+  },
 };
 
 let names = Object.keys(JOURNEYS);
