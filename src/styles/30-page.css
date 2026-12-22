@@ -25,7 +25,7 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .kick{font-family:var(--f-poster);font-style:italic;color:var(--red);margin:0 0 4px;font-size:1.05rem}
 .h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;letter-spacing:.003em;color:var(--ink);text-wrap:balance}
 .head .h2::first-letter{color:var(--red)}
-.h2{font-variation-settings:"opsz" 36;letter-spacing:-.012em}
+.h2{font-variation-settings:"opsz" 16;letter-spacing:-.012em}
 .head .h2::after{content:"";display:block;width:64px;height:7px;margin-top:14px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
 :root:is([data-theme="hard"],[data-theme="light"]) .head .h2::after{width:72px;height:6px;background:var(--red);-webkit-mask:none;mask:none}
 .h2s{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.45rem;line-height:1.1;margin:0}

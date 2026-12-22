@@ -1,7 +1,7 @@
 /* BASE: type, buttons, forms, focus */
 html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--paper)}
 body{margin:0;background:var(--paper) var(--grain);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.62;overflow-wrap:break-word;overflow-x:clip;transition:background-color 1.4s ease,color .4s;font-optical-sizing:auto}
-h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em;font-variation-settings:"opsz" 16}
 p{margin:0 0 .8em}ul,ol{padding-left:1.3em;margin:0 0 .8em}
 a{color:var(--port)}
 b,strong{font-weight:650}
