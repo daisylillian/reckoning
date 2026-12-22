@@ -1,0 +1,21 @@
+/* PLATES (src/art/46-plates.js): the lit cover and the act plates. Tints of the one ink give depth; light comes on, fires and
+   lamps breathe, smoke drifts. Everything is still under calm motion and reduced motion. */
+.st .qa{fill:var(--lp-ink);opacity:.13}.st .qa2{fill:var(--lp-ink);opacity:.1}.st .qb{fill:var(--lp-ink);opacity:.26}
+.st .qd{fill:var(--lp-paper);opacity:.22}
+.st .qa1{fill:none;stroke:var(--lp-ink);opacity:.26;stroke-linecap:round}
+.st-lit .lt{animation:lt-on .5s ease-out both;animation-delay:calc(.35s + var(--i,0)*.32s)}
+@keyframes lt-on{0%{opacity:0}35%{opacity:.75}55%{opacity:.4}100%{opacity:1}}
+.st-lit .st-path{animation:lt-path 1.5s .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes lt-path{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.st-lit .smk{animation:lt-smoke 11s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.st-lit .smk.s2{animation-duration:14s;animation-delay:-5s}
+@keyframes lt-smoke{0%,100%{transform:skewX(0) scaleY(1)}50%{transform:skewX(-9deg) scaleY(1.07)}}
+.st-lit .fl{animation:lt-fire 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.st-lit .fl.k2{animation-duration:1.9s;animation-delay:-.7s}.st-lit .fl.k3{animation-duration:2.2s;animation-delay:-1.3s}
+@keyframes lt-fire{0%,100%{transform:scale(1,1)}30%{transform:scale(.95,1.06) skewX(1.5deg)}65%{transform:scale(1.03,.95) skewX(-2deg)}}
+.st-lit .ring{animation:lt-ring 6s linear infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes lt-ring{0%,12%,24%,100%{transform:none}2%,6%,10%,14%,18%,22%{transform:rotate(-.9deg)}4%,8%,16%,20%{transform:rotate(.9deg)}}
+.st-lit .rng{animation:lt-rng 6s ease-out infinite}
+@keyframes lt-rng{0%,26%{opacity:1}40%,94%{opacity:.35}100%{opacity:1}}
+html[data-calm] .st-lit :is(.lt,.st-path,.smk,.fl,.ring,.rng){animation:none!important}
+@media (prefers-reduced-motion:reduce){.st-lit :is(.lt,.st-path,.smk,.fl,.ring,.rng){animation:none!important}}

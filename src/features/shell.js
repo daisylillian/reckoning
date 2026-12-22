@@ -47,6 +47,7 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 /* ---------- Next step: every page ends with one (pages that make their own keep theirs) ---------- */
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
+ quotes:[["Test yourself on them","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  chain:[["Trace a person through the play","See who carries the weight, act by act.",go_("trace")],["Order the chain","Put Eva’s story in order, both ways.",go_("games.order")]],
  trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Weigh the evidence","Test a claim against the lines.",go_("quotes.weigh")]],
  arcs:[["Trace one person","Follow them line by line.",go_("trace")],["Responsibility ledger","Share out the blame, then argue the other side.",go_("games.ledger")]],

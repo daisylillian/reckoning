@@ -1,0 +1,33 @@
+/* ---------- always in reach: the phone strip, the pinned tabs, Top (src/features/reach.js, 22 Dec 2026) ---------- */
+.reach[hidden]{display:none!important}
+.reach button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reach svg{width:20px;height:20px;flex:none}
+@media (max-width:1179px),(max-height:480px){
+ .reach{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 6px 0;height:calc(46px + env(safe-area-inset-top,0px));background:var(--band);color:var(--band-ink);border-bottom:2px solid var(--band-acc);animation:rc-in .22s ease-out}
+ .rc-menu{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left}
+ .rc-m{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+ .rc-now{font-family:var(--f-body);font-style:italic;font-size:1rem;opacity:.86;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .reach[data-nomenu] .rc-menu svg,.reach[data-nomenu] .rc-m{display:none}
+ .rc-ib{flex:none;width:46px;display:grid;place-items:center}
+ .rc-ib[hidden]{display:none}
+ .rc-t{display:none}
+ .reach button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+}
+@keyframes rc-in{from{transform:translateY(-100%)}}
+:root[data-calm] .reach{animation:none}
+@media (prefers-reduced-motion:reduce){.reach{animation:none!important}}
+@media print{.reach{display:none!important}}
+:root[data-present] .reach,[data-board] .reach,html[data-boardmode] .reach,html[data-printing] .reach{display:none!important}
+@media (min-width:1180px) and (min-height:481px){
+ .reach{position:fixed;right:18px;bottom:18px;z-index:44}
+ .rc-menu,.rc-ib:not(.rc-top){display:none}
+ .reach .rc-top{display:grid;justify-items:center;gap:1px;min-width:52px;padding:8px 6px 6px;background:var(--card);color:var(--ink);border:1px solid var(--ink);font-family:var(--f-body)}
+ .rc-t{font-size:.78rem}
+ .reach .rc-top:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+}
+html{scroll-padding-top:calc(var(--mast-v,46px) + 10px)}
+@media (min-width:1180px) and (min-height:481px){#menu{max-height:calc(100dvh - 150px);overflow:auto}}
+@media (max-width:1179px),(max-height:480px){html[data-stick] .mast{position:relative;top:auto}}
+.view section.panel.flat:has(>figure.loom-art)>figure.loom-art{top:calc(var(--mast-v,46px) + 14px)!important}
+/* the trail on a phone: one line, the last place and this one */
+@media (max-width:640px){.crumbs .tr-h,.crumbs li:not(:nth-last-child(-n+2)){display:none}.crumbs li:nth-last-child(2)::before{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs li{flex:0 1 auto}.crumbs .link,.crumbs .crumb-here{max-width:100%}.crumbs .tr-x{flex:none}}

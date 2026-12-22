@@ -586,6 +586,29 @@ const JOURNEYS = {
       clean(errors); await ctx.close();
     }
   },
+  async "always in reach: Menu, Search and Top"() {
+    const { ctx, page, errors } = await fresh(390);
+    await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.getElementById("reach").hidden), "the strip is hidden while the header is in view");
+    await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+    ok(await until(page, () => !document.getElementById("reach").hidden), "scrolled down: Menu, Search and Top are in reach");
+    await page.click('[data-reach="menu"]');
+    ok(await until(page, () => scrollY === 0 && !document.getElementById("menu").hidden), "Menu opens the real menu");
+    await page.keyboard.press("Escape");
+    ok(await until(page, () => Math.abs(scrollY - 1500) < 4), "closed without choosing: back to the same place");
+    await page.click('[data-reach="search"]');
+    ok(await until(page, () => document.getElementById("sdlg").open), "Search opens");
+    await page.keyboard.press("Escape");
+    await page.click('[data-reach="top"]');
+    ok(await until(page, () => scrollY === 0 && document.getElementById("reach").hidden), "Top goes to the top");
+    ok(await page.evaluate(() => document.querySelectorAll("#main .nextstep").length === 1), "the page ends with one Next step");
+    ok(!errors.length, "no errors" + (errors.length ? ": " + errors.join(" | ") : "")); await ctx.close();
+    { const { ctx, page, errors } = await fresh(1280);
+      await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);
+      await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" })); await page.waitForTimeout(200);
+      ok(await page.evaluate(() => { const r = document.getElementById("tabs").getBoundingClientRect(); return r.top >= 0 && r.bottom < 80; }), "1280px: the tabs stay in view");
+      ok(!errors.length, "no errors"); await ctx.close(); }
+  },
 };
 
 let names = Object.keys(JOURNEYS);
