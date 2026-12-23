@@ -97,7 +97,7 @@ button.card.door:hover{transform:none}
 .tally b{font-family:var(--f-poster);font-weight:600;font-size:1.35rem;line-height:1.1;color:var(--port)}
 .tally span{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);line-height:1.25}
 
-.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,16.5cqi,6.6rem);line-height:.95;margin:10px 0 12px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
+.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,15cqi,6rem);line-height:1.13;margin:4px 0 14px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
 .home-title::first-letter{color:var(--red)}
 .tp-dot{color:var(--red)}
 :root:is([data-theme="hard"],[data-theme="light"]) .home-title{color:var(--ink)}

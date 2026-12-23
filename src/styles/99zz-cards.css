@@ -8,7 +8,7 @@
 .eggcard .ec-top{margin:0 0 4px;font-family:var(--f-poster);font-style:italic;font-size:.98rem;color:var(--band-acc)}
 .eggcard .ec-top b{font:inherit;color:inherit;margin:0}
 .eggcard .ec-h{margin:0 0 8px;font-family:var(--f-head);font-weight:500;font-size:1.3rem;line-height:1.18;color:var(--band-ink)}
-.eggcard .ec-q{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid color-mix(in oklab,var(--red),#fff 30%);font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
+.eggcard .ec-q{margin:0 0 8px;padding:0;font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
 .eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
 .eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--band-acc);margin:0 0 8px}
 .eggcard .yr-who{font-family:var(--f-ui);font-size:.86rem;color:var(--band-muted)}

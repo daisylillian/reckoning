@@ -77,11 +77,6 @@
 .act-card[data-go="act.end"] span,.act-card[data-go="act.end"] .act-no{color:var(--ticket-e-ink)}
 .act-card span{color:color-mix(in oklab,var(--ink),transparent 18%)}
 :root[data-theme="hard"] .act-card,:root[data-theme="light"] .act-card{outline:1.5px solid var(--ink);outline-offset:-1.5px}
-/* an act page carries its ticket */
-#v-act .kick{display:inline-block;padding:4px 16px 4px 22px;background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-1);color:var(--ink);font-family:var(--f-poster);font-size:1.05rem;transform:rotate(calc(var(--tilt) * -2deg));box-shadow:var(--lift)}
-:root[data-act="2"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-2)}
-:root[data-act="3"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-3)}
-:root[data-act="end"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-e);color:var(--ticket-e-ink)}
 .act-bar{margin-bottom:14px}
 .beats{counter-reset:beat;list-style:none;padding-left:0}
 .beat{counter-increment:beat;position:relative;padding-left:2.4em;margin-bottom:.8em}
@@ -101,6 +96,7 @@
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
 .album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
+.album .pc-main .path{justify-content:center}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
 :root:is([data-theme="hard"],[data-theme="light"]) .album{box-shadow:var(--lift);border:2px solid var(--ink)}
 :root:is([data-theme="hard"],[data-theme="light"]) .album .pc-main .tag{color:var(--ink)}

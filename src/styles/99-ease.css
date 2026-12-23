@@ -84,7 +84,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
    (44px, small buttons and chips 40px, the toolbar 40px); the toolbar lettering above is at Hereafter's size (.74rem here, where the root is 16px) */
 @media (max-width:640px){
  .seg button,.tog,.btn,.opt{min-height:44px}
- .btn.sm,button.chip,.chip{min-height:40px}
+ .btn.sm,button.chip{min-height:40px}
  .tools .tog,.tools .seg button,.tools>.disp>.tog{min-height:40px}
  .quotes>.quote .q-actions .btn{min-height:40px}
 }

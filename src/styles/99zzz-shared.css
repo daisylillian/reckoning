@@ -61,8 +61,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 @keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
 .tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tr-lab em{font-style:italic}
-.tr-opts .tog[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:#fff}
-.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--string)}
+.tr-opts .tog[aria-pressed="true"]{--on:color-mix(in oklab,var(--string),#000 14%);background:var(--on);border-color:var(--on);color:#fff}
+.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
 .tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
 .tr-count b{font-size:2.6rem;font-style:italic}
@@ -176,9 +176,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 
 /* Set C part 2: the five lenses sit where Hereafter's do (Meaning and Imagery, Feeling and Writer's aims, Link across the foot), each with its AO tags */
 @media (min-width:760px){.ex-dlg .xp,.xp{grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
-.xp-l .xp-ao{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.xp-l .xp-ao{grid-column:3;display:flex;gap:4px}
 .xp-l .xp-ao .ao-tag{font-size:.66rem;padding:0 6px;background:transparent}
-.xp-l .xp-h{padding-right:92px}
 .xp[data-lvl="3"] .xp-ao{display:none}
 
 /* Set C part 2: each game says in one line what it trains, as on Tidings */

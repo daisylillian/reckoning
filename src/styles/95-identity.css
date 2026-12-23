@@ -9,11 +9,6 @@
 .stamp-ring text{font-family:var(--f-type,var(--f-ui));font-size:9.6px;letter-spacing:.06em;fill:var(--red);opacity:.7}
 .head.has-art .page-art{margin-right:14px;margin-top:14px}
 
-/* the kicker over each page title is a ticket stub */
-.head>.kick{display:inline-block;justify-self:start;padding:3px 16px 3px 18px;margin-bottom:10px;background:radial-gradient(circle at 0 50%,var(--paper) 5px,transparent 5.5px),radial-gradient(circle at 100% 50%,var(--paper) 5px,transparent 5.5px),var(--ticket-1);color:var(--ink);border-left:1px dashed color-mix(in oklab,var(--ink),transparent 70%)}
-:root[data-act="2"] .head>.kick{background-color:var(--ticket-2)}
-:root[data-act="3"] .head>.kick{background-color:var(--ticket-3)}
-
 /* each folded section is filed under a tab: its numeral sits on a manila tab */
 details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--ticket-2),transparent 30%);border-bottom:2px solid var(--red);opacity:1;line-height:1.1}
 .page-art{line-height:0}

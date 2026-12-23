@@ -41,7 +41,7 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
 .x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-weight:400}
 /* the case file */
-dialog.ex-dlg{background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
+dialog.ex-dlg{max-width:min(1080px,calc(100vw - 24px));background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
 dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left:18px;top:0;padding:6px 16px 5px;background:var(--folder-2);color:var(--ink);font-family:var(--f-type);font-size:.9rem;border-radius:0 0 8px 8px}
 /* sticky tabs down the right edge of the folder, like a marked-up acting edition */
 dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;height:120px;background:linear-gradient(var(--l-m) 0 18%,transparent 18% 20%,var(--l-i) 20% 38%,transparent 38% 40%,var(--l-f) 40% 58%,transparent 58% 60%,var(--l-a) 60% 78%,transparent 78% 80%,var(--l-l) 80%);opacity:.85;border-radius:2px 0 0 2px}
@@ -50,11 +50,10 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
 .ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.45;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
+.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.42rem;line-height:1.42;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
 .ex-q p{margin:0}
 .ex-q::before{content:"";position:absolute;left:10px;top:-14px;width:13px;height:36px;background:var(--muted);-webkit-mask:var(--art-clip) center/contain no-repeat;mask:var(--art-clip) center/contain no-repeat}
-.ex-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding-right:90px;margin-bottom:6px}
-.ex-meta::after{content:"";position:absolute;right:4px;top:-6px;width:76px;height:76px;background:var(--red);opacity:.7;transform:rotate(-12deg);-webkit-mask:var(--art-stamp) center/contain no-repeat;mask:var(--art-stamp) center/contain no-repeat;pointer-events:none}
+.ex-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
 .explode{display:grid;gap:14px;align-items:start;margin:12px 0;counter-reset:ex}
 @media (min-width:760px){.explode{grid-template-columns:1fr 1fr}.ex-stretch,.ex-chain,.ex-into{grid-column:1/-1}}
 .ex-box{counter-increment:ex;position:relative;border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:12px 14px 12px;background:var(--index);line-height:1.6;box-shadow:var(--lift)}
@@ -94,28 +93,30 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
    the sides, Writer's aims beneath. Each lens is an index card with a coloured badge (the department's icon). */
 .xp{--gap:14px;display:grid;gap:var(--gap);margin:14px 0;grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "m" "i" "f" "a" "l" "s"}
 @media (min-width:760px){.xp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"m q i" "l q f" "l a f" "s s s"}}
-.xp-q{grid-area:q;align-self:center;position:relative;padding:12px 6px}
+.xp-q{grid-area:q;align-self:start;position:relative;padding:14px 4px 6px}
+@media (min-width:760px){.ex-dlg .xp-q{position:sticky;top:18px}}
 .xp-q .ex-q{text-align:left}
-.xp-q::before{content:"";position:absolute;inset:-4px -8px;border:1.5px dashed color-mix(in oklab,var(--pencil),transparent 50%);border-radius:46%;pointer-events:none}
 .xp-zoomline{font-family:var(--f-hand);font-style:italic;color:var(--muted);font-size:1.02rem;margin:6px 0 0}
 mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m),transparent 65%) 55%);color:inherit;padding:0 2px}
-.xp-l{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px;padding:12px 14px 12px 60px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
+/* the badge, the name and its marks on one line, then the words and the box the full width of the card */
+.xp-l{--lc:var(--l-m);position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;align-content:start;column-gap:11px;background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--lc);border-radius:2px;padding:12px 14px 14px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
+.xp-l>:is(.xp-p,.xp-core,.xp-note){grid-column:1/-1}
 .xp-l[data-lens="m"]{grid-area:m;--lc:var(--l-m)}.xp-l[data-lens="i"]{grid-area:i;--lc:var(--l-i)}.xp-l[data-lens="f"]{grid-area:f;--lc:var(--l-f)}.xp-l[data-lens="a"]{grid-area:a;--lc:var(--l-a)}.xp-l[data-lens="l"]{grid-area:l;--lc:var(--l-l)}
-.xp-l .xp-ic,.lens-item .xp-ic{position:absolute;left:12px;top:12px;width:38px;height:38px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--lc);color:#fff;box-shadow:0 2px 0 color-mix(in oklab,var(--lc),#000 30%);font-family:var(--f-poster);font-size:1.1rem}
+.lens-item .xp-ic{position:absolute;left:12px;top:12px}
+.xp-l .xp-ic,.lens-item .xp-ic{width:36px;height:36px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--lc);color:#fff;box-shadow:0 2px 0 color-mix(in oklab,var(--lc),#000 30%);font-family:var(--f-poster);font-size:1.1rem}
 :root:is([data-theme="black"],[data-theme="dark"]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}}
 .xp-l .xp-ic svg,.lens-item .xp-ic svg{width:23px;height:23px}
-.xp-h{font-family:var(--f-head);font-stretch:88%;font-weight:750;font-size:1.06rem;margin:0 0 3px;color:var(--lc)}
+.xp-h{font-family:var(--f-head);font-stretch:88%;font-weight:750;font-size:1.22rem;line-height:1.15;margin:0;color:var(--lc)}
 :root:is([data-theme="hard"],[data-theme="light"]) .xp-h{color:var(--ink)}
-.xp-core{font-family:var(--f-body);font-weight:600;font-size:.98rem;margin:0 0 4px}
-.xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.94rem;margin:0 0 6px}
+.xp-core{font-family:var(--f-body);font-weight:600;font-size:1rem;margin:9px 0 1px}
+.xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.96rem;line-height:1.45;margin:0 0 8px}
 .xp-note{font-size:.98rem}
 .xp-note .ta,.xp-solo .ta{min-height:64px}
 .showm{font-family:var(--f-type);font-size:.85rem;background:none;border:1px dashed var(--rule-2);border-radius:var(--radius);padding:3px 10px;min-height:32px;margin-top:6px;color:var(--port)}
-.lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border-left:3px solid var(--lc,var(--gilt));padding:6px 10px;margin:6px 0 0}
-.xp[data-lvl="3"] .xp-l{padding-top:14px;min-height:64px}
+.lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border:1px solid color-mix(in oklab,var(--lc,var(--gilt)),transparent 45%);padding:8px 12px;margin:8px 0 0}
+.xp[data-lvl="3"] .xp-l{align-items:start}.xp[data-lvl="3"] .xp-l>.xp-note{grid-column:2/-1;grid-row:1}
 .xp-solo{grid-area:s;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:12px 14px;box-shadow:var(--lift)}
-.xp[data-lvl="4"] .xp-q::before{border-style:dotted}
 .ex-help{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
 .ex-help .seg button{font-size:.84rem;padding:5px 10px;min-height:34px}
 .xp-note-all{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}

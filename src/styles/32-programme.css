@@ -31,7 +31,7 @@
 .tp-greet{color:var(--ink)}
 .tp-ed{font-family:var(--f-bill);font-style:normal;letter-spacing:.06em;color:var(--red)}
 .pg-pres{font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0}
-.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 36;letter-spacing:-.015em;text-wrap:balance}
+.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1.13;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 36;letter-spacing:-.015em;text-wrap:balance}
 .pg-play{position:relative;font-family:var(--f-body);font-size:clamp(1.02rem,2.6cqi,1.22rem);color:var(--ink);padding:10px 0;margin:0 auto 14px;max-width:34em}
 .pg-play::before,.pg-play::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 .pg-play::before{top:0}.pg-play::after{bottom:0}
@@ -118,10 +118,18 @@ button.ribbon:hover{height:104px}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
 .bk-card .seg{margin:0 auto 6px}
+/* the acts, as a programme lists them; phones have the menu and the catalogue just below */
+.bk-acts{list-style:none;margin:2px 0 16px;padding:10px 0 0;border-top:1px solid var(--rule-2)}
+.bk-acts button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:34px;padding:5px 2px;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;font-family:var(--f-body);font-size:.93rem;white-space:nowrap}
+.bk-acts b{font-family:var(--f-poster);font-weight:500;font-size:1.06rem;white-space:nowrap}
+.bk-acts i{flex:1;min-width:8px;border-bottom:1.5px dotted var(--rule-2);transform:translateY(-3px)}
+.bk-acts button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (max-width:899px){.bk-acts{display:none}}
 .bk-prog{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);margin:10px 0 12px;padding-top:10px;border-top:1px dotted var(--rule-2)}
 .bk-title{box-shadow:none}
 .bk-hero{margin:6px auto 16px;max-width:300px}
 .bk-hero .cover-art{margin:0 auto;max-width:none}
+.pg-play,.bk-hero figcaption,.bk-hero figcaption span{text-wrap:balance}
 .bk-hero figcaption{font-family:var(--f-body);font-style:italic;font-size:1.02rem;color:var(--ink);margin-top:12px;line-height:1.45}
 .bk-hero figcaption span{display:block;font-size:.88rem;color:var(--muted)}
 .bk-stats{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;margin:4px auto 12px;padding:12px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);max-width:560px}

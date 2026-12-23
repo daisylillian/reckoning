@@ -101,8 +101,9 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .gap-blank{display:inline-block;min-width:4em;border-bottom:2px solid currentColor;text-align:center;opacity:.7}
 .gap-fill.right{color:var(--ok,#2c7a4b);font-weight:700}.gap-fill.wrong{color:var(--bad,#a3162c);font-weight:700}
 .seals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.seal-item{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px dashed var(--line,#aaa);border-radius:10px;opacity:.6}
-.seal-item.earned{opacity:1;border-style:solid;border-color:var(--gilt,#b8892e)}
+.seal-item{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px dashed var(--line,#aaa);border-radius:10px}
+.seal-item:not(.earned) .seal-art{opacity:.45}
+.seal-item.earned{border-style:solid;border-color:var(--gilt,#b8892e)}
 .seal-art svg{width:34px;height:34px}
 .port-level{display:grid;gap:6px}.pl-bar{display:block;height:14px;border:2px solid currentColor;border-radius:8px;overflow:hidden}.pl-bar i{display:block;height:100%;background:var(--red,#a3162c)}
 .pl-art svg{width:48px;height:48px}
@@ -258,7 +259,7 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
  --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
  --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
- --folder:#2a2619;--folder-2:#3a3422;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
+ --folder:#2c231e;--folder-2:#4a392c;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
  --note-bg:#e9dfcb;--note-ink:#1a1214;--note-muted:#4e4038;--note-acc:#8a1a30;
  --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
  --board:#162019;--board-ink:#f1ece0;
@@ -282,7 +283,7 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --frame:#050407;--wall:#1e1c29;--wall-2:#1b1925;--wainscot:#15131d;--sky-1:#0b1530;--sky-2:#22365a;--view:#e9dfcb;
  --glow:rgba(255,200,120,.10);--doorlight:#3a3424;--set:#050408;
  --velvet:#4e1020;--velvet-d:#2a0610;--velvet-l:#6c1c2e;--fringe:#a8873f;
- --folder:#2a2619;--folder-2:#3a3422;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
+ --folder:#2c231e;--folder-2:#4a392c;--index:#211f29;--index-rule:#34323f;--index-top:#ff6b61;
  --note-bg:#e9dfcb;--note-ink:#1a1214;--note-muted:#4e4038;--note-acc:#8a1a30;
  --ticket-1:#3a2730;--ticket-2:#3a3324;--ticket-3:#24303b;--ticket-e:#e9dfcb;--ticket-e-ink:#1a1214;
  --board:#162019;--board-ink:#f1ece0;
@@ -632,7 +633,7 @@ button.card.door:hover{transform:none}
 .tally b{font-family:var(--f-poster);font-weight:600;font-size:1.35rem;line-height:1.1;color:var(--port)}
 .tally span{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);line-height:1.25}
 
-.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,16.5cqi,6.6rem);line-height:.95;margin:10px 0 12px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
+.home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,15cqi,6rem);line-height:1.13;margin:4px 0 14px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
 .home-title::first-letter{color:var(--red)}
 .tp-dot{color:var(--red)}
 :root:is([data-theme="hard"],[data-theme="light"]) .home-title{color:var(--ink)}
@@ -734,7 +735,7 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .tp-greet{color:var(--ink)}
 .tp-ed{font-family:var(--f-bill);font-style:normal;letter-spacing:.06em;color:var(--red)}
 .pg-pres{font-family:var(--f-body);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0}
-.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 36;letter-spacing:-.015em;text-wrap:balance}
+.prog .home-title{font-size:clamp(2.3rem,11.5cqi,5rem);line-height:1.13;margin:4px 0 12px;text-shadow:none;font-variation-settings:"opsz" 36;letter-spacing:-.015em;text-wrap:balance}
 .pg-play{position:relative;font-family:var(--f-body);font-size:clamp(1.02rem,2.6cqi,1.22rem);color:var(--ink);padding:10px 0;margin:0 auto 14px;max-width:34em}
 .pg-play::before,.pg-play::after{content:"";position:absolute;left:12%;right:12%;height:4px;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
 .pg-play::before{top:0}.pg-play::after{bottom:0}
@@ -821,10 +822,18 @@ button.ribbon:hover{height:104px}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .bk-btn.pri{background:#a8262e;border-color:#a8262e;color:#fff8ec}}
 .bk-sh2{font-family:var(--f-head);font-weight:600;font-size:1.2rem;margin:10px 0 8px}
 .bk-card .seg{margin:0 auto 6px}
+/* the acts, as a programme lists them; phones have the menu and the catalogue just below */
+.bk-acts{list-style:none;margin:2px 0 16px;padding:10px 0 0;border-top:1px solid var(--rule-2)}
+.bk-acts button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:34px;padding:5px 2px;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;font-family:var(--f-body);font-size:.93rem;white-space:nowrap}
+.bk-acts b{font-family:var(--f-poster);font-weight:500;font-size:1.06rem;white-space:nowrap}
+.bk-acts i{flex:1;min-width:8px;border-bottom:1.5px dotted var(--rule-2);transform:translateY(-3px)}
+.bk-acts button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (max-width:899px){.bk-acts{display:none}}
 .bk-prog{font-family:var(--f-ui);font-size:.82rem;color:var(--muted);margin:10px 0 12px;padding-top:10px;border-top:1px dotted var(--rule-2)}
 .bk-title{box-shadow:none}
 .bk-hero{margin:6px auto 16px;max-width:300px}
 .bk-hero .cover-art{margin:0 auto;max-width:none}
+.pg-play,.bk-hero figcaption,.bk-hero figcaption span{text-wrap:balance}
 .bk-hero figcaption{font-family:var(--f-body);font-style:italic;font-size:1.02rem;color:var(--ink);margin-top:12px;line-height:1.45}
 .bk-hero figcaption span{display:block;font-size:.88rem;color:var(--muted)}
 .bk-stats{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;margin:4px auto 12px;padding:12px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);max-width:560px}
@@ -902,7 +911,7 @@ dialog::backdrop{background:rgba(20,8,12,.62);backdrop-filter:blur(2px)}
 .dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
 .x{border-radius:var(--round);padding:6px 14px;min-height:40px;font-family:var(--f-type);font-weight:400}
 /* the case file */
-dialog.ex-dlg{background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
+dialog.ex-dlg{max-width:min(1080px,calc(100vw - 24px));background:var(--folder);border:0;border-radius:4px;padding:46px 18px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px var(--folder-2)}
 dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left:18px;top:0;padding:6px 16px 5px;background:var(--folder-2);color:var(--ink);font-family:var(--f-type);font-size:.9rem;border-radius:0 0 8px 8px}
 /* sticky tabs down the right edge of the folder, like a marked-up acting edition */
 dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;height:120px;background:linear-gradient(var(--l-m) 0 18%,transparent 18% 20%,var(--l-i) 20% 38%,transparent 38% 40%,var(--l-f) 40% 58%,transparent 58% 60%,var(--l-a) 60% 78%,transparent 78% 80%,var(--l-l) 80%);opacity:.85;border-radius:2px 0 0 2px}
@@ -911,11 +920,10 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
 .ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.32rem;line-height:1.45;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
+.ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.42rem;line-height:1.42;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
 .ex-q p{margin:0}
 .ex-q::before{content:"";position:absolute;left:10px;top:-14px;width:13px;height:36px;background:var(--muted);-webkit-mask:var(--art-clip) center/contain no-repeat;mask:var(--art-clip) center/contain no-repeat}
-.ex-meta{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding-right:90px;margin-bottom:6px}
-.ex-meta::after{content:"";position:absolute;right:4px;top:-6px;width:76px;height:76px;background:var(--red);opacity:.7;transform:rotate(-12deg);-webkit-mask:var(--art-stamp) center/contain no-repeat;mask:var(--art-stamp) center/contain no-repeat;pointer-events:none}
+.ex-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
 .explode{display:grid;gap:14px;align-items:start;margin:12px 0;counter-reset:ex}
 @media (min-width:760px){.explode{grid-template-columns:1fr 1fr}.ex-stretch,.ex-chain,.ex-into{grid-column:1/-1}}
 .ex-box{counter-increment:ex;position:relative;border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:12px 14px 12px;background:var(--index);line-height:1.6;box-shadow:var(--lift)}
@@ -955,28 +963,30 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
    the sides, Writer's aims beneath. Each lens is an index card with a coloured badge (the department's icon). */
 .xp{--gap:14px;display:grid;gap:var(--gap);margin:14px 0;grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "m" "i" "f" "a" "l" "s"}
 @media (min-width:760px){.xp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"m q i" "l q f" "l a f" "s s s"}}
-.xp-q{grid-area:q;align-self:center;position:relative;padding:12px 6px}
+.xp-q{grid-area:q;align-self:start;position:relative;padding:14px 4px 6px}
+@media (min-width:760px){.ex-dlg .xp-q{position:sticky;top:18px}}
 .xp-q .ex-q{text-align:left}
-.xp-q::before{content:"";position:absolute;inset:-4px -8px;border:1.5px dashed color-mix(in oklab,var(--pencil),transparent 50%);border-radius:46%;pointer-events:none}
 .xp-zoomline{font-family:var(--f-hand);font-style:italic;color:var(--muted);font-size:1.02rem;margin:6px 0 0}
 mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m),transparent 65%) 55%);color:inherit;padding:0 2px}
-.xp-l{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px;padding:12px 14px 12px 60px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
+/* the badge, the name and its marks on one line, then the words and the box the full width of the card */
+.xp-l{--lc:var(--l-m);position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;align-content:start;column-gap:11px;background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--lc);border-radius:2px;padding:12px 14px 14px;min-height:62px;box-shadow:var(--lift);line-height:1.55}
+.xp-l>:is(.xp-p,.xp-core,.xp-note){grid-column:1/-1}
 .xp-l[data-lens="m"]{grid-area:m;--lc:var(--l-m)}.xp-l[data-lens="i"]{grid-area:i;--lc:var(--l-i)}.xp-l[data-lens="f"]{grid-area:f;--lc:var(--l-f)}.xp-l[data-lens="a"]{grid-area:a;--lc:var(--l-a)}.xp-l[data-lens="l"]{grid-area:l;--lc:var(--l-l)}
-.xp-l .xp-ic,.lens-item .xp-ic{position:absolute;left:12px;top:12px;width:38px;height:38px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--lc);color:#fff;box-shadow:0 2px 0 color-mix(in oklab,var(--lc),#000 30%);font-family:var(--f-poster);font-size:1.1rem}
+.lens-item .xp-ic{position:absolute;left:12px;top:12px}
+.xp-l .xp-ic,.lens-item .xp-ic{width:36px;height:36px;min-width:0;border-radius:50%;display:grid;place-items:center;background:var(--lc);color:#fff;box-shadow:0 2px 0 color-mix(in oklab,var(--lc),#000 30%);font-family:var(--f-poster);font-size:1.1rem}
 :root:is([data-theme="black"],[data-theme="dark"]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.xp-l,.lens-item) .xp-ic{color:#120e16}}
 .xp-l .xp-ic svg,.lens-item .xp-ic svg{width:23px;height:23px}
-.xp-h{font-family:var(--f-head);font-stretch:88%;font-weight:750;font-size:1.06rem;margin:0 0 3px;color:var(--lc)}
+.xp-h{font-family:var(--f-head);font-stretch:88%;font-weight:750;font-size:1.22rem;line-height:1.15;margin:0;color:var(--lc)}
 :root:is([data-theme="hard"],[data-theme="light"]) .xp-h{color:var(--ink)}
-.xp-core{font-family:var(--f-body);font-weight:600;font-size:.98rem;margin:0 0 4px}
-.xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.94rem;margin:0 0 6px}
+.xp-core{font-family:var(--f-body);font-weight:600;font-size:1rem;margin:9px 0 1px}
+.xp-p{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:.96rem;line-height:1.45;margin:0 0 8px}
 .xp-note{font-size:.98rem}
 .xp-note .ta,.xp-solo .ta{min-height:64px}
 .showm{font-family:var(--f-type);font-size:.85rem;background:none;border:1px dashed var(--rule-2);border-radius:var(--radius);padding:3px 10px;min-height:32px;margin-top:6px;color:var(--port)}
-.lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border-left:3px solid var(--lc,var(--gilt));padding:6px 10px;margin:6px 0 0}
-.xp[data-lvl="3"] .xp-l{padding-top:14px;min-height:64px}
+.lmodel{font-family:var(--f-hand);font-style:italic;font-size:1.06rem;line-height:1.45;color:var(--ink);background:color-mix(in oklab,var(--index),var(--lc,var(--gilt)) 10%);border:1px solid color-mix(in oklab,var(--lc,var(--gilt)),transparent 45%);padding:8px 12px;margin:8px 0 0}
+.xp[data-lvl="3"] .xp-l{align-items:start}.xp[data-lvl="3"] .xp-l>.xp-note{grid-column:2/-1;grid-row:1}
 .xp-solo{grid-area:s;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:12px 14px;box-shadow:var(--lift)}
-.xp[data-lvl="4"] .xp-q::before{border-style:dotted}
 .ex-help{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
 .ex-help .seg button{font-size:.84rem;padding:5px 10px;min-height:34px}
 .xp-note-all{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}
@@ -1086,11 +1096,6 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .act-card[data-go="act.end"] span,.act-card[data-go="act.end"] .act-no{color:var(--ticket-e-ink)}
 .act-card span{color:color-mix(in oklab,var(--ink),transparent 18%)}
 :root[data-theme="hard"] .act-card,:root[data-theme="light"] .act-card{outline:1.5px solid var(--ink);outline-offset:-1.5px}
-/* an act page carries its ticket */
-#v-act .kick{display:inline-block;padding:4px 16px 4px 22px;background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-1);color:var(--ink);font-family:var(--f-poster);font-size:1.05rem;transform:rotate(calc(var(--tilt) * -2deg));box-shadow:var(--lift)}
-:root[data-act="2"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-2)}
-:root[data-act="3"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-3)}
-:root[data-act="end"] #v-act .kick{background:radial-gradient(circle at 0 50%,var(--paper) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px),var(--ticket-e);color:var(--ticket-e-ink)}
 .act-bar{margin-bottom:14px}
 .beats{counter-reset:beat;list-style:none;padding-left:0}
 .beat{counter-increment:beat;position:relative;padding-left:2.4em;margin-bottom:.8em}
@@ -1110,6 +1115,7 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
 .album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
+.album .pc-main .path{justify-content:center}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
 :root:is([data-theme="hard"],[data-theme="light"]) .album{box-shadow:var(--lift);border:2px solid var(--ink)}
 :root:is([data-theme="hard"],[data-theme="light"]) .album .pc-main .tag{color:var(--ink)}
@@ -1193,6 +1199,23 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .aos tr.ao-AO1 td:first-child{border-left:5px solid var(--ao1)}.aos tr.ao-AO2 td:first-child{border-left:5px solid var(--ao2)}.aos tr.ao-AO3 td:first-child{border-left:5px solid var(--ao3)}.aos tr.ao-AO4 td:first-child{border-left:5px solid var(--ao4)}
 .advice-label{display:inline-block;font-family:var(--f-hand);font-style:italic;font-size:1rem;background:var(--hl);padding:0 8px;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
 .advice{}
+.pqy{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 30px;border-top:1px solid var(--rule-2);padding:18px 0 16px}
+.pqyl .pqy:last-child{border-bottom:1px solid var(--rule-2)}
+.pqy-h h3{font-family:var(--f-poster);font-weight:500;font-size:2.15rem;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
+.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:.74rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
+.pqy-l{list-style:none;margin:0;padding:0}
+.pqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start}
+.pqr+.pqr{border-top:1px dotted var(--rule-2);margin-top:14px;padding-top:14px}
+.pqr .pq-q{margin:0;max-width:56ch;font-size:1.12rem;font-weight:500;line-height:1.42}
+.pqr-m{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+/* the same button stands in the same place all the way down the list */
+.pqr .row{margin:0;display:grid;grid-template-columns:92px 90px 122px 98px;gap:2px 0;justify-items:start}
+.pqr .row .btn{white-space:nowrap}
+.btn.sm.pq-lk{border-color:transparent;background:none;box-shadow:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.24em;padding-inline:7px}
+.btn.sm.pq-lk:hover{text-decoration-color:currentColor;background:var(--hl)}
+.pqy-n{margin:12px 0 0;max-width:66ch;font-size:.88rem;font-style:italic;line-height:1.5;color:var(--muted)}
+@media (max-width:1100px){.pqr{grid-template-columns:minmax(0,1fr)}.pqr .row{display:flex;flex-wrap:wrap}}
+@media (max-width:640px){.pqy{grid-template-columns:minmax(0,1fr);gap:10px}.pqy-h{display:flex;align-items:baseline;gap:14px}.pqy-h p{margin:0}.pqy-h span{display:inline}.pqy-h span+span::before{content:"· "}}
 .pastqs{list-style:none;padding:0;display:grid;gap:12px}
 .pastq{background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:12px 14px;border-radius:2px;box-shadow:var(--lift)}
 .pq-meta{font-family:var(--f-type);font-size:.88rem;color:var(--muted);margin:0 0 6px}
@@ -1464,6 +1487,9 @@ svg.st path{fill-rule:evenodd}
 .st .st-ghost{opacity:.7}
 /* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
 svg.st-emb{--lp-paper:var(--card,#fbf6ee);--st-ink:var(--ink)}
+svg.st-mo{--lp-paper:var(--paper);--st-ink:var(--ink)}
+/* a figure against the light is dark in every lighting */
+.st .qn{fill:#1d1018}
 svg.st-plate{overflow:hidden;border-radius:1px}
 :root:is([data-theme="black"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}}
@@ -1743,13 +1769,22 @@ details.fold>summary{padding:8px 12px}
 .sbhead{align-items:center}.sbhead .sbht{flex:1;min-width:0}
 .sbhead-ic{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--card);border:1.5px solid var(--rule-2)}.sbhead-ic svg{width:62px;height:62px}
 @media (max-width:560px){.sbhead-ic{width:64px;height:64px}.sbhead-ic svg{width:44px;height:44px}}
-.sbhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:28px;align-items:center}
+.sbhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.02fr);gap:34px;align-items:center}
 .sbv .sbhero.head .h2{font-size:clamp(2.6rem,8vw,4.4rem);line-height:1}
 .sbepi{margin:16px 0 12px;padding:0;border:0}
 .sbepi p{font-family:var(--f-head);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.4;margin:0}
 .sbepi cite{display:block;font-family:var(--f-type);font-style:normal;font-size:.85rem;color:var(--red);margin-top:4px}
 .sbhero-art{margin:0}.sbhero-art svg{display:block;width:100%;height:auto}
-@media (max-width:700px){.sbhero{grid-template-columns:1fr}.sbhero-art{max-width:260px;justify-self:center;order:-1}}
+@media (max-width:760px){.sbhero{grid-template-columns:1fr;gap:16px}.sbhero-art{order:-1}}
+/* the line of inquiry: five tags on the red thread (src/art/48-stepline.js); a kept step's tag is sealed */
+.loi-c{fill:var(--card);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.loi-n{font-family:var(--f-poster);font-weight:700;font-size:28px;font-variation-settings:"opsz" 6;fill:var(--red);stroke:var(--red);stroke-width:.7;font-variant-numeric:lining-nums}
+.loi-k{display:none}
+:is(.k-story .loi-story,.k-people .loi-people,.k-ideas .loi-ideas,.k-quotes .loi-quotes,.k-essay .loi-essay) .loi-k{display:inline}
+.loi{animation:loi-swing 2.2s cubic-bezier(.3,.1,.3,1) both;animation-delay:calc(.35s + var(--i,0) * .28s)}
+@keyframes loi-swing{0%{opacity:0;transform:rotate(10deg)}14%{opacity:1}34%{transform:rotate(-6deg)}58%{transform:rotate(3.4deg)}80%{transform:rotate(-1.4deg)}100%{transform:none}}
+html[data-calm] .loi{animation:none}
+@media (prefers-reduced-motion:reduce){.loi{animation:none!important}}
 .sbkick{font-family:var(--f-type);color:var(--muted);font-size:.95rem;margin:0 0 4px}
 .sbv .sbhead .h2,.sbv .sbhero .h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 6px}
 .sbv .lede{font-size:1.15rem}
@@ -2033,15 +2068,15 @@ details.fold>summary{padding:8px 12px}
 .bo-left .lab{display:block}
 
 /* the 1945 poster */
-.pst-ctl{display:grid;gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;border-radius:18px;max-width:100%}
-.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;justify-self:stretch;min-width:0}@media (max-width:520px){.pst-mots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pst-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;max-width:100%}
+.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;justify-self:stretch;min-width:0}@media (max-width:520px){.pst-mots{grid-template-columns:repeat(3,minmax(0,1fr))}.pst-mot small{font-size:.7rem}}
 .pst-mot{min-width:0;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);cursor:pointer;font-family:var(--f-ui);color:var(--ink)}
 .pst-mot span{display:block;width:100%;--lp-paper:#efe1c3;--lp-ink:#1d1424;--lp-red:#c8233a;--lp-gold:#e8b23e;--lp-dusk:#4a3b4a;background:#efe1c3;border-radius:3px;height:84px;overflow:hidden;display:flex;align-items:center;justify-content:center}.pst-mot span>svg{display:block;width:100%;height:100%;max-height:84px}.pst-mot span .mount{display:block;width:56px;height:auto;max-height:76px;margin:0 auto}
 .pst-mot small{font-size:.74rem;line-height:1.2;text-align:center}
 .pst-mot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pri);border-color:var(--pri)}
 .pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
 .pst-fig.is-mot{background:none;position:relative;min-height:120px;overflow:hidden}.pst-fig.is-mot>svg{position:absolute;inset:6px 22px;width:calc(100% - 44px);height:calc(100% - 12px)}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
-.pst-lines{display:flex;flex-wrap:wrap;gap:6px}.pst-lines .chip{cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.pst-lines{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}.pst-lines .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font:inherit;font-size:.9em}.pst-lines .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
 .pst{--p-bg:#efe1c3;--p-ink:#1d1424;--p-hi:#c8233a;margin:0 auto;max-width:420px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 22px;gap:8px;
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
 .pst[data-pal="green"]{--p-bg:#e9e3cc;--p-ink:#1f3d2f;--p-hi:#4c7a4e}
@@ -2297,11 +2332,6 @@ figure.plate:hover{transform:translateY(-2px)}
 .stamp-ring text{font-family:var(--f-type,var(--f-ui));font-size:9.6px;letter-spacing:.06em;fill:var(--red);opacity:.7}
 .head.has-art .page-art{margin-right:14px;margin-top:14px}
 
-/* the kicker over each page title is a ticket stub */
-.head>.kick{display:inline-block;justify-self:start;padding:3px 16px 3px 18px;margin-bottom:10px;background:radial-gradient(circle at 0 50%,var(--paper) 5px,transparent 5.5px),radial-gradient(circle at 100% 50%,var(--paper) 5px,transparent 5.5px),var(--ticket-1);color:var(--ink);border-left:1px dashed color-mix(in oklab,var(--ink),transparent 70%)}
-:root[data-act="2"] .head>.kick{background-color:var(--ticket-2)}
-:root[data-act="3"] .head>.kick{background-color:var(--ticket-3)}
-
 /* each folded section is filed under a tab: its numeral sits on a manila tab */
 details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--ticket-2),transparent 30%);border-bottom:2px solid var(--red);opacity:1;line-height:1.1}
 .page-art{line-height:0}
@@ -2375,6 +2405,9 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 /* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
 .mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
 .mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
+/* Step by step hides Your trail without taking it off the page, so its path needs the same room */
+@media (min-width:641px){.mast:has(.yr)~#main>#v-steps{padding-top:44px!important}}
+@media (max-width:640px){.mast:has(.yr)~#main>#v-steps{padding-top:14px!important}}
 
 /* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
    space, and the page below clears the bulbs instead of meeting them */
@@ -2704,7 +2737,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
    (44px, small buttons and chips 40px, the toolbar 40px); the toolbar lettering above is at Hereafter's size (.74rem here, where the root is 16px) */
 @media (max-width:640px){
  .seg button,.tog,.btn,.opt{min-height:44px}
- .btn.sm,button.chip,.chip{min-height:40px}
+ .btn.sm,button.chip{min-height:40px}
  .tools .tog,.tools .seg button,.tools>.disp>.tog{min-height:40px}
  .quotes>.quote .q-actions .btn{min-height:40px}
 }
@@ -2804,7 +2837,7 @@ html[data-calm] .lot-who.said .lot-said{animation:none}
 .eggcard .ec-top{margin:0 0 4px;font-family:var(--f-poster);font-style:italic;font-size:.98rem;color:var(--band-acc)}
 .eggcard .ec-top b{font:inherit;color:inherit;margin:0}
 .eggcard .ec-h{margin:0 0 8px;font-family:var(--f-head);font-weight:500;font-size:1.3rem;line-height:1.18;color:var(--band-ink)}
-.eggcard .ec-q{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid color-mix(in oklab,var(--red),#fff 30%);font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
+.eggcard .ec-q{margin:0 0 8px;padding:0;font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
 .eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
 .eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--band-acc);margin:0 0 8px}
 .eggcard .yr-who{font-family:var(--f-ui);font-size:.86rem;color:var(--band-muted)}
@@ -2900,8 +2933,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 @keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
 .tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tr-lab em{font-style:italic}
-.tr-opts .tog[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:#fff}
-.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--string)}
+.tr-opts .tog[aria-pressed="true"]{--on:color-mix(in oklab,var(--string),#000 14%);background:var(--on);border-color:var(--on);color:#fff}
+.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
 .tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
 .tr-count b{font-size:2.6rem;font-style:italic}
@@ -3015,9 +3048,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 
 /* Set C part 2: the five lenses sit where Hereafter's do (Meaning and Imagery, Feeling and Writer's aims, Link across the foot), each with its AO tags */
 @media (min-width:760px){.ex-dlg .xp,.xp{grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
-.xp-l .xp-ao{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.xp-l .xp-ao{grid-column:3;display:flex;gap:4px}
 .xp-l .xp-ao .ao-tag{font-size:.66rem;padding:0 6px;background:transparent}
-.xp-l .xp-h{padding-right:92px}
 .xp[data-lvl="3"] .xp-ao{display:none}
 
 /* Set C part 2: each game says in one line what it trains, as on Tidings */
@@ -3058,7 +3090,7 @@ details.panel>summary .pn-n{grid-column:1;grid-row:1;align-self:center;display:i
   background:var(--red);color:var(--paper);font-family:var(--hl-label);font-size:.74rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 details.panel>summary .ph3{grid-column:2;grid-row:1;margin:0;font-family:var(--hl-title);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.15;font-weight:500;letter-spacing:0;color:var(--ink);text-transform:none}
 details.panel>summary .pn-note{grid-column:2;grid-row:2;margin-top:3px;font-family:var(--f-body);font-style:italic;font-size:.95rem;line-height:1.4;color:var(--muted)}
-details.panel>summary::after{grid-column:3;grid-row:1/span 2;align-self:center;content:"Open"!important;width:auto!important;height:auto!important;
+details.panel>summary::after{grid-column:3;grid-row:1;align-self:center;content:"Open"!important;width:auto!important;height:auto!important;
   background:none!important;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:0!important;padding:5px 9px 4px;
   font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;color:var(--ink);transform:none!important}
 details.panel[open]>summary::after{content:"Close"!important}
@@ -3103,6 +3135,10 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .tl-card:last-child{border-right:0}
 .tl-card:hover{background:color-mix(in oklab,var(--paper),var(--ink) 4%)}
 .tl-card.on{outline:1px solid var(--red);outline-offset:-1px;background:color-mix(in oklab,var(--paper),var(--red) 6%)}
+.tl-pic{align-self:stretch;margin:-10px -12px 6px;display:block}
+.tl-pic svg{display:block;width:100%;height:auto}
+.tl-fig{border:1px solid var(--rule);background:var(--paper);margin:0 0 16px}
+.tl-fig svg{display:block;width:100%;height:auto}
 .tl-card .tl-sym{width:38px;height:38px;margin-bottom:4px}
 .tl-card .tl-sym svg{width:100%;height:100%;display:block}
 .tl-no{color:var(--muted);font-size:.62rem}
@@ -3175,6 +3211,8 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* filter pills a size smaller, as on Hereafter and Tidings */
 .qchipf{font-size:.92rem!important;min-height:34px!important;padding:3px 11px!important}
+/* on a phone each filter is one row, swiped sideways, so the quotations start on the first screen */
+@media (max-width:640px){.qfc-r:not(.qfc-w)>.qfc-o{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--gutter) * -1);padding:1px var(--gutter) 1px 0}.qfc-r:not(.qfc-w)>.qfc-o::-webkit-scrollbar{display:none}.qfc-r:not(.qfc-w)>.qfc-o>.qchipf{flex:none}}
 
 /* Chain of events: a plain ruled case board and a numbered list, like the Timeline (12 Dec 2026) */
 .view figure.loom-art{border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--rule-2);padding:14px;margin:6px 0 22px}
@@ -4236,8 +4274,7 @@ const ART={
   seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
- /* Step by step: a stamp for each of the five steps, one for each of the ten moments, and the plate on the start page
-    (the Inspector at the foot of the stairs, the red thread climbing them one step at a time) */
+ /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
  const SBS={story:"chain",people:"bust",ideas:"spool",quotes:"lens",essay:"nib"};
  ART.sbs={};for(const k in SBS)ART.sbs[k]=emb(S[SBS[k]](),"em-"+SBS[k]);
  const SBM={dinner:"glass",bell:"bell",sacked:"factory",milwards:"cameo",gerald:"coupe",sybil:"gavel",eric:"tumbler",speech:"trilby",hoax:"masks",phone:"phone"};
@@ -4272,6 +4309,8 @@ const ART={
   morality:"scales",wellmade:"stage",thriller:"lens",time:"clock",domestic:"lamp","three-times":"hourglass",daldry:"stilts",1946:"ticket"};
  const ctx=k=>plate(200,200,C("qgl",100,100,76)+at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
 
+ /* the tools, for the picture files that come after this one (47-moments.js) */
+ ART.kit={NS,P,C,E,R,L,G,TH,S,at,star};
  ART.plate=ART.plate||{};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
  for(const k in PERS)ART.plate["collage."+k]=PERS[k];
@@ -4337,7 +4376,6 @@ const ART={
 <filter id="st-e" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
- ART.sbhero=plate(240,200,C("qgl an-gl",168,64,62)+at(150,122,2.5,S.stairs())+figure(44,182,70)+TH("M58 176C92 170 104 150 126 146S150 124 168 118S186 98 196 74",2.6,1),{cls:"sb-hero"});
 })();
 
 /* PLATES: the title page's cover and the four act plates, redrawn as lit rooms and a lit house (22 Dec 2026). They keep the
@@ -4462,6 +4500,61 @@ const ART={
   +`<g class="ring">${G("translate(78 126) scale(1.7)",P("qk","M-10-34H10L5.4-25H-5.4Z")+R("qk",-3.6,-26,7.2,58)+P("qk","M-18 50C-16 38-8 32-3 31H3C8 32 16 38 18 50Z")+E("qk",0,50,18,4)+L("qs","M-2-14H-14",2.6)+P("qk","M-25-20H-11V-14H-15V6H-11V12H-25V6H-21V-14H-25Z")+R("qr",-4,-6,8,3)+C("qp",0,42,3.4))}</g>`
   +TH("M44 148Q34 190 56 212T122 226Q160 232 150 252T96 262",2.4,1)
   +`<g class="rng">${L("qsr","M108 72Q118 80 118 94M118 62Q134 76 133 98M48 72Q38 80 38 94M38 62Q22 76 23 98",2.6)}</g>`);
+})();
+
+/* MOMENTS: a stamp for each of the seventeen moments on The play, in the house rules of 45-stamps.js (one ink, gaslight
+   gold where there is light). The red thread crosses every picture and leaves each one at the height it enters the next,
+   so along a row of moments it is one line: Eva's story, running under everybody else's. 240 by 132; keys are act.moment. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit)return;
+ const {NS,P,C,E,R,L,G,TH,S,at}=ART.kit;
+ const Y=110,mo=(body,th,o)=>`<svg ${NS} class="st st-mo" viewBox="0 0 240 132" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${C("qgl an-gl",(o&&o.x)||120,(o&&o.y)||60,(o&&o.r)||52)}${body}${[].concat(th).map((d,i)=>TH(d,3,i)).join("")}</g></svg>`;
+ const bust=(id,x,y,s,flip)=>{const m=String(ART.person&&ART.person[id]||"").match(/<g class="cut">([\s\S]*?)<\/g>/);return m?`<g class="qk" transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-60 -80)">${m[1].replace(/ class="[^"]*"/g,"")}</g>`:""};
+ /* a luggage label: the name Eva used, struck out; and the one she took, with its flower */
+ const label=(x,y,r,b)=>`<g transform="translate(${x} ${y}) rotate(${r})">${P("qk","M-30 -16L-22 -24H30V24H-22L-30 16Z")}${C("qp",-21,0,3.4)}${b}</g>`;
+ const daisy=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,1,2,3,4,5,6,7].map(i=>E("qp",0,-8.4,3.3,6.4,`rotate(${i*45})`)).join("")}${C("qg",0,0,4.2)}</g>`;
+ ART.moment={
+  /* Act 1 */
+  "1.1":mo(at(74,58,1.35,S.coupe(),-9)+at(166,58,1.35,S.coupe(),9)+at(120,64,1.15,S.ring()),`M0 ${Y}C40 112 84 116 104 98S116 74 122 82S128 112 160 113S220 109 240 ${Y}`),
+  "1.2":mo(at(150,57,1.62,S.ship())+at(52,66,1.05,S.hat()),`M0 ${Y}Q14 100 28 ${Y}T56 ${Y}T84 ${Y}T112 ${Y}T140 ${Y}T168 ${Y}T196 ${Y}T224 ${Y}Q232 105 240 ${Y}`,{x:152}),
+  "1.3":mo(C("qg",120,58,46)+at(120,60,1.45,S.bell())+L("qsr","M64 34Q52 58 64 82M176 34Q188 58 176 82",3.6)+L("qsr","M48 24Q32 58 48 92M192 24Q208 58 192 92",2.6),`M0 ${Y}C50 114 84 112 120 112S196 113 240 ${Y}`),
+  "1.4":mo(at(98,58,1.5,S.photo())+at(166,68,1.05,S.notebook(),9),`M0 ${Y}C36 108 62 70 88 16M88 16C120 40 134 60 152 40S214 106 240 ${Y}`,{x:98}),
+  "1.5":mo(at(66,58,1.45,S.factory())+E("qk",172,66,38,8.6)+P("qk","M152 64Q150 34 172 33Q194 34 192 64Z")+P("qr","M151.6 52H192.4V60.4H151.6Z")+P("qr","M190 50Q206 36 204 54Q202 62 191 59Z")+R("qk",169.6,74,4.8,26)+R("qk",156,98,32,5,1.5),`M0 ${Y}H22C70 112 96 116 118 98S146 60 156 56M190 56C206 74 208 106 240 ${Y}`,{x:172,y:58,r:42}),
+  "1.6":mo(label(72,52,-8,R("qp",-8,-12,30,3.4)+R("qp",-8,-3,30,3.4)+R("qp",-8,6,18,3.4)+L("qsr","M-14 14L28 -16",4.4))+label(164,66,7,daisy(8,0,1.35)),`M0 ${Y}C24 104 34 70 51 55M51 55C84 86 110 88 143 64M143 64C130 96 190 116 240 ${Y}`,{x:172,y:66,r:44}),
+  /* Act 2 */
+  "2.1":mo(at(74,58,1.5,S.stage())+at(172,58,1.35,S.key(),-28),`M0 ${Y}C50 112 104 116 124 100S138 74 150 70S176 112 240 ${Y}`,{x:74}),
+  "2.2":mo(at(146,56,1.55,S.ring()),[`M0 ${Y}C46 110 84 104 112 88Q124 80 134 84`,`M172 94C190 104 212 109 240 ${Y}`],{x:146}),
+  "2.3":mo(at(82,62,1.5,S.gavel())+`<g transform="rotate(7 172 58)">${R("qk",146,20,52,74,2)}${[30,38,46].map(y=>R("qp",154,y,36,3.2)).join("")}${L("qsr","M156 58L188 84M188 58L156 84",5.4)}</g>`,`M0 ${Y}C60 114 126 112 160 112S214 111 240 ${Y}`,{x:172,y:58,r:46}),
+  "2.4":mo(at(76,60,1.3,S.tumbler())+at(160,60,1.75,S.lens()),`M0 ${Y}C36 112 60 113 92 112C132 110 118 60 146 50S168 108 240 ${Y}`,{x:150,y:50,r:46}),
+  "2.5":mo(P("qk","M70 6H170V108H70Z")+R("qg",84,18,72,90)+C("qn",120,44,9.4)+P("qn","M103 108L107 66Q109 56 120 56T133 66L137 108Z")+P("qgl","M84 108H156L186 130H54Z")+P("qk","M156 18L176 30V114L156 108Z")+C("qp",171,72,2),`M0 ${Y}C40 110 60 112 86 111S180 114 240 ${Y}`,{r:1}),
+  /* Act 3 */
+  "3.1":mo(at(80,62,1.4,S.tumbler())+at(166,58,1.35,S.coins()),`M0 ${Y}C44 113 84 113 116 111S186 112 240 ${Y}`,{x:80}),
+  "3.2":mo(bust("birling",70,62,.92,true)+bust("eric",172,62,.92,false),[`M0 ${Y}C36 112 84 116 110 108L116 101`,`M127 103C140 114 200 112 240 ${Y}`],{r:46}),
+  "3.3":mo(at(150,54,1.7,S.flame())+at(70,70,1.25,S.trilby()),`M0 ${Y}C40 113 88 112 120 112S200 112 240 ${Y}`,{x:150}),
+  "3.4":mo(at(120,38,1.35,S.trilby())+at(120,80,1.35,S.mask()),`M0 ${Y}C30 110 56 92 78 74M162 74C184 92 210 110 240 ${Y}`),
+  "3.5":mo(at(120,58,1.7,S.masks()),`M0 ${Y}C48 114 88 108 120 112S190 112 240 ${Y}`),
+  "3.6":mo(at(120,54,1.6,S.phone())+L("qsr","M66 26Q54 48 66 70M174 26Q186 48 174 70",3.6)+L("qsr","M50 16Q34 48 50 80M190 16Q206 48 190 80",2.6),`M0 ${Y}C34 112 52 116 74 112S94 98 104 100`)};
+})();
+
+/* STEP BY STEP, THE START PAGE: a line of inquiry (23 Dec 2026). The red thread is pinned up under a hanging lamp and five
+   evidence tags hang along it, one for each step and with that step's own stamp. A step with all three ticks gets its tag
+   sealed: the page adds the class k-<step id> to the figure (src/views/09-steps.js) and src/styles/78-steps.css shows the seal.
+   The thread draws in and the tags swing once and settle; both are still under calm motion and reduced motion. */
+(()=>{
+ const K=typeof ART!=="undefined"&&ART.kit;if(!K)return;
+ const {NS,P,C,R,L,TH,S,at}=K;
+ const TAGS=[["story","chain",78,144,-3],["people","bust",200,134,2.4],["ideas","spool",322,124,-1.8],["quotes","lens",444,114,2.8],["essay","nib",566,104,-2.4]];
+ const tag=([id,sym,x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="loi loi-${id}" style="--i:${i}">`
+  +P("loi-c","M-47 36L-25 13H25L47 36V150H-47Z")+C("qs",0,29,5.4).replace("/>",` style="stroke-width:2.6"/>`)
+  +L("qsr","M0 -1Q-7 14 -1.6 27M0 -1Q7 14 1.6 27",2.4)
+  +at(0,77,.98,S[sym]())+L("qs","M-31 113H31",1.6)+`<text class="loi-n" x="0" y="139" text-anchor="middle">${i+1}</text>`
+  +`<g class="loi-k">`+C("qr",35,140,17)+L("qsp","M27 141L33 147L44 133",4)+`</g></g></g>`;
+ ART.sbhero=`<svg ${NS} class="st st-mo st-line" viewBox="0 0 644 312" aria-hidden="true" focusable="false"><g filter="url(#st-p)">`
+  +P("qgl an-gl","M298 54H346L566 312H78Z")
+  +R("qk",320.4,0,3.2,22)+P("qk","M314 20H330L334 30C352 33 364 42 368 56H276C280 42 292 33 310 30Z")+P("qg","M304 56H340Q338 68 322 68T304 56Z")
+  +TH("M8 132Q44 158 78 144Q140 162 200 134Q262 152 322 124Q384 142 444 114Q506 132 566 104Q604 108 636 76",3.6,0)
+  +TAGS.map(tag).join("")+C("qk",8,132,6)+C("qk",636,76,6)
+  +`</g></svg>`;
 })();
 
 /* THE EVIDENCE BOARD: ART.loom (the slot keeps its old name). After Daisy's references of red thread and linked figures, and her
@@ -9042,7 +9135,7 @@ function render(keep){
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
-  if(!same){RENDERS++;try{trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
+  if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
   try{setTimeout(checkSeals,80)}catch(e){}
   const st=$("#t-steps");if(st){const on=r.v==="steps";st.setAttribute("aria-pressed",String(on));st.title=on?"Back to the full guide, where you were":"A calmer route: one thing at a time";const sl=$("span",st);if(sl)sl.textContent=on?"Full site":"Step by step"}
   setStick();
@@ -9336,7 +9429,7 @@ function exChainHTML(q,e){
 function lensBox(q,k){
   const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id;
   return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4><span class="xp-ao">${(LENS_AO[k]||[]).map(a=>`<span class="ao-tag">${a}</span>`).join("")}</span>
-   <p class="xp-p">${esc(lensAsk(q,k))}</p><p class="xp-core">${esc(L[3])}</p>
+   <p class="xp-core">${esc(L[3])}</p><p class="xp-p">${esc(lensAsk(q,k))}</p>
    <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note",3,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
 function exHTML(id){
@@ -9629,7 +9722,7 @@ function timelineHTML(a,b){
   const line=`<section class="tl" aria-label="${esc(TL_WHOLE)}"><p class="tl-l">${esc(TL_WHOLE)}</p><div class="tl-line">${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
      <button type="button" class="tl-gh" data-go="play.${gr.n}.1"><span class="tl-r">${tlRoman(gr.n)}</span> ${esc(gr.tag||"")}</button>
      <div class="tl-dots">${gr.ms.map(mm=>`<button type="button" class="tl-d${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}" title="${esc(mm.n+"."+mm.i+" "+mm.t)}" aria-label="${esc(mm.n+"."+mm.i+", "+mm.t)}"${mm===m?' aria-current="step"':""}><i></i><span>${mm.n}.${mm.i}</span></button>`).join("")}</div></div>`).join("")}</div></section>`;
-  const card=mm=>`<button type="button" class="tl-card${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}"${mm===m?' aria-current="true"':""}>${mm.sym&&artOf("symbol",mm.sym)?`<span class="tl-sym" aria-hidden="true">${artOf("symbol",mm.sym)}</span>`:""}<span class="tl-no">${mm.n}.${mm.i}</span><b>${esc(mm.t)}</b>${mm.sum?`<span class="tl-s">${esc(tlShort(mm.sum))}</span>`:""}${mm===m?`<span class="tl-open">Open</span>`:""}</button>`;
+  const card=mm=>`<button type="button" class="tl-card${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}"${mm===m?' aria-current="true"':""}>${mm.pic?`<span class="tl-pic" aria-hidden="true">${mm.pic}</span>`:mm.sym&&artOf("symbol",mm.sym)?`<span class="tl-sym" aria-hidden="true">${artOf("symbol",mm.sym)}</span>`:""}<span class="tl-no">${mm.n}.${mm.i}</span><b>${esc(mm.t)}</b>${mm.sum?`<span class="tl-s">${esc(tlShort(mm.sum))}</span>`:""}${mm===m?`<span class="tl-open">Open</span>`:""}</button>`;
   const qs=arr(m.q).filter(id=>QUOTE(id));
   const mo=`<article class="tl-mo" aria-labelledby="tl-t">
    <div class="tl-main"><p class="tl-meta">${esc(actLabel(g.n))} · Moment ${i} of ${g.ms.length}</p>
@@ -9638,7 +9731,7 @@ function timelineHTML(a,b){
     ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
     ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
     <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
-   <aside class="tl-side">${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
+   <aside class="tl-side">${m.pic?`<div class="tl-fig" aria-hidden="true">${m.pic}</div>`:""}${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
    <nav class="tl-pn" aria-label="Moments">${prev?`<button type="button" class="tl-pv" data-go="play.${prev.n}.${prev.i}"><span>Previous · ${prev.n}.${prev.i}</span><b>${esc(prev.t)}</b></button>`:"<span></span>"}${next?`<button type="button" class="tl-nx" data-go="play.${next.n}.${next.i}"><span>Next · ${next.n}.${next.i}</span><b>${esc(next.t)}</b></button>`:"<span></span>"}</nav>
   </article>`;
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"")}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
@@ -9648,7 +9741,7 @@ const tlShort=s=>{s=String(s).replace(/<[^>]+>/g,"");const c=s.search(/[.;:](\s|
 /* adapter: the acts and their moments come from MOMENTS (content/moments.js), what happens from ACTS[n].onstage */
 const TL_WHOLE="The whole play · tap a moment",TL_READ="";
 function TL_GROUPS(){const M=typeof MOMENTS!=="undefined"?MOMENTS:{};return ACTL.filter(a=>M[a.n]).map(a=>{const g=M[a.n];
-  return {n:a.n,tag:g.tag,bigQ:g.bigQ,ms:arr(g.moments).map((m,k)=>({n:a.n,i:k+1,t:m.t,sum:arr(a.onstage)[m.beat]||"",q:arr(m.q)}))}})}
+  return {n:a.n,tag:g.tag,bigQ:g.bigQ,ms:arr(g.moments).map((m,k)=>({n:a.n,i:k+1,t:m.t,sum:arr(a.onstage)[m.beat]||"",pic:artOf("moment",a.n+"."+(k+1)),q:arr(m.q)}))}})}
 /* ================= VIEWS: the play, acts, the chain ================= */
 const actCard=a=>{const done=U.studied["act."+a.n];
   return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}">${artOf("cover",a.n)?`<span class="act-cov" aria-hidden="true">${artOf("cover",a.n)}</span>`:""}<span class="act-no">${a.n==="end"?"End":"Act "+esc(a.n)}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
@@ -9908,11 +10001,20 @@ VIEWS.exam=()=>{
   ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
   ${panel("tools","Tools for the exam",`<div class="cards tools"><button type="button" class="card" data-go="pastq"><b>Past questions</b><span>Every question to choose from, with a plan button.</span></button><button type="button" class="card" data-go="decode"><b>Question decoder</b><span>Find the command and the focus.</span></button><button type="button" class="card" data-go="models"><b>Model answers</b><span>Annotated by objective, a full essay, and a guess-the-grade game.</span></button><button type="button" class="card" data-go="write.thesis"><b>Plan an essay</b><span>Build a thesis, plan paragraphs, and see worked examples fade away.</span></button><button type="button" class="card" data-go="steps"><b>Step by step</b><span>The calmer route, one small step at a time.</span></button></div>`)}
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
+/* every past question in one list, newest first: the year stands once beside its questions, and one row of chips narrows the
+   list to a theme. A question you have begun says so. */
+const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
+const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p><p class="pqr-m">${esc([p.n&&p.n!=="?"?"Question "+(+p.n||p.n):"",p.focus?"Focus: "+String(p.focus).replace(/ \/ /g,", "):""].filter(Boolean).join(" · "))} ${pqBadge(p)}</p></div>
+   <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=()=>{
-  const years=yearsOf(PQL);
+  const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL;
+  const year=y=>{const ps=list.filter(p=>String(p.year)===y),f=ps[0],notes=[...new Set(ps.map(p=>p.note).filter(Boolean))];
+    return `<section class="pqy" aria-labelledby="pn-y${esc(y)}"><div class="pqy-h"><h3 id="pn-y${esc(y)}">${esc(y)}</h3><p>${[String(f.series||"").replace(y,"").trim(),f.paper].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(" ")}</p></div><div><ul class="pqy-l">${ps.map(pqRow).join("")}</ul>${notes.map(n=>`<p class="pqy-n">${esc(n)}</p>`).join("")}</div></section>`};
   return `${head("Paper 2, Section A","Past questions","Choose a question, plan it, and see how it is built. A question marked as reported has not yet been checked against the paper.")}
-  ${PQL.length?years.map(y=>panel("y"+y,y==="Specimen"?"Specimen paper":y,`<ul class="pastqs">${PQL.filter(p=>String(p.year)===y).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm")+(pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm"):"")+(MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm"):""))).join("")}</ul>`)).join(""):empty("No past questions written yet")}
+  ${PQL.length?`<div class="qfc">${qfcRow("Theme",[["","Any theme"]].concat(ths.map(i=>[i.id,i.name||i.title||themeName(i.id)])),th?th.id:"","pqTheme")}</div><p class="qf-count" role="status">Showing ${list.length} of ${PQL.length} questions</p><div class="pqyl">${yearsOf(list).map(year).join("")}</div>`:empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
+const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
+ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
   return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
@@ -10046,7 +10148,7 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who))}, Act ${ep.act}</cite></blockquote>`:""}
    <p class="lede">The Inspector takes one person at a time. So can you: the play, the people, the ideas and the quotations in small pieces, then one paragraph of your own.</p></div>
-   ${artOf("sbhero")?`<figure class="sbhero-art" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
+   ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
   <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through An Inspector Calls.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through An Inspector Calls. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
    <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}"><span class="n" aria-hidden="true">${s.n}</span>${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<b>${esc(s.h)}</b><span class="sbgoal">${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
@@ -10653,13 +10755,13 @@ const eggsLeft=()=>EGGS.filter(e=>!eggFound(e.id));
 /* a found secret: no big pop-up. The thing you found gives a soft gilt ripple where it is, and Edna's calling card slides
    in at the foot of the page with the secret and a way to look closer. It waits while the pointer is over it and goes by
    itself; nothing flashes. The full riddle and reveal stay on Edna's list. */
-let EGGT=null;
+let EGGT=null,EGGAT=0;
 function eggPop(el){if(!el||!el.isConnected)return;el.classList.remove("egg-pop");void el.offsetWidth;el.classList.add("egg-pop");setTimeout(()=>el.classList.remove("egg-pop"),2400)}
 function eggReveal(e,quiet){
   const c=$("#eggcard");if(!c)return;const q=e.qid&&QUOTE(e.qid);
   c.innerHTML=`<span class="ec-art" aria-hidden="true">${art("ednaCard")}</span><div class="ec-body"><p class="ec-top">Secret found · ${U.eggs.length} of ${EGGS.length} on Edna’s list</p><h3 class="ec-h">${esc(e.riddle||"You found one.")}</h3><p class="ec-t">${rich(e.reveal||"")}</p>
    <p class="ec-row">${q?`<button type="button" class="btn sm" data-act="explode" data-q="${q.id}">Look closer</button>`:""}<button type="button" class="btn sm" data-go="edna">Her list</button></p></div><button type="button" class="x ec-x" data-act="closeE" aria-label="Put the card away">×</button>`;
-  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");
+  c.hidden=false;c.classList.remove("in");void c.offsetWidth;c.classList.add("in");EGGAT=Date.now();
   clearTimeout(EGGT);const go=()=>{EGGT=setTimeout(()=>{c.classList.remove("in");setTimeout(()=>{if(!c.classList.contains("in"))c.hidden=true},500)},quiet?7000:11000)};go();
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
@@ -11894,6 +11996,7 @@ VIEWS.home=()=>{
    <p class="bk-ex"><span>The programme</span></p>
    <p class="bk-sh">Start here</p>
    <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+   <ol class="bk-acts" aria-label="The acts">${ACTL.filter(x=>/^\d$/.test(String(x.n))).map(x=>`<li><button type="button" data-go="act.${x.n}"><b>Act ${x.n}</b><i aria-hidden="true"></i><span>${esc(frAllowed(x.n)?x.title||"":"")}</span></button></li>`).join("")}</ol>
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>

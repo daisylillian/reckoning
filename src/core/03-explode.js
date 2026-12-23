@@ -39,7 +39,7 @@ function exChainHTML(q,e){
 function lensBox(q,k){
   const L=LENSES.find(x=>x[0]===k),model=lensModel(q,k),id=q.id;
   return `<section class="xp-l" data-lens="${k}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(k)}</span><h4 class="xp-h">${esc(L[1])}</h4><span class="xp-ao">${(LENS_AO[k]||[]).map(a=>`<span class="ao-tag">${a}</span>`).join("")}</span>
-   <p class="xp-p">${esc(lensAsk(q,k))}</p><p class="xp-core">${esc(L[3])}</p>
+   <p class="xp-core">${esc(L[3])}</p><p class="xp-p">${esc(lensAsk(q,k))}</p>
    <div class="xp-note">${ta("notes.lens."+id+"."+k,"Your note",3,L[1]+": your note")}
    ${model?`<button type="button" class="showm" data-act="showModel" data-lab="Show a model note" aria-expanded="false">Show a model note</button><p class="lmodel" hidden>${rich(model,{plain:true})}</p>`:""}</div></section>`}
 function exHTML(id){
