@@ -38,6 +38,7 @@ src/features/recall.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js
 src/views/11-home-help.js
+src/features/reach.js
 src/features/savedwork.js
 src/init.js
 > </script>
