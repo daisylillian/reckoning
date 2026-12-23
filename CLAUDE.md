@@ -40,7 +40,8 @@ Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Insp
 - **Check once, then stop.** The quick checks for what you changed are listed in the workflow above, and CI runs the rest. Run them once, when the change is finished. Don't re-run a check that has passed unless you have changed something since, and don't add benchmarks or old-against-new comparisons that nobody asked for.
 - **Check as much as you need** for saving, import or security code, a data migration, or a bug that is hard to reproduce.
 - **Anything pupils will see gets a second look.** Treat the first working version as a draft: look at the changed pages at 1280px and 390px, fix what you find, and look again. Two rounds at most, then say what is still weak or what you couldn't check.
-- **Do what Daisy asked.** If you notice other work worth doing, list it at the end and leave it alone.
+- **Improve as you go, but ask before anything bigger.** Make small fixes to what you are working on and tell Daisy what you changed. Suggest bigger ideas too, but ask before starting anything that would take a lot longer, change other files or sites, or be hard to undo. Tell her about any real error straight away.
+- **Updates.** Give the plan at the start of a long job, then one line only if the plan changes, something slow starts, or she might want to redirect it. No updates on short jobs.
 - **Think for yourself.** What another agent, thread or reviewer says is advice: test it against the code, the text and these rules, and don't stop or ask permission just because one objects. Only Daisy can give Daisy's yes.
 
 ## Code gotchas
