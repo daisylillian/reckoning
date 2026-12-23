@@ -34,10 +34,12 @@ VIEWS.games=(a,b)=>{
   return `${head("An Inspector Calls","Games","Each game is short, and each trains something the exam asks for: knowing who says what, the order of events, and how to argue about blame.")}
   ${panel("games","Choose a game",`<div class="cards games">${gameCards.map(([k,t,d,ok,stat])=>`<button type="button" class="card game-card" data-go="games.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${(()=>{const t=ok()?stat():"Needs more content";return t?`<span class="chip">${esc(t)}</span>`:""})()}</button>`).join("")}</div>`)}`};
 const gameHead=(t,d)=>head("Games",t,d);
-const choices=(opts,chosen,right,act,extra)=>`<div class="choices" role="group">${opts.map(([v,l])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${esc(l)}</button>`).join("")}</div>`;
+const choices=(opts,chosen,right,act,extra)=>`<div class="choices${opts.some(o=>o[2])?" faces":""}" role="group">${opts.map(([v,l,pic])=>`<button type="button" class="opt${chosen!=null?(v===right?" right":v===chosen?" wrong":""):""}" data-act="${act}" data-k="${esc(v)}"${extra||""}${chosen!=null?" disabled":""}>${pic?`<span class="opt-f" aria-hidden="true">${pic}</span>`:""}<span class="opt-n">${esc(l)}</span></button>`).join("")}</div>`;
+/* the portrait on an answer: the same drawing as on the character's own page, without its hidden secret */
+const faceArt=id=>personArt(id).replace(/ data-egg="[^"]*"/,"");
 /* --- Who said it? --- */
 function whoOptions(id){const q=QUOTE(id);const s=new Set(QB.filter(x=>!x.sd).map(x=>x.who));if(q.sd)s.add("sd");
-  const order=["inspector","birling","sybil","sheila","gerald","eric","eva","edna","sd"];return order.filter(w=>s.has(w)||SUSPECTS.includes(w)&&PERSON(w)).concat([...s].filter(w=>!order.includes(w))).map(w=>[w,whoName(w)])}
+  const order=["inspector","birling","sybil","sheila","gerald","eric","eva","edna","sd"];return order.filter(w=>s.has(w)||SUSPECTS.includes(w)&&PERSON(w)).concat([...s].filter(w=>!order.includes(w))).map(w=>[w,whoName(w),w==="sd"?"":faceArt(w)])}
 function whoQ(id,ans,act,nextHTML){const q=QUOTE(id);
   return `<figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${ans==null&&WHH[id]?`<details class="hint"><summary>A hint</summary><p>${rich(WHH[id])}</p></details>`:""}${choices(whoOptions(id),ans,q.who,act)}
   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===q.who?"Yes.":"Not quite."}</b> ${esc(whoName(q.who))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}</div></div>${nextHTML||""}`:""}`}

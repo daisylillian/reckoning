@@ -73,7 +73,8 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 mark.ao{background:transparent;color:inherit;border-bottom:3px solid var(--gilt);padding-bottom:1px}
 mark.ao-AO1{border-color:var(--ao1)}mark.ao-AO2{border-color:var(--ao2)}mark.ao-AO3{border-color:var(--ao3)}mark.ao-AO4{border-color:var(--ao4)}
 mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
-.ao-notes{font-size:.95rem}.aokey{display:flex;gap:8px;flex-wrap:wrap}
+.ao-notes{list-style:none;padding:0;font-size:.95rem}.ao-notes>li{display:grid;grid-template-columns:auto 1.1em minmax(0,1fr);gap:0 8px;align-items:baseline;padding:3px 0}.ao-notes>li>b{text-align:right;color:var(--muted);font-weight:600}
+.note.aokey{display:flex;gap:4px 20px;flex-wrap:wrap;max-width:none}.aokey>span:not(.ao-tag){white-space:nowrap}
 .lift{font-family:var(--f-hand);font-style:italic;font-size:1.06rem}
 .guess-row{display:flex;gap:6px;flex-wrap:wrap}.guess-out{font-family:var(--f-hand);font-style:italic;font-size:1.1rem}
 .model.essay .model-text{font-size:1.06rem}

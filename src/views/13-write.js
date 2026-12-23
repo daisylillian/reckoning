@@ -4,20 +4,26 @@
    Shapes and timings are labelled advice: they are not AQA rules. The scan in AO check looks for evidence of each objective; it is not a mark. */
 const wqid=()=>{const q=V.wq||nb("wq")||nb("stepsQ")||(PQL[0]&&PQL[0].id)||(PRL[0]&&PRL[0].id)||"";return PQ(q)?q:((PQL[0]||PRL[0]||{}).id||"")};
 const keepFocus=id=>{rerender();const e=document.getElementById(id);if(e)try{e.focus({preventScroll:true})}catch(x){}};
-const pqLabel=p=>(p.year||"")+(p.n?" Q"+p.n:"")+": "+String(p.q).replace(/\s+/g," ").slice(0,70);
-function questionPick(id){const all=PQL.concat(PRL),cur=wqid();
-  return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="wqSet">${all.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(pqLabel(p))}</option>`).join("")}</select></label>`}
+const pqLabel=p=>{const q=String(p.q).replace(/\s+/g," ");return (p.year||(p.practice?"Practice":""))+(p.n?" Q"+(+p.n||p.n):"")+": "+(q.length>84?q.slice(0,84).replace(/\s+\S*$/,"")+"…":q)};
+function questionPick(id,label){const all=PQL.concat(PRL),cur=wqid();
+  return `<label class="qf-f" for="${id}"><span class="lab">${esc(label||"Question")}</span><select id="${id}" data-ch="wqSet">${all.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(pqLabel(p))}</option>`).join("")}</select></label>`}
 CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
 const wcount=s=>{s=String(s||"").trim();return s?s.split(/\s+/).length:0};
 const WRITE_CARDS=[["thesis","Thesis builder","Build one sentence that answers the question.",()=>!!THS],["plan","Essay planner","A stance, three paragraphs and a rival reading, for one question.",()=>true],
  ["upgrade","Sentence upgrade","Turn a weak sentence into a strong one, two steps at a time.",()=>UPG.length>0],["check","AO check","Paste a paragraph and see what it does, and what it does not yet.",()=>true],
  ["worked","Worked examples","The six steps of an essay worked through on a real question. The example fades as you go.",()=>STP.length>0],["drc","Draft, revise, compare","Write a paragraph, improve it with one move, then compare the two.",()=>true],["timed","45-minute practice","Plan, write and check against the clock.",()=>true]];
+/* three groups of three, in the order the work is done; pastq and models lead to their own pages */
+const WRITE_MORE={pastq:["pastq","Past questions","Choose a real question to work on.",()=>true],models:["models","Model answers","See the same moves in paragraphs at different grades.",()=>true]};
+const WRITE_GROUPS=[["Plan it","Decide what you think, then choose the moments that prove it.",["pastq","thesis","plan"]],["Write it","See how a paragraph is made, then make your own better.",["worked","upgrade","drc"]],["Check it","Find what is missing while there is still time to fix it.",["check","models","timed"]]];
+/* has this tool anything saved in it? */
+const wrBegun=k=>{const v=nb({thesis:"thesis_text",plan:"plan2",worked:"worked",upgrade:"up_text",drc:"drc",check:"aocheck",timed:"timed"}[k]||"none"),some=x=>x&&typeof x==="object"?Object.values(x).some(some):typeof x==="string"?x.trim()!=="":false;return some(v)};
 VIEWS.write=(a)=>{
   const f=WRITE_VIEWS[a];if(f)return f();
+  const card=([k,t,d,ok])=>`<button type="button" class="wcard" data-go="${WRITE_MORE[k]?k:"write."+k}"${ok()?"":" disabled"}>${artOf("write",k)?`<span class="wc-pic" aria-hidden="true">${artOf("write",k)}</span>`:""}<span class="wc-t"><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<small>Off for now</small>`:wrBegun(k)?`<small>Begun. Carry on.</small>`:""}</span></button>`;
   return `${head("An Inspector Calls","Write","Tools for the writing itself. Each one takes a small step, and each one saves what you type.")}
-  ${panel("tools","Choose a tool",`<div class="cards games">${WRITE_CARDS.map(([k,t,d,ok])=>`<button type="button" class="card game-card" data-go="write.${k}"${ok()?"":" disabled"}><b>${esc(t)}</b><span>${esc(d)}</span>${k==="timed"&&!timedOn()?`<span class="chip">Off for now</span>`:""}</button>`).join("")}</div>`)}
-  ${panel("how","How these fit together",`<p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span></p><ol class="list"><li>Build a <b>thesis</b>: one sentence that answers the question.</li><li><b>Plan</b> three moments and a rival reading.</li><li>Write a paragraph, then <b>upgrade</b> its weakest sentence.</li><li><b>Check</b> it, then <b>draft, revise and compare</b>.</li><li>When you are ready, try the <b>45-minute practice</b>.</li></ol>`)}`};
+  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Work down the page: plan, write, check. Or go straight to the part you find hardest.</p>
+  ${WRITE_GROUPS.map(([h,note,ks])=>`<section class="wgroup" aria-labelledby="wg-${ks[0]}"><div class="wg-h"><h3 id="wg-${ks[0]}">${h}</h3><p>${note}</p></div><div class="wcards">${ks.map(k=>WRITE_MORE[k]||WRITE_CARDS.find(c=>c[0]===k)).filter(Boolean).map(card).join("")}</div></section>`).join("")}`};
 const WRITE_VIEWS={};
 
 /* ---------- Thesis builder ---------- */
@@ -67,9 +73,9 @@ const wxFade=()=>{const f=nb("fade");return WX_FADES.some(x=>x[0]===f)?f:"full"}
 function wxLine(l,cov){l=String(l);const m=l.match(/^([^:“”«».]{1,30}):\s+([\s\S]+)$/);const f=h=>cov===2?hold(h):cov?cover(h):h;
   if(m)return `<b class="ex-lab">${esc(m[1])}:</b> ${f(rich(m[2]))}`;return f(rich(l))}
 function wxExample(s,fade){const ex=s.example;if(!isObj(ex))return "";
-  const pq=ex.pq&&PQ(ex.pq),lines=arr(ex.lines),mom=arr(ex.moments).filter(m=>m&&QUOTE(m.q)&&frAllowed(QUOTE(m.q).act)),one=ex.q&&QUOTE(ex.q)&&frAllowed(QUOTE(ex.q).act);
+  const pq=s.n===STP[0].n&&ex.pq&&PQ(ex.pq),lines=arr(ex.lines),mom=arr(ex.moments).filter(m=>m&&QUOTE(m.q)&&frAllowed(QUOTE(m.q).act)),one=ex.q&&QUOTE(ex.q)&&frAllowed(QUOTE(ex.q).act);
   const setup=!!one||mom.length>0,parts=[];
-  if(pq)parts.push(pqBlock(pq));
+  if(pq)parts.push(`<h4 class="lh">The question in the example</h4>`+pqBlock(pq));
   if(one)parts.push(`<h4 class="lh">The line</h4>${qcard(ex.q,{themes:false})}`);
   if(mom.length)parts.push(`<h4 class="lh">The three moments</h4><ol class="moments">${mom.map(m=>`<li class="moment">${qcard(m.q,{themes:false})}<p class="moment-why">${wxLine(m.why||"",fade==="full"?true:2)}</p></li>`).join("")}</ol>`);
   if(lines.length)parts.push(`<ul class="list ex-lines">${lines.map((l,i)=>`<li>${wxLine(l,fade==="full"?(i>0||setup):(fade==="own"||i>0||setup?2:false))}</li>`).join("")}</ul>`);
@@ -79,8 +85,8 @@ WRITE_VIEWS.worked=()=>{
   return `${head("Write","Worked examples","The six jobs of an essay, worked through on a real question. At first you read the whole example. Then half of it is covered. Then you try it first, and tap to compare.")}
   <div class="row fade-row" role="group" aria-label="How much of the example to show"><span class="lab">The example</span><span class="seg">${segBtns("wxFade",fade,WX_FADES)}</span></div>
   ${fade==="own"?`<p class="note">Try each step on your own question first, in the box. Then tap the covered lines to compare.</p>`:""}
-  <div class="row">${questionPick("wx-q")}</div>${qBlock()}
-  ${STP.map(s=>{const body=wxExample(s,fade);return fold(`<b>${esc(s.n+". "+(s.title||""))}</b>${s.tag?` <i>${esc(s.tag)}</i>`:""}`,`${plist(pick(s,"what","do"),"what")}${body}<label class="lab" for="${fid("notes.worked."+qid+"."+s.n)}">Your turn</label>${ta("notes.worked."+qid+"."+s.n,"Try it on your question. It saves as you type.",3,"Your turn: "+(s.title||"step "+s.n))}`,{open:s.n===STP[0].n})}).join("")||empty("No steps written yet")}`};
+  <div class="wx-mine"><div class="row">${questionPick("wx-q","Your question, for the “Your turn” boxes")}</div>${qBlock()}</div>
+  ${STP.map(s=>{const body=wxExample(s,fade);return fold(`<b>${esc(s.n+". "+(s.title||""))}</b>${s.tag?` <i>${esc(s.tag)}</i>`:""}`,`${plist(pick(s,"what","do"),"what")}${body}<label class="lab" for="${fid("notes.worked."+qid+"."+s.n)}">Your turn</label>${ta("notes.worked."+qid+"."+s.n,"Try it on your question. It saves as you type.",3,"Your turn: "+(s.title||"step "+s.n))}${s.slip?`<p class="wx-slip"><b>A common slip:</b> ${esc(s.slip)}</p>`:""}${s.teacher&&sbTeachOn()?`<p class="wx-slip"><b>Teaching this step:</b> ${esc(s.teacher)}</p>`:""}`,{open:s.n===STP[0].n,cls:"wx"})}).join("")||empty("No steps written yet")}`};
 ACT.wxFade=b=>{nbSet("fade",b.dataset.v);save();rerender()};
 
 /* ---------- Sentence upgrade ---------- */

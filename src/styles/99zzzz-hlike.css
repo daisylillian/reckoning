@@ -179,3 +179,12 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
  .view section.panel.flat:has(>figure.loom-art)>.chain-wrap{margin-top:0}
  .view section.panel.flat:has(>figure.loom-art) .chain-toggle{border-top:0;padding-top:0}}
 @media (max-width:640px){.view figure.loom-art{padding:6px;box-shadow:none}.chain-item{gap:12px}.chain::before{left:calc(14px - .5px)}.chain-no{width:28px;height:24px}}
+/* PHONES: a section with five or more views keeps them on one line that slides sideways, where they took four or five rows */
+@media (max-width:640px){
+  .subnav:has(>button:nth-of-type(5)){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;position:relative}
+  .subnav:has(>button:nth-of-type(5))::-webkit-scrollbar{display:none}
+  .subnav:has(>button:nth-of-type(5))>button{flex:none;white-space:nowrap;margin-bottom:0}
+  .subnav[data-more="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 54px),transparent)}
+  .subnav[data-more="l"]{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 54px),transparent)}
+  .subnav[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent);mask-image:linear-gradient(90deg,transparent,#000 54px,#000 calc(100% - 54px),transparent)}
+}

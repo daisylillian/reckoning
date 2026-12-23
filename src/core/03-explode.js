@@ -24,7 +24,7 @@ const lensModel=(q,k)=>{const e=q.ex||{};const m=(q.lens&&q.lens[k])||(e.lens&&e
   return {m:e.says,i:e.w&&e.w.note,f:"",a:e.arg,l:e.context}[k]||""};
 const lensAsk=(q,k)=>{const e=q.ex||{};return (q.ask&&q.ask[k])||(e.ask&&e.ask[k])||LENSES.find(x=>x[0]===k)[4]};
 /* the five lenses as a list (the Exam room, Step by step and Classroom use it) */
-const lensStrip=()=>`<ol class="lenses lens-strip">${LENSES.map(L=>`<li class="lens-item" data-lens="${L[0]}"><span class="xp-ic" aria-hidden="true">${lensIcon(L[0])}</span> <b class="lens-n">${esc(L[1])}</b> <span>${esc(L[3])} ${esc(L[4])}</span></li>`).join("")}</ol><p class="note">You do not need all five every time. Move between three sizes as you go: a word, the passage, the whole text.</p>`;
+const lensStrip=()=>`<ol class="lenses lens-strip">${LENSES.map(L=>`<li class="lens-item" data-lens="${L[0]}"><span class="xp-ic" aria-hidden="true">${lensIcon(L[0])}</span> <b class="lens-n">${esc(L[1])}</b> <p class="lens-q">${esc(L[3])}</p> <p class="lens-m">${esc(L[4])}</p></li>`).join("")}</ol><p class="note">You do not need all five every time. Move between three sizes as you go: a word, the passage, the whole text.</p>`;
 const exList=()=>QB.filter(q=>q.ex);
 function exBox(cls,label,ao,body,d){return body?`<section class="ex-box ${cls}"${d?` data-d="${d}"`:""}><h4 class="ex-h">${esc(label)}${ao?` <span class="ao-tag">${ao}</span>`:""}${d>1?" "+lvlChip(d):""}</h4>${body}</section>`:""}
 const exShort=q=>(q.text.length>80?q.text.slice(0,78)+"…":q.text);

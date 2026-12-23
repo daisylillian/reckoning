@@ -45,11 +45,13 @@ ACT.orgCover=()=>{V.orgCover=!V.orgCover;rerender()};
 ACT.orgCopy=()=>copyText(organiserText());
 
 /* ---------- Flashcards: a deck, a card, turn it over, sort into “got it” and “not yet” ---------- */
+/* "Who is the Ghost of Christmas Past", "Who are Ignorance and Want": the name as it stands inside a sentence */
+const whoIs=n=>(/ and |collectors$/i.test(n)?"are ":"is ")+n.replace(/^The /,"the ");
 const DECKS={
- people:{n:"The people",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who is ${p.name}, in a sentence?`,b:p.tag||p.role||""})) },
- lines:{n:"Who said it, and when",items:()=>QB.filter(q=>!q.sd&&qOK(q.id)).map(q=>({id:"l."+q.id,f:qtext(q),b:`${whoName(q.who)}, ${actLabel(q.act)}${q.moment?". "+q.moment:""}`,raw:1}))},
+ people:{n:"The people",items:()=>PPL.map(p=>({id:"p."+p.id,f:`Who ${whoIs(p.name)}, in a sentence?`,b:p.role||p.tag||"",pic:faceArt(p.id)})) },
+ lines:{n:"Who said it, and when",items:()=>QB.filter(q=>!q.sd&&qOK(q.id)).map(q=>({id:"l."+q.id,f:qtext(q),b:`${whoName(q.who)}, ${actLabel(q.act)}${q.moment?". "+q.moment:""}`,raw:1,back:q.who&&q.who!=="sd"?faceArt(q.who):""}))},
  terms:{n:"Terms",items:()=>termList().map(t=>({id:"t."+t.id,f:`What is ${t.term}?`,b:t.def||""}))},
- ideas:{n:"The five themes",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||""}))},
+ ideas:{n:"The five themes",items:()=>IDL.map(i=>({id:"i."+i.id,f:`${i.name}: what is the play asking?`,b:i.line||i.summary||"",pic:artOf("idea",i.id)}))},
  chain:{n:"Eva’s story",items:()=>chainSorted("happened").map(c=>({id:"c."+c.n,f:`${c.when||""}: who is involved?`,b:`${whoName(c.who)}. ${c.what||""}`}))}};
 function deckState(){const d=V.fc||(V.fc={deck:"people",i:0,flip:false,seen:{}});const D=DECKS[d.deck],items=D.items();if(!d.order||d.order.deck!==d.deck){d.order={deck:d.deck,ids:shuffle(items.map(x=>x.id))}}return {d,items}}
 function cardsView(){
@@ -59,7 +61,7 @@ function cardsView(){
   return `${head("Revise from cards","Flashcards","Say the answer first, then turn the card over. Sort each one into got it or not yet: the ones you miss come round again.")}
   <div class="row" role="group" aria-label="Deck">${Object.keys(DECKS).map(k=>`<button type="button" class="tog" data-act="fcDeck" data-v="${k}" aria-pressed="${d.deck===k}">${esc(DECKS[k].n)}</button>`).join("")}</div>
   <p class="note" role="status">${got} of ${items.length} got. ${left} still to go.</p>
-  ${card?`<section class="panel flat fc"><div class="fc-card${d.flip?" flip":""}"><p class="fc-front">${card.raw?card.f:esc(card.f)}</p>${d.flip?`<p class="fc-back">${rich(card.b)}</p>`:""}</div>
+  ${card?`<section class="panel flat fc"><div class="fc-card${d.flip?" flip":""}" data-deck="${d.deck}" data-left="${Math.min(3,left)}" data-act="fcFlip">${card.pic||(d.flip&&card.back)?`<span class="fc-pic" aria-hidden="true">${card.pic||card.back}</span>`:""}<p class="fc-front">${card.raw?card.f:esc(card.f)}</p>${d.flip?`<p class="fc-back">${rich(card.b)}</p>`:""}</div>
    <div class="row"><button type="button" class="btn pri" data-act="fcFlip">${d.flip?"Turn it back":"Turn it over"}</button>${d.flip?`<button type="button" class="btn" data-act="fcSort" data-v="got">Got it</button><button type="button" class="btn" data-act="fcSort" data-v="not">Not yet</button>`:""}</div></section>`
    :`<section class="panel flat gend"><p class="big">All ${items.length} got</p><div class="row"><button type="button" class="btn pri" data-act="fcReset">Shuffle the deck again</button></div></section>`}${nowUse("cards")}`}
 ACT.fcDeck=b=>{V.fc={deck:b.dataset.v,i:0,flip:false,seen:{}};rerender()};

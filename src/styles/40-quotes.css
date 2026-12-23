@@ -123,7 +123,14 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 .ex-beyond-h{font-family:var(--f-type);font-weight:400;font-size:1.1rem;color:var(--port);border-top:1px dashed var(--folder-2);padding-top:12px;margin-top:14px}
 /* the same five lenses as a strip (Exam room, Step by step) and on the Classroom board */
 .lens-strip{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.lens-strip .lens-item{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);padding:10px 12px 10px 58px;min-height:60px;border-radius:2px}
+.lens-strip .lens-item{--lc:var(--l-m);position:relative;background:var(--index);border:1px solid var(--rule);border-top:4px solid var(--lc);border-radius:2px}
+/* the five lenses in a row: the icon beside its name, the question under them, then what to ask next */
+.lens-strip .lens-item{display:grid;grid-template-columns:38px minmax(0,1fr);align-content:start;align-items:center;gap:8px 11px;padding:14px 14px 16px}
+.lens-strip .lens-item .xp-ic{position:static}
+.lens-n{font-size:1.08rem}
+.lens-q,.lens-m{grid-column:1/-1;margin:0}
+.lens-q{font-style:italic;line-height:1.4}
+.lens-m{font-size:.94rem;line-height:1.5;color:var(--muted)}
 .lens-item[data-lens="i"]{--lc:var(--l-i)}.lens-item[data-lens="f"]{--lc:var(--l-f)}.lens-item[data-lens="a"]{--lc:var(--l-a)}.lens-item[data-lens="l"]{--lc:var(--l-l)}
 .board .xp-l,.board .lens-item{--index:color-mix(in oklab,var(--board),#fff 10%);color:var(--board-ink)}
 .board .xp-h{color:var(--board-ink)}

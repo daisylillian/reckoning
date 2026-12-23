@@ -252,7 +252,16 @@ function subnav(r){
   n.hidden=false;
   const cur=r.v+(r.a&&SUBROUTES.concat(["act"]).includes(r.v)?"."+r.a:"");
   n.innerHTML=`<span class="sr">${esc(SUB_LABEL[sec]||"Views")}: views</span>`+SUB[sec]().map(([v,l])=>`<button type="button" data-go="${v}" aria-current="${v===cur||(v==="play"&&r.v==="play")}">${l}</button>`).join("");
+  subStrip(n,true);
 }
+/* on a phone five or more views run on one line that slides sideways (look: .subnav in the shared styles); the current one
+   starts in the middle, and data-more says which edge has more to come, so that edge fades */
+function subStrip(n,centre){
+  const c=centre&&n.querySelector('[aria-current="true"]'),mark=()=>{const most=n.scrollWidth-n.clientWidth;n.dataset.more=most<3?"":(n.scrollLeft>2?"l":"")+(n.scrollLeft<most-2?"r":"")};
+  if(c)n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2;
+  n.onscroll=mark;mark();
+}
+addEventListener("resize",()=>{const n=$("#subnav");if(n&&!n.hidden)subStrip(n)},{passive:true});
 /* --mast-h: the masthead's height above the tabs, so the look can stick the masthead with the tabs and tools showing (--mast-v is what stays)
    (html[data-stick] .mast{position:sticky;top:calc(var(--mast-h) * -1)}). Kept up to date by a ResizeObserver, resize and setting changes. */
 /* a tab group that wraps to a new row drops its dividing rule (.row-start) */

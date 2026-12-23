@@ -7,12 +7,12 @@ const decItem=(d,i)=>typeof d==="string"?{h:"Step "+((i||0)+1),t:d,ask:"",slip:"
 const isNumYear=y=>/^\d+$/.test(String(y));
 const yearsOf=list=>[...new Set(list.map(p=>String(p.year)))].sort((a,b)=>(isNumYear(b)?+b:-1)-(isNumYear(a)?+a:-1));
 const pqLine=p=>p.practice?"Practice question"+(p.g?" · "+p.g:""):[p.series,p.series&&String(p.series).includes(String(p.year))?"":p.year,p.paper,p.n&&p.n!=="?"?"Question "+p.n:""].filter(Boolean).join(" · ");
-const pqName=p=>p.practice?"Practice "+p.id.slice(3)+" ("+p.g+")":String(p.year)+" "+(p.n&&p.n!=="?"?"Q"+p.n:"("+String(p.id).split("-").pop()+")");
+const pqName=p=>p.practice?"Practice "+p.id.slice(3)+" ("+p.g+")":String(p.year)+" "+(p.n&&p.n!=="?"?"Q"+(+p.n||p.n):"("+String(p.id).split("-").pop()+")");
 const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for this guide">Practice, not an AQA past question</span>`:p.verified===false?`<span class="badge pend" title="This question was reported but has not been checked against the paper">Reported, not checked against the paper</span>`:"";
-const pqText=(p,len)=>p.q.length>len?p.q.slice(0,len)+"…":p.q;
+const pqText=(p,len)=>p.q.length>len?p.q.slice(0,len).replace(/[\s,]+\S*$/,"")+"…":p.q;
 /* the question as a block: its line, its words, any "write about" bullets and any note */
 const pqBlock=p=>`<blockquote class="pq-focus"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
-const pqOpt=(p,cur)=>`<option value="${esc(p.id)}"${cur===p.id?" selected":""}>${esc(pqName(p)+": "+pqText(p,60))}</option>`;
+const pqOpt=(p,cur)=>`<option value="${esc(p.id)}"${cur===p.id?" selected":""}>${esc(pqName(p)+": "+pqText(p,84))}</option>`;
 function pqSelect(id,cur,all,withPractice){return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="${id}">${all?`<option value="">All questions</option>`:""}${withPractice&&PRL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup><optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:PQL.map(p=>pqOpt(p,cur)).join("")}</select></label>`}
 const pqCard=(p,btns)=>`<li class="pastq" data-id="${esc(p.id)}"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.focus&&!p.practice?`<p class="note">Focus: ${esc(p.focus)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}<div class="row">${btns}</div></li>`;
 const frameHTML=t=>rich(t).replace(/\[([^\]]+)\]/g,'<span class="slot">[$1]</span>');
@@ -97,7 +97,7 @@ VIEWS.models=a=>{
   <div class="row">${withModels.length?`<label class="qf-f" for="mod-q"><span class="lab">Question</span><select id="mod-q" data-ch="mod-q">${withModels.map(x=>pqOpt(x,qid)).join("")}</select></label>`:""}
    <span class="seg" role="group" aria-label="Mode">${segBtns("setMg",V.mg||"read",[["read","Read the models"],["guess","Guess the grade"]])}</span></div>
   ${p?pqBlock(p):""}
-  <p class="note aokey"><span class="ao-tag ao-AO1">AO1</span> response and quotation <span class="ao-tag ao-AO2">AO2</span> language, form and structure <span class="ao-tag ao-AO3">AO3</span> context <span class="ao-tag ao-AO4">AO4</span> accuracy. Tap a highlighted phrase for its note.</p>
+  <p class="note aokey">${[["AO1","response and quotation"],["AO2","language, form and structure"],["AO3","context"],["AO4","accuracy"]].map(([a,t])=>`<span><span class="ao-tag ao-${a}">${a}</span> ${t}</span>`).join("")}<span>Tap an underlined phrase to see its note.</span></p>
   ${guess?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
   ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?ms.map(m=>modelCard(m,guess)).join(""):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
   ${panel("essay",(ESY&&ESY.label)||"A full model essay",essay)}
