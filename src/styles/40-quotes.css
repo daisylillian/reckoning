@@ -138,3 +138,10 @@ mark.zw{background:linear-gradient(transparent 55%,color-mix(in oklab,var(--l-m)
 /* a secret found: a note from Edna */
 dialog#edlg{background:var(--index);border-top:4px solid var(--red);padding-top:22px}
 dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
+/* The quotation stays in sight while the five boxes scroll (src/features/pinquote.js) */
+.ex-pin{position:fixed;z-index:6;display:flex;align-items:center;gap:14px;min-height:46px;margin:0;padding:9px clamp(16px,3vw,30px);border:0;border-radius:0;text-align:left;cursor:pointer;background:var(--index);color:var(--ink);border-bottom:1.5px solid var(--rule-2)}
+.ex-pin[hidden]{display:none}
+.ex-pin span{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--f-body);font-size:1.06rem;line-height:1.3}
+.ex-pin svg{flex:none;width:18px;height:18px}
+.ex-pin:focus-visible{outline-offset:-4px}
+@media print{.ex-pin{display:none}}
