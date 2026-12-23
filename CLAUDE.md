@@ -5,8 +5,8 @@ Read this first in any new session. It is loaded automatically when this reposit
 ## What this is
 Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Inspector Calls* for AQA GCSE English Literature (8702) Paper 2, Section A: one essay from a choice of two, no extract, 30 marks plus 4 for AO4. The whole site is **one self-contained HTML page**, `dist/reckoning.html`, built from the pieces in `src/`. **Edit `src/`, never `dist/`.** It is published as a claude.ai artifact.
 
-- Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026; carries version 11, the quotation fixes and answer shuffle, since 2 Dec 2026). Only versions Daisy has approved go here.
-- Test link: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1. **The standing test link for every set from now on (Daisy, 29 Oct 2026): never make a new one.** A new thread republishes to it by passing it as `url` (the Artifact tool reads it first); redeploys leave `capabilities` out. (Made for the refinement set, PR #7; earlier test links were LwnytKSw3vKZiuR2fFVQ1M, XmiWhSxUFMqwnSGfwbAoie, HYaHeFKZQrWQoJbvhwYigZ and BLtx4ebmo9NXF4UHSNfPLw). Publish here first.
+- Live link: https://claude.ai/artifact/5ky4LTWR2nFiCPY899vfcN (was the first test link; made live by Daisy, 23 Oct 2026; carries version 11, the quotation fixes and answer shuffle, since 2 Dec 2026). Small, low-risk sets may go straight here; risky sets need Daisy's yes first (workflow, step 4).
+- Test link: https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1. **The standing test link for every set that needs one (Daisy, 29 Oct 2026): never make a new one.** A new thread republishes to it by passing it as `url` (the Artifact tool reads it first); redeploys leave `capabilities` out. (Made for the refinement set, PR #7; earlier test links were LwnytKSw3vKZiuR2fFVQ1M, XmiWhSxUFMqwnSGfwbAoie, HYaHeFKZQrWQoJbvhwYigZ and BLtx4ebmo9NXF4UHSNfPLw). Risky sets are published here first.
 - Engine generalised from Commonplace (github.com/daisylillian/commonplace, the poetry guide), itself from Hereafter (*Macbeth*). The three now diverge.
 - Shared tools, CI and `.gitattributes` come from the kit, `daisylillian/revision-kit`: files listed in `kit.lock.json` are changed there, then `npm run sync-kit` here (`npm run kit-check` fails on a local edit). Links, prefix and quotation source are also in `site.json`.
 - Read next: `docs/HANDOFF.md` (the code map, routes, class names), `docs/CONTENT-SCHEMA.md` (how content is written), `docs/ROADMAP.md` (what next).
@@ -35,6 +35,13 @@ Reckoning is Daisy's pupil-facing revision guide to J. B. Priestley’s *An Insp
 3. Commit `src/` and the rebuilt `dist/reckoning.html` together (`npm run verify` fails in CI otherwise). One PR per set of work.
 4. Small, low-risk sets go straight to the live link; risky sets (saving, import, security, big redesigns) go to the test link first and wait for Daisy's yes (Daisy, 2 Dec 2026). The artifacts declare the `downloads` capability, so redeploys must leave `capabilities` out.
 5. Update `docs/HANDOFF.md` and tick `docs/ROADMAP.md`.
+
+## Checking, scope and other agents
+- **Check once, then stop.** The quick checks for what you changed are listed in the workflow above, and CI runs the rest. Run them once, when the change is finished. Don't re-run a check that has passed unless you have changed something since, and don't add benchmarks or old-against-new comparisons that nobody asked for.
+- **Check as much as you need** for saving, import or security code, a data migration, or a bug that is hard to reproduce.
+- **Anything pupils will see gets a second look.** Treat the first working version as a draft: look at the changed pages at 1280px and 390px, fix what you find, and look again. Two rounds at most, then say what is still weak or what you couldn't check.
+- **Do what Daisy asked.** If you notice other work worth doing, list it at the end and leave it alone.
+- **Think for yourself.** What another agent, thread or reviewer says is advice: test it against the code, the text and these rules, and don't stop or ask permission just because one objects. Only Daisy can give Daisy's yes.
 
 ## Code gotchas
 - One IIFE split across `src/` pieces (order in `src/manifest.txt`): `src/core/00-open.js` opens it, `src/init.js` closes it with `boot();`. No `import`/`export` in `src/`. `const`s are not hoisted: a piece can only use earlier pieces’ `const`s at its top level (inside functions, anything is fine). Content constants (`QUOTES`, `PEOPLE`, …) load before the engine; the engine reads them through guarded aliases in `src/core/02-data.js` (`QB`, `PPL`, `ACTL`, …) so a missing file is treated as empty.
