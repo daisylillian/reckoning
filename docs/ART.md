@@ -73,6 +73,10 @@ The shared defs (the halftone patterns, the glow, the beam and the sky gradients
 | `ART.prints` | the building blocks: figures, props, `print()` | |
 | `ART.stage` | the drawing-room banner, 1200 by 170, put into `.proscenium` at load | |
 | `ART.person` | the cast cameos (`src/art/10-cast.js`), put in `.mount` | `personArt(id, cls)` in `02-data.js` |
+| `ART.moment` | the seventeen moments of The play, `1.1` to `3.5` (`47-moments.js`) | `artOf("moment", "act.moment")` |
+| `ART.sbhero` | the Step by step picture: five evidence tags on the red thread (`48-stepline.js`) | `artOf("sbhero")`, with `k-<step id>` on the figure for a sealed tag |
+| `ART.write` | a stamp for each writing tool, keyed as in `#write.<tool>`, with `pastq` and `models` (`49-write.js`) | `artOf("write", k)` |
+| `ART.kit` | the drawing tools of `45-stamps.js` (`P C E R L G TH S at`), for later art files | |
 
 The engine also asks for `ART.poster` on one 1945 panel. Nothing defines it, so that figure is not drawn. Missing keys draw nothing.
 
@@ -158,6 +162,8 @@ The house art since the refinement of 29 Oct 2026. Rules:
 - **A hand-printed edge.** Two displacement filters, injected once: `#st-e` for emblems and the cameo silhouettes, `#st-p` for plates and the banner. No speckle, no gradient, no halftone.
 - **Plates** (`plate(w, h, body)`): paper, a printer's double rule (outside the filter, so it stays crisp), then the symbols. Squares (200) for ideas, people and context tiles (drawn for the round crop, no rule); programme leaves (200 by 280) for the acts; 300 by 190 for the eras; 300 by 420 for the title-page cover.
 - **Mapping.** Emblems per route in `EM`, per game in `GM`, context tiles in `CX`. To add one: draw a symbol in `S` (64 box, centred on 32, 32), then map it.
+- **One line through a set.** The moments (23 Dec 2026) share a frame of 240 by 132 and the thread enters and leaves every one at the same height (`Y`), so they join up in a row. A new moment must do the same.
+- **Small stamps.** The printed edge is a displacement, so a picture under about 100 units wide comes out ragged: draw it, then double it inside the filter (`scale(2)`, as `49-write.js` does). On the page in the dark, set `--st-ink` to the page’s ink (`.wc-pic`).
 - **Motion.** The thread draws once; the gold light breathes slowly (`an-gl`). Both stop under Calmer motion and reduced motion. Nothing flashes.
 
 ## Identity touches (`src/styles/95-identity.css`)

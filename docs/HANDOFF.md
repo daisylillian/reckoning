@@ -9,6 +9,7 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `styles/00-engine.css` | Rules the engine needs (Show levels, Recall, Present, calm motion, folding, dialogs). Keep these in any redesign |
 | `styles/01-tokens.css` to `90-motion.css` | The look, one file per part: tokens and the four lightings (`01-tokens.css`), the print inks (`66-plates.css`), then the rest (see docs/ART.md) |
 | `art/00-art.js, 10-cast.js, 20-scenery.js, 30-prints.js, 50-loom.js` | `const ART`: the icons, the cast, the CSS masks, every drawing in the print style (`30-prints.js`), the evidence board (contract in docs/ART.md) |
+| `art/47-moments.js`, `48-stepline.js`, `49-write.js` | The seventeen moments, the Step by step picture and the writing tools (23 Dec 2026), drawn with `ART.kit` |
 | `art/45-stamps.js` | The stamps: the symbol set `S`, and every emblem (`ART.emblem`, `ART.page`, `ART.game`), plate (`ART.plate`, `ART.cover`, `ART.era`), poster motif (`ART.motif`), the headpiece, colophon and doors (docs/ART.md, “Stamps”) |
 | `styles/67-stamps.css`, `styles/97-refine.css` | The stamps' inks; and the refinement layer: programme stock, IBM Plex Mono controls (`--f-mono`), tabs from 900px, On this page with Open all and Close all (`.otp`, `.pn-all`, built by `foldPanels`), calmer quotation and game cards, the cameo edge, Edna's slip |
 | `styles/95-identity.css` | The programme and case-file touches: stamp ring round page emblems, ticket-stub kickers, file-tab section numerals |
@@ -282,3 +283,16 @@ Improving what was there, no new tools.
 - **Always in reach** (`src/features/reach.js`, `src/styles/99zzzzzz-reach.css`). Where the tabs fold into the Menu (1179 px and narrower, or a very short window), a fixed strip `#reach` appears once the header has scrolled away: Menu with the page's name, Search, Top. Menu goes to the top and opens the real menu; closed with the button or Escape, it returns to the same place. Wider, the brand row scrolls away and the tabs and tools stay: `headPin()` measures the row and `--mast-h` lifts `.mast`; `--mast-v` is what stays, for anything sticky below it. A Top button appears after a screen or so. No storage.
 - **Your trail on a phone** is one line that swipes sideways, scrolled to this page.
 - Quotes now ends with a Next step (`NEXT_DEFAULT.quotes`).
+
+## Improving what exists (23 Dec 2026)
+Every page of the four sites looked at again on a laptop and a phone, light and dark, and the weak parts redone. No new tools and nothing new saved.
+- **A picture for every moment** (`src/art/47-moments.js`, `ART.moment["1.1"]` to `["3.5"]`): seventeen stamps on The play’s moment cards and at the head of the open moment. The red thread leaves each picture at the height it enters the next, so a row reads as one line.
+- **Step by step** (`src/art/48-stepline.js`, `ART.sbhero`): five evidence tags on the red thread, one for each step; a tag is sealed when its step has its three ticks (`k-<step id>` on the figure).
+- **Write** (`src/views/13-write.js`): the tools in three groups, Plan it, Write it, Check it (`WRITE_GROUPS`), each with a stamp (`src/art/49-write.js`, `ART.write`); a tool already begun says so. The Essay planner is a grid on a laptop. Worked examples shows its question once, the common slip at the end of a step, and the teacher’s note only with the Teachers switch on. The menu of questions names each by its focus (`pqText`, `questionPick(id,label)`).
+- **Past questions** are one list (`src/views/08-exam.js`): year, question, what to do with it. The key to the AO numbers sits above the notes it explains.
+- **Who said it?** and the character flashcards show the cameo beside the name (`faceArt()` in `src/features/games.js`; `choices()` takes a picture as an answer’s third item). A flashcard is a card that turns when it is tapped (`ACT.fcFlip`), and its answer is the person’s role.
+- **Look closer**: the quotation stays in view while a pupil writes in the five boxes (`src/features/pinquote.js` sets `--pin-h`); each lens has its icon beside its name.
+- **On a phone** a section with five or more views keeps them on one line that slides sideways, with the current one in the middle (`subStrip()` in `01-app-core.js`; `data-more` says which edge fades).
+- A secret’s card closes when the page changes (`EGGAT` in `secrets.js`).
+- No coloured stripes down the left edge of a box anywhere: a box is ruled all round.
+- `src/art/45-stamps.js` hands its drawing tools on as `ART.kit`; anything drawn after it uses them. New styles are in `src/styles/99zzz-shared.css`, `78-steps.css` and `40-quotes.css`. Rules in `docs/ART.md`.
