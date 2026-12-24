@@ -2,7 +2,7 @@
 
 ## Next up
 
-**Agreed next (Daisy, 22 Dec 2026):** the room lit act by act, stage-direction headings (as long as they don't cause confusion), a running foot like a programme.
+**More its own, done 24 Dec 2026:** the room lit act by act, stage directions, a running foot, the forward-running thread, Edna in the doorway, and The scales.
 
 - [x] Improving what exists (23 Dec 2026): a picture for each of the seventeen moments, joined by the thread; a new Step by step picture; Write in three groups with a stamp for each tool; past questions as one list; Look closer tidied; faces in Who said it? and on the flashcards; one line of tools on phones.
 - [x] Quality pass (22 Dec 2026): title page and act plates redrawn as lit scenes; Menu, Search and Top always in reach; one-line trail on phones.

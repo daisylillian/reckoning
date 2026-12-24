@@ -1,0 +1,49 @@
+/* The scales (games.scales): src/features/scales.js. One beam in ink, two pans on red thread, a brass pin. */
+.sc-pic{max-width:560px;margin:20px auto 4px}
+.sc-svg{display:block;width:100%;height:auto;overflow:visible}
+:root[data-theme="dark"] .sc-svg .qk{fill:#CFC3B4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc-svg .qk{fill:#CFC3B4}}
+.sc-svg .qln{stroke:var(--card);stroke-width:1.6;fill:none}
+.sc-svg .qt{stroke-width:2.2;stroke-dasharray:none}
+.sc-beam{transform-origin:300px 44px;transform-box:view-box}
+.sc-beam,.sc-pan{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+html[data-calm] :is(.sc-beam,.sc-pan){transition:none!important}
+@media (prefers-reduced-motion:reduce){.sc-beam,.sc-pan{transition:none!important}}
+.sc-ends{display:flex;justify-content:space-between;margin:4px 0 0;padding:0 11%;font-family:var(--f-poster);font-style:italic;color:var(--red)}
+.sc-ends span{width:120px;text-align:center}
+.sc-ul{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:10px}
+@media (min-width:760px){.sc-wait{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sc-li{display:flex;flex-direction:column;gap:6px;margin:0;padding:11px 13px 12px;border:1px solid var(--rule);background:var(--card);border-radius:var(--radius)}
+.sc-li.heavy{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sc-q{margin:0;font-family:var(--f-body);font-size:1.04rem;line-height:1.4}
+.sc-li .pk-who{margin:0}
+.sc-why{margin:2px 0 0;font-size:.96rem;line-height:1.5}
+.sc-put{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px}
+.sc-cols{display:grid;gap:0 22px;margin-top:6px}
+@media (min-width:640px){.sc-cols{grid-template-columns:1fr 1fr}}
+.sc-end{border-top:1px solid var(--rule);margin-top:10px;padding-top:12px;max-width:72ch}
+.sc-frame{font-family:var(--f-body);font-size:1.12rem;line-height:1.55;padding:12px 16px;border:1px solid var(--rule);background:var(--card)}
+/* the stage direction beside a page's name, and the running foot */
+.kick .sdir{color:var(--muted);margin-left:.3em}
+.runfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;max-width:calc(1280px - 2 * var(--gutter));margin:44px auto 0;padding:9px 0 0;border-top:3px double var(--rule);font-family:var(--f-poster);font-size:.95rem;color:var(--muted)}
+.runfoot[hidden]{display:none}
+@media (max-width:1280px){.runfoot{margin-left:var(--gutter);margin-right:var(--gutter)}}
+@media (max-width:520px){.runfoot i{display:none}}
+.runfoot+.colophon{margin-top:26px}
+/* The room at the top of the page is lit for the act in front of you: rose gaslight for Act 1; a hard white light through the
+   open door, with someone standing in it, for Act 2; colder still for Act 3; and for the end, a dark room and a telephone. */
+.proscenium::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+:root[data-act="1"] .proscenium::before{opacity:1;background:radial-gradient(circle at 39% 45%,rgba(255,196,150,.5),rgba(255,150,150,.16) 34%,transparent 62%)}
+:root[data-act="2"] .proscenium::before{opacity:1;background:linear-gradient(268deg,transparent 21.5%,rgba(255,255,250,.7) 22.5%,rgba(255,255,250,.24) 56%,transparent 80%)}
+:root[data-act="3"] .proscenium::before{opacity:1;background:linear-gradient(268deg,transparent 21.5%,rgba(206,224,244,.55) 22.5%,rgba(60,84,120,.34) 48%,rgba(28,46,74,.55))}
+:root[data-act="end"] .proscenium::before{opacity:1;background:radial-gradient(circle at 70.6% 52%,rgba(255,214,130,.62) 0,rgba(255,200,110,.2) 9%,rgba(16,16,30,.72) 24%)}
+:root:is([data-act="2"],[data-act="3"]) .stage-svg .st-man{opacity:1}
+:root:is([data-act="2"],[data-act="3"]) .stage-svg .st-doorlight{fill:var(--lp-gold)}
+:root:is([data-act="2"],[data-act="3"]) .stage-svg .st-leaf{transform:scaleX(.3)}
+:root[data-act="3"] .stage-svg .st-doorlight{fill:color-mix(in oklab,var(--lp-gold),#dfeaf6 72%)}
+:root[data-act="end"] .stage-svg .st-man{opacity:0!important}
+:root[data-act="end"] .stage-svg .st-leaf{transform:none!important}
+/* Edna comes in by the same door */
+:root[data-edna] .stage-svg .st-leaf{transform:scaleX(.3)}
+:root[data-edna] .stage-svg .st-doorlight{fill:var(--lp-gold)}
+:root[data-act="3"] .proscenium .stage-svg{filter:saturate(.5) brightness(.92)}

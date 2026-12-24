@@ -5,7 +5,7 @@
      ring-return     take Sheila’s ring on her page, hand it back on Gerald’s page
      photo-each      take the Inspector’s photograph on the People page, show it to each of the five he questions
      phone-last      the telephone rings once every other secret is found; answer it
-     edna-corner     Edna looks in from the corner of the page a few pages into a visit; tap her
+     edna-corner     Edna comes into the drawing room in the masthead with the tray, a few pages into a visit; tap her
      dim             tap the lamp on the title page: the lighting dims gently and comes back (older content may still say flicker)
      morning         in Settings switch Morning on, then off
      hold-eva        press and hold Eva’s empty mount on her page (about a second and a half; Enter or Space held works too)
@@ -58,7 +58,7 @@ function eggHowText(e){const n=e.need;
    case "ring":return "take Sheila’s ring on her page and hand it back on Gerald’s page";
    case "photo":return "take the Inspector’s photograph on the People page and show it to each of the five";
    case "telephone":return "find every other secret, then answer the telephone";
-   case "corner":return "wait for Edna to look in from a corner of the page, then tap her";
+   case "corner":return "wait for Edna to come into the drawing room at the top of the page, then tap her";
    case "hold":return "press and hold Eva’s empty frame on her page";
    case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
    case "morning":return "in Settings, switch Morning on, then off again";
@@ -162,12 +162,14 @@ ACT.giveRing=()=>{if(!V.ring)return;V.ring=false;EGGS.filter(e=>e.mech==="ring"&
 ACT.takePhoto=()=>{V.photo=!V.photo;rerender()};
 ACT.showPhoto=b=>{const id=b.dataset.p;nbSet("photo."+id,true);save();const need=SUSPECTS.filter(x=>PERSON(x));
   if(need.every(x=>photoDone()[x])){V.photo=false;EGGS.filter(e=>e.mech==="photo"&&!eggFound(e.id)).forEach(e=>eggFind(e))}else toast(whoName(id)+" has seen the photograph. "+need.filter(x=>!photoDone()[x]).length+" to go.");rerender()};
-/* Edna in the corner */
-let CORNER={shown:0,at:0};
-function eggCorner(){const e=eggsLeft().find(x=>x.mech==="corner");if(!e||RENDERS<4||RENDERS-CORNER.at<(CORNER.shown>=3?12:5))return;
-  CORNER.shown++;CORNER.at=RENDERS;const b=$("#edna-peek");b.innerHTML=art("edna");b.dataset.corner=String(CORNER.shown%2);b.hidden=false;b.classList.add("in");
-  setTimeout(()=>{b.classList.remove("in");setTimeout(()=>{b.hidden=true},600)},7000)}
-ACT.ednaPeek=()=>{const b=$("#edna-peek");b.hidden=true;EGGS.filter(e=>e.mech==="corner"&&!eggFound(e.id)).forEach(e=>eggFind(e))};
+/* Edna comes into the drawing room at the top of the page with the tray, waits to be asked, and goes out again. She never
+   stands over the page itself (Dec 2026). */
+let CORNER={shown:0,at:0,t:0};
+function eggCorner(){const e=eggsLeft().find(x=>x.mech==="corner"),b=$("#edna-peek");if(!b||!b.hidden||!e||RENDERS<4||RENDERS-CORNER.at<(CORNER.shown>=3?12:5))return;
+  CORNER.shown++;CORNER.at=RENDERS;const A=ART.prints;b.innerHTML=A&&A.maid?`<svg class="lp" viewBox="-24 -104 66 106" aria-hidden="true" focusable="false">${A.maid()}</svg>`:art("edna");
+  b.hidden=false;void b.offsetWidth;b.classList.add("in");R.dataset.edna="";clearTimeout(CORNER.t);CORNER.t=setTimeout(ednaOut,16000)}
+function ednaOut(){const b=$("#edna-peek");if(!b)return;b.classList.remove("in");delete R.dataset.edna;setTimeout(()=>{if(!b.classList.contains("in"))b.hidden=true},1400)}
+ACT.ednaPeek=()=>{clearTimeout(CORNER.t);ednaOut();EGGS.filter(e=>e.mech==="corner"&&!eggFound(e.id)).forEach(e=>eggFind(e))};
 /* the telephone: rings once every other secret has been found */
 function eggPhone(){const t=EGGS.find(e=>e.mech==="telephone");if(!t||eggFound(t.id))return;
   if(EGGS.filter(e=>e.id!==t.id).every(e=>eggFound(e.id))){const b=$("#phone-ring");if(b.hidden){b.hidden=false;playPhone();toast("The telephone is ringing.")}}}

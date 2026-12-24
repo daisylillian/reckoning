@@ -52,7 +52,10 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .tl{margin:16px 0 4px}
 .tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:500}
 .tl-l{color:var(--muted);margin:0 0 6px}
-.tl-line{display:flex;gap:18px;align-items:flex-start}
+.tl-line{display:flex;gap:18px;align-items:flex-start;position:relative}
+.tl-run{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tl-run path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tl-g{position:relative}
 .tl-g{min-width:0}
 .tl-gh{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:4px 0 5px;cursor:pointer;color:var(--muted);
   font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;text-align:center}

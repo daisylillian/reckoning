@@ -169,3 +169,7 @@ The house art since the refinement of 29 Oct 2026. Rules:
 ## Identity touches (`src/styles/95-identity.css`)
 
 Reckoning is a theatre programme and an investigation (Hereafter is a folio and playscript, Commonplace a commonplace book). Every page head's emblem is pressed in like a rubber stamp (`STAMP_RING` in `src/core/02-data.js`), the kicker over the title is a ticket stub, and each folded section's numeral sits on a manila file tab. Buttons and badges are flat: no glossy radial gradients. The person pages lead with the cameo silhouette alone; the pinboard (`src/art/50-loom.js`) uses the same cameos.
+
+## Movement
+- **Threads move forward** (24 Dec 2026). Where several pictures share a thread, it is drawn by one pen: a picture starts when the one before it ends. Never start them together.
+- **Edna** appears in the banner only, at the banner’s scale, as a figure in the lit doorway.

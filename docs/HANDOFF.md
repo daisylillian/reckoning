@@ -296,3 +296,12 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - A secret’s card closes when the page changes (`EGGAT` in `secrets.js`).
 - No coloured stripes down the left edge of a box anywhere: a box is ruled all round.
 - `src/art/45-stamps.js` hands its drawing tools on as `ART.kit`; anything drawn after it uses them. New styles are in `src/styles/99zzz-shared.css`, `78-steps.css` and `40-quotes.css`. Rules in `docs/ART.md`.
+
+## More its own, and new tools (24 Dec 2026)
+- **The thread on the Timeline** (`tlThread()`, `tlRun()` in `src/views/04-timeline.js`): one pen. The red thread draws through the act's pictures from left to right, each starting as the last one ends (`TL_PEN` is its speed), and only when an act is newly opened. The dots line has a thread of its own that runs on to the moment you choose.
+- **Edna** (`#edna-peek`, now inside `.proscenium`; `src/features/secrets.js`): she no longer leans in from the edge of the page. Now and then she opens the drawing-room door in the banner and stands there with a tray. Same secret, same ids; the hints say where to look.
+- **The banner lights the room by act**: `data-act` follows the page and the act open on the Timeline; the light is `.proscenium::before` in `src/styles/99-scales.css`.
+- **Stage directions** (`src/content/directions.js`, `DIRECTIONS`): a few words in brackets beside a page's kicker. They are this guide's words about the page, never the play's, and the heading stays plain.
+- **Running foot** (`runFoot()`, `#runfoot`): the act and the page, as in a programme.
+- **The scales** (`src/features/scales.js`, content `src/content/scales.js`, route `games.scales`): eight “how far” practice questions; put six lines on the side they help, choose the one that weighs most, write the judgement. Saved in `notes.scales.<id>`.
+- Trail and page titles name the step (“Step 2: People”).
