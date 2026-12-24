@@ -61,8 +61,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 @keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
 .tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tr-lab em{font-style:italic}
-.tr-opts .tog[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:#fff}
-.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--string)}
+.tr-opts .tog[aria-pressed="true"]{--on:color-mix(in oklab,var(--string),#000 14%);background:var(--on);border-color:var(--on);color:#fff}
+.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
 .tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
 .tr-count b{font-size:2.6rem;font-style:italic}
@@ -176,9 +176,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 
 /* Set C part 2: the five lenses sit where Hereafter's do (Meaning and Imagery, Feeling and Writer's aims, Link across the foot), each with its AO tags */
 @media (min-width:760px){.ex-dlg .xp,.xp{grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
-.xp-l .xp-ao{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.xp-l .xp-ao{grid-column:3;display:flex;gap:4px}
 .xp-l .xp-ao .ao-tag{font-size:.66rem;padding:0 6px;background:transparent}
-.xp-l .xp-h{padding-right:92px}
 .xp[data-lvl="3"] .xp-ao{display:none}
 
 /* Set C part 2: each game says in one line what it trains, as on Tidings */
@@ -186,3 +185,52 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .ghub .gstub b{grid-row:1;align-self:end}
 .ghub .gstub .gc-d{grid-column:2;grid-row:2;font-size:.86rem;line-height:1.35;color:var(--muted);margin:1px 0 0;align-self:start}
 .ghub .gstub .chip{grid-row:1/span 2;align-self:center;max-width:12em;overflow:hidden;text-overflow:ellipsis}
+
+/* WHO SAID IT?: each answer has the speaker's portrait, so the line, the name and the face are learnt together */
+.choices.faces{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:10px}
+.choices.faces .opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;text-align:center;line-height:1.25}
+.opt-f{display:block;width:74px}.opt-f .mount{display:block;width:100%;filter:none}.opt-f svg{display:block;width:100%;height:auto}
+.choices.faces .opt[disabled]{opacity:1}.choices.faces .opt[disabled]:not(.right):not(.wrong){opacity:.5}
+@media (max-width:640px){.choices.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt-f{width:60px}}
+
+/* FLASHCARDS: a card on the deck, the picture above, the question in the middle, the answer under a rule when it turns */
+.fc-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:620px;min-height:290px;margin:6px 0 24px;padding:26px 30px 28px;text-align:center;background:var(--card);border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.fc-card::before,.fc-card::after{content:"";position:absolute;z-index:-1;left:7px;right:-7px;top:7px;bottom:-7px;background:var(--card);border:1px solid var(--rule-2);border-radius:3px}
+.fc-card::after{z-index:-2;left:14px;right:-14px;top:14px;bottom:-14px}
+.fc-card[data-left="1"]::before,.fc-card[data-left="1"]::after,.fc-card[data-left="2"]::after{display:none}
+.panel.fc{position:relative;z-index:0}
+.fc-pic{display:block;width:104px}.fc-pic .mount{display:block;width:100%;filter:none}.fc-pic svg{display:block;width:100%;height:auto}
+.fc-front{margin:0;max-width:26ch;font-family:var(--f-head);font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.3;text-wrap:balance}
+.fc-back{margin:0;max-width:44ch;padding-top:14px;border-top:1px solid var(--rule-2);font-size:1.14rem;line-height:1.5}
+@media (max-width:640px){.fc-card{min-height:240px;margin-right:14px;padding:20px 18px 22px}.fc-pic{width:84px}}
+
+/* WRITE: three groups, plan, write, check; a picture for each tool */
+.wgroup{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--rule-2);padding:20px 0 22px}
+.wg-h h3{margin:0 0 6px;font-family:var(--f-poster);font-weight:500;font-size:1.7rem;line-height:1.1;color:var(--ink)}
+.wg-h p{margin:0;line-height:1.5;color:var(--muted)}
+.wcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wcard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 16px 18px;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);cursor:pointer}
+.wcard:hover:not([disabled]),.wcard:focus-visible{border-color:var(--red)}
+.wcard:hover:not([disabled]) b{color:var(--red)}
+.wc-pic{flex:none;width:74px;height:74px}.wc-pic svg{display:block;width:100%;height:100%}
+.wc-pic{--st-ink:var(--ink);--lp-paper:var(--card)}
+.wc-t{display:grid;gap:4px}
+.wc-t b{font-family:var(--f-head);font-weight:600;font-size:1.16rem;line-height:1.2}
+.wc-t>span{font-size:.98rem;line-height:1.45;color:var(--muted)}
+.wc-t small{font-family:var(--f-body);font-size:.9rem;color:var(--red)}
+@media (max-width:1000px){.wgroup{grid-template-columns:minmax(0,1fr);gap:12px}.wg-h p{max-width:60ch}}
+@media (max-width:640px){.wgroup{padding:16px 0 18px}.wcards{grid-template-columns:minmax(0,1fr);gap:8px}.wcard{flex-direction:row;align-items:center;gap:14px;padding:12px}.wc-pic{width:58px;height:58px}}
+
+/* the end of a worked step: the slip to avoid, and the note for teachers */
+.wx-slip{margin:12px 0 0;padding:10px 0 0;border-top:1px dotted var(--rule-2);line-height:1.5;color:var(--muted)}
+.wx-slip b{color:var(--ink)}
+
+/* the planner on one screen: the stance across the top, three paragraphs side by side, then the rival reading and the last sentence */
+@media (min-width:900px){.plan2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px}.plan2>*{grid-column:1/-1;margin-block:0}
+ .plan2>.plan-box[data-box^="p"]{grid-column:span 2}.plan2>.plan-box[data-box="rival"],.plan2>.plan-box[data-box="end"]{grid-column:span 3}
+ .plan2>.plan-box{display:flex;flex-direction:column}.plan2>.plan-box .ta{flex:1}.plan2>.plan-box[data-box^="p"] .ta{min-height:176px}}
+.plan2 .qf-f,.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
+/* WORKED EXAMPLES: your own question first, then the six steps */
+.wx-mine{margin:6px 0 18px}.wx-mine .qf-f{max-width:640px}.wx-mine .pq-focus{margin:10px 0 0}
+/* a switch or a button beside a labelled menu sits level with the menu, not with its label */
+.row:has(>.qf-f){align-items:end}

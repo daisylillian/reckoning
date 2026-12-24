@@ -26,7 +26,7 @@ review:"Pick one thing you got wrong today and write it out correctly in your ow
 ledger:"Write a sentence that argues the other side from the one you slid towards. Begin with the word However.",
 interrogate:"Take your answer to one of the Inspector’s questions and shorten it to a single sentence that could open a paragraph.",
 quiz:"Choose the character you got and write one sentence explaining what Priestley uses them to show.",
-cards:"Write one sentence on the back of a card that you could drop straight into an essay.",
+cards:"Choose a card you have just used. Write one sentence about it that could go straight into an essay.",
 weigh:"Choose one claim you weighed and write it again so that it is fair to both sides.",
 clinic:"Take one repaired sentence and add a short quotation to it."
 };

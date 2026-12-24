@@ -41,6 +41,7 @@ VIEWS.home=()=>{
    <p class="bk-ex"><span>The programme</span></p>
    <p class="bk-sh">Start here</p>
    <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+   <ol class="bk-acts" aria-label="The acts">${ACTL.filter(x=>/^\d$/.test(String(x.n))).map(x=>`<li><button type="button" data-go="act.${x.n}"><b>Act ${x.n}</b><i aria-hidden="true"></i><span>${esc(frAllowed(x.n)?x.title||"":"")}</span></button></li>`).join("")}</ol>
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>

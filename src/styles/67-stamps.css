@@ -13,6 +13,9 @@ svg.st path{fill-rule:evenodd}
 .st .st-ghost{opacity:.7}
 /* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
 svg.st-emb{--lp-paper:var(--card,#fbf6ee);--st-ink:var(--ink)}
+svg.st-mo{--lp-paper:var(--paper);--st-ink:var(--ink)}
+/* a figure against the light is dark in every lighting */
+.st .qn{fill:#1d1018}
 svg.st-plate{overflow:hidden;border-radius:1px}
 :root:is([data-theme="black"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}}

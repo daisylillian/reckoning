@@ -32,13 +32,22 @@
 .sbhead{align-items:center}.sbhead .sbht{flex:1;min-width:0}
 .sbhead-ic{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--card);border:1.5px solid var(--rule-2)}.sbhead-ic svg{width:62px;height:62px}
 @media (max-width:560px){.sbhead-ic{width:64px;height:64px}.sbhead-ic svg{width:44px;height:44px}}
-.sbhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:28px;align-items:center}
+.sbhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.02fr);gap:34px;align-items:center}
 .sbv .sbhero.head .h2{font-size:clamp(2.6rem,8vw,4.4rem);line-height:1}
 .sbepi{margin:16px 0 12px;padding:0;border:0}
 .sbepi p{font-family:var(--f-head);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.4;margin:0}
 .sbepi cite{display:block;font-family:var(--f-type);font-style:normal;font-size:.85rem;color:var(--red);margin-top:4px}
 .sbhero-art{margin:0}.sbhero-art svg{display:block;width:100%;height:auto}
-@media (max-width:700px){.sbhero{grid-template-columns:1fr}.sbhero-art{max-width:260px;justify-self:center;order:-1}}
+@media (max-width:760px){.sbhero{grid-template-columns:1fr;gap:16px}.sbhero-art{order:-1}}
+/* the line of inquiry: five tags on the red thread (src/art/48-stepline.js); a kept step's tag is sealed */
+.loi-c{fill:var(--card);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.loi-n{font-family:var(--f-poster);font-weight:700;font-size:28px;font-variation-settings:"opsz" 6;fill:var(--red);stroke:var(--red);stroke-width:.7;font-variant-numeric:lining-nums}
+.loi-k{display:none}
+:is(.k-story .loi-story,.k-people .loi-people,.k-ideas .loi-ideas,.k-quotes .loi-quotes,.k-essay .loi-essay) .loi-k{display:inline}
+.loi{animation:loi-swing 2.2s cubic-bezier(.3,.1,.3,1) both;animation-delay:calc(.35s + var(--i,0) * .28s)}
+@keyframes loi-swing{0%{opacity:0;transform:rotate(10deg)}14%{opacity:1}34%{transform:rotate(-6deg)}58%{transform:rotate(3.4deg)}80%{transform:rotate(-1.4deg)}100%{transform:none}}
+html[data-calm] .loi{animation:none}
+@media (prefers-reduced-motion:reduce){.loi{animation:none!important}}
 .sbkick{font-family:var(--f-type);color:var(--muted);font-size:.95rem;margin:0 0 4px}
 .sbv .sbhead .h2,.sbv .sbhero .h2{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 6px}
 .sbv .lede{font-size:1.15rem}
