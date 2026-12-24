@@ -11,7 +11,7 @@ function tlPick(a,b){const G=TL_GROUPS();if(!G.length)return null;
 function timelineHTML(a,b){
   const P=tlPick(a,b);if(!P)return "";const {G,g,m,i}=P;
   const all=G.flatMap(x=>x.ms),at=all.indexOf(m),prev=all[at-1],next=all[at+1],x=ACTN(g.n)||{};
-  const line=`<section class="tl" aria-label="${esc(TL_WHOLE)}"><p class="tl-l">${esc(TL_WHOLE)}</p><div class="tl-line">${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
+  const line=`<section class="tl" aria-label="${esc(TL_WHOLE)}"><p class="tl-l">${esc(TL_WHOLE)}</p><div class="tl-line"><svg class="tl-run" aria-hidden="true" focusable="false"><path pathLength="1" d=""/></svg>${G.map(gr=>`<div class="tl-g${gr===g?" on":""}" style="flex:${gr.ms.length}">
      <button type="button" class="tl-gh" data-go="play.${gr.n}.1"><span class="tl-r">${tlRoman(gr.n)}</span> ${esc(gr.tag||"")}</button>
      <div class="tl-dots">${gr.ms.map(mm=>`<button type="button" class="tl-d${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}" title="${esc(mm.n+"."+mm.i+" "+mm.t)}" aria-label="${esc(mm.n+"."+mm.i+", "+mm.t)}"${mm===m?' aria-current="step"':""}><i></i><span>${mm.n}.${mm.i}</span></button>`).join("")}</div></div>`).join("")}</div></section>`;
   const card=mm=>`<button type="button" class="tl-card${mm===m?" on":""}" data-go="play.${mm.n}.${mm.i}"${mm===m?' aria-current="true"':""}>${mm.pic?`<span class="tl-pic" aria-hidden="true">${mm.pic}</span>`:mm.sym&&artOf("symbol",mm.sym)?`<span class="tl-sym" aria-hidden="true">${artOf("symbol",mm.sym)}</span>`:""}<span class="tl-no">${mm.n}.${mm.i}</span><b>${esc(mm.t)}</b>${mm.sum?`<span class="tl-s">${esc(tlShort(mm.sum))}</span>`:""}${mm===m?`<span class="tl-open">Open</span>`:""}</button>`;
@@ -29,6 +29,34 @@ function timelineHTML(a,b){
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"")}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
    <div class="tl-cards" style="--n:${g.ms.length}">${g.ms.map(card).join("")}</div>${mo}`}
 const tlShort=s=>{s=String(s).replace(/<[^>]+>/g,"");const c=s.search(/[.;:](\s|$)/);return (c>20&&c<110?s.slice(0,c):s.length>96?s.slice(0,92).replace(/\s+\S*$/,"")+" …":s)};
+
+/* The red thread is Eva's story, so it travels the way the play does. Along the row of moments one pen draws it: each picture
+   starts as the one before it finishes, at an even speed, however many pieces the thread is in. It is drawn once for each act
+   you open, and stays put while you move about inside that act. On the line above, it runs from the first moment to the open one. */
+const TL_PEN=330;   /* picture units a second */
+function tlThread(){
+  const row=$(".tl-cards"),run=$(".tl-run");if(!row||!run||!V.tl)return;
+  const key=String(V.tl.n),v=$("#main .view"),fresh=V.tlDrawn!==key||!(v.classList.contains("within")||v.classList.contains("still"));V.tlDrawn=key;
+  if(fresh){let t=.25;$$(".tl-card",row).forEach(c=>$$(".an-th",c).forEach(p=>{let l=260;try{l=p.getTotalLength()}catch(e){}
+    p.style.setProperty("--s",t.toFixed(2)+"s");p.style.setProperty("--d",(l/TL_PEN).toFixed(2)+"s");t+=l/TL_PEN}))}
+  row.classList.toggle("drawing",fresh);
+  const on=$(".tl-card.on",row);if(on&&row.scrollWidth>row.clientWidth+4)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2);
+  tlRun(true)}
+/* the thread on the line of moments: a little slack between one dot and the next */
+function tlRun(move){
+  const line=$(".tl-line"),run=$(".tl-run");if(!line||!run)return;
+  const L=line.getBoundingClientRect(),dots=$$(".tl-d i",line).map(i=>{const b=i.getBoundingClientRect();return [b.left-L.left+b.width/2,b.top-L.top+b.height/2]});
+  const at=$$(".tl-d",line).findIndex(d=>d.classList.contains("on"));if(at<0)return;
+  run.setAttribute("viewBox",`0 0 ${Math.round(L.width)} ${Math.round(L.height)}`);
+  const pts=dots.slice(0,at+1),seg=(a,b)=>{const m=(a[0]+b[0])/2,sag=Math.min(9,(b[0]-a[0])*.14);return `Q${m.toFixed(1)} ${(a[1]+sag*2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+  const p=$("path",run);p.setAttribute("d",pts.length?`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`+pts.slice(1).map((b,i)=>seg(pts[i],b)).join(""):"");
+  const was=V.tlAt==null?0:V.tlAt;V.tlAt=at;
+  const still=S.calm||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+  if(!move||still||at<=was||!p.animate)return;
+  const x0=dots[0][0],from=(dots[was][0]-x0)/Math.max(1,dots[at][0]-x0);
+  p.animate([{strokeDasharray:"1 1",strokeDashoffset:1-from},{strokeDasharray:"1 1",strokeDashoffset:0}],{duration:Math.min(1600,500+(at-was)*160),easing:"cubic-bezier(.4,0,.3,1)"})}
+addEventListener("resize",()=>tlRun(false),{passive:true});
+AFTER.play=()=>tlThread();
 
 /* adapter: the acts and their moments come from MOMENTS (content/moments.js), what happens from ACTS[n].onstage */
 const TL_WHOLE="The whole play · tap a moment",TL_READ="";

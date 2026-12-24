@@ -171,12 +171,13 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 /* toast: a ticket handed over */
 .toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600;border-left:6px solid var(--red)}
 .t-undo{background:none;border:1.5px solid currentColor;color:inherit;border-radius:var(--round);margin-left:8px;padding:3px 10px;min-height:32px}
-/* Edna, peeking round the door */
-.edna-peek{position:fixed;bottom:0;width:76px;height:76px;padding:0;border:0;background:none;color:var(--cut);z-index:80;transform:translateX(110%);transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
-.edna-peek[data-corner="0"]{right:0}
-.edna-peek[data-corner="1"]{left:0;transform:translateX(-110%) scaleX(-1)}
-.edna-peek.in{transform:translateX(0)}.edna-peek[data-corner="1"].in{transform:translateX(0) scaleX(-1)}
-.edna-peek svg{width:100%;height:100%;display:block}
+/* Edna, in from the hall with the tray: she stands in the drawing room in the masthead, never over the page */
+.edna-peek{position:absolute;z-index:2;right:13%;bottom:0;height:88%;min-width:24px;aspect-ratio:66/106;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;
+ transform:translateX(26px);opacity:0;transition:transform 1.3s cubic-bezier(.3,.1,.3,1),opacity .5s ease}
+.edna-peek[hidden]{display:none}
+.edna-peek.in{transform:translateX(-46px);opacity:1}
+.edna-peek svg{width:100%;height:100%;display:block;overflow:visible;transform:scaleX(-1)}
+.edna-peek::after{content:"";position:absolute;inset:-4px -8px}
 .art-edna .ep-jamb{fill:none}.art-edna .ep-jamb-line{stroke:var(--rule-2)}
 .art-edna .ep-cut{fill:var(--cut)}.art-edna .ep-cap{stroke:var(--mount)}.art-edna .ep-eye{fill:var(--mount)}
 /* the telephone rings */

@@ -5,7 +5,7 @@
    ring-return   give back the ring (drag or tap the ring on Sheila’s mount)
    photo-each    show the photograph to each of the five family members; the page keeps count
    phone-last    the telephone rings only when every other secret has been found
-   edna-corner  Edna appears briefly in a corner of a page; tap her
+   edna-corner  Edna comes into the drawing room in the masthead with the tray; tap her
    dim           tap the lamp: the lighting dims gently and comes back
    morning       switch the Morning toggle on and off
    hold-eva      press and hold Eva’s empty oval mount
@@ -33,7 +33,7 @@ reveal:"Sheila returns the ring in Act 2, and in Act 3 refuses to take it back a
 reveal:"The Inspector controls who sees the photograph, so recognition is staged and cannot be checked. Gerald and Eric are never shown one, which is why the family can later argue about whether there was one woman or several. Do not claim he shows everybody the same picture."},
 {id:"s11",riddle:"Find everything else first. Then wait by the phone.",how:"phone-last",arg:"",hint:"It rings only after the rest of Edna’s list is complete.",qid:"q61",
 reveal:"The play’s last sound is a telephone: a girl has died and an inspector is on his way. Relief had just arrived, and the call interrupts it. The audience never sees the second inquiry, so the final moral test is left to them."},
-{id:"s12",riddle:"Someone is standing in the corner of a page, waiting to be asked. Ask.",how:"edna-corner",arg:"",hint:"She does not say much. Look for a tray.",qid:"q16",
+{id:"s12",riddle:"Someone has come into the drawing room at the top of the page, and is waiting to be asked. Ask.",how:"edna-corner",arg:"",hint:"Read a few pages, then watch the room at the top. She does not say much. Look for a tray.",qid:"q16",
 reveal:"“Please, sir, an inspector’s called.” Edna’s polite register shows the household hierarchy, and her verb “called” hides the play’s title. Her silence is not evidence of what she thinks."},
 {id:"s13",riddle:"Tap the lamp. See what the Inspector does to a room.",how:"dim",arg:"",hint:"The light is not meant to stay flattering.",qid:"q17",
 reveal:"The stage direction asks for “pink and intimate” light, then “brighter and harder” when the Inspector arrives. Priestley prescribes the change, but directors realise it differently, and the 1946 London production reportedly kept the lighting more naturalistic."},

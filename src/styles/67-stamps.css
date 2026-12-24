@@ -24,5 +24,8 @@ svg.st-plate{overflow:hidden;border-radius:1px}
 .st .an-th{animation:rk-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
 .st .an-gl{animation:st-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes st-breathe{0%,100%{opacity:.22}50%{opacity:.32}}
+/* The play's row of moments: one pen, one thread, picture after picture (tlThread in views/04-timeline.js sets when and how long) */
+.tl-cards .st .an-th,.tl-fig .st .an-th{animation:none}
+.tl-cards.drawing .st .an-th{animation:rk-draw var(--d,1s) linear var(--s,0s) both}
 html[data-calm] .st :is(.an-th,.an-gl){animation:none!important}
 @media (prefers-reduced-motion:reduce){.st :is(.an-th,.an-gl){animation:none!important}}

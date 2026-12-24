@@ -65,8 +65,6 @@ html[data-clock="strike"] .clock{animation:rk-strike 2.2s ease-in-out;display:in
 :is(.pc-main:hover,.pc-main:focus-visible,.mount.big:hover) .eva-cut{animation:rk-march 1.2s linear infinite}
 @keyframes rk-march{to{stroke-dashoffset:-11.2}}
 /* Edna peeks: in, a look round, a tilt of the head */
-.edna-peek.in .ep-head{transform-box:fill-box;transform-origin:100% 100%;animation:rk-peek 2.6s ease-in-out .5s both}
-@keyframes rk-peek{0%{transform:translateX(14px)}25%{transform:translateX(0)}45%{transform:rotate(-6deg)}65%{transform:rotate(-6deg)}85%,100%{transform:rotate(0)}}
 /* the telephone shivers on the sideboard, and on the button */
 
 .phone-ring:not([hidden]){animation:rk-call 2s ease-in-out infinite}

@@ -206,6 +206,7 @@ function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
+  if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
   if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
@@ -213,6 +214,9 @@ function routeTitle(r){
 /* Your trail: the last 30 pages opened (key, title, time), newest first, kept in U.notes.trail */
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
   U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
+/* the running foot, as at the bottom of a programme's pages: the play, the part of the guide, the page */
+function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";const tab=TABOF[r.v]||r.v,g=TABS.findIndex(x=>x.some(t=>t[0]===tab)),t=routeTitle(r),part=g>=0?GROUP_NAMES[g]:"";
+  f.innerHTML=`<i>An Inspector Calls</i>${part?`<span>${esc(part)}</span>`:""}${t&&t!==part&&t.toLowerCase()!==part.toLowerCase()?`<span>${esc(t)}</span>`:""}`}
 let RENDERS=0;
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
@@ -226,12 +230,13 @@ function render(keep){
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
-  R.dataset.act=r.v==="act"&&r.a?String(r.a):(S.lastAct||"1");
+  R.dataset.act=r.v==="act"&&r.a?String(r.a):r.v==="play"&&V.tl?String(V.tl.n):(S.lastAct||"1");   /* the banner is lit for the act in front of you */
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
   try{AFTER[r.v]&&AFTER[r.v](r.a,r.b)}catch(e){console.error(e)}
   try{autoNext(r)}catch(e){console.error(e)}
+  try{runFoot(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}

@@ -34,6 +34,7 @@ src/views/13-write.js
 src/views/14-organiser.js
 src/features/casefile.js
 src/features/evidence.js
+src/features/scales.js
 src/features/recall.js
 src/features/soon-planner.js
 src/views/10-book-classroom.js

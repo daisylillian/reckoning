@@ -466,6 +466,19 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
+  async "games: the scales tip, hold their weight and give a judgement"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.scales.sheila");
+    for (let i = 0; i < 6; i++) await page.locator(`.sc-wait [data-act="scPut"][data-v="${i < 4 ? "f" : "a"}"]`).first().click();
+    ok(await page.locator(".sc-wait").count() === 0 && await page.locator('[data-act="scDone"]').isDisabled(), "all six lines are on, and the heaviest is still to choose");
+    await page.locator('[data-act="scHeavy"]').first().click();
+    ok(await page.$eval(".sc-beam", e => /rotate\(-/.test(e.style.transform)), "the beam tips towards the heavier side");
+    await page.click('[data-act="scDone"]');
+    ok(/^To a large extent/.test(await page.textContent(".sc-frame")) && await page.locator(".sc-why").count() === 6, "a judgement to start from, and a reason for each line");
+    ok(await until(page, () => { try { return JSON.parse(localStorage.getItem("rk-u-notes") || "{}").scales.sheila.done === true; } catch { return false; } }), "the scales are saved under notes");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");

@@ -7,7 +7,7 @@
       <button type="button" class="bell" id="bell" data-act="bell" data-egg="bell" aria-label="Ring the doorbell" title="Ring the doorbell"></button>
       <button type="button" class="brand" data-go="home" data-egg="brand" aria-label="Reckoning: back to the title page">
         <span class="brand-t"><span class="wm">Reckoning</span><small>A guide to <i>An Inspector Calls</i></small></span></button>
-      <div class="proscenium" aria-hidden="true"><i class="curtain curtain-l"></i><i class="curtain curtain-r"></i></div>
+      <div class="proscenium"><i class="curtain curtain-l"></i><i class="curtain curtain-r"></i><button type="button" class="edna-peek" id="edna-peek" data-act="ednaPeek" hidden aria-label="Edna has come in with the tray. Speak to her."></button></div>
       <button type="button" class="tog menu-btn" id="menu-btn" data-act="menu" aria-expanded="false" aria-controls="menu">Menu<span class="mb-now"></span></button>
       <nav class="tabs" id="tabs" aria-label="Views"></nav>
       <nav class="menu" id="menu" aria-label="All views" hidden></nav>
@@ -18,6 +18,7 @@
 <nav class="crumbs" id="crumbs" aria-label="Your trail" hidden></nav>
 <nav class="subnav" id="subnav" aria-label="Views in this section" hidden></nav>
 <main id="main" tabindex="-1"></main>
+<p class="runfoot" id="runfoot" aria-hidden="true" hidden></p>
 <footer class="colophon" id="colophon">
   <a class="col-crest" href="https://fishermore.lancs.sch.uk/" target="_blank" rel="noopener" data-egg="crest" aria-label="Fisher More RC High School website (opens in a new tab)"><i class="seal" aria-hidden="true"></i></a>
   <p class="col-school" data-egg="footer"><span class="sc">Fisher More RC High School</span><span class="motto">Fides · Labore · Caritas</span></p>
@@ -31,7 +32,6 @@
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <aside id="eggcard" class="eggcard" role="status" aria-live="polite" aria-label="A secret found" hidden></aside>
 <p id="announce" class="sr" role="status" aria-live="polite"></p>
-<button type="button" class="edna-peek" id="edna-peek" data-act="ednaPeek" hidden aria-label="Someone is in the corner"></button>
 <button type="button" class="phone-ring" id="phone-ring" data-act="phoneAnswer" hidden>The telephone is ringing. Answer it.</button>
 <p class="sw-warn" id="sw-warn" role="status" hidden></p>
 <dialog id="dlg-sw" class="sw-dlg" aria-labelledby="sw-title"></dialog>

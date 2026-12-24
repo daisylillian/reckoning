@@ -143,7 +143,9 @@ const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";con
 /* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
 const STAMP_RING=`<svg class="stamp-ring" viewBox="0 0 120 120" focusable="false"><defs><path id="stamp-arc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="41"/><text><textPath href="#stamp-arc" textLength="300">Brumley · case file · spring 1912 · Brumley · case file ·</textPath></text></svg>`;
 const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
-const head=(kick,title,lede)=>{const pa=pageArt();const ph=PHR[title];if(ph){kick=title;title=ph}return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="An Inspector Calls"?`<p class="kick">${esc(kick)}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
+/* the stage direction (content/directions.js) stands beside the page name, in its brackets, above a plain heading */
+const SDIR=typeof DIRECTIONS!=="undefined"?DIRECTIONS:{};
+const head=(kick,title,lede)=>{const pa=pageArt();const ph=PHR[title],sd=SDIR[title];if(ph){kick=title;title=ph}return `<header class="head${pa?" has-art":""}${ph?" has-ph":""}">${pa}${kick&&kick!=="An Inspector Calls"?`<p class="kick">${esc(kick)}${sd?` <span class="sdir">(${esc(sd)})</span>`:""}</p>`:""}<h2 class="h2">${esc(title)}</h2>${lede?`<p class="lede">${rich(lede)}</p>`:""}</header>`};
 const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:""}"${o&&o.d?` data-d="${o.d}"`:""}><h3 class="ph3" id="pn-${id}">${esc(title)}${o&&o.d?` ${lvlChip(o.d)}`:""}</h3>${body}</section>`:"";
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
