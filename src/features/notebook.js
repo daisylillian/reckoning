@@ -10,7 +10,7 @@ const NB_FROM=[
  ["worked",1,"w","A worked example",()=>"write.worked",nbPQ],["timed",1,"w","Forty-five minutes",()=>"write.timed",nbPQ],["drc",1,"w","A redraft",()=>"write.drc",nbPQ],
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
- ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
+ ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
  ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
  ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
@@ -39,6 +39,11 @@ ACT.nbMore=b=>{V.nbOpen=V.nbOpen||{};V.nbOpen[b.dataset.k]=!V.nbOpen[b.dataset.k
 ACT.nbCopy=b=>{const x=nbMade().find(x=>x.k+x.id===b.dataset.k);if(x)copyText((x.about?x.about+"\n\n":"")+x.text.join("\n\n"))};
 /* opening a piece again puts its own question back in the tool */
 ACT.nbGo=b=>{const q=b.dataset.q,to=b.dataset.goTo;if(PQ(q)&&/^write\./.test(to)){V.wq=q;nbSet("wq",q);save()}if(PQ(q)&&/^soon\./.test(to)){V.soon=V.soon||{};V.soon.pq=q}go(to==="decode"&&PQ(q)?"decode."+q:to)};
+/* whose lines have been looked at closely, and whose have not. A face opens the next one of theirs that is still to do */
+const nbLeft=w=>{const seen=nb("seenEx")||{};return QB.filter(q=>q.who===w&&q.ex&&frAllowed(q.act)&&!seen[q.id])};
+function nbFaces(){const l=["sheila","birling","sybil","eric","gerald","inspector"].map(w=>{const all=QB.filter(q=>q.who===w&&q.ex).length,left=nbLeft(w).length;return {w,all,got:all-left}}),none=l.filter(x=>!x.got),names=none.map(x=>miFirst(x.w));
+  return `<div class="bk-faces" role="group" aria-label="Whose lines you have looked at">${l.map(x=>`<button type="button" class="${x.got?"":"none"}" data-act="nbFace" data-k="${x.w}" aria-label="${esc(whoName(x.w))}: ${x.got} of ${x.all} lines looked at. Open the next">${personArt(x.w,"mi-face")}<small>${x.got}/${x.all}</small></button>`).join("")}</div><p class="note">${none.length===l.length?"Tap a face to look closely at that person’s first line.":none.length?`Nothing by ${esc(names.length>1?names.slice(0,-1).join(", ")+" or "+names[names.length-1]:names[0]).replace("The Inspector","the Inspector")} yet. Tap a face for a line.`:"You have looked at everybody. Tap a face for the next line."}</p>`}
+ACT.nbFace=b=>{const q=nbLeft(b.dataset.k)[0]||QB.find(q=>q.who===b.dataset.k&&q.ex);if(q)openExplode(q.id)};
 /* so far: four acts as doors, the lines looked at, reviews and seals */
 function nbSoFar(){
   const P=progressStats(),got=sealsEarned(),due=dueToday(),all=QB.filter(q=>q.ex).length,bar=(n,t)=>`<span class="meter-bar"><i style="width:${Math.min(100,Math.round(n/Math.max(1,t)*100))}%"></i></span>`;
@@ -46,6 +51,7 @@ function nbSoFar(){
    <p class="bk-acts2">${ACTL.map(a=>`<button type="button" class="bk-door${U.studied["act."+a.n]?" open":""}" data-go="act.${a.n}" aria-label="${esc(actLabel(a.n))}: ${U.studied["act."+a.n]?"read":"not read yet"}">${ART.notebook?ART.notebook.door(!!U.studied["act."+a.n]):""}<small>${esc(actLabel(a.n))}</small></button>`).join("")}</p>
    <p><b>${lnCore().filter(lnState).length}</b> of ${lnCore().length} core lines <button type="button" class="link" data-go="quotes.learn">learned</button>${bar(lnCore().filter(lnState).length,lnCore().length)}</p>
    <p><b>${P.looked}</b> of ${all} lines looked at closely${bar(P.looked,all)}</p>
+   ${nbFaces()}
    <p><b>${got.length}</b> of ${SEALS.length} seals earned${bar(got.length,SEALS.length)}</p>
    <p><b>${U.eggs.length}</b> of ${EGGS.length} secrets found <button type="button" class="link" data-go="edna">Edna’s list</button></p>
    <p class="row">${goBtn("games.review",due?`Review ${due} due today`:"Review today","sm pri")}</p></aside>`}

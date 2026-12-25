@@ -54,7 +54,7 @@ l:"This is half of a pair. When the Inspector arrives the light becomes “brigh
 ex:{
 says:"Priestley tells us before Birling speaks that he is big, pompous and full of his own importance.",
 method:["stage-direction","characterisation","diction"],
-context:"1912: Birling is a self-made manufacturer, former Lord Mayor and magistrate, hoping for a knighthood, which makes him anxious about rank. 1945: Priestley invites an audience that had lived through two wars to see this kind of confident authority as a danger, not a guide.",
+context:"1912: Birling is a self-made manufacturer, former Lord Mayor and magistrate, hoping for a knighthood, which makes him anxious about rank. 1945: Priestley invites an audience that had lived through two wars to see this kind of confident authority as dangerous.",
 arg:"Birling looks and sounds important, and the play tests whether there is any wisdom behind it.",
 earlier:[],later:["q10","q11","q12","q58"],
 into:"Priestley introduces Birling as “a heavy-looking, rather portentous man”. “Looking” matters: the weight is something he displays, which may not go very deep. Because the audience meets this judgement first, on the page or through the actor’s manner, his confident speeches arrive already under suspicion.",
@@ -185,7 +185,7 @@ earlier:["q03"],later:["q22","q24"],
 into:"Birling uses his daughter’s engagement to look forward to “lower costs and higher prices”. The neat balance of “lower” and “higher” sounds like a slogan, and it slips past the workers whose wages are the costs. Priestley shows business talk pushing its way into a family celebration, which prepares us for how little he will see in Eva Smith except expense.",
 rv:[
 {label:"One reading: satire of capitalism",text:"The language of profit invading a family moment is Priestley’s joke at the expense of an ethic that prices everything."},
-{label:"Another reading: ordinary ambition",text:"Business families did link through marriage, and Birling is not unusual. The play criticises the failure to think beyond this, not the wish to prosper."}],
+{label:"Another reading: ordinary ambition",text:"Business families did link through marriage, and Birling is not unusual. Wanting to do well is not the problem here. Refusing to think beyond it is."}],
 w:{word:"costs",note:"Somebody always pays them. Birling never says who, and the rest of the play answers for him."},
 st:"Is there anything wrong with hoping a marriage helps a business? Where does Priestley place the line?"},
 ask:{
@@ -254,13 +254,13 @@ l:"The knighthood returns in Act 3, when Eric throws it back at him: “What doe
 ex:{
 says:"Birling brags that the great new ship cannot sink, and says it twice to be sure.",
 method:["dramatic-irony","repetition","hyperbole"],
-context:"1912: the Titanic sailed on 10 April and sank on 15 April. Birling says it sails next week, so the play’s evening is less than a fortnight before. 1945: audiences also knew the war Birling denies. The boast belongs to Arthur as a character, not as a statement of what everyone believed.",
+context:"1912: the Titanic sailed on 10 April and sank on 15 April. Birling says it sails next week, so the play’s evening is less than a fortnight before. 1945: audiences also knew the war Birling denies. This is Arthur’s own boast. Plenty of people at the time feared a war.",
 arg:"Birling’s certainty about progress is wrong, so the audience learns not to trust him on the more important question of responsibility.",
 earlier:["q03","q10"],later:["q12","q13","q58"],
 into:"Birling calls the Titanic “unsinkable, absolutely unsinkable”. The repetition is meant to settle the matter, but the audience knows the ship sank on its first voyage, so his certainty becomes dramatic irony. Priestley is teaching us how to listen to him: the surer he sounds, the more careful we should be.",
 rv:[
 {label:"One reading: his whole philosophy falls",text:"If he is wrong about the ship, he is wrong about the war and about society. The Titanic is a trial run for a verdict on his attitudes."},
-{label:"Another reading: only a mistake",text:"Being wrong about a ship does not prove a moral idea false. The play makes Birling’s overconfidence the real target, not his every opinion."}],
+{label:"Another reading: only a mistake",text:"Being wrong about a ship does not prove a moral idea false. The play mocks his overconfidence. Some of his opinions would have sounded reasonable."}],
 w:{word:"absolutely",note:"It adds nothing to “unsinkable”, which was already total. Birling repeats himself because he is enjoying the sound of being certain."},
 st:"Does a character’s factual mistake weaken his moral argument? Where should the line be drawn?"},
 ask:{
@@ -285,7 +285,7 @@ earlier:["q11"],later:["q55","q58"],
 into:"Birling dismisses the danger of war with a single word: “fiddlesticks!” It is comic, almost childish, and it sits beside a catastrophe that Priestley’s first audiences had lived through. The dramatic irony makes his confidence look dangerous, because men like him were in a position to be listened to.",
 rv:[
 {label:"One reading: stupidity exposed",text:"The word is meant to sound foolish. Priestley wants us to laugh at a man who refuses to listen."},
-{label:"Another reading: ordinary optimism",text:"Many people in 1912 did think war unlikely. The point is that confident voices like Birling’s were not rare, which makes his error a warning about the habit, not the person."}],
+{label:"Another reading: ordinary optimism",text:"Many people in 1912 did think war unlikely. Many confident people were wrong in the same way, so the warning reaches further than Birling."}],
 w:{word:"fiddlesticks",note:"It is a nursery word for nonsense. Priestley gives it to a grown man talking about war."},
 st:"If many people in 1912 believed in peace, is Birling’s mistake really his fault?"},
 ask:{
@@ -330,7 +330,7 @@ ex:{
 says:"Birling tells the young men that each man should look after himself and his family, and nobody else.",
 method:["modal-verb","repetition","sound-cue"],
 context:"1912: a belief in self-reliance and competition was strong among businessmen, and welfare was patchy. 1945: after wartime shared effort and the Beveridge Report (1942), many people were arguing for collective responsibility, so Birling’s philosophy looked old.",
-arg:"The play’s central argument is a reply to this sentence: the doorbell proves that a man cannot only look after his own.",
+arg:"The rest of the play argues with this sentence, beginning with the doorbell.",
 earlier:["q03","q11"],later:["q15","q27","q54"],
 into:"Birling teaches the young men that “a man has to mind his own business and look after himself and his own”. The phrase “has to” makes selfishness sound like a duty, and the repeated “own” draws a circle that leaves everybody else outside. Priestley cuts the speech off with a doorbell, as if the world beyond that circle had come to object.",
 rv:[
@@ -446,7 +446,7 @@ a:"What kind of authority is Priestley building for the Inspector, compared with
 l:"How does this authority by presence shape the way he works through the rest of the play?"},
 lens:{
 m:"The Inspector seems large, solid and determined, though he need not be physically huge. The key word is “impression”: it describes an effect on others, not a fact about his body, and the three abstract nouns grow longer as they go.",
-i:"We picture a figure who fills space without size, an immovable object. The weight is conceptual: moral presence rather than bulk.",
+i:"We picture a figure who fills space without size, an immovable object. The weight is moral. He need not be a big man.",
 f:"We take him seriously at once. The family is less sure what to feel, because they cannot work out where to place him.",
 a:"Priestley gives the Inspector an authority that owes nothing to money or family. In this house that is unusual, and it unsettles everyone.",
 l:"Birling is “heavy-looking”, which is about appearance. The Inspector gives “an impression of massiveness”, which is about effect. Put side by side, one of them seems hollow."}},
@@ -454,7 +454,7 @@ l:"Birling is “heavy-looking”, which is about appearance. The Inspector give
 ex:{
 says:"Before he answers or asks, the Inspector stares at whoever he is talking to.",
 method:["stage-direction","pause","characterisation"],
-context:"1912: a middle-class host was used to controlling a conversation in his own dining room. 1945: Priestley gives moral authority to a quiet visitor whose method is attention, not rank.",
+context:"1912: a middle-class host was used to controlling a conversation in his own dining room. 1945: Priestley gives moral authority to a quiet visitor who simply pays attention.",
 arg:"Attention is a form of power, and the Inspector uses it to make the family feel seen.",
 earlier:["q18"],later:["q21","q31"],
 into:"Priestley gives the Inspector “a disconcerting habit of looking hard at the person he addresses before actually speaking”. The long phrase makes us wait, just as his listeners must. His authority comes from silence and close attention, in a house where everyone else relies on rank.",
@@ -509,7 +509,7 @@ arg:"We hear about Eva only from the Inspector and from people who hurt her, so 
 earlier:["q19","q20"],later:["q33","q52"],
 into:"Eva’s own account reaches us only as “a sort of diary”. The hedge “a sort of” is strangely loose for an inspector, and we never see the book itself. Priestley leaves her without a voice of her own, so the audience must notice who is speaking for her, and whether to trust him.",
 rv:[
-{label:"One reading: a silenced woman",text:"Eva is denied a voice: others speak for her, and the family’s versions compete. Priestley shows what it means to be spoken about rather than heard."},
+{label:"One reading: a silenced woman",text:"Eva is denied a voice: others speak for her, and the family’s versions compete. Everyone talks about Eva, and we never hear from her."},
 {label:"Another reading: unreliable evidence",text:"We never see the diary, so everything depends on trusting the Inspector. That makes it a source of doubt as well as truth."}],
 w:{word:"sort",note:"“A sort of” is what we say when we would rather not be pinned down. It is an odd thing to hear from a police officer describing evidence."},
 st:"Why might Priestley refuse to let us see or hear Eva directly?"},
@@ -702,7 +702,7 @@ a:"Priestley lets the younger generation spot the double standard first. He also
 l:"Being fair about wages does not make him fair to Eva. The Eric who asks this question is the Eric who will confess in Act 3."}},
 {id:"q26",core:true,text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila answers the talk of cheap labour in factories",sd:false,src:"notes",themes:["C","W","Y"],
 ex:{
-says:"Sheila corrects her father: the girls who work for him are human beings, not goods bought cheap.",
+says:"Sheila corrects her father: the girls who work for him are human beings.",
 method:["contrast","interruption","punctuation"],
 context:"1912: a young middle-class woman rarely contradicted her father on business. 1945: Priestley shows the young, and women especially, as ready to challenge old economic language, in a world that was talking about change.",
 arg:"Sheila’s conscience is awake early, and she sees workers as people before she sees her own guilt.",
@@ -720,7 +720,7 @@ f:"What is Sheila feeling as she interrupts, and how does it position us?",
 a:"Why might Priestley give this correction to the daughter?",
 l:"How does Sheila’s protest look different once we know what she did to Eva?"},
 lens:{
-m:"Sheila says the workers are human beings, not goods bought cheaply. The dash is a hinge: before it is her father’s vocabulary, after it is hers, and “people” restores what “cheap labour” removed.",
+m:"Sheila says the workers are human beings. The dash is a hinge: before it is her father’s vocabulary, after it is hers, and “people” restores what “cheap labour” removed.",
 i:"The phrase “cheap labour” pictures workers as stock on a shelf; “people” gives them faces. The plural “these girls” makes Eva one of many.",
 f:"She is quick and indignant, and we warm to her. A few minutes later we learn what she did at Milwards, and the feeling becomes more complicated.",
 a:"Priestley gives the play’s simplest moral statement to a young woman correcting her father. For once she lets her good manners slip, because something matters more.",
@@ -729,7 +729,7 @@ l:"The Inspector says the same thing on a larger scale with “millions and mill
 ex:{
 says:"Sheila says that if she could help Eva now, she would, which is not possible.",
 method:["modal-verb","conditional","dialogue"],
-context:"1912: with no welfare system, help for a woman in crisis depended on individuals, so Sheila’s ‘if’ points to a gap in society as well as in herself. 1945: the post-war welfare debate aimed to make help certain, not a matter of chance.",
+context:"1912: with no welfare system, help for a woman in crisis depended on individuals, so Sheila’s ‘if’ points to a gap in society as well as in herself. 1945: the post-war welfare debate was about making help certain.",
 arg:"Sheila’s sorrow is sincere but comes too late, which sets up the play’s focus on acting before it is too late.",
 earlier:["q26"],later:["q31","q32"],
 into:"Sheila says, “if I could help her now, I would”. The conditional shows real feeling with nothing left to act on, and “now” admits that there was once a time when help was possible. Priestley makes her regret sincere and useless together, which pushes both her and the audience towards the future.",
@@ -1285,7 +1285,7 @@ earlier:["q13","q14","q28"],later:["q55","q56","q62"],
 into:"In his last speech the Inspector says, “We are members of one body. We are responsible for each other.” The metaphor makes society a living thing, in which harm to one part is felt by the rest, and the second sentence draws the conclusion. Priestley sets this against Birling’s advice in Act 1, and in 1945 it spoke to a country deciding what to rebuild.",
 rv:[
 {label:"One reading: the play’s thesis",text:"This speech states Priestley’s argument directly: society is an organism and each person owes the others."},
-{label:"Another reading: a character’s sermon",text:"The Inspector’s identity is uncertain, so we should hear the speech as his argument, tested by what happens next, not as proof that Priestley has said it all."}],
+{label:"Another reading: a character’s sermon",text:"We never learn who the Inspector is, so treat the speech as his argument. What the family does next tests it."}],
 w:{word:"body",note:"Hurt one part of a body and all of it suffers. The word makes community physical, and hard to call nonsense."},
 st:"Is the idea of society as ‘one body’ persuasive? What would it mean in practice?"},
 ask:{
@@ -1371,7 +1371,7 @@ a:"Why might Priestley give Eric the Inspector’s view after the Inspector has 
 l:"How does this line show that the Inspector’s lesson survives his departure?"},
 lens:{
 m:"Eric says a girl has died and all of them contributed. The phrase “we all” widens guilt to the room, “helped” admits contribution without claiming sole blame, and the dash introduces a flat verdict.",
-i:"The image is of a group around a body: a shared act rather than an individual one.",
+i:"The picture is of a group around a body, so the guilt is shared.",
 f:"He is tired, and quite clear. His parents are busy with facts, and he keeps returning to a person.",
 a:"Priestley lets Eric say what the Inspector said, after the Inspector has gone. The lesson has found at least two people who can repeat it.",
 l:"It echoes “each of you helped to kill her”, and it is said without anyone making him say it. That difference is worth a sentence in any essay about change."}},
@@ -1385,7 +1385,7 @@ earlier:["q32","q49"],later:["q56","q59","q61"],
 into:"Sheila says, “Between us we drove that girl to commit suicide.” “Drove” makes the family the active force, and “Between us” shares the blame out without letting anybody escape it. Priestley shows her refusing the soft words that have protected this family all evening.",
 rv:[
 {label:"One reading: moral courage",text:"She says aloud what her parents avoid, and in plain words."},
-{label:"Another reading: an oversimplification",text:"The play supplies no proof of a single cause of death. Sheila’s sentence is a moral summary, not a medical or legal finding."}],
+{label:"Another reading: an oversimplification",text:"The play supplies no proof of a single cause of death. Sheila is making a moral judgement, without proof of how Eva died."}],
 w:{word:"drove",note:"It makes them the active ones. She could have said that Eva was led to it, and she does not let them off."},
 st:"Is it fair to say they ‘drove’ her? How would you test the claim?"},
 ask:{

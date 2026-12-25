@@ -40,9 +40,9 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","terms","prompt","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
  ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["pack","pick","link","scales","heard","before","grade"]],
- ["detect","Detective work","Follow the evidence and share out the blame.",["week","photo","board","order","ledger","interrogate","seat","prints"]],
+ ["detect","Detective work","Follow the evidence and share out the blame.",["week","photo","board","order","ledger","interrogate","minute","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);

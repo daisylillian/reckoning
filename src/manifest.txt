@@ -50,6 +50,8 @@ src/features/week.js
 src/features/heard.js
 src/features/before.js
 src/features/photo.js
+src/features/minute.js
+src/features/road.js
 src/features/day.js
 src/features/recall.js
 src/features/soon-planner.js

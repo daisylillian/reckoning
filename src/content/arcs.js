@@ -42,7 +42,7 @@ const RELATIONS=[
 {a:"sheila",b:"eric",kind:"family",label:"Sister and brother",note:"They stand together against their parents in Act 3."},
 {a:"sheila",b:"gerald",kind:"romance",label:"Engaged",note:"The engagement is what the dinner celebrates. Sheila returns the ring in Act 2."},
 {a:"gerald",b:"birling",kind:"power",label:"Two firms, one marriage",note:"The engagement ties the larger Crofts firm to Birling and Co."},
-{a:"birling",b:"eva",kind:"harm",label:"Sacked her",note:"September 1910: she led a strike for higher pay and was dismissed."},
+{a:"birling",b:"eva",kind:"harm",label:"Sacked her",note:"September 1910: she helped to lead a strike for higher pay and was dismissed."},
 {a:"sheila",b:"eva",kind:"harm",label:"Had her dismissed",note:"January 1911: Sheila’s jealous complaint at Milwards cost Eva her second job."},
 {a:"gerald",b:"eva",kind:"harm",label:"Kept her, then left",note:"As Daisy Renton she was rescued by Gerald, who ended the affair and left on business."},
 {a:"eric",b:"eva",kind:"harm",label:"The father of her child",note:"Eric’s part comes out in Act 3: she asked the charity for help while pregnant with his child."},

@@ -1022,6 +1022,31 @@ const JOURNEYS = {
     await page.fill("#bl-w", "unsinkable"); ok(await until(page, () => !!document.querySelector('#main .secret.found[data-k="s01"]')), "the right word finds the secret");
     clean(errors); await ctx.close();
   },
+  async "sixty seconds: the candle burns down, and the answer is kept"() {
+    const { ctx, page, errors } = await fresh();
+    await page.clock.install(); await goto(page, "games.minute");
+    await page.click('#main [data-act="miWho"][data-k="edna"]'); await page.click('#main [data-act="miGo"]');
+    await page.clock.runFor(20000); ok(+(await page.textContent("#main .mi-clock b")) <= 41, "the seconds go down");
+    ok(!(await page.textContent("#main .mi-back")).trim(), "no second question yet");
+    await page.clock.runFor(15000); ok(/Mrs Birling/.test(await page.textContent("#main .mi-back")), "half way, another question comes");
+    await page.clock.runFor(30000); ok(await page.$$eval("#main .mi-tick", l => l.length) === 5, "at the end there are five things to tick");
+    await page.click("#main .mi-tick"); await page.fill("#main .mi textarea", "Priestley keeps Edna in the room.");
+    await page.clock.runFor(1000); await goto(page, "book"); await page.clock.runFor(500);
+    ok(/Priestley keeps Edna/.test(await page.textContent("#main")), "the answer is in My notebook");
+    clean(errors); await ctx.close();
+  },
+  async "first to last: one person's lines in order"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.road"); await page.click('#main [data-act="rlWho"][data-k="eric"]');
+    let miss = 0;
+    for (let i = 0; i < 40 && await page.$("#main .rl-card"); i++) { const n = await page.$$eval("#main .rl-card", l => l.length); await page.locator("#main .rl-card").nth(i % n).click(); if (await page.$$eval("#main .rl-card", l => l.length) === n) { miss++; ok(/Not yet/.test(await page.textContent("#main .rl-say")), "a line out of turn says where to look"); } }
+    const order = await page.$$eval("#main .rl-road .qchip", l => l.map(x => x.dataset.q)); const bank = C.QUOTES.map(q => q.id);
+    ok(order.length === 5 && order.every((q, i) => !i || bank.indexOf(q) > bank.indexOf(order[i - 1])), "five lines, in the order of the play");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    await page.setViewportSize({ width: 1280, height: 800 }); await goto(page, "book"); await page.click('#main [data-act="nbFace"][data-k="sybil"]');
+    ok(await until(page, () => document.querySelector("#dlg").open && document.querySelector("#dlg").dataset.who === "sybil"), "a face in My notebook opens a line by that person");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

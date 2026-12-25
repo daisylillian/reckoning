@@ -11,7 +11,7 @@ const HINGES=[
  opts:["To threaten the family.","To speak to the audience about shared responsibility.","To prove he is a policeman.","To end the evening politely."],right:1,
  why:"He widens it from one family to everyone. It is the play’s argument, spoken aloud."},
 {id:"h4",who:"sybil",act:"2",q:"Why is «Girls of that class –» a useful line to quote?",
- opts:["It shows she is polite.","It shows she sees Eva as a category, not a person.","It shows she knows Eva well.","It shows her age."],right:1,
+ opts:["It shows she is polite.","It shows that she judges Eva by her class before she knows her.","It shows she knows Eva well.","It shows her age."],right:1,
  why:"The demonstrative “that” pushes Eva away as a type. The dash is Sheila cutting in to stop her."},
 {id:"h5",who:"gerald",act:"2",q:"Which description of Gerald best fits what the play shows?",
  opts:["A villain and nothing else.","A rescuer and nothing else.","Someone who does real kindness and real harm.","Someone who does not matter to the plot."],right:2,
