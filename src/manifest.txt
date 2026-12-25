@@ -48,10 +48,13 @@ src/features/post.js
 src/features/pack.js
 src/features/week.js
 src/features/heard.js
+src/features/touch.js
+src/features/kind.js
 src/features/before.js
 src/features/photo.js
 src/features/minute.js
 src/features/road.js
+src/features/alibi.js
 src/features/day.js
 src/features/recall.js
 src/features/soon-planner.js

@@ -17,7 +17,7 @@ birling:{name:"Mr Birling",use:["power","wealth","class","reputation","work"],fa
 sybil:{name:"Mrs Birling",use:["reputation","charity","women","responsibility","family"],far:{
  cold:{t:"a cold-hearted character",yes:["q04","Priestley uses the word before she has spoken."],no:["q43","She is shaken when she learns who the father is. So she can feel for somebody, if it is her own son."]},
  unchanging:{t:"a character who refuses to change",yes:["q44","She says it with the facts in front of her."],no:["q43","She is badly shaken when this turns out to mean Eric. Ask whether that lasts."]},
- blame:{t:"the person most to blame for what happens to Eva Smith",yes:["q41","She was the last person who could have helped, and she made sure the committee refused."],no:["q51","The Inspector shares it out among all five of them."]}}},
+ blame:{t:"the person most to blame for what happens to Eva Smith",yes:["q41","Of the five, she had the last chance to help, and she made sure that the committee refused."],no:["q51","The Inspector shares it out among all five of them."]}}},
 eric:{name:"Eric",use:["family","guilt","women","wealth","learning"],far:{
  victim:{t:"a victim of his own family",yes:["q47","He had nobody at home he could tell."],no:["q45","Eva is his victim. An unhappy home does not excuse that."]},
  honest:{t:"more honest than his parents",yes:["q49","He says it aloud, and counts himself in."],no:["q07","He hides his drinking and the stolen money until he has no choice."]},

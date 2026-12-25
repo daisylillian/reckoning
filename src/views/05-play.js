@@ -22,7 +22,7 @@ VIEWS.act=a=>{
   const beats=arr(x.onstage);
   const kq=arr(x.key).filter(q=>QUOTE(q));
   const body=`${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
-  ${coverArt(String(x.n))}
+  ${ptHTML(String(x.n))}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
   ${panel("onstage","What happens onstage",beatsHTML(x))}
   ${panel("learn","What we learn, and the turning point",(x.reveals?`<h4 class="lh">What is revealed</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}

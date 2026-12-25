@@ -1035,6 +1035,38 @@ const JOURNEYS = {
     ok(/Priestley keeps Edna/.test(await page.textContent("#main")), "the answer is in My notebook");
     clean(errors); await ctx.close();
   },
+  async "spot the lie: find it, prove it, tell the whole truth"() {
+    const { ctx, page, errors } = await fresh(1280); await goto(page, "games"); await page.click('#tools [data-act="setShow"][data-v="3"]'); await page.setViewportSize({ width: 390, height: 844 });
+    for (const a of C.ALIBI) {
+      await goto(page, "games.alibi"); await page.click(`#main [data-act="alGo"][data-k="${a.id}"]`);
+      const wrong = a.lie === 0 ? 1 : 0; await page.click(`#main [data-act="alTap"][data-i="${wrong}"]`);
+      ok(/^True/.test(await page.textContent("#main .al-sheet li.true .al-note")), `${a.id}: a true sentence says why it is true`);
+      await page.click(`#main [data-act="alTap"][data-i="${a.lie}"]`); await page.click(`#main [data-act="alProof"][data-q="${a.proof[1]}"]`);
+      ok(await page.$$eval("#main .al-proofs button:disabled", l => l.length) === 1, `${a.id}: a line that proves nothing is ruled out`);
+      await page.click(`#main [data-act="alProof"][data-q="${a.proof[0]}"]`); await page.click(`#main [data-act="alTap"][data-i="${a.half}"]`);
+      ok((await page.textContent("#main .al-sheet li.half")).includes(a.hides), `${a.id}: what it hides is shown`);
+      ok(await noOverflow(page), `${a.id}: no sideways scroll at 390`);
+    }
+    await page.fill("#main .al textarea", "The whole truth is longer."); await goto(page, "book"); ok(/The whole truth is longer/.test(await page.textContent("#main")), "the new sentence is in My notebook");
+    clean(errors); await ctx.close();
+  },
+  async "what kind of play is it: the playbill fills in, and reviewers can be answered"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "kind"); await page.click('#tools [data-act="setShow"][data-v="3"]'); ok(await page.$$eval("#main .kb-tabs button", l => l.length) === C.KINDS.length, "every kind at Stretch");
+    for (const k of C.KINDS) { await page.click(`#main [data-act="kiGo"][data-k="${k.id}"]`); await until(page, id => location.hash === "#kind." + id, k.id);
+      for (let i = 0; i < 4; i++) await page.click(`#main [data-act="kiPick"][data-i="${i}"][data-v="${k.ex[i].keep ? 1 : 0}"]`);
+      ok(await page.$$eval("#main .kb-bill li.cut", l => l.length) === k.ex.filter(x => !x.keep).length && !/Look again/.test(await page.textContent("#main .kb-ex")), `${k.id}: right answers are right, and the bill agrees`); }
+    await page.fill("#main .kb-end textarea", "Time turns back."); await page.click('#main [data-act="kiSay"][data-k="trewin"][data-v="2"]');
+    ok(await page.$$eval("#main .kb-cut textarea", l => l.length) === 1, "taking a side opens a place to answer");
+    await goto(page, "book"); ok(/Time turns back/.test(await page.textContent("#main")), "the sentence is in My notebook");
+    clean(errors); await ctx.close();
+  },
+  async "the act pictures: press the button and they move, and the words come"() {
+    const { ctx, page, errors } = await fresh();
+    for (const k of ["1", "2", "3", "end"]) { await goto(page, "act." + k); ok(!(await page.textContent("#main .pt-say")).trim(), k + ": nothing given away"); await page.click("#main .pt-btn");
+      ok(await page.$eval("#main .cover-art", f => f.classList.contains("go") && f.getAnimations({ subtree: true }).some(a => /^pt-/.test(a.animationName))), k + ": the picture moves"); ok((await page.textContent("#main .pt-say")).includes(C.TOUCH[k].happen), k + ": the words come"); }
+    await page.click("#main .pt-say .qchip"); ok(await until(page, () => document.querySelector("#dlg").open), "the line opens in Look closer");
+    clean(errors); await ctx.close();
+  },
   async "first to last: one person's lines in order"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "games.road"); await page.click('#main [data-act="rlWho"][data-k="eric"]');

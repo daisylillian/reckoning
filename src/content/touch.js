@@ -1,0 +1,9 @@
+/* TOUCH: the big picture on each act page can be set going, once, by the button under it (src/features/touch.js; the moving parts are the pt-
+   groups in src/art/46-plates.js, moved by src/styles/zz-99c-touch.css). Keys are act numbers. btn: the button; happen: what moves, in plain
+   words; q: the line it comes from; see: what to notice; far: a question for Stretch. */
+const TOUCH={
+"1":{btn:"Ring the bell",happen:"The bell rings, the door opens, and the light turns harsh.",q:"q17",see:"Pink light flatters everybody. One reading: when the Inspector comes in, we begin to see the family as they are.",far:"The family never mention the change of light. Who is it for?"},
+"2":{btn:"Show her the photograph",happen:"The Inspector holds the photograph out to Mrs Birling. She looks at it, turns away and says that she does not recognise the girl.",q:"q21",see:"Mr Birling, Sheila and Mrs Birling are each shown a photograph, one at a time. In Act 3 Gerald sees what that could mean: they may not have been looking at the same one.",far:"If there was more than one girl, is the family less guilty, or guilty of more?"},
+"3":{btn:"Let the fire climb",happen:"The fire climbs as the Inspector gives his warning. When he has gone, it sinks.",q:"q55",see:"Say the line aloud. Each “and” makes you wait for the next word, and each word sounds worse, most of all to somebody who has lived through a war.",far:"Is this a threat, or a description of something that the audience of 1945 had already seen?"},
+"end":{btn:"Let the telephone ring",happen:"The telephone rings, somebody answers, and the shadow of a hat grows on the wall. Then the curtain comes down.",q:"q61",see:"The doorbell stopped Birling in Act 1. The telephone stops him here, just when he thinks that he is safe.",far:"The audience never sees the second inspector. What would be lost if the door opened?"}
+};

@@ -22,5 +22,5 @@ ACT.dpBack=()=>{dpS().out=[];rerender()};
 ACT.dpDeal=()=>{const s=dpS(),l=shuffle(Array.from({length:s.n},(_,i)=>i+1).filter(x=>!s.off.includes(x))),k=+s.mode,m=Math.max(1,k===4?Math.ceil(l.length/4):Math.floor(l.length/k)),g=Array.from({length:m},()=>[]);
   l.forEach((x,i)=>g[i%m].push(x));g.forEach(x=>x.sort((a,b)=>a-b));s.groups=g;V.dpGo=true;rerender()};
 ACT.dpOff=b=>{const s=dpS(),n=+b.dataset.n;s.off=s.off.includes(n)?s.off.filter(x=>x!==n):s.off.concat(n);s.out=s.out.filter(x=>x!==n);s.groups=null;rerender()};
-BOARDS.push(["dip","Lucky dip"],["minute","Sixty seconds"]);
-{const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():k==="minute"?miHTML():_bb(k)}
+BOARDS.push(["dip","Lucky dip"],["minute","Sixty seconds"],["kind","What kind of play?"]);
+{const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():k==="minute"?miHTML():k==="kind"?`<div class="kb">${kiHTML(KIB,true)}</div>`:_bb(k)}

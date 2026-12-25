@@ -5,7 +5,7 @@
    are TB in src/art/30-prints.js, the light and the movement zz-99a-room.css. It is a
    picture for the eye only: nothing on the page depends on it, and a tap on the thing says what it is. */
 const ROOM_WHO={sheila:"ring",birling:"cigar",sybil:"minutes",eric:"whisky",gerald:"keys",inspector:"man",eva:"diary",edna:"edna"};
-const ROOM_VIEW={exam:"paper",pastq:"paper",decode:"paper",models:"paper",day:"paper",write:"paper",steps:"paper",games:"cards",context:"news",quotes:"glass",trace:"glass",classroom:"bell",edna:"edna"};
+const ROOM_VIEW={kind:"phone",exam:"paper",pastq:"paper",decode:"paper",models:"paper",day:"paper",write:"paper",steps:"paper",games:"cards",context:"news",quotes:"glass",trace:"glass",classroom:"bell",edna:"edna"};
 const ROOM_SAY={
  ring:"Sheila’s engagement ring. She gives it back in Act 2 and will not take it again in Act 3.",
  cigar:"A cigar. Mr Birling hands them round after dinner, while he explains the world.",
