@@ -12,7 +12,7 @@ aos:[
 {ao:"AO2",marks:12,means:"Analyse: explain how Priestley’s language, form and structure create meanings and effects. Use terms when they help."},
 {ao:"AO3",marks:6,means:"Context: connect the play to relevant ideas about its time, 1912, 1945 and Priestley’s purpose, so the context changes how we read."},
 {ao:"AO4",marks:4,means:"Write accurately: spelling, punctuation, vocabulary and sentence control. Spell Priestley, Birling, Goole, Croft."}],
-note:"The four objectives are not four separate compartments. AQA advocates an integrated response, so a good paragraph usually does all of them at once.",
+note:"A good paragraph usually does all four at once. Do not write one paragraph for each.",
 advice:[
 {label:"Advice, not an AQA rule",text:"About 45 minutes for Section A is a sensible budget, rehearsed as part of the whole paper."},
 {label:"Advice, not an AQA rule",text:"One way to split it: about 5 minutes to choose and plan, about 35 to write, about 5 to check. Another: 5, 37 and 3. Adapt it to how fast you write."},
@@ -29,12 +29,12 @@ check:[
 levels:"The 30-mark response is placed in one of six levels by best fit. The grade you get for the whole GCSE comes from your total across both papers, not from this essay alone."};
 
 const LEVELS=[
-{lvl:1,marks:"1–5",desc:"Basic relevant observations."},
-{lvl:2,marks:"6–10",desc:"Relevant points supported by detail; identifies some choices."},
-{lvl:3,marks:"11–15",desc:"Organised explanation; begins to explain effects and ideas."},
-{lvl:4,marks:"16–20",desc:"Consistently clear explanation of the task, evidence and methods.",key:"Clear"},
-{lvl:5,marks:"21–25",desc:"Developed, thoughtful interpretation and examination of methods.",key:"Thoughtful"},
-{lvl:6,marks:"26–30",desc:"Convincing, exploratory argument with precise analytical support.",key:"Convincing"}];
+{lvl:1,marks:"1–5",desc:"Simple comments about the play, some of them on the question.",key:"Simple"},
+{lvl:2,marks:"6–10",desc:"Points that answer the question, with a detail or a quotation for each.",key:"Supported"},
+{lvl:3,marks:"11–15",desc:"Points in a sensible order. Begins to explain what Priestley’s choices do.",key:"Explained"},
+{lvl:4,marks:"16–20",desc:"Clear from start to finish: the question, the evidence and the methods are all explained.",key:"Clear"},
+{lvl:5,marks:"21–25",desc:"Ideas are followed further, and the writer thinks about why Priestley chose this way.",key:"Thoughtful"},
+{lvl:6,marks:"26–30",desc:"An argument that persuades, weighs other readings and is exact about words.",key:"Convincing"}];
 
 const PASTQ=[
 {id:"spec-01",year:"Specimen",series:"Sample set 1",paper:"8702/2 specimen",n:"01",q:"How and why does Sheila change in An Inspector Calls?",focus:"Sheila / change",verified:true},
@@ -48,9 +48,9 @@ const PASTQ=[
 {id:"2020-01",year:2020,series:"November 2020",paper:"8702/2 Section A",n:"01",q:"Mr Birling says, ‘…a man has to mind his own business and look after himself and his own’. How far does Priestley present Mr Birling as a man who cares only for himself and his family?",focus:"Mr Birling / self-interest",verified:true,note:"Printed for June 2020, when normal examinations were cancelled, and issued for the November 2020 series."},
 {id:"2020-02",year:2020,series:"November 2020",paper:"8702/2 Section A",n:"02",q:"How far does Priestley present male characters as irresponsible in the play?",focus:"male characters / irresponsibility",verified:true,note:"Printed for June 2020, when normal examinations were cancelled, and issued for the November 2020 series."},
 {id:"2021-01",year:2021,series:"November 2021",paper:"8702/1M modern prose/drama",n:"01",q:"How does Priestley use Gerald to explore ideas about responsibility?",focus:"Gerald / responsibility",verified:true,note:"The 2021 summer exams were cancelled. Modern texts were examined separately as Paper 1M, worth 30 marks with no separate AO4 marks shown."},
-{id:"2021-02",year:2021,series:"November 2021",paper:"8702/1M modern prose/drama",n:"02",q:"How far does Priestley present society as unfair in An Inspector Calls?",focus:"unfair society",verified:true,note:"Paper 1M format, worth 30 marks with no separate AO4 marks shown."},
+{id:"2021-02",year:2021,series:"November 2021",paper:"8702/1M modern prose/drama",n:"02",q:"How far does Priestley present society as unfair in An Inspector Calls?",focus:"unfair society",verified:true,note:"The 2021 summer exams were cancelled. Modern texts were examined separately as Paper 1M, worth 30 marks with no separate AO4 marks shown."},
 {id:"2022-01",year:2022,series:"June 2022",paper:"8702/1M modern prose/drama",n:"01",q:"How far does Priestley present Eric as a character who learns important lessons about society in An Inspector Calls?",focus:"Eric / lessons about society",verified:true,note:"The 2022 adaptations placed modern prose/drama in Paper 1M, worth 30 marks."},
-{id:"2022-02",year:2022,series:"June 2022",paper:"8702/1M modern prose/drama",n:"02",q:"‘Priestley shows how inequality in society leads to tragedy.’ How far do you agree with this view of An Inspector Calls?",focus:"inequality / tragedy",verified:true,note:"Paper 1M format, worth 30 marks."},
+{id:"2022-02",year:2022,series:"June 2022",paper:"8702/1M modern prose/drama",n:"02",q:"‘Priestley shows how inequality in society leads to tragedy.’ How far do you agree with this view of An Inspector Calls?",focus:"inequality / tragedy",verified:true,note:"The 2022 adaptations placed modern prose/drama in Paper 1M, worth 30 marks."},
 {id:"2023-01",year:2023,series:"June 2023",paper:"8702/2 Section A",n:"01",q:"How does Priestley present what life is like for women in An Inspector Calls?",focus:"women’s lives",verified:true},
 {id:"2023-02",year:2023,series:"June 2023",paper:"8702/2 Section A",n:"02",q:"How does Priestley present the different ways older and younger characters respond to the Inspector?",focus:"generations / response to Inspector",verified:true},
 {id:"2024-01",year:2024,series:"June 2024",paper:"8702/2 Section A",n:"01",q:"How does Priestley use the character of Mrs Birling to explore ideas about social class?",focus:"Mrs Birling / social class",verified:true},
@@ -63,25 +63,25 @@ const PASTQ=[
 
 const DECODE=[
 {n:1,part:"How does Priestley use… / How far does Priestley present…",means:"The question is about Priestley’s choices and purposes, not about what the character is like in real life. Name him in your first sentence and keep him in your sentences.",ask:"What does Priestley want the audience to think or feel, and by what means?",slip:"Writing about Mrs Birling as if she were a real woman you know."},
-{n:2,part:"the character of / Mr Birling / Sheila / the Inspector",means:"A character is a construct: a person built from stage directions, speech, action, objects and what others say. Track how the construction changes.",ask:"What does this character do, say and refuse to say, and what changes after the Inspector leaves?",slip:"Describing a trait with one adjective such as ‘selfish’ and stopping there."},
-{n:3,part:"ideas about / social class / responsibility / power",means:"The idea is your thesis ground. It tells you which context matters and which moments count. Choose the moments that argue this idea, not every moment you know.",ask:"What is Priestley arguing about this idea, and who in the play shows it or resists it?",slip:"Telling the whole plot instead of selecting evidence."},
-{n:4,part:"How far… / ‘…’ How far do you agree?",means:"These words invite a qualified judgement: a clear view with its limits. A statement in quotation marks is a view to test, not a fact.",ask:"In what ways is this true, where does it fall short, and what is my overall judgement?",slip:"Agreeing with everything, or disagreeing without evidence."},
-{n:5,part:"presents / explores / uses",means:"These ask how Priestley constructs meaning: language, structure, form, stage action. Naming a device is only the start; say what it does here.",ask:"Why this choice, in this place, for this audience?",slip:"Feature-spotting: ‘this is a metaphor’ with no effect."},
+{n:2,part:"the character of / Mr Birling / Sheila / the Inspector",means:"Priestley made this person out of stage directions, speech, actions, objects and what others say. Follow how that picture changes.",ask:"What does this character do, say and refuse to say, and what changes after the Inspector leaves?",slip:"Describing a trait with one adjective such as ‘selfish’ and stopping there."},
+{n:3,part:"ideas about / social class / responsibility / power",means:"The idea is what your essay argues about. It tells you which context matters and which moments count. Choose the moments that argue this idea, not every moment you know.",ask:"What is Priestley arguing about this idea, and who in the play shows it or resists it?",slip:"Telling the whole plot instead of selecting evidence."},
+{n:4,part:"How far… / ‘…’ How far do you agree?",means:"These words invite you to say how much: a clear view, and where it stops being true. A statement in quotation marks is a view to test, not a fact.",ask:"In what ways is this true, where does it fall short, and what is my overall judgement?",slip:"Agreeing with everything, or disagreeing without evidence."},
+{n:5,part:"presents / explores / uses",means:"These ask how the play is made: its words, its order, its form and what happens on stage. Naming a method is only the start. Say what it does here.",ask:"Why this choice, in this place, for this audience?",slip:"Spotting a method and stopping: ‘this is a metaphor’, with no effect."},
 {n:6,part:"Write about: bullet points",means:"A guide to getting started, not a checklist. You do not have to cover every bullet or use them in order.",ask:"Does my plan answer the main question, and do the bullets help me?",slip:"Writing two bullet-point mini-essays."},
 {n:7,part:"in An Inspector Calls / during the play / throughout",means:"The whole play is available. Choose moments from different acts and show development, contrast or a turning point.",ask:"Can I trace start, turning point and end?",slip:"Writing only about Act 1."}
 ];
 
 const EXAMINER=[
 {year:"2025",says:"On the power question, focused answers used varied examples. Some Sheila and Gerald answers retold the relationship. Familiar material about upbringing, the Titanic, golf and Sheila’s vocabulary was sometimes not connected to the question. Strong context explored power through gender, employment, pay and housing.",use:"Connect every fact to the exact question, and keep the Titanic for when it proves something."},
-{year:"2024",says:"Stronger responses treated characters as constructions, selected relevant moments across the play, and discussed the order in which Priestley reveals events. Announcing a genre label or the Inspector’s role as Priestley’s representative did not help without explanation. Generic introductions adapted to every task were warned against.",use:"Write your opening about this question. If you name a label, say what it explains here."},
-{year:"2023",says:"Useful discussion included Eva or Daisy as a representation of working-class experience, and Gerald complicating a simple split between progressive youth and resistant elders. Quotations are not compulsory: precise moments and paraphrase can support an answer. Writer choices need to be linked to meanings.",use:"You can use a precise moment without exact words. Do not invent wording."}
+{year:"2024",says:"Stronger responses treated characters as people Priestley had made, selected relevant moments across the play, and discussed the order in which Priestley reveals events. Naming a genre, or calling the Inspector Priestley’s mouthpiece, did not help unless it was explained. Ready-made introductions that could fit any question were warned against.",use:"Write your opening about this question. If you name a label, say what it explains here."},
+{year:"2023",says:"Useful points included Eva standing for many working-class women, and Gerald, who does not fit a simple split between the young who learn and the old who refuse. Quotations are not compulsory: precise moments and paraphrase can support an answer. Link each of the writer’s choices to what it means.",use:"You can use a precise moment without exact words. Do not invent wording."}
 ];
 
 const FRAMES=[
 {label:"A minimal frame (support, not a rigid formula)",text:"Priestley presents [idea] as [interpretation]. When [moment / short quotation], his use of [specific dramatic or language choice] suggests [close reading]. This [complicates / develops / contrasts] [earlier moment], encouraging the audience to consider [larger implication]."},
-{label:"For a theme question",text:"What is argued? Who shows or resists it? How does it grow? Why does the 1945 audience need to hear it?"},
-{label:"For a character question",text:"Start: how are they first presented? Turning point: what changes or fails to change? End: what do they teach?"},
-{label:"The knowledge organiser route",text:"Initially Priestley presents… This changes when… However, Priestley complicates this… Perhaps… Ultimately, Priestley warns that… so that…"}
+{label:"For a theme question",text:"What does Priestley argue? Who shows it, and who resists it? How does it build across the acts? Why would it matter in 1945?"},
+{label:"For a character question",text:"Start: how are they first presented? Turning point: what changes, or fails to change? End: what has the audience learnt from them?"},
+{label:"From the beginning to the end",text:"Initially Priestley presents… This changes when… However, Priestley complicates this… Perhaps… Ultimately, Priestley warns that… so that…"}
 ];
 
 const EXPLODE=[
@@ -125,7 +125,7 @@ items:[
 {g:"Themes",q:"How does Priestley present the contrast between individual responsibility and collective responsibility in An Inspector Calls?",bullets:["how individual and collective responsibility is presented throughout the play","how attitudes towards responsibility change and develop throughout the play"]}
 ]};
 
-const MODEL_NOTE="These paragraphs are teaching illustrations written at four levels of response. They are not AQA-marked scripts, and a GCSE grade comes from your whole qualification, not one paragraph. The grade labels show the kind of thinking each level demonstrates. Each is one possible way to write it.";
+const MODEL_NOTE="We wrote these to show the kind of thinking at each grade. They are not real scripts and AQA has not marked them. There are many other good ways to answer.";
 
 const MODELS=[
 /* ---------- 2024-01: Mrs Birling and social class ---------- */
@@ -323,7 +323,7 @@ lift:"Already exploratory. If you have time, add one detail of the 1945 context 
 const ESSAY={
 qid:"2024-02",
 label:"One possible grade 9 model essay",
-note:"This is one possible model, not the only way to answer. It is a teaching illustration, not an AQA-marked script. It is longer than many exam answers; in 45 minutes you will not write every strand, so look at how the argument is built and choose your own route.",
+note:"This is one way to answer, written for this guide. It is longer than most exam answers, so do not try to match its length. Look at how the argument is built.",
 q:"How does Priestley use the Inspector to suggest the need for social change in An Inspector Calls?",
 plan:["Thesis: the Inspector argues for change by making responsibility visible, then tests whether anyone has really changed.","Beginning: arrival, light and sound, and the contrast with Birling’s creed.","Method: one person at a time, and the chain of events.","Turn: Sybil and the trap, and what the Inspector refuses to do.","End: the one body speech, the warning, and the telephone.","Stretch: is the Inspector reliable? Does that weaken the case for change?"],
 paras:[
@@ -342,3 +342,9 @@ paras:[
 ],
 why:"It never retells the plot; every paragraph begins with a claim about change; each quotation is followed by a comment on a word, a sentence shape or a stage action; context is used to explain purpose; and rival readings appear where the play really supports them, not for show."
 };
+
+/* what each past question was about, for the picture on Past questions: people by id, themes by id. A question that names no person has only a theme.
+   This is our own sorting of the questions, not the exam board's. */
+const PQ_ABOUT={"spec-01":["sheila","Y"],"spec-02":["R"],"2017-01":["sybil"],"2017-02":["inspector","R"],"2018-01":["eric","Y"],"2018-02":["C"],"2019-01":["R"],"2019-02":["sheila","Y"],
+ "2020-01":["birling","R"],"2020-02":["R","W"],"2021-01":["gerald","R"],"2021-02":["C"],"2022-01":["eric","Y"],"2022-02":["C"],"2023-01":["W"],"2023-02":["Y"],"2024-01":["sybil","C"],
+ "2024-02":["inspector","R"],"2025-01":["gerald","sheila","W"],"2025-02":["C"],"2026-a":["birling","R"],"2026-b":["R","W"]};

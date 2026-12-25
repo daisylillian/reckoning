@@ -1,42 +1,69 @@
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
-   soon: SOON {intro, plans[{id,title,tag,steps[]}], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
-   Every part is optional; the page makes its own Do Now and recall from the quotation bank and the people if they are missing.
-   Ticks and the done-today mark live in U.notes.soon; the planner's ticks in U.notes.rp. */
+   soon: SOON {intro, plans[{id,title,tag,run[[minutes,heading,what to do,part]]}], calm[], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
+   #soon chooses a route; #soon.<route>.<step> is one step of it, so the browser's Back goes back a step. A route's parts are drawn by
+   SOON_PART. Ticks, the done-today mark and what is typed live in U.notes.soon; the planner's ticks in U.notes.rp. */
 const hold=html=>`<span class="cover force" role="button" tabindex="0" data-act="uncover" aria-label="Tap to show the answer"><span class="cover-in">${html}</span></span>`;
 const qa=(x,qk,ak)=>typeof x==="string"?{q:x,a:""}:{q:pick(x,qk,"q","prompt","p","ask")||"",a:pick(x,ak,"a","answer","model")||""};
-function soonDoNow(){
+function soonDoNow(n){
   const given=SOONC&&arr(SOONC.doNow||SOONC.donow).map(x=>qa(x,"q","a")).filter(x=>x.q);
-  if(given&&given.length)return shuffle(given).slice(0,5);
-  return shuffle(QB.filter(q=>!q.sd&&q.who!=="sd")).slice(0,3).map(q=>({q:`Who says “${q.text}”, and in which act?`,a:`${whoName(q.who)}, ${actLabel(q.act)}.`}))}
-function soonRecall(){
-  const given=SOONC&&arr(SOONC.recall).map(x=>qa(x,"prompt","answer")).filter(x=>x.q);
-  if(given&&given.length)return given;
-  return shuffle(PPL).slice(0,4).map(p=>({q:`What is the one thing to say about ${p.name}?`,a:p.tag||p.role||""}))}
-const SOON_MINS={ten:10,thirty:30};
+  if(given&&given.length)return shuffle(given).slice(0,n||5);
+  return shuffle(QB.filter(q=>!q.sd&&q.who!=="sd")).slice(0,n||3).map(q=>({q:`Who says “${q.text}”, and in which act?`,a:`${whoName(q.who)}, ${actLabel(q.act)}.`}))}
 const soonWk=()=>{const w=nb("soon");return isObj(w)?w:{}};
-VIEWS.soon=()=>{
-  if(!V.soon)V.soon={dn:soonDoNow(),rc:soonRecall(),m:null};
-  const dn=V.soon.dn,rc=V.soon.rc;
-  const ms=MOD.filter(m=>!isEssay(m)&&m.text);
-  if(!V.soon.m&&ms.length)V.soon.m=ms[Math.floor(Math.random()*ms.length)];
-  const m=V.soon.m,A=m&&annotate(m.text,m.ao),pq=m&&PQ(m.qid);
-  const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{};
-  const S_=SOONC||{},plans=arr(S_.plans),six=arr(S_.sixSentences),five=arr(S_.five).filter(q=>QUOTE(q)),checklist=arr(S_.checklist),panic=arr(S_.panic);
-  const hasPlans=plans.length>0;
-  return `${head("When time is short","I have a test soon",S_.intro||"You do not need to read the whole play again. Do these things in order, and start the timer if it helps.")}
-  ${panel("plans","Choose how long you have",hasPlans?`<p class="advice-label"><span class="badge lab-note">Suggested routes, not rules</span> Pick the one that matches your time.</p>${plans.map((x,i)=>fold(`<b>${esc(x.title||"")}</b>${x.tag?` <i>${esc(x.tag)}</i>`:""}`,`<ol class="list plan-steps">${arr(x.steps).map(t=>`<li>${rich(t)}</li>`).join("")}</ol>${SOON_MINS[x.id]?clockHTML("soon-"+x.id,SOON_MINS[x.id],SOON_MINS[x.id]+" minutes"):""}`,{open:i===0})).join("")}`:`<div class="row">${clockHTML("soon",15,"Four jobs: 3, 5, 4 and 3 minutes.")}</div>`)}
-  ${panel("six","The play in six sentences",six.length?spoilGate(`<p class="note">Read them aloud, then say them again without looking.</p><ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`,"This gives away the whole play. Open it when you have read it."):"")}
-  ${panel("donow","Do Now",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`)}
-  ${panel("recall","Cover and recall",`<p class="note">Say each answer aloud first, then tap to check.</p><ol class="soon-q">${rc.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="note">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol>`)}
-  ${panel("five","Keep these five",five.length?`<p class="note">Five lines that do the most work. For each: who says it, what it does to the audience, and one word to zoom in on.</p>${qcards(five)}`:"")}
-  ${panel("model","One model",m?`${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model"><span class="chip grade">Grade ${esc(m.grade)}</span><p class="model-text">${A.html}</p>${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}</article><p class="note">A teaching illustration, not an AQA-marked script.</p><p class="row"><button type="button" class="btn sm" data-act="soonModel">Another model</button></p>`:`<p class="note">Models are not written yet.</p>`)}
-  ${panel("checklist","Before you go in",checklist.length?`<p class="advice-label"><span class="badge lab-note">Checklist, not an exam rule</span> Tick what is true.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
+/* what a visit has drawn: the same questions stay while a pupil moves between steps */
+const soonKeep=(k,f)=>{const s=V.soon||(V.soon={});return s[k]||(s[k]=f())};
+const soonAsk=l=>`<ol class="sn-ask">${l.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p class="sn-a">${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol>`;
+const soonPQ=()=>PQ(soonKeep("pq",()=>shuffle(PQL.length?PQL:PRL)[0].id));
+const SOON_MOMENTS=["First moment, and what it shows","Second moment, from another act","Third moment, and what has changed"];
+const soonQ=id=>`<div class="sn-q"><blockquote class="pq-focus"><p class="pq-q">${rich(PQ(id).q)}</p></blockquote><button type="button" class="btn sm no-print" data-act="soonPQ">Another question</button></div>`;
+const SOON_PART={
+  six(){const six=arr(SOONC.sixSentences),shut=!!(V.soon&&V.soon.shut);
+    return spoilGate(`<ol class="sn-six">${six.map((t,i)=>`<li><i aria-hidden="true">${i+1}</i><p>${shut?`${esc(t.split(" ").slice(0,3).join(" "))}… ${hold(rich(t))}`:rich(t)}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="soonShut" aria-pressed="${shut}">${shut?"Show them all":"Cover them, and say them"}</button></p>`,"This gives away the whole play. Open it when you have read it.")},
+  donow(n){n=+n||5;return soonAsk(soonKeep("dn"+n,()=>soonDoNow(n)))+`<p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`},
+  five(){return `<ul class="sn-five">${arr(SOONC.five).map(QUOTE).filter(q=>q&&frAllowed(q.act)).map(q=>`<li><blockquote><p>${qtext(q)}</p></blockquote><p class="sn-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</p><p class="sn-a">${hold(rich(q.ex&&q.ex.lens&&q.ex.lens.f||q.moment||""))}</p></li>`).join("")}</ul>`},
+  lines(){return qcards(soonKeep("ln",()=>shuffle(QB.filter(q=>q.ex&&q.core&&frAllowed(q.act))).slice(0,2).map(q=>q.id)))+`<p class="row"><button type="button" class="btn sm" data-act="soonLines">Two more</button></p>`},
+  chain(){const by=k=>CHN.slice().sort((a,b)=>a[k]-b[k]).map(x=>x.who);
+    return spoilGate(`<div class="sn-chain"><p class="lab">What happened, 1910 to 1912</p>${ART.twoOrders?ART.twoOrders(by("n"),by("revealOrder"),w=>esc(whoFirst(w))):""}<p class="lab">What we are told, in one evening</p></div><p class="sn-a big">${hold("Eric and Sybil change places. We hear Sybil blame the father before we learn that the father is her own son.")}</p>`,"This gives away who did what. Open it when you have read the play.")},
+  words(){const L=PPL.filter(p=>["birling","sybil","sheila","eric","gerald"].includes(p.id)&&arr(p.path).length===3);
+    return spoilGate(`<table class="sn-words"><thead><tr><th scope="col">Person</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${L.map(p=>`<tr><th scope="row">${personArt(p.id,"sm")}<span>${esc(whoFirst(p.id))}</span></th>${p.path.map(w=>`<td>${hold(esc(w))}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">Your word may be as good as ours, if you can point to a moment that proves it.</p>`,"This gives away how each person changes. Open it when you have read the play.")},
+  who(){return `<ol class="sn-ask">${soonKeep("who",()=>shuffle(QB.filter(q=>!q.sd&&q.core&&frAllowed(q.act)&&q.who!=="sd")).slice(0,6).map(q=>q.id)).map(QUOTE).map(q=>`<li><p>${qtext(q)}</p><p class="sn-a">${hold(esc(whoName(q.who)+", "+actLabel(q.act)))}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn sm" data-act="soonWho">Six more</button></p>`},
+  plan(n){const q=soonPQ();if(!q)return "";const k="notes.soon.plan."+q.id+".";
+    return `${soonQ(q.id)}<div class="sn-plan"><label><span class="lab">What you think, in one sentence</span>${ta(k+"v","Priestley shows that …",2,"What you think, in one sentence")}</label>${+n>1?`<div class="sn-three">${SOON_MOMENTS.map((t,i)=>`<label><span class="lab">${t}</span>${ta(k+"m"+i,"",3,t)}</label>`).join("")}</div>`:""}</div>`},
+  draft(){const q=soonPQ();if(!q)return "";const pl=nb("soon.plan."+q.id)||{},had=[pl.v,pl.m0,pl.m1,pl.m2].filter(x=>x&&x.trim());
+    return `${soonQ(q.id)}<div class="sn-draft"><div>${had.length?`<p class="lab">Your plan</p><ul class="list">${had.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="lab">A shape to borrow</p><ul class="list"><li>Say what you think.</li><li>Quote a few words.</li><li>Pick out one word or choice, and say what it does to the audience.</li><li>Say why Priestley wanted that in 1945.</li></ul>`}</div><label><span class="lab">Your paragraph</span>${ta("notes.soon.plan."+q.id+".p","",9,"Your paragraph")}</label></div>`},
+  calm(){return `<ol class="sn-calm">${arr(SOONC.calm).map((t,i)=>`<li>${artOf("write",["choose","thesis","proof"][i])?`<span aria-hidden="true">${artOf("write",["choose","thesis","proof"][i])}</span>`:""}<p>${rich(t)}</p></li>`).join("")}</ol>`},
+  sleep(){return `<div class="sn-sleep">${artOf("soon","night")}</div>`}
+};
+const soonHere=(a,b)=>{const P=arr(SOONC&&SOONC.plans).find(x=>x.id===a);if(!P)return null;const i=Math.min(Math.max(1,+b||1),P.run.length)-1;return {P,i,step:P.run[i]}};
+const soonUsed=(id,m)=>T&&T.id===id&&m?1-T.left/(m*60):0;
+function soonRun({P,i,step}){
+  const [m,h,what,part]=step,n=P.run.length,[k,arg]=String(part).split("."),mins=P.run.map(x=>x[0]),id="soon-"+P.id+"-"+(i+1),last=i===n-1,go=x=>`data-go="soon.${P.id}.${x}"`;
+  return `<header class="sn-head"><div class="sn-clock" data-soon="${id}">${ART.soonRing?ART.soonRing(mins,i,soonUsed(id,m)):""}<p>${m?`<b>${m}</b> minute${m>1?"s":""}`:`<b>Done</b>`}</p></div>
+    <div class="sn-t"><p class="sn-where"><button type="button" class="link" data-go="soon">${esc(P.title)}</button>, step ${i+1} of ${n}</p><h2 tabindex="-1">${esc(h)}</h2><p class="lede">${rich(what)}</p>${m?clockHTML(id,m,""):""}</div>
+    <ol class="sn-steps">${P.run.map((x,j)=>`<li><button type="button" ${go(j+1)}${j===i?' aria-current="step"':""}${j<i?' class="done"':""}><i aria-hidden="true">${j<i?"✓":j+1}</i><span>${esc(x[1])}</span>${x[0]?`<small>${x[0]} min</small>`:""}</button></li>`).join("")}</ol></header>
+  <section class="sn-body">${SOON_PART[k]?SOON_PART[k](arg):""}</section>
+  <nav class="sn-nav" aria-label="Steps">${i?`<button type="button" class="btn" ${go(i)}>Back</button>`:`<button type="button" class="btn" data-go="soon">Choose another</button>`}${last?`<button type="button" class="btn pri" data-act="soonDone">Finish</button>`:`<button type="button" class="btn pri" ${go(i+2)}>Next: ${esc(P.run[i+1][1])}</button>`}</nav>`}
+VIEWS.soon=(a,b)=>{
+  if(!V.soon)V.soon={};
+  const here=soonHere(a,b);if(here)return soonRun(here);
+  const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{},S_=SOONC||{},plans=arr(S_.plans),checklist=arr(S_.checklist),panic=arr(S_.panic),today=wk.last===new Date().toDateString();
+  return `${head("When time is short","I have a test soon",S_.intro)}
+  ${today?`<p class="sn-today" role="status">You have done one today. Doing another tomorrow will help you more than doing two now.</p>`:""}
+  <div class="sn-routes">${plans.map(P=>{const all=P.run.reduce((n,x)=>n+x[0],0);return `<button type="button" class="sn-card" data-go="soon.${P.id}.1">${artOf("soon",P.id)}<span class="sn-ct"><b>${esc(P.title)}</b><small>${esc(P.tag)}, ${all} minutes</small></span><span class="sn-cl">${P.run.map(x=>`<span><i>${x[0]||""}</i>${esc(x[1])}</span>`).join("")}</span></button>`}).join("")}</div>
+  <div class="sn-more">
+  ${panel("checklist","Am I ready?",checklist.length?`<p class="note">Tick what is true. Whatever is left is your next job.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
+  ${panel("recall","Eight harder questions",`<p class="note">Say each answer aloud first, then tap to check.</p>${soonAsk(arr(S_.recall).map(x=>qa(x,"prompt","answer")).filter(x=>x.q))}`)}
   ${panel("panic","If you panic",panic.length?`<p class="advice-label"><span class="badge lab-note">Advice, not an exam rule</span></p>${plist(panic)}`:"")}
-  ${panel("next","One next step",`<p>Choose one and do it now.</p><div class="cards tools"><button type="button" class="card" data-go="games.who"><b>Who said it?</b><span>Eight quick lines.</span></button><button type="button" class="card" data-go="steps"><b>Plan a question</b><span>Take one through Step by step.</span></button><button type="button" class="card" data-go="quotes"><b>Learn three lines</b><span>Look closer at each, keep them.</span></button></div><p class="row"><button type="button" class="btn sm" data-act="soonDone">${wk.last===new Date().toDateString()?"Done today":"I have done it"}</button> <button type="button" class="btn sm" data-go="planner">More than a week to go? Make a plan.</button></p>`)}`};
-ACT.soonModel=()=>{V.soon.m=null;rerender()};
-ACT.soonNew=()=>{V.soon.dn=soonDoNow();rerender()};
-ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Ticked. Tomorrow’s job is waiting.");rerender()};
+  </div>
+  ${nextStep([["Revision planner","More than a week to go? Get a job for each day.",`data-go="planner"`],["Review today","The questions you missed come back when you are about to forget them.",`data-go="games.review"`]])}`};
+ACT.soonShut=()=>{V.soon.shut=!V.soon.shut;rerender()};
+ACT.soonNew=()=>{Object.keys(V.soon).filter(k=>/^dn/.test(k)).forEach(k=>delete V.soon[k]);rerender()};
+ACT.soonLines=()=>{delete V.soon.ln;rerender()};
+ACT.soonWho=()=>{delete V.soon.who;rerender()};
+ACT.soonPQ=()=>{const was=V.soon.pq,l=(PQL.length?PQL:PRL).filter(p=>p.id!==was);if(l.length)V.soon.pq=shuffle(l)[0].id;rerender()};
+ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)+1;nbSet("soon",w);save();toast("Done for today.");go("soon")};
 CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.dataset.i]=true;else delete w.ck[t.dataset.i];nbSet("soon",w);save()};
+/* the ring fills with the timer */
+setInterval(()=>{if(!T||!T.running||!/^soon-/.test(T.id)||!ART.soonRing)return;const e=document.querySelector(`[data-soon="${T.id}"]`),[,a,b]=T.id.split("-"),x=e&&soonHere(a,b);if(!x)return;const o=e.querySelector("svg");if(o)o.outerHTML=ART.soonRing(x.P.run.map(y=>y[0]),x.i,soonUsed(T.id,x.step[0]))},1000);
 /* ---------- planner ---------- */
 function rpTasks(){const T=[];
   ACTL.forEach(a=>T.push({id:"act."+a.n,t:"Read "+actLabel(a.n)+" and keep two lines",go:"act."+a.n}));

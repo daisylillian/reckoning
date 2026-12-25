@@ -1,27 +1,31 @@
 const SOON={
-intro:"With a test coming up, you do not need to read everything. You need the shape of the play, a handful of lines you can explain, and a way to turn them into an argument. Pick the length that matches your time.",
+intro:"You do not need to read everything. Choose how long you have, and this page takes you through it one step at a time.",
+/* four routes. Each step is [minutes, heading, what to do, what to show]: six, donow.N, five, lines, chain, words, who, plan.1, plan.2, draft, calm or sleep (soon-planner.js). */
 plans:[
-{id:"ten",title:"Ten minutes",tag:"Bus stop revision",steps:[
-"Read the play in six sentences below, out loud.",
-"Cover the answers and do five of the Do now questions.",
-"Look at the five lines in ‘Keep these five’ and say what each one does to the audience.",
-"Choose one past question and say your stance in one sentence."]},
-{id:"thirty",title:"Thirty minutes",tag:"A proper session",steps:[
-"Do the six sentences, then the chain of events, happened order then revealed order.",
-"Do eight Do now questions and mark them.",
-"Explode two lines (use Look closer), covering meaning, method, feeling, link and aim.",
-"Plan one past question in five minutes: stance, three moments, one complication.",
-"Write one paragraph from your plan in ten minutes. Then add one rival reading."]},
-{id:"night",title:"The night before",tag:"Keep it calm",steps:[
-"Read the six sentences and say each character’s arc (smug, rattled, relieved; spoilt, ashamed, independent; and so on).",
-"Do one retrieval round on quotations: read a line, say who, which act, what method.",
-"Plan two different questions in five minutes each, using different moments.",
-"Then stop and go to bed: sleep helps your memory hold on to what you did."]},
-{id:"morning",title:"The morning of",tag:"One warm-up",steps:[
-"Say the six sentences once, quietly.",
-"Look at your three favourite lines and name the word you would zoom in on.",
-"In the exam: choose the question by your argument, not by one remembered quotation."]}
+{id:"ten",title:"Ten minutes",tag:"On the bus",run:[
+[2,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"Five quick questions","Say your answer first. Then tap to check it.","donow.5"],
+[3,"Five lines to keep","For each line, say what it does to the audience. Then tap.","five"],
+[2,"One question","Say what you think in one sentence. That is already the start of an essay.","plan.1"]]},
+{id:"thirty",title:"Thirty minutes",tag:"A proper session",run:[
+[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"Two orders","The top row is what happened to Eva. The bottom row is how Priestley tells it. Which two change places, and why?","chain"],
+[5,"Eight quick questions","Say your answer first. Then tap to check it.","donow.8"],
+[5,"Two lines, up close","Look closer at each one. Find the word that does the most work.","lines"],
+[5,"A plan","Your view, then three moments from different acts.","plan.3"],
+[9,"One paragraph","Write the paragraph you feel surest of. Finish with a second way of reading it.","draft"]]},
+{id:"night",title:"The night before",tag:"Keep it calm",run:[
+[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[5,"Three words each","Say one word for each person in each act. Then tap to see ours.","words"],
+[5,"Who, and when?","Read the line. Say who says it and in which act. Then tap.","who"],
+[10,"A plan","Your view, then three moments. If you have time, change the question and plan a second one.","plan.3"],
+[0,"That is enough","Sleep helps your memory to keep what you have just done. Put your pens in your bag and close this.","sleep"]]},
+{id:"morning",title:"The morning of",tag:"One warm-up",run:[
+[2,"The whole story","Say the six sentences once, quietly.","six"],
+[3,"Five lines to keep","Read each one aloud. Which word would you write about?","five"],
+[1,"Before you go in","Three things to remember in the room.","calm"]]}
 ],
+calm:["Read both questions. Choose the one you have more to say about, not the one with a name you like.","Look at how the question begins. How far means that you should say how much.","Spell Priestley, Birling and Sheila correctly in the first two lines, and then copy yourself."],
 /* the big question the organiser opens on (12 Dec 2026) */
 bigQ:"Will the Birlings learn that “We are members of one body”, or go back to minding “his own business”?",
 sixSentences:[
@@ -42,17 +46,17 @@ doNow:[
 {q:"What is dramatic irony, and where is the clearest example?",a:"When the audience knows something a character does not. Birling’s claim that the Titanic is unsinkable, when we know it sank."},
 {q:"How does the order of revelation differ from the order of events?",a:"Events: Birling, Sheila, Gerald, Eric, Sybil. Revealed: Birling, Sheila, Gerald, Sybil, Eric."},
 {q:"What was missing in 1912 that the 1945 audience was debating?",a:"A welfare state: the NHS began in 1948, after the play’s first London staging. Beveridge’s report was 1942 and Labour won in 1945."},
-{q:"Which characters change, and which do not?",a:"Sheila and Eric change; Birling and Sybil do not; Gerald is between. Youth does not equal virtue."},
+{q:"Which characters change, and which do not?",a:"Sheila and Eric change; Birling and Sybil do not; Gerald is between. Being young does not make them innocent: Sheila and Eric both hurt Eva."},
 {q:"What is the final stage direction?",a:"“As they stare guiltily and dumbfounded, the curtain falls.”"}],
 recall:[
-{id:"r1",prompt:"Say a line for each of the five who played a part in Eva’s story, and what it shows.",answer:"Birling: “my duty to keep labour costs down” (money as virtue). Sheila: “I’ll never, never do it again to anybody” (a vow). Gerald: “I didn’t install her there so that I could make love to her” (self-defence). Sybil: “Girls of that class –” (prejudice). Eric: “a chap easily turns nasty” (euphemism)."},
+{id:"r1",prompt:"Say a line for each of the five who played a part in Eva’s story, and what it shows.",answer:"Birling: “my duty to keep labour costs down” (he makes saving money sound like a duty). Sheila: “I’ll never, never do it again to anybody” (a promise). Gerald: “I didn’t install her there so that I could make love to her” (he defends himself). Sybil: “Girls of that class –” (she judges Eva by her class). Eric: “a chap easily turns nasty” (he avoids saying what he did)."},
 {id:"r2",prompt:"Give three methods and an example of each.",answer:"Dramatic irony (“unsinkable, absolutely unsinkable”). Sound cue (the doorbell, “We hear the sharp ring of a front door bell.”). Polysyndeton (“fire and blood and anguish”)."},
-{id:"r3",prompt:"Give three contexts that change how you read a line.",answer:"The Titanic (1912) for Birling’s confidence; no votes for women and patchy welfare (1912) for Eva’s powerlessness; the war years and the move towards a welfare state (1945) for the Inspector’s speech."},
+{id:"r3",prompt:"Give three contexts that change how you read a line.",answer:"The Titanic (1912) for Birling’s confidence; no votes for women and little help for the poor (1912) for Eva’s lack of power; the war years and the move towards a welfare state (1945) for the Inspector’s speech."},
 {id:"r4",prompt:"Which line shows Sheila’s learning is tested after the Inspector leaves?",answer:"“It frightens me the way you talk.” (Act 3), or “No, not yet. It’s too soon. I must think.”"},
 {id:"r5",prompt:"Which line shows Birling’s priorities?",answer:"“Just a knighthood, of course.”, and Eric’s answer, “What does it matter now whether they give you a knighthood or not?”"},
 {id:"r6",prompt:"Which line gives the play’s central argument?",answer:"“We don’t live alone. We are members of one body. We are responsible for each other.”"},
-{id:"r7",prompt:"What are the two readings of the ending?",answer:"A warning or uncanny recurrence (the same story coming back), or a moral test of whether the family changes when the threat returns. The play proves neither."},
-{id:"r8",prompt:"What is one way to add stretch to a paragraph on Gerald?",answer:"Hold two readings: his help was real and the relationship was unequal; his story flatters himself, which Sheila’s sarcasm exposes."}],
+{id:"r7",prompt:"What are the two readings of the ending?",answer:"It may be a warning, the same story coming round again. Or it may be a test: will the family behave any better this time? The play does not say."},
+{id:"r8",prompt:"What is one way to add stretch to a paragraph on Gerald?",answer:"Give two readings. His help was real, and yet he held all the power. Sheila’s sarcasm about it shows that his story flatters him."}],
 five:["q13","q26","q43","q54","q61"],
 checklist:[
 "I can say in one sentence what the question wants.",

@@ -374,7 +374,7 @@ const JOURNEYS = {
     ok(await count("#main .essay-para") === C.ESSAY.paras.length, "the model essay shows every paragraph");
     ok(/one possible grade 9 model essay/i.test(await page.textContent("#main")), "the essay is labelled one possible grade 9 model");
     await goto(page, "exam"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
-    ok(await count("#main table.levels tbody tr") === C.LEVELS.length, "the exam room shows every level");
+    ok(await count("#main .lvst li") === C.LEVELS.length, "the exam room shows every level");
     ok(await page.$eval("#pn-examiner", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.EXAMINER.length, "the exam room folds each examiner year");
     ok(await page.$eval("#pn-frames", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.FRAMES.length, "the exam room folds each sentence frame");
     ok(await count("#main .lens-item") === C.EXPLODE.length, "the five lenses show");

@@ -58,7 +58,7 @@
 .ribbon{position:absolute;right:42px;top:-1px;z-index:3;width:26px;height:92px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:none}
 button.ribbon{border:0;padding:0;cursor:pointer}
 button.ribbon:hover{height:104px}
-@media (max-width:640px){.ribbon{right:22px;height:70px;width:22px}.prog-leaf{padding:34px 18px 30px}.tp-top{padding-right:30px}}
+@media (max-width:640px){.ribbon{right:20px;height:70px;width:24px}.prog-leaf{padding:34px 18px 30px}.tp-top{padding-right:30px}}
 
 /* the cast, in order of appearance */
 .prog-cast{grid-column:1/-1;position:relative;padding:8px clamp(14px,3vw,30px) 20px;background:var(--card);background-image:var(--grain);border-top:1px solid var(--rule);box-shadow:0 30px 44px -32px rgba(40,10,20,.5)}
