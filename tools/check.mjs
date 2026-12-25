@@ -102,6 +102,11 @@ QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); if (q.
 Object.entries(C.HEARS || {}).forEach(([id, h]) => { if (!BY[id]) bad(`HEARS: ${id} is not in QUOTES`); if (!Array.isArray(h.on) || !h.on.length || h.on.some(p => !WHOS.includes(p) || p === "eva")) bad(`HEARS ${id}: on must list people who are on stage`); if (BY[id] && h.on.includes(BY[id].who)) bad(`HEARS ${id}: the speaker is listed as a listener`); if (!String(h.n || "").trim()) bad(`HEARS ${id}: needs n`); });
 (C.WHOSAID || []).forEach(id => { if (!BY[id]) bad(`WHOSAID: ${id} is not in QUOTES`); });
 (C.PEOPLE || []).forEach(p => { ["key"].forEach(k => (p[k] || []).forEach(id => { if (!BY[id]) bad(`PEOPLE ${p.id}.${k}: ${id} is not in QUOTES`); })); if (p.foil) { const f = typeof p.foil === "string" ? { id: p.foil } : p.foil; if (!f || !PEOPLE_IDS.has(f.id)) bad(`PEOPLE ${p.id}.foil: ${f && f.id} is not a person`); else if (typeof p.foil === "object" && !String(f.why || "").trim()) bad(`PEOPLE ${p.id}.foil needs a why`); } });
+/* QUOTES is in the order of the play, so every list that walks through the play must be in that order too */
+{ const at = new Map((C.QUOTES || []).map((q, i) => [q.id, i])), run = (name, ids) => ids.forEach((id, i) => { if (!at.has(id)) bad(`${name}: ${id} is not in QUOTES`); else if (i && at.get(id) < at.get(ids[i - 1])) bad(`${name}: ${id} comes before ${ids[i - 1]} in the play`); });
+  run("MOMENTS", [1, 2, 3].flatMap(n => (((C.MOMENTS || {})[n] || {}).moments || []).flatMap(m => m.q || [])));
+  (C.IDEAS || []).forEach(i => run(`IDEAS ${i.id}.through`, (i.through || []).map(t => t.qid).filter(Boolean)));
+  (C.ACTS || []).forEach(a => run(`ACTS ${a.n}.key`, a.key || [])); (C.PEOPLE || []).forEach(p => run(`PEOPLE ${p.id}.key`, p.key || [])); }
 (C.IDEAS || []).forEach(i => (i.pastq || []).forEach(id => { if (!PQ_IDS.has(id)) bad(`IDEAS ${i.id}.pastq: ${id} is not in PASTQ`); }));
 (C.CHAIN || []).forEach(c => { if (c.who && !WHOS.includes(c.who)) bad(`CHAIN ${c.n}: who “${c.who}” is not a known speaker`); });
 /* the other content: shapes the views read */

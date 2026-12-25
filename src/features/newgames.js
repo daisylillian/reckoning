@@ -169,4 +169,5 @@ CH.pcTh=t=>{V.pcTh=t.value;V.pcI=0;V.pcFlip=false;rerender()};
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=pcFlipSay();if(V.pcFlip&&!pcWide())setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
-ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
+ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}/* on an iPad print() returns at once, so the mark stays until the printing is over, or until the page is used again */
+  const off=()=>{delete R.dataset.printing;removeEventListener("afterprint",off);removeEventListener("pointerdown",off,true)};addEventListener("afterprint",off);setTimeout(()=>addEventListener("pointerdown",off,true),1500)},50)};

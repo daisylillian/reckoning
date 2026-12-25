@@ -244,5 +244,5 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ## Added in version 52
 - `LESSONS` (`lessons.js`): six lessons, `{id, t, act, scene, aim, start:[[q, a]×3], words:[[word, meaning]], read:{what, parts[], jobs[3]}, line (a QUOTES id), write:{q, frame, more}, exit:{q, a}, notes[6]}`. A job is written `Topic: what to listen for`.
 - `PLAIN` (`plainwords.js`): `["form form form", "plain meaning"]`. One meaning per entry, in words easier than the word itself.
-- `QUOTES` is in the order of the play. Keep it so.
+- `QUOTES` is in the order of the play, checked against the script. Keep it so: `MOMENTS`, `IDEAS[].through`, `ACTS[].key` and `PEOPLE[].key` must follow the same order (`check:quotes` fails otherwise).
 

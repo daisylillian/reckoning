@@ -22,7 +22,7 @@ stage:[
 "The room is expensive but cold: “substantial and heavily comfortable, but not cosy and homelike”. The evening clothes and champagne show how far this family lives from Eva.",
 "Sheila runs out after she sees the photograph, so we see her guilt before she explains it. The Inspector decides who sees the photograph, and when.",
 "Act 1 ends as the Inspector opens the door and asks Sheila and Gerald a one-word question. It is a cliffhanger, so the audience spends the interval waiting for the answer."],
-key:["q01","q02","q10","q11","q13","q15","q17","q18","q22","q26","q28","q32","q33","q38"],
+key:["q01","q02","q11","q10","q13","q15","q17","q18","q28","q22","q26","q32","q33","q38"],
 irony:[
 "Historical irony: Birling says the Titanic cannot sink and war will not come. A 1945 audience knows the ship sank within a fortnight of the play’s evening and that two world wars followed.",
 "Historical irony again: he looks forward to “lower costs and higher prices”. The audience knows that two wars and a depression are coming.",
@@ -50,7 +50,7 @@ stage:[
 "Sheila gives back the ring. In Act 1 it stood for a happy future, and now it stands for a promise that has been broken.",
 "Mrs Birling is often interrupted. Sheila breaks in on “Girls of that class –” to stop her saying anything worse. The daughter can hear how her mother sounds, and the mother cannot.",
 "The curtain falls as everyone stares at Eric. Priestley lets one look tell the audience the answer."],
-key:["q40","q34","q35","q36","q37","q39","q41","q42","q43","q44"],
+key:["q40","q35","q34","q36","q37","q39","q42","q43","q41","q44"],
 irony:[
 "Dramatic irony: Sheila and the audience work out who the father is before Mrs Birling does.",
 "Sybil says “As if a girl of that sort would ever refuse money!” while the audience is about to learn that Eva refused Eric’s stolen money.",
@@ -80,7 +80,7 @@ stage:[
 "The act seems to end three times. The Inspector leaves, then the family decides that it was all a trick, and then the telephone rings.",
 "After he goes, the family splits. Sheila and Eric are on one side and their parents are on the other. Gerald ends up with the parents.",
 "We never see the next interview. The curtain falls while the family stands still and stares, so the audience has to imagine it."],
-key:["q45","q47","q48","q49","q50","q51","q52","q53","q54","q55","q56","q57","q58","q59","q60"],
+key:["q45","q47","q51","q50","q52","q53","q54","q55","q48","q49","q57","q56","q60","q59","q58"],
 irony:[
 "The doubled ending: the family’s relief (“Everything’s all right now, Sheila.”) is dramatic irony, because the audience senses the next sound.",
 "Birling’s mockery of the “famous younger generation who know it all” echoes his own certainty at the start of the play.",

@@ -11,7 +11,7 @@ byAct:{
 1:"He arrives just as Birling is boasting, and he asks about a girl who has died. He makes sure that everyone knows how painful her death was. He gets Birling and then Sheila to say what they did, and he shocks Gerald with the name Daisy Renton.",
 2:"He lets Gerald tell his story, and then he questions Mrs Birling. He does not shout. He asks the same question again and again, until she has blamed her own son without knowing it.",
 3:"He hears Eric’s story, and turns down Birling’s money. In his last speech he moves from one girl to millions of Eva Smiths and John Smiths. Then he leaves, and we find out who has really changed."},
-key:["q18","q19","q21","q25","q28","q39","q50","q51","q52","q54","q55"],
+key:["q18","q19","q21","q28","q25","q39","q51","q50","q52","q54","q55"],
 readings:[
 {label:"One reading: Priestley’s mouthpiece",text:"He says the play’s message so clearly that he almost steps out of the story and talks to the audience. Priestley wants us to listen to him."},
 {label:"Another reading: a character we cannot pin down",text:"He says that he is a policeman, but he is not one. He also seems to know things before he is told them. Because we never find out more, we have to think about his message and not only about him."},
@@ -31,7 +31,7 @@ byAct:{
 1:"He makes long speeches, and gets the Titanic and the war completely wrong. He tells the young men to look after themselves. He admits that he sacked Eva for leading a strike, and says that he had every right to.",
 2:"He is angry that his wife is being questioned. The Inspector tells him that important men have duties as well as privileges. After that he mostly watches and worries.",
 3:"He shouts at Eric, and worries about a scandal and his knighthood. When he thinks that the Inspector was a fake, he laughs at Sheila and Eric. The last telephone call stops him."},
-key:["q03","q08","q10","q11","q12","q13","q14","q22","q24","q27","q58","q61"],
+key:["q03","q08","q12","q11","q10","q14","q13","q27","q22","q24","q58","q61"],
 readings:[
 {label:"One reading: Priestley is mocking him",text:"Priestley makes him wrong about things that the audience can check, such as the ship and the war. That makes us doubt him when he says that we are not responsible for other people."},
 {label:"Another reading: he is an ordinary man of his time",text:"He is not a monster. Many successful people in 1912 thought as he does, and that is why his views matter: they seemed normal."}],
@@ -50,7 +50,7 @@ byAct:{
 1:"She corrects her husband’s manners at dinner. Then she takes Sheila to the drawing-room before the doorbell rings, so she misses the Inspector’s arrival and Sheila’s confession.",
 2:"She comes in smiling, and talks about “Girls of that class –” as if they were all the same. She admits that her charity refused to help Eva, and says that she was right. She says that the baby’s father should be punished, and does not know that he is Eric.",
 3:"She is horrified about Eric, but she does not see that she did anything wrong herself. When the Inspector seems to be a fake, she is happy to go back to normal."},
-key:["q04","q40","q41","q42","q43","q44"],
+key:["q04","q40","q42","q43","q41","q44"],
 readings:[
 {label:"One reading: the hardest heart",text:"She did it on purpose. She had the power to help, she said no, and she called it her duty. Nothing that she hears makes her sorry."},
 {label:"Another reading: a woman defending her only power",text:"Her high rank is the only power that she has as a woman in 1912, so she guards it. That helps to explain what she did, but it does not excuse it."},
@@ -70,7 +70,7 @@ byAct:{
 1:"She is excited about her ring, and then upset to hear about Eva. She tells her father that the girls are not “cheap labour”. When she sees the photograph, she knows that she had Eva sacked, and runs out. She comes back ashamed.",
 2:"She makes Gerald tell the truth, and gives him back the ring. She tries to warn her mother to stop talking, because she can see what the Inspector is doing.",
 3:"She will not pretend that nothing happened. She tells her parents that the way they talk frightens her. When Gerald offers her the ring again, she says that it is too soon."},
-key:["q05","q09","q26","q30","q32","q36","q37","q38","q56","q57","q59"],
+key:["q05","q09","q26","q30","q32","q38","q36","q37","q57","q56","q59"],
 readings:[
 {label:"One reading: real moral growth",text:"We see her change in what she does. She asks questions, gives the ring back, and still feels responsible when nobody is making her."},
 {label:"Another reading: change without a guarantee",text:"She seems truly sorry, but we do not see what she does next. When Gerald offers the ring she says not yet, so we cannot be sure that she will stay changed."},
@@ -90,7 +90,7 @@ byAct:{
 1:"He is polite, charming and quick to agree with Birling. At the end of the act he hears the name Daisy Renton, and his face gives him away.",
 2:"He tells the story of his affair with Daisy Renton. He says that he meant to be kind. Sheila gives him back the ring, and he goes out for a walk.",
 3:"He comes back with news: there is no Inspector Goole in the police. He helps the parents to argue that it was all a trick. Then he offers Sheila the ring, as if nothing had happened."},
-key:["q06","q09","q33","q34","q35","q60"],
+key:["q06","q09","q33","q35","q34","q60"],
 readings:[
 {label:"One reading: kind, but not changed",text:"He was kind, and he is really upset when he hears that she is dead. Priestley uses him to show that being kind is not enough if you do not learn from what you did."},
 {label:"Another reading: the most dangerous",text:"He is likeable and clever, so the others believe him when he finds a way out. He uses his cleverness to avoid thinking about what he did."}],
