@@ -77,10 +77,14 @@ function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" rol
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
 const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
+/* on a phone the three rows wait behind one button, which names what is chosen */
+const qfSays=()=>[V.qf.ch&&whoName(V.qf.ch),V.qf.act&&actLabel(V.qf.act),V.qf.th&&themeName(V.qf.th)].filter(Boolean).join(", ")||"Person, act or theme";
+ACT.qfOpen=b=>{V.qfOpen=!V.qfOpen;b.setAttribute("aria-expanded",String(V.qfOpen));b.closest(".qfc").classList.toggle("open",V.qfOpen)};
 VIEWS.quotes=()=>{
   const WO=["inspector","birling","sybil","sheila","gerald","eric","eva","edna"],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
   return `${head("","Quotes","Short lines from the play, in order. Tap the lens to look closer, and the pin to keep a line in your notebook. ◆ marks the core lines: they answer the most questions.")}
-  <div class="qfc" role="search" aria-label="Filter the quotations">
+  <div class="qfc qfc-q${V.qfOpen?" open":""}" role="search" aria-label="Filter the quotations">
+   <button type="button" class="btn qfc-t" data-act="qfOpen" aria-expanded="${!!V.qfOpen}"><span>${esc(qfSays())}</span><i aria-hidden="true"></i></button>
    ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
    ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
    ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
@@ -88,7 +92,7 @@ VIEWS.quotes=()=>{
   </div>
   <div id="qf-body">${qfBody()}</div>`};
 const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
-ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
+ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const t=$(".qfc-t span");if(t)t.textContent=qfSays();qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
 ACT.qfCore=b=>{V.qf.core=!V.qf.core;b.setAttribute("aria-pressed",String(V.qf.core));qfRedraw()};

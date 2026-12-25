@@ -46,3 +46,15 @@ html[data-calm] .db-f svg{animation:none!important}@media (prefers-reduced-motio
 html[data-boardmode] #board .board-xp~.note{display:none}html[data-boardmode] #board .board-xp{margin:8px 0}
 .hinge-no{display:grid;gap:6px}.hinge-no>span{display:block}
 html[data-boardmode] #board .hinge-opts~.note{display:none}
+/* ================= GAMES: the game starts higher up the page ================= */
+#v-games.view .head:not(:has(.sdir)) .kick{display:none}
+@media (min-width:1101px){#v-games .head:has(>.lede)>.rd-top{grid-column:1/-1;grid-row:2;justify-self:end;align-self:center;margin-right:78px}}
+@media (min-width:1101px){#v-games .head{margin:0 0 10px;padding-top:0}#v-games .head .h2{font-size:2.3rem;margin-top:0}#main:has(#v-games){padding-top:8px}}
+@media (max-width:860px){body:has(#v-games[data-sub]) #crumbs{display:none}body:has(#v-games[data-sub]) .mast:has(.yr)+.way>.crumbs:not([hidden])+.subnav{margin-top:26px}}
+/* a short window (most laptops): the page's name takes less of the first screen */
+@media screen and (min-width:1101px) and (max-height:780px){
+ .head{margin-top:0;margin-bottom:12px}.head .h2,.head.has-ph .h2{font-size:2.45rem;margin-top:0}.head .kick{margin-bottom:2px}.head .h2::after{margin-top:5px}
+ #main{padding-top:14px}#main:not(:has(#v-home)){padding-bottom:0}
+}
+.qfc-t{display:none}
+@media (max-width:640px){.qfc-q .qfc-t{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.qfc-t i{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.qfc-q.open .qfc-t i{transform:translateY(2px) rotate(225deg)}.qfc-q:not(.open) .qfc-r:not(.qfc-w){display:none}.qfc-q .qfc-w{order:-1}.qfc-q .qfc-w .qfc-l{display:none}.qfc-q .qfc-w .inp{flex-basis:100%;max-width:none}}

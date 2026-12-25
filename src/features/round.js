@@ -13,7 +13,9 @@
    State is GS[key]; best scores are U.notes.play.<key> and the switch is U.notes.hard.<key>, so saved work covers both. */
 const RD={};
 const rdDef=(k,d)=>{RD[k]=d;if(!d.own)VIEW_GAMES[k]=()=>rdView(k)};
-const rdHard=k=>!!(RD[k].hard&&nb("hard."+k));
+/* until a pupil has pressed Harder for a game, Stretch starts on Harder and the other levels do not */
+const hardOn=k=>{const v=nb("hard."+k);return v===0||v===1?!!v:S.show>=3};
+const rdHard=k=>!!(RD[k].hard&&hardOn(k));
 const rdStart=(k,list)=>GS[k]=Object.assign({list:list||RD[k].list(rdHard(k)),i:0,score:0,ans:null,log:[],opts:{},wrong:[],again:!!list,hard:rdHard(k)},RD[k].more0?RD[k].more0():{});
 const rdKey=()=>ROUTE.v==="games"&&RD[ROUTE.a]?ROUTE.a:null;
 const rdRight=(k,id,st)=>RD[k].right?RD[k].right(id,st):itemRight(ITEMS[id]);
@@ -27,7 +29,7 @@ const rdNextBtn=(st,k)=>`<button type="button" class="btn pri" data-act="rdNext"
 const rdFb=(st,html,btns,more)=>`<div class="gfb rd-fb" role="status"><p><b>${st.log[st.i]?"Yes.":"Not quite."}</b> ${html}</p>${more||""}<div class="row">${btns||""}${st.hold?"":rdNextBtn(st,rdKey())}</div></div>`;
 
 function rdView(k){
-  const d=RD[k],st=GS[k]||rdStart(k),n=st.list.length;
+  const d=RD[k],was=GS[k],st=was&&(was.again||was.i||was.log.length||was.hard===rdHard(k))?was:rdStart(k),n=st.list.length;
   if(!n)return `${gameHead(d.title,"")}<section class="panel flat">${empty((d.none||["Not enough lines yet"])[0],(d.none||[])[1]||"")}</section>`;
   if(st.i>=n)return rdEnd(k,d,st);
   const id=st.list[st.i],done=st.log.length>st.i;

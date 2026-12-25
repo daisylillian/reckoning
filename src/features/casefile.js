@@ -77,7 +77,7 @@ rdDef("ransom",{title:"Anonymous note",each:"Note",say:()=>"Someone has cut a li
 /* ---------- Case board: pin a person to a clue, and the red thread draws itself ----------
    Harder adds a second card for each person: a line they say about it. Card ids are "0" to "4" for what they did and "s0" to "s4" for what they say. */
 const cbCard=i=>{const n=+String(i).replace("s",""),c=CB_L[n];return String(i)[0]==="s"?{n,who:c.who,q:c.say}:Object.assign({n},c)};
-const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=!!nb("hard.board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
+const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=hardOn("board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
 const cbAll=st=>Object.keys(st.pins).length===st.order.length+st.said.length;
 VIEW_GAMES.board=()=>{
   if(CB_L.length<2)return `${gameHead("Case board","")}${empty("Not enough clues yet")}`;
@@ -112,7 +112,7 @@ ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photogra
     if(cbAll(st)){const o=nb("play.board")||{};nbSet("play.board",Object.assign({},o,{done:(+o.done||0)+1,[B]:o[B]==null?st.miss:Math.min(o[B],st.miss)}));save()}}
   else{st.miss++;toast(c.q?"Somebody else says that.":st.hard?"That was not them. Where did they meet Eva?":"That clue is not theirs. Look at the date.")}rerender()};
 ACT.cbAgain=()=>{delete GS.board;rerender()};
-ACT.cbHard=()=>{nbSet("hard.board",nb("hard.board")?0:1);save();ACT.cbAgain()};
+ACT.cbHard=()=>{nbSet("hard.board",hardOn("board")?0:1);save();ACT.cbAgain()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
 function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}

@@ -5098,6 +5098,18 @@ html[data-calm] .db-f svg{animation:none!important}@media (prefers-reduced-motio
 html[data-boardmode] #board .board-xp~.note{display:none}html[data-boardmode] #board .board-xp{margin:8px 0}
 .hinge-no{display:grid;gap:6px}.hinge-no>span{display:block}
 html[data-boardmode] #board .hinge-opts~.note{display:none}
+/* ================= GAMES: the game starts higher up the page ================= */
+#v-games.view .head:not(:has(.sdir)) .kick{display:none}
+@media (min-width:1101px){#v-games .head:has(>.lede)>.rd-top{grid-column:1/-1;grid-row:2;justify-self:end;align-self:center;margin-right:78px}}
+@media (min-width:1101px){#v-games .head{margin:0 0 10px;padding-top:0}#v-games .head .h2{font-size:2.3rem;margin-top:0}#main:has(#v-games){padding-top:8px}}
+@media (max-width:860px){body:has(#v-games[data-sub]) #crumbs{display:none}body:has(#v-games[data-sub]) .mast:has(.yr)+.way>.crumbs:not([hidden])+.subnav{margin-top:26px}}
+/* a short window (most laptops): the page's name takes less of the first screen */
+@media screen and (min-width:1101px) and (max-height:780px){
+ .head{margin-top:0;margin-bottom:12px}.head .h2,.head.has-ph .h2{font-size:2.45rem;margin-top:0}.head .kick{margin-bottom:2px}.head .h2::after{margin-top:5px}
+ #main{padding-top:14px}#main:not(:has(#v-home)){padding-bottom:0}
+}
+.qfc-t{display:none}
+@media (max-width:640px){.qfc-q .qfc-t{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.qfc-t i{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.qfc-q.open .qfc-t i{transform:translateY(2px) rotate(225deg)}.qfc-q:not(.open) .qfc-r:not(.qfc-w){display:none}.qfc-q .qfc-w{order:-1}.qfc-q .qfc-w .qfc-l{display:none}.qfc-q .qfc-w .inp{flex-basis:100%;max-width:none}}
 
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
@@ -13439,10 +13451,14 @@ function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" rol
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
 const qfRow=(f,label,all,cur,opts)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${[["",all]].concat(opts).map(([v,l])=>`<button type="button" class="qchipf" data-act="qfSet" data-f="${f}" data-k="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join("")}</span></div>`;
+/* on a phone the three rows wait behind one button, which names what is chosen */
+const qfSays=()=>[V.qf.ch&&whoName(V.qf.ch),V.qf.act&&actLabel(V.qf.act),V.qf.th&&themeName(V.qf.th)].filter(Boolean).join(", ")||"Person, act or theme";
+ACT.qfOpen=b=>{V.qfOpen=!V.qfOpen;b.setAttribute("aria-expanded",String(V.qfOpen));b.closest(".qfc").classList.toggle("open",V.qfOpen)};
 VIEWS.quotes=()=>{
   const WO=["inspector","birling","sybil","sheila","gerald","eric","eva","edna"],whos=[...new Set(QB.map(q=>q.who))].sort((a,b)=>(WO.indexOf(a)+1||50)-(WO.indexOf(b)+1||50));const acts=[...new Set(QB.map(q=>String(q.act)))].sort();
   return `${head("","Quotes","Short lines from the play, in order. Tap the lens to look closer, and the pin to keep a line in your notebook. ◆ marks the core lines: they answer the most questions.")}
-  <div class="qfc" role="search" aria-label="Filter the quotations">
+  <div class="qfc qfc-q${V.qfOpen?" open":""}" role="search" aria-label="Filter the quotations">
+   <button type="button" class="btn qfc-t" data-act="qfOpen" aria-expanded="${!!V.qfOpen}"><span>${esc(qfSays())}</span><i aria-hidden="true"></i></button>
    ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
    ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
    ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
@@ -13450,7 +13466,7 @@ VIEWS.quotes=()=>{
   </div>
   <div id="qf-body">${qfBody()}</div>`};
 const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
-ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));qfRedraw()};
+ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const t=$(".qfc-t span");if(t)t.textContent=qfSays();qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
 ACT.qfCore=b=>{V.qf.core=!V.qf.core;b.setAttribute("aria-pressed",String(V.qf.core));qfRedraw()};
@@ -13925,7 +13941,9 @@ ACT.qmPlan=()=>{const id=qmId(qmNow());V.wq=id;nbSet("wq",id);go("write.plan")};
    State is GS[key]; best scores are U.notes.play.<key> and the switch is U.notes.hard.<key>, so saved work covers both. */
 const RD={};
 const rdDef=(k,d)=>{RD[k]=d;if(!d.own)VIEW_GAMES[k]=()=>rdView(k)};
-const rdHard=k=>!!(RD[k].hard&&nb("hard."+k));
+/* until a pupil has pressed Harder for a game, Stretch starts on Harder and the other levels do not */
+const hardOn=k=>{const v=nb("hard."+k);return v===0||v===1?!!v:S.show>=3};
+const rdHard=k=>!!(RD[k].hard&&hardOn(k));
 const rdStart=(k,list)=>GS[k]=Object.assign({list:list||RD[k].list(rdHard(k)),i:0,score:0,ans:null,log:[],opts:{},wrong:[],again:!!list,hard:rdHard(k)},RD[k].more0?RD[k].more0():{});
 const rdKey=()=>ROUTE.v==="games"&&RD[ROUTE.a]?ROUTE.a:null;
 const rdRight=(k,id,st)=>RD[k].right?RD[k].right(id,st):itemRight(ITEMS[id]);
@@ -13939,7 +13957,7 @@ const rdNextBtn=(st,k)=>`<button type="button" class="btn pri" data-act="rdNext"
 const rdFb=(st,html,btns,more)=>`<div class="gfb rd-fb" role="status"><p><b>${st.log[st.i]?"Yes.":"Not quite."}</b> ${html}</p>${more||""}<div class="row">${btns||""}${st.hold?"":rdNextBtn(st,rdKey())}</div></div>`;
 
 function rdView(k){
-  const d=RD[k],st=GS[k]||rdStart(k),n=st.list.length;
+  const d=RD[k],was=GS[k],st=was&&(was.again||was.i||was.log.length||was.hard===rdHard(k))?was:rdStart(k),n=st.list.length;
   if(!n)return `${gameHead(d.title,"")}<section class="panel flat">${empty((d.none||["Not enough lines yet"])[0],(d.none||[])[1]||"")}</section>`;
   if(st.i>=n)return rdEnd(k,d,st);
   const id=st.list[st.i],done=st.log.length>st.i;
@@ -15325,7 +15343,7 @@ rdDef("ransom",{title:"Anonymous note",each:"Note",say:()=>"Someone has cut a li
 /* ---------- Case board: pin a person to a clue, and the red thread draws itself ----------
    Harder adds a second card for each person: a line they say about it. Card ids are "0" to "4" for what they did and "s0" to "s4" for what they say. */
 const cbCard=i=>{const n=+String(i).replace("s",""),c=CB_L[n];return String(i)[0]==="s"?{n,who:c.who,q:c.say}:Object.assign({n},c)};
-const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=!!nb("hard.board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
+const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=hardOn("board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
 const cbAll=st=>Object.keys(st.pins).length===st.order.length+st.said.length;
 VIEW_GAMES.board=()=>{
   if(CB_L.length<2)return `${gameHead("Case board","")}${empty("Not enough clues yet")}`;
@@ -15360,7 +15378,7 @@ ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photogra
     if(cbAll(st)){const o=nb("play.board")||{};nbSet("play.board",Object.assign({},o,{done:(+o.done||0)+1,[B]:o[B]==null?st.miss:Math.min(o[B],st.miss)}));save()}}
   else{st.miss++;toast(c.q?"Somebody else says that.":st.hard?"That was not them. Where did they meet Eva?":"That clue is not theirs. Look at the date.")}rerender()};
 ACT.cbAgain=()=>{delete GS.board;rerender()};
-ACT.cbHard=()=>{nbSet("hard.board",nb("hard.board")?0:1);save();ACT.cbAgain()};
+ACT.cbHard=()=>{nbSet("hard.board",hardOn("board")?0:1);save();ACT.cbAgain()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
 function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
@@ -16801,7 +16819,7 @@ const fzOpts=(id,st)=>{const right=st.hard?fzNext(id):id,l=fzPool().filter(x=>x!
 if(fzPool().length>5){rdDef("freeze",{title:"Freeze frame",each:"Scene",say:()=>"The play has been stopped. Look at who is there, where they stand and the light, then say what is happening.",hard:"Look at the scene, then choose the picture that comes next.",
   list:h=>{const l=fzPool();return shuffle(h?l.slice(0,-1):l).slice(0,6)},right:(id,st)=>st.hard?fzNext(id):id,
   q:(id,st)=>{const a=fzAt(id),done=st.log.length>st.i,nx=st.hard&&fzAt(fzNext(id)),o=fzOpts(id,st);
-    return `<div class="fz">${fzPic(id)}<div class="fz-side"><p class="fz-ask">${st.hard?`${esc(a.t)}. What comes next?`:"What is happening here?"}</p>
+    return `<div class="fz">${fzPic(id)}<div class="fz-side"><p class="fz-ask">${st.hard?`${esc(a.t)}${/[?!.]$/.test(a.t)?"":"."} What comes next?`:"What is happening here?"}</p>
      ${st.hard?`<div class="fz-three" role="group">${o.map(k=>`<button type="button" class="fz-o${done?k===nx.id?" right":k===st.ans?" wrong":"":""}" data-act="rdAns" data-k="${k}"${done?" disabled":""}>${fzPic(k)}${done?`<b>${esc(fzAt(k).t)}</b>`:""}</button>`).join("")}</div>`:choices(o.map(k=>[k,fzAt(k).t]),st.ans,id,"rdAns")}
      ${done?rdFb(st,rich(st.hard?nx.say:a.say),"",`<p class="fz-why"><b>In the picture:</b> ${rich(st.hard?nx.why:a.why)}</p>`):""}</div></div>`},
   miss:id=>{const a=fzAt(id);return `${esc(a.t)} (${esc(actLabel(a.n))}): ${rich(a.say.split(". ")[0].replace(/\.$/,"")+".")}`},

@@ -13,7 +13,7 @@ const fzOpts=(id,st)=>{const right=st.hard?fzNext(id):id,l=fzPool().filter(x=>x!
 if(fzPool().length>5){rdDef("freeze",{title:"Freeze frame",each:"Scene",say:()=>"The play has been stopped. Look at who is there, where they stand and the light, then say what is happening.",hard:"Look at the scene, then choose the picture that comes next.",
   list:h=>{const l=fzPool();return shuffle(h?l.slice(0,-1):l).slice(0,6)},right:(id,st)=>st.hard?fzNext(id):id,
   q:(id,st)=>{const a=fzAt(id),done=st.log.length>st.i,nx=st.hard&&fzAt(fzNext(id)),o=fzOpts(id,st);
-    return `<div class="fz">${fzPic(id)}<div class="fz-side"><p class="fz-ask">${st.hard?`${esc(a.t)}. What comes next?`:"What is happening here?"}</p>
+    return `<div class="fz">${fzPic(id)}<div class="fz-side"><p class="fz-ask">${st.hard?`${esc(a.t)}${/[?!.]$/.test(a.t)?"":"."} What comes next?`:"What is happening here?"}</p>
      ${st.hard?`<div class="fz-three" role="group">${o.map(k=>`<button type="button" class="fz-o${done?k===nx.id?" right":k===st.ans?" wrong":"":""}" data-act="rdAns" data-k="${k}"${done?" disabled":""}>${fzPic(k)}${done?`<b>${esc(fzAt(k).t)}</b>`:""}</button>`).join("")}</div>`:choices(o.map(k=>[k,fzAt(k).t]),st.ans,id,"rdAns")}
      ${done?rdFb(st,rich(st.hard?nx.say:a.say),"",`<p class="fz-why"><b>In the picture:</b> ${rich(st.hard?nx.why:a.why)}</p>`):""}</div></div>`},
   miss:id=>{const a=fzAt(id);return `${esc(a.t)} (${esc(actLabel(a.n))}): ${rich(a.say.split(". ")[0].replace(/\.$/,"")+".")}`},
