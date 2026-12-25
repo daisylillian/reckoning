@@ -50,7 +50,7 @@
  #board{zoom:1.133}
 }
 @media (min-width:1101px) and (max-width:1199px){.tools .lab{display:none}}
-@media (min-width:1101px){.advice-label{max-width:none}}
+@media (min-width:1101px){main .advice-label.advice-label{max-width:none}}
 /* a pressed Present or Recall in the toolbar is filled, so its name can be read */
 .tools .tog[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .tools .tog[aria-pressed="true"]:hover{background:color-mix(in oklab,var(--pri),#000 14%)}

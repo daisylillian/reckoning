@@ -9,6 +9,7 @@
   "test": "https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1",
   "source": "the QUOTES bank (src/content/quotes.js)",
   "a11y": {
+    "routes": ["write.choose", "write.slips", "write.ends", "write.proof", "write.mark"],
     "small": [
       {
         "sel": ".tl-d",

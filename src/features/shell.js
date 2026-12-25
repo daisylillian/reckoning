@@ -69,6 +69,11 @@ const NEXT_DEFAULT={
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
  "write.check":[["Draft, revise, compare","Improve what is missing.",go_("write.drc")],["Model answers","See the same moves in a model.",go_("models")]],
  "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["45-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
+ "write.choose":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Question decoder","Take a question apart first.",go_("decode")]],
+ "write.slips":[["Openings and endings","Choose the one worth keeping, then write yours.",go_("write.ends")],["Sentence upgrade","Turn a weak sentence into a strong one.",go_("write.upgrade")]],
+ "write.ends":[["Thesis builder","The sentence that an opening needs.",go_("write.thesis")],["Put it in order","See how the paragraph in between is made.",go_("write.slips")]],
+ "write.proof":[["Mark a paragraph","Three pens: what is each sentence doing?",go_("write.mark")],["Draft, revise, compare","Write one of your own and improve it.",go_("write.drc")]],
+ "write.mark":[["Guess the grade","Six paragraphs. Which grade is each?",go_("games.grade")],["Model answers","The same question answered at four grades.",go_("models")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */

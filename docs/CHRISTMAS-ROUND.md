@@ -37,13 +37,13 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] First wording pass: all notes behind the 62 quotations, grade 9 models, the essay, Interrogation, people summaries. Look closer in three parts with a stage (version 48). Still to read for wording: exam.js advice, steps.js, help.js, glossary `use` lines.
 
 ## Round two and after (the long list)
-**Exam and writing**
-- [ ] Build a paragraph from slips: jumbled sentences of a good paragraph to put in order, then say what each does.
-- [ ] The examiner's chair: mark a paragraph against the level descriptors, compare with ours.
+**Exam and writing** (version 49: `writelab.js`, `writing.js`; the seven older writing tools laid out side by side)
+- [x] Build a paragraph from slips: jumbled sentences of a good paragraph to put in order, then say what each does.
+- [x] The examiner's chair: mark a paragraph against the level descriptors, compare with ours.
 - [ ] Question generator: "how far" and "how does Priestley" on any person and theme, always labelled as practice.
-- [ ] Two-question choice: the exam gives a choice of two. Practise choosing in one minute, and why.
-- [ ] Introductions and endings: six ways to open, six to close, with what each commits you to.
-- [ ] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
+- [x] Two-question choice: the exam gives a choice of two. Practise choosing in one minute, and why.
+- [x] Introductions and endings: six ways to open, six to close, with what each commits you to.
+- [x] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
 - [ ] Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
 - [ ] A 45-minute paper to print, with two questions and lines.
 

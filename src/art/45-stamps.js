@@ -210,7 +210,7 @@
  const ctx=k=>plate(200,200,C("qgl",100,100,76)+at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
 
  /* the tools, for the picture files that come after this one (47-moments.js) */
- ART.kit={NS,P,C,E,R,L,G,TH,S,at,star};
+ ART.kit={NS,P,C,E,R,L,G,TH,S,at,star,figure};
  ART.plate=ART.plate||{};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
  for(const k in PERS)ART.plate["collage."+k]=PERS[k];

@@ -66,3 +66,4 @@ npm run check          # build, then views, journeys and saved work
 | 46 | 25 Dec 2026 | 1798161447-e163 | 23 slips of fact corrected: which act or moment some lines belong to, who is in the room, and small counts and dates. |
 | 47 | 25 Dec 2026 | 1798177050-173f | The existing games rebuilt on one shared round: pictures, beads for the score, the missed ones again, a Harder switch, keyboard play. |
 | 48 | 25 Dec 2026 | 1798177923-ab4b | Look closer in three parts, with a stage showing who hears each line, plain words and a box to write in. The notes on all 62 quotations, the grade 9 models and the Interrogation answers reworded. |
+| 49 | 25 Dec 2026 | VERSION49 | Five exam tools: choose your question, put it in order, openings and endings, proofread it, mark a paragraph. The Write page in three columns and the older writing tools side by side, with a 45-minute clock face. Hard light: no more boxes drawn tight round games and tools. |

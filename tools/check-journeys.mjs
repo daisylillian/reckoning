@@ -248,13 +248,13 @@ const JOURNEYS = {
     const ord = C.ORDER, byId = Object.fromEntries(ord.items.map(i => [i.id, i]));
     for (const id of ord.happened) await page.locator("#main .ord-pool .ord-item", { hasText: byId[id].label }).first().click();
     await page.click('[data-act="ordCheck"]');
-    ok(/5 of 5 in the right place/.test(await page.textContent("#main")) || new RegExp(ord.items.length + " of " + ord.items.length + " in the right place").test(await page.textContent("#main")), "placing the events in the happened order scores full marks");
-    ok(await page.$$eval("#main .ord-grid tbody tr", r => r.length) === ord.items.length, "the grid shows both orders at once");
+    ok(await page.$$eval("#main .ord-slot.pinned", r => r.length) === ord.items.length && /Every one in place first time/.test(await page.textContent("#main")), "placing the events in the happened order pins every one");
+    ok(await page.$$eval("#main .ox-row li", r => r.length) === 2 * ord.items.length, "both orders are shown at once");
     ok((await page.textContent("#main")).includes(ord.why.slice(0, 40)), "the reason for Priestley’s order is shown");
     await page.click('[data-act="ordMode"][data-v="revealed"]');
     for (const id of ord.revealed) await page.locator("#main .ord-pool .ord-item", { hasText: byId[id].label }).first().click();
     await page.click('[data-act="ordCheck"]');
-    ok(await page.$$eval("#main .ord-slot.right", r => r.length) === ord.items.length, "the revealed order is also scored");
+    ok(await page.$$eval("#main .ord-slot.pinned", r => r.length) === ord.items.length, "the revealed order is also scored");
     clean(errors); await ctx.close();
   },
   async "step by step: the story, the people and the ideas"() {
@@ -696,6 +696,44 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .locked", e => e.length) === 1, "a later act is under wraps");
     await goto(page, "book");
     ok(await page.$$eval("#main .seals .seal-item", s => s.length) >= 10, "the notebook lists seals");
+    clean(errors); await ctx.close();
+  },
+  async "exam practice: slips, openings, proofreading, pens and the choice of question"() {
+    const { ctx, page, errors } = await fresh();
+    const tap = async (sel, text) => page.locator("#main " + sel, { hasText: text }).first().click();
+    for (const x of C.SLIPS.filter(x => x.d !== 2)) {
+      await goto(page, "write.slips"); await page.click(`#main .lab-t[data-id="${x.id}"]`);
+      const wrong = x.stray ? [x.stray[0]].concat(x.slips.slice(1).map(s => s[1])) : [x.slips[1][1], x.slips[0][1]].concat(x.slips.slice(2).map(s => s[1]));
+      for (const t of wrong) await tap(".sl-pool .slip", t);
+      await page.click('#main [data-act="slCheck"]');
+      ok(await page.$$eval("#main .sl-slot.pin", l => l.length) === x.slips.length - (x.stray ? 1 : 2), x.id + ": a wrong order pins what is right and sends the rest back");
+      for (const t of x.stray ? [x.slips[0][1]] : [x.slips[0][1], x.slips[1][1]]) await tap(".sl-pool .slip", t);
+      await page.click('#main [data-act="slCheck"]');
+      for (const s of x.slips) await page.click(`#main [data-act="slJob"][data-k="${s[0]}"]`);
+      ok(await page.$$eval("#main .sl-job", l => l.length) === x.slips.length && await page.$("#main .sl-desk textarea") !== null, x.id + ": in order, with every job named, there is a box to write in");
+    }
+    await goto(page, "write.ends");
+    for (const x of C.ENDS) { await page.click(`#main .lab-t[data-id="${x.id}"]`); const no = x.o.findIndex(o => !o.ok), yes = x.o.findIndex(o => o.ok);
+      await page.click(`#main [data-act="enPick"][data-i="${no}"]`); const early = await page.$("#main .en.won"); await page.click(`#main [data-act="enPick"][data-i="${yes}"]`);
+      if (early || !(await page.$("#main .en.won textarea"))) ok(false, x.id + ": only the right one brings the box to write in"); }
+    ok(await page.$$eval("#main .lab-t.done", l => l.length) === C.ENDS.length, "every opening and ending can be finished");
+    await goto(page, "write.proof");
+    for (const x of C.PROOF) { await page.click(`#main .lab-t[data-id="${x.id}"]`);
+      for (const m of x.p.matchAll(/\{([^|]+)\|/g)) await page.evaluate(w => [...document.querySelectorAll("#main .pf-w")].find(b => b.textContent === w).click(), m[1]); }
+    ok(await page.$$eval("#main .lab-t.done", l => l.length) === C.PROOF.length, "every mistake can be tapped and is put right");
+    ok(/no wrong taps/.test(await page.textContent("#main .pf-say")), "and none of those taps counts as a wrong one");
+    await goto(page, "write.mark");
+    await page.click("#main .mk-s >> nth=0"); await page.click('#main [data-act="mkDone"]'); await page.click('#main [data-act="mkLift"]');
+    ok(/This is a grade \d paragraph/.test(await page.textContent("#main .mk-adv")), "marking a paragraph ends with our advice");
+    await page.click('#main [data-act="mkMode"][data-v="own"]'); await page.fill("#main .mk textarea", "Sheila learns. She says so. An audience in 1945 would notice."); await page.click('#main [data-act="mkRead"]');
+    ok(await page.$$eval("#main .mk-s", l => l.length) === 3, "a paragraph of your own is cut into its sentences");
+    await goto(page, "write.choose");
+    for (const k of ["1view", "1three", "1words"]) await page.click(`#main [data-act="cqTick"][data-k="${k}"]`);
+    ok(/more for the second/.test(await page.textContent("#main .cq-say")), "the ticks say which question you have more for");
+    await page.click('#main [data-act="cqPick"][data-n="1"]'); await page.click('#main [data-act="cqPlan"]');
+    ok(await until(page, () => location.hash === "#write.plan"), "the chosen question opens in the planner");
+    await page.reload(); await page.waitForTimeout(400); await goto(page, "write.mark"); await page.click('#main [data-act="mkMode"][data-v="own"]');
+    ok(/Sheila learns/.test(await page.inputValue("#main .mk textarea")), "the paragraph is still there after a reload");
     clean(errors); await ctx.close();
   },
   async "write: thesis, worked examples fade, saved"() {

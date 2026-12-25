@@ -343,3 +343,12 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - The writing box saves in `U.notes.lens.<id>.w`. The styles are in `zz-60-look.css`.
 - **Wording**: `/this may encourage us|is positioned/` had been in nearly every note; each of the 62 has its own sentences now, and `into` is a model of two or three sentences, as the task asks. The unused `how` field has gone. Interrogation items have `model` (an honest answer in character, made up) and `shows` (what the line shows).
 - A quotation that opens a sentence may take a capital (`segOk` in `tools/check.mjs`).
+
+### Exam practice (version 49)
+- **Five tools** in `src/features/writelab.js`, words in `src/content/writing.js` (`SLIPS`, `SLIP_JOBS`, `ENDS`, `PROOF`, `CHOICE`), pictures in `src/art/57-lab.js` (`ART.lab`: clock, curtain, pens, 45-minute dial; five more `ART.write` stamps), look in `zz-62-lab.css`. Routes `write.choose`, `write.slips`, `write.ends`, `write.proof`, `write.mark`.
+- State for the visit is `V.labs["tool.id"]`; what a pupil writes is `U.notes.lab.<tool>.<id>`, finished ones `U.notes.lab.done`. Both are under `notes`, so saved work covers them.
+- `labHead` is the short heading for every tool on the Write page. `qBar(id)` is the question with the list to change it, in one bar.
+- **The Write page** is three columns (`.wflow`); a new tool needs a row in `WRITE_CARDS`, a place in `WRITE_GROUPS`, a stamp in `ART.write` and a next step in `shell.js`. The row of tools above a tool shows its own group only (`SUB.write` in `13-write.js`).
+- `PROOF` passages: six mistakes each, written `{wrong|right|why}`. A single short word joins the one before it, so that every piece is wide enough to tap.
+- Marking uses the `ao` spans of `MODELS`: a sentence counts for an objective if one of our spans touches it. The grade is shown only with our advice.
+

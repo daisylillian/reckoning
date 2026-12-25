@@ -224,3 +224,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ## Ids and checks
 - Idea ids: `R`, `C`, `W`, `Y`, `H`. Person ids: inspector, birling, sybil, sheila, gerald, eric, eva, edna.
 - `tools/check.mjs` enforces: unique quote ids; `who`, `act`, `src` valid; `ex` complete (with `w.word` inside the quotation and every `method` in `TERMS`, `earlier`/`later` existing); every reference exists; every quoted string is in the bank; every `MODELS[].qid` exists in `PASTQ` and every `ao[].span` is inside its text; every secret’s `how` is one the engine implements (typed ones need `arg`, only one `phone-last`); and the shapes of TIMELINE, DEBATES, FIXES, LEVELS, EXAMINER, FRAMES, EXPLODE, DECODE, PRACTICE, ESSAY (spans inside paragraphs), STEPS examples (`pq` in PASTQ), ORDER (happened and revealed list every item), LEDGER (person ids), WHOSAID_HINTS, TEACH and HELP.
+
+## Exam practice (`writing.js`)
+`SLIPS` `{id, pq, d, t, slips:[[job, sentence]], stray?:[sentence, why], next}`: a paragraph in the right order. Each sentence needs a word that points back (this, that, she, yet), so that only one order works. `ENDS` `{id, pq, k:"open"|"end", o:[{t, ok?, why}] (three, one right), start}`. `PROOF` `{id, d, t, p}` with six `{wrong|right|why}`. `CHOICE` one line for each past question on what its wording asks for. `check:quotes` checks all four.
+

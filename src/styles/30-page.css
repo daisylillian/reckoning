@@ -55,7 +55,7 @@ details.panel[open]{padding-bottom:20px}
 details.panel[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--rule);border-radius:4px 4px 0 0}
 .ph3{font-family:var(--f-head);font-weight:600;font-size:1.22rem;margin:0;color:var(--ink);line-height:1.25}
 .ph3 .lvl{margin-left:6px}
-:root:is([data-theme="hard"],[data-theme="light"]) .panel{border-radius:0;box-shadow:0 0 0 2px var(--ink)}
+:root:is([data-theme="hard"],[data-theme="light"]) .panel:not(.flat){border-radius:0;box-shadow:0 0 0 2px var(--ink)}
 .panel.flat{border:0;background:none;padding:0;box-shadow:none}
 .pn-all{margin:0 0 12px}
 .pn-all .btn{border-color:transparent;background:none;color:var(--port);padding-left:4px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}

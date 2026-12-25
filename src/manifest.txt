@@ -34,6 +34,7 @@ src/features/year.js
 src/features/progress.js
 src/views/12-trace-arcs.js
 src/views/13-write.js
+src/features/writelab.js
 src/views/14-organiser.js
 src/features/casefile.js
 src/features/evidence.js
