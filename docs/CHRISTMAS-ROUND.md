@@ -1,0 +1,76 @@
+# The Christmas round (from 25 Dec 2026)
+
+Daisy asked for the guide to be made the best it can be, on every front, in as long a session as it takes. This is the working list. Rounds are built in order; look at the whole site afresh before starting each one. Tick things off here, and move what is worth keeping into `HANDOFF.md`.
+
+Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-patterns.md` (outside the repo). Section numbers below in brackets are from it.
+
+## Round one
+**1. Shape and lettering**
+- [ ] In-page labels in the programme's own lettering (Bodoni italic), no typewriter capitals; buttons in one face; sturdy numerals; section heads without numbered boxes.
+- [ ] Phone header one row shorter.
+- [ ] One at a time: Model answers, Question decoder, Glossary, Step by step quotations, Edna's list, Trace, one theme's thread, the ties on Arcs.
+- [ ] Quieter quotation cards. Past questions: "Specimen" no longer breaks. Games page no longer wider than the window.
+
+**2. Pictures**
+- [ ] A lit scene for each of the eight people and the five themes.
+- [ ] The title page: Brumley below the house, one window for each line looked at.
+
+**3. New things**
+- [ ] The Brumley Evening Post: a newspaper that gets the play wrong (daily; back numbers; small ads).
+- [ ] Pack your case: eight lines, and which past questions they reach.
+- [ ] Eva's week: living on 22s 6d, from real budgets of the time.
+- [ ] Heard twice: one line with a 1912 ear and a 1945 ear.
+- [ ] Three for today, on the title page.
+
+**4. Games and teaching**
+- [ ] Direct it on a model stage that changes with each choice.
+- [ ] The Responsibility ledger as an account book on one screen. The Seating plan as a laid table.
+- [ ] Class word. A folded teacher's note for each act.
+- [ ] More days through the year.
+
+## Round two and after (the long list)
+**Exam and writing**
+- [ ] Build a paragraph from slips: jumbled sentences of a good paragraph to put in order, then say what each does.
+- [ ] The examiner's chair: mark a paragraph against the level descriptors, compare with ours.
+- [ ] Question generator: "how far" and "how does Priestley" on any person and theme, always labelled as practice.
+- [ ] Two-question choice: the exam gives a choice of two. Practise choosing in one minute, and why.
+- [ ] Introductions and endings: six ways to open, six to close, with what each commits you to.
+- [ ] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
+- [ ] Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
+- [ ] A 45-minute paper to print, with two questions and lines.
+
+**Learning and memory**
+- [ ] Quotation of the week with a spaced return; learn a line by losing a word at a time.
+- [ ] Cue cards to print and cut, by person and by theme.
+- [ ] Sort the lines: drag to a person, a theme, an act.
+- [ ] Before and after: two lines by one person, what moved?
+- [ ] Mind the gap: which acts and people have you never opened?
+
+**For pupils who need it calmer or plainer**
+- [ ] Plain words switch on the longest pages. Word help on hover or tap for hard words (portentous, solidity, prejudice).
+- [ ] Hear it on every quotation, with a slow speed.
+- [ ] Keyboard and screen reader walk through every new tool.
+
+**Teachers**
+- [ ] Lesson starters by act, five minutes each, one button to the board.
+- [ ] Printables: seating plan, case board, Evening Post, ledger, cue cards.
+- [ ] Lucky dip: name picker without names (seat numbers).
+- [ ] A board for each new tool.
+
+**Look, pictures, motion**
+- [ ] Every page has one picture of its own; redraw the weakest stamps.
+- [ ] The banner reacts to the page: the telephone rings on The end, the ring on Sheila.
+- [ ] Page turns, act changes and Look closer: one idea each, once, still under calm.
+- [ ] Print styles for everything worth printing.
+- [ ] All four lightings looked at on every new page.
+
+**Fun**
+- [ ] More secrets, tied to the new pages. Edna's asides. Small ads that change daily.
+- [ ] Which side of the table: argue as a character for sixty seconds.
+- [ ] Alibi: spot the lie in a statement.
+- [ ] A reward for the whole of Brumley lit.
+
+**Code**
+- [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
+- [ ] Dead rules and unused art out; page weight down.
+- [ ] Journeys for every new tool.
