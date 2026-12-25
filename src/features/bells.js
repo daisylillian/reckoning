@@ -4,7 +4,7 @@
    the card shows one that is still to find, a different one each day. The bell rings aloud only when Sound is on. */
 const BL_KINDS=[["","All"],["left","Still to find"],["do","Do"],["tap","Tap"],["word","Type"]];
 const blKind=e=>e.mech==="type"?"word":e.mech==="tap"?"tap":"do";
-const BL_SAY={word:"A word to type, anywhere on the page",tap:"Something to tap",do:"Something to do"};
+const BL_SAY={word:"A word to type",tap:"Something to tap",do:"Something to do"};
 const blOn=e=>{const k=V.blK||"";return !k||(k==="left"?!eggFound(e.id):blKind(e)===k)};
 function blToday(){const l=eggsLeft().filter(e=>e.mech!=="telephone"),d=new Date();return l.length?l[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%l.length]:eggsLeft()[0]||EGGS[EGGS.length-1]}
 /* one bell on its curled spring, the same drawing for every place on the board */
@@ -13,7 +13,7 @@ function blCard(e){
   if(!e)return "";const i=EGGS.indexOf(e),ok=eggFound(e.id),q=ok&&e.qid&&QUOTE(e.qid),n=EGGS.length;
   return `<p class="bl-no">Bell ${i+1}${V.bell||ok?"":": today’s"}<span>${ok?"Found":esc(BL_SAY[blKind(e)])}</span></p>
    <p class="riddle">${rich(e.riddle||"")}</p>
-   ${ok?`<p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${qchip(q.id)}</div>`:""}`:`<details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details>`}
+   ${ok?`<p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${qchip(q.id)}</div>`:""}`:`${e.mech==="type"?`<div class="bl-say"><label class="lab" for="bl-w">Your word</label><div class="row"><input class="inp" id="bl-w" data-in="blWord" data-k="${esc(e.id)}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><button type="button" class="btn sm" data-act="blTell">Tell Edna</button></div><p class="note" id="bl-no" role="status"></p></div>`:""}<details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details>`}
    <p class="row bl-nav"><button type="button" class="btn sm" data-act="blRing" data-k="${esc(EGGS[(i-1+n)%n].id)}">← Bell ${(i-1+n)%n+1}</button><button type="button" class="btn sm" data-act="blRing" data-k="${esc(EGGS[(i+1)%n].id)}">Bell ${(i+1)%n+1} →</button></p>`}
 VIEWS.edna=()=>{
   const tot=EGGS.length,n=EGGS.filter(e=>eggFound(e.id)).length,cur=EGGS.find(e=>e.id===V.bell)||blToday();
@@ -37,3 +37,9 @@ ACT.blRing=b=>{V.bell=b.dataset.k;const c=$("#bl-card"),e=EGGS.find(x=>x.id===V.
   cells[Math.min(cells.length-1,(Math.floor(i/n)+1)*n-1)].after(li);li.append(c);
   c.scrollIntoView({block:"nearest",behavior:"smooth"})};
 ACT.blKind=b=>{V.blK=b.dataset.v;const s=scrollY;rerender();scrollTo(0,s)};
+/* a word can be typed anywhere on the page, but a phone has no keyboard until there is a box: so the card has one. The right word counts as
+   soon as it is there; Enter or the button answers a wrong one */
+const blTry=i=>{const e=EGGS.find(x=>x.id===i.dataset.k),n=eggNorm(i.value);if(!e||!n||eggFound(e.id)||!e.words.some(w=>eggNorm(w)===n))return false;i.blur();V.bell=e.id;eggFind(e);return true};
+IN.blWord=t=>{const m=$("#bl-no");if(m)m.textContent="";blTry(t)};
+ACT.blTell=()=>{const i=$("#bl-w"),m=$("#bl-no");if(!i||blTry(i))return;if(m)m.textContent=i.value.trim()?"That is not the word she wrote down. The hint may help.":"Type a word first.";i.focus()};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="bl-w"){e.preventDefault();ACT.blTell()}});

@@ -1,0 +1,80 @@
+/* The room at the top answers the page (src/features/room.js): one thing on the dinner table, lit for a moment as it is set down. */
+.stage-svg .st-tb{opacity:0;transform:translateY(-16px);transition:opacity .35s ease,transform .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.stage-svg .st-pool{opacity:0;transition:opacity .8s ease}
+.stage-svg .st-room{pointer-events:none}
+html[data-room="ring"] .tb-ring,html[data-room="cigar"] .tb-cigar,html[data-room="minutes"] .tb-minutes,html[data-room="whisky"] .tb-whisky,html[data-room="keys"] .tb-keys,html[data-room="diary"] .tb-diary,html[data-room="paper"] .tb-paper,html[data-room="cards"] .tb-cards,html[data-room="news"] .tb-news,html[data-room="glass"] .tb-glass,html[data-room="bell"] .tb-bell{opacity:1!important;transform:none!important;transition-delay:.25s}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .proscenium .st-room{pointer-events:all;cursor:pointer}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .st-pool{opacity:.75}
+/* the picture moves in on the thing: the table, the doorway or the telephone. While Edna looks in it stands back again */
+.stage-svg>.lp-ink{transform-box:view-box;transform-origin:var(--rx,560px) var(--ry,128px);transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+html[data-room]:not([data-edna]) .stage-svg>.lp-ink{transform:scale(var(--rs,2.1))}
+html[data-room]:not([data-edna],[data-calm]) .stage-svg>.lp-ink{filter:url(#st-pz)}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .st-cp{opacity:0}
+html:is([data-room="man"],[data-room="edna"]){--rx:1090px;--ry:166px;--rs:1.36}html[data-room="phone"]{--rx:847px;--ry:128px}
+html[data-room]:not([data-room="phone"],[data-room="diary"],[data-edna]) .proscenium::before{opacity:0!important}
+/* a glint, a wisp of smoke: once or slowly, never a flash */
+@keyframes rm-glint{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes rm-smoke{0%{stroke-dashoffset:48;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+html[data-room="ring"] .tb-ring .tb-lit{animation:rm-glint 3.4s ease-in-out 3}
+.tb-smoke{stroke-dasharray:48}html[data-room="cigar"] .tb-smoke{animation:rm-smoke 5s ease-in-out infinite}
+/* the Inspector's own page: he is in the doorway. Edna's: she is */
+html[data-room="man"] .stage-svg .st-man,html[data-room="edna"] .stage-svg .st-edna{opacity:1!important}
+html[data-room="edna"] .stage-svg .st-man{opacity:0!important}
+html:is([data-room="man"],[data-room="edna"]) .stage-svg .st-leaf{transform:scaleX(.3)!important}
+html:is([data-room="man"],[data-room="edna"]) .stage-svg .st-doorlight{fill:var(--lp-gold)}
+/* Eva is never drawn: her page darkens the room and leaves one light, on the diary */
+html[data-room="diary"] .proscenium::before{opacity:1!important;background:radial-gradient(circle at 45% 62%,rgba(255,220,150,.42) 0,rgba(255,206,130,.12) 7%,rgba(14,12,26,.7) 20%)!important}
+/* the end of the play: the telephone rings, twice */
+.stage-svg .st-phone{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rm-ring{0%,9%,18%,27%,36%,50%,59%,68%,77%,86%,100%{transform:none}4.5%,13.5%,54.5%,63.5%{transform:rotate(-5deg)}22.5%,31.5%,72.5%,81.5%{transform:rotate(5deg)}}
+html[data-room="phone"] .stage-svg .st-phone{animation:rm-ring 2.6s linear .9s 1}
+html[data-calm] .stage-svg>.lp-ink{transition:none}
+html[data-calm] .stage-svg :is(.st-tb,.st-pool){transition:none;transition-delay:0s}
+html[data-calm] .stage-svg :is(.tb-lit,.tb-smoke,.st-phone){animation:none!important}
+@media (prefers-reduced-motion:reduce){.stage-svg>.lp-ink{transition:none}.stage-svg :is(.st-tb,.st-pool){transition:none}.stage-svg :is(.tb-lit,.tb-smoke,.st-phone){animation:none!important}}
+html[data-calm] .tb-smoke{stroke-dasharray:none;opacity:.6}
+
+/* Make a question: one large sentence, its parts tied to the thread */
+.qm{max-width:1040px;margin-top:14px}.qm-l{margin:0 0 6px}
+.qm-q{font-family:var(--f-head);font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.75;margin:0 0 20px;perspective:700px}
+.qm-p{color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.24em;text-decoration-skip-ink:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px}
+.qm-p::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--red);vertical-align:-.36em;margin-left:-.12em}
+.qm-p:hover{background:color-mix(in oklab,var(--red),transparent 88%)}
+@keyframes qm-turn{from{transform:rotateX(-88deg);opacity:0}to{transform:none;opacity:1}}
+.qm-p.turn{animation:qm-turn .42s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0}.qm-p.turn[data-k="p"]{animation-delay:.1s}.qm-p.turn[data-k="i"]{animation-delay:.2s}
+@media (min-width:1000px){.qm-p{display:inline-block;line-height:1.3}}
+html[data-calm] .qm-p.turn{animation:none}@media (prefers-reduced-motion:reduce){.qm-p.turn{animation:none}}
+.qm-b{display:grid;gap:18px 46px}@media (min-width:900px){.qm-b{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.qm-b .pq-bullets{margin-bottom:16px}
+.qm-h>.fold:first-child{margin-top:0}
+.qm-yn{list-style:none;margin:0;padding:0;display:grid;gap:14px 24px}.qm-yn p{margin:6px 0 0;line-height:1.45}.qm-yn b{display:block;font-family:var(--f-ui);font-size:max(var(--fmin,0px),.88rem);margin-bottom:5px}
+@media (min-width:560px){.qm-yn:not(.three){grid-template-columns:1fr 1fr}}.qm-yn.three{gap:8px}
+
+/* Lucky dip: seat numbers in the Inspector's hat */
+.hat-top{display:flex;flex-wrap:wrap;align-items:end;gap:10px 22px;margin-bottom:10px}.hat-n .inp{width:86px}
+@media (min-width:1000px){.hat-two.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}}
+.hat-pic{position:relative;width:min(290px,80%);margin:0 auto 8px;padding-top:112px}.hat-pic svg{display:block;width:100%;position:relative;z-index:1}
+.hat-k{fill:var(--ink)}.hat-r{fill:var(--red)}.hat-in{fill:#000}
+.board .hat-k{fill:#1a1016;stroke:#efe3cc;stroke-width:1.6}.board .hat-in{stroke:#efe3cc;stroke-width:1.6}.board .badge.pend{color:inherit;border-color:currentColor;background:none}
+.hat-t{position:absolute;left:0;right:0;top:0;height:172px;display:flex;justify-content:center;align-items:flex-end}
+.hat-tk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:168px;background:#fffaf0;color:#29121a;border:2px solid #29121a;outline:1px solid #b0263a;outline-offset:-8px;padding-bottom:38px}
+.hat-tk small{font-family:var(--f-ui);font-size:1rem}.hat-tk b{font-family:var(--f-poster,var(--f-head));font-size:4.6rem;line-height:1}
+.hat-none{font-family:var(--f-head);font-size:1.4rem}.hat-t .hat-none{align-self:flex-start;margin-top:52px}
+@keyframes hat-up{from{transform:translateY(112px) rotate(-7deg)}60%{transform:translateY(-7px) rotate(2deg)}to{transform:none}}
+.hat-pic.go .hat-tk{animation:hat-up .7s cubic-bezier(.3,.9,.4,1) both}
+.hat-pic+.row{justify-content:center}
+.hat-g{display:flex;flex-wrap:wrap;gap:6px}.hat-g button{font:inherit;font-family:var(--f-ui);width:40px;height:36px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+.hat-g .out{background:#fffaf0;color:#29121a}.hat-g .off{text-decoration:line-through;color:var(--muted);background:none;border-style:dashed}
+.hat-gs{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:12px 16px}.hat-gs li{display:flex;background:#fffaf0;color:#29121a;border:2px solid #29121a}
+.hat-gs b{font-family:var(--f-poster,var(--f-head));font-size:clamp(1.7rem,3vw,2.6rem);font-weight:400;min-width:1.9em;padding:4px 8px;text-align:center;line-height:1.2}.hat-gs b+b{border-left:2px dashed #b0263a}
+@keyframes hat-deal{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}.hat-gs.go li{animation:hat-deal .35s ease both;animation-delay:calc(var(--i)*45ms)}
+html[data-calm] :is(.hat-pic.go .hat-tk,.hat-gs.go li){animation:none}@media (prefers-reduced-motion:reduce){.hat-pic.go .hat-tk,.hat-gs.go li{animation:none}}
+/* the question on the board is the largest thing on it */
+.board .pq-focus.board-big{margin:14px 0}.board .pq-focus.board-big .pq-q{font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.35}
+/* Edna's list: a box for the bells that want a word */
+.bl-say{margin:0 0 12px}.bl-say .row{margin:0;flex-wrap:nowrap}.bl-say .inp{flex:1 1 auto;min-width:0}.bl-say .note{margin:6px 0 0;min-height:0}
+/* What examiners have said: what worked beside what lost marks */
+.exr{display:grid;gap:6px 40px}@media (min-width:760px){.exr{grid-template-columns:1fr 1fr}}.exr h4{margin:0 0 4px;font-family:var(--f-head);font-size:1.15rem}.exr ul{margin:0 0 10px;padding:0;list-style:none}
+.exr li{position:relative;padding:4px 0 4px 24px;line-height:1.45}.exr li::before{position:absolute;left:0;content:"✓";color:var(--good,var(--red));font-weight:700}.exr .n li::before{content:"×";color:var(--red)}.exr-a{font-weight:400}
+.bl-say .btn{white-space:nowrap}
+.board .fold{background:none;border-color:currentColor;color:inherit}.board .fold>summary{color:inherit}

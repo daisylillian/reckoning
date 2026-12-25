@@ -14,7 +14,7 @@
    perfect-terms get all eight right in Name the method
    town-lit      look closer at every line, so that every window on the title page is lit */
 const EDNA=[
-{id:"s01",riddle:"Say the word that made an iceberg laugh. Two words, one repeated for emphasis.",how:"type",arg:"unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
+{id:"s01",riddle:"Type the word that made an iceberg laugh.",how:"type",arg:"unsinkable|absolutely unsinkable|unsinkable absolutely unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
 reveal:"“unsinkable, absolutely unsinkable”: he says it twice, and adds “absolutely”. The more certain he sounds, the more foolish he looks to an audience that knows the ship sank."},
 {id:"s02",riddle:"Type the name that sounds like something that goes bump in the night.",how:"type",arg:"goole",hint:"Say it out loud, then say ‘ghoul’.",qid:"q18",
 reveal:"Goole sounds like ghoul, a word for a ghost. It may be a hint, but it is not proof. The play never tells us whether he is a policeman, an impostor, a ghost or something else."},

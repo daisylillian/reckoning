@@ -249,6 +249,7 @@ function render(keep){
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):r.v==="play"&&V.tl?String(V.tl.n):(S.lastAct||"1");   /* the banner is lit for the act in front of you */
+  try{roomSet(r)}catch(e){console.error(e)}
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}

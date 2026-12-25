@@ -5,7 +5,7 @@
 const wqid=()=>{const q=V.wq||nb("wq")||nb("stepsQ")||(PQL[0]&&PQL[0].id)||(PRL[0]&&PRL[0].id)||"";return PQ(q)?q:((PQL[0]||PRL[0]||{}).id||"")};
 const keepFocus=id=>{rerender();const e=document.getElementById(id);if(e)try{e.focus({preventScroll:true})}catch(x){}};
 const pqLabel=p=>{const q=String(p.q).replace(/\s+/g," ");return (p.year||(p.practice?"Practice":""))+(p.n?" Q"+(+p.n||p.n):"")+": "+(q.length>84?q.slice(0,84).replace(/\s+\S*$/,"")+"…":q)};
-function questionPick(id,label){const all=PQL.concat(PRL),cur=wqid();
+function questionPick(id,label){const cur=wqid(),all=PQL.concat(pqPractice(cur));
   return `<label class="qf-f" for="${id}"><span class="lab">${esc(label||"Question")}</span><select id="${id}" data-ch="wqSet">${all.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(pqLabel(p))}</option>`).join("")}</select></label>`}
 CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};

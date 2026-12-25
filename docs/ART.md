@@ -20,7 +20,7 @@ An evening in 1912, seen from 1945, and investigated. Every picture on the site 
 2. **Legibility first.** Text sits on plain paper. Folder tabs, stamps, bags, perforations and pins dress the edges only. Every text pair should meet WCAG AA in every lighting. No automated check does this yet (see Checks).
 3. **Sentence case.** No all-caps labels or eyebrows, anywhere, including stamps.
 
-## The print system (`src/art/30-prints.js`)
+## The print system (`src/art/30-prints.js`: the banner and the figures)
 A print is a paper ground, a printer's keyline, and the drawing on top. Every drawing is built with `print(w, h, body, opts)` and the building blocks in `ART.prints`.
 
 The drawings use two inks plus paper, and a red spot colour that runs through every plate. Each ink is a class, never a colour. `src/styles/66-plates.css` maps each class to a token, and each lighting sets its own tokens, so one drawing serves every lighting.
@@ -60,16 +60,13 @@ The shared defs (the halftone patterns, the glow, the beam and the sky gradients
 | Key | What it draws | Engine reads it with |
 |---|---|---|
 | `ART.cover` | `home` (the title page's poster cover), and `1`, `2`, `3`, `end` (the act plates) | `artOf("cover", k)` |
-| `ART.era` | `1912`, `1945`, `priestley`, `form`, `after` (the plates on Context) | `artOf("era", k)` |
-| `ART.plate` | `collage.<person>` (the person in their scene), `person.<person>` (their things), `idea.<R\|C\|W\|Y\|H>`, `ctx.<id>` (such as `c-titanic`), `trace`, `chain`, `steps` | `artOf("plate", key)` |
+| `ART.plate` | `idea.<R\|C\|W\|Y\|H>`, `ctx.<id>` (such as `c-titanic`), `trace`, `chain`, `steps` | `artOf("plate", key)` |
 | `ART.scene` | `<person>` and `<theme letter>`: the lit scenes, 420 by 250 (`46-scenes.js`). They use `ART.lit`, the tools of `46-plates.js`, and stand the figures of `30-prints.js` in them through `fig()` | `sceneArt(id)` |
 | `ART.town(lit, phone)` | Brumley at night on the title page, a window for each line (`52-town.js`) | `townHTML()` |
 | `ART.page` | route to emblem: the engraving beside a page title (`.head.has-art`) | `artOf("page", route)` |
 | `ART.emblem` | the round emblems for pages, the menu, the doors and the phone dock (`[data-emb]`) | `artOf("emblem", k)` |
 | `ART.game` | game key to the emblem on its ticket (`.gc-e`) | `artOf("game", k)` |
-| `ART.door` | `learn`, `practise`, `exam`: the three doors on the title page | `artOf("door", k)` |
 | `ART.glass` | the port glass for Where you are; it rises with `--lv` (0 to 1) | |
-| `ART.colophon` | the footer band | |
 | `ART.lamp`, `ART.ednaCard` | the table lamp, and Edna's card | |
 | `ART.motif` | the 1945 Labour and union motifs for Make a 1945 poster: `sun`, `door`, `roof`, `sticks`, `shuttle`, `homes`, `flag`, `ballot`, `crowd` | the poster game |
 | `ART.prints` | the building blocks: figures, props, `print()` | |
@@ -117,8 +114,8 @@ Clear reading swaps all of them for Atkinson Hyperlegible. Fallbacks are in the 
 | Masthead: velvet band, plain crest, bell, wordmark, italic subtitle, serif tabs, tools strip | `20-stage.css`, `#mast` in `markup/01-body.html` | Vintage theatre |
 | The phone dock: five buttons at 640 px and below (The play, People, Quotations, Practise, Menu) | `20-stage.css` (`.dock`), `[data-emb]` | Theatre bills |
 | The banner: the drawing room | `ART.stage`, `st-*` | Mid-century interiors |
-| Title page as a 1945 programme: poster cover, price roundel, running order, Your seat, cast, the line of the day as a ticket | `32-programme.css`, `ART.cover.home`, `ART.door` | Vintage programmes; New Yorker covers |
-| Plates for each act, era, person, idea and context card | `ART.cover`, `ART.era`, `ART.plate`, `66-plates.css` | Scrapbook and photo-collage; 1945 Labour posters |
+| Title page as a 1945 programme: poster cover, price roundel, running order, Your seat, cast, the line of the day as a ticket | `32-programme.css`, `ART.cover.home` | Vintage programmes; New Yorker covers |
+| Plates for each act, idea and context card | `ART.cover`, `ART.plate`, `66-plates.css` | Scrapbook and photo-collage; 1945 Labour posters |
 | An engraving beside every page title | `ART.page`, `.head.has-art` | Theatre engravings |
 | Game tickets, each with its emblem | `ART.game`, `.gc-e` | Ticket stubs |
 | The evidence board (chain of events) | `ART.loom`, `65-art.css` | Red thread; a corkboard with pinned photographs |
@@ -149,7 +146,8 @@ The engine marks what prints (`html[data-printing]`, `data-print`). The organise
 - Contrast: there is no automated contrast script in `tools/` yet. Check the text pairs by hand in each lighting before a set goes live.
 
 ## Adding art
-- Draw it in `src/art/30-prints.js` with `print()` and the building blocks. One motif per picture, flat shapes, no faces.
+- Small pictures are stamps: draw them in `src/art/45-stamps.js`, or in a file of their own named after the page (`57-lab.js`, `61-press.js`). One motif per picture, flat shapes, no faces. `30-prints.js` holds only the banner and the figures.
+- A thing for the dinner table in the banner goes in `TB` in `30-prints.js` (about 40 wide, standing on y 0), with its name in `ROOM_WHO` or `ROOM_VIEW` and a sentence in `ROOM_SAY` (`src/features/room.js`), and its selector in `zz-99a-room.css`.
 - Colour by class only (`xk`, `xr`, `xg` and so on). No hex colours in a drawing. A new ink or token goes in `66-plates.css` for every lighting.
 - A new cover, plate, emblem or game drawing goes into the contract, so the engine finds it with `artOf()`.
 - Eva is never drawn.

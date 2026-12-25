@@ -102,7 +102,7 @@ const LEVELS=[{lvl:4, marks:"16–20", desc:"Plain-English summary.", key:"Clear
 const PASTQ=[{id:"2024-01", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/2 Section A", n:"01", q:"The question.", focus:"…", verified:true, note:"Optional."}];
    // verified:false shows “Reported, not checked against the paper”; years sort newest first, Specimen last
 const DECODE=[{n:1, part:"How does Priestley use…", means:"What it means.", ask:"A question to answer (a box follows).", slip:"A common slip (covered)."}];
-const EXAMINER=[{year:"2025", says:"A summary of the report, in our words.", use:"How to use it."}];   // labelled as a summary, not a quotation
+const EXAMINER=[{year:"2025", asked:"The two questions, in a few words", worked:["What stronger answers did, in our words"], slipped:["What lost marks"], use:"How to use it."}];   // labelled as a summary, not a quotation
 const FRAMES=[{label:"For a theme question", text:"Frames with [slots]."}];   // [slots] are marked
 const EXPLODE=[{lens:"meaning", ask:"…"}];          // the five lenses: Exam room, Step 4 links, and the foot of Look closer
 const PRACTICE={note:"Not AQA past questions.", items:[{g:"Characters", q:"…", bullets:["…"]}]};   // ids pr-01, pr-02 … in order; grouped by g
@@ -224,6 +224,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `before.js`: `BEFORE` (`a` and `b` bank ids in play order, three `say` with `k` the best and `no` for the others, `wa` and `wb` words worth choosing, `cmp`, `push`, `turn`).
 - `pack.js`: `PACK`, past question id to every bank line that would earn its place. Add a line here when a past question is added. A judgement, never described as AQA's.
 - `actnotes.js`: `ACT_NOTES`, the teacher’s page for each act (`aim`, `read`, `care`, `slips` of `t` and `fix`, `ask`, `go` and `gl`, `light`, `far`). A slip is a pupil’s wrong idea in plain words, without quotation marks.
+- `qmaker.js`: `QMAKE`, the parts of Make a question (`people` with `use` and `far`, `ideas`, `alone`, `kinds`). A question’s id is its keys (`mk-far-sheila-strong`) and plans are saved under it, so never rename a key.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
 
 ## Ids and checks

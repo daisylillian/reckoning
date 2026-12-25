@@ -25,10 +25,12 @@ src/views/06-people-ideas.js
 src/views/07-context-quotes.js
 src/views/08-exam.js
 src/views/09-steps.js
+src/features/qmaker.js
 src/features/round.js
 src/features/games.js
 src/features/ledger.js
 src/features/newgames.js
+src/features/room.js
 src/features/secrets.js
 src/features/bells.js
 src/features/year.js
@@ -55,6 +57,7 @@ src/features/learn.js
 src/views/10-book-classroom.js
 src/features/notebook.js
 src/features/classword.js
+src/features/dip.js
 src/features/words.js
 src/features/press.js
 src/features/lessons.js

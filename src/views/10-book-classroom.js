@@ -49,7 +49,7 @@ function boardBody(k){
     return `<p class="board-big">Tell me one thing about <b>${esc(p.name)}</b>.</p><p>${hold(rich(p.tag||p.role||""))}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="cold">Next person</button></p>`}
   if(k==="chain")return `<p class="note">Ask: what comes next, and why does Priestley hold it back?</p>${chainWrap()}`;
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
-    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${PQL.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+" "+(x.n?"Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label><blockquote class="pq-focus board-big"><p class="pq-q">${rich(p.q)}</p></blockquote><ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`}
+    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${(p.made?[p]:[]).concat(PQL).map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+(x.n?" Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label>${typeof QMAKE!=="undefined"?`<p class="row"><button type="button" class="btn sm" data-act="clsMake">Make a question</button></p>`:""}<blockquote class="pq-focus board-big">${p.made?`<p class="pq-meta">${pqBadge(p)}</p>`:""}<p class="pq-q">${rich(p.q)}</p></blockquote>${fold("Take the question apart",`<ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`)}`}
   if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
     return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt">${esc(h.opts[i])}</li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look at the room before you say anything.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
   if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];
@@ -68,7 +68,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -94,6 +94,8 @@ CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerende
 ACT.bingoTog=b=>{const o=V.bingo.on;o[b.dataset.id]=!o[b.dataset.id];rerender()};
 ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed(q.act));V.bingo.called=l[Math.floor(Math.random()*l.length)].id;rerender()};
 ACT.bingoNew=()=>{V.bingo={card:shuffle(termList()).slice(0,9).map(t=>t.id),on:{},called:null};rerender()};
+/* a practice question put together from parts (qmaker.js), for the board */
+ACT.clsMake=()=>{ACT.qmDeal();V.clsP=qmId(V.qm);rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="donow")V.clsDn=clsDoNow();
   if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}

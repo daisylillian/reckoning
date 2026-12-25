@@ -72,9 +72,18 @@ const DECODE=[
 ];
 
 const EXAMINER=[
-{year:"2025",says:"On the power question, focused answers used varied examples. Some Sheila and Gerald answers retold the relationship. Familiar material about upbringing, the Titanic, golf and Sheila’s vocabulary was sometimes not connected to the question. Strong context explored power through gender, employment, pay and housing.",use:"Connect every fact to the exact question, and keep the Titanic for when it proves something."},
-{year:"2024",says:"Stronger responses treated characters as people Priestley had made, selected relevant moments across the play, and discussed the order in which Priestley reveals events. Naming a genre, or calling the Inspector Priestley’s mouthpiece, did not help unless it was explained. Ready-made introductions that could fit any question were warned against.",use:"Write your opening about this question. If you name a label, say what it explains here."},
-{year:"2023",says:"Useful points included Eva standing for many working-class women, and Gerald, who does not fit a simple split between the young who learn and the old who refuse. Quotations are not compulsory: precise moments and paraphrase can support an answer. Link each of the writer’s choices to what it means.",use:"You can use a precise moment without exact words. Do not invent wording."}
+{year:"2025",asked:"Gerald and Sheila’s relationship; power",
+worked:["Finding power in many places: gender, pay, jobs and housing, as well as Mr Birling.","Setting one moment against another, such as the Birlings’ house and the room Eva could afford.","Knowing what a method is, then saying what it does for this question.","A short plan at the start, and time left to check spelling."],
+slipped:["Retelling the story of Sheila and Gerald.","Facts everybody learns (the Titanic, golf, Sheila’s words for her mother) with no link to the question.","A ready-made opening, or a critical theory learnt beforehand, that had little to do with the question.","Misspelling names, even Priestley’s."],
+use:"Connect every fact to the exact question, and keep the Titanic for when it proves something."},
+{year:"2024",asked:"Mrs Birling and class; the Inspector and social change",
+worked:["Writing about characters as people Priestley made up for a reason.","Choosing moments from across the play.","Discussing the order in which Priestley lets us find things out."],
+slipped:["Naming the genre, or calling the Inspector Priestley’s mouthpiece, and leaving it there.","An introduction that would fit any question."],
+use:"Write your opening about this question. If you name a label, say what it explains here."},
+{year:"2023",asked:"Life for women; how older and younger characters respond to the Inspector",
+worked:["An opening sentence that gave a clear view of the question.","Careful readings: Mrs Birling looks down on the Inspector’s class, and may also be trying to keep shame away from her family.","Seeing that Gerald does not fit a simple split between the young who learn and the old who refuse.","Using the room itself, and how the play opens and ends, as evidence.","Referring to an exact moment when the exact words would not come. Quotations are not compulsory."],
+slipped:["Saying only how a line makes the reader feel.","Forcing a second meaning on to a line when the first was the better one.","Adding history to the end of a paragraph."],
+use:"You can use a precise moment without exact words. Do not invent wording."}
 ];
 
 const FRAMES=[

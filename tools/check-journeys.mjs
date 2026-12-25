@@ -981,6 +981,47 @@ const JOURNEYS = {
       clean(errors); await ctx.close();
     }
   },
+  async "make a question: parts turn, and a plan is kept under it"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "pastq.make");
+    const words = () => page.$eval("#main .qm-q", e => e.textContent.replace(/\s+/g, " ").trim());
+    const seen = new Set();
+    for (let i = 0; i < 3; i++) { await page.click('#main .qm-p[data-k="k"]'); seen.add((await words()).split(" Priestley ")[1].split(" ")[0] + (await words()).startsWith("How far")); }
+    ok(seen.size === 3, "the first part turns through three kinds of question");
+    while (!(await words()).startsWith("How does Priestley use")) await page.click('#main .qm-p[data-k="k"]');
+    const a = await words(); await page.click('#main .qm-p[data-k="p"]'); ok(await words() !== a, "the person changes");
+    ok(/not an AQA past question/.test(await page.textContent("#main .qm")), "it is labelled as practice");
+    const id = await page.evaluate(() => document.querySelector('#main .qm [data-go^="steps.essay."]').dataset.go.slice(12)), q = await words();
+    await page.click('#main [data-act="qmPlan"]');
+    ok(await until(page, t => (document.querySelector("#main .q-bar") || { textContent: "" }).textContent.replace(/\s+/g, " ").includes(t), q), "the essay planner opens on that question");
+    await page.reload(); await goto(page, "steps.essay." + id);
+    ok(await until(page, t => document.querySelector("#main").textContent.replace(/\s+/g, " ").includes(t), q), "it opens again by its own address");
+    await goto(page, "steps.essay.mk-use-nobody-class"); ok(!errors.length, "a made-up address does no harm");
+    await page.setViewportSize({ width: 390, height: 800 }); await goto(page, "pastq.make"); ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
+  async "lucky dip: seat numbers, nobody twice, and groups"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="dip"]');
+    await page.fill("#hat-n", "6"); await page.press("#hat-n", "Tab"); await page.click('#main [data-act="dpOff"][data-n="2"]');
+    const got = [];
+    for (let i = 0; i < 5; i++) { await page.click('#main [data-act="dpDraw"]'); got.push(await page.textContent("#main .hat-tk b")); }
+    ok([...got].sort().join() === "1,3,4,5,6", "every seat once, and not the one that is away");
+    ok(await page.isDisabled('#main [data-act="dpDraw"]'), "then the hat is empty");
+    await page.click('#main [data-act="dpMode"][data-v="2"]'); await page.click('#main [data-act="dpDeal"]');
+    ok(await page.$$eval("#main .hat-gs li", l => l.map(x => x.children.length).sort().join()) === "2,3", "five in pairs: a two and a three");
+    ok(await page.evaluate(() => JSON.parse(localStorage.getItem("rk-u-notes") || "{}").dipn) === 6, "the size of the class is remembered");
+    clean(errors); await ctx.close();
+  },
+  async "the room answers the page; Edna takes a word on a phone"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "person.sheila"); ok(await page.evaluate(() => document.documentElement.dataset.room) === "ring", "Sheila's page: the ring is on the table");
+    await goto(page, "people"); ok(await page.evaluate(() => document.documentElement.dataset.room === undefined), "a page with nothing of its own: the whole room");
+    await goto(page, "edna"); await page.click('#main .secret[data-k="s01"]');
+    await page.fill("#bl-w", "floating"); await page.press("#bl-w", "Enter"); ok(await page.textContent("#bl-no") !== "", "a wrong word gets an answer");
+    await page.fill("#bl-w", "unsinkable"); ok(await until(page, () => !!document.querySelector('#main .secret.found[data-k="s01"]')), "the right word finds the secret");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

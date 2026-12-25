@@ -141,6 +141,21 @@
  PR.clock=()=>C("xk",0,-22,22)+C("xp",0,-22,18.4)+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return C("xk",Math.sin(a)*15,-22-Math.cos(a)*15,1)}).join("")+P("hands sk1","M0 -22L0 -34M0 -22L8 -20");
  PR.candle=()=>R("xk",-12,-20,24,2.4)+R("xk",-1,-20,2,20)+P("xk","M-8 0L8 0L5 -3L-5 -3Z")+[-10,0,10].map(x=>R("xp",x-1.4,-30,2.8,10)+P("xg an-glow",`M${x} -36Q${x+2.4} -32 ${x} -30Q${x-2.4} -32 ${x} -36Z`)).join("");
 
+ /* one thing on the dinner table for the page in front of you (src/features/room.js): each sits on y 0, about 40 wide */
+ const TB={
+  ring:P("xk","M-15 0V-9H15V0Z")+P("xr","M-13 -9Q0 -15 13 -9Z")+P("xk","M-15 -10L-12 -27H12L15 -10L12 -11L10 -25H-10L-12 -11Z")+P("xr","M-10 -25H10L12 -11H-12Z")+`<circle class="sg" cx="0" cy="-13.5" r="5.5" stroke-width="2"/>`+P("xp tb-lit","M0 -23.5L3.4 -20L0 -16.5L-3.4 -20Z"),
+  cigar:P("xg","M-17 0Q-15 -7 -11 -7H11Q15 -7 17 0Z")+P("xk","M-6 -11.5L17 -17L18 -13.2L-5 -7.6Z")+P("xr tb-lit","M17 -17L20.6 -17.6L21.4 -14L18 -13.2Z")+`<path class="sp tb-smoke" d="M21 -19C15 -25 27 -29 21 -36S26 -45 21 -52" fill="none" stroke-width="1.8"/>`,
+  minutes:P("xk","M-20 0V-5Q-20 -9 -16 -9H20V0Z")+R("xp",-17,-7,36,5)+P("xr","M-20 -9L-14 -14H20L20 -9Z")+R("xg",-4,-13,12,2.4)+P("xr","M8 0V6L11 3.6L14 6V0Z"),
+  whisky:P("xk","M-9 0L-10.5 -21H10.5L9 0Z")+P("xp","M-8.8 -19H8.8L8.2 -13H-8.2Z")+P("xg tb-lit","M-8.2 -12H8.2L7.4 -2H-7.4Z")+P("xk","M15 0L14 -10L22 -11.5L21 -1Z"),
+  keys:`<path class="sk1" style="stroke-width:3.4" d="M-19 -13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path class="sg" style="stroke-width:1.8" d="M-19 -13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/>`+
+   G("rotate(-9 -8 -11)",P("xk","M-8 -13.6H21V-2.4H16.4V-6H13V-3.4H8.6V-8.6H-8Z")+P("xg","M-7 -12.4H19.8V-3.6H17.6V-7.2H11.8V-4.6H9.8V-9.8H-7Z"))+G("rotate(34 -12 -7)",P("xk","M-12 -9H13V1H8.6V-2.6H5.6V-.4H1.4V-4.4H-12Z")+P("xg","M-11 -7.8H11.8V-.2H9.8V-3.8H4.4V-1.6H2.6V-5.6H-11Z")),
+  diary:P("xk","M-20 -1Q-10 -8 0 -2Q10 -8 20 -1V2Q10 -4 0 1.5Q-10 -4 -20 2Z")+P("xp","M-18 -3Q-10 -11 0 -5V-1Q-10 -7 -18 -.6ZM18 -3Q10 -11 0 -5V-1Q10 -7 18 -.6Z")+P("sk1","M-14 -5.4Q-9 -8.4 -4 -6M14 -5.4Q9 -8.4 4 -6",'')+P("xr tb-lit","M2 -4L6 5L8 2.6L11 4L6 -5.6Z"),
+  paper:P("xp","M-22 0L-14 -9H16L10 0Z")+P("sk1","M-13 -6.5H10M-15 -4H4")+P("xr tb-lit","M4 -3L21 -27L24.4 -25L8 -1L3 1Z")+P("xk","M4 -3L8 -1L3 1Z"),
+  cards:G("rotate(-22 0 0)",R("xp",-7,-24,14,22,1.5)+R("sk1",-7,-24,14,22,1.5)+P("xr","M0 -18L3.6 -13L0 -8L-3.6 -13Z"))+G("rotate(2 0 0)",R("xp",-7,-25,14,22,1.5)+R("sk1",-7,-25,14,22,1.5)+P("xk","M0 -19Q5 -14 4 -11.5Q2 -9 .7 -11L1.6 -7H-1.6L-.7 -11Q-2 -9 -4 -11.5Q-5 -14 0 -19Z"))+G("rotate(26 0 0)",R("xr",-7,-24,14,22,1.5)+R("sk1",-7,-24,14,22,1.5)+R("sp",-4.6,-21.6,9.2,17.2)),
+  news:P("xp","M-22 0L-15 -12H20L15 0Z")+P("xk","M-13 -10.5H16L15.2 -8H-14.4Z")+P("sk1","M-15 -6H0M-16 -3.6H-1M3 -6H13.5M2.4 -3.6H12.6")+P("xk","M-22 0H15L15.6 2.4H-22Z"),
+  glass:`<circle class="sk1" cx="-6" cy="-13" r="10" stroke-width="3" style="stroke-width:3"/>`+C("xp tb-lit",-6,-13,8)+P("xk","M1 -7L20 -1.6L19 1.6L-1 -3.6Z"),
+  bell:P("xg","M-13 0Q-13 -16 0 -16T13 0Z")+R("xk",-15,-1,30,3)+C("xk",0,-18,2.6)+P("xp tb-lit","M-9 -4Q-8 -11 -3 -13Q-6 -8 -6 -4Z")
+ };
  const moon=(x,y,r)=>P("xp moon",`M${x} ${y-r}A${r} ${r} 0 1 0 ${x} ${y+r}A${r*.74} ${r} 0 1 1 ${x} ${y-r}Z`);
  /* ---------- the stage: the Birlings' dining room in cut paper, 1200 x 170 ---------- */
  const stage=()=>`<svg ${NS} class="lp stage-svg" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="lp-ink">`+
@@ -157,7 +172,9 @@
   `<g class="st-lamp" data-egg="lamp">${C("gl an-glow",470,72,48)}${at(470,166,2.6,P("xk","M-7 0Q0 -4 7 0ZM-.8 -3L.8 -3L.8 -36L-.8 -36Z")+P("xr","M-9 -36L9 -36L5.4 -48L-5.4 -48Z")+P("xk","M-9 -36L9 -36L8.6 -34.6L-8.6 -34.6Z"))}</g>`+
   /* the table, laid */
   G("",at(546,132,1,PR.chair().replace(/class="xd"/g,'class="xk"')).replace("translate(546 132)","translate(546 140)")+at(634,140,1,PR.chair().replace(/class="xd"/g,'class="xk"'))+
-   P("xk","M506 128H674V133H506ZM510 133H670L668 150Q590 156 512 150Z")+R("xp",560,128,60,6)+R("xk",520,150,5,16)+R("xk",655,150,5,16)+at(590,128,.9,PR.candle())+at(552,128,.7,PR.coupe())+at(628,128,.7,PR.coupe()),"st-table")+
+   P("xk","M506 128H674V133H506ZM510 133H670L668 150Q590 156 512 150Z")+R("xp",560,128,60,6)+R("xk",520,150,5,16)+R("xk",655,150,5,16)+at(590,128,.9,PR.candle())+G("",at(552,128,.7,PR.coupe()),"st-cp")+at(628,128,.7,PR.coupe()),"st-table")+
+  /* the thing for this page, in front of the table's edge light: only the one named in html[data-room] shows */
+  `<g class="st-room" data-act="roomSay"><circle class="gl st-pool" cx="536" cy="108" r="58"/>${Object.entries(TB).map(([k,d])=>`<g class="st-tb tb-${k}">${at(536,128,1.35,d)}</g>`).join("")}<rect x="504" y="78" width="64" height="52" fill="transparent"/></g>`+
   /* the sideboard: the decanter drains act by act; the telephone */
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+

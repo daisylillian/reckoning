@@ -112,7 +112,7 @@ const str = (v, at) => { if (typeof v !== "string" || !v.trim()) bad(`${at}: nee
 (C.DEBATES || []).forEach((d, i) => ["q", "known", "unknown", "best"].forEach(k => str(d[k], `DEBATES[${i}].${k}`)));
 (C.FIXES || []).forEach((d, i) => ["wrong", "right"].forEach(k => str(d[k], `FIXES[${i}].${k}`)));
 (C.LEVELS || []).forEach((d, i) => ["lvl", "marks", "desc"].forEach(k => d[k] == null && bad(`LEVELS[${i}].${k} is missing`)));
-(C.EXAMINER || []).forEach((d, i) => ["year", "says", "use"].forEach(k => str(String(d[k] ?? ""), `EXAMINER[${i}].${k}`)));
+(C.EXAMINER || []).forEach((d, i) => { ["year", "use"].forEach(k => str(String(d[k] ?? ""), `EXAMINER[${i}].${k}`)); ["worked", "slipped"].forEach(k => { if (!(d[k] || []).length) bad(`EXAMINER[${i}].${k} is empty`); (d[k] || []).forEach(t => str(t, `EXAMINER[${i}].${k}`)); }); });
 (C.FRAMES || []).forEach((d, i) => ["label", "text"].forEach(k => str(d[k], `FRAMES[${i}].${k}`)));
 (C.EXPLODE || []).forEach((d, i) => ["lens", "ask"].forEach(k => str(d[k], `EXPLODE[${i}].${k}`)));
 (C.DECODE || []).forEach((d, i) => ["part", "means", "ask", "slip"].forEach(k => str(d[k], `DECODE[${i}].${k}`)));
@@ -181,6 +181,11 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.POST || []).forEach((p, i) => { const at = `POST[${i}] ${p.id}`; ["sec", "h", "t", "left"].forEach(f => str(p[f], `${at}.${f}`)); if (![1, 2, 3].includes(p.a)) bad(`${at}: a must be 1, 2 or 3`);
     const m = [...String(p.t).matchAll(/\[([^\]]+)\]/g)].map(x => x[1]), w = m.filter(x => x.includes(">")); if (w.length !== 4 || m.length - w.length < 3) bad(`${at}: needs four errors and at least three sound facts`); if (w.some(x => !/^[^>|]+>[^|]+\|.+/.test(x))) bad(`${at}: an error is written [wrong>right|why]`); });
   (C.HEARD || []).forEach((h, i) => { const at = `HEARD[${i}] ${h.q}`; if (!BY[h.q]) bad(`${at} is not in QUOTES`); ["then", "now", "use"].forEach(f => str(h[f], `${at}.${f}`)); if ((h.facts || []).length !== 3 || !h.facts[h.k]) bad(`${at}: needs three facts, and k pointing at one`); });
+  if (C.QMAKE) { const M = C.QMAKE, ids = Object.keys(M.ideas);
+    Object.entries(M.ideas).forEach(([k, i]) => { str(i.t, `QMAKE.ideas.${k}.t`); if (!/^[RCWYH]$/.test(i.th)) bad(`QMAKE.ideas.${k}: th must be a theme`); (i.look || []).forEach(q => { if (!BY[q]) bad(`QMAKE.ideas.${k}: ${q} is not in QUOTES`); }); });
+    M.alone.forEach(k => { if (!ids.includes(k)) bad(`QMAKE.alone: ${k} is not an idea`); });
+    Object.entries(M.people).forEach(([k, p]) => { str(p.name, `QMAKE.people.${k}.name`); p.use.forEach(i => { if (!ids.includes(i)) bad(`QMAKE.people.${k}.use: ${i} is not an idea`); }); (p.look || []).forEach(q => { if (!BY[q]) bad(`QMAKE.people.${k}: ${q} is not in QUOTES`); });
+      Object.entries(p.far).forEach(([f, x]) => { str(x.t, `QMAKE ${k}.${f}.t`); ["yes", "no"].forEach(s => { if (!BY[x[s][0]]) bad(`QMAKE ${k}.${f}.${s}: ${x[s][0]} is not in QUOTES`); str(x[s][1], `QMAKE ${k}.${f}.${s}`); }); }); }); }
   if (C.PHOTO) { const P = C.PHOTO; if (P.links.length !== 5 || new Set(P.links.map(l => l.who)).size !== 5) bad("PHOTO.links: one for each of the five"); P.links.forEach(l => { if (!P.ways[l.how]) bad(`PHOTO.links ${l.who}: how must be photo, name or told`); str(l.why, `PHOTO.links ${l.who}.why`); str(l.name, `PHOTO.links ${l.who}.name`); });
     P.proof.forEach((p, i) => { if (typeof p.sure !== "boolean") bad(`PHOTO.proof[${i}]: sure must be true or false`); str(p.t, `PHOTO.proof[${i}].t`); str(p.why, `PHOTO.proof[${i}].why`); }); P.views.forEach(v => { if (!BY[v.q]) bad(`PHOTO.views ${v.k}: ${v.q} is not in QUOTES`); }); }
   (C.BEFORE || []).forEach((x, i) => { const at = `BEFORE[${i}] ${x.id}`, words = q => String((BY[q] || {}).text || "").split(/\s+/).map(w => w.replace(/^[^\wÀ-ÿ]+|[^\wÀ-ÿ]+$/g, ""));

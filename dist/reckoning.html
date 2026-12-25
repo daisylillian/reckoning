@@ -4599,6 +4599,87 @@ html:not([data-calm]) .vw-ropes .new{animation:vw-in .7s ease-out}@keyframes vw-
 html[data-calm] .vw-ropes path{transition:none}@media (prefers-reduced-motion:reduce){.vw-ropes path{transition:none;animation:none!important}}
 @media (max-width:640px){.vw-nav{gap:4px 14px}.vw-nav button{padding-inline:0}.vw-ropes{height:62px}.vw-who b{font-size:.95rem}.vw-proof li{grid-template-columns:1fr}.vw-pic{margin-bottom:18px}.five .vw-card{margin:0 2px;padding:5px 2px}}
 
+/* The room at the top answers the page (src/features/room.js): one thing on the dinner table, lit for a moment as it is set down. */
+.stage-svg .st-tb{opacity:0;transform:translateY(-16px);transition:opacity .35s ease,transform .7s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.stage-svg .st-pool{opacity:0;transition:opacity .8s ease}
+.stage-svg .st-room{pointer-events:none}
+html[data-room="ring"] .tb-ring,html[data-room="cigar"] .tb-cigar,html[data-room="minutes"] .tb-minutes,html[data-room="whisky"] .tb-whisky,html[data-room="keys"] .tb-keys,html[data-room="diary"] .tb-diary,html[data-room="paper"] .tb-paper,html[data-room="cards"] .tb-cards,html[data-room="news"] .tb-news,html[data-room="glass"] .tb-glass,html[data-room="bell"] .tb-bell{opacity:1!important;transform:none!important;transition-delay:.25s}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .proscenium .st-room{pointer-events:all;cursor:pointer}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .st-pool{opacity:.75}
+/* the picture moves in on the thing: the table, the doorway or the telephone. While Edna looks in it stands back again */
+.stage-svg>.lp-ink{transform-box:view-box;transform-origin:var(--rx,560px) var(--ry,128px);transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+html[data-room]:not([data-edna]) .stage-svg>.lp-ink{transform:scale(var(--rs,2.1))}
+html[data-room]:not([data-edna],[data-calm]) .stage-svg>.lp-ink{filter:url(#st-pz)}
+html[data-room]:not([data-room="phone"],[data-room="man"],[data-room="edna"]) .st-cp{opacity:0}
+html:is([data-room="man"],[data-room="edna"]){--rx:1090px;--ry:166px;--rs:1.36}html[data-room="phone"]{--rx:847px;--ry:128px}
+html[data-room]:not([data-room="phone"],[data-room="diary"],[data-edna]) .proscenium::before{opacity:0!important}
+/* a glint, a wisp of smoke: once or slowly, never a flash */
+@keyframes rm-glint{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes rm-smoke{0%{stroke-dashoffset:48;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+html[data-room="ring"] .tb-ring .tb-lit{animation:rm-glint 3.4s ease-in-out 3}
+.tb-smoke{stroke-dasharray:48}html[data-room="cigar"] .tb-smoke{animation:rm-smoke 5s ease-in-out infinite}
+/* the Inspector's own page: he is in the doorway. Edna's: she is */
+html[data-room="man"] .stage-svg .st-man,html[data-room="edna"] .stage-svg .st-edna{opacity:1!important}
+html[data-room="edna"] .stage-svg .st-man{opacity:0!important}
+html:is([data-room="man"],[data-room="edna"]) .stage-svg .st-leaf{transform:scaleX(.3)!important}
+html:is([data-room="man"],[data-room="edna"]) .stage-svg .st-doorlight{fill:var(--lp-gold)}
+/* Eva is never drawn: her page darkens the room and leaves one light, on the diary */
+html[data-room="diary"] .proscenium::before{opacity:1!important;background:radial-gradient(circle at 45% 62%,rgba(255,220,150,.42) 0,rgba(255,206,130,.12) 7%,rgba(14,12,26,.7) 20%)!important}
+/* the end of the play: the telephone rings, twice */
+.stage-svg .st-phone{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rm-ring{0%,9%,18%,27%,36%,50%,59%,68%,77%,86%,100%{transform:none}4.5%,13.5%,54.5%,63.5%{transform:rotate(-5deg)}22.5%,31.5%,72.5%,81.5%{transform:rotate(5deg)}}
+html[data-room="phone"] .stage-svg .st-phone{animation:rm-ring 2.6s linear .9s 1}
+html[data-calm] .stage-svg>.lp-ink{transition:none}
+html[data-calm] .stage-svg :is(.st-tb,.st-pool){transition:none;transition-delay:0s}
+html[data-calm] .stage-svg :is(.tb-lit,.tb-smoke,.st-phone){animation:none!important}
+@media (prefers-reduced-motion:reduce){.stage-svg>.lp-ink{transition:none}.stage-svg :is(.st-tb,.st-pool){transition:none}.stage-svg :is(.tb-lit,.tb-smoke,.st-phone){animation:none!important}}
+html[data-calm] .tb-smoke{stroke-dasharray:none;opacity:.6}
+
+/* Make a question: one large sentence, its parts tied to the thread */
+.qm{max-width:1040px;margin-top:14px}.qm-l{margin:0 0 6px}
+.qm-q{font-family:var(--f-head);font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.75;margin:0 0 20px;perspective:700px}
+.qm-p{color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.24em;text-decoration-skip-ink:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:2px}
+.qm-p::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--red);vertical-align:-.36em;margin-left:-.12em}
+.qm-p:hover{background:color-mix(in oklab,var(--red),transparent 88%)}
+@keyframes qm-turn{from{transform:rotateX(-88deg);opacity:0}to{transform:none;opacity:1}}
+.qm-p.turn{animation:qm-turn .42s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0}.qm-p.turn[data-k="p"]{animation-delay:.1s}.qm-p.turn[data-k="i"]{animation-delay:.2s}
+@media (min-width:1000px){.qm-p{display:inline-block;line-height:1.3}}
+html[data-calm] .qm-p.turn{animation:none}@media (prefers-reduced-motion:reduce){.qm-p.turn{animation:none}}
+.qm-b{display:grid;gap:18px 46px}@media (min-width:900px){.qm-b{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.qm-b .pq-bullets{margin-bottom:16px}
+.qm-h>.fold:first-child{margin-top:0}
+.qm-yn{list-style:none;margin:0;padding:0;display:grid;gap:14px 24px}.qm-yn p{margin:6px 0 0;line-height:1.45}.qm-yn b{display:block;font-family:var(--f-ui);font-size:max(var(--fmin,0px),.88rem);margin-bottom:5px}
+@media (min-width:560px){.qm-yn:not(.three){grid-template-columns:1fr 1fr}}.qm-yn.three{gap:8px}
+
+/* Lucky dip: seat numbers in the Inspector's hat */
+.hat-top{display:flex;flex-wrap:wrap;align-items:end;gap:10px 22px;margin-bottom:10px}.hat-n .inp{width:86px}
+@media (min-width:1000px){.hat-two.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}}
+.hat-pic{position:relative;width:min(290px,80%);margin:0 auto 8px;padding-top:112px}.hat-pic svg{display:block;width:100%;position:relative;z-index:1}
+.hat-k{fill:var(--ink)}.hat-r{fill:var(--red)}.hat-in{fill:#000}
+.board .hat-k{fill:#1a1016;stroke:#efe3cc;stroke-width:1.6}.board .hat-in{stroke:#efe3cc;stroke-width:1.6}.board .badge.pend{color:inherit;border-color:currentColor;background:none}
+.hat-t{position:absolute;left:0;right:0;top:0;height:172px;display:flex;justify-content:center;align-items:flex-end}
+.hat-tk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:128px;height:168px;background:#fffaf0;color:#29121a;border:2px solid #29121a;outline:1px solid #b0263a;outline-offset:-8px;padding-bottom:38px}
+.hat-tk small{font-family:var(--f-ui);font-size:1rem}.hat-tk b{font-family:var(--f-poster,var(--f-head));font-size:4.6rem;line-height:1}
+.hat-none{font-family:var(--f-head);font-size:1.4rem}.hat-t .hat-none{align-self:flex-start;margin-top:52px}
+@keyframes hat-up{from{transform:translateY(112px) rotate(-7deg)}60%{transform:translateY(-7px) rotate(2deg)}to{transform:none}}
+.hat-pic.go .hat-tk{animation:hat-up .7s cubic-bezier(.3,.9,.4,1) both}
+.hat-pic+.row{justify-content:center}
+.hat-g{display:flex;flex-wrap:wrap;gap:6px}.hat-g button{font:inherit;font-family:var(--f-ui);width:40px;height:36px;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);cursor:pointer;border-radius:2px}
+.hat-g .out{background:#fffaf0;color:#29121a}.hat-g .off{text-decoration:line-through;color:var(--muted);background:none;border-style:dashed}
+.hat-gs{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:12px 16px}.hat-gs li{display:flex;background:#fffaf0;color:#29121a;border:2px solid #29121a}
+.hat-gs b{font-family:var(--f-poster,var(--f-head));font-size:clamp(1.7rem,3vw,2.6rem);font-weight:400;min-width:1.9em;padding:4px 8px;text-align:center;line-height:1.2}.hat-gs b+b{border-left:2px dashed #b0263a}
+@keyframes hat-deal{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}.hat-gs.go li{animation:hat-deal .35s ease both;animation-delay:calc(var(--i)*45ms)}
+html[data-calm] :is(.hat-pic.go .hat-tk,.hat-gs.go li){animation:none}@media (prefers-reduced-motion:reduce){.hat-pic.go .hat-tk,.hat-gs.go li{animation:none}}
+/* the question on the board is the largest thing on it */
+.board .pq-focus.board-big{margin:14px 0}.board .pq-focus.board-big .pq-q{font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.35}
+/* Edna's list: a box for the bells that want a word */
+.bl-say{margin:0 0 12px}.bl-say .row{margin:0;flex-wrap:nowrap}.bl-say .inp{flex:1 1 auto;min-width:0}.bl-say .note{margin:6px 0 0;min-height:0}
+/* What examiners have said: what worked beside what lost marks */
+.exr{display:grid;gap:6px 40px}@media (min-width:760px){.exr{grid-template-columns:1fr 1fr}}.exr h4{margin:0 0 4px;font-family:var(--f-head);font-size:1.15rem}.exr ul{margin:0 0 10px;padding:0;list-style:none}
+.exr li{position:relative;padding:4px 0 4px 24px;line-height:1.45}.exr li::before{position:absolute;left:0;content:"✓";color:var(--good,var(--red));font-weight:700}.exr .n li::before{content:"×";color:var(--red)}.exr-a{font-weight:400}
+.bl-say .btn{white-space:nowrap}
+.board .fold{background:none;border-color:currentColor;color:inherit}.board .fold>summary{color:inherit}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5054,6 +5135,21 @@ const ART={
  PR.clock=()=>C("xk",0,-22,22)+C("xp",0,-22,18.4)+[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return C("xk",Math.sin(a)*15,-22-Math.cos(a)*15,1)}).join("")+P("hands sk1","M0 -22L0 -34M0 -22L8 -20");
  PR.candle=()=>R("xk",-12,-20,24,2.4)+R("xk",-1,-20,2,20)+P("xk","M-8 0L8 0L5 -3L-5 -3Z")+[-10,0,10].map(x=>R("xp",x-1.4,-30,2.8,10)+P("xg an-glow",`M${x} -36Q${x+2.4} -32 ${x} -30Q${x-2.4} -32 ${x} -36Z`)).join("");
 
+ /* one thing on the dinner table for the page in front of you (src/features/room.js): each sits on y 0, about 40 wide */
+ const TB={
+  ring:P("xk","M-15 0V-9H15V0Z")+P("xr","M-13 -9Q0 -15 13 -9Z")+P("xk","M-15 -10L-12 -27H12L15 -10L12 -11L10 -25H-10L-12 -11Z")+P("xr","M-10 -25H10L12 -11H-12Z")+`<circle class="sg" cx="0" cy="-13.5" r="5.5" stroke-width="2"/>`+P("xp tb-lit","M0 -23.5L3.4 -20L0 -16.5L-3.4 -20Z"),
+  cigar:P("xg","M-17 0Q-15 -7 -11 -7H11Q15 -7 17 0Z")+P("xk","M-6 -11.5L17 -17L18 -13.2L-5 -7.6Z")+P("xr tb-lit","M17 -17L20.6 -17.6L21.4 -14L18 -13.2Z")+`<path class="sp tb-smoke" d="M21 -19C15 -25 27 -29 21 -36S26 -45 21 -52" fill="none" stroke-width="1.8"/>`,
+  minutes:P("xk","M-20 0V-5Q-20 -9 -16 -9H20V0Z")+R("xp",-17,-7,36,5)+P("xr","M-20 -9L-14 -14H20L20 -9Z")+R("xg",-4,-13,12,2.4)+P("xr","M8 0V6L11 3.6L14 6V0Z"),
+  whisky:P("xk","M-9 0L-10.5 -21H10.5L9 0Z")+P("xp","M-8.8 -19H8.8L8.2 -13H-8.2Z")+P("xg tb-lit","M-8.2 -12H8.2L7.4 -2H-7.4Z")+P("xk","M15 0L14 -10L22 -11.5L21 -1Z"),
+  keys:`<path class="sk1" style="stroke-width:3.4" d="M-19 -13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path class="sg" style="stroke-width:1.8" d="M-19 -13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/>`+
+   G("rotate(-9 -8 -11)",P("xk","M-8 -13.6H21V-2.4H16.4V-6H13V-3.4H8.6V-8.6H-8Z")+P("xg","M-7 -12.4H19.8V-3.6H17.6V-7.2H11.8V-4.6H9.8V-9.8H-7Z"))+G("rotate(34 -12 -7)",P("xk","M-12 -9H13V1H8.6V-2.6H5.6V-.4H1.4V-4.4H-12Z")+P("xg","M-11 -7.8H11.8V-.2H9.8V-3.8H4.4V-1.6H2.6V-5.6H-11Z")),
+  diary:P("xk","M-20 -1Q-10 -8 0 -2Q10 -8 20 -1V2Q10 -4 0 1.5Q-10 -4 -20 2Z")+P("xp","M-18 -3Q-10 -11 0 -5V-1Q-10 -7 -18 -.6ZM18 -3Q10 -11 0 -5V-1Q10 -7 18 -.6Z")+P("sk1","M-14 -5.4Q-9 -8.4 -4 -6M14 -5.4Q9 -8.4 4 -6",'')+P("xr tb-lit","M2 -4L6 5L8 2.6L11 4L6 -5.6Z"),
+  paper:P("xp","M-22 0L-14 -9H16L10 0Z")+P("sk1","M-13 -6.5H10M-15 -4H4")+P("xr tb-lit","M4 -3L21 -27L24.4 -25L8 -1L3 1Z")+P("xk","M4 -3L8 -1L3 1Z"),
+  cards:G("rotate(-22 0 0)",R("xp",-7,-24,14,22,1.5)+R("sk1",-7,-24,14,22,1.5)+P("xr","M0 -18L3.6 -13L0 -8L-3.6 -13Z"))+G("rotate(2 0 0)",R("xp",-7,-25,14,22,1.5)+R("sk1",-7,-25,14,22,1.5)+P("xk","M0 -19Q5 -14 4 -11.5Q2 -9 .7 -11L1.6 -7H-1.6L-.7 -11Q-2 -9 -4 -11.5Q-5 -14 0 -19Z"))+G("rotate(26 0 0)",R("xr",-7,-24,14,22,1.5)+R("sk1",-7,-24,14,22,1.5)+R("sp",-4.6,-21.6,9.2,17.2)),
+  news:P("xp","M-22 0L-15 -12H20L15 0Z")+P("xk","M-13 -10.5H16L15.2 -8H-14.4Z")+P("sk1","M-15 -6H0M-16 -3.6H-1M3 -6H13.5M2.4 -3.6H12.6")+P("xk","M-22 0H15L15.6 2.4H-22Z"),
+  glass:`<circle class="sk1" cx="-6" cy="-13" r="10" stroke-width="3" style="stroke-width:3"/>`+C("xp tb-lit",-6,-13,8)+P("xk","M1 -7L20 -1.6L19 1.6L-1 -3.6Z"),
+  bell:P("xg","M-13 0Q-13 -16 0 -16T13 0Z")+R("xk",-15,-1,30,3)+C("xk",0,-18,2.6)+P("xp tb-lit","M-9 -4Q-8 -11 -3 -13Q-6 -8 -6 -4Z")
+ };
  const moon=(x,y,r)=>P("xp moon",`M${x} ${y-r}A${r} ${r} 0 1 0 ${x} ${y+r}A${r*.74} ${r} 0 1 1 ${x} ${y-r}Z`);
  /* ---------- the stage: the Birlings' dining room in cut paper, 1200 x 170 ---------- */
  const stage=()=>`<svg ${NS} class="lp stage-svg" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="lp-ink">`+
@@ -5070,7 +5166,9 @@ const ART={
   `<g class="st-lamp" data-egg="lamp">${C("gl an-glow",470,72,48)}${at(470,166,2.6,P("xk","M-7 0Q0 -4 7 0ZM-.8 -3L.8 -3L.8 -36L-.8 -36Z")+P("xr","M-9 -36L9 -36L5.4 -48L-5.4 -48Z")+P("xk","M-9 -36L9 -36L8.6 -34.6L-8.6 -34.6Z"))}</g>`+
   /* the table, laid */
   G("",at(546,132,1,PR.chair().replace(/class="xd"/g,'class="xk"')).replace("translate(546 132)","translate(546 140)")+at(634,140,1,PR.chair().replace(/class="xd"/g,'class="xk"'))+
-   P("xk","M506 128H674V133H506ZM510 133H670L668 150Q590 156 512 150Z")+R("xp",560,128,60,6)+R("xk",520,150,5,16)+R("xk",655,150,5,16)+at(590,128,.9,PR.candle())+at(552,128,.7,PR.coupe())+at(628,128,.7,PR.coupe()),"st-table")+
+   P("xk","M506 128H674V133H506ZM510 133H670L668 150Q590 156 512 150Z")+R("xp",560,128,60,6)+R("xk",520,150,5,16)+R("xk",655,150,5,16)+at(590,128,.9,PR.candle())+G("",at(552,128,.7,PR.coupe()),"st-cp")+at(628,128,.7,PR.coupe()),"st-table")+
+  /* the thing for this page, in front of the table's edge light: only the one named in html[data-room] shows */
+  `<g class="st-room" data-act="roomSay"><circle class="gl st-pool" cx="536" cy="108" r="58"/>${Object.entries(TB).map(([k,d])=>`<g class="st-tb tb-${k}">${at(536,128,1.35,d)}</g>`).join("")}<rect x="504" y="78" width="64" height="52" fill="transparent"/></g>`+
   /* the sideboard: the decanter drains act by act; the telephone */
   G("",R("xk",688,112,196,5)+R("xk",694,117,184,33)+R("st-panel",704,121,74,25)+R("st-panel",794,121,74,25)+R("xk",696,150,8,16)+R("xk",868,150,8,16)+
    `<g class="st-dec">${at(742,112,1.1,P("xk","M-2.8 -34L-2.8 -25.6Q-14 -20 -14 -10Q-14 0 0 0Q14 0 14 -10Q14 -20 2.8 -25.6L2.8 -34Z")+C("xk",0,-37.4,3.6))}<rect class="xr st-port" x="728" y="86" width="28" height="25" clip-path="inset(0 round 0 0 14px 14px)"/></g>`+
@@ -5320,7 +5418,7 @@ const ART={
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="st-e" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="st-pz" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();
 
@@ -7086,9 +7184,18 @@ const DECODE=[
 ];
 
 const EXAMINER=[
-{year:"2025",says:"On the power question, focused answers used varied examples. Some Sheila and Gerald answers retold the relationship. Familiar material about upbringing, the Titanic, golf and Sheila’s vocabulary was sometimes not connected to the question. Strong context explored power through gender, employment, pay and housing.",use:"Connect every fact to the exact question, and keep the Titanic for when it proves something."},
-{year:"2024",says:"Stronger responses treated characters as people Priestley had made, selected relevant moments across the play, and discussed the order in which Priestley reveals events. Naming a genre, or calling the Inspector Priestley’s mouthpiece, did not help unless it was explained. Ready-made introductions that could fit any question were warned against.",use:"Write your opening about this question. If you name a label, say what it explains here."},
-{year:"2023",says:"Useful points included Eva standing for many working-class women, and Gerald, who does not fit a simple split between the young who learn and the old who refuse. Quotations are not compulsory: precise moments and paraphrase can support an answer. Link each of the writer’s choices to what it means.",use:"You can use a precise moment without exact words. Do not invent wording."}
+{year:"2025",asked:"Gerald and Sheila’s relationship; power",
+worked:["Finding power in many places: gender, pay, jobs and housing, as well as Mr Birling.","Setting one moment against another, such as the Birlings’ house and the room Eva could afford.","Knowing what a method is, then saying what it does for this question.","A short plan at the start, and time left to check spelling."],
+slipped:["Retelling the story of Sheila and Gerald.","Facts everybody learns (the Titanic, golf, Sheila’s words for her mother) with no link to the question.","A ready-made opening, or a critical theory learnt beforehand, that had little to do with the question.","Misspelling names, even Priestley’s."],
+use:"Connect every fact to the exact question, and keep the Titanic for when it proves something."},
+{year:"2024",asked:"Mrs Birling and class; the Inspector and social change",
+worked:["Writing about characters as people Priestley made up for a reason.","Choosing moments from across the play.","Discussing the order in which Priestley lets us find things out."],
+slipped:["Naming the genre, or calling the Inspector Priestley’s mouthpiece, and leaving it there.","An introduction that would fit any question."],
+use:"Write your opening about this question. If you name a label, say what it explains here."},
+{year:"2023",asked:"Life for women; how older and younger characters respond to the Inspector",
+worked:["An opening sentence that gave a clear view of the question.","Careful readings: Mrs Birling looks down on the Inspector’s class, and may also be trying to keep shame away from her family.","Seeing that Gerald does not fit a simple split between the young who learn and the old who refuse.","Using the room itself, and how the play opens and ends, as evidence.","Referring to an exact moment when the exact words would not come. Quotations are not compulsory."],
+slipped:["Saying only how a line makes the reader feel.","Forcing a second meaning on to a line when the first was the better one.","Adding history to the end of a paragraph."],
+use:"You can use a precise moment without exact words. Do not invent wording."}
 ];
 
 const FRAMES=[
@@ -8583,6 +8690,68 @@ const ADS=[
  "GAS MANTLES. Pink shades for dinner. Hard white for afterwards.",
  "PERSONAL. S. B. to G. C.: Where were you last summer?"
 ];
+
+/* MAKE A QUESTION (Past questions, Make one; src/features/qmaker.js). Practice questions put together from parts, in the shapes past papers
+   have used, and always labelled as practice. A question's id is its parts (mk-far-sheila-strong), so a plan saved under it opens again: never
+   rename a key, only add. Leave out any pair that is already a real past question.
+   people: name as the question gives it. use: ideas that person really does carry in the play (keys of QMAKE.ideas).
+   far: a view to test, with a line where it fits (yes) and a line where it does not (no); each is [quotation id, a note].
+   ideas: name as it stands in "to explore …"; th is the site theme it belongs to; look: three lines to begin with (for a question on the idea alone). */
+const QMAKE={
+people:{
+sheila:{name:"Sheila",use:["generations","marriage","guilt","women","learning"],far:{
+ strong:{t:"a strong character",yes:["q59","She will not take the ring back, though it would please everyone in the room."],no:["q05","At the start she is happy to be looked after, and lets her parents and Gerald decide things."]},
+ sympathetic:{t:"a sympathetic character",yes:["q26","She speaks up for the factory girls before she knows what she did herself."],no:["q32","Think about what she is promising never to do again: she had a girl dismissed out of jealousy and temper."]},
+ different:{t:"different from her parents",yes:["q56","She is alarmed by the relief her mother and father feel."],no:["q05","In the first scene she enjoys the same comforts and asks no questions about them."]}}},
+birling:{name:"Mr Birling",use:["power","wealth","class","reputation","work"],far:{
+ foolish:{t:"a foolish character",yes:["q11","The audience knows what happened to the ship."],no:["q22","About his own business he knows exactly what he is doing. That may be worse than being foolish."]},
+ unchanged:{t:"a character who learns nothing",yes:["q58","By the end he is laughing at the two people who have learnt something."],no:["q50","For a moment he is upset enough to offer money. Decide whether that counts as learning."]},
+ powerful:{t:"a powerful character",yes:["q22","He settles what hundreds of people are paid."],no:["q39","In his own dining-room, somebody else is now telling him the rules."]}}},
+sybil:{name:"Mrs Birling",use:["reputation","charity","women","responsibility","family"],far:{
+ cold:{t:"a cold-hearted character",yes:["q04","Priestley uses the word before she has spoken."],no:["q43","She is shaken when she learns who the father is. So she can feel for somebody, if it is her own son."]},
+ unchanging:{t:"a character who refuses to change",yes:["q44","She says it with the facts in front of her."],no:["q43","She is badly shaken when this turns out to mean Eric. Ask whether that lasts."]},
+ blame:{t:"the person most to blame for what happens to Eva Smith",yes:["q41","She was the last person who could have helped, and she made sure the committee refused."],no:["q51","The Inspector shares it out among all five of them."]}}},
+eric:{name:"Eric",use:["family","guilt","women","wealth","learning"],far:{
+ victim:{t:"a victim of his own family",yes:["q47","He had nobody at home he could tell."],no:["q45","Eva is his victim. An unhappy home does not excuse that."]},
+ honest:{t:"more honest than his parents",yes:["q49","He says it aloud, and counts himself in."],no:["q07","He hides his drinking and the stolen money until he has no choice."]},
+ immature:{t:"immature",yes:["q07","He is in his early twenties and has not grown into himself."],no:["q49","By the end he faces something his parents will not look at."]}}},
+gerald:{name:"Gerald",use:["class","marriage","women","secrets","generations"],far:{
+ forgiven:{t:"a character who deserves to be forgiven",yes:["q34","He gave Daisy food, somewhere to live and some kindness."],no:["q60","He offers the ring again as if the evening had not happened."]},
+ older:{t:"more like the older generation than the younger",yes:["q60","He joins the parents, and is glad to."],no:["q35","He does tell the truth about Daisy, and in front of Sheila."]},
+ dishonest:{t:"a dishonest character",yes:["q09","Sheila has already noticed that part of last summer is missing."],no:["q35","Once he has been asked, he tells the story himself."]}}},
+inspector:{name:"the Inspector",use:["guilt","truth","responsibility","class","justice"],far:{
+ powerful:{t:"a powerful character",yes:["q18","He fills the room before he says anything."],no:["q60","Once he has gone, some of them decide that nothing he said matters."]},
+ fair:{t:"fair to everyone he questions",yes:["q51","He leaves nobody out."],no:["q20","He means to shock them, and he does it before he has asked a question."]},
+ ordinary:{t:"an ordinary police officer",yes:["q21","He works in order, with a notebook and a photograph."],no:["q55","No police inquiry ends with a warning to the whole world."]}}},
+eva:{name:"Eva Smith",use:["class","women","work","wealth","justice"],look:["q22","q41","q52"],far:{
+ powerless:{t:"powerless",yes:["q22","She can be dismissed for asking for a little more."],no:["q41","She did refuse money, because it was stolen. She helped to lead a strike, too."]},
+ symbol:{t:"a symbol rather than a real person",yes:["q52","One name is made to stand for a whole class."],no:["q29","She kept a record of her own feelings, as a real person might."]}}}
+},
+ideas:{
+responsibility:{t:"ideas about responsibility",th:"R"},
+class:{t:"ideas about social class",th:"C"},
+power:{t:"ideas about power",th:"C"},
+wealth:{t:"ideas about money",th:"C",look:["q01","q24","q50"]},
+work:{t:"the way workers are treated",th:"C",look:["q22","q23","q26"]},
+women:{t:"the way women are treated",th:"W"},
+marriage:{t:"ideas about marriage",th:"W",look:["q09","q36","q59"]},
+generations:{t:"the differences between older and younger people",th:"Y",look:["q58","q37","q49"]},
+learning:{t:"the importance of learning from mistakes",th:"R",look:["q32","q37","q58"]},
+guilt:{t:"feelings of guilt",th:"R",look:["q31","q44","q49"]},
+reputation:{t:"the importance of reputation",th:"H",look:["q10","q42","q48"]},
+charity:{t:"ideas about charity",th:"R",look:["q40","q41","q43"]},
+family:{t:"tension within a family",th:"Y",look:["q07","q43","q47"]},
+secrets:{t:"secrets and lies",th:"H",look:["q09","q38","q35"]},
+truth:{t:"the importance of telling the truth",th:"H",look:["q09","q38","q49"]},
+justice:{t:"ideas about justice",th:"R",look:["q31","q39","q51"]}
+},
+alone:["class","wealth","work","marriage","learning","guilt","reputation","family","secrets","truth","justice"],
+kinds:{
+present:["How does Priestley present","Say what the play argues about this idea. Then find who shows it, who resists it, and how it builds from act to act."],
+use:["How does Priestley use","The question is about the person and the idea together. Keep both in every paragraph: what they do, and what it lets Priestley say."],
+far:["How far does Priestley present","Weigh it. Say where the view fits and where it stops fitting, then give your own judgement. You can agree a great deal and still have a limit."]
+}
+};
 
 /* In the order the lines are heard in the play (the ids are only names): everything that lists lines follows this order. */
 const QUOTES=[
@@ -10596,7 +10765,7 @@ const SCENE_ACT={gerald:2,sybil:2,eric:3};
    perfect-terms get all eight right in Name the method
    town-lit      look closer at every line, so that every window on the title page is lit */
 const EDNA=[
-{id:"s01",riddle:"Say the word that made an iceberg laugh. Two words, one repeated for emphasis.",how:"type",arg:"unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
+{id:"s01",riddle:"Type the word that made an iceberg laugh.",how:"type",arg:"unsinkable|absolutely unsinkable|unsinkable absolutely unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
 reveal:"“unsinkable, absolutely unsinkable”: he says it twice, and adds “absolutely”. The more certain he sounds, the more foolish he looks to an audience that knows the ship sank."},
 {id:"s02",riddle:"Type the name that sounds like something that goes bump in the night.",how:"type",arg:"goole",hint:"Say it out loud, then say ‘ghoul’.",qid:"q18",
 reveal:"Goole sounds like ghoul, a word for a ghost. It may be a hint, but it is not proof. The play never tells us whether he is a policeman, an impostor, a ghost or something else."},
@@ -11480,6 +11649,7 @@ function render(keep){
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):r.v==="play"&&V.tl?String(V.tl.n):(S.lastAct||"1");   /* the banner is lit for the act in front of you */
+  try{roomSet(r)}catch(e){console.error(e)}
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
@@ -11641,7 +11811,7 @@ const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
 const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
-const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
+const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id)||(/^mk-/.test(id)?qmQuestion(id):undefined);   /* mk-…: a question made from parts (src/features/qmaker.js) */
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
 const WHO_FALLBACK={birling:"Arthur Birling",sybil:"Sybil Birling",sheila:"Sheila Birling",gerald:"Gerald Croft",eric:"Eric Birling",inspector:"Inspector Goole",eva:"Eva Smith",edna:"Edna",sd:"Stage direction"};
@@ -12422,14 +12592,16 @@ const decItem=(d,i)=>typeof d==="string"?{h:"Step "+((i||0)+1),t:d,ask:"",slip:"
 /* past questions: year is a number or "Specimen"; a series already says the year ("June 2017"), so it is not repeated */
 const isNumYear=y=>/^\d+$/.test(String(y));
 const yearsOf=list=>[...new Set(list.map(p=>String(p.year)))].sort((a,b)=>(isNumYear(b)?+b:-1)-(isNumYear(a)?+a:-1));
-const pqLine=p=>p.practice?"Practice question"+(p.g?" · "+p.g:""):[p.series,p.series&&String(p.series).includes(String(p.year))?"":p.year,p.paper,p.n&&p.n!=="?"?"Question "+p.n:""].filter(Boolean).join(" · ");
-const pqName=p=>p.practice?"Practice "+p.id.slice(3)+" ("+p.g+")":String(p.year)+" "+(p.n&&p.n!=="?"?"Q"+(+p.n||p.n):"("+String(p.id).split("-").pop()+")");
+const pqLine=p=>p.made?"Practice question":p.practice?"Practice question"+(p.g?" · "+p.g:""):[p.series,p.series&&String(p.series).includes(String(p.year))?"":p.year,p.paper,p.n&&p.n!=="?"?"Question "+p.n:""].filter(Boolean).join(" · ");
+const pqName=p=>p.made?"One you made":p.practice?"Practice "+p.id.slice(3)+" ("+p.g+")":String(p.year)+" "+(p.n&&p.n!=="?"?"Q"+(+p.n||p.n):"("+String(p.id).split("-").pop()+")");
 const pqBadge=p=>p.practice?`<span class="badge pend" title="Written for this guide">Practice, not an AQA past question</span>`:p.verified===false?`<span class="badge pend" title="This question was reported but has not been checked against the paper">Reported, not checked against the paper</span>`:"";
 const pqText=(p,len)=>p.q.length>len?p.q.slice(0,len).replace(/[\s,]+\S*$/,"")+"…":p.q;
 /* the question as a block: its line, its words, any "write about" bullets and any note */
 const pqBlock=p=>`<blockquote class="pq-focus"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</blockquote>`;
 const pqOpt=(p,cur)=>`<option value="${esc(p.id)}"${cur===p.id?" selected":""}>${esc(pqName(p)+": "+pqText(p,84))}</option>`;
-function pqSelect(id,cur,all,withPractice){return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="${id}">${all?`<option value="">All questions</option>`:""}${withPractice&&PRL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup><optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:PQL.map(p=>pqOpt(p,cur)).join("")}</select></label>`}
+/* the practice questions, and the made one if it is the question in use */
+const pqPractice=cur=>{const p=PQ(cur);return p&&p.made?[p].concat(PRL):PRL};
+function pqSelect(id,cur,all,withPractice){return `<label class="qf-f" for="${id}"><span class="lab">Question</span><select id="${id}" data-ch="${id}">${all?`<option value="">All questions</option>`:""}${withPractice&&PRL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup><optgroup label="Practice questions (not AQA)">${pqPractice(cur).map(p=>pqOpt(p,cur)).join("")}</optgroup>`:PQL.map(p=>pqOpt(p,cur)).join("")}</select></label>`}
 const pqCard=(p,btns)=>`<li class="pastq" data-id="${esc(p.id)}"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="pq-q">${rich(p.q)}</p>${arr(p.bullets).length?`<p class="pq-wa">Write about:</p>${plist(p.bullets,"pq-bullets")}`:""}${p.focus&&!p.practice?`<p class="note">Focus: ${esc(p.focus)}</p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}<div class="row">${btns}</div></li>`;
 const frameHTML=t=>rich(t).replace(/\[([^\]]+)\]/g,'<span class="slot">[$1]</span>');
 const pracGroups=()=>[...new Set(PRL.map(p=>p.g))].map(g=>({g,list:PRL.filter(p=>p.g===g)}));
@@ -12452,8 +12624,8 @@ VIEWS.exam=()=>{
   ${arr(EXM.check).length?panel("check","Before you finish",`<p class="note">Six questions for the last few minutes. If the answer to one is no, fix that one first.</p><ol class="list">${arr(EXM.check).map(c=>`<li>${rich(c)}</li>`).join("")}</ol>`):""}
   ${panel("lenses","Five lenses for any line",`<p class="note">Five questions to ask about any line. You will meet the same five in Step by step and in Look closer.</p>${lensStrip()}<p class="row">${goBtn("quotes","Try one on a quotation","sm")}</p>`)}
   ${panel("frames","Sentence frames",FRM.length?`<p class="advice-label"><span class="badge lab-note">Support, not a formula</span> Frames to start from. Replace every [slot] with something about this question, and drop any part that does not help.</p>${FRM.map(f=>fold(esc(f.label||"A frame"),`<p class="frame">${frameHTML(f.text||"")}</p>`)).join("")}`:"")}
-  ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> What the examiners’ reports said, in our words. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>: examiners’ report`,`<p><b>What they said:</b> ${rich(x.says||"")}</p>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
-  ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
+  ${panel("examiner","What examiners have said",EXR.length?`<p class="advice-label"><span class="badge lab-note">Summary, not a quotation</span> What the examiners’ reports said, in our words. Read the full reports for their exact wording.</p>${EXR.map((x,i)=>fold(`<b>${esc(x.year)}</b>${x.asked?` <span class="exr-a">${esc(x.asked)}</span>`:""}`,`<div class="exr"><div class="y"><h4>What worked</h4>${plist(x.worked,"")}</div><div class="n"><h4>What held answers back</h4>${plist(x.slipped,"")}</div></div>${x.use?`<p><b>How to use it:</b> ${cover(rich(x.use))}</p>`:""}`,{open:i===0})).join("")}`:"")}
+  ${panel("practice","Practice questions",PRL.length?`<p class="advice-label"><span class="badge pend">Practice, not AQA past questions</span> ${esc((PRC&&PRC.note)||"Written for this guide to practise on.")}</p><p class="row">${goBtn("pastq.make","Make a question from parts","sm")}</p>${pracGroups().map(g=>fold(`<b>${esc(g.g)}</b> (${g.list.length})`,`<ul class="pastqs">${g.list.map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Plan it","sm pri")+goBtn("decode."+p.id,"Decode it","sm"))).join("")}</ul>`)).join("")}`:"")}
   ${panel("tools","Tools for the exam",`<div class="cards tools"><button type="button" class="card" data-go="pastq"><b>Past questions</b><span>Every question to choose from, with a plan button.</span></button><button type="button" class="card" data-go="decode"><b>Question decoder</b><span>Take the question apart, a phrase at a time.</span></button><button type="button" class="card" data-go="models"><b>Model answers</b><span>The same question at four grades, and a full essay.</span></button><button type="button" class="card" data-go="write.thesis"><b>Plan an essay</b><span>Build a thesis, then plan three paragraphs.</span></button><button type="button" class="card" data-go="steps"><b>Step by step</b><span>One small step at a time.</span></button></div>`)}
   ${nextStep([["Pick a past question","Then plan it in Step by step.",`data-go="pastq"`],["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`};
 /* every past question in one list, newest first: the year stands once beside its questions, and one row of chips narrows the
@@ -12461,14 +12633,15 @@ VIEWS.exam=()=>{
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
 const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p><p class="pqr-m">${esc([p.n&&p.n!=="?"?"Question "+(+p.n||p.n):"",p.focus?"Focus: "+String(p.focus).replace(/ \/ /g,", "):""].filter(Boolean).join(" · "))} ${pqBadge(p)}</p></div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
-VIEWS.pastq=()=>{
+VIEWS.pastq=a=>{
+  if(V.pqA!==a){V.pqA=a;if(a)V.pqV=a==="make"?"make":a==="grid"?"grid":"list"}
   const ths=IDL.filter(i=>arr(i.pastq).some(id=>PQL.some(p=>p.id===id))),th=ths.find(i=>i.id===V.pqT),list=th?PQL.filter(p=>th.pastq.includes(p.id)):PQL;
   const year=y=>{const ps=list.filter(p=>String(p.year)===y),f=ps[0],notes=[...new Set(ps.map(p=>p.note).filter(Boolean))];
     return `<section class="pqy" aria-labelledby="pn-y${esc(y)}"><div class="pqy-h"><h3 id="pn-y${esc(y)}">${esc(y)}</h3><p>${[String(f.series||"").replace(y,"").trim(),f.paper].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(" ")}</p></div><div><ul class="pqy-l">${ps.map(pqRow).join("")}</ul>${notes.map(n=>`<p class="pqy-n">${esc(n)}</p>`).join("")}</div></section>`};
-  const grid=V.pqV==="grid"&&typeof PQ_ABOUT!=="undefined";
-  return `${head("Paper 2, Section A","Past questions","Each paper gives you two. Choose one and plan it.")}
-  ${PQL.length?`<div class="row"><span class="seg" role="group" aria-label="How to look at them">${segBtns("pqView",grid?"grid":"list",[["list","Year by year"],["grid","What has come up"]])}</span></div>`:""}
-  ${PQL.length&&grid?pqGrid():PQL.length?`<div class="qfc">${qfcRow("Theme",[["","Any theme"]].concat(ths.map(i=>[i.id,i.name||i.title||themeName(i.id)])),th?th.id:"","pqTheme")}</div><p class="qf-count" role="status">Showing ${list.length} of ${PQL.length} questions</p><div class="pqyl">${yearsOf(list).map(year).join("")}</div>`:empty("No past questions written yet")}
+  const grid=V.pqV==="grid"&&typeof PQ_ABOUT!=="undefined",make=V.pqV==="make";
+  return `${head("Paper 2, Section A",make?"Make a question":"Past questions",make?"Tap a part of the question to change it, then plan an answer.":"Each paper gives you two. Choose one and plan it.")}
+  ${PQL.length?`<div class="row"><span class="seg" role="group" aria-label="How to look at them">${segBtns("pqView",make?"make":grid?"grid":"list",[["list","Year by year"],["grid","What has come up"],["make","Make a question"]])}</span></div>`:""}
+  ${make?qmHTML():PQL.length&&grid?pqGrid():PQL.length?`<div class="qfc">${qfcRow("Theme",[["","Any theme"]].concat(ths.map(i=>[i.id,i.name||i.title||themeName(i.id)])),th?th.id:"","pqTheme")}</div><p class="qf-count" role="status">Showing ${list.length} of ${PQL.length} questions</p><div class="pqyl">${yearsOf(list).map(year).join("")}</div>`:empty("No past questions written yet")}
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 /* what has come up: a row for each paper, a column for each person and theme, and a red thread through whatever that year asked about */
 const PG_COLS=["birling","sybil","sheila","eric","gerald","inspector","R","C","W","Y","H"];
@@ -12743,7 +12916,7 @@ const sbEF=(id,p)=>"notes.sbs."+sbEP(id,p);
 const sbESTAGES=[["read","Read it"],["pick","Pick three"],["write","Write"],["check","Check"]];
 function sbEssayChoose(){const st=sbStep("essay"),all=PQL.concat(PRL),cur=sbEQ();
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-eq"><h3 class="ph3" id="sb-eq">Choose a question</h3><p class="note">Pick a past question or a practice question. Your choice is shared with the Write section.</p>
-   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
+   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${pqPractice(cur).map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
    ${cur?`<p class="row">${goBtn("steps.essay."+cur,"Start with this question","pri")}</p>`:""}</section>
   ${fold("Past questions by year",`<ul class="pastqs">${PQL.slice(0,6).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Start this one","sm pri"))).join("")}</ul><p class="note">${goBtn("pastq","See every past question","sm")}</p>`,{cls:"sbfold"})}
   ${sbWords(st)}${sbFoot(st)}`}
@@ -12819,6 +12992,51 @@ VIEWS.steps=(a,b)=>{
 AFTER.steps=(a,b)=>{const key=ROUTE.key;if(/^steps\.(story|people|ideas|quotes|essay)/.test(key)&&sbN("last")!==key)sbPut("last",key);
   const h=document.getElementById("sb-h");if(h&&LASTSB!==key){LASTSB=key;try{h.focus({preventScroll:true})}catch(e){}}};
 let LASTSB="";
+/* ================= MAKE A QUESTION =================
+   #pastq.make. One practice question on the page, its parts tied to the red thread: tap a part and it turns to the next one. The parts are in
+   src/content/qmaker.js. A question is its own id (mk-use-gerald-class), so PQ() can rebuild it anywhere: Step by step, the decoder, the
+   planner and the Write tools take it like any other, and a plan saved under it opens again. */
+const QM_KINDS=[["present","How does … present"],["use","How does … use"],["far","How far does …"]];
+function qmParts(id){const M=typeof QMAKE!=="undefined"?QMAKE:null,x=String(id||"").split("-");if(!M||x[0]!=="mk")return null;
+  if(x[1]==="present")return M.alone.includes(x[2])?{k:"present",i:x[2]}:null;
+  const p=Object.prototype.hasOwnProperty.call(M.people,x[2])?M.people[x[2]]:null;if(!p)return null;
+  if(x[1]==="use")return p.use.includes(x[3])?{k:"use",p:x[2],i:x[3]}:null;
+  return x[1]==="far"&&Object.prototype.hasOwnProperty.call(p.far,x[3])?{k:"far",p:x[2],i:x[3]}:null}
+const qmId=q=>["mk",q.k,q.p,q.i].filter(Boolean).join("-");
+/* the words that change: [kind, who, idea], and the question they make */
+function qmWords(q){const M=QMAKE,p=q.p&&M.people[q.p];
+  return q.k==="present"?{q:`How does Priestley present ${M.ideas[q.i].t} in An Inspector Calls?`,i:M.ideas[q.i].t,b:[`some moments in the play that show ${M.ideas[q.i].t}`,`how Priestley presents ${M.ideas[q.i].t}`]}
+  :q.k==="use"?{q:`How does Priestley use ${p.name} to explore ${M.ideas[q.i].t}?`,who:p.name,mid:"to explore",i:M.ideas[q.i].t,b:[qmDoes(q.p),`how Priestley uses ${p.name} to explore ${M.ideas[q.i].t}`]}
+  :{q:`How far does Priestley present ${p.name} as ${p.far[q.i].t}?`,who:p.name,mid:"as",i:p.far[q.i].t,b:[qmDoes(q.p),`how far Priestley presents ${p.name} as ${p.far[q.i].t}`]}}
+function qmDoes(p){return p==="eva"?"what we are told about Eva Smith":`what ${QMAKE.people[p].name} says and does`}
+function qmQuestion(id){const q=qmParts(id);if(!q)return undefined;const w=qmWords(q);
+  return {id,made:true,practice:true,verified:true,year:"Practice",series:"Practice question",paper:"",n:"",q:w.q,bullets:w.b,g:q.p?"Characters":"Themes",focus:q.p?"Characters":"Themes"}}
+const qmAll=k=>k==="present"?QMAKE.alone.map(i=>({k,i})):Object.entries(QMAKE.people).flatMap(([p,x])=>(k==="use"?x.use:Object.keys(x.far)).map(i=>({k,p,i})));
+const qmNow=()=>V.qm||(V.qm=qmAll("use")[Math.floor(Math.random()*qmAll("use").length)]);
+/* three lines to begin with: the person's own on that idea, one from each act where there is a choice */
+function qmLook(q){const M=QMAKE;if(q.k==="present"||q.p==="eva"){const l=q.p?M.people.eva.look:M.ideas[q.i].look||[];if(l.length)return l;return qmSpread(QB.filter(x=>arr(x.themes).includes(M.ideas[q.i].th)))}
+  const own=QB.filter(x=>x.who===q.p),fit=own.filter(x=>arr(x.themes).includes(M.ideas[q.i].th));return qmSpread(fit.length>2?fit:fit.concat(own.filter(x=>!fit.includes(x))))}
+function qmSpread(l){const n=Math.min(3,l.length);return n?[...new Set(Array.from({length:n},(_,i)=>l[Math.round(i*(l.length-1)/Math.max(1,n-1))].id))].sort((a,b)=>QB.findIndex(x=>x.id===a)-QB.findIndex(x=>x.id===b)):[]}
+/* spans, so that a long part runs on to the next line like any other words */
+const qmPart=(k,t,lab,turn)=>`<span role="button" tabindex="0" class="qm-p${turn?" turn":""}" data-act="qmTurn" data-k="${k}" aria-label="${esc(lab+": "+t+". Change it")}">${esc(t)}</span>`;
+function qmHTML(){if(typeof QMAKE==="undefined")return empty("No parts to make a question from yet");
+  const q=qmNow(),w=qmWords(q),id=qmId(q),t=V.qmT||[],begun=pqBegun(id);V.qmT=null;
+  const kind=QMAKE.kinds[q.k],yn=q.k==="far"?QMAKE.people[q.p].far[q.i]:null;
+  const line=(qid,note)=>`<li><div>${qchip(qid)}${note?`<p>${rich(note)}</p>`:""}</div></li>`;
+  return `<section class="qm" aria-label="Your question"><p class="qm-l"><span class="badge pend">Practice, not an AQA past question</span></p>
+  <p class="qm-q" aria-live="polite">${qmPart("k",kind[0],"The kind of question",t.includes("k"))} ${w.who?`${qmPart("p",w.who,"Who",t.includes("p"))} ${w.mid} `:""}${qmPart("i",w.i,q.k==="far"?"The view to test":"The idea",t.includes("i"))}${q.k==="present"?" in An Inspector Calls?":"?"}</p>
+  <div class="qm-b"><div><p class="pq-wa">Write about:</p>${plist(w.b,"pq-bullets")}<p class="row"><button type="button" class="btn" data-act="qmDeal">Another question</button>${goBtn("steps.essay."+id,begun?"Carry on":"Plan it","pri")}<button type="button" class="btn" data-act="qmPlan">Essay planner</button>${goBtn("decode."+id,"Decode it","")}</p></div>
+  <div class="qm-h">${fold("What it is asking",`<p>${esc(kind[1])}</p>`,{open:true})}${yn?fold("Where it fits, and where it does not",`<ul class="qm-yn"><li class="y"><b>It fits here</b>${qchip(yn.yes[0])}<p>${rich(yn.yes[1])}</p></li><li class="n"><b>It does not fit here</b>${qchip(yn.no[0])}<p>${rich(yn.no[1])}</p></li></ul>`):fold("Three lines to begin with",`<ul class="qm-yn three">${qmLook(q).map(i=>`<li>${qchip(i)}</li>`).join("")}</ul><p class="note">Look for more of your own. A good answer uses moments from more than one act.</p>`)}</div></div></section>`}
+/* a tap turns one part on by one. The parts that no longer fit move to the nearest one that does */
+ACT.qmTurn=b=>{const q=Object.assign({},qmNow()),k=b.dataset.k,next=(l,x)=>l[(l.indexOf(x)+1)%l.length],P=QMAKE.people;V.qmT=[k];
+  if(k==="k"){q.k=next(QM_KINDS.map(x=>x[0]),q.k);if(q.k==="present")delete q.p;else if(!q.p)q.p=shuffle(Object.keys(P))[0]}
+  if(k==="p")q.p=next(Object.keys(P),q.p);
+  const l=q.k==="present"?QMAKE.alone:q.k==="use"?P[q.p].use:Object.keys(P[q.p].far);
+  if(k==="i")q.i=next(l,q.i);else if(!l.includes(q.i)){q.i=l[0];V.qmT.push("i")}
+  if(k==="k"&&q.p)V.qmT.push("p");
+  V.qm=q;rerender();const f=$(`#main .qm-p[data-k="${k}"]`);if(f)f.focus({preventScroll:true})};
+ACT.qmDeal=()=>{const was=qmId(qmNow()),k=shuffle(QM_KINDS.map(x=>x[0]))[0];V.qm=shuffle(qmAll(k)).find(q=>qmId(q)!==was);V.qmT=["k","p","i"];rerender()};
+ACT.qmPlan=()=>{const id=qmId(qmNow());V.wq=id;nbSet("wq",id);go("write.plan")};
 /* ================= A ROUND OF QUESTIONS =================
    The table every question game sits at: who, gap, tf, pink, ransom, link, grade, review and Class word. A game describes itself with
    rdDef(key, {...}) and the round does the rest: the thread of beads, the marking, the Harder switch, the lines you missed and a second go at them.
@@ -13235,6 +13453,29 @@ ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
 ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=pcFlipSay();if(V.pcFlip&&!pcWide())setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
 ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
+/* ================= THE ROOM ANSWERS THE PAGE =================
+   The drawing room at the top of every page puts one thing on the dinner table for the page you are on: the ring for Sheila, a paper for the
+   Exam room. The picture moves in on it: on
+   the table, on the doorway for the Inspector and for Edna, on the telephone at the end of the play. html[data-room] names the thing; the drawings
+   are TB in src/art/30-prints.js, the light and the movement zz-99a-room.css. It is a
+   picture for the eye only: nothing on the page depends on it, and a tap on the thing says what it is. */
+const ROOM_WHO={sheila:"ring",birling:"cigar",sybil:"minutes",eric:"whisky",gerald:"keys",inspector:"man",eva:"diary",edna:"edna"};
+const ROOM_VIEW={exam:"paper",pastq:"paper",decode:"paper",models:"paper",day:"paper",write:"paper",steps:"paper",games:"cards",context:"news",quotes:"glass",trace:"glass",classroom:"bell",edna:"edna"};
+const ROOM_SAY={
+ ring:"Sheila’s engagement ring. She gives it back in Act 2 and will not take it again in Act 3.",
+ cigar:"A cigar. Mr Birling hands them round after dinner, while he explains the world.",
+ minutes:"A minute book, as Mrs Birling’s committee would have kept. They turned Eva away two weeks before this evening.",
+ whisky:"Whisky. In Act 3 the Inspector tells Mr Birling to let Eric have one.",
+ keys:"The keys to Charlie Brunswick’s rooms, where Gerald let Daisy stay.",
+ diary:"A diary. The Inspector says Eva kept one, but nobody else in the room sees it.",
+ paper:"An exam paper and a pen. There is no copy of the play beside them.",
+ cards:"A pack of cards. Choose a game below.",
+ news:"The evening paper. Everything in it matters more to the audience than to the Birlings.",
+ glass:"A magnifying glass. Tap any line on the page to look closer.",
+ bell:"A handbell, for getting a class’s attention."};
+function roomOf(r){return r.v==="person"?ROOM_WHO[r.a]:r.v==="act"&&r.a==="end"?"phone":r.v==="trace"&&r.a==="person"&&ROOM_WHO[r.b]?ROOM_WHO[r.b]:ROOM_VIEW[r.v]}
+function roomSet(r){const k=roomOf(r)||"";if((R.dataset.room||"")===k)return;if(k)R.dataset.room=k;else delete R.dataset.room}
+ACT.roomSay=()=>{const t=ROOM_SAY[R.dataset.room];if(t)toast(t)};
 /* ================= SECRETS: Edna’s list =================
    The content (EDNA) says which secrets exist: {id, riddle, how (a mechanic id), arg, hint, qid?, reveal}. The engine implements the mechanics:
      type            arg is the word, typed anywhere on the page (not in a box) or into Search and Enter. Several words: arg "a|b"
@@ -13407,7 +13648,7 @@ const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";
    the card shows one that is still to find, a different one each day. The bell rings aloud only when Sound is on. */
 const BL_KINDS=[["","All"],["left","Still to find"],["do","Do"],["tap","Tap"],["word","Type"]];
 const blKind=e=>e.mech==="type"?"word":e.mech==="tap"?"tap":"do";
-const BL_SAY={word:"A word to type, anywhere on the page",tap:"Something to tap",do:"Something to do"};
+const BL_SAY={word:"A word to type",tap:"Something to tap",do:"Something to do"};
 const blOn=e=>{const k=V.blK||"";return !k||(k==="left"?!eggFound(e.id):blKind(e)===k)};
 function blToday(){const l=eggsLeft().filter(e=>e.mech!=="telephone"),d=new Date();return l.length?l[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%l.length]:eggsLeft()[0]||EGGS[EGGS.length-1]}
 /* one bell on its curled spring, the same drawing for every place on the board */
@@ -13416,7 +13657,7 @@ function blCard(e){
   if(!e)return "";const i=EGGS.indexOf(e),ok=eggFound(e.id),q=ok&&e.qid&&QUOTE(e.qid),n=EGGS.length;
   return `<p class="bl-no">Bell ${i+1}${V.bell||ok?"":": today’s"}<span>${ok?"Found":esc(BL_SAY[blKind(e)])}</span></p>
    <p class="riddle">${rich(e.riddle||"")}</p>
-   ${ok?`<p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${qchip(q.id)}</div>`:""}`:`<details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details>`}
+   ${ok?`<p class="reveal">${rich(e.reveal||"")}</p>${q?`<div class="row">${qchip(q.id)}</div>`:""}`:`${e.mech==="type"?`<div class="bl-say"><label class="lab" for="bl-w">Your word</label><div class="row"><input class="inp" id="bl-w" data-in="blWord" data-k="${esc(e.id)}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"><button type="button" class="btn sm" data-act="blTell">Tell Edna</button></div><p class="note" id="bl-no" role="status"></p></div>`:""}<details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details>`}
    <p class="row bl-nav"><button type="button" class="btn sm" data-act="blRing" data-k="${esc(EGGS[(i-1+n)%n].id)}">← Bell ${(i-1+n)%n+1}</button><button type="button" class="btn sm" data-act="blRing" data-k="${esc(EGGS[(i+1)%n].id)}">Bell ${(i+1)%n+1} →</button></p>`}
 VIEWS.edna=()=>{
   const tot=EGGS.length,n=EGGS.filter(e=>eggFound(e.id)).length,cur=EGGS.find(e=>e.id===V.bell)||blToday();
@@ -13440,6 +13681,12 @@ ACT.blRing=b=>{V.bell=b.dataset.k;const c=$("#bl-card"),e=EGGS.find(x=>x.id===V.
   cells[Math.min(cells.length-1,(Math.floor(i/n)+1)*n-1)].after(li);li.append(c);
   c.scrollIntoView({block:"nearest",behavior:"smooth"})};
 ACT.blKind=b=>{V.blK=b.dataset.v;const s=scrollY;rerender();scrollTo(0,s)};
+/* a word can be typed anywhere on the page, but a phone has no keyboard until there is a box: so the card has one. The right word counts as
+   soon as it is there; Enter or the button answers a wrong one */
+const blTry=i=>{const e=EGGS.find(x=>x.id===i.dataset.k),n=eggNorm(i.value);if(!e||!n||eggFound(e.id)||!e.words.some(w=>eggNorm(w)===n))return false;i.blur();V.bell=e.id;eggFind(e);return true};
+IN.blWord=t=>{const m=$("#bl-no");if(m)m.textContent="";blTry(t)};
+ACT.blTell=()=>{const i=$("#bl-w"),m=$("#bl-no");if(!i||blTry(i))return;if(m)m.textContent=i.value.trim()?"That is not the word she wrote down. The hint may help.":"Type a word first.";i.focus()};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="bl-w"){e.preventDefault();ACT.blTell()}});
 /* ================= THROUGH THE YEAR =================
    A small charm hangs from the foot of the masthead on certain days, with one thing to tap. Advent (1 to 24 December):
    a red thread of gaslight bulbs, one more lit each day; the newest opens that day's door, a line from the bank in play
@@ -13739,7 +13986,7 @@ ACT.rvPick=b=>{nbSet("rv."+b.dataset.r+"."+b.dataset.q,b.dataset.k);save();reren
 const wqid=()=>{const q=V.wq||nb("wq")||nb("stepsQ")||(PQL[0]&&PQL[0].id)||(PRL[0]&&PRL[0].id)||"";return PQ(q)?q:((PQL[0]||PRL[0]||{}).id||"")};
 const keepFocus=id=>{rerender();const e=document.getElementById(id);if(e)try{e.focus({preventScroll:true})}catch(x){}};
 const pqLabel=p=>{const q=String(p.q).replace(/\s+/g," ");return (p.year||(p.practice?"Practice":""))+(p.n?" Q"+(+p.n||p.n):"")+": "+(q.length>84?q.slice(0,84).replace(/\s+\S*$/,"")+"…":q)};
-function questionPick(id,label){const all=PQL.concat(PRL),cur=wqid();
+function questionPick(id,label){const cur=wqid(),all=PQL.concat(pqPractice(cur));
   return `<label class="qf-f" for="${id}"><span class="lab">${esc(label||"Question")}</span><select id="${id}" data-ch="wqSet">${all.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(pqLabel(p))}</option>`).join("")}</select></label>`}
 CH.wqSet=t=>{V.wq=t.value;nbSet("wq",t.value);keepFocus(t.id)};
 const qBlock=()=>{const p=PQ(wqid());return p?`<blockquote class="pq-focus"><p class="pq-q">${rich(p.q)}</p></blockquote>`:""};
@@ -15185,7 +15432,7 @@ function boardBody(k){
     return `<p class="board-big">Tell me one thing about <b>${esc(p.name)}</b>.</p><p>${hold(rich(p.tag||p.role||""))}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="cold">Next person</button></p>`}
   if(k==="chain")return `<p class="note">Ask: what comes next, and why does Priestley hold it back?</p>${chainWrap()}`;
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
-    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${PQL.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+" "+(x.n?"Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label><blockquote class="pq-focus board-big"><p class="pq-q">${rich(p.q)}</p></blockquote><ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`}
+    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${(p.made?[p]:[]).concat(PQL).map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+(x.n?" Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label>${typeof QMAKE!=="undefined"?`<p class="row"><button type="button" class="btn sm" data-act="clsMake">Make a question</button></p>`:""}<blockquote class="pq-focus board-big">${p.made?`<p class="pq-meta">${pqBadge(p)}</p>`:""}<p class="pq-q">${rich(p.q)}</p></blockquote>${fold("Take the question apart",`<ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`)}`}
   if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
     return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt">${esc(h.opts[i])}</li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look at the room before you say anything.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
   if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];
@@ -15204,7 +15451,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -15230,6 +15477,8 @@ CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerende
 ACT.bingoTog=b=>{const o=V.bingo.on;o[b.dataset.id]=!o[b.dataset.id];rerender()};
 ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed(q.act));V.bingo.called=l[Math.floor(Math.random()*l.length)].id;rerender()};
 ACT.bingoNew=()=>{V.bingo={card:shuffle(termList()).slice(0,9).map(t=>t.id),on:{},called:null};rerender()};
+/* a practice question put together from parts (qmaker.js), for the board */
+ACT.clsMake=()=>{ACT.qmDeal();V.clsP=qmId(V.qm);rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="donow")V.clsDn=clsDoNow();
   if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
@@ -15366,6 +15615,32 @@ ACT.cwAt=b=>{V.cwAt=b.dataset.n===""?null:+b.dataset.n;rerender()};
  const one=n=>fold(`<span class="an-a">${esc(actLabel(n.act))}</span> <span class="an-aim">${rich(n.aim,{plain:true})}</span>`,`<div class="an-g"><div><h4 class="lh">Read together</h4><p>${rich(n.read)}</p><h4 class="lh">Before you start</h4><p>${rich(n.care)}</p><h4 class="lh">Questions worth the time</h4>${plist(n.ask)}<p>${goBtn(n.go,n.gl)}</p></div>
   <div><h4 class="lh">What pupils often write</h4><dl class="an-slips">${n.slips.map(s=>`<dt>${rich(s.t)}</dt><dd>${rich(s.fix)}</dd>`).join("")}</dl><h4 class="lh">A shorter way in</h4><p>${rich(n.light)}</p><h4 class="lh">Further</h4><p>${rich(n.far)}</p></div></div>`,{cls:"an"});
  VIEWS.classroom=(a,b)=>{return _c(a,b)+(NT.length?`<section class="an-sec"><h3 class="lh">Notes for each act</h3><p class="note">Advice from the classroom, for you and not for the board.</p>${NT.map(one).join("")}</section>`:"")}}
+/* ================= LUCKY DIP (a Classroom board) =================
+   Seat numbers in the Inspector's hat, so that no pupil's name is ever typed in. Draw one at a time (nobody twice until the hat is empty), or deal
+   the whole class into pairs, threes or fours. A tap on a number takes it out for the lesson (an absent pupil) or puts it back.
+   Only the size of the class is remembered (U.notes.dipn); the draw itself lasts as long as the page is open. */
+const DP_MODES=[["1","One at a time"],["2","Pairs"],["3","Threes"],["4","Fours"]];
+const dpNew=()=>({n:Math.min(36,Math.max(2,+nb("dipn")||30)),out:[],off:[],mode:"1",groups:null});
+const dpS=()=>V.dip||(V.dip=dpNew());
+const dpLeft=s=>Array.from({length:s.n},(_,i)=>i+1).filter(x=>!s.off.includes(x)&&!s.out.includes(x));
+const DP_HAT=`<svg viewBox="0 0 220 120" aria-hidden="true" focusable="false"><ellipse class="hat-in" cx="110" cy="38" rx="66" ry="13"/><path class="hat-k" d="M44 38C44 54 176 54 176 38L170 92C168 102 52 102 50 92Z"/><path class="hat-r" d="M47.4 72C70 82 150 82 172.6 72L171 88C150 98 70 98 49 88Z"/><path class="hat-k" d="M6 92C14 80 38 84 50 90C84 102 136 102 170 90C182 84 206 80 214 92C210 112 160 118 110 118S10 112 6 92Z"/></svg>`;
+function dpBoard(){const s=dpS(),left=dpLeft(s),now=s.out[s.out.length-1],one=s.mode==="1";
+  const top=`<div class="hat-top"><label class="qf-f hat-n" for="hat-n"><span class="lab">Seats</span><input class="inp" id="hat-n" type="number" min="2" max="36" inputmode="numeric" value="${s.n}" data-ch="dpN"></label><div class="seg" role="group" aria-label="How to draw">${segBtns("dpMode",s.mode,DP_MODES)}</div></div>`;
+  const pic=one?`<div class="hat-pic${V.dpGo?" go":""}"><div class="hat-t" role="status">${now?`<span class="hat-tk"><small>Seat</small><b>${now}</b></span>`:`<span class="hat-none">Draw a number.</span>`}</div>${DP_HAT}</div>
+    <p class="row"><button type="button" class="btn pri" data-act="dpDraw"${left.length?"":" disabled"}>${now?"Draw another":"Draw a number"}</button><button type="button" class="btn" data-act="dpBack"${s.out.length?"":" disabled"}>Put them all back</button></p>`
+   :`${s.groups?`<ol class="hat-gs${V.dpGo?" go":""}">${s.groups.map((g,i)=>`<li style="--i:${i}">${g.map(x=>`<b>${x}</b>`).join("")}</li>`).join("")}</ol>`:`<p class="hat-none">Deal the class into ${DP_MODES.find(m=>m[0]===s.mode)[1].toLowerCase()}.</p>`}<p class="row"><button type="button" class="btn pri" data-act="dpDeal">${s.groups?"Deal again":"Deal"}</button></p>`;
+  V.dpGo=false;
+  return `${top}<div class="hat-two${one?" one":""}"><div>${pic}</div><div class="hat-all"><p class="note">${one?`${left.length} still in the hat. `:""}Tap a number to take it out if somebody is away.</p><div class="hat-g">${Array.from({length:s.n},(_,i)=>i+1).map(x=>{const off=s.off.includes(x),out=one&&s.out.includes(x);return `<button type="button" class="${off?"off":out?"out":""}" data-act="dpOff" data-n="${x}" aria-pressed="${!off}" aria-label="Seat ${x}${off?", away":out?", drawn":""}">${x}</button>`}).join("")}</div></div></div>`}
+CH.dpN=t=>{const n=Math.min(36,Math.max(2,Math.round(+t.value)||30));nbSet("dipn",n);V.dip=Object.assign(dpNew(),{mode:dpS().mode,n});rerender()};
+ACT.dpMode=b=>{const s=dpS();s.mode=b.dataset.v;s.groups=null;rerender()};
+ACT.dpDraw=()=>{const s=dpS(),l=dpLeft(s);if(!l.length)return;s.out.push(l[Math.floor(Math.random()*l.length)]);V.dpGo=true;rerender()};
+ACT.dpBack=()=>{dpS().out=[];rerender()};
+/* pairs, threes or fours. The ones left over join other groups, so nobody works alone; a class of five in fours is a three and a two */
+ACT.dpDeal=()=>{const s=dpS(),l=shuffle(Array.from({length:s.n},(_,i)=>i+1).filter(x=>!s.off.includes(x))),k=+s.mode,m=Math.max(1,k===4?Math.ceil(l.length/4):Math.floor(l.length/k)),g=Array.from({length:m},()=>[]);
+  l.forEach((x,i)=>g[i%m].push(x));g.forEach(x=>x.sort((a,b)=>a-b));s.groups=g;V.dpGo=true;rerender()};
+ACT.dpOff=b=>{const s=dpS(),n=+b.dataset.n;s.off=s.off.includes(n)?s.off.filter(x=>x!==n):s.off.concat(n);s.out=s.out.filter(x=>x!==n);s.groups=null;rerender()};
+BOARDS.push(["dip","Lucky dip"]);
+{const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():_bb(k)}
 /* ================= THE GLOSSARY, AND NAME THE METHOD =================
    #glossary[.<term>]: every word on the left, grouped by what it helps you to notice, and one of them open on a card at the side. On a
    narrow screen the card opens under the group you tapped. Must know shows TERMS_CORE and Useful shows the rest (the filter finds them all).

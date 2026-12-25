@@ -64,7 +64,7 @@ const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
 const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
-const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
+const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id)||(/^mk-/.test(id)?qmQuestion(id):undefined);   /* mk-…: a question made from parts (src/features/qmaker.js) */
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
 const WHO_FALLBACK={birling:"Arthur Birling",sybil:"Sybil Birling",sheila:"Sheila Birling",gerald:"Gerald Croft",eric:"Eric Birling",inspector:"Inspector Goole",eva:"Eva Smith",edna:"Edna",sd:"Stage direction"};

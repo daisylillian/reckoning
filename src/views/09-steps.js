@@ -199,7 +199,7 @@ const sbEF=(id,p)=>"notes.sbs."+sbEP(id,p);
 const sbESTAGES=[["read","Read it"],["pick","Pick three"],["write","Write"],["check","Check"]];
 function sbEssayChoose(){const st=sbStep("essay"),all=PQL.concat(PRL),cur=sbEQ();
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-eq"><h3 class="ph3" id="sb-eq">Choose a question</h3><p class="note">Pick a past question or a practice question. Your choice is shared with the Write section.</p>
-   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
+   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${pqPractice(cur).map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
    ${cur?`<p class="row">${goBtn("steps.essay."+cur,"Start with this question","pri")}</p>`:""}</section>
   ${fold("Past questions by year",`<ul class="pastqs">${PQL.slice(0,6).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Start this one","sm pri"))).join("")}</ul><p class="note">${goBtn("pastq","See every past question","sm")}</p>`,{cls:"sbfold"})}
   ${sbWords(st)}${sbFoot(st)}`}

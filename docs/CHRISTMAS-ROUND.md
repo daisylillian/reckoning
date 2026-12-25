@@ -44,7 +44,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Exam and writing** (version 49: `writelab.js`, `writing.js`; the seven older writing tools laid out side by side)
 - [x] Build a paragraph from slips: jumbled sentences of a good paragraph to put in order, then say what each does.
 - [x] The examiner's chair: mark a paragraph against the level descriptors, compare with ours.
-- [ ] Question generator: "how far" and "how does Priestley" on any person and theme, always labelled as practice.
+- [x] (version 57) Question generator: "how far" and "how does Priestley" on any person and theme, always labelled as practice.
 - [x] Two-question choice: the exam gives a choice of two. Practise choosing in one minute, and why.
 - [x] Introductions and endings: six ways to open, six to close, with what each commits you to.
 - [x] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
@@ -55,7 +55,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] First pass (25 Dec): 23 slips corrected across the content files, most of them which act or moment a line belongs to and who is in the room. Class word notes, sections.js and past-question wordings were not covered.
 - [ ] Read every fact on the site against the play, the exam board's own pages and good histories: acts, dates, money, who knows what when, first performances, Beveridge, the vote, the Titanic.
 - [ ] Every quotation: speaker, act and moment as well as the words.
-- [ ] Every exam claim (marks, timings, levels, past questions) against the current specification and papers.
+- [x] (version 57) Past questions 2017 to 2025 and the 2023 and 2025 examiners’ reports checked. The May 2026 pair is still only reported: check when AQA puts the paper up.
 - [ ] Readings labelled as readings; nothing stated as certain that the play leaves open.
 
 **Learning and memory**
@@ -73,12 +73,12 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Teachers**
 - [x] A whole lesson: six lessons that read the play, each beginning with a starter (version 52).
 - [x] Things to print: eight sheets with three amounts of help and answers (version 52). Not made: seating plan, ledger.
-- [ ] Lucky dip: name picker without names (seat numbers).
+- [x] (version 57) Lucky dip: name picker without names (seat numbers).
 - [ ] A board for each new tool.
 
 **Look, pictures, motion**
 - [ ] Every page has one picture of its own; redraw the weakest stamps.
-- [ ] The banner reacts to the page: the telephone rings on The end, the ring on Sheila.
+- [x] (version 57) The banner reacts to the page: the telephone rings on The end, the ring on Sheila.
 - [ ] Page turns, act changes and Look closer: one idea each, once, still under calm.
 - [ ] Print styles for everything worth printing.
 - [ ] All four lightings looked at on every new page.
@@ -91,6 +91,6 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
-- [ ] Dead rules and unused art out; page weight down.
+- [x] Dead rules and unused art out (version 56).
 - [x] Journeys for the tools of set 3.
 - [x] Journeys for the tools of set 4.
