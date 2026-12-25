@@ -170,6 +170,12 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.HINGES || []).forEach((h, i) => { if (h.no && (h.no.length !== 4 || h.no.some((x, j) => !x !== (j === h.right)))) bad(`HINGES[${i}].no needs a line for each wrong answer and none for the right one`); if ((h.opts || []).length !== 4 || !(h.right >= 0 && h.right < 4)) bad(`HINGES[${i}] needs four options and a right answer 0 to 3`); str(h.q, `HINGES[${i}].q`); str(h.why, `HINGES[${i}].why`); });
   (C.CLS_DEBATES || []).forEach((d, i) => { str(d.s, `CLS_DEBATES[${i}].s`); [...(d.for || []), ...(d.against || [])].forEach(id => { if (!BY[id]) bad(`CLS_DEBATES[${i}]: ${id} is not in QUOTES`); }); });
   if (C.SCENE_LINES) { const l = Object.values(C.SCENE_LINES).flat(); QUOTES.forEach(q => { const n = l.filter(x => x === q.id).length; if (n !== 1) bad(`SCENE_LINES: ${q.id} is under ${n} scenes, and should be under one`); }); Object.entries(C.SCENE_LINES).forEach(([k, ids]) => ids.forEach(id => { if (!BY[id]) bad(`SCENE_LINES ${k}: ${id} is not in QUOTES`); else if (String(BY[id].act) !== k.split(".")[0]) bad(`SCENE_LINES ${k}: ${id} is from Act ${BY[id].act}`); })); }
+  Object.entries(C.WAYS || {}).forEach(([k, w]) => {   // the harder questions: two or three answers, lines for each, one good answer
+    const [v, id] = k.split("."), of = { act: C.ACTS, person: C.PEOPLE, idea: C.IDEAS }[v] || [], it = of.find(x => String(v === "act" ? x.n : x.id) === id);
+    if (!it || !it.stretch) bad(`WAYS ${k}: no stretch question on that page`);
+    if (![2, 3].includes((w.on || []).length) || (w.ev || []).length !== w.on.length) bad(`WAYS ${k}: needs two or three answers, and lines for each`);
+    (w.ev || []).forEach(l => l.forEach(([q, t]) => { if (!BY[q]) bad(`WAYS ${k}: ${q} is not in QUOTES`); str(t, `WAYS ${k} ${q}`); })); str(w.m, `WAYS ${k}.m`);
+  });
   Object.entries(C.GAS || {}).forEach(([id, g]) => { const [n, k] = id.split("."); if (!((((C.ACTS || []).find(a => String(a.n) === n) || {}).onstage || [])[k - 1])) bad(`GAS ${id}: no such scene in ACTS`); str(g.ask, `GAS ${id}.ask`); if (!(g.w || []).length) bad(`GAS ${id}: no words`); });
   (C.THESIS ? C.THESIS.methods || [] : []).forEach(m => { if (!TERM_IDS.has(m)) bad(`THESIS.methods: ${m} is not in TERMS`); });
   Object.keys(C.NOWUSE || {}).forEach(k => str(C.NOWUSE[k], `NOWUSE.${k}`));

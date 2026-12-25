@@ -1193,6 +1193,19 @@ const JOURNEYS = {
       ok(await page.$$eval("#main .qs-l:not([hidden])", l => l.length) === 1, "390px: one scene open at a time"); await page.click('#main .qs-p button[aria-expanded="false"]'); ok(await page.$$eval("#main .qs-l:not([hidden])", l => l.length) === 1, "opening another closes the first"); ok(await noOverflow(page), "no sideways scroll");
       clean(errors); await ctx.close(); }
   },
+  async "a harder question: take a side on the thread, write, compare, and find it again"() {
+    const { ctx, page, errors } = await fresh(); const st = '#main details.panel:has(.tk)';
+    await goto(page, "act.2"); ok(!await page.isVisible("#main .tk"), "it is not on the page at Must know");
+    await page.click('[data-act="setShow"][data-v="3"], [data-act="show"][data-v="3"]'); await goto(page, "act.2");
+    ok(await page.$eval(st, d => d.open), "at Stretch it is open"); ok(await page.$$eval("#main .tk-s", l => l.length) === 3, "three answers for Act 2");
+    await page.focus("#main .tk input"); await page.keyboard.press("End"); ok(/A trial/.test(await page.textContent("#main .tk-say")), "the knot moves by keyboard and says where it is");
+    await page.click('[data-act="wayModel"]'); ok(!await page.$("#main .tk-m"), "with nothing written it asks for a sentence first"); await page.fill("#main .tk .ta", "It is a trap because she sets a rule for a stranger and it closes on her own son in front of everybody.");
+    await page.click('[data-act="wayModel"]'); ok(await page.isVisible("#main .tk-m"), "then the good answer is there");
+    await page.waitForTimeout(500); await page.reload(); await page.waitForTimeout(300); ok(await until(page, () => /A trial/.test((document.querySelector("#main .tk-say") || {}).textContent || "")), "the place on the thread is saved"); ok(/closes on her own son/.test(await page.inputValue("#main .tk .ta")), "so is the writing");
+    await goto(page, "book"); ok(await page.evaluate(() => /A harder question, argued/.test(document.querySelector("#main").textContent)), "and it is in My notebook");
+    await goto(page, "models.2024-01"); ok(await page.$eval("#main .oa-t[aria-current]", b => +b.textContent.replace(/\D/g, "")) >= 8, "at Stretch the models open on grade 8 or 9");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

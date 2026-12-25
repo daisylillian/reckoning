@@ -15,7 +15,8 @@ html[data-calm] .bt-pic .bts{animation:none!important}
 @media (prefers-reduced-motion:reduce){.bt-pic .bts{animation:none!important}}
 @media (min-width:1101px){
  .beats.bt{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px}
- .beats.bt[data-n="5"] .beat:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+ .beats.bt[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}.beats.bt[data-n="5"] .beat{grid-column:span 2}
+ .beats.bt[data-n="5"] .beat:nth-child(n+4){grid-column:span 3;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0 18px;align-items:start}
 }
 @media (min-width:561px) and (max-width:1100px){.beats.bt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.beats.bt .bt-pic{max-width:none}}

@@ -20,6 +20,7 @@ src/features/shell.js
 src/features/fold.js
 src/features/oneat.js
 src/views/04-timeline.js
+src/features/ways.js
 src/views/05-play.js
 src/views/06-people-ideas.js
 src/views/07-context-quotes.js

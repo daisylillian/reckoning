@@ -57,8 +57,8 @@ const PASTQ=[
 {id:"2024-02",year:2024,series:"June 2024",paper:"8702/2 Section A",n:"02",q:"How does Priestley use the Inspector to suggest the need for social change in An Inspector Calls?",focus:"Inspector / social change",verified:true},
 {id:"2025-01",year:2025,series:"June 2025",paper:"8702/2 Section A",n:"01",q:"How does Priestley present Gerald and Sheila’s changing relationship in An Inspector Calls?",focus:"Gerald and Sheila / changing relationship",verified:true},
 {id:"2025-02",year:2025,series:"June 2025",paper:"8702/2 Section A",n:"02",q:"How does Priestley present ideas about power in An Inspector Calls?",focus:"power",verified:true},
-{id:"2026-a",year:2026,series:"May 2026 (reported)",paper:"8702/2 Section A, 19 May 2026",n:"?",q:"How Priestley uses Mr Birling to present selfishness.",focus:"Mr Birling / selfishness",verified:false,note:"Reported by contemporaneous accounts of the paper. This is a description, not the exact AQA wording, numbering or bullet points. Do not treat it as a verbatim question."},
-{id:"2026-b",year:2026,series:"May 2026 (reported)",paper:"8702/2 Section A, 19 May 2026",n:"?",q:"How Priestley uses female characters to present ideas about responsibility.",focus:"female characters / responsibility",verified:false,note:"Reported by contemporaneous accounts of the paper. This is a description, not the exact AQA wording, numbering or bullet points. Do not treat it as a verbatim question."}
+{id:"2026-a",year:2026,series:"May 2026 (reported)",paper:"8702/2 Section A, 19 May 2026",n:"?",q:"How Priestley uses Mr Birling to present selfishness.",focus:"Mr Birling / selfishness",verified:false,note:"These two come from reports of the paper. The exact wording is not public yet, so use them for practice only."},
+{id:"2026-b",year:2026,series:"May 2026 (reported)",paper:"8702/2 Section A, 19 May 2026",n:"?",q:"How Priestley uses female characters to present ideas about responsibility.",focus:"female characters / responsibility",verified:false,note:"These two come from reports of the paper. The exact wording is not public yet, so use them for practice only."}
 ];
 
 const DECODE=[
