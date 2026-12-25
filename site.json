@@ -9,7 +9,7 @@
   "test": "https://claude.ai/artifact/ApBB3yTdDc7hzsjbg8Y1j1",
   "source": "the QUOTES bank (src/content/quotes.js)",
   "a11y": {
-    "routes": ["quotes.learn", "classroom.lesson.palace-4", "classroom.print", "classroom.print.plan", "write.choose", "write.slips", "write.ends", "write.proof", "write.mark"],
+    "routes": ["games.terms", "games.word", "games.gap", "games.pink", "games.ransom", "games.link", "games.grade", "games.review", "games.tf", "games.order", "games.pick", "games.week", "games.board", "games.blackout", "games.poster", "games.prints", "games.heard", "games.seat", "games.direct", "games.quiz", "games.cards", "games.interrogate", "games.pack", "games.post", "games.ledger", "games.scales", "glossary.irony", "quotes.weigh", "quotes.clinic", "quotes.echoes", "write.thesis", "write.plan", "write.upgrade", "write.draft", "write.timed", "soon.ten.1", "soon.thirty.2", "quotes.learn", "classroom.lesson.palace-4", "classroom.print", "classroom.print.plan", "write.choose", "write.slips", "write.ends", "write.proof", "write.mark"],
     "small": [
       {
         "sel": ".tl-d",

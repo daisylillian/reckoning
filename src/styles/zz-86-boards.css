@@ -1,0 +1,20 @@
+/* Classroom: the boards down the side, one thin bar above the board you chose (src/views/10-book-classroom.js) */
+.cl{display:grid;gap:14px 26px;margin-top:4px}.cl-r{min-width:0}
+.cl-g{padding:0 0 10px}
+.cl-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-family:var(--f-head);font-weight:500;font-size:1.08rem;color:var(--ink)}
+.cl-sym{flex:none;display:inline-block;width:24px;height:24px}.cl-sym svg{display:block;width:100%;height:100%}
+.cl-b{font:inherit;font-size:1rem;line-height:1.2;text-align:left;padding:5px 10px;min-height:30px;border:1px solid transparent;background:none;color:var(--ink);border-radius:2px;cursor:pointer}
+.cl-b:hover{color:var(--red)}
+.cl-b[aria-pressed="true"]{background:var(--port);color:var(--card);border-color:var(--port)}
+.cl-bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:0 0 12px}
+.cl-f{display:flex;align-items:center;gap:8px}.cl-f .lab{white-space:nowrap}.cl-f select{min-height:34px;max-width:15em}
+.cl-bar .cls-tools{margin:0 0 0 auto;gap:6px}
+.cl-t{margin:0 0 12px;font-family:var(--f-head);font-style:italic;font-weight:500;font-size:1.1rem;color:inherit;opacity:.8}
+.cl-time{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center}
+.cl-dial{flex:none;width:min(300px,60vw)}.cl-dial svg{display:block;width:100%}
+.cd-c{fill:#5b3a26}.cd-f{fill:#f5ecd9}.cd-r{fill:#c8323c}.cd-k{stroke:#2a1712;stroke-width:3;stroke-linecap:round}.cd-h{fill:#2a1712;stroke:#2a1712;stroke-width:5;stroke-linecap:round}.cd-d{stroke:#dcb45f;stroke-width:5;stroke-linecap:round}
+.cl-time .clockrow{margin:14px 0 10px;align-items:center}.cl-time .clock{font-size:clamp(3.4rem,8vw,6rem);line-height:1}.cl-time .btn{font-size:1.05rem;min-height:42px}
+
+.board{min-height:min(420px,56vh)}
+@media (min-width:861px){.cl{grid-template-columns:176px minmax(0,1fr)}.cl-bs{display:grid;padding-left:22px;border-left:1px solid var(--rule);margin-left:11px}.cl-nav{align-self:start}}
+@media (max-width:860px){.cl-g{padding:0 0 6px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start}.cl-h{font-size:0;gap:0;margin:8px 0 0}.cl-bs{display:flex;flex-wrap:wrap;gap:6px}.cl-b{border-color:var(--rule);background:var(--card);min-height:40px}.cl-bar .cls-tools{margin-left:0}.cl-f{flex-wrap:wrap}.board{min-height:0}}

@@ -96,17 +96,4 @@ ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,core:false,q:""};V.qfAll=fa
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
 /* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
 const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
-/* each word is a line that opens; one open at a time in a group, so the page stays a list you can see the shape of */
-const termHTML=t=>`<details class="gl-item" name="gl" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary>${esc(t.term)}</summary><div class="gl-body"><p class="gl-def">${rich(t.def||"")}</p>${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${(()=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""})()}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></div></details>`;
-VIEWS.glossary=()=>{
-  const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
-  return `${head("Words for the exam","Glossary","Every term the guide uses, with a line from the play to see it in. Name a method only to explain what it does here.")}
-  <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
-  <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
-  ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<div class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</div>`)).join("")||empty("No terms written yet")}
-  ${nextStep([["Look closer at a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
-ACT.glGroup=b=>{V.glG=b.dataset.k||"";rerender()};
-IN.glFilter=t=>{const q=t.value.trim().toLowerCase();let n=0;$$("#main .gl-item").forEach(d=>{const on=!q||d.dataset.t.includes(q);d.hidden=!on;if(on)n++});
-  $$("#main details.panel").forEach(p=>{const any=!!$$(".gl-item",p).some(x=>!x.hidden);p.hidden=!any;if(q&&any)p.open=true});
-  const shown=$$("#main .gl-item:not([hidden])");if(q&&shown.length&&shown.length<4)shown[0].open=true;
-  const c=$("#gl-count");if(c)c.textContent=n+" term"+(n===1?"":"s")};
+/* the page itself, and the game made from it, are in src/features/words.js */

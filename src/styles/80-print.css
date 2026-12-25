@@ -11,6 +11,7 @@
  .panel,details.panel{box-shadow:none!important;border:1px solid #999!important;break-inside:avoid-page;margin-top:8px}
  details.panel::before,details.panel[open]::after,.panel::after{display:none!important}
  a{color:#000;text-decoration:none}
+ .act-bar,.row.act-bar,.pn-bar,.folds-bar,.gl-top,.cls-tools,.cl-nav,.cl-bar,.org-cue,.no-print,.reach,.dyk-slip{display:none!important}
  /* the organiser: one sheet to a page, two columns of numbered boxes */
  .org{display:block}
  .org-sheet{display:block;columns:2;column-gap:4mm;margin:0;outline:0;border:1.5pt solid #000;padding:6mm;font-size:9pt;break-after:page;page-break-after:always}

@@ -42,11 +42,7 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .dyk-item{background:var(--card);border:1px solid var(--rule);padding:10px 13px;margin-bottom:10px;border-radius:2px;transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
 .dyk-item:nth-child(even){--qt:.3deg}
 /* the glossary: a prompter's index */
-.glossary{display:grid;gap:12px}@media (min-width:760px){.glossary{grid-template-columns:1fr 1fr}}
-.gl-item{background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:10px 14px;box-shadow:var(--lift)}
-.gl-item>:first-child{font-family:var(--f-head);font-stretch:88%;font-weight:750;color:var(--port)}
-.gl-eg{margin:6px 0}
-.gl-use{font-family:var(--f-hand);font-style:italic;font-size:1.04rem;margin:0}
+
 /* games, the soon page, teachers */
 .ord-label{font-family:var(--f-type);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
 .ord-grid{display:grid;gap:10px}@media (min-width:760px){.ord-grid{grid-template-columns:1fr 1fr}}

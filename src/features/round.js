@@ -67,7 +67,7 @@ ACT.rdHard=()=>{const k=rdKey();nbSet("hard."+k,rdHard(k)?0:1);save();rdStart(k)
 IN.rdType=t=>{const k=rdKey();if(k&&GS[k])GS[k].typed=t.value};
 /* the number keys choose, and Enter goes on */
 document.addEventListener("keydown",e=>{const k=rdKey();if(!k||e.ctrlKey||e.metaKey||e.altKey||$("dialog[open]"))return;const t=e.target;
-  if(e.key==="Enter"&&t&&t.id==="rd-type"){e.preventDefault();GS[k].typed=t.value;const go=$("#main .rd [data-act='rdTyped']");if(go)go.click();return}
+  if(e.key==="Enter"&&t&&t.id==="rd-type"){e.preventDefault();GS[k].typed=t.value;const go=$("#main .rd .rd-type .btn");if(go)go.click();return}
   if(typing(t))return;
   if(/^[1-9]$/.test(e.key)){const b=$$("#main .rd [data-act='rdAns']:not([disabled]),#main .rd [data-act='rdAct']:not([disabled])")[+e.key-1];if(b){e.preventDefault();b.click()}}
   else if(e.key==="Enter"&&!(t&&t.closest&&t.closest("button,a,summary"))){const b=$("#main .rd [data-act='rdNext']");if(b){e.preventDefault();b.click()}}});

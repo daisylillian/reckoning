@@ -7,9 +7,6 @@
 .q-actions .btn.copyq:hover{border-style:solid}
 
 /* Glossary: one row of group chips, then the lines a term is named in */
-.gl-chips{margin:0 0 12px}
-.gl-more{margin:6px 0 0}
-.gl-more>summary{cursor:pointer;font-family:var(--f-ui);font-size:max(var(--fmin),0.86rem);color:var(--muted)}
 .gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 
 /* People: the map beside who is tied to whom */

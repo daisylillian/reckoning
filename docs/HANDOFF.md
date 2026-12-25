@@ -329,6 +329,14 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Notes for each act** (`src/content/actnotes.js`, `ACT_NOTES`), folded under the boards in Classroom.
 - **Through the year** has twelve days (`YR_ORDER`, `yrToday`, charms in `YR_ART`).
 
+### Version 53: plain at Must know, the glossary, the bells
+- **Must know in plain words**: see “Plain first” in `CONTENT-SCHEMA.md`. `beatsHTML` in `05-play.js` sets each moment beside its Timeline picture.
+- **Glossary and Name the method**: `src/features/words.js`, `zz-82-words.css`. The card changes in place (`ACT.glOpen`), and on a phone it moves under the group you tapped.
+- **Edna's list as servants' bells**: `src/features/bells.js`, `zz-84-bells.css`; the mechanics stay in `secrets.js`. Three new ones: `learn-line`, `perfect-terms`, `town-lit`.
+- **Classroom**: boards down the side in the order of a lesson (`CLS_GROUPS`), one select for what they are about, and the timer as a mantel clock (`clsDial`). Styles in `zz-86-boards.css`.
+- **Keyboard place**: `focusWas` and `focusBack` in `01-app-core.js` put the focus back after every redraw. A handler that moves the focus itself still wins.
+- **Paper**: the listeners at the end of `reach.js` borrow the bright lighting while a page is printing. `zz-88-safe.css` marks right and wrong with a tick and a cross, and covers Windows high contrast.
+
 ## The desktop scale (25 Dec 2026)
 - `src/styles/zz-90-desk.css`, from 1101px up. One root size (14.12px) scales everything, because the styles are in rem. `--page` (1320 to 1520px, 84vw) is the one page width: header, tabs, trail, page and footer all use it. Phones and tablets are untouched.
 - `--fmin` (12.5px there, 0 elsewhere) is the smallest letter: small text is written `font-size:max(var(--fmin),.78rem)`. Do the same for any new size under .9rem.

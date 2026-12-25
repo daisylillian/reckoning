@@ -100,7 +100,7 @@ function openExplode(id,opener){
   const q=QUOTE(id);if(!q||!q.ex){toast("There is nothing to look closer at here yet");return}
   const d=$("#dlg");V.exId=id;if(opener)V.exOpener=opener;d.innerHTML=exHTML(id);wordHelp(d);d.className="ex-dlg";d.dataset.who=q.who;d.dataset.actn=q.act;
   openDlg(d);d.scrollTop=0;const h=$("#ex-title");if(h)h.focus({preventScroll:true});
-  try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon()}}catch(e){}
+  try{const k="ex."+id;U.notes.seenEx=U.notes.seenEx||{};if(!U.notes.seenEx[id]){U.notes.seenEx[id]=1;saveSoon();if(QB.every(q=>!q.ex||U.notes.seenEx[q.id]))setTimeout(()=>eggDo("town-lit"),900)}}catch(e){}
   try{eggCheckEx()}catch(e){}
 }
 function exRedraw(){const d=$("#dlg");if(d.open&&V.exId){const y=d.scrollTop,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.dataset&&ae.dataset.act?[ae.dataset.act,ae.dataset.v]:null;

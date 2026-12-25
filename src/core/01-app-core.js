@@ -202,7 +202,7 @@ const SUB={
  exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
- games:()=>[["games","All games"],["games.review","Review today"],["games.word","Class word"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
+ games:()=>[["games","All games"],["games.review","Review today"],["games.word","Class word"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.terms","Name the method"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
@@ -223,6 +223,17 @@ function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=
 /* the running foot, as at the bottom of a programme's pages: the play, the part of the guide, the page */
 function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";const tab=TABOF[r.v]||r.v,g=TABS.findIndex(x=>x.some(t=>t[0]===tab)),t=routeTitle(r),part=g>=0?GROUP_NAMES[g]:"";
   f.innerHTML=`<i>An Inspector Calls</i>${part?`<span>${esc(part)}</span>`:""}${t&&t!==part&&t.toLowerCase()!==part.toLowerCase()?`<span>${esc(t)}</span>`:""}`}
+/* A redraw replaces the page, so somebody using the keyboard would be sent back to the top. focusWas notes which control had the focus
+   (its data attributes, and which of several alike) and focusBack finds it again; if it has gone, the control now nearest to its place. */
+const FOCUSABLE="button,summary,input,textarea,select,a[href],[tabindex='0']";
+const focusSig=el=>el.tagName+(el.id?"#"+el.id:"")+[...el.attributes].filter(x=>x.name.startsWith("data-")).map(x=>x.name+"="+x.value).join(" ");
+function focusWas(){const m=$("#main"),el=document.activeElement;if(!el||el===m||!m.contains(el))return null;
+  const all=$$(FOCUSABLE,m),name=focusSig(el),typed=el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&["text","search"].includes(el.type));
+  return {name,at:all.indexOf(el),nth:all.filter(x=>focusSig(x)===name).indexOf(el),sel:typed?[el.selectionStart,el.selectionEnd]:null}}
+function focusBack(w){if(!w)return;const m=$("#main"),cur=document.activeElement;if(cur&&cur!==document.body&&m.contains(cur))return;
+  const all=$$(FOCUSABLE,m),ok=x=>x&&!x.disabled&&x.offsetParent!==null,same=all.filter(x=>focusSig(x)===w.name);
+  const el=[same[w.nth],same[0]].find(ok)||all.slice(Math.max(0,w.at)).find(ok)||all.filter(ok).pop();if(!el)return;
+  try{el.focus({preventScroll:true});if(w.sel&&el.setSelectionRange)el.setSelectionRange(w.sel[0],w.sel[1])}catch(e){}}
 let RENDERS=0;
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
@@ -234,6 +245,7 @@ function render(keep){
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
+  const was=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):r.v==="play"&&V.tl?String(V.tl.n):(S.lastAct||"1");   /* the banner is lit for the act in front of you */
@@ -256,6 +268,7 @@ function render(keep){
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
   if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
+  else focusBack(was);
 }
 const rerender=()=>render(true);
 function subnav(r){

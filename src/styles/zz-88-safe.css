@@ -1,0 +1,11 @@
+/* A right or wrong answer never depends on colour alone */
+.choices .opt.right::after{content:" ✓" / " right";font-weight:700}
+.choices .opt.wrong::after{content:" ✗" / " your answer";font-weight:700}
+.rd-wall .faces .opt:is(.right,.wrong)::after,.choices .lk-opt::after{content:none}
+/* Windows high contrast: say which button is pressed, where you are, and which answer was right */
+@media (forced-colors:active){
+ :is(button,summary)[aria-pressed="true"],[aria-current="true"],[aria-current="page"]{outline:3px solid Highlight;outline-offset:-3px}
+ .opt.right{outline:3px solid Highlight;outline-offset:-3px}.opt.wrong{outline:2px dashed CanvasText;outline-offset:-3px}
+ .cover,.board,.card,.gl-card,.bl-card{border:1px solid CanvasText}
+ .secret.found .bl-m,.secret.found .bl-r,.secret.found .bl-t{fill:Highlight}
+}

@@ -33,6 +33,8 @@ const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; k
 ```
 Aim for 50–70 quotations, every character and act covered. A quotation without `ex` appears everywhere but has no Look closer button. Ids are `q` plus digits.
 
+**Plain first.** `ACTS[].onstage` is the Must know version (short sentences, what happens and nothing else) and `ACTS[].detail`, line for line beside it, is what Useful adds. `IDEAS[].plain` and `PEOPLE[].plain` do the same for `summary`. Write the plain one for somebody who has seen the play once.
+
 ## `people.js`: `PEOPLE`
 ```js
 const PEOPLE=[{id:"sheila",           // inspector, birling, sybil, sheila, gerald, eric, eva, edna
@@ -123,7 +125,7 @@ const STEPS=[{n:1, id:"read", title:"Read the question", tag:"A one-line motto (
 Step ids drive the “More help for this step” links (`read`, `stance`, `moments`, `closer`, `write`, `stretch`).
 
 ## `glossary.js`: `TERMS`
-`const TERMS={"dramatic-irony":{term:"Dramatic irony", g:"Language", def:"…", eg:"q07", use:"A sentence using it about that line."}, …}`. The Glossary page (`#glossary`) groups by `g`. Ids are what `ex.method` uses. Cover dramatic irony, stage direction, entrance and exit, cliffhanger, mouthpiece, morality play, well-made play, cyclical structure, foil, euphemism, imperative, rhetoric, hyperbole and so on.
+`const TERMS={"dramatic-irony":{term:"Dramatic irony", g:"Language", def:"…", eg:"q07", use:"A sentence using it about that line."}, …}`. The Glossary page (`#glossary[.<term>]`) groups by `g`; a picture for each group is in `GL_SYM` (`src/features/words.js`). `TERMS_CORE` lists the ids shown at Must know; the rest appear from Useful. The meaning is also the question in Name the method, with the word itself blanked, so do not give the answer away in other words. Ids are what `ex.method` uses. Cover dramatic irony, stage direction, entrance and exit, cliffhanger, mouthpiece, morality play, well-made play, cyclical structure, foil, euphemism, imperative, rhetoric, hyperbole and so on.
 
 ## `games.js`
 ```js

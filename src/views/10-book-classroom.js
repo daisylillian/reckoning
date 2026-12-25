@@ -27,6 +27,12 @@ function clsDoNow(){
   if(a&&arr(a.onstage)[0])extra.push({q:`What happens in ${actLabel(a.n)}, in two sentences?`,a:String(a.reveals||a.turning||"")});
   if(!p&&!a){const d=soonDoNow();return d.slice(0,2).concat(qs).slice(0,5)}
   return qs.concat(extra).slice(0,5)}
+/* the timer as a mantel clock: the red slice is the time that is left, and it closes as the minutes go */
+function clsDial(){const all=(V.clsTm||5)*60,f=T&&T.id==="cls"?Math.max(0,T.left/all):1,pt=(a,r)=>(100+r*Math.sin(2*Math.PI*a)).toFixed(1)+" "+(100-r*Math.cos(2*Math.PI*a)).toFixed(1);
+  const slice=f>.999?`<circle class="cd-r" cx="100" cy="100" r="66"/>`:f>.001?`<path class="cd-r" d="M100 100L${pt(0,66)}A66 66 0 ${f>.5?1:0} 1 ${pt(f,66)}Z"/>`:"";
+  return `<svg viewBox="0 0 200 226" aria-hidden="true" focusable="false"><path class="cd-c" d="M14 222V104C14 50 52 12 100 12S186 50 186 104V222Z"/><path class="cd-c" d="M4 212H196V224H4Z"/><circle class="cd-f" cx="100" cy="100" r="76"/>${slice}${Array.from({length:12},(_,i)=>`<path class="cd-k" d="M${pt(i/12,i%3?70:65)}L${pt(i/12,75)}"/>`).join("")}<path class="cd-h" d="M100 100L${pt(f,60)}"/><circle class="cd-h" cx="100" cy="100" r="4"/><path class="cd-d" d="M70 194H130"/></svg>`}
+ACT.clsTime=b=>{V.clsTm=+b.dataset.v;if(T&&T.id==="cls")T=null;rerender()};
+setInterval(()=>{if(T&&T.id==="cls"&&T.running){const d=$("#cl-dial");if(d)d.innerHTML=clsDial()}},1000);
 function boardBody(k){
   if(k==="donow"){const dn=V.clsDn||(V.clsDn=clsDoNow());return `<ol class="board-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p>${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="donow">New Do Now</button></p>`}
   if(k==="quote"){const pool=focusQ(true);const id=V.clsQ&&QUOTE(V.clsQ)?V.clsQ:(pool[0]&&pool[0].id);if(!id)return empty("No quotations yet");
@@ -59,16 +65,23 @@ function boardBody(k){
     return `<div class="bingo" role="group" aria-label="Bingo card">${b.card.map(id=>{const t=TERM(id);return `<button type="button" class="bingo-cell${b.on[id]?" on":""}" data-act="bingoTog" data-id="${esc(id)}" aria-pressed="${!!b.on[id]}">${esc((t&&t.term)||id)}</button>`}).join("")}</div>
     <p class="note">Listen to the line. Mark the method on your card if the line uses it.</p>${b.called&&QUOTE(b.called)?`<figure class="quote board-quote"><blockquote class="q-text"><p>${qtext(QUOTE(b.called))}</p></blockquote></figure><p>${hold(arr(QUOTE(b.called).ex.method).map(m=>esc((TERM(m)||{}).term||m)).join(", "))}</p>`:""}
     <p class="row"><button type="button" class="btn pri" data-act="bingoCall">Call a line</button><button type="button" class="btn" data-act="bingoNew">New card</button><button type="button" class="btn" data-act="printPage" data-what="bingo">Print this card</button></p>`}
-  if(k==="timer")return `<div class="board-timers">${[1,3,5,10].map(m=>clockHTML("cls"+m,m,m+" minute"+(m>1?"s":""))).join("")}</div>`;
+  if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
-VIEWS.classroom=()=>`${head("In the classroom","Classroom","Big, plain boards for the front of the room. Press Present in the bar for larger text. Answers stay covered until you tap them.")}
-  <div class="row cls-tools"><button type="button" class="btn pri" data-act="clsBoardMode">Board mode</button><button type="button" class="btn" data-act="clsFull">Full screen</button><button type="button" class="btn" data-act="clsCopy">Copy text</button><button type="button" class="btn" data-act="printPage" data-what="board">Print</button></div>
+/* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
+const CLS_GROUPS=[["Start",["donow","word","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
+const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
+  const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
+  return `<div class="cl-nav cls-pick" role="group" aria-label="Boards">${CLS_GROUPS.map(([h,ks,sym])=>`<div class="cl-g"><h3 class="cl-h">${clsSym(sym)}${h}</h3><div class="cl-bs">${ks.map(at).filter(Boolean).map(btn).join("")}</div></div>`).join("")}${rest.length?`<div class="cl-g"><div class="cl-bs">${rest.map(btn).join("")}</div></div>`:""}</div>`};
+const clsAbout=()=>{const f=clsFocus(),v=f.k==="all"?"all":f.k+"."+f.id,o=(val,l)=>`<option value="${esc(val)}"${val===v?" selected":""}>${esc(l)}</option>`;
+  return `<label class="cl-f" for="cls-fid"><span class="lab">Questions about</span><select id="cls-fid" data-ch="clsFocusId">${o("all","The whole play")}<optgroup label="A person">${PPL.map(p=>o("person."+p.id,p.name)).join("")}</optgroup><optgroup label="An act">${ACTL.map(a=>o("act."+a.n,actLabel(a.n))).join("")}</optgroup></select></label>`};
+VIEWS.classroom=()=>`${head("In the classroom","Classroom","Choose a board. Answers stay covered until you tap them. Present, at the top, makes the text larger.")}
+  <div class="cl">${clsNav()}<div class="cl-r">
+  <div class="cl-bar">${clsAbout()}<div class="cl-f cls-up" role="group" aria-label="We have read up to"><span class="lab">We have read up to</span><span class="seg">${segBtns("clsUp",clsUp(),ACTL.filter(a=>actNo(a.n)>0&&a.n!=="end").map(a=>[String(actNo(a.n)),actLabel(a.n)]).concat([["","The end"]]))}</span></div>
+  <div class="row cls-tools"><button type="button" class="btn sm pri" data-act="clsBoardMode">Board mode</button><button type="button" class="btn sm" data-act="clsFull">Full screen</button><button type="button" class="btn sm" data-act="clsCopy">Copy text</button><button type="button" class="btn sm" data-act="printPage" data-what="board">Print</button></div></div>
   <button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button>
-  <div class="row cls-focus" role="group" aria-label="What the boards follow"><span class="lab">Boards follow</span><span class="seg">${segBtns("clsFocusKind",clsFocus().k,[["all","The whole play"],["person","A person"],["act","An act"]])}</span>${clsFocus().k==="person"?`<label class="sr" for="cls-fid">Person</label><select id="cls-fid" data-ch="clsFocusId">${PPL.map(p=>`<option value="${p.id}"${clsFocus().id===p.id?" selected":""}>${esc(p.name)}</option>`).join("")}</select>`:clsFocus().k==="act"?`<label class="sr" for="cls-fid">Act</label><select id="cls-fid" data-ch="clsFocusId">${ACTL.map(a=>`<option value="${a.n}"${String(clsFocus().id)===String(a.n)?" selected":""}>${esc(actLabel(a.n))}</option>`).join("")}</select>`:""}</div>
-  <div class="row cls-up" role="group" aria-label="We have read up to"><span class="lab">We have read up to</span><span class="seg">${segBtns("clsUp",clsUp(),[["","The whole play"]].concat(ACTL.filter(a=>actNo(a.n)>0).map(a=>[String(actNo(a.n)),actLabel(a.n)])))}</span></div>
-  <div class="row cls-pick" role="group" aria-label="Boards">${BOARDS.map(([k,l])=>`<button type="button" class="tog" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`).join("")}<button type="button" class="tog" data-act="tglS" data-k="present" aria-pressed="${!!S.present}">Present</button></div>
-  <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}>${boardBody(V.cls)}</section>`;
-ACT.clsPick=b=>{V.cls=b.dataset.k;rerender()};
+  <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}><h3 class="cl-t">${esc((BOARDS.find(x=>x[0]===V.cls)||["",""])[1])}</h3>${boardBody(V.cls)}</section></div></div>`;
+ACT.clsPick=b=>{V.cls=b.dataset.k;rerender();if(!matchMedia("(min-width:861px)").matches){const c=$("#main .cl-r");if(c)c.scrollIntoView({block:"start"})}};
 /* Board mode hides everything but the board (Escape or the button leaves it); Full screen asks the browser, and falls back to Board mode */
 ACT.clsBoardMode=()=>{if(R.dataset.boardmode!==undefined)delete R.dataset.boardmode;else{R.dataset.boardmode="";toast("Press Escape to leave board mode")}};
 ACT.clsFull=()=>{const el=$("#board");const no=()=>toast("Full screen isn’t available here: try Board mode");try{const p=el&&el.requestFullscreen?el.requestFullscreen():null;if(!p)no();else if(p.catch)p.catch(no)}catch(e){no()}};
@@ -76,8 +89,7 @@ ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&R.dataset.boardmode!==undefined)delete R.dataset.boardmode});
 window.addEventListener("hashchange",()=>{if(R.dataset.boardmode!==undefined&&!/^#classroom/.test(location.hash))delete R.dataset.boardmode});
 ACT.clsUp=b=>{V.clsUp=b.dataset.v;V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
-ACT.clsFocusKind=b=>{V.clsF={k:b.dataset.v,id:b.dataset.v==="person"?"birling":b.dataset.v==="act"?"1":""};V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
-CH.clsFocusId=t=>{V.clsF=Object.assign({},clsFocus(),{id:t.value});V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
+CH.clsFocusId=t=>{const [k,id]=t.value.split(".");V.clsF={k,id:id||""};V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerender()};
 ACT.bingoTog=b=>{const o=V.bingo.on;o[b.dataset.id]=!o[b.dataset.id];rerender()};
 ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed(q.act));V.bingo.called=l[Math.floor(Math.random()*l.length)].id;rerender()};

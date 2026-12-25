@@ -64,7 +64,7 @@ function lnView(){
   const q=QUOTE(st.id),r=lnRec(st.id);
   const row=id=>{const x=QUOTE(id),s=lnState(id);return `<li><button type="button" class="ln-r" data-act="lnGo" data-k="${id}" aria-current="${id===st.id}"><i class="ln-b ${s}${lnDue(id)?" due":""}" aria-hidden="true"></i><span>${esc(x.text)}</span><small>${lnDue(id)?"Due today":s?s==="b"?"Known":"Learned":esc(x.sd?"Stage direction":whoFirst(x.who))}</small></button></li>`};
   return `${head("Quotes","Learn your lines","Five short goes at one line. Then it comes back tomorrow, in three days, in a week and in three weeks, so that it stays.")}
-  <div class="ln-two"><aside class="ln-side" aria-label="The lines you know"><div class="ln-mir">${ART.learn?ART.learn.mirror(core.map(lnState)):""}<span class="ln-face" aria-hidden="true">${q.who&&q.who!=="sd"?faceArt(q.who):artOf("learn","lamp")}</span></div>
+  <div class="ln-two"><aside class="ln-side" aria-label="The lines you know"><div class="ln-mir" data-egg="mirror">${ART.learn?ART.learn.mirror(core.map(lnState)):""}<span class="ln-face" aria-hidden="true">${q.who&&q.who!=="sd"?faceArt(q.who):artOf("learn","lamp")}</span></div>
     <p class="ln-n"><b>${lit}</b> of ${core.length} core lines learned</p><p class="note">${lit?"A bulb lights when you know a core line. It burns brighter if you still know it a week later.":"Learn a core line from memory and a bulb lights."}</p></aside>
    <section class="ln-card" aria-label="Learning one line"><p class="ln-cue"><b>${esc(q.sd?"Stage direction":whoName(q.who))}</b> ${esc(actLabel(q.act))}${q.moment?`, ${esc(q.moment)}`:""}</p>
     <ol class="ln-steps">${LN_STEPS.map((t,i)=>{const off=st.back&&i<3;return `<li${off?' class="off"':""}><button type="button" data-act="lnStep" data-n="${i}"${i===st.step?' aria-current="step"':""}${i>st.step&&!(r&&i<4)?" disabled":""}><i>${i+1}</i><span>${t}</span></button></li>`}).join("")}</ol>
@@ -81,7 +81,7 @@ ACT.lnLook=()=>{V.ln.look=!V.ln.look;rerender()};
 IN.lnType=t=>{V.ln.typed=t.value};
 ACT.lnCheck=()=>{const st=V.ln,q=QUOTE(st.id);st.res=lnMark(q.text,st.typed);const r=st.res;if((r.got||r.extra.length)&&r.got<r.of&&lnRec(st.id))lnPut(st.id,1,0);rerender();const b=$("#main .ln-go .btn");if(b)b.focus({preventScroll:true})};
 ACT.lnAgain=()=>{const st=V.ln;if(!st.typed&&lnRec(st.id))lnPut(st.id,1,0);st.res=null;st.typed="";rerender();const t=$("#ln-t");if(t)t.focus({preventScroll:true})};
-ACT.lnGot=()=>{const st=V.ln,r=lnRec(st.id),n=!r?1:r.due<=dayIndex()?Math.min(LN_GAPS.length,r.n+1):r.n;if(!r||r.due<=dayIndex()){lnPut(st.id,n,LN_GAPS[n-1]);bump("learn")}st.step=4;st.res=null;rerender()};
+ACT.lnGot=()=>{const st=V.ln,r=lnRec(st.id),n=!r?1:r.due<=dayIndex()?Math.min(LN_GAPS.length,r.n+1):r.n;if(!r||r.due<=dayIndex()){lnPut(st.id,n,LN_GAPS[n-1]);bump("learn")}st.step=4;st.res=null;rerender();eggDo("learn-line")};
 ACT.lnPick=b=>{V.ln.pick=b.dataset.k;rerender()};
 CH.lnDeck=t=>{V.lnDeck=t.value;const id=lnNext("");if(id)lnOpen(id);rerender()};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&e.target&&e.target.id==="ln-t"){e.preventDefault();V.ln.typed=e.target.value;ACT.lnCheck()}});

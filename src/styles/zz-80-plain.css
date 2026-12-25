@@ -1,0 +1,14 @@
+/* What happens, one moment at a time: a picture, a plain line or two, and the detail from Useful (act pages) */
+.beats.bt{display:grid;gap:16px 28px;margin:14px 0 4px}
+.beats.bt .beat{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.beats.bt .beat.has-pic{grid-template-columns:clamp(96px,9vw,128px) minmax(0,1fr);gap:0 14px;align-items:start}
+.beats.bt .bt-pic{display:block;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.beats.bt .bt-pic svg{display:block;width:100%;height:auto}
+.beats.bt .bt-t{position:relative;padding-left:2.3em}
+.beats.bt .beat::before{display:none}
+.beats.bt .bt-t::before{content:counter(beat);position:absolute;left:0;top:.1em;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;border:1.5px solid var(--port);color:var(--port)}
+.beats.bt .bt-t p{margin:0;max-width:60ch}
+.beats.bt .bt-more{margin-top:7px!important;color:color-mix(in oklab,var(--ink),transparent 16%);font-size:.95em}
+@media (min-width:1101px){.beats.bt{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px}}
+@media (max-width:560px){.beats.bt .beat.has-pic{grid-template-columns:minmax(0,1fr);gap:8px}.beats.bt .bt-pic{max-width:220px}}
+.plain-lead{font-size:1.1em;line-height:1.55;max-width:62ch}

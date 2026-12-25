@@ -1,0 +1,38 @@
+/* Below stairs: a board of servants’ bells (src/features/bells.js) */
+.bl{--wood:#2e1c17;--wood-2:#4d3225;--brass:#dcb45f;--dull:#8b7260;display:grid;gap:20px 30px;margin-top:4px}
+.bl-w{background:var(--wood);border:8px solid var(--wood-2);padding:12px 14px 14px;color:#f1e4cf;min-width:0}
+.bl-top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bl-top .meter{margin:0;display:block}.bl-top .meter .mono{color:#f1e4cf;font-family:var(--f-head);font-size:1.15rem}
+.bl .bl-f{background:none;border-color:#8b7260}
+html .bl .bl-f button{background:none;color:#f1e4cf;border-color:#8b7260}
+html .bl .bl-f button[aria-pressed="true"]{background:#dcb45f;color:#2e1c17;border-color:#dcb45f}
+.bl-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:0}
+.bl-g li{margin:0;padding:0;border-top:7px solid var(--wood-2)}
+.secret{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;padding:0 2px 6px;--b:var(--dull)}
+.secret::before,.secret::after{content:none!important}
+.secret.found{--b:var(--brass);padding:0 2px 6px;grid-column:auto}
+.secret>span{display:block;font-family:var(--f-lab);font-size:max(var(--fmin,0px),.8rem);line-height:1.1;color:#c9b49b}
+.secret.found>span{color:#f6e2b4}
+.secret[aria-pressed="true"]{background:rgba(241,228,207,.16)}
+.secret[aria-pressed="true"]>span{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.secret:hover{background:rgba(241,228,207,.1)}
+.secret:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.secret.off{opacity:.22}
+.bl-s{display:block;width:44px;max-width:100%;height:auto;margin:-1px auto 0}
+.bl-c{fill:none;stroke:var(--b);stroke-width:2.2;stroke-linecap:round}
+.bl-m,.bl-r,.bl-t{fill:var(--b)}
+.bl-gl{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;opacity:0}.secret.found .bl-gl{opacity:.75}
+.bl-b{transform-origin:24px 20px;transform-box:view-box}
+.secret.rung .bl-b{animation:bl-ring 1.5s cubic-bezier(.3,.6,.4,1)}
+@keyframes bl-ring{0%{transform:rotate(0)}10%{transform:rotate(17deg)}25%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}55%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+html[data-calm] .secret.rung .bl-b{animation:none}
+@media (prefers-reduced-motion:reduce){.secret.rung .bl-b{animation:none}}
+.bl-card{align-self:start;background:var(--card);border:1px solid var(--ink);outline:1px solid var(--rule);outline-offset:-6px;padding:20px 22px 16px}
+.bl-no{display:flex;justify-content:space-between;gap:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:3px double var(--red);font-family:var(--f-head);font-style:italic;color:var(--red)}
+.bl-no span{color:var(--muted);text-align:right}
+.bl-card .riddle{font-family:var(--f-head);font-style:normal;font-size:1.36rem;line-height:1.3;margin:0 0 12px}
+.bl-card .reveal{border:0;padding:0;margin:0 0 12px;font-size:1.05rem;line-height:1.5}
+.bl-card .hint{margin:0 0 12px}.bl-card .hint summary{cursor:pointer;color:var(--red);min-height:26px}.bl-card .hint p{margin:4px 0 0}
+.bl-nav{margin:0;justify-content:space-between}
+@media (min-width:861px){.bl{grid-template-columns:minmax(0,1fr) clamp(300px,30vw,400px)}.bl-card{position:sticky;top:62px}}
+@media (max-width:860px){.bl-g .bl-in{grid-column:1/-1;border:0;padding:6px 0 14px;color:var(--ink)}.bl-g{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}

@@ -84,4 +84,4 @@ html[data-calm] .md-fig *{animation:none!important}
 .an-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.an-g .lh{margin:12px 0 2px}.an-g p{margin:0 0 6px}
 .an-slips{margin:0}.an-slips dt{font-weight:600;margin-top:6px}.an-slips dd{margin:0 0 6px}
 @media (max-width:760px){.an-g{grid-template-columns:1fr}.an>summary{display:block}.an-a{margin-right:8px}}
-@media (min-width:1101px){.cls-tools,.cls-focus,.cls-up{display:inline-flex;margin:0 26px 10px 0;vertical-align:top}}
+

@@ -13,6 +13,10 @@ VIEWS.play=(a,b)=>{
   ${panel("irony","Dramatic irony",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
   ${nextStep([ACTL[0]&&["Start with "+actLabel(ACTL[0].n),"Onstage beats, stagecraft and the lines to know.",`data-go="act.${ACTL[0].n}"`],["Meet the people","Who they are, and who changes.",`data-go="people"`]])}`};
 VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in the family played a part in Eva Smith’s story. Priestley does not tell it in the order it happened.")}<section class="panel flat">${loomArt()}${chainWrap()}</section>`;
+/* what happens, one moment at a time: the picture from the Timeline, a plain line or two, and from Useful the detail worth adding */
+const beatsHTML=x=>{const beats=arr(x.onstage),more=arr(x.detail),ms=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[x.n]||{}).moments);
+  const pic=i=>{const k=ms.findIndex(m=>m.beat===i),n=x.n==="end"&&i===0?"3.6":k>=0?x.n+"."+(k+1):"";return n?artOf("moment",n):""};
+  return beats.length?`<ol class="beats bt">${beats.map((b,i)=>{const p=pic(i);return `<li class="beat${p?" has-pic":""}">${p?`<span class="bt-pic" aria-hidden="true">${p}</span>`:""}<div class="bt-t"><p>${richBeat(b)}</p>${more[i]?`<p class="bt-more" data-d="2">${rich(more[i])}</p>`:""}</div></li>`}).join("")}</ol>`:""};
 VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The play","Act "+esc(a||""))}${empty("This act is not written yet","Try the list of acts.")}${goBtn("play","The play")}`;
   if(!frAllowed(x.n))return `${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),"")}${frLocked(x.n)}`;
@@ -22,7 +26,7 @@ VIEWS.act=a=>{
   const body=`${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),pick(x,"summary","lede")||"")}
   ${coverArt(String(x.n))}
   <div class="row act-bar"><button type="button" class="btn sm" data-act="markStudied" data-p="act.${x.n}" aria-pressed="${done}">${done?"Marked as read":"Mark as read"}</button>${prev?goBtn("act."+prev.n,"← "+actLabel(prev.n),"sm"):""}${next?goBtn("act."+next.n,actLabel(next.n)+" →","sm"):""}</div>
-  ${panel("onstage","What happens onstage",beats.length?`<ol class="beats">${beats.map(b=>`<li class="beat">${richBeat(b)}</li>`).join("")}</ol>`:"")}
+  ${panel("onstage","What happens onstage",beatsHTML(x))}
   ${panel("learn","What we learn, and the turning point",(x.reveals?`<h4 class="lh">What is revealed</h4><p>${cover(rich(x.reveals))}</p>`:"")+(x.turning?`<h4 class="lh">The turning point</h4><p>${cover(rich(x.turning))}</p>`:""))}
   ${panel("stagecraft","Stagecraft",plist(x.stage,"stage"))}
   ${panel("irony","Dramatic irony",plist(x.irony),{d:2})}

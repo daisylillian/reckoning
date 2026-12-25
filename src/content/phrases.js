@@ -37,6 +37,6 @@ const PHRASES={
   "Word hunt":"Find the key word in a quotation.",
   "My notebook":"Everything you have kept.",
   "Classroom":"Tools for the front of the room.",
-  "Edna’s list":"The secrets you have found.",
+  "Edna’s list":"Secrets to find.",
   "Resources":"Videos, readings and audio."
 };

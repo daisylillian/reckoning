@@ -51,21 +51,6 @@ html[data-calm] .oa>.oa-i{animation:none!important}
 .oa .decode-step::before{display:none}
 .oa.all .oa-i+.oa-i{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
 
-/* Glossary: a list of words that open */
-.glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:6px 0 0}
-.gl-item{background:none;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;box-shadow:none;padding:0}
-.gl-item[hidden]{display:none}
-.gl-item>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:9px 2px 8px;min-height:40px;font-family:var(--f-head);font-size:1.12rem;font-weight:500;color:var(--ink);font-stretch:normal}
-.gl-item>summary::-webkit-details-marker{display:none}
-.gl-item>summary::after{content:"+";font-family:var(--f-ui);font-weight:400;color:var(--red);font-size:1.1rem;line-height:1}
-.gl-item[open]>summary::after{content:"–"}
-.gl-item>summary:hover{color:var(--red)}
-.gl-item[open]{grid-column:1/-1;border-bottom:1px solid var(--ink);border-top:1px solid var(--ink);margin-top:-1px;padding:0 0 10px}
-.gl-item[open]>summary{font-size:1.4rem;color:var(--red)}
-.gl-body{max-width:74ch}.gl-body>p{margin:0 0 8px}.gl-def{font-size:1.06rem}
-@media (max-width:1000px){.glossary{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
-@media (max-width:640px){.gl-item>summary{font-size:1.02rem;min-height:44px}}
-
 /* Trace: the act is the button, the line is the button */
 .tr-step{grid-template-columns:minmax(0,1fr);min-height:0;padding:11px 0 11px 78px;gap:0}
 button.tr-no{cursor:pointer;color:var(--string);padding:0}

@@ -189,15 +189,42 @@ const JOURNEYS = {
     ok(await page.$$eval(".chain.revealed", c => c.length) > 0, "the choice carries to the play page");
     clean(errors); await ctx.close();
   },
+  async "Name the method: a full round, choices and typed"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games.terms");
+    for (let i = 0; i < 8; i++) {
+      const opts = await page.$$eval("#main .rd .opt", o => o.map(x => x.dataset.k)), shown = (await page.textContent("#main .tmq-d")).split(/\s+/);
+      ok(opts.length === 4, "word " + (i + 1) + " has four choices");
+      // the question is the glossary's meaning with the word itself blanked, so the right choice is the one whose meaning fits word for word
+      const right = opts.find(k => { const d = C.TERMS[k].def.split(/\s+/); return shown.every((w, n) => w.includes("____") || w === d[n]); });
+      ok(!!right, "the meaning belongs to one of the choices");
+      await page.click(`#main .rd .opt[data-k="${right}"]`); await page.waitForTimeout(60);
+      ok(await page.$(`#main .rd .opt.right[data-k="${right}"]`) !== null, "and it is marked right");
+      await page.click("#main .rd [data-act='rdNext']"); await page.waitForTimeout(60);
+    }
+    ok(/8 of 8/.test(await page.textContent("#main .big")), "eight of eight");
+    ok((await store(page, "rk-u-eggs") || "").includes(eggs.find(e => e.how === "perfect-terms").id), "a perfect round answers one of Edna’s bells");
+    clean(errors); await ctx.close();
+  },
+  async "the keyboard keeps its place when a page is redrawn"() {
+    const { ctx, page, errors } = await fresh();
+    for (const [route, sel] of [["classroom", '[data-act="clsPick"][data-k="hinge"]'], ["classroom", '[data-act="clsNew"]'], ["glossary", '.gl-item[data-k="tone"]'], ["edna", '[data-act="blKind"][data-v="word"]'], ["write.slips", "button[data-act]"]]) {
+      await goto(page, route); await page.locator("#main " + sel).first().focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(200);
+      ok(await page.evaluate(() => document.activeElement !== document.body && document.querySelector("#main").contains(document.activeElement)), route + ": still on the page after pressing " + sel);
+    }
+    clean(errors); await ctx.close();
+  },
   async "Edna’s list: typed words, the doorbell and Search"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "edna");
-    ok(await page.$$eval(".secret", s => s.length) === eggs.length, "the list shows every riddle");
+    ok(await page.$$eval(".secret", s => s.length) === eggs.length, "there is a bell for every secret");
+    await page.click("#main .secret >> nth=2");
+    ok((await page.textContent("#bl-card .riddle")).trim() === eggs[2].riddle, "a bell shows its riddle");
     if (typedWord) {
       await page.locator("body").click({ position: { x: 5, y: 400 } });
       await page.keyboard.type(typedWord, { delay: 20 });
       ok(await until(page, id => (localStorage.getItem("rk-u-eggs") || "").includes(id), typed.id), "typing the word finds the secret (stored in rk-u-eggs)");
-      ok(await page.$$eval(".secret.found", s => s.length) >= 1, "it moves to Found on Edna’s list");
+      ok(await page.$$eval(".secret.found", s => s.length) >= 1, "its bell is bright on Edna’s list");
       await page.keyboard.press("Escape");
     }
     const typed2 = typedAll[1];
@@ -291,6 +318,7 @@ const JOURNEYS = {
     const left = eggs.length - typedAll.length - evening;
     ok(await page.$$eval(".secret:not(.found)", s => s.length) === left, left + " secrets are still to find (the other mechanics)");
     const hint = eggs.find(e => e.how !== "type" && e.hint);
+    await page.locator("#main .secret:not(.found)").first().click();
     await page.locator("#main details.hint summary").first().click();
     ok((await page.locator("#main details.hint[open] p").first().textContent()).trim().length > 5, "a hint opens and has text");
     ok(!/\[object|undefined/.test(await page.textContent("#main")), "no stray text on Edna’s list");
@@ -434,6 +462,10 @@ const JOURNEYS = {
     ok(await count("#main .lens-item") === C.EXPLODE.length, "the five lenses show");
     await goto(page, "person.inspector");
     ok(await count("#main .path .pw") === C.PEOPLE[0].path.length && (await page.textContent("#main")).includes(C.PEOPLE[0].nick), "a person shows their nick and their path");
+    await goto(page, "glossary.foil");
+    ok(/foil/i.test(await page.textContent("#gl-w")), "a link to one word opens its card");
+    await page.click('#main .gl-item[data-k="tone"]');
+    ok(/tone/i.test(await page.textContent("#gl-w")) && await page.$eval('#main .gl-item[data-k="tone"]', b => b.getAttribute("aria-pressed")) === "true", "choosing a word opens it on the card");
     await goto(page, "glossary");
     ok(await count("#main .gl-item") === Object.keys(C.TERMS).length, "the glossary lists every term");
     await page.fill("#gl-q", "irony");
@@ -705,7 +737,10 @@ const JOURNEYS = {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");
     await page.click('[data-act="clsPick"][data-k="timer"]');
-    ok(await page.$$eval("#board .clock", c => c.length) === 4, "the timer board shows four clocks");
+    await page.click('#board [data-act="clsTime"][data-v="3"]');
+    ok((await page.textContent("#board .clock")).trim() === "03:00", "the timer board sets a clock to three minutes");
+    await page.click('#board [data-act="tStart"]');
+    ok(await until(page, () => document.querySelector("#board .clock").textContent.trim() !== "03:00"), "the clock runs");
     await page.click('[data-act="clsPick"][data-k="donow"]');
     ok(await page.$$eval("#board .board-q li", c => c.length) > 0, "the Do Now board has questions");
     await page.click("#t-present");

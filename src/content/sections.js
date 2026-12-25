@@ -23,7 +23,7 @@ const PANEL_NOTES={
 "people.cast":"Everyone in the play, with their role and their words for each act.",
 "people.arcs":"Who changes, who refuses to, and where.",
 "people.foils":"Two characters side by side show more than one alone.",
-"person.about":"What Priestley uses them for, and how he first shows them.",
+"person.about":"The first thing the audience sees or hears.",
 "person.byact":"What they do and how they change, act by act.",
 "person.quotes":"Their lines worth learning.",
 "person.chain":"What they did to Eva, and when.",

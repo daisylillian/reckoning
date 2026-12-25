@@ -191,7 +191,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.EDNA || []).forEach(e => { if (["tap", "visit", "look"].includes(e.how) && !String(e.arg || "").trim()) bad(`EDNA ${e.id}: ${e.how} needs arg`); if (e.how === "look" && !BY[e.arg]) bad(`EDNA ${e.id}: look arg ${e.arg} is not in QUOTES`); });
 }
 /* Edna’s list: the engine implements these mechanic ids (src/features/secrets.js) */
-const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins", "konami"];
+const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins", "konami", "learn-line", "perfect-terms", "town-lit"];
 const seenEdna = new Set();
 (C.EDNA || []).forEach((e, i) => {
   if (seenEdna.has(e.id)) bad(`EDNA[${i}]: duplicate id ${e.id}`); seenEdna.add(e.id);

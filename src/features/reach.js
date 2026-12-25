@@ -12,7 +12,7 @@ const RC_MQ=matchMedia("(max-width:1179px),(max-height:480px)");
  const still=()=>S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches;
  let tk=0,from=null,back=false;
  const sync=()=>{tk=0;const b=bar();if(!b)return;const slim=RC_MQ.matches,m=menu(),show=slim?b.getBoundingClientRect().bottom<=0&&!(m&&!m.hidden):scrollY>innerHeight*1.4;
-  if(show){const has=seen(btn()),n=el.querySelector(".rc-now"),t=$(".mb-now").textContent||"This page";if(n.textContent!==t)n.textContent=t;
+  if(show){const has=seen(btn()),n=el.querySelector(".rc-now"),t=$(".mb-now").textContent||routeTitle(ROUTE)||"This page";if(n.textContent!==t)n.textContent=t;
    el.toggleAttribute("data-nomenu",!has);el.querySelector('[data-reach="search"]').hidden=!find();
    el.querySelector(".rc-menu").setAttribute("aria-label",has?"Menu. This page: "+t:"Back to the top of "+t)}
   if(el.hidden===show)el.hidden=!show};
@@ -29,3 +29,9 @@ const RC_MQ=matchMedia("(max-width:1179px),(max-height:480px)");
  const m0=menu();if(m0)new MutationObserver(()=>setTimeout(()=>{if(m0.hidden){if(from!=null&&back){const y=from;window.scrollTo({top:y,behavior:"instant"});sync();const b=el.querySelector(".rc-menu");if(!el.hidden)b.focus({preventScroll:true})}from=null}soon()},0)).observe(m0,{attributes:true,attributeFilter:["hidden"]})}
 /* how much of the header goes out of sight before it sticks: everything above the tabs (or above the Menu button where the tabs are folded away) */
 function headPin(h){const t=[$("#tabs"),$("#menu-btn")].find(e=>e&&e.getClientRects().length);if(!h||!t)return 0;return Math.max(0,Math.round(t.getBoundingClientRect().top-h.getBoundingClientRect().top)-2)}
+/* paper is always light: a page printed from the dark lighting would come out in pale ink, so it borrows the bright one until the printing is done */
+{let was;const on=()=>{if(was!==undefined)return;const c=getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0],t=R.getAttribute("data-theme");
+  if(/black|dark|curtain/.test(t||"")||+c[0]+ +c[1]+ +c[2]>380||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){was=t;R.setAttribute("data-theme","hard")}};
+ const off=()=>{if(was===undefined)return;if(was===null)R.removeAttribute("data-theme");else R.setAttribute("data-theme",was);was=undefined};
+ window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
+ const q=matchMedia("print");if(q.addEventListener)q.addEventListener("change",e=>e.matches?on():off())}
