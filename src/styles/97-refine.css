@@ -9,7 +9,7 @@
 html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 
 /* ---------- controls: compact typewriter, sentence case ---------- */
-.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-size:max(var(--fmin),.78rem);font-weight:500;letter-spacing:.01em}
+.tools .tog,.tools .seg button,.otp .tog{font-family:var(--f-mono);font-size:max(var(--fmin),.78rem);font-weight:500;letter-spacing:.01em}
 .tools{gap:6px 8px;padding-top:7px;padding-bottom:7px}
 .tools .tog{min-height:32px;padding:4px 10px;border-width:1px;border-color:color-mix(in oklab,var(--ink),transparent 60%)}
 .tools .seg{border-width:1px}

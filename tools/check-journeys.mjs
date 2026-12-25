@@ -385,8 +385,25 @@ const JOURNEYS = {
     await page.fill("#gl-q", "irony");
     ok(await page.$$eval("#main .gl-item:not([hidden])", l => l.length) > 0 && await page.$$eval("#main .gl-item:not([hidden])", l => l.length) < Object.keys(C.TERMS).length, "the glossary filter narrows the list");
     await goto(page, "soon");
-    ok(await page.$eval("#pn-plans", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.SOON.plans.length, "Test soon folds each plan");
-    ok(await count("#main .six li") === C.SOON.sixSentences.length, "Test soon shows the six sentences");
+    ok(await count("#main .sn-card") === C.SOON.plans.length, "Test soon offers each route");
+    await page.click('#main .sn-card[data-go="soon.thirty.1"]'); await page.waitForTimeout(150);
+    ok(await count("#main .sn-six li") === C.SOON.sixSentences.length && await count("#main .sn-ring .rg") === C.SOON.plans[1].run.length, "a route opens on the six sentences, with a piece of the ring for each step");
+    await page.click('#main [data-act="soonShut"]'); await page.waitForTimeout(80);
+    ok(await count("#main .sn-six .cover.force:not(.shown)") === C.SOON.sixSentences.length, "the six sentences can be covered");
+    for (let i = 1; i < 5; i++) { await page.click("#main .sn-nav .btn.pri"); await page.waitForTimeout(120); }
+    await page.fill("#main .sn-plan textarea", "Priestley shows a test plan"); await page.waitForTimeout(500);
+    ok((await store(page, "rk-u-notes") || "").includes("Priestley shows a test plan"), "a plan typed on the way is saved");
+    await page.click("#main .sn-nav .btn.pri"); await page.waitForTimeout(150);
+    ok((await page.textContent("#main .sn-draft")).includes("Priestley shows a test plan"), "the plan is beside the paragraph on the next step");
+    await page.goBack(); await page.waitForTimeout(150); ok(await page.evaluate(() => location.hash) === "#soon.thirty.5", "Back goes back one step");
+    await goto(page, "soon.thirty.6"); await page.click('#main [data-act="soonDone"]'); await page.waitForTimeout(200);
+    ok(await count("#main .sn-today") === 1, "finishing a route is noted for the day");
+    await goto(page, "planner"); await page.click('#main [data-act="rpIn"][data-n="14"]'); await page.waitForTimeout(150);
+    ok(await count("#main .pl-d") === 15 && await count("#main .pl-d.test") === 1, "the planner is a calendar from today to the test");
+    const jobs0 = await count("#main .pl-day input"); await page.locator("#main .pl-day input").first().check(); await page.waitForTimeout(200);
+    ok(await count("#main .pl-day input") === jobs0 && await count("#main .pl-js .done") === 1, "ticking a job does not bring in another today");
+    await page.click("#main .pl-d.test"); await page.waitForTimeout(100); ok(await count('#main .pl-day [data-go="soon.morning.1"]') === 1, "the day of the test offers the morning route");
+    await goto(page, "soon");
     await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
     await page.locator('#main .soon-ck input').first().check(); await page.waitForTimeout(450);
     ok(/"ck"/.test(await store(page, "rk-u-notes") || ""), "a checklist tick is saved under rk-u-notes");

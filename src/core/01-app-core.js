@@ -219,7 +219,7 @@ function routeTitle(r){
   return PAGE_TITLES[r.v]||r.v}
 /* Your trail: the last 30 pages opened (key, title, time), newest first, kept in U.notes.trail */
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
-  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
+  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>{const [k,n]=x.split("\t");return k!==key&&n!==routeTitle(r)})).slice(0,30);saveSoon()}
 /* the running foot, as at the bottom of a programme's pages: the play, the part of the guide, the page */
 function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";const tab=TABOF[r.v]||r.v,g=TABS.findIndex(x=>x.some(t=>t[0]===tab)),t=routeTitle(r),part=g>=0?GROUP_NAMES[g]:"";
   f.innerHTML=`<i>An Inspector Calls</i>${part?`<span>${esc(part)}</span>`:""}${t&&t!==part&&t.toLowerCase()!==part.toLowerCase()?`<span>${esc(t)}</span>`:""}`}

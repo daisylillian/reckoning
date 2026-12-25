@@ -16,6 +16,7 @@ function crumbs(r){
   const at=TRAIL.findIndex(x=>x.key===r.key);
   if(r.v==="home")TRAIL.length=0;
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&cur.t===routeTitle(r))cur.key=r.key; /* another step of the same page */
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;

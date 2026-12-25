@@ -1288,9 +1288,6 @@ mark.ao sup{font-family:var(--f-type);font-size:max(var(--fmin),.66em);margin-ri
 .soon-q{padding-left:1.4em}.soon-q li{margin-bottom:.8em}.soon-q li::marker{font-family:var(--f-poster);color:var(--port)}
 .cover{transition:background-color .2s}
 .kw{border-radius:2px}
-.plan{display:grid;gap:10px}
-.plan-day{background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:10px 13px;box-shadow:var(--lift)}
-.plan-day.today{border:2px solid var(--red);background:color-mix(in oklab,var(--card),var(--red) 5%)}
 .tasks{padding-left:1.2em;margin:4px 0 0}
 .clock{font-family:var(--f-type);font-size:1.6rem;letter-spacing:.04em}.clock.low{color:var(--bad)}
 .clockrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -1560,7 +1557,6 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .led-reading{font-size:.96rem}
 .six{counter-reset:six;list-style:none;padding:0}.six li{counter-increment:six;position:relative;padding-left:2.4em;margin-bottom:.7em}
 .six li::before{content:counter(six);position:absolute;left:0;top:0;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;background:var(--pri);color:var(--pri-ink)}
-.plan-steps{padding-left:1.3em}.plan-steps li::marker{font-family:var(--f-poster);color:var(--port)}
 .soon-ck{list-style:none;padding:0}.soon-ck li{margin-bottom:6px}
 .about{font-size:1.04rem}.teach-items{padding-left:1.2em}
 .steps-ov{display:grid;gap:8px}
@@ -1612,11 +1608,6 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .cards.games .game-card .chip:empty{display:none}
 :root:is([data-theme="hard"],[data-theme="light"]) .cards.games .game-card{border:2px solid var(--ink);-webkit-mask:none;mask:none}
 
-/* ---------- the planner as a ration book: each day a coupon ---------- */
-.plan{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.plan-day{position:relative;border:2px dashed var(--rule-2)!important;border-radius:2px;box-shadow:none!important;padding:12px 14px 12px 16px;background:var(--card)}
-.plan-day::after{content:"";position:absolute;right:8px;top:8px;width:26px;height:30px;background:var(--rule-2);opacity:.35;-webkit-mask:var(--art-print) center/contain no-repeat;mask:var(--art-print) center/contain no-repeat}
-.plan-day.today{border:2px solid var(--red)!important}
 
 /* ---------- model answers as typed statements: a form head of double rules ---------- */
 .model-text{border-top:4px double var(--rule-2);padding-top:10px}
@@ -2429,7 +2420,7 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 html[data-read="clear"]{--f-mono:"Atkinson Hyperlegible",system-ui,sans-serif}
 
 /* ---------- controls: compact typewriter, sentence case ---------- */
-.tools .tog,.tools .seg button,.pn-all .tog,.otp .tog{font-family:var(--f-mono);font-size:max(var(--fmin),.78rem);font-weight:500;letter-spacing:.01em}
+.tools .tog,.tools .seg button,.otp .tog{font-family:var(--f-mono);font-size:max(var(--fmin),.78rem);font-weight:500;letter-spacing:.01em}
 .tools{gap:6px 8px;padding-top:7px;padding-bottom:7px}
 .tools .tog{min-height:32px;padding:4px 10px;border-width:1px;border-color:color-mix(in oklab,var(--ink),transparent 60%)}
 .tools .seg{border-width:1px}
@@ -4022,7 +4013,7 @@ html[data-calm] :is(.hr-f,.hr-cone,.hr-pool){animation:none!important}
 .ex-dlg .dlg-top .mono{margin:0}
 .ex-dlg .ex-cameo{flex:none;width:50px}.ex-dlg .ex-cameo :is(svg,img){display:block;width:50px;height:auto}
 @media (min-width:760px){dialog.ex-dlg{padding-top:36px}}
-@media (max-width:759px){.ex-tabs{flex-wrap:nowrap}.ex-tabs button{padding:6px 5px;font-size:max(var(--fmin),.9rem);white-space:nowrap}.ex-bar .ex-set{flex-basis:100%}.ex-bar .ex-set>summary{flex-wrap:nowrap}.ex-set-now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:759px){.ex-tabs{flex-wrap:nowrap}.ex-tabs button{flex:1 1 0;min-width:0;padding:6px 3px;font-size:max(var(--fmin),.9rem);line-height:1.15}.ex-bar .ex-set{flex-basis:100%}.ex-bar .ex-set>summary{flex-wrap:nowrap}.ex-set-now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .iv-shows{margin:10px 0 0;line-height:1.5}.iv-say p:last-child{font-style:italic}
 
 /* EXAM PRACTICE: the Write page in three columns, and its five tools (src/features/writelab.js, art in 57-lab.js) */
@@ -4266,6 +4257,8 @@ html[data-calm] :is(.up-t,.up-f){animation:none!important;transition:none!import
 @media (max-width:460px){.aoc{grid-template-columns:minmax(0,1fr)}.aoc li:nth-child(n){border-left:0}.aoc li+li{border-top:1px solid var(--rule)}}
 html[data-calm] .lvst *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.lvst *{animation:none!important}}
+@media (max-width:640px){.tix{gap:3px}.tix i{width:calc((100% - 34px)/12);max-width:22px}}
+.pn-all .tog{font-family:var(--f-ui)}
 
 /* TEST SOON: four routes as four small scenes, then one step at a time with a ring that fills (src/features/soon-planner.js, art in 58-soon.js) */
 .sn-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:4px 0 26px}
@@ -4290,19 +4283,20 @@ html[data-calm] .lvst *{animation:none!important}
 @keyframes sn-in{from{transform:translateX(-120px)}}@keyframes sn-roll{40%{transform:translateX(9px)}}@keyframes sn-turn{to{transform:rotate(200deg)}}
 @keyframes sn-br{50%{opacity:.62}}@keyframes sn-up{from{transform:translateY(34px)}}@keyframes sn-st{50%{opacity:.35}}@keyframes sn-pen{50%{transform:translate(5px,3px)}}
 /* ---- one step ---- */
-.sn-head{display:grid;grid-template-columns:150px minmax(0,1fr) 270px;gap:0 32px;align-items:center;margin:0 0 20px;padding:0 0 18px;border-bottom:1.5px solid var(--rule-2)}
-.sn-clock{position:relative}.sn-ring{display:block;width:100%}
+.sn-run{display:grid;grid-template-columns:236px minmax(0,1fr);gap:0 40px;align-items:start}
+.sn-side{position:sticky;top:12px;padding:0 20px 0 0;border-right:1.5px solid var(--rule-2)}.sn-side .clockrow{justify-content:center;gap:6px;margin:10px 0 14px}.sn-side .clock{flex:1 0 100%;text-align:center;font-size:1.3rem}
+.sn-t{margin:0 0 16px}
+.sn-clock{position:relative;width:138px;margin:0 auto}.sn-ring{display:block;width:100%}
 .rg,.rg-on{fill:none;stroke-width:11}.rg{stroke:var(--rule-2)}.rg.now{stroke:color-mix(in oklab,var(--red),var(--card) 62%)}.rg-on{stroke:var(--red)}
-.sn-clock p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;line-height:1.1;font-size:max(var(--fmin),.9rem)}.sn-clock b{display:block;font:600 2.5rem/1 var(--f-body)}
+.sn-clock p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;line-height:1.1;font-size:max(var(--fmin),.9rem)}.sn-clock b{display:block;font:600 2.5rem/1 var(--f-body)}.sn-clock b:only-child{font-size:1.5rem}
 .sn-t h2{margin:2px 0 4px;font-size:2.2rem;line-height:1.1}.sn-t .lede{margin:0 0 10px;max-width:46em}.sn-where{margin:0;font-size:max(var(--fmin),.95rem)}
-.sn-t .clock{font-size:1.35rem}.sn-t .clockrow{margin:0}
 .sn-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .sn-steps button{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;width:100%;min-height:30px;padding:3px 8px;background:none;border:0;border-radius:2px;color:var(--ink);text-align:left;font:inherit;font-size:max(var(--fmin),.92rem);line-height:1.25;cursor:pointer}
 .sn-steps button:hover{background:var(--card)}.sn-steps [aria-current]{background:var(--card);font-weight:600}
 .sn-steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--rule-2);font-style:normal;font-size:.8rem;font-weight:600}.sn-steps [aria-current] i{border-color:var(--red)}.sn-steps .done i{background:var(--red);border-color:var(--red);color:#fff6ee}
 .sn-steps small{color:var(--muted)}
 .sn-body{min-height:200px}
-.sn-nav{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;gap:12px;margin:22px 0 0;padding:12px 0;background:var(--paper);border-top:1px solid var(--rule-2)}
+.sn-nav{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;gap:12px;margin:22px 0 0;padding:12px 0;background:var(--paper) var(--grain);border-top:1px solid var(--rule-2)}
 .sn-six{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sn-six li{position:relative;padding:16px 18px 16px 58px;background:var(--card);border:1px solid var(--rule-2)}.sn-six p{margin:0;font-size:1.08rem;line-height:1.45}
 .sn-six i{position:absolute;left:16px;top:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--string);color:#fff6ee;font:600 1.05rem/1 var(--f-body)}
@@ -4314,26 +4308,40 @@ html[data-calm] .lvst *{animation:none!important}
 .sn-five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .sn-five li{grid-column:span 2;padding:16px 20px;background:var(--card);border:1px solid var(--rule-2)}.sn-five li:nth-child(n+4){grid-column:span 3}
 .sn-five blockquote{margin:0}.sn-five blockquote p{margin:0;font-size:1.3rem;line-height:1.35}.sn-who{margin:6px 0 10px;color:var(--muted);font-size:max(var(--fmin),.95rem)}.sn-five .sn-a{margin:0}
-.sn-chain{overflow-x:auto}.sn-two{display:block;width:100%;min-width:560px;max-width:1000px;margin:0 auto}.sn-chain .lab{text-align:center;margin:0 0 6px}.sn-two+.lab{margin:6px 0 0}
+.sn-two{display:block;width:100%;max-width:700px;margin:0 auto}.sn-chain .lab{text-align:center;margin:0 0 6px}.sn-two+.lab{margin:6px 0 0}
 .to-box{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.to-t{fill:var(--ink);font:600 21px var(--f-body);text-anchor:middle}
 .to-th{fill:none;stroke:var(--rule-2);stroke-width:3;stroke-dasharray:1;animation:sn-draw .7s ease-out both;animation-delay:calc(var(--i)*.35s)}.to-th.x{stroke:var(--red);stroke-width:4.5}
 @keyframes sn-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .sn-words{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule-2);table-layout:fixed}
 .sn-words th,.sn-words td{padding:9px 16px;border-bottom:1px solid var(--rule-2);text-align:left;font-size:1.12rem}.sn-words thead th{font-size:max(var(--fmin),.95rem)}
-.sn-words tbody th span{vertical-align:middle}.sn-words tbody th svg,.sn-words tbody th figure{display:inline-block;width:44px;height:44px;margin:0 12px 0 0;vertical-align:middle}
-.sn-words .cover.force{min-width:7em;min-height:1.7em;vertical-align:middle}
+.sn-words tbody th span,.sn-words tbody th>*{display:inline-block;vertical-align:middle}.sn-words tbody th svg,.sn-words tbody th figure{display:inline-block;width:44px;height:44px;margin:0 12px 0 0;vertical-align:middle}
+.sn-words tbody th>:first-child{width:56px}.sn-words .cover.force{min-width:7em;min-height:1.7em;vertical-align:middle}
 .sn-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin:0 0 16px}.sn-q .pq-focus{margin:0}
 .sn-plan label,.sn-draft label{display:block}.sn-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
 .sn-draft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 .sn-calm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sn-calm li{padding:20px;background:var(--card);border:1px solid var(--rule-2);text-align:center}.sn-calm li span{display:block;width:120px;margin:0 auto 10px}.sn-calm p{margin:0;font-size:1.12rem;line-height:1.45}
-.sn-sleep{max-width:900px;margin:0 auto;border:1.5px solid var(--rule-2)}.sn-sleep .sn-pic{height:300px;border:0}
-@media (max-width:1100px){.sn-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-head{grid-template-columns:120px minmax(0,1fr)}.sn-steps{display:none}.sn-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sn-sleep{max-width:900px;margin:0 auto;border:1.5px solid var(--rule-2)}.sn-sleep .sn-pic{height:auto;aspect-ratio:280/118;border:0}
+/* ---- the planner: a calendar on the wall ---- */
+.pl-when{display:flex;flex-wrap:wrap;align-items:end;gap:10px 12px;margin:0 0 20px}.pl-when .lab{display:block;margin:0 0 4px}.pl-when .inp{width:220px;margin:0}.pl-when .btn{min-height:44px;justify-content:center;text-align:center}.pl-when .btn[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}.pl-or{align-self:center;padding-top:22px;color:var(--muted)}
+.pl-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:0 34px;align-items:start}
+.pl-left{margin:0 0 8px}.pl-left b{font-size:1.3rem;margin-right:6px}
+.pl-wk,.pl-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.pl-wk{margin:0 0 5px;font-size:max(var(--fmin),.85rem);color:var(--muted);padding-left:2px}
+.pl-d{position:relative;display:flex;flex-direction:column;gap:3px;min-height:92px;padding:6px 8px;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+button.pl-d:hover{border-color:var(--red)}.pl-d[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.pl-d b{font:600 1.15rem/1 var(--f-body)}.pl-d b small{font-weight:400;font-size:max(var(--fmin),.78rem)}.pl-d.today b{color:var(--red)}
+.pl-js{display:grid;gap:1px}.pl-js i{font-style:normal;font-size:max(var(--fmin),.82rem);line-height:1.2}.pl-js .done{color:var(--muted);text-decoration:line-through}
+.pl-d.test{background:var(--red);border-color:var(--red);color:#fff6ee}.pl-d.test .pl-bell{--st-ink:#fff6ee;--lp-paper:#fff6ee;--lp-red:#fff6ee;width:34px;height:34px;margin:auto}.pl-d.test>span{text-align:center;font-size:max(var(--fmin),.85rem)}
+.pl-cal.ghost{opacity:.6;margin-bottom:24px}.ghost .pl-d{min-height:78px;cursor:default}
+.pl-day{padding:18px 22px;background:var(--card);border:1.5px solid var(--rule-2)}.pl-day h3{margin:0 0 10px;font-size:1.6rem}.pl-day .lab{margin:0 0 2px}.pl-day .tasks{margin:0 0 14px;padding:0;list-style:none}.pl-day .tasks li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.pl-day .note{margin:14px 0 0}
+@media (max-width:1100px){.pl-two{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media (max-width:640px){.pl-when .inp{width:100%}.pl-when label{flex:1 0 100%}.pl-or{display:none}.pl-when .btn{flex:1;padding:6px 4px}.pl-d{min-height:52px;padding:5px}.pl-js{display:flex;flex-wrap:wrap;gap:3px}.pl-js i{width:8px;height:8px;border-radius:50%;background:var(--red);font-size:0}.pl-js .done{background:var(--rule-2)}.pl-d.test>span{display:none}.pl-d.test .pl-bell{width:24px;height:24px}.pl-d b small{display:none}.ghost .pl-d{min-height:44px}.pl-day{padding:14px 16px}}
+@media (max-width:1100px){.sn-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-run{grid-template-columns:minmax(0,1fr)}.sn-side{position:static;display:flex;gap:18px;align-items:center;border:0;padding:0;margin:0 0 14px}.sn-side .clockrow{margin:0;justify-content:start}.sn-side .clock{flex:none}.sn-clock{width:96px;margin:0;flex:none}.sn-steps{display:none}.sn-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
  .sn-routes{gap:14px}.sn-pic{height:84px}.sn-card .sn-cl{display:none}.sn-ct{padding:10px 12px 12px}.sn-ct b{font-size:1.2rem}
- .sn-head{grid-template-columns:84px minmax(0,1fr);gap:0 16px;align-items:start}.sn-clock b{font-size:1.5rem}.sn-clock p{font-size:.72rem}.rg,.rg-on{stroke-width:12}.sn-t h2{font-size:1.6rem}.sn-t .clockrow{gap:8px}
+.sn-clock b{font-size:1.5rem}.sn-clock b:only-child{font-size:1.15rem}.sn-clock p{font-size:.72rem}#v-soon:has(.sn-run) .ribbon-mark,html[data-view="soon"]:has(.sn-run) .ribbon-mark{display:none}.sn-nav .btn:first-child{white-space:nowrap}.rg,.rg-on{stroke-width:12}.sn-t h2{font-size:1.6rem}
  .sn-six,.sn-ask,.sn-five,.sn-three,.sn-draft,.sn-calm{grid-template-columns:minmax(0,1fr)}.sn-draft{gap:14px}.sn-five li,.sn-five li:nth-child(n+4){grid-column:auto}.sn-q{grid-template-columns:minmax(0,1fr);gap:10px}.sn-q .btn{justify-self:start}
- .sn-words th,.sn-words td{padding:8px 6px;font-size:1rem}.sn-words .cover.force{min-width:4.6em}.sn-words tbody th svg,.sn-words tbody th figure{display:none}
- .sn-calm li{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;text-align:left;padding:12px}.sn-calm li span{width:70px;margin:0}.sn-sleep .sn-pic{height:190px}}
+ .sn-words th,.sn-words td{padding:8px 5px;font-size:.92rem}.sn-words .cover.force{min-width:0;width:100%;box-sizing:border-box}.sn-words td{overflow-wrap:anywhere;hyphens:auto}.sn-words th:first-child{width:22%}.sn-words tbody th svg,.sn-words tbody th figure{display:none}
+ .sn-calm li{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;text-align:left;padding:12px}.sn-calm li span{width:70px;margin:0}}
 html[data-calm] :is(.sn-pic *,.to-th){animation:none!important}
 @media (prefers-reduced-motion:reduce){.sn-pic *,.to-th{animation:none!important}}
 @media print{.sn-nav,.sn-steps,.sn-clock,.clockrow{display:none!important}}
@@ -6113,6 +6121,7 @@ const ART={
  const roofs=(y,lit)=>{let d="",w="";for(let i=0;i<7;i++){const x=i*42-7;d+=`M${x} 118V${y+16}L${x+21} ${y}L${x+42} ${y+16}V118Z`+`M${x+27} ${y+7}V${y-9}H${x+34}V${y+12}Z`;w+=r(lit.includes(i)?"s-g":"s-w",x+9,y+25,8,11)+r(lit.includes(i+10)?"s-g":"s-w",x+25,y+25,8,11)}return p("s-k",d)+w};
  const tram=`<g class="sn-go">${p("s-k","M66 88H214V96H66Z")}${r("s-r",70,58,140,30)}${r("s-c",70,55,140,3.5)}${[80,101,122,143,164,185].map(x=>r("s-g",x,62,15,15,1)).join("")}${p("s-r","M74 34H206V50H74Z")}${r("s-c",74,33,132,2.6)}${r("s-k",74,50,132,5)}${[82,104,126,148,170,192].map(x=>r("s-k",x,24,2,10)).join("")}${r("s-k",74,23,132,2)}${p("s-l","M140 24L164 5")}${r("s-k",60,56,10,34)}${r("s-k",210,56,10,34)}${r("s-c",122,39,36,7)}${[92,188].map(x=>`<g class="sn-wh" style="transform-origin:${x}px 97px">${c("s-k",x,97,8.5)}${c("s-c",x,97,3)}${p("s-lc",`M${x-6} 97H${x+6}M${x} 91V103`)}</g>`).join("")}</g>`;
  ART.soon={
+  bell:`<svg ${NS} class="st pl-bell" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ART.kit.S.bell()}</svg>`,
   ten:sc("ten",r("s-sky",0,0,280,118)+`<g class="sn-far">${roofs(56,[1,4,13])}</g>`+r("s-road",0,104,280,14)+p("s-l","M0 5H280")+p("s-lc","M0 106.5H280")+tram),
   thirty:sc("thirty",r("s-sky",0,0,280,118)+c("s-glow sn-br",92,46,58)+p("s-r","M76 22H108L122 52H62Z")+p("s-k","M62 52H122V56H62ZM89 56H95V88H89ZM74 88H110V94H74Z")+r("s-k",0,94,280,24)+`<g transform="translate(180 78) rotate(-4)">${p("s-c","M-46 14L-40 -14Q-20 -20 0 -12Q20 -20 40 -14L46 14Q22 8 0 15Q-22 8 -46 14Z")}${p("s-lk","M0 -12V15M-34 -8Q-18 -12 -6 -7M-36 -1Q-19 -5 -6 0M-38 6Q-20 2 -6 7M6 -7Q18 -12 34 -8M6 0Q19 -5 36 -1")}<g class="sn-pen">${p("s-r","M8 6L38 -30L43 -26L13 10Z")}${p("s-k","M8 6L13 10L5 13Z")}</g></g>`),
   night:sc("night",r("s-sky",0,0,280,118)+c("s-glow",196,34,34)+c("s-g",196,34,15)+c("s-sky",203,29,13.5)+[[40,22],[74,40],[112,16],[146,34],[238,18],[254,52]].map(([x,y],i)=>`<path class="s-g sn-st" style="--i:${i}" d="M${x} ${y-3.4}L${x+1} ${y-1}L${x+3.4} ${y}L${x+1} ${y+1}L${x} ${y+3.4}L${x-1} ${y+1}L${x-3.4} ${y}L${x-1} ${y-1}Z"/>`).join("")+roofs(74,[3])),
@@ -6122,8 +6131,8 @@ const ART={
  ART.soonRing=(mins,cur,used)=>{const all=mins.reduce((a,b)=>a+b,0)||1,RR=52,pt=f=>[(64+RR*Math.sin(2*Math.PI*f)).toFixed(2),(64-RR*Math.cos(2*Math.PI*f)).toFixed(2)],arc=(a,b)=>`M${pt(a)}A${RR} ${RR} 0 ${b-a>.5?1:0} 1 ${pt(b)}`;let at=0;
   return `<svg ${NS} class="sn-ring" viewBox="0 0 128 128" aria-hidden="true" focusable="false">${mins.map((m,i)=>{if(!m)return "";const a=at/all+.006,b=(at+m)/all-.006;at+=m;const u=i<cur?1:i===cur?Math.min(1,used||0):0;return `<path class="rg${i===cur?" now":""}" d="${arc(a,b)}"/>${u>.01?`<path class="rg-on" d="${arc(a,a+(b-a)*u)}"/>`:""}`}).join("")}</svg>`};
  /* two rows of five: the order it happened, the order we are told, and the threads between */
- ART.twoOrders=(top,bottom,name)=>{const x=i=>90+i*180,bx=(n,y,t)=>`<g transform="translate(${n} ${y})"><rect class="to-box" x="-78" y="-22" width="156" height="44" rx="2"/><text class="to-t" y="7">${t}</text></g>`;
-  return `<svg ${NS} class="sn-two" viewBox="0 0 900 250" role="img" aria-label="What happened: ${top.map(name).join(", ")}. What we are told: ${bottom.map(name).join(", ")}.">${top.map((w,i)=>{const j=bottom.indexOf(w);return `<path class="to-th${i===j?"":" x"}" pathLength="1" style="--i:${i}" d="M${x(i)} 46C${x(i)} 120 ${x(j)} 130 ${x(j)} 204"/>`}).join("")}${top.map((w,i)=>bx(x(i),24,name(w))).join("")}${bottom.map((w,i)=>bx(x(i),226,name(w))).join("")}</svg>`};
+ ART.twoOrders=(top,bottom,name)=>{const x=i=>58+i*114,bx=(n,y,t)=>`<g transform="translate(${n} ${y})"><rect class="to-box" x="-52" y="-22" width="104" height="44" rx="2"/><text class="to-t" y="7">${t}</text></g>`;
+  return `<svg ${NS} class="sn-two" viewBox="0 0 572 250" role="img" aria-label="What happened: ${top.map(name).join(", ")}. What we are told: ${bottom.map(name).join(", ")}.">${top.map((w,i)=>{const j=bottom.indexOf(w);return `<path class="to-th${i===j?"":" x"}" pathLength="1" style="--i:${i}" d="M${x(i)} 46C${x(i)} 120 ${x(j)} 130 ${x(j)} 204"/>`}).join("")}${top.map((w,i)=>bx(x(i),24,name(w))).join("")}${bottom.map((w,i)=>bx(x(i),226,name(w))).join("")}</svg>`};
 })();
 
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
@@ -11254,7 +11263,7 @@ function routeTitle(r){
   return PAGE_TITLES[r.v]||r.v}
 /* Your trail: the last 30 pages opened (key, title, time), newest first, kept in U.notes.trail */
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
-  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
+  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>{const [k,n]=x.split("\t");return k!==key&&n!==routeTitle(r)})).slice(0,30);saveSoon()}
 /* the running foot, as at the bottom of a programme's pages: the play, the part of the guide, the page */
 function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";const tab=TABOF[r.v]||r.v,g=TABS.findIndex(x=>x.some(t=>t[0]===tab)),t=routeTitle(r),part=g>=0?GROUP_NAMES[g]:"";
   f.innerHTML=`<i>An Inspector Calls</i>${part?`<span>${esc(part)}</span>`:""}${t&&t!==part&&t.toLowerCase()!==part.toLowerCase()?`<span>${esc(t)}</span>`:""}`}
@@ -11726,6 +11735,7 @@ function crumbs(r){
   const at=TRAIL.findIndex(x=>x.key===r.key);
   if(r.v==="home")TRAIL.length=0;
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&cur.t===routeTitle(r))cur.key=r.key; /* another step of the same page */
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
@@ -14579,18 +14589,18 @@ const soonHere=(a,b)=>{const P=arr(SOONC&&SOONC.plans).find(x=>x.id===a);if(!P)r
 const soonUsed=(id,m)=>T&&T.id===id&&m?1-T.left/(m*60):0;
 function soonRun({P,i,step}){
   const [m,h,what,part]=step,n=P.run.length,[k,arg]=String(part).split("."),mins=P.run.map(x=>x[0]),id="soon-"+P.id+"-"+(i+1),last=i===n-1,go=x=>`data-go="soon.${P.id}.${x}"`;
-  return `<header class="sn-head"><div class="sn-clock" data-soon="${id}">${ART.soonRing?ART.soonRing(mins,i,soonUsed(id,m)):""}<p>${m?`<b>${m}</b> minute${m>1?"s":""}`:`<b>Done</b>`}</p></div>
-    <div class="sn-t"><p class="sn-where"><button type="button" class="link" data-go="soon">${esc(P.title)}</button>, step ${i+1} of ${n}</p><h2 tabindex="-1">${esc(h)}</h2><p class="lede">${rich(what)}</p>${m?clockHTML(id,m,""):""}</div>
-    <ol class="sn-steps">${P.run.map((x,j)=>`<li><button type="button" ${go(j+1)}${j===i?' aria-current="step"':""}${j<i?' class="done"':""}><i aria-hidden="true">${j<i?"✓":j+1}</i><span>${esc(x[1])}</span>${x[0]?`<small>${x[0]} min</small>`:""}</button></li>`).join("")}</ol></header>
+  return `<div class="sn-run"><aside class="sn-side"><div class="sn-clock" data-soon="${id}">${ART.soonRing?ART.soonRing(mins,i,soonUsed(id,m)):""}<p>${m?`<b>${m}</b> minute${m>1?"s":""}`:`<b>Done</b>`}</p></div>${m?clockHTML(id,m,""):""}
+    <ol class="sn-steps">${P.run.map((x,j)=>`<li><button type="button" ${go(j+1)}${j===i?' aria-current="step"':""}${j<i?' class="done"':""}><i aria-hidden="true">${j<i?"✓":j+1}</i><span>${esc(x[1])}</span>${x[0]?`<small>${x[0]} min</small>`:""}</button></li>`).join("")}</ol></aside>
+  <div class="sn-main"><header class="sn-t"><p class="sn-where"><button type="button" class="link" data-go="soon">${esc(P.title)}</button>, step ${i+1} of ${n}</p><h2 tabindex="-1">${esc(h)}</h2><p class="lede">${rich(what)}</p></header>
   <section class="sn-body">${SOON_PART[k]?SOON_PART[k](arg):""}</section>
-  <nav class="sn-nav" aria-label="Steps">${i?`<button type="button" class="btn" ${go(i)}>Back</button>`:`<button type="button" class="btn" data-go="soon">Choose another</button>`}${last?`<button type="button" class="btn pri" data-act="soonDone">Finish</button>`:`<button type="button" class="btn pri" ${go(i+2)}>Next: ${esc(P.run[i+1][1])}</button>`}</nav>`}
+  <nav class="sn-nav" aria-label="Steps">${i?`<button type="button" class="btn" ${go(i)}>Back</button>`:`<button type="button" class="btn" data-go="soon">Choose another</button>`}${last?`<button type="button" class="btn pri" data-act="soonDone">Finish</button>`:`<button type="button" class="btn pri" ${go(i+2)}>Next: ${esc(P.run[i+1][1])}</button>`}</nav></div></div>`};
 VIEWS.soon=(a,b)=>{
   if(!V.soon)V.soon={};
   const here=soonHere(a,b);if(here)return soonRun(here);
   const wk=soonWk(),ck=isObj(wk.ck)?wk.ck:{},S_=SOONC||{},plans=arr(S_.plans),checklist=arr(S_.checklist),panic=arr(S_.panic),today=wk.last===new Date().toDateString();
   return `${head("When time is short","I have a test soon",S_.intro)}
   ${today?`<p class="sn-today" role="status">You have done one today. Doing another tomorrow will help you more than doing two now.</p>`:""}
-  <div class="sn-routes">${plans.map(P=>{const all=P.run.reduce((n,x)=>n+x[0],0);return `<button type="button" class="sn-card" data-go="soon.${P.id}.1">${artOf("soon",P.id)}<span class="sn-ct"><b>${esc(P.title)}</b><small>${esc(P.tag)}, ${all} minutes</small></span><span class="sn-cl">${P.run.map(x=>`<span><i>${x[0]||""}</i>${esc(x[1])}</span>`).join("")}</span></button>`}).join("")}</div>
+  <div class="sn-routes">${plans.map(P=>{const all=P.run.reduce((n,x)=>n+x[0],0);return `<button type="button" class="sn-card" data-go="soon.${P.id}.1">${artOf("soon",P.id)}<span class="sn-ct"><b>${esc(P.title)}</b><small>${esc(P.tag)}${/minutes/.test(P.title)?"":`, ${all} minutes`}</small></span><span class="sn-cl">${P.run.map(x=>`<span><i>${x[0]||""}</i>${esc(x[1])}</span>`).join("")}</span></button>`}).join("")}</div>
   <div class="sn-more">
   ${panel("checklist","Am I ready?",checklist.length?`<p class="note">Tick what is true. Whatever is left is your next job.</p><ul class="tasks soon-ck">${checklist.map((t,i)=>`<li><label><input type="checkbox" data-ch="soonTick" data-i="${i}"${ck[i]?" checked":""}> <span>${rich(t)}</span></label></li>`).join("")}</ul>`:"")}
   ${panel("recall","Eight harder questions",`<p class="note">Say each answer aloud first, then tap to check.</p>${soonAsk(arr(S_.recall).map(x=>qa(x,"prompt","answer")).filter(x=>x.q))}`)}
@@ -14606,43 +14616,54 @@ ACT.soonDone=()=>{const w=soonWk();w.last=new Date().toDateString();w.n=(w.n||0)
 CH.soonTick=t=>{const w=soonWk();w.ck=isObj(w.ck)?w.ck:{};if(t.checked)w.ck[t.dataset.i]=true;else delete w.ck[t.dataset.i];nbSet("soon",w);save()};
 /* the ring fills with the timer */
 setInterval(()=>{if(!T||!T.running||!/^soon-/.test(T.id)||!ART.soonRing)return;const e=document.querySelector(`[data-soon="${T.id}"]`),[,a,b]=T.id.split("-"),x=e&&soonHere(a,b);if(!x)return;const o=e.querySelector("svg");if(o)o.outerHTML=ART.soonRing(x.P.run.map(y=>y[0]),x.i,soonUsed(T.id,x.step[0]))},1000);
-/* ---------- planner ---------- */
-function rpTasks(){const T=[];
-  ACTL.forEach(a=>T.push({id:"act."+a.n,t:"Read "+actLabel(a.n)+" and keep two lines",go:"act."+a.n}));
-  PPL.forEach(p=>T.push({id:"p."+p.id,t:"Know "+p.name+": one line, one reading",go:"person."+p.id}));
-  IDL.forEach(i=>T.push({id:"i."+i.id,t:"The idea of "+i.name.toLowerCase()+": three moments",go:"idea."+i.id}));
-  if(CTX.length)T.push({id:"ctx",t:"Context: one fact per card, and why it matters",go:"context"});
-  T.push({id:"g.who",t:"Play Who said it?",go:"games.who"});
-  if(CHN.length)T.push({id:"g.order",t:"Order the chain, both ways",go:"games.order"});
-  if(PQL.length)T.push({id:"decode",t:"Decode two past questions",go:"decode"});
-  T.push({id:"g.ledger",t:"The Responsibility ledger, then argue the other side",go:"games.ledger"});
-  if(MOD.length)T.push({id:"models",t:"Read two models and guess the grade",go:"models"});
-  if(PQL.length)T.push({id:"plan1",t:"Plan a full question in Step by step",go:"steps"});
-  if(INT_L.length)T.push({id:"g.int",t:"Interrogation: answer, then compare with the model",go:"games.interrogate"});
-  T.push({id:"review",t:"Review queue and your notebook",go:"games.review"});
-  return T}
+/* ---------- planner ----------
+   A calendar from today to the test. Reading the acts comes first; then people, themes, writing and games take turns, so that no week
+   is all one thing. Unticked jobs are shared out again each day, so a missed day costs nothing. Today's own jobs are fixed when the day
+   is first opened (rp.day), so ticking one does not bring in another. */
+const RP_MAX=42;
+function rpTasks(){const has=(c,t)=>c?[t]:[],acts=ACTL.map(a=>({id:"act."+a.n,t:"Read "+actLabel(a.n)+" and keep two lines",s:actLabel(a.n),go:"act."+a.n}));
+  const people=PPL.map(p=>({id:"p."+p.id,t:"Know "+p.name+": one line, and one reading",s:whoFirst(p.id),go:"person."+p.id}));
+  const ideas=IDL.map(i=>({id:"i."+i.id,t:i.name+": three moments",s:i.name,go:"idea."+i.id}));
+  const work=[].concat(has(CTX.length,{id:"ctx",t:"Context: three cards, and why each matters",s:"Context",go:"context"}),has(PQL.length,{id:"decode",t:"Decode two past questions",s:"Decode two",go:"decode"}),{id:"w.thesis",t:"Write a thesis for one question",s:"A thesis",go:"write.thesis"},has(MOD.length,{id:"models",t:"Read two models and guess the grade",s:"Models",go:"models"}),{id:"w.slips",t:"Put a paragraph in order",s:"In order",go:"write.slips"},has(PQL.length,{id:"plan1",t:"Plan a full question in Step by step",s:"Plan one",go:"steps"}),{id:"w.check",t:"Write a paragraph and check it",s:"A paragraph",go:"write.check"});
+  const play=[].concat({id:"g.who",t:"Play Who said it?",s:"Who said it?",go:"games.who"},has(CHN.length,{id:"g.order",t:"Order the chain, both ways",s:"The chain",go:"games.order"}),{id:"g.ledger",t:"The Responsibility ledger, then argue the other side",s:"The ledger",go:"games.ledger"},has(INT_L.length,{id:"g.int",t:"Interrogation: answer, then compare",s:"Interrogation",go:"games.interrogate"}),{id:"review",t:"Review today, and your notebook",s:"Review",go:"games.review"});
+  const rows=[people,work,ideas,play],mix=[];for(let i=0;rows.some(r=>r[i]);i++)rows.forEach(r=>r[i]&&mix.push(r[i]));
+  return acts.concat(mix)}
 const rpState=()=>{const r=nb("rp");return r&&typeof r==="object"?r:{}};
 const isoDay=d=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+const rpDay=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d};
+/* the days of the plan: [{d:date, jobs, test}] */
+function rpPlan(st,left){
+  const T=rpTasks(),done=st.done||{},span=Math.min(left,RP_MAX),iso=isoDay(rpDay(0)),by=id=>T.find(t=>t.id===id);
+  if(left===0)return [{d:rpDay(0),jobs:[],test:true}];
+  let today;const to=T.filter(t=>!done[t.id]);
+  if(st.day&&st.day.d===iso&&st.day.to===st.date)today=arr(st.day.ids).map(by).filter(Boolean);
+  else{today=to.slice(0,Math.max(1,Math.ceil(to.length/span)));st.day={d:iso,to:st.date,ids:today.map(t=>t.id)};nbSet("rp",st);saveSoon()}
+  const rest=to.filter(t=>!today.includes(t)),n=span-1,out=[{d:rpDay(0),jobs:today}];
+  for(let k=0;k<n;k++)out.push({d:rpDay(k+1),jobs:rest.slice(Math.round(k*rest.length/n),Math.round((k+1)*rest.length/n))});
+  if(left<=RP_MAX)out.push({d:rpDay(left),jobs:[],test:true});
+  if(left>1&&left<=RP_MAX)out[left-1].eve=true;
+  return out}
+const rpLong=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 VIEWS.planner=()=>{
-  const st=rpState(),done=st.done||{};
-  const today=new Date();today.setHours(0,0,0,0);
-  const to=st.date?new Date(st.date+"T00:00:00"):null;const left=to&&!isNaN(to)?Math.round((to-today)/DAY):null;
+  const st=rpState(),done=st.done||{},t0=rpDay(0),to=st.date?new Date(st.date+"T00:00:00"):null,left=to&&!isNaN(to)?Math.round((to-t0)/DAY):null;
+  const when=`<div class="pl-when"><label for="rp-date"><span class="lab">When is it?</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(t0)}"></label><span class="pl-or">or</span>${[[7,"A week away"],[14,"Two weeks"],[28,"Four weeks"]].map(([n,l])=>`<button type="button" class="btn sm" data-act="rpIn" data-n="${n}"${left===n?' aria-pressed="true"':""}>${l}</button>`).join("")}</div>`;
   let body="";
-  if(left==null)body=`<p class="note">Pick the date of your test or exam to see a plan.</p>`;
-  else if(left<0)body=`<p class="note">That date has passed. Pick another.</p>`;
+  if(left==null||left<0)body=`${left<0?`<p role="status">That date has passed. Choose the next one.</p>`:""}<div class="pl-cal ghost" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span class="pl-d${i===13?" test":""}"><b>${i===13?artOf("soon","bell"):""}</b></span>`).join("")}</div>`;
   else{
-    const T=rpTasks(),D=Math.max(1,Math.min(left+1,42)),per=T.length/D;const days=[];
-    for(let d=0;d<D;d++){days.push(T.slice(Math.round(d*per),Math.round((d+1)*per)))}
-    const n=T.filter(t=>done[t.id]).length;
-    body=`<p role="status"><b>${left===0?"Today is the day.":left===1?"One day to go.":left+" days to go."}</b> ${n} of ${T.length} jobs ticked.</p><div class="meter"><span class="meter-bar"><i style="width:${Math.round(n/T.length*100)}%"></i></span></div>
-    <ol class="plan">${days.map((ts,d)=>{const dt=new Date(today.getTime()+d*DAY);return `<li class="plan-day${d===0?" today":""}"><h4 class="lh">Day ${d+1} <span class="note">${dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span></h4>${ts.length?`<ul class="tasks">${ts.map(t=>`<li><label><input type="checkbox" data-ch="rpTick" data-id="${esc(t.id)}"${done[t.id]?" checked":""}> <span>${esc(t.t)}</span></label> <button type="button" class="link" data-go="${t.go}">Open</button></li>`).join("")}</ul>`:`<p class="note">Rest, or play a game.</p>`}</li>`}).join("")}</ol>
-    <p class="note">The plan is a suggestion built from this guide, not an exam rule. If you miss a day, carry on from the next unticked job.</p>`}
-  return `${head("Before the test","Revision planner","Choose a date and get a day-by-day plan. Short jobs, one thing at a time.")}
-  ${panel("date","When is it?",`<label class="qf-f" for="rp-date"><span class="lab">Test or exam date</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(today)}"></label>`)}
-  ${panel("plan","Your plan",body)}
+    const days=rpPlan(st,left),T=rpTasks(),n=T.filter(t=>done[t.id]).length,sel=Math.min(V.rpSel||0,days.length-1),x=days[sel],off=(days[0].d.getDay()+6)%7;
+    const cell=(y,i)=>`<button type="button" class="pl-d${y.test?" test":""}${i===0?" today":""}" data-act="rpSel" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(rpLong(y.d))}: ${y.test?"the test":y.jobs.length+(y.jobs.length===1?" job":" jobs")}"><b>${y.d.getDate()}${i===0||y.d.getDate()===1?` <small>${y.d.toLocaleDateString("en-GB",{month:"short"})}</small>`:""}</b>${y.test?`${artOf("soon","bell")}<span>The test</span>`:`<span class="pl-js">${y.jobs.map(j=>`<i${done[j.id]?' class="done"':""}>${esc(j.s)}</i>`).join("")}${y.eve?`<i>The night before</i>`:""}</span>`}</button>`;
+    const job=j=>`<li><label><input type="checkbox" data-ch="rpTick" data-id="${esc(j.id)}"${done[j.id]?" checked":""}> <span>${esc(j.t)}</span></label> <button type="button" class="btn sm" data-go="${j.go}">Open</button></li>`;
+    const extra=y=>y.test?`<p>Six minutes over breakfast, and then trust what you know.</p><button type="button" class="btn pri" data-go="soon.morning.1">The morning of</button>`:y.eve?`<p>Then one calm run, and an early night.</p><button type="button" class="btn pri" data-go="soon.night.1">The night before</button>`:"";
+    body=`<div class="pl-two"><div><p class="pl-left" role="status"><b>${left===0?"Today is the day.":left===1?"One day to go.":left+" days to go."}</b> ${n} of ${T.length} jobs done.</p><div class="pl-wk" aria-hidden="true">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>`<span>${w}</span>`).join("")}</div><div class="pl-cal">${`<span></span>`.repeat(off)}${days.map(cell).join("")}</div>${left>RP_MAX?`<p class="note">This shows the first six weeks. More days appear as the test gets closer.</p>`:""}</div>
+    <section class="pl-day" aria-live="polite"><p class="lab">${sel===0?"Today":sel===1?"Tomorrow":"In "+sel+" days"}</p><h3>${esc(rpLong(x.d))}</h3>${x.jobs.length?`<ul class="tasks">${x.jobs.map(job).join("")}</ul>`:x.test||x.eve?"":`<p>Nothing new today. Play a game, or have the day off.</p>`}${extra(x)}<p class="note">If you miss a day, its jobs move along by themselves.</p></section></div>`}
+  return `${head("Before the test","Revision planner","Choose a date. You get a calendar with one or two short jobs a day.")}
+  ${when}${body}
   ${nextStep([["I have a test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`],["Past questions","Plan one.",`data-go="pastq"`]])}`};
-CH.rpDate=t=>{const r=rpState();r.date=t.value;nbSet("rp",r);save();rerender()};
-CH.rpTick=t=>{const r=rpState();r.done=r.done||{};if(t.checked)r.done[t.dataset.id]=true;else delete r.done[t.dataset.id];nbSet("rp",r);save();const m=$(".plan-day");rerender()};
+const rpSet=v=>{const r=rpState();r.date=v;delete r.day;V.rpSel=0;nbSet("rp",r);save();rerender()};
+CH.rpDate=t=>rpSet(t.value);
+ACT.rpIn=b=>rpSet(isoDay(rpDay(+b.dataset.n)));
+ACT.rpSel=b=>{V.rpSel=+b.dataset.i;rerender();const e=$(`#main .pl-d[data-i="${V.rpSel}"]`);if(e)e.focus({preventScroll:true})};
+CH.rpTick=t=>{const r=rpState();r.done=r.done||{};if(t.checked)r.done[t.dataset.id]=true;else delete r.done[t.dataset.id];nbSet("rp",r);save();rerender()};
 /* ================= VIEWS: My notebook, classroom ================= */
 const trailRows=()=>arr(U.notes.trail).map(s=>String(s).split("\t")).filter(x=>x[0]&&x[1]);
 const ago=iso=>{const d=Date.now()-new Date(iso).getTime();if(!(d>=0))return "";const m=Math.round(d/6e4);return m<2?"just now":m<60?m+" minutes ago":m<1440?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"};

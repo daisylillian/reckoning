@@ -128,9 +128,6 @@ mark.ao sup{font-family:var(--f-type);font-size:max(var(--fmin),.66em);margin-ri
 .soon-q{padding-left:1.4em}.soon-q li{margin-bottom:.8em}.soon-q li::marker{font-family:var(--f-poster);color:var(--port)}
 .cover{transition:background-color .2s}
 .kw{border-radius:2px}
-.plan{display:grid;gap:10px}
-.plan-day{background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:10px 13px;box-shadow:var(--lift)}
-.plan-day.today{border:2px solid var(--red);background:color-mix(in oklab,var(--card),var(--red) 5%)}
 .tasks{padding-left:1.2em;margin:4px 0 0}
 .clock{font-family:var(--f-type);font-size:1.6rem;letter-spacing:.04em}.clock.low{color:var(--bad)}
 .clockrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
