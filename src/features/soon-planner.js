@@ -15,9 +15,11 @@ const soonAsk=l=>`<ol class="sn-ask">${l.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<
 const soonPQ=()=>PQ(soonKeep("pq",()=>shuffle(PQL.length?PQL:PRL)[0].id));
 const SOON_MOMENTS=["First moment, and what it shows","Second moment, from another act","Third moment, and what has changed"];
 const soonQ=id=>`<div class="sn-q"><blockquote class="pq-focus"><p class="pq-q">${rich(PQ(id).q)}</p></blockquote><button type="button" class="btn sm no-print" data-act="soonPQ">Another question</button></div>`;
+/* the scene drawn for each of the six sentences (65-beats.js): it stays when the words are covered, as the cue */
+const SOON_SCENE=["1.1","1.3","1.4","3.3","3.5","3.6"];
 const SOON_PART={
   six(){const six=arr(SOONC.sixSentences),shut=!!(V.soon&&V.soon.shut);
-    return spoilGate(`<ol class="sn-six">${six.map((t,i)=>`<li><i aria-hidden="true">${i+1}</i><p>${shut?`${esc(t.split(" ").slice(0,3).join(" "))}… ${hold(rich(t))}`:rich(t)}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="soonShut" aria-pressed="${shut}">${shut?"Show them all":"Cover them, and say them"}</button></p>`,"This gives away the whole play. Open it when you have read it.")},
+    return spoilGate(`<ol class="sn-six">${six.map((t,i)=>`<li>${ART.beat&&ART.beat[SOON_SCENE[i]]?`<span class="sn-scn" aria-hidden="true">${ART.beat[SOON_SCENE[i]]}</span>`:""}<i aria-hidden="true">${i+1}</i><p>${shut?`${esc(t.split(" ").slice(0,3).join(" "))}… ${hold(rich(t))}`:rich(t)}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="soonShut" aria-pressed="${shut}">${shut?"Show them all":"Cover them, and say them"}</button></p>`,"This gives away the whole play. Open it when you have read it.")},
   donow(n){n=+n||5;return soonAsk(soonKeep("dn"+n,()=>soonDoNow(n)))+`<p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`},
   five(){return `<ul class="sn-five">${arr(SOONC.five).map(QUOTE).filter(q=>q&&frAllowed(q.act)).map(q=>`<li><blockquote><p>${qtext(q)}</p></blockquote><p class="sn-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</p><p class="sn-a">${hold(rich(q.ex&&q.ex.lens&&q.ex.lens.f||q.moment||""))}</p></li>`).join("")}</ul>`},
   lines(){return qcards(soonKeep("ln",()=>shuffle(QB.filter(q=>q.ex&&q.core&&frAllowed(q.act))).slice(0,2).map(q=>q.id)))+`<p class="row"><button type="button" class="btn sm" data-act="soonLines">Two more</button></p>`},
@@ -91,12 +93,14 @@ function rpPlan(st,left){
   if(left<=RP_MAX)out.push({d:rpDay(left),jobs:[],test:true});
   if(left>1&&left<=RP_MAX)out[left-1].eve=true;
   return out}
+/* two weeks as they might look, before a date is chosen (nothing is saved) */
+const rpSample=()=>{const T=rpTasks(),n=13;return Array.from({length:14},(_,i)=>`<span class="pl-d${i===13?" test":""}">${i===13?`${artOf("soon","bell")}<span>The test</span>`:`<span class="pl-js">${T.slice(Math.round(i*T.length/n),Math.round((i+1)*T.length/n)).map(j=>`<i>${esc(j.s)}</i>`).join("")}${i===12?"<i>The night before</i>":""}</span>`}</span>`).join("")};
 const rpLong=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 VIEWS.planner=()=>{
   const st=rpState(),done=st.done||{},t0=rpDay(0),to=st.date?new Date(st.date+"T00:00:00"):null,left=to&&!isNaN(to)?Math.round((to-t0)/DAY):null;
   const when=`<div class="pl-when"><label for="rp-date"><span class="lab">When is it?</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(t0)}"></label><span class="pl-or">or</span>${[[7,"A week away"],[14,"Two weeks"],[28,"Four weeks"]].map(([n,l])=>`<button type="button" class="btn sm" data-act="rpIn" data-n="${n}"${left===n?' aria-pressed="true"':""}>${l}</button>`).join("")}</div>`;
   let body="";
-  if(left==null||left<0)body=`${left<0?`<p role="status">That date has passed. Choose the next one.</p>`:""}<div class="pl-cal ghost" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span class="pl-d${i===13?" test":""}"><b>${i===13?artOf("soon","bell"):""}</b></span>`).join("")}</div>`;
+  if(left==null||left<0)body=`${left<0?`<p role="status">That date has passed. Choose the next one.</p>`:""}<p class="pl-eg note">For example, with two weeks to go:</p><div class="pl-cal ghost" aria-hidden="true">${rpSample()}</div>`;
   else{
     const days=rpPlan(st,left),T=rpTasks(),n=T.filter(t=>done[t.id]).length,sel=Math.min(V.rpSel||0,days.length-1),x=days[sel],off=(days[0].d.getDay()+6)%7;
     const cell=(y,i)=>`<button type="button" class="pl-d${y.test?" test":""}${i===0?" today":""}" data-act="rpSel" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(rpLong(y.d))}: ${y.test?"the test":y.jobs.length+(y.jobs.length===1?" job":" jobs")}"><b>${y.d.getDate()}${i===0||y.d.getDate()===1?` <small>${y.d.toLocaleDateString("en-GB",{month:"short"})}</small>`:""}</b>${y.test?`${artOf("soon","bell")}<span>The test</span>`:`<span class="pl-js">${y.jobs.map(j=>`<i${done[j.id]?' class="done"':""}>${esc(j.s)}</i>`).join("")}${y.eve?`<i>The night before</i>`:""}</span>`}</button>`;

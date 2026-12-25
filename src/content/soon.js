@@ -2,7 +2,7 @@ const SOON={
 intro:"You do not need to read everything. Choose how long you have, and this page takes you through it one step at a time.",
 /* four routes. Each step is [minutes, heading, what to do, what to show]: six, donow.N, five, lines, chain, words, who, plan.1, plan.2, draft, calm or sleep (soon-planner.js). */
 plans:[
-{id:"ten",title:"Ten minutes",tag:"On the bus",run:[
+{id:"ten",title:"Ten minutes",tag:"On the way in",run:[
 [2,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
 [3,"Five quick questions","Say your answer first. Then tap to check it.","donow.5"],
 [3,"Five lines to keep","For each line, say what it does to the audience. Then tap.","five"],
@@ -31,7 +31,7 @@ bigQ:"Will the Birlings learn that “We are members of one body”, or go back 
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
-"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Sybil’s charity refused her help, and Eric got her pregnant.",
+"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Eric forced his way into her lodgings and she became pregnant, and Sybil’s charity refused to help her.",
 "The Inspector warns that we are all responsible for each other, and leaves.",
 "The parents and Gerald decide he may have been a fraud and that nothing needs to change; Sheila and Eric say that what they did is what matters.",
 "Then the telephone rings: a girl has died, and a police inspector is on his way."],

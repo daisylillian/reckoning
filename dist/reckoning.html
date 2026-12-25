@@ -1,4 +1,5 @@
 <title>Reckoning</title>
+<meta charset="utf-8">
 <meta name="claude:search" content="An illustrated revision guide to J. B. Priestley’s An Inspector Calls for AQA GCSE English Literature: the acts, characters, themes, context, a quotation bank to look closer at, step by step essays, past questions, model answers, and games. Pupils read, practise and save their own notes; teachers open boards for the class. It looks like a theatre programme and a case file.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3b1019">
@@ -5006,6 +5007,20 @@ html[data-calm] .bt-pic .bts{animation:none!important}
 @media screen and (min-width:1101px){.ps-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Ctrl+P on Things to print gives the sheet alone, as its Print button does */
 @media print{.view:has(.ps-sheet)>:not(.ps-sheet){display:none!important}}
+/* Step by step: the moment's scene beside its words, and a small heading once a step is under way */
+.sb-pic{border:1.5px solid var(--ink);line-height:0;margin:0 0 14px}
+.sbdeep{margin:0 0 14px}.sbdeep .sbhead-ic{width:52px;height:52px}.sbdeep .sbhead-ic svg{width:36px;height:36px}.sbv .sbdeep .h2{font-size:1.45rem;margin:0}.sbdeep :is(.lede){display:none}.sbdeep .h2::after{display:none}
+@media screen and (min-width:861px){
+ .sb-sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-content:start;align-items:start}
+ .sb-sc>*{grid-column:1}.sb-sc .sb-pic{grid-column:2;grid-row:1/span 4;margin:0}
+ .sb-sc .sbfour{grid-column:1;grid-template-columns:1fr;margin:0}.sb-sc .sbmnav{grid-column:1/-1}
+}
+/* I have a test soon: the six sentences with their scenes beside them */
+.sn-six:has(.sn-scn){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sn-six li:has(.sn-scn){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:12px;align-items:start}
+.sn-scn{display:block;line-height:0;border:1px solid var(--ink)}.sn-scn svg{display:block;width:100%;height:auto}
+.sn-six li:has(.sn-scn) i{left:4px;top:4px;width:26px;height:26px;font-size:.95rem}
+@media (max-width:760px){.sn-six:has(.sn-scn){grid-template-columns:minmax(0,1fr)}.sn-six li:has(.sn-scn){grid-template-columns:112px minmax(0,1fr);gap:12px}.sn-six li:has(.sn-scn) p{font-size:1rem}}
 
 /* THE QUESTION DECODER: the question on its paper, each part underlined, and a thread from the part you choose to what it means */
 .dc-bar{justify-content:space-between;align-items:end;margin:0 0 12px}.row.dc-bar .qf-f{margin:0;display:flex;flex-flow:row wrap;align-items:center;gap:4px 12px;max-width:none;flex:0 1 auto}.dc-bar .qf-f .lab{margin:0;width:auto;flex:none}.dc-bar select{width:auto;max-width:min(100%,30rem)}
@@ -6657,6 +6672,9 @@ const ART={
   "3.4":sc("pink",beam(150,46,150)+lamp(150,46),P("stn-wood","M14 118H86V176H14Z")+R("qk",10,114,80,5)+ph(50,98,.62)+F("birling",112,176,1.26,1)+F("gerald",182,176,1.28,1)+F("sybil",246,176,1.18,1)),
   "3.5":sc("pink",beam(230,46,110)+lamp(230,46),F("sheila",44,176,1.2)+F("eric",88,178,1.2)+at(146,100,.6,S.ring())+F("gerald",196,176,1.26,1)+F("birling",240,176,1.16,1)+F("sybil",274,172,1.08,1)),
   "3.6":sc("hard",F("sybil",30,152,.86)+F("sheila",74,152,.86)+F("eric",226,152,.88,1)+F("gerald",268,152,.9,1),P("stn-wood","M66 158H234V190H66Z")+R("qk",58,152,184,7)+ph(150,112,1.4,1)),
+  /* two more for Step by step, where Birling's part and Sheila's are told one at a time */
+  "s.sacked":sc("hard",frame(24,20,104,72,at(76,57,1,S.factory())),F("birling",164,176,1.32)+chair(222,146,.8)+F("inspector",266,176,1.28,1)),
+  "s.milwards":sc("hard",door(222,1),F("inspector",60,176,1.32)+card(106,96,.62,8)+at(160,60,.8,S.hat())+F("sheila",228,172,1.2)),
   /* The end */
   "end.1":sc("hard",beam(150,40,96)+lamp(150,40),P("stn-wood","M84 142H216V190H84Z")+R("qk",76,136,148,7)+ph(150,98,1.35,1)+F("birling",34,180,1.2)),
   "end.2":sc("dark",door(119,1)+leaf(181,26),F("birling",30,182,1.02)+F("sybil",66,182,.98)+F("sheila",232,182,.98,1)+F("eric",264,182,1.02,1)),
@@ -10993,7 +11011,7 @@ const SBS_SPINE=[
  {id:"milwards",act:1,t:"Sheila and the shop",people:["sheila","eva"],
   ev:"Eva later worked in a dress shop. Sheila was jealous and got her sacked. Now Sheila feels very ashamed.",
   who:"Sheila is upset, and she starts to change.",idea:["R","W","Y"],qid:"q32",quote:"I’ll never, never do it again to anybody."},
- {id:"gerald",act:1,t:"Gerald and Daisy Renton",people:["gerald","eva"],
+ {id:"gerald",act:1,acts:"Acts 1 and 2",t:"Gerald and Daisy Renton",people:["gerald","eva"],
   ev:"Eva then used another name, Daisy Renton. Gerald helped her, and they had an affair. He ended it, and he kept it secret from Sheila.",
   who:"Gerald is charming, but he hid the truth.",idea:["W","H"],qid:"q33",quote:"Daisy Renton"},
  {id:"sybil",act:2,t:"Mrs Birling and the charity",people:["sybil","eva"],
@@ -11007,7 +11025,7 @@ const SBS_SPINE=[
   who:"The Inspector speaks for everyone with no power.",idea:["R","C"],qid:"q54",quote:"We are members of one body."},
  {id:"hoax",act:3,t:"Was it a trick?",people:["birling","gerald","sheila","eric"],
   ev:"After he leaves, the family finds out that the Inspector may not be a real police officer. Birling and Gerald are relieved and want to forget it. Sheila and Eric do not.",
-  who:"The older ones go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
+  who:"Mr and Mrs Birling and Gerald go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
  {id:"phone",act:"end",t:"The telephone",people:["birling","sybil","sheila","gerald","eric"],
   ev:"The telephone rings. A girl has just died, and a police inspector is coming to ask questions. The curtain falls.",
   who:"The family is stunned and guilty.",idea:["R"],qid:"q61",quote:"a police inspector is on his way here"}
@@ -11588,7 +11606,7 @@ const SOON={
 intro:"You do not need to read everything. Choose how long you have, and this page takes you through it one step at a time.",
 /* four routes. Each step is [minutes, heading, what to do, what to show]: six, donow.N, five, lines, chain, words, who, plan.1, plan.2, draft, calm or sleep (soon-planner.js). */
 plans:[
-{id:"ten",title:"Ten minutes",tag:"On the bus",run:[
+{id:"ten",title:"Ten minutes",tag:"On the way in",run:[
 [2,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
 [3,"Five quick questions","Say your answer first. Then tap to check it.","donow.5"],
 [3,"Five lines to keep","For each line, say what it does to the audience. Then tap.","five"],
@@ -11617,7 +11635,7 @@ bigQ:"Will the Birlings learn that “We are members of one body”, or go back 
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
-"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Sybil’s charity refused her help, and Eric got her pregnant.",
+"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Eric forced his way into her lodgings and she became pregnant, and Sybil’s charity refused to help her.",
 "The Inspector warns that we are all responsible for each other, and leaves.",
 "The parents and Gerald decide he may have been a fraud and that nothing needs to change; Sheila and Eric say that what they did is what matters.",
 "Then the telephone rings: a girl has died, and a police inspector is on his way."],
@@ -13513,8 +13531,9 @@ ACT.sbRetry=b=>{delete V.sb.mc[b.dataset.k];rerender()};
 function sbBar(cur){const on=sbTeachOn();
   return `<nav class="sbbar" aria-label="Step by step"><ol class="sbdots"><li><button type="button" data-go="steps" class="sbdot sbhome${cur==="start"?" cur":""}" aria-current="${cur==="start"?"page":"false"}" title="The start"><span class="n" aria-hidden="true">⌂</span><span class="t">Start</span></button></li>${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" data-go="steps.${s.id}" class="sbdot${d===3?" done":d?" part":""}${cur===s.id?" cur":""}" aria-current="${cur===s.id?"page":"false"}" title="Step ${s.n}: ${esc(s.t)}${d===3?" (kept)":""}">${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<span class="n" aria-hidden="true">${d===3?"✓":s.n}</span><span class="t">${esc(s.t)}</span></button></li>`}).join("")}</ol><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${on}">Teachers</button></nav>`}
 ACT.sbTeach=()=>{sbPut("teach",!sbTeachOn());save();rerender();sbRefocus(".sbteach");toast(sbTeachOn()?"Teacher notes are on":"Teacher notes are off")};
-function sbHead(st){return `<header class="sbhead head">${artOf("sbs",st.id)?`<span class="sbhead-ic" aria-hidden="true">${artOf("sbs",st.id)}</span>`:`<div class="sbnum" aria-hidden="true">${st.n}</div>`}<div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
-  <div class="sbshort"><p class="lab">In short</p><p class="sbsl">${st.short.map(s=>`<span>${esc(s)}</span>`).join(" ")}</p>${sbSay(st.short.join(" "))}</div>`}
+/* deep: past the first page of a step, so the heading is small and the introduction is not said again */
+function sbHead(st,deep){return `<header class="sbhead head${deep?" sbdeep":""}">${artOf("sbs",st.id)?`<span class="sbhead-ic" aria-hidden="true">${artOf("sbs",st.id)}</span>`:`<div class="sbnum" aria-hidden="true">${st.n}</div>`}<div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
+  ${deep?"":`<div class="sbshort"><p class="lab">In short</p><p class="sbsl">${st.short.map(s=>`<span>${esc(s)}</span>`).join(" ")}</p>${sbSay(st.short.join(" "))}</div>`}`}
 function sbWords(st,extra){const w=arr(st.words).concat(arr(extra));return w.length?fold("Words to know",`<dl class="sbwords">${w.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`,{cls:"sbfold"}):""}
 function sbFoot(st){const c=sbCk(st.id),i=SBST.indexOf(st),prev=SBST[i-1],next=SBST[i+1],all=sbDone(st.id)===3;
   const tick=(j,s)=>`<button type="button" class="sbtick" data-act="sbChk" data-k="${st.id}:${j}" aria-pressed="${!!c[j]}"><i aria-hidden="true"></i><span>${esc(s)}</span></button>`;
@@ -13552,15 +13571,18 @@ function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last
   <section class="sbbox sbtcta"><span class="sbtc-em" aria-hidden="true">${artOf("emblem","classroom")}</span><div><h3 class="ph3">Teacher notes</h3><p>A note for each step, a quick diagnosis table and a plan for six sessions, behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></div></section>`}
 
 /* ---------- step 1: the story, ten moments, one on screen ---------- */
+/* the scene drawn for each of the ten moments (65-beats.js) */
+const SB_SCENE={dinner:"1.1",bell:"1.3",sacked:"s.sacked",milwards:"s.milwards",gerald:"1.6",sybil:"2.3",eric:"3.1",speech:"3.3",hoax:"3.5",phone:"3.6"};
 function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),i=n-1,m=SBSP[i];if(!m)return empty("The story is not written yet");
   const st=sbStep("story"),next=SBSP[i+1],prev=SBSP[i-1];
-  const act=m.act==="end"?"The end":"Act "+m.act;
+  const act=m.acts?m.acts:m.act==="end"?"The end":"Act "+m.act;
   const opts=shuffleStable([(next||prev).t].concat(SBSP.filter(x=>x!==m&&x!==(next||prev)).map(x=>x.t).slice(i%3,i%3+2)),i);
   const ask=next?`Which moment comes next after ‘${esc(m.t)}’?`:`Which moment comes just before ‘${esc(m.t)}’?`;
   const dots=`<ol class="sbspine" aria-label="The ten moments">${SBSP.map((x,k)=>`<li${k&&x.act!==SBSP[k-1].act?` class="newact"`:""}><button type="button" data-go="steps.story.${k+1}" class="sbsp${k===i?" cur":""}" aria-current="${k===i}" aria-label="Moment ${k+1}: ${esc(x.t)}">${artOf("sbm",x.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbm",x.id)}</span>`:""}<span class="n">${k+1}</span><span class="t">${esc(x.t)}</span></button></li>`).join("")}</ol>`;
-  return sbHead(st)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
-   <article class="sbcard"><p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
-   <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
+  const pic=(ART.beat||{})[SB_SCENE[m.id]];
+  return sbHead(st,n>1)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
+   <article class="sbcard${pic?" sb-sc":""}">${pic?`<div class="sb-pic" aria-hidden="true">${pic}</div>`:""}<p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
+   ${pic?"":`<p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>`}
    <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Look closer">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
    <div class="row sbmnav">${prev?goBtn("steps.story."+(n-1),"← "+prev.t,"sm"):""}${next?goBtn("steps.story."+(n+1),next.t+" →","sm pri"):""}</div></article>
    ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The play ends after ‘${esc(prev.t)}’.`)}</section>
@@ -13573,7 +13595,7 @@ function shuffleStable(a,seed){a=a.slice();for(let k=a.length-1;k>0;k--){const j
 const sbChangeLabel=p=>({yes:"Yes, they change.",no:"No, they do not change.",little:"A little."}[p.change]||"");
 function sbPeople(b){const st=sbStep("people"),cur=SBPE.find(p=>p.id===b);
   if(cur){const P=PERSON(cur.id),i=SBPE.indexOf(cur),prev=SBPE[i-1],next=SBPE[i+1];
-   return sbHead(st)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All seven people</button></p>
+   return sbHead(st,true)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All seven people</button></p>
     <article class="sbcard"><div class="sbpt">${personArt(cur.id,"big")}<div><h3 class="h3" id="sb-p">${esc(P?P.name:whoName(cur.id))}</h3>${P&&P.arc?`<p><span class="chip arc arc-${pcls(P.arc)}">${esc(arcLabel[P.arc]||P.arc)}</span></p>`:""}</div></div>
     <dl class="sbfour"><div><dt>Who</dt><dd>${cover(esc(cur.who))}</dd></div><div><dt>What they want</dt><dd>${cover(esc(cur.wants))}</dd></div><div><dt>How they end</dt><dd>${cover(esc(cur.end))}</dd></div><div><dt>Do they change?</dt><dd><b>${esc(sbChangeLabel(cur))}</b> ${esc(cur.how)}</dd></div></dl>
     ${P&&P.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(P,true)}</p>`:""}
@@ -16167,9 +16189,11 @@ const soonAsk=l=>`<ol class="sn-ask">${l.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<
 const soonPQ=()=>PQ(soonKeep("pq",()=>shuffle(PQL.length?PQL:PRL)[0].id));
 const SOON_MOMENTS=["First moment, and what it shows","Second moment, from another act","Third moment, and what has changed"];
 const soonQ=id=>`<div class="sn-q"><blockquote class="pq-focus"><p class="pq-q">${rich(PQ(id).q)}</p></blockquote><button type="button" class="btn sm no-print" data-act="soonPQ">Another question</button></div>`;
+/* the scene drawn for each of the six sentences (65-beats.js): it stays when the words are covered, as the cue */
+const SOON_SCENE=["1.1","1.3","1.4","3.3","3.5","3.6"];
 const SOON_PART={
   six(){const six=arr(SOONC.sixSentences),shut=!!(V.soon&&V.soon.shut);
-    return spoilGate(`<ol class="sn-six">${six.map((t,i)=>`<li><i aria-hidden="true">${i+1}</i><p>${shut?`${esc(t.split(" ").slice(0,3).join(" "))}… ${hold(rich(t))}`:rich(t)}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="soonShut" aria-pressed="${shut}">${shut?"Show them all":"Cover them, and say them"}</button></p>`,"This gives away the whole play. Open it when you have read it.")},
+    return spoilGate(`<ol class="sn-six">${six.map((t,i)=>`<li>${ART.beat&&ART.beat[SOON_SCENE[i]]?`<span class="sn-scn" aria-hidden="true">${ART.beat[SOON_SCENE[i]]}</span>`:""}<i aria-hidden="true">${i+1}</i><p>${shut?`${esc(t.split(" ").slice(0,3).join(" "))}… ${hold(rich(t))}`:rich(t)}</p></li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="soonShut" aria-pressed="${shut}">${shut?"Show them all":"Cover them, and say them"}</button></p>`,"This gives away the whole play. Open it when you have read it.")},
   donow(n){n=+n||5;return soonAsk(soonKeep("dn"+n,()=>soonDoNow(n)))+`<p class="row"><button type="button" class="btn sm" data-act="soonNew">Different questions</button></p>`},
   five(){return `<ul class="sn-five">${arr(SOONC.five).map(QUOTE).filter(q=>q&&frAllowed(q.act)).map(q=>`<li><blockquote><p>${qtext(q)}</p></blockquote><p class="sn-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</p><p class="sn-a">${hold(rich(q.ex&&q.ex.lens&&q.ex.lens.f||q.moment||""))}</p></li>`).join("")}</ul>`},
   lines(){return qcards(soonKeep("ln",()=>shuffle(QB.filter(q=>q.ex&&q.core&&frAllowed(q.act))).slice(0,2).map(q=>q.id)))+`<p class="row"><button type="button" class="btn sm" data-act="soonLines">Two more</button></p>`},
@@ -16243,12 +16267,14 @@ function rpPlan(st,left){
   if(left<=RP_MAX)out.push({d:rpDay(left),jobs:[],test:true});
   if(left>1&&left<=RP_MAX)out[left-1].eve=true;
   return out}
+/* two weeks as they might look, before a date is chosen (nothing is saved) */
+const rpSample=()=>{const T=rpTasks(),n=13;return Array.from({length:14},(_,i)=>`<span class="pl-d${i===13?" test":""}">${i===13?`${artOf("soon","bell")}<span>The test</span>`:`<span class="pl-js">${T.slice(Math.round(i*T.length/n),Math.round((i+1)*T.length/n)).map(j=>`<i>${esc(j.s)}</i>`).join("")}${i===12?"<i>The night before</i>":""}</span>`}</span>`).join("")};
 const rpLong=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
 VIEWS.planner=()=>{
   const st=rpState(),done=st.done||{},t0=rpDay(0),to=st.date?new Date(st.date+"T00:00:00"):null,left=to&&!isNaN(to)?Math.round((to-t0)/DAY):null;
   const when=`<div class="pl-when"><label for="rp-date"><span class="lab">When is it?</span><input class="inp" type="date" id="rp-date" data-ch="rpDate" value="${esc(st.date||"")}" min="${isoDay(t0)}"></label><span class="pl-or">or</span>${[[7,"A week away"],[14,"Two weeks"],[28,"Four weeks"]].map(([n,l])=>`<button type="button" class="btn sm" data-act="rpIn" data-n="${n}"${left===n?' aria-pressed="true"':""}>${l}</button>`).join("")}</div>`;
   let body="";
-  if(left==null||left<0)body=`${left<0?`<p role="status">That date has passed. Choose the next one.</p>`:""}<div class="pl-cal ghost" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span class="pl-d${i===13?" test":""}"><b>${i===13?artOf("soon","bell"):""}</b></span>`).join("")}</div>`;
+  if(left==null||left<0)body=`${left<0?`<p role="status">That date has passed. Choose the next one.</p>`:""}<p class="pl-eg note">For example, with two weeks to go:</p><div class="pl-cal ghost" aria-hidden="true">${rpSample()}</div>`;
   else{
     const days=rpPlan(st,left),T=rpTasks(),n=T.filter(t=>done[t.id]).length,sel=Math.min(V.rpSel||0,days.length-1),x=days[sel],off=(days[0].d.getDay()+6)%7;
     const cell=(y,i)=>`<button type="button" class="pl-d${y.test?" test":""}${i===0?" today":""}" data-act="rpSel" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(rpLong(y.d))}: ${y.test?"the test":y.jobs.length+(y.jobs.length===1?" job":" jobs")}"><b>${y.d.getDate()}${i===0||y.d.getDate()===1?` <small>${y.d.toLocaleDateString("en-GB",{month:"short"})}</small>`:""}</b>${y.test?`${artOf("soon","bell")}<span>The test</span>`:`<span class="pl-js">${y.jobs.map(j=>`<i${done[j.id]?' class="done"':""}>${esc(j.s)}</i>`).join("")}${y.eve?`<i>The night before</i>`:""}</span>`}</button>`;

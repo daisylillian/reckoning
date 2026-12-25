@@ -47,7 +47,7 @@ const SBS_SPINE=[
  {id:"milwards",act:1,t:"Sheila and the shop",people:["sheila","eva"],
   ev:"Eva later worked in a dress shop. Sheila was jealous and got her sacked. Now Sheila feels very ashamed.",
   who:"Sheila is upset, and she starts to change.",idea:["R","W","Y"],qid:"q32",quote:"I’ll never, never do it again to anybody."},
- {id:"gerald",act:1,t:"Gerald and Daisy Renton",people:["gerald","eva"],
+ {id:"gerald",act:1,acts:"Acts 1 and 2",t:"Gerald and Daisy Renton",people:["gerald","eva"],
   ev:"Eva then used another name, Daisy Renton. Gerald helped her, and they had an affair. He ended it, and he kept it secret from Sheila.",
   who:"Gerald is charming, but he hid the truth.",idea:["W","H"],qid:"q33",quote:"Daisy Renton"},
  {id:"sybil",act:2,t:"Mrs Birling and the charity",people:["sybil","eva"],
@@ -61,7 +61,7 @@ const SBS_SPINE=[
   who:"The Inspector speaks for everyone with no power.",idea:["R","C"],qid:"q54",quote:"We are members of one body."},
  {id:"hoax",act:3,t:"Was it a trick?",people:["birling","gerald","sheila","eric"],
   ev:"After he leaves, the family finds out that the Inspector may not be a real police officer. Birling and Gerald are relieved and want to forget it. Sheila and Eric do not.",
-  who:"The older ones go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
+  who:"Mr and Mrs Birling and Gerald go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
  {id:"phone",act:"end",t:"The telephone",people:["birling","sybil","sheila","gerald","eric"],
   ev:"The telephone rings. A girl has just died, and a police inspector is coming to ask questions. The curtain falls.",
   who:"The family is stunned and guilty.",idea:["R"],qid:"q61",quote:"a police inspector is on his way here"}

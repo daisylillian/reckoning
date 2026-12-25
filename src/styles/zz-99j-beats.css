@@ -47,3 +47,17 @@ html[data-calm] .bt-pic .bts{animation:none!important}
 @media screen and (min-width:1101px){.ps-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Ctrl+P on Things to print gives the sheet alone, as its Print button does */
 @media print{.view:has(.ps-sheet)>:not(.ps-sheet){display:none!important}}
+/* Step by step: the moment's scene beside its words, and a small heading once a step is under way */
+.sb-pic{border:1.5px solid var(--ink);line-height:0;margin:0 0 14px}
+.sbdeep{margin:0 0 14px}.sbdeep .sbhead-ic{width:52px;height:52px}.sbdeep .sbhead-ic svg{width:36px;height:36px}.sbv .sbdeep .h2{font-size:1.45rem;margin:0}.sbdeep :is(.lede){display:none}.sbdeep .h2::after{display:none}
+@media screen and (min-width:861px){
+ .sb-sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-content:start;align-items:start}
+ .sb-sc>*{grid-column:1}.sb-sc .sb-pic{grid-column:2;grid-row:1/span 4;margin:0}
+ .sb-sc .sbfour{grid-column:1;grid-template-columns:1fr;margin:0}.sb-sc .sbmnav{grid-column:1/-1}
+}
+/* I have a test soon: the six sentences with their scenes beside them */
+.sn-six:has(.sn-scn){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sn-six li:has(.sn-scn){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:12px;align-items:start}
+.sn-scn{display:block;line-height:0;border:1px solid var(--ink)}.sn-scn svg{display:block;width:100%;height:auto}
+.sn-six li:has(.sn-scn) i{left:4px;top:4px;width:26px;height:26px;font-size:.95rem}
+@media (max-width:760px){.sn-six:has(.sn-scn){grid-template-columns:minmax(0,1fr)}.sn-six li:has(.sn-scn){grid-template-columns:112px minmax(0,1fr);gap:12px}.sn-six li:has(.sn-scn) p{font-size:1rem}}

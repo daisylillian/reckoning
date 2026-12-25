@@ -1111,6 +1111,8 @@ const JOURNEYS = {
     await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="freeze"]'); ok(!/In the picture/.test(await page.textContent("#board")), "the board keeps the answer back");
     await page.click('[data-act="fzGo"][data-v="1"]'); await page.click('[data-act="fzShow"]'); ok(/Titanic/.test(await page.textContent("#board")), "until it is asked for");
     await goto(page, "classroom.print.frames"); await page.click('[data-act="psHelp"][data-v="2"]'); ok(await page.locator(".ps-frames svg.bts").count() === 6 && /numbered \d, \d/.test(await page.textContent(".ps-answers")), "a storyboard out of order, with its answers");
+    await goto(page, "steps.story.3"); ok(await page.locator(".sb-pic svg.bts").count() === 1 && await page.locator(".sbshort").count() === 0, "Step by step: a scene for the moment, and the introduction only once");
+    await goto(page, "soon.thirty.1"); await page.click('[data-act="soonShut"]'); ok(await page.locator(".sn-scn svg.bts").count() === 6, "the six pictures stay as cues when the sentences are covered");
     clean(errors); await ctx.close();
   },
   async "people: where everyone stands, and they walk from one point to the next"() {

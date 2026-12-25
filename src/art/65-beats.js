@@ -42,6 +42,9 @@
   "3.4":sc("pink",beam(150,46,150)+lamp(150,46),P("stn-wood","M14 118H86V176H14Z")+R("qk",10,114,80,5)+ph(50,98,.62)+F("birling",112,176,1.26,1)+F("gerald",182,176,1.28,1)+F("sybil",246,176,1.18,1)),
   "3.5":sc("pink",beam(230,46,110)+lamp(230,46),F("sheila",44,176,1.2)+F("eric",88,178,1.2)+at(146,100,.6,S.ring())+F("gerald",196,176,1.26,1)+F("birling",240,176,1.16,1)+F("sybil",274,172,1.08,1)),
   "3.6":sc("hard",F("sybil",30,152,.86)+F("sheila",74,152,.86)+F("eric",226,152,.88,1)+F("gerald",268,152,.9,1),P("stn-wood","M66 158H234V190H66Z")+R("qk",58,152,184,7)+ph(150,112,1.4,1)),
+  /* two more for Step by step, where Birling's part and Sheila's are told one at a time */
+  "s.sacked":sc("hard",frame(24,20,104,72,at(76,57,1,S.factory())),F("birling",164,176,1.32)+chair(222,146,.8)+F("inspector",266,176,1.28,1)),
+  "s.milwards":sc("hard",door(222,1),F("inspector",60,176,1.32)+card(106,96,.62,8)+at(160,60,.8,S.hat())+F("sheila",228,172,1.2)),
   /* The end */
   "end.1":sc("hard",beam(150,40,96)+lamp(150,40),P("stn-wood","M84 142H216V190H84Z")+R("qk",76,136,148,7)+ph(150,98,1.35,1)+F("birling",34,180,1.2)),
   "end.2":sc("dark",door(119,1)+leaf(181,26),F("birling",30,182,1.02)+F("sybil",66,182,.98)+F("sheila",232,182,.98,1)+F("eric",264,182,1.02,1)),
