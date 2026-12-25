@@ -84,4 +84,3 @@ ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){con
 gameCards.push(
  ["pick","Pick the evidence","A past question and eight lines. Choose the three that answer it best.",()=>PK_L.length>0,()=>{const n=pkDone();return n?n+" of "+PK_L.length+" done":""}],
  ["link","Link it","Find the earlier or later line that a quotation connects to.",()=>LK_L.length>2,()=>{const b=best("link","best");return b?`Best: ${b}`:""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("pick","link")}

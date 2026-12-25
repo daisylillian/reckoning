@@ -309,3 +309,13 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **The scales** (`src/features/scales.js`, content `src/content/scales.js`, route `games.scales`): eight “how far” practice questions; put six lines on the side they help, choose the one that weighs most, write the judgement. Saved in `notes.scales.<id>`.
 - Trail and page titles name the step (“Step 2: People”).
 - **Settings panel** (`fitPanel()` in `src/core/01-app-core.js`, after Hereafter's `fitDisp`): when the toolbar wraps and Settings lands near the left edge, the panel lines up with the button's left instead of running off the page; it is never taller than the space below it.
+
+## New tools of the Christmas round (25 Dec 2026)
+- **The Brumley Evening Post** (`src/features/post.js`, content `post.js`, route `games.post[.<id>]`): the daily puzzle. The story is chosen by the date (`epToday()`). Saved in `notes.post.<id>`.
+- **Pack your case** (`src/features/pack.js`, content `pack.js`, `games.pack`): eight lines against the past questions; its styles use `kase-`, because `pc-` belongs to the postcards. Saved in `notes.pack`.
+- **Eva's week** (`src/features/week.js`, content `week.js`, `games.week`). `money()` writes old pence as £ s d. Saved in `notes.week`.
+- **Heard twice** (`src/features/heard.js`, content `heard.js`, `games.heard[.<quote id>]`), with `ART.ear` in `src/art/53-round.js`. Saved in `notes.heard.<quote id>`.
+- **Three for today** (`threeHTML()` in `src/views/11-home-help.js`), on the programme card: the paper, the line of the day, one exam job from `THREE_JOBS`. Saved in `notes.three`.
+- The games hub has four groups (`GAME_GROUPS` in `casefile.js`); a new game is added to `gameCards` in its own file and to a group there.
+- `goole()` in `46-plates.js` is the one drawing of the Inspector for the plates and scenes: hat, neck, sloping shoulders, coat to the calf, one hand in a pocket. Chimneys on the title page run down behind the roof line.
+- Styles: `src/styles/zz-30-round.css`.

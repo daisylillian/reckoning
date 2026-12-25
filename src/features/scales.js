@@ -72,4 +72,3 @@ AFTER.games=(a=>(x,y)=>{if(a)a(x,y);if(x!=="scales")return;const beam=$(".sc-bea
   const pans=$$(".sc-pan"),now=[beam,...pans].map(e=>e.style.transform),was=SC_WAS.id===V.sc?SC_WAS.t:null;SC_WAS={id:V.sc,t:now};
   if(!was)return;[beam,...pans].forEach((e,i)=>{e.style.transition="none";e.style.transform=was[i];void e.getBoundingClientRect();e.style.transition="";e.style.transform=now[i]})})(AFTER.games);
 gameCards.push(["scales","The scales","Weigh six lines for a question that asks how far, then write your judgement.",()=>scOpen().length>0,()=>{const n=scDone();return n?n+" of "+SC_L.length+" weighed":""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("scales")}

@@ -44,6 +44,11 @@
   notebook:()=>R("qk",14,7,36,50,2.5)+R("qp",20,17,22,2.6)+R("qp",20,24,22,2.6)+R("qp",20,31,22,2.6)+R("qp",20,38,14,2.6)+R("qr",42,7,3.4,50),
   /* a theatre ticket, admit one */
   ticket:()=>G("rotate(-10 32 32)",P("qk","M6 18H58V27A5 5 0 0 0 58 37V46H6V37A5 5 0 0 0 6 27Z")+[20,24.5,29,33.5,38,42.5].map(y=>R("qp",18,y,1.6,2.4)).join("")+R("qp",24,25,26,3.4)+R("qp",24,32,18,3.4)+C("qr",12,32,3.2)),
+  /* the Evening Post, the packed case, the wage tin, the gramophone */
+  news:()=>P("qk","M7 13L51 7V53L7 59Z")+P("qp","M11 18L47 13V19L11 24Z")+P("qr","M11 28L27 26V42L11 44Z")+L("qsp","M31 26L47 24M31 31L47 29M31 36L47 34M31 41L47 39M11 49L47 44M11 53L47 48",1.8)+P("qk","M53 11H58V54L53 53Z"),
+  suitcase:()=>`<path class="qs" d="M23 21V14Q23 11 26 11H38Q41 11 41 14V21" stroke-width="4"/>`+R("qk",5,20,54,35,4)+R("qr",15,20,5,35)+R("qr",44,20,5,35)+R("qp",26,31,12,9,1)+R("qg",16,33,3,5)+R("qg",45,33,3,5),
+  tin:()=>R("qk",12,28,40,29,3)+R("qk",9,22,46,9,2)+R("qp",24,25,16,2.4,1)+R("qp",18,37,28,13,1)+L("qs","M23 42H41M23 46H35",1.6)+G("rotate(14 34 11)",E("qg",34,11,9.4,9.4))+L("qs","M34 6V16M30 8H38",1.4),
+  gramophone:()=>P("qr","M31 33Q26 22 12 21Q3 12 9 5Q28 2 40 14Q43 24 36 34Z")+P("qk","M12 21Q3 12 9 5Q15 10 12 21Z")+R("qk",30,31,6,11)+E("qk",36,43,22,4)+R("qk",13,46,46,12,2)+R("qp",18,50,36,2)+L("qs","M59 52H64V46",2.4),
   /* the scales */
   scales:()=>C("qk",32,9,3.6)+R("qk",30.4,11,3.2,40)+P("qk","M20 57H44L41 51H23Z")+G("rotate(-8 32 16)",R("qk",8,14.4,48,3.2,1.6)+L("qs","M11 17L5 37M11 17L17 37M53 17L47 37M53 17L59 37",1.4)+P("qr","M3 37H19A8 8 0 0 1 3 37Z")+P("qk","M45 37H61A8 8 0 0 1 45 37Z")),
   /* tragedy and comedy */
@@ -166,7 +171,7 @@
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */

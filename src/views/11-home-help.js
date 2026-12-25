@@ -52,6 +52,7 @@ VIEWS.home=()=>{
    <p class="bk-sh">Start here</p>
    <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
    <ol class="bk-acts" aria-label="The acts">${ACTL.filter(x=>/^\d$/.test(String(x.n))).map(x=>`<li><button type="button" data-go="act.${x.n}"><b>Act ${x.n}</b><i aria-hidden="true"></i><span>${esc(frAllowed(x.n)?x.title||"":"")}</span></button></li>`).join("")}</ol>
+${threeHTML(lot)}
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
@@ -77,6 +78,18 @@ ${townHTML()}
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
+/* ---------- Three for today, on the programme ----------
+   The day's paper, the day's line and one short exam job, the same for everybody. A line is ticked when you open it (the paper when it is
+   corrected). Kept under U.notes.three {d: day, k: [opened], n: evenings finished}. */
+const THREE_JOBS=[["games.heard","Hear one line twice, in 1912 and 1946"],["games.pick","Pick three lines for a past question"],["decode","Take a question apart"],["games.grade","Say what grade a paragraph is"],["games.scales","Weigh up a “how far” question"],["games.pack","Pack eight lines for the exam"],["games.link","Join two lines from different acts"],["games.interrogate","Answer the Inspector"]];
+const threeState=()=>{const t=nb("three")||{};return t.d===dayIndex()?t:{d:dayIndex(),k:[],n:t.n||0}};
+function threeTick(k){const t=threeState();if(t.k.includes(k))return;const x=t.k.concat(k);nbSet("three",{d:t.d,k:x,n:(t.n||0)+(x.length===3?1:0)});save()}
+function threeHTML(lot){const p=epToday(),job=THREE_JOBS[dayIndex()%THREE_JOBS.length];if(p&&epEnd(p))threeTick("paper");
+  const t=threeState(),rows=[p&&["paper","Correct the evening paper",p.h],lot&&["line","Look closer at one line","From "+actLabel(lot.act)+". Can you say who speaks it?"],["job","Five minutes for the exam",job[1]]].filter(Boolean);
+  return `<div class="three"><p class="bk-sh2">Three for today</p><ul>${rows.map(([k,h,d])=>{const on=t.k.includes(k);return `<li><button type="button" class="three-b${on?" on":""}" data-act="threeGo" data-k="${k}"><i aria-hidden="true">${on?"✓":""}</i><span><b>${esc(h)}</b><span>${esc(d)}${on?`<span class="sr"> (done today)</span>`:""}</span></span></button></li>`}).join("")}</ul>${t.k.length>=3?`<p class="three-end">That is today done. ${t.n>1?`You have finished ${t.n} evenings.`:"Come back tomorrow for three more."}</p>`:""}</div>`}
+ACT.threeGo=b=>{const k=b.dataset.k,pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));if(k==="paper")return go("games.post");threeTick(k);
+  if(k==="job")return go(THREE_JOBS[dayIndex()%THREE_JOBS.length][0]);
+  const lot=pool[dayIndex()%pool.length];rerender();if(lot)ACT.explode({dataset:{q:lot.id}})};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 /* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */

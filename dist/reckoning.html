@@ -3625,6 +3625,119 @@ figure.plate.scene.side{width:min(46%,430px);margin:2px 0 14px 30px}
 @media (max-width:640px){figure.plate.scene.side{float:none;width:100%;margin:0 0 16px}}
 .idea-card .idea-pl svg.st-scene,.cards.ideas .idea-card .idea-pl svg.st-scene{height:auto;width:100%}
 
+/* THE CHRISTMAS-ROUND TOOLS: the Evening Post, Pack your case, Eva's week, Heard twice, Three for today */
+/* ---------- the Brumley Evening Post: a sheet of newsprint on the desk ---------- */
+.ep{--np:#f3ecdc;--ni:#211a17;--nr:#a3192b;background:var(--np);color:var(--ni);padding:16px clamp(14px,3vw,34px) 20px;border:1px solid color-mix(in oklab,var(--ni),transparent 70%);margin:0 0 18px}
+.ep-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:center}
+.ep-name{margin:0;font-family:var(--f-head);font-weight:700;font-size:clamp(1.7rem,5.4vw,3.5rem);line-height:1.05;letter-spacing:-.01em;color:var(--ni);max-width:none;font-variation-settings:"opsz" 28}
+.ep-ear{flex:0 0 auto;margin:0;padding:5px 9px;border:1px solid var(--ni);font-family:var(--f-head);font-style:italic;font-size:.84rem;line-height:1.2;color:var(--ni)}
+.ep-date{display:flex;justify-content:space-between;gap:12px;margin:9px 0 14px;padding:4px 2px;border-block:1px solid var(--ni);box-shadow:0 2.5px 0 var(--np),0 3.5px 0 var(--ni);font-family:var(--f-body);font-size:.88rem;color:var(--ni);max-width:none}
+.ep-cols{display:grid;gap:18px 26px}
+@media (min-width:760px){.ep-cols{grid-template-columns:minmax(0,1fr) 210px}.ep-ads{border-left:1px solid color-mix(in oklab,var(--ni),transparent 55%);padding-left:22px}}
+.ep-h{margin:2px 0 8px;font-family:var(--f-head);font-weight:600;font-size:clamp(1.4rem,3vw,2.05rem);line-height:1.12;color:var(--ni);text-align:left}
+.ep-h::before,.ep-h::after{content:none!important}
+.ep-t{margin:0;font-family:var(--f-body);font-size:1.12rem;line-height:2.02;color:var(--ni);max-width:none;text-wrap:pretty}
+.ep-f{display:inline;font:inherit;color:inherit;background:none;border:0;border-bottom:1.5px dotted color-mix(in oklab,var(--ni),transparent 25%);border-radius:0;padding:3px 0 1px;margin:0;cursor:pointer;text-align:left;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ep-f:hover{background:#ead9b3}
+.ep-f:focus-visible{outline:3px solid #1747b5;outline-offset:2px}
+.ep-bad s{color:color-mix(in oklab,var(--ni),transparent 38%);text-decoration-color:var(--nr);text-decoration-thickness:2px}
+.ep-bad ins{text-decoration:none;font-family:var(--f-head);font-style:italic;font-weight:600;color:var(--nr);font-size:1.08em}
+.ep-bad.missed ins{opacity:.86}
+.ep-ok>span[aria-hidden]{color:#2b6a40;font-size:.86em;margin-left:2px}
+.ep-count{margin:12px 0 0;font-family:var(--f-body);font-style:italic;color:var(--ni)}
+.ep .btn{--b:0;background:transparent;color:var(--ni);border-color:var(--ni)}
+.ep-ads h4{margin:0 0 6px;font-family:var(--f-head);font-size:1.06rem;font-style:italic;font-weight:600;color:var(--ni)}
+.ep-ads p{margin:0;padding:8px 0;border-top:1px solid color-mix(in oklab,var(--ni),transparent 55%);font-family:var(--f-body);font-size:.88rem;line-height:1.42;color:var(--ni)}
+.ep-fix{margin:4px 0 12px;padding-left:1.15em}.ep-fix li{margin:5px 0}.ep-fix b{color:var(--red)}
+.ep-left{padding:12px 16px;border:1px solid var(--rule);background:var(--card);font-family:var(--f-body)}
+.ep-back{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.ep-back li{margin:0;border-bottom:1px solid var(--rule)}
+.ep-bk{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 2px;cursor:pointer;color:var(--ink);font-family:var(--f-body)}
+.ep-bk b{display:block;font-weight:600}.ep-bk span{font-size:.88rem;color:var(--muted)}.ep-bk:hover b,.ep-bk.on b{color:var(--red)}
+:root:is([data-theme="black"],[data-theme="dark"]) .ep{--np:#e2dac8}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .ep{--np:#e2dac8}}
+@media (max-width:640px){.ep-ear{display:none}.ep-mast{justify-content:center}.ep-date span:last-child{display:none}.ep-ads p:nth-of-type(3){display:none}}
+
+/* ---------- Pack your case ---------- */
+.kase{position:relative;margin:34px 0 8px;padding:16px;background:#6d3a22;border:3px solid #3a1c12;border-radius:12px;box-shadow:inset 0 0 0 2px #8f5534}
+.kase-handle{position:absolute;left:50%;top:-23px;width:104px;height:21px;margin-left:-52px;border:7px solid #3a1c12;border-bottom:0;border-radius:12px 12px 0 0}
+.kase-in{list-style:none;margin:0;padding:12px;display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));background:#ecd9c6;border:1px solid #3a1c12;border-radius:4px}
+@media (max-width:900px){.kase-in{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kase{padding:9px}.kase-in{padding:8px;gap:7px}}
+.kase-slip{margin:0;min-height:104px;display:flex;flex-direction:column;gap:4px;padding:9px 11px 7px;background:#fffaf0;color:#29121a;border:1px solid #c9ac93}
+.kase-slip p{margin:0;font-family:var(--f-body);font-size:.98rem;line-height:1.35;color:#29121a;overflow-wrap:anywhere;hyphens:auto}
+.kase-slip .pk-who{color:#654850;font-size:.84rem}
+.kase-slip.none{background:none;border-style:dashed;border-color:#a5826a;align-items:center;justify-content:center;font-family:var(--f-head);font-size:1.6rem;color:#8a6650}
+@media (max-width:640px){.kase-slip.none{min-height:46px}.kase-slip{min-height:0}}
+.kase-out{align-self:flex-start;margin-top:auto;min-height:26px;padding:2px 0;border:0;background:none;font-family:var(--f-ui);font-size:.86rem;color:#a3192b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kase-say{font-family:var(--f-head);font-size:1.22rem;margin:12px 0 10px;max-width:none}
+.kase-qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.kase-qs li{margin:0;border-bottom:1px solid var(--rule)}
+.kase-q{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:40px;padding:6px 2px;text-align:left;background:none;border:0;cursor:pointer;color:var(--ink);font-family:var(--f-body);font-size:.98rem}
+.kase-q b{font-weight:500}.kase-q.n0 b{color:var(--muted)}.kase-q[aria-expanded="true"] b,.kase-q:hover b{color:var(--red)}
+.kase-y{font-family:var(--f-ui);font-size:.88rem;color:var(--muted)}
+.kase-dots{display:inline-flex;gap:4px}.kase-dots i{width:11px;height:11px;border:1.4px solid var(--rule-2);border-radius:50%}.kase-dots i.on{background:var(--red);border-color:var(--red)}
+.kase-look{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+.kase-pool{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.kase-pool li{margin:0;display:grid}.kase-pool .opt{text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start;justify-content:center}
+.kase-pool .opt.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+
+/* ---------- Eva's week ---------- */
+.wk{display:grid;gap:18px 30px;margin-bottom:18px}
+@media (min-width:860px){.wk{grid-template-columns:320px minmax(0,1fr);align-items:start}.wk-side{position:sticky;top:12px}}
+.wk-side{background:var(--card);border:1px solid var(--rule);padding:14px 16px}
+.wk-coins{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:56px;margin:4px 0 10px}
+.coin{height:auto;display:block}.coin .cn-e{stroke:#29121a;stroke-width:1.6}.coin .cn-r{fill:none;stroke:#29121a;stroke-width:.8;stroke-dasharray:1.6 1.6;opacity:.7}
+.coin-s .cn-e{fill:#dcd6cb}.coin-b .cn-e{fill:#c58a55}
+.coin text{text-anchor:middle;font-family:var(--f-ui);font-weight:600;font-size:17px;fill:#29121a}
+.wk-t{width:100%;border-collapse:collapse;font-family:var(--f-body);font-size:.98rem}
+.wk-t th,.wk-t td{padding:5px 2px;border:0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400;background:none;color:var(--ink)}
+.wk-t td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-t .none{opacity:.6}.wk-t .wk-in :is(th,td){font-weight:600}.wk-t .wk-left :is(th,td){border-top:2px solid var(--ink);border-bottom:0;font-weight:700;color:var(--red)}
+.wk-pick{margin:0 0 16px;padding:0;border:0;display:grid;gap:7px}
+.wk-pick legend{padding:0 0 6px;font-family:var(--f-head);font-size:1.22rem;font-weight:600}
+.wk-o{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;text-align:left;align-items:baseline}
+.wk-o.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.wk-od{font-family:var(--f-ui);font-size:.95rem;color:var(--muted);white-space:nowrap}
+.wk-on{grid-column:1/-1;font-size:.94rem;color:var(--muted);font-style:italic}
+.wk-tin{display:flex;align-items:center;gap:14px}svg.tin{width:92px;height:auto;flex:none}
+.wk-tin p{margin:0}.wk-tin b{display:block;font-family:var(--f-head);font-size:1.5rem;line-height:1.15}
+.wk-log{list-style:none;margin:12px 0 0;padding:0}.wk-log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin:0;padding:8px 0;border-top:1px solid var(--rule);font-size:.93rem;line-height:1.4}
+.wk-log b{grid-column:1/-1;font-family:var(--f-head)}.wk-log i{color:var(--muted)}.wk-log em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--red)}
+.wk-note{font-family:var(--f-body);font-size:1.06rem;padding:12px 16px;border:1px solid var(--rule);background:var(--card)}
+.wk-ev{font-family:var(--f-head);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.25;margin:4px 0 14px}
+.wk-c{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.wk-c .opt{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
+.wk-days{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:12px 0}.wk-days b{font-family:var(--f-head);font-size:2.2rem;line-height:1;color:var(--red)}.wk-days span{flex:1 1 260px}
+.wk-q{list-style:none;margin:6px 0 14px;padding:0}.wk-q li{margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-family:var(--f-body);font-size:1.05rem}
+
+/* ---------- Heard twice ---------- */
+.hd-two{display:grid;gap:18px 26px;margin:14px 0 18px}
+@media (min-width:700px){.hd-two{grid-template-columns:1fr 1fr}}
+.hd-ear h4{margin:10px 0 4px;font-family:var(--f-head);font-size:1.18rem;font-weight:600}.hd-ear p{margin:0;font-family:var(--f-body)}
+.hd-pic{line-height:0}.hd-pic svg{width:100%;height:auto;display:block;box-shadow:0 0 0 1px color-mix(in oklab,var(--ink),transparent 82%)}
+.hd-b .hd-pic svg{transition:filter .9s ease}.hd-b.dark .hd-pic svg{filter:brightness(.42) saturate(.5)}
+html[data-calm] .hd-pic svg{transition:none}@media (prefers-reduced-motion:reduce){.hd-pic svg{transition:none}}
+.hd-facts{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+
+/* the questions a case reaches: the mark sits at the end of its row */
+.kase-q{font-style:normal}.kase-qs .kase-q b{min-width:0;max-width:none}
+
+/* ---------- Three for today, on the programme card ---------- */
+.three{margin:2px 0 14px;padding-top:4px;border-top:1px solid var(--rule-2);width:100%}
+.three ul{list-style:none;margin:0;padding:0}.three li{margin:0}
+.three-b{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;width:100%;min-height:44px;padding:6px 2px;background:none;border:0;border-bottom:1px dotted var(--rule-2);text-align:left;color:var(--ink);cursor:pointer}
+.three li:last-child .three-b{border-bottom:0}
+.three-b>i{width:20px;height:20px;margin-top:3px;border:1.4px solid var(--ink);display:grid;place-items:center;font-style:normal;font-family:var(--f-ui);font-weight:600;font-size:.95rem;line-height:1;color:var(--red)}
+.three-b b{display:block;font-family:var(--f-body);font-weight:600;font-size:1rem;line-height:1.3}
+.three-b>span>span{font-family:var(--f-body);font-size:.92rem;line-height:1.35;color:var(--muted)}
+.three-b:hover b{color:var(--red)}
+.three-b.on b{color:var(--muted);font-weight:500}
+.three-end{margin:6px 0 0;font-family:var(--f-head);font-style:italic;font-size:1.06rem;color:var(--red)}
+
+/* the games hub: four groups side by side on a wide screen */
+@media (min-width:1180px){.ghub{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px}.ghub .gstub .chip{grid-column:2;grid-row:3;justify-self:start;margin-top:4px}}
+@media (min-width:700px) and (max-width:1179px){.ghub{grid-template-columns:1fr 1fr}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -4445,6 +4558,11 @@ const ART={
   notebook:()=>R("qk",14,7,36,50,2.5)+R("qp",20,17,22,2.6)+R("qp",20,24,22,2.6)+R("qp",20,31,22,2.6)+R("qp",20,38,14,2.6)+R("qr",42,7,3.4,50),
   /* a theatre ticket, admit one */
   ticket:()=>G("rotate(-10 32 32)",P("qk","M6 18H58V27A5 5 0 0 0 58 37V46H6V37A5 5 0 0 0 6 27Z")+[20,24.5,29,33.5,38,42.5].map(y=>R("qp",18,y,1.6,2.4)).join("")+R("qp",24,25,26,3.4)+R("qp",24,32,18,3.4)+C("qr",12,32,3.2)),
+  /* the Evening Post, the packed case, the wage tin, the gramophone */
+  news:()=>P("qk","M7 13L51 7V53L7 59Z")+P("qp","M11 18L47 13V19L11 24Z")+P("qr","M11 28L27 26V42L11 44Z")+L("qsp","M31 26L47 24M31 31L47 29M31 36L47 34M31 41L47 39M11 49L47 44M11 53L47 48",1.8)+P("qk","M53 11H58V54L53 53Z"),
+  suitcase:()=>`<path class="qs" d="M23 21V14Q23 11 26 11H38Q41 11 41 14V21" stroke-width="4"/>`+R("qk",5,20,54,35,4)+R("qr",15,20,5,35)+R("qr",44,20,5,35)+R("qp",26,31,12,9,1)+R("qg",16,33,3,5)+R("qg",45,33,3,5),
+  tin:()=>R("qk",12,28,40,29,3)+R("qk",9,22,46,9,2)+R("qp",24,25,16,2.4,1)+R("qp",18,37,28,13,1)+L("qs","M23 42H41M23 46H35",1.6)+G("rotate(14 34 11)",E("qg",34,11,9.4,9.4))+L("qs","M34 6V16M30 8H38",1.4),
+  gramophone:()=>P("qr","M31 33Q26 22 12 21Q3 12 9 5Q28 2 40 14Q43 24 36 34Z")+P("qk","M12 21Q3 12 9 5Q15 10 12 21Z")+R("qk",30,31,6,11)+E("qk",36,43,22,4)+R("qk",13,46,46,12,2)+R("qp",18,50,36,2)+L("qs","M59 52H64V46",2.4),
   /* the scales */
   scales:()=>C("qk",32,9,3.6)+R("qk",30.4,11,3.2,40)+P("qk","M20 57H44L41 51H23Z")+G("rotate(-8 32 16)",R("qk",8,14.4,48,3.2,1.6)+L("qs","M11 17L5 37M11 17L17 37M53 17L47 37M53 17L59 37",1.4)+P("qr","M3 37H19A8 8 0 0 1 3 37Z")+P("qk","M45 37H61A8 8 0 0 1 45 37Z")),
   /* tragedy and comedy */
@@ -4567,7 +4685,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -4699,18 +4817,28 @@ const ART={
   const br=(x,y,l,a,w,n)=>{const x2=x+l*Math.cos(a),y2=y+l*Math.sin(a),b=(rnd()-.5)*l*.25;o+=L("qs",`M${f(x)} ${f(y)}Q${f((x+x2)/2+b)} ${f((y+y2)/2)} ${f(x2)} ${f(y2)}`,f(w));
    if(n){const k=n>3?2:2+(rnd()>.6?1:0);for(let i=0;i<k;i++)br(x2,y2,l*(.62+rnd()*.18),a+(i-(k-1)/2)*(.62+rnd()*.3),w*.62,n-1)}};
   br(x,y,len,ang,w,5);return o};
- /* the Inspector: a hat, a long coat with its skirts and one shoulder lower than the other */
- const goole=(x,y,h,c)=>G(`translate(${x} ${y}) scale(${f(h/100)})`,P(c||"qk","M-8.4-91C-9-97-6-100.5-2.6-100.6C-1-99.6 1-99.6 2.6-100.6C6-100.5 9-97 8.4-91ZM-15-89.6C-10-92.6 10-92.6 15-89.6C13-87.2 8-87.4 6.6-87.8C6.8-83 5-79.4 3.4-78.4V-76C10-74.6 17.6-72.6 19.4-66C21.6-56 22-44 20.8-32L18.8-31.4C20-20 21.6-10 22-3.6C16-1.6 9-1.2 6.4-1.6V1H.8V-2H-.8V1H-6.4V-1.6C-10-1.2-17-1.8-22-3.8C-21.4-12-19.6-22-18.6-31.6L-20.6-32.4C-22-44-21.6-56-19.2-65.4C-17.4-72-10-74.4-3.4-76V-78.4C-5-79.4-6.8-83-6.6-87.8C-8-87.4-13-87.2-15-89.6Z"));
+ /* the Inspector: hat, a head and neck you can believe in, heavy sloping shoulders, a long overcoat to the calf, one hand hanging
+    and one in his pocket, trousers and shoes. 100 units tall, feet at 0; with c he is a flat shadow, without the seams */
+ const goole=(x,y,h,c)=>{const k=c||"qk";return G(`translate(${x} ${y}) scale(${f(h/100)})`,
+  P(k,"M-8.6-18H-.8L-1.6-3H-7.2ZM1-18H8.6L7.6-3H2.2Z")+P(k,"M-10 0C-10.4-2.6-8.6-4.6-5.2-4.6S-1-2.6-1.2 0ZM1.4 0C1.2-2.6 2-4.6 5-4.6S10.4-2.6 10 0Z")
+  /* the coat, shoulders to calf, open a little at the vent */
+  +P(k,"M-5-80C-2-78.6 2-78.6 5-80L6.6-76.6C10-75.4 14.4-73.8 16-70.4C16.8-64 15-57 13.6-50C13.4-38 15-24 16.6-13C11.4-10.8 5.4-10.4 .8-10.8L.1-30L-.6-10.8C-5.4-10.4-11.4-10.8-16.6-13C-15-24-13.4-38-13.6-50C-15-57-16.8-64-16-70.4C-14.4-73.8-10-75.4-6.6-76.6Z")
+  /* the left arm hangs, the right elbow is out and its hand is in the pocket */
+  +P(k,"M-14-73.4C-18-71.6-19.4-67-19.8-61C-20.4-53-20.6-46-20-39.4L-14.8-39C-14-46-13-54-12.4-60ZM13.6-73.6C17.8-72 19.6-68 20.6-62.6L24-52.6C24.6-50.6 24.2-49.4 22.8-48L14.6-40.4L12.4-45L18-52L13.4-60Z")
+  +P(k,"M-19.6-40L-15.2-39.4C-14.6-36.6-15-33.6-16.8-32.4C-18.8-32.6-20.2-36.2-19.6-40Z")
+  +P(k,"M-4-85H4L4.6-78H-4.6Z")+P(k,"M-6.2-91C-6.6-85.6-5.4-80.4 0-79.6C5.4-80.4 6.6-85.6 6.2-91Z")+E(k,-6.2,-86,1.1,1.9)+E(k,6.2,-86,1.1,1.9)
+  +P(k,"M-12.6-89.2C-9.4-90.8-7.8-91.2-7.2-92L-6.8-96.4C-6.4-99.4-3.6-100.2-1.6-99C.6-98.2 2.4-100 4.8-99.2C6.8-98.4 6.8-95.6 7.2-92C8-91.2 9.6-91 12.6-89.6C11-87 4.8-86.2 0-86.2S-11-86.8-12.6-89.2Z")
+  +(c?"":L("qsp","M-7.2-91.8C-3.4-90.4 3.6-90.4 7.2-92",.8)+L("qsp","M-6-76.8C-2.8-74.4 2.8-74.4 6-76.8",.7)+L("qsp","M0-74.6L.1-32",.45)+L("qsp","M-6.4-49.6C-2-48.6 2-48.6 6.4-49.6",1)+L("qsp","M-13.6-70.6C-12.6-65-12.8-60-13.6-54L-14.2-40M13.4-70.8C12.4-66 12.6-62 13.6-59.6",.6)+L("qsp","M-19.8-42.4L-15-41.8",.6)))};
  ART.cover=ART.cover||{};
 
  /* ---------- the title page: the Birlings' house on its hill, dinner still going on in the bay window ---------- */
  const fac=P("qa","M14 262V236H30V200H36V236H44V212H50V236H62V226L74 236V226L86 236V262ZM214 262V240H226V206H232V240H240V218H246V240H256V232L268 240V232L286 240V262Z")
   +G("",P("qa2","M33 198C28 188 40 182 34 172S44 158 36 146C46 156 40 166 46 172S38 188 38 198Z"),"smk")+G("",P("qa2","M229 204C224 194 236 188 230 178S240 164 234 152C243 162 236 172 242 178S234 194 234 204Z"),"smk s2");
  const house=
-  R("qk",96,112,11,30)+R("qk",94,109,15,4)+R("qk",97,104,3.4,6)+R("qk",102.6,104,3.4,6)+R("qk",196,122,11,26)+R("qk",194,119,15,4)+R("qk",197,114,3.4,6)+R("qk",202.6,114,3.4,6)
+  R("qk",96,112,11,56)+R("qk",94,109,15,4)+R("qk",97,104,3.4,6)+R("qk",102.6,104,3.4,6)+R("qk",196,120,11,42)+R("qk",194,117,15,4)+R("qk",197,111,3.4,7)+R("qk",202.6,111,3.4,7)
   +P("qk","M84 178L120 126H186L216 164H222V272H84Z")+P("qk","M80 180L118 122L156 180L152 184L118 132L84 184Z")+P("qk","M88 178L118 132L148 178V272H88Z")
   +L("qsp","M91 178L118 137L145 178",1)+L("qsp","M126 132H184M131 139H190M136 146H195M141 153H201M146 160H207M150 167H212",.55)+L("qsp","M156 178H222M88 226H148M156 226H222",.8)
-  +P("qk","M112 122L118 106L124 122Z")+C("qk",118,105,1.8)
+  +P("qk","M116.6 126L117.4 107H118.6L119.4 126Z")+C("qk",118,105,1.9)+C("qk",118,113,1.4)
   /* upstairs */
   +win(104,190,11,22,3)+win(121,190,11,22,4)+`<g class="wd">${R("qd",170,188,13,24)}</g>`+R("qk",176,188,1.2,24)+win(194,188,13,24,5)
   +P("qp","M112 158A6 6 0 0 1 124 158V166H112Z",' opacity=".9"')+L("qs","M118 152V166M112 160H124",1)
@@ -4734,7 +4862,7 @@ const ART={
   +[254,263,272].map(x=>R("qp",x,346,1.3,62)+P("qp",`M${x-1.4} 347L${x+.65} 339L${x+2.7} 347Z`)).join("")+R("qp",250,356,32,1.2)+R("qp",250,396,32,1.2)
   +[78,232].map(x=>R("qk",x,332,18,76)+`<rect class="qsp" x="${x}" y="332" width="18" height="76" style="stroke-width:1.1"/>`+R("qk",x-3,326,24,6)+`<rect class="qsp" x="${x-3}" y="326" width="24" height="6" style="stroke-width:1.1"/>`+`<circle class="qg" cx="${x+9}" cy="318" r="7"/>`+L("qsp",`M${x+3} 346H${x+15}M${x+3} 360H${x+15}M${x+3} 374H${x+15}M${x+3} 388H${x+15}`,.6)).join("")
   /* the visitor, and the shadow the light throws behind him */
-  +P("qk","M150 392H184L204 408H136Z",' opacity=".5"')+goole(167,398,82);
+  +P("qk","M157 393H179L190 408H146Z",' opacity=".5"')+goole(168,396,92);
  ART.cover.home=plate(300,420,"st-cover",
   C("qgl an-gl",150,196,126)+`<g class="mn">${P("qg","M247 58A22 22 0 1 0 256 96A19 19 0 1 1 247 58Z")}</g>`+L("qa1","M196 104H240M206 110H262M44 92H96M58 98H88",1.4)+fac,home,
   `<g data-egg="moon"><circle cx="244" cy="78" r="26" fill="transparent"/></g>`);
@@ -5135,6 +5263,42 @@ const ART={
    +P("tk","M0 212H1200V232H0Z")+P("tg","M1124 158H1134L1112 232H1066Q1098 196 1124 158Z",' opacity=".35"')+[208,464,700,1030].map(x=>lamp(x,213)).join("");
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" class="town" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${b}</svg>`};
+})();
+
+/* For the Christmas-round tools: the two listeners of Heard twice, and the coins and the tea tin of Eva's week.
+   The pictures follow the lit plates (46-plates.js); the figures are the printed ones (30-prints.js). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit||!ART.prints)return;
+ const {P,R,C,E,L,G,plate,lampAt}=ART.lit,A=ART.prints,W=360,H=190;
+ const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
+ const fig=(b,x,y,s,flip)=>G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,ink(b));
+ const lit=b=>`<g class="lt" style="--i:0">${b}</g>`;
+ const glass=(x,y)=>P("qr",`M${x-5} ${y-20}H${x+5}Q${x+5} ${y-10} ${x} ${y-9}Q${x-5} ${y-10} ${x-5} ${y-20}Z`)+R("qk",x-.7,y-10,1.4,8)+R("qk",x-5,y-2.4,10,2.4);
+ const ear=ART.ear={};
+ /* 1912: at the table, under the pink shade */
+ ear[1912]=plate(W,H,"st-scene st-ear",P("qa","M12 12H348V150H12Z")+[40,76,284,320].map(x=>L("qa1",`M${x} 14V150`,.8)).join("")+C("qgl an-gl",180,70,84)+lit(P("qg","M166 40H194L262 130H98Z",' opacity=".55"')),
+  lampAt(180,40,1.1)
+  +R("qk",34,40,44,56)+R("qp",39,45,34,46)+P("qk","M56 52C61 52 62 59 60 62C66 64 67 72 67 78H45C45 72 46 64 52 62C50 59 51 52 56 52Z")
+  +fig(A.gent({w:1.2,bald:1,arm:"glass"}),250,186,1.18,1)+fig(A.lady({train:1}),112,186,1.12)+fig(A.gent({}),64,190,1.12)+fig(A.lady({young:1}),302,190,1.1,1)
+  +P("qp","M20 128H340V138H20Z")+P("qk","M12 136H348V178H12Z")+L("qsp",[...Array(16)].map((_,i)=>`M${30+i*20} 140V176`).join(""),.7)
+  +[96,150,206,262].map(x=>glass(x,130)).join("")+R("qk",172,112,16,16)+P("qr","M172 118H188V128H172Z")+R("qk",176,104,8,8));
+ /* 1946: the back of the stalls, and a small lit room at the far end */
+ const head=(x,y,s,k)=>G(`translate(${x} ${y}) scale(${s})`,P("qk","M-24 40Q-24 14 -8 10V2H8V10Q24 14 24 40Z")+E("qk",0,-8,11,13.5)
+  +(k===1?P("qk","M-17-12H17V-15H11Q12-27 0-27T-11-15H-17Z"):k===2?P("qk","M-12-8Q-16 6 -11 8L-7 0ZM12-8Q16 6 11 8L7 0Z")+E("qk",0,-15,13,9):k===3?P("qk","M-12-14L10-20L13-13L-11-9Z"):""));
+ ear[1946]=plate(W,H,"st-scene st-ear",P("qk","M12 12H348V178H12Z",' opacity=".9"')+C("qgl an-gl",180,66,74)+lit(R("qg",104,26,152,78)),
+  P("qr","M96 20H264V34Q250 42 236 34Q222 42 208 34Q194 42 180 34Q166 42 152 34Q138 42 124 34Q110 42 96 34ZM96 34H112Q116 70 106 106H96ZM264 34H248Q244 70 254 106H264Z")
+  +G("translate(180 44) scale(.42)",L("qs","M0-24V-16",2)+P("qr","M-10-16H10L22 6H-22Z")+P("qk","M-22 5H22V8H-22Z"))
+  +fig(A.gent({w:1.2,bald:1,arm:"glass"}),204,102,.44,1)+fig(A.lady({train:1}),146,102,.44)+fig(A.gent({}),228,102,.42,1)+R("qk",158,86,38,3)+R("qk",162,88,3,14)+R("qk",190,88,3,14)
+  +R("qk",92,102,176,7)+R("qk",88,16,184,6)
+  +[[70,112,.62,0],[112,113,.6,2],[152,112,.6,1],[194,113,.6,0],[236,112,.62,2],[280,113,.62,3]].map(a=>head(...a)).join("")+R("qp",12,133,336,1.2)
+  +[[44,148,.95,2],[102,150,.98,3],[162,149,.95,0],[220,150,1,2],[282,148,.97,1],[332,150,.95,0]].map(a=>head(...a)).join(""));
+ /* the coins of the day, largest first; the tin they go into */
+ const COIN=[[30,"2/6",25,"s"],[24,"2/-",23,"s"],[12,"1/-",19,"s"],[6,"6d",15.5,"s"],[3,"3d",13,"s"],[1,"1d",25,"b"]];
+ ART.coins=d=>{const out=[];let n=Math.max(0,Math.round(d));
+  /* a wage came in shillings and half-crowns, so a few big coins and then change */
+  for(const [v,t,r,m] of COIN){let k=0;while(n>=v&&k<(v===30?6:v===24?3:v===12?99:9)){out.push([t,r,m]);n-=v;k++}}
+  return out.map(([t,r,m],i)=>`<svg class="coin coin-${m}" viewBox="-27 -27 54 54" style="width:${r*2}px;--i:${i}" aria-hidden="true" focusable="false"><circle r="26" class="cn-e"/><circle r="22" class="cn-r"/><text y="6">${t}</text></svg>`).join("")};
+ ART.tin=f=>`<svg class="st tin" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${E("qk",60,40,46,13)}${E("qgl",60,40,40,9.6)}<clipPath id="tin-c"><path d="M20 40H100V116H20Z"/></clipPath><g clip-path="url(#tin-c)">${f>0?E("qg",60,41+(1-Math.min(1,f))*3,34,7):""}</g>${P("qk","M14 41Q60 64 106 41V112Q60 134 14 112Z")}${P("qp","M26 64Q60 78 94 64V96Q60 110 26 96Z")}${P("qr","M32 71Q60 81 88 71V76Q60 86 32 76Z")}${L("qs","M36 86Q60 94 84 86M42 93Q60 99 78 93",1.6)}</g></svg>`;
 })();
 
 const ACTS=[
@@ -6467,6 +6631,68 @@ const TERMS={
 "patriarchal":{term:"patriarchal",g:"Precise words",def:"Run by men, so that male authority is taken for granted. Use it with care: Sybil also holds power, and the play shows women using and suffering it.",eg:"q35",use:"Gerald’s account shows patriarchal assumptions about who gets to help and who is helped."}
 };
 
+/* Heard twice (games.heard): one line, a 1912 ear and a 1946 ear. Engine: src/features/heard.js.
+   HEARD {q: quote id, then: what a guest at the Birlings' table might think in 1912, facts: three things that happened,
+   k: which one changes this line most, now: what someone in a London audience in 1946 may hear, use: a sentence for an essay}. */
+const HEARD=[
+{q:"q11",then:"The papers agree with him. The ship is new, enormous and about to sail. He sounds well informed.",
+ facts:["The Titanic sinks on its first voyage, in April 1912","Women over 30 win the vote, in 1918","A general strike stops the country, in 1926"],k:0,
+ now:"More than 1,500 people drowned within days of the evening in the play. The audience has known it for a generation, so the first thing they learn about Birling’s judgement is that it cannot be trusted.",
+ use:"Priestley uses dramatic irony to spoil Birling’s authority early, so that the audience doubts his views on business and people as well."},
+{q:"q12",then:"It is a comfort to hear a man of business say it. Plenty of sensible people think a war would cost everybody too much.",
+ facts:["Old age pensions begin, in 1909","Two world wars, from 1914 and from 1939","The first talking pictures reach Britain, in the 1920s"],k:1,
+ now:"Many people in the theatre have fought in one war, sent children to another, or both. His one light word for the danger is hard to forgive.",
+ use:"To an audience just out of a second world war, Birling’s breezy dismissal sounds reckless as well as wrong."},
+{q:"q14",then:"He means the new talk of old age pensions and National Insurance. Some guests would nod: why should one man pay for another?",
+ facts:["The Beveridge Report plans care for everyone, in 1942","The first flight across the Atlantic without a stop, in 1919","King George V dies, in 1936"],k:0,
+ now:"The country has just rationed, sheltered and fought together, and has voted by a landslide for a government that promised a welfare state. The word Birling sneers at is the one they chose.",
+ use:"In 1945 Labour won a landslide on promises of welfare for all, so Birling’s contempt sets him against the audience’s own vote."},
+{q:"q22",then:"It sounds like ordinary good management. A works that pays more than its rivals may lose orders.",
+ facts:["The coronation of George VI, in 1937","The first crossword in a British newspaper, in the 1920s","Mass unemployment and hunger marches, in the 1930s"],k:2,
+ now:"After the hunger marches, keeping wages down does not sound like a duty. Many remember what it is to have no work, or to have work that does not feed a family.",
+ use:"Priestley lets Birling call low pay a duty, a word an audience who remembered the 1930s might feel he has turned upside down."},
+{q:"q08",then:"This is what business is for. It is said warmly, at a party, as a kind of toast.",
+ facts:["Rationing and price controls, from 1940","The Titanic inquiry, in 1912","The BBC begins broadcasting, in 1922"],k:0,
+ now:"In wartime, making the most out of shortages was called profiteering, and people despised it. In 1946 food is still rationed, and higher prices are not a thing to raise a glass to.",
+ use:"The rhyme of lower and higher sounds neat to Birling, but an audience living with rationing might hear greed."},
+{q:"q26",then:"She is young and upset. Her father’s friends would say that she does not understand how a works is run.",
+ facts:["The Olympic Games come to London, in 1908","Women work in munitions, transport and the forces, in both wars","Penicillin is discovered, in 1928"],k:1,
+ now:"Women have built aircraft, driven ambulances and farmed the land. To an audience who did the work or watched it done, Sheila is stating a plain fact.",
+ use:"Sheila’s correction would have sounded bold in 1912, yet by 1946 women’s war work had made it hard to argue with."},
+{q:"q40",then:"Nobody at this table would blink. In 1912 a girl’s class was thought to tell you about her character.",
+ facts:["The first Hollywood films, from about 1910","The Channel Tunnel is proposed again, in the 1920s","Shelters, evacuation and the forces mix the classes, from 1939"],k:2,
+ now:"The war has put people who would never have met into the same shelters, billets and barracks. Judging a stranger by her class sounds old, cold and out of touch.",
+ use:"Mrs Birling’s dash leaves the insult unfinished because she expects everyone to share it; by 1946 fewer people would."},
+{q:"q43",then:"It is the respectable answer. Charities did sort people into the deserving and the undeserving, and an unmarried mother had very little to fall back on.",
+ facts:["Parliament votes for National Insurance and a health service, in 1946","The Festival of Britain opens, in 1951","The first British motorway opens, in 1958"],k:0,
+ now:"While the play is on in London, Parliament is passing laws so that help will not depend on what a committee thinks of you. Mrs Birling is defending the system that is being replaced.",
+ use:"Mrs Birling hands the responsibility to one man; Priestley’s audience was deciding whether it belonged to everyone."},
+{q:"q39",then:"A policeman lecturing a magistrate is shocking. Guests would be embarrassed for their host.",
+ facts:["A scandal over the sale of honours, in 1922","The Brighton Belle runs, from 1934","The first Wimbledon on the radio, in 1927"],k:0,
+ now:"The country has seen titles sold for party funds, and leaders who did not prevent two wars. That men in public life owe something in return is not a rude idea any more.",
+ use:"The balance of the Inspector’s sentence makes the two words equal partners, which is exactly what Birling cannot see."},
+{q:"q10",then:"A guest would be impressed. An honour is the proper end to a career in trade and local politics.",
+ facts:["The General Post Office takes over the telephones, in 1912","A scandal over the sale of honours, in 1922","The Mallard breaks the steam record, in 1938"],k:1,
+ now:"In the 1920s it came out that knighthoods had been sold, and a law was passed to stop it. Birling’s false modesty may raise a knowing laugh.",
+ use:"Birling pretends the honour is small, and an audience who remembered the honours scandal might think so too."},
+{q:"q58",then:"The older guests laugh. Every generation says this about the next.",
+ facts:["The young men of 1912 go to war, from 1914","Decimal currency arrives, in 1971","The first televised cup final, in 1938"],k:0,
+ now:"The Erics and Geralds of 1912 were the right age for the trenches. The generation Birling laughs at paid for what his generation was so sure about.",
+ use:"Birling’s sneer is darkly ironic, because it was the younger generation who suffered for the mistakes of men like him."},
+{q:"q60",then:"It is what everybody wants to hear. The policeman was a fraud, the ring is ready, and nobody need know.",
+ facts:["The peace of 1918 fails and war comes back in 1939","The first zebra crossings, in 1951","The Cutty Sark is saved, in the 1920s"],k:0,
+ now:"People said much the same in 1918, and tried to go back to the way things were. Twenty-one years later there was another war. An audience in 1946 has a reason not to say it twice.",
+ use:"Gerald wants to go back to how things were, which is the mistake Priestley warned a post-war audience not to repeat."},
+{q:"q54",then:"Churchgoers would know it: members of one body is an idea from the Bible, in a letter of St Paul. It is one thing to hear it on Sunday, and another to hear it from a policeman after dinner.",
+ facts:["The first BBC television service, in 1936","The welfare state is being built, from 1945","The British Empire Exhibition, in 1924"],k:1,
+ now:"It is no longer only a sermon. It is close to a description of what the new government says it is doing with pensions, health and homes.",
+ use:"Priestley takes a familiar religious image and gives it a political meaning that his post-war audience could act on."},
+{q:"q55",then:"It sounds like a preacher on the subject of hell. A guest might think the man has lost his temper.",
+ facts:["The Wall Street Crash, in 1929","The Great Exhibition, in 1851","The trenches and the Blitz"],k:2,
+ now:"They have seen the fire, in their own streets. What sounded like a threat of the next world in 1912 has become a list of what happened in this one.",
+ use:"The three nouns sound like prophecy in 1912 and like memory in 1946, so the warning is really about the future."}
+];
+
 const HELP=[
 {id:"what",g:"Start here",title:"What this guide is",body:[
 "A revision guide to An Inspector Calls for AQA GCSE English Literature Paper 2, Section A. It is built around what the marks are given for: knowing the play, choosing evidence, looking closely at a line, and writing an argument.",
@@ -6643,6 +6869,33 @@ const MOMENTS={
  {t:"Was he a real inspector?",beat:3,q:["q49","q56","q57","q58"]},
  {t:"Too soon",beat:4,q:["q59","q60"]},
  {t:"The telephone rings",beat:5,q:["q61","q62"]}]}
+};
+
+/* Pack your case (games.pack): eight lines to know by heart, and how many of the past questions they reach. Engine: src/features/pack.js.
+   PACK {past question id: every line that would earn its place in an answer}. A judgement, not an AQA list. */
+const PACK={
+"spec-01":["q05","q26","q30","q32","q37","q56","q57","q59"],
+"spec-02":["q13","q14","q22","q27","q28","q32","q39","q43","q44","q49","q51","q54","q57","q60"],
+"2017-01":["q04","q40","q41","q42","q43","q44"],
+"2017-02":["q18","q25","q28","q39","q51","q52","q53","q54","q55"],
+"2018-01":["q07","q23","q45","q46","q47","q48","q49"],
+"2018-02":["q04","q06","q08","q10","q14","q22","q24","q26","q39","q40","q41","q52"],
+"2019-01":["q08","q09","q13","q14","q20","q22","q27","q31","q44","q46","q55"],
+"2019-02":["q05","q26","q30","q32","q37","q57","q59"],
+"2020-01":["q08","q10","q13","q14","q22","q24","q27","q58"],
+"2020-02":["q09","q13","q22","q27","q35","q45","q46","q60"],
+"2021-01":["q06","q09","q34","q35","q36","q60"],
+"2021-02":["q06","q08","q22","q23","q24","q26","q40","q41","q52","q53"],
+"2022-01":["q07","q23","q47","q48","q49"],
+"2022-02":["q20","q22","q26","q28","q31","q40","q41","q52","q53","q55","q57"],
+"2023-01":["q09","q26","q33","q34","q36","q40","q41","q45","q46"],
+"2023-02":["q27","q30","q32","q37","q42","q44","q49","q57","q58","q60"],
+"2024-01":["q04","q40","q41","q43","q44"],
+"2024-02":["q18","q25","q39","q51","q52","q53","q54","q55"],
+"2025-01":["q05","q09","q35","q36","q37","q59","q60"],
+"2025-02":["q04","q10","q14","q17","q18","q22","q39","q41","q50","q54","q55"],
+"2026-a":["q08","q10","q13","q14","q22","q27","q61"],
+"2026-b":["q26","q30","q32","q37","q41","q43","q44","q57"]
 };
 
 const PEOPLE=[
@@ -6977,6 +7230,114 @@ results:{
  edna:{line:"You notice more than you say. Edna is the one who opens the door, and what she sees we are never told.",qid:"q16"}},
 joke:"The Inspector does not take quizzes. He sets them. Nobody gets to be him, but you leaned his way: that means you ask questions before you judge."
 };
+
+/* The Brumley Evening Post (games.post): an invented newspaper that gets the play wrong on purpose. Engine: src/features/post.js.
+   POST {id, a (latest act it needs), sec, h, t, left}. In t, each [ ] is underlined for the pupil: [words] is right as printed;
+   [wrong>right|where the play says so] is an error. Four errors and three to five sound facts in every story.
+   No quotation marks in the copy: nothing here is a line from the play. ADS: the small ads, one set a day. */
+const POST=[
+{id:"dinner",a:1,sec:"Society notes",h:"A happy evening on the hill",
+ t:"Mr and Mrs [Arthur Birling] gave a dinner at home for the engagement of their daughter [Sheila] to Mr [Eric>Gerald|Act 1. Eric is Sheila’s brother.] Croft, whose family owns the rival firm, [Croft and Sons>Crofts Limited|Act 1. Birling hopes the two firms will one day work together.]. [Sir George and Lady Croft were guests of honour>Sir George and Lady Croft were not there|Act 1. They are abroad, and Birling mentions it more than once.]. [Edna] waited at table. Afterwards the gentlemen were served [cocoa>port|Act 1. Edna sets out the port on the tray.], and a [ring] was produced.",
+ left:"The bride-to-be’s father spent a good part of his toast on the business."},
+{id:"speech",a:1,sec:"From our business correspondent",h:"Local man settles the future",
+ t:"Over the port, Mr Birling told two young men what to expect. The Germans [want>do not want|Act 1. Birling is certain that nobody wants war.] a war. The new liner, the [Mauretania>Titanic|Act 1. He says it sails next week.], cannot sink, and will reach New York in [five days]. By [1940] there will be peace and rapid progress everywhere, except in [France>Russia|Act 1. He thinks Russia will always be behind.]. Mr Birling spoke as a [practical man of business], and [recommended>dismissed|Act 1. He calls it nonsense, just before the bell rings.] the idea that people should look after one another.",
+ left:"Everyone in the theatre in 1945 already knew how each prediction turned out."},
+{id:"caller",a:1,sec:"Late news",h:"Visitor interrupts the port",
+ t:"A [police sergeant>police inspector|Act 1. He introduces himself as an inspector.] by the name of [Goole] called at the Birlings’ house [in the middle of the soup>after dinner|Act 1. The meal is over and the men are talking.]. He was shown in by [Edna]. He declined [a glass of port], being [off duty>on duty|Act 1. It is the reason he gives for refusing the drink.]. He had come from [the Infirmary], where a young woman had died after drinking [bad wine>strong disinfectant|Act 1. The Inspector says so plainly, and it shocks Eric.].",
+ left:"Mr Birling’s first thought was that somebody wanted him to sign a warrant."},
+{id:"strike",a:1,sec:"Trade and labour",h:"Trouble at the works",
+ t:"Women at Birling and Company asked for an average of [twenty-five shillings] a week. They were earning about [thirty shillings>twenty-two and six|Act 1. The rise they wanted was half a crown a week.]. When Mr Birling [agreed>refused|Act 1. He says he would have had to pay more than other firms.], they came out on strike. It lasted [six months>a week or two|Act 1. It came just after the holidays, when they had no money saved.]. The leaders were then [promoted>dismissed|Act 1. Four or five were told to go.]. One of them was [Eva Smith], whom the foreman had thought [a good worker]. This was in [1910].",
+ left:"The foreman had been ready to promote Eva before she asked for more."},
+{id:"milwards",a:1,sec:"Shops and fashions",h:"Scene in the dress department",
+ t:"At [Milwards], Miss Birling tried on a [hat>dress|Act 1. It had been her own idea, against advice.] that did not suit her. An assistant held it up against herself, and it suited [nobody>the assistant|Act 1. Sheila admits it was just right for her.]. The girl was seen to [smile]. Miss Birling went to [the manager] in [the best of spirits>a furious temper|Act 1. She says so herself.] and said that unless the girl went, [her mother’s account] would be closed. The girl had been there about [ten years>two months|Act 1. She started in December and was gone by the end of January.].",
+ left:"Miss Birling knows she was jealous, and is the first of the family to say what she did wrong."},
+{id:"photo",a:1,sec:"From our picture desk",h:"Man with a photograph",
+ t:"The Inspector carries a photograph [the size of a postcard]. He shows it to [everyone together>one person at a time|Act 1. He says it is the way he likes to go to work.]. Mr Birling looked, and [had never seen the girl>remembered the girl|Act 1. She had worked for him.]. Miss Birling looked, gave [a little cry], and [asked to keep it>ran out of the room|Act 1. She knows the face from Milwards.]. [Gerald and Eric] both asked to see it, and were [obliged at once>refused|Act 1. The Inspector stands between them and the picture.].",
+ left:"So nobody can prove, at the end, that they all saw the same face."},
+{id:"palace",a:2,sec:"Theatres",h:"Rescue in the stalls bar",
+ t:"At the [Palace Variety Theatre], Mr Croft saw a young woman cornered by [Councillor Roberts>Alderman Meggarty|Act 2. Mrs Birling is shocked to hear it.]. She gave her name as [Daisy Renton]. He took her to [the railway station>the County Hotel|Act 2. He knew it would be quiet at that time of night.], where she drank [champagne>port and lemonade|Act 2. Gerald remembers what she had.] and admitted that she was [hungry]. Two nights later he offered her rooms in [Morgan Terrace] belonging to [his father>a friend|Act 2. Charlie Brunswick had gone to Canada for six months.].",
+ left:"Mr Croft had a key to the rooms, and somebody to go home to."},
+{id:"parting",a:2,sec:"Departures",h:"A summer ends",
+ t:"Mr Croft’s friendship with Miss Renton ended in [the first week of September], [1901>1911|Act 2. The summer before the play.]. He gave her [some money]. She [made a scene>took it bravely|Act 2. Gerald says she was gallant about it.], and went [abroad>to the seaside|Act 2. The Inspector knows this from her diary.] for [about two months], to be quiet and to remember. On hearing all this, Miss Birling [put on>handed back|Act 2. She says she rather respects him for his honesty.] her engagement ring.",
+ left:"Miss Renton had told Mr Croft that she had never been so happy, and that she knew it could not last."},
+{id:"charity",a:2,sec:"Good works",h:"Ladies’ committee meets",
+ t:"The Brumley [Women’s Charity Organization] met [two years ago>two weeks ago|Act 2. It was the last help she asked for.], with [Mrs Birling] in the chair. A young woman applied under the name of [Mrs Croft>Mrs Birling|Act 2. It turned the chair against her at once.]. She was expecting a child. She said the father had offered her money, which she [had accepted>would not take|Act 2. She believed it was stolen.] because it was [stolen]. The committee [helped her generously>refused her|Act 2. Mrs Birling used her influence to make sure of it.] and told her to look for [the father].",
+ left:"The young woman was telling the truth about nearly everything except her name."},
+{id:"verdict",a:3,sec:"Opinion",h:"Mrs Birling knows who is to blame",
+ t:"Asked who was responsible for the young woman’s state, [Mrs Birling] named [the girl’s employer>the father of the child|Act 2. She repeats it, more firmly each time.]. He ought, she said, to be [quietly forgiven>made to confess in public|Act 2. She wants an example made of him.]. She herself accepted [all the blame>no blame|Act 2. She says so more than once.]. [Miss Birling] begged her mother to stop. Then the [front door] was heard, and in came [Gerald>Eric|The end of Act 2. The curtain falls as he comes in.], looking [pale and distressed].",
+ left:"The audience has usually worked it out before Mrs Birling does. Priestley wants us to watch her build the trap."},
+{id:"ericstory",a:3,sec:"Police matters",h:"Money missing from the office",
+ t:"Mr Eric Birling met the young woman in [the Palace bar] one night in [November]. He had been [drinking]. She [asked him in>did not want him to come in|Act 3. He threatened to make a row.]. When she found she was expecting a child, he gave her about [five pounds>fifty pounds|Act 3. It came in several amounts.], which he had taken from [his savings>his father’s office|Act 3. He collected small accounts and kept the money.]. When she found that it was stolen she [bought a hat>would not take any more|Act 3. She would not see him again either.].",
+ left:"Eric says he barely remembers that first night, and that this is the worst of it. The play does not let him, or us, call it a small thing."},
+{id:"farewell",a:3,sec:"Last night",h:"Inspector takes his leave",
+ t:"Before he left, Mr Goole made a short speech. There are still, he said, [a handful>millions|Act 3. He says the word three times.] of Eva Smiths and John Smiths. We are all [members of one body]. Those who will not learn it will be taught it in [fire, blood and anguish]. He then [sat down to supper>walked straight out|Act 3. The door slams behind him.]. Miss Birling was [laughing>crying|Act 3. The stage direction says she is still crying quietly.]. Mrs Birling had [collapsed into a chair]. Mr Birling [wrote a letter to the editor>poured himself a drink|Act 3. He swallows it quickly.].",
+ left:"One line of that speech has a tune: three short claims, each a little bigger than the last."},
+{id:"nosuch",a:3,sec:"Stop press",h:"Who was that man?",
+ t:"Mr Croft, out for [a walk], met a [postman>police sergeant|Act 3. Gerald describes the Inspector to him.] who [knew Inspector Goole well>had never heard of Inspector Goole|Act 3. He swears there is nobody like him on the force.]. Mr Birling then telephoned [the Chief Constable], Colonel [Meggarty>Roberts|Act 3. Meggarty is the alderman from the Palace bar.], who agreed. Mr Croft telephoned [the Infirmary]. [Three girls>No girl|Act 3. There has not been a suicide for months.] had died there that day.",
+ left:"Miss Birling pointed out that everything they had confessed was still true."},
+{id:"relief",a:3,sec:"Society notes",h:"All well on the hill again",
+ t:"With the Inspector shown to be [no policeman], spirits rose. [Mr Birling] poured drinks and did an impression of him. [Mr Croft] offered the ring to Miss Birling, who [put it on at once>said it was too soon|Act 3. She says she must think.]. [Mrs Birling>Eric|Act 3. He and Sheila stand together now.] agreed with Miss Birling that nothing had changed. Mr Birling [thanked>made fun of|Act 3. He laughs at them for being taken in.] the younger generation. Mrs Birling was sure that by morning the young people would be [in prison>as amused as she was|Act 3. She puts it all down to tiredness.].",
+ left:"Priestley gives the family one minute to enjoy it."},
+{id:"telephone",a:3,sec:"Stop press",h:"A second telephone call",
+ t:"As the family relaxed, the [doorbell>telephone|The last moments of Act 3.] rang sharply. [Edna>Mr Birling|Act 3. He has to turn and tell the others.] answered. It was [the police]. A girl had just died [on her way to the Infirmary] after swallowing [disinfectant]. An [inspector] was on his way to the house to [apologise>ask some questions|Act 3. The evening is about to begin again.]. The family were left [dancing>staring, guilty and dumbfounded|The very last stage direction.].",
+ left:"The play stops there. Whether they do better the second time is left to you."},
+{id:"room",a:1,sec:"At the play",h:"One room, one evening",
+ t:"The whole of the play takes place in the Birlings’ [kitchen>dining-room|The opening stage directions.]. The furniture is good and solid, and the effect is [cosy>not cosy|The opening stage directions. It is comfortable, but it does not feel like a home.]. The lighting is [pink and intimate] until [the Inspector] arrives, when it turns [softer>brighter and harder|The opening stage directions.]. The story covers [a week>one evening|Each act carries straight on from the one before.], in the spring of [1912]. The house stands in [Brumley].",
+ left:"The family never leave the room for long. Priestley shuts them in with the question."},
+{id:"author",a:1,sec:"Books and authors",h:"The man who wrote it",
+ t:"The author is Mr [J. B. Priestley], of [Bradford]. As a young man he fought in the [Boer War>First World War|He was wounded on the Western Front.]. In 1940 he gave popular talks on [the wireless]. He wrote this play in the winter of [1911 to 1912>1944 to 1945|The play is set in 1912 but looks back from the end of a second war.]. It was first staged in [New York>the Soviet Union|In 1945. No London theatre was free.] and reached London in [1946]. Its author shared the opinions of [Mr Birling>the Inspector|Readers often call the Inspector his mouthpiece, though that is a reading.].",
+ left:"He had lived through the gap between the year of the play and the year of its audience."},
+{id:"honours",a:1,sec:"Honours and appointments",h:"A whisper about Mr Birling",
+ t:"Mr Birling has let [Mr Croft] know, in confidence, that he expects [a dukedom>a knighthood|Act 1. He hopes Gerald will pass it on to his mother.]. He was [Lord Mayor] [twenty>two|Act 1. It was when Royalty visited Brumley.] years ago. It is thought that [Mrs Birling>Lady Croft|Act 1. Birling suspects she wanted someone grander for her son.] feels Gerald could have married better. All will be well if the family keep out of [the police court]. Mr Birling plays golf with [the Inspector>the Chief Constable|Act 1. He mentions it as a warning.].",
+ left:"It is a joke at the time. A few minutes later the doorbell rings."},
+{id:"ages",a:1,sec:"Births and ages",h:"Who is who on the hill",
+ t:"Mr Birling is in his [middle thirties>middle fifties|His opening stage direction.]. Mrs Birling is about [fifty], and is her husband’s social [inferior>superior|Her opening stage direction. She corrects his manners at table.]. Sheila and Eric are both [in their early twenties]. Mr Croft is about [fifty>thirty|His opening stage direction.]. The Inspector is a man in his [twenties>fifties|His stage direction, when he enters.]. [Edna], the parlourmaid, is given no age at all.",
+ left:"Nobody thought to mention Edna’s age, or her surname."},
+{id:"dates",a:3,sec:"Corrections",h:"A young woman’s two years",
+ t:"Eva Smith was at the works for [five years>about eighteen months|Act 1.], and left in [September 1910]. She was at Milwards from [December 1910] and dismissed in [August>January|Act 1. She had been there two months.] 1911. She met Mr Croft in [March 1911]. She met Eric in [November 1911]. The committee turned her away [a year>two weeks|Act 2.] before she died. In that time she used [one name>three names|Eva Smith, Daisy Renton and, to the committee, Mrs Birling.].",
+ left:"Put end to end, every one of them could have changed what happened next."},
+{id:"squiffy",a:1,sec:"Overheard",h:"Table talk",
+ t:"During dinner Eric suddenly [wept>laughed|Act 1. He cannot, or will not, say why.] for no reason. [Sheila] told him he was [the picture of health>squiffy|Act 1. An early hint that he drinks too much.]. She teased Gerald for not coming near her [last summer]. He said that he had been busy at [the races>the works|Act 1. In Act 2 we learn where he really was.]. Mrs Birling explained that men with important work [are always home early>spend nearly all their time on business|Act 1. She tells Sheila she will have to get used to it.]. The ladies then went to [the drawing-room].",
+ left:"Three secrets are sitting at that table before the doorbell rings."},
+{id:"method",a:1,sec:"Police matters",h:"An unusual policeman",
+ t:"Inspector Goole is dressed in [a smart uniform>a plain darkish suit|His opening stage direction.]. He need not be [a big man], but he gives an impression of [size and solidity]. He speaks [quickly and lightly>carefully and weightily|His opening stage direction.] and [looks hard] at people before he does so. He says that he is newly [retired>transferred|Act 1. Birling did not recognise him.], and that he follows [one line of inquiry] at a time. He [asks permission>does not ask permission|He interrupts, and will not be hurried or warned off.] before he interrupts.",
+ left:"His name sounds like a word for a ghost. Priestley leaves that hanging."},
+{id:"sheila",a:3,sec:"Letters",h:"What has come over Miss Birling?",
+ t:"Miss Birling began the evening [very cross>very pleased with life|Her opening stage direction.]. She was the first to see that [the Inspector] knew everything. She told her father that the girls at the works are [a bargain>people|Act 1. It is one of the most useful lines in the play.]. She warned her mother not to [build a wall] between them and the girl. She told Mr Croft she [despised>respected|Act 2. More than she ever had, she says.] his honesty. When the others [relaxed], she [joined in>would not pretend|Act 3. She says they are beginning to pretend all over again.].",
+ left:"She still lives in the same house as her parents. Priestley does not tell us how breakfast went."},
+{id:"times",a:1,sec:"At home and abroad",h:"The news in brief",
+ t:"It is the spring of 1912. King [Edward VII>George V|He came to the throne in 1910.] is on the throne and Mr [Asquith] is Prime Minister. Women [may>may not|Some won the vote in 1918, and all women over 21 in 1928.] vote for Members of Parliament. The [coal miners] have been out on strike for a minimum wage. The workhouse is [closed>still open|The Poor Law was not abolished until 1948.]. The old get a small [pension] at seventy. National Insurance, for sickness, will begin [last year>this July|July 1912, and only for people in certain work.]. Eva Smith had [none of it].",
+ left:"By the time the play reached London, Parliament was voting for a National Health Service."}
+];
+const ADS=[
+ "LOST, near the Palace bar: one gentleman’s sense of duty. Return to Crofts Limited. No questions asked.",
+ "WANTED: parlourmaid for house on the hill. Must be able to announce anybody.",
+ "MILWARDS SALE. Hats, gloves, dresses. Customers are asked not to dismiss the staff.",
+ "TO LET: furnished rooms, Morgan Terrace. Six months. Owner in Canada.",
+ "SAILING next week, the largest liner afloat. Some berths left.",
+ "FOR SALE: tail coat, white waistcoat, clean conscience. Hardly worn.",
+ "PORT, a very good one. The same as your future father-in-law buys.",
+ "CLAIRVOYANT. Knows who will call before the bell rings. By appointment.",
+ "DISPOSING of a diary? Do not. Somebody may need it.",
+ "DECANTERS repaired. Discretion with young gentlemen assured.",
+ "BRUMLEY GOLF CLUB. Chief Constable seeks partner who does not talk about it.",
+ "LADIES’ COMMITTEE meets Thursday. Deserving cases only. The committee will decide what that means.",
+ "PHOTOGRAPHS, postcard size. Shown to one customer at a time.",
+ "EDNA thanks the household for its kind enquiries. There were none.",
+ "ELOCUTION. Learn to talk about the future with confidence. Refunds not given.",
+ "FOUND on the hill: one engagement ring. Owner says it is too soon.",
+ "WANTED: machine hands. Good workers preferred. Questions about pay discouraged.",
+ "TELEPHONES installed. You may not like what you hear.",
+ "GOOLE, a port in Yorkshire. Excursions Saturday. Return tickets not guaranteed.",
+ "THE COUNTY HOTEL. Quiet corners. Sandwiches at all hours.",
+ "KNIGHTHOODS engraved while you wait. You may have to wait.",
+ "COOK’S NOTICE. There was a pudding. Nobody has mentioned the pudding.",
+ "ACCOUNTS kept. Small sums collected and actually paid in.",
+ "DISINFECTANT. Keep it out of reach. Keep people out of reach of needing it.",
+ "FIRE, blood and anguish insured against. Policies expire in two years.",
+ "GAS MANTLES. Pink shades for dinner. Hard white for afterwards.",
+ "PERSONAL. S. B. to G. C.: Where were you last summer?"
+];
 
 const QUOTES=[
 {id:"q01",text:"substantial and heavily comfortable, but not cosy and homelike",who:"sd",act:1,moment:"Opening stage direction: the dining-room",sd:true,src:"text",themes:["C","H"],
@@ -9474,6 +9835,34 @@ const CNOTES=[
 {id:"drink",h:"A note on drink",where:["person.eric","act.3"],text:"Eric’s drinking comes up here. The play treats it as one more thing the family prefers not to look at."},
 {id:"class",h:"A note on language",where:["person.sybil","person.birling","quotes"],text:"Some of the lines are cruel about poor people and about women. They are quoted so that you can see how the play exposes them."}
 ];
+
+/* Eva's week (games.week): living on a wage of 22s 6d. Engine: src/features/week.js. All money is in old pence (12d = 1s, 20s = £1).
+   The prices are rounded from surveys and price returns of 1910 to 1914 (rents and fuel from a study of Lambeth budgets, food from the
+   Board of Trade's price lists), so the page calls them about right, never exact.
+   fixed: what cannot be cut. pick: one choice each. events: four are drawn each time; a choice may cost now, or cost a day's pay. */
+const WEEK={wage:270,rise:300,weeks:4,day:45,
+fixed:[["One room, upstairs",48],["Coal, gas and a candle",30],["Soap, soda and washing",6]],
+pick:[
+ {id:"food",t:"Food",o:[["Bread, margarine, potatoes, tea",54,"It fills you. It does not do much else."],["The same, with bacon, milk and a few eggs",78,"Plain, and just about enough."],["Meat most days, and enough of it",102,"You feel well. Your purse does not."]]},
+ {id:"wear",t:"Boots and clothes",o:[["Mend what you have",3,"Thread, a patch and a hope that it stays dry."],["Pay into the boot club",12,"Boots by Christmas, if you never miss a week."],["Boot club and something towards a coat",24,"A shop would look twice at you. In a good way."]]},
+ {id:"sick",t:"If you are ill",o:[["Risk it",0,"National Insurance does not begin until July 1912."],["Pay into a doctor’s club",6,"The doctor will come, and will not send a bill."]]},
+ {id:"live",t:"Everything else",o:[["Walk to work, stay in",0,"It costs nothing. So does looking at the wall."],["Trams when it rains, and a stamp for a letter",12,"You keep one friend."],["Trams, a newspaper, and the gallery at the Palace on Saturday",24,"An evening of being nobody’s worker."]]}],
+events:[
+ {t:"Your left boot lets in the rain.",o:[["Have it soled",30,"Dry feet. It hurts to hand the money over."],["Line it with newspaper",0,"It lasts until Thursday. You catch a chill and lose a day’s pay.","day"]],skip:["wear",1,"The boot club pays. You have new soles by Saturday."]},
+ {t:"A belt snaps in the machine shop, and everyone is sent home for a day.",o:[["There is nothing to decide",0,"No work, no wage. Nobody asks you whether that is fair.","day"]]},
+ {t:"You have had a cough for a week and it is getting worse.",o:[["See the doctor",30,"A bottle of something brown. It helps."],["Wait and see",0,"You wait. You lose a day’s pay in bed.","day"]],skip:["sick",1,"The doctor’s club pays. He comes, and leaves a bottle of something brown."]},
+ {t:"The girl in the next room has lost her place. She asks to borrow a shilling.",o:[["Lend it",12,"She says that she will pay it back. You both know how hard that will be."],["Say that you cannot",0,"It is true. It does not feel like an answer."]]},
+ {t:"One of the girls on your bench is getting married. The tin comes round.",o:[["Put in sixpence",6,"She cries, in a good way."],["Put in a penny, quickly",1,"You make sure that it clinks."]]},
+ {t:"It turns cold. You need another hundredweight of coal.",o:[["Buy it",18,"You are warm, and slightly ashamed of how pleased you are."],["Go to bed at seven",0,"You wear your coat. It is a long night."]]},
+ {t:"There is a blouse in the window at Milwards.",o:[["Go in and buy it",59,"It is lovely. It is also most of a week’s food."],["Look, and walk on",0,"Looking is free. The assistant smiles at you."]]},
+ {t:"Bread goes up a halfpenny, and so does nearly everything else.",o:[["Pay it",6,"Nobody at the works mentions raising your wage to match."]]}],
+/* what the play says happens next */
+after:{t:"Then you ask for twenty-five shillings",
+ p:["The rise that Eva and the others asked for was half a crown a week. Birling refused it, the strike failed, and she was dismissed.",
+    "There was no unemployment pay. In the play she is out of work for two months before Milwards takes her on, and she has no family to go home to."]},
+q:["q24","q25","q22"],
+use:"The rise Eva asks for is only half a crown a week, so when Birling says that the workers would soon be asking for the earth, Priestley lets us measure his words against the sum.",
+push:"Plenty of women earned less than 22s 6d in 1912, and Birling says that he paid the usual rate. Does that help his case? Or does it make Priestley’s point about a whole system, and not one mean employer?"};
 
 /* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
    Quotations in « » must be exact bank fragments. Shapes and timings are advice, not AQA rules. */
@@ -12259,14 +12648,15 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","pink","ransom"]],
- ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
- ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
-/* The hub, Hereafter's way: every game on one screen, in its three groups, as small ticket stubs with the best score. */
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","post","who","gap","prompt","tf","pink","ransom"]],
+ ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
+ ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
+ ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
+/* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
-   const due=k==="review"&&on&&dueToday()>0;
-   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+   const due=k==="review"&&on&&dueToday()>0,fresh=k==="post"&&epToday()&&!epEnd(epToday());
+   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${fresh?`<span class="chip">New today</span>`:s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
@@ -12483,7 +12873,6 @@ ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){con
 gameCards.push(
  ["pick","Pick the evidence","A past question and eight lines. Choose the three that answer it best.",()=>PK_L.length>0,()=>{const n=pkDone();return n?n+" of "+PK_L.length+" done":""}],
  ["link","Link it","Find the earlier or later line that a quotation connects to.",()=>LK_L.length>2,()=>{const b=best("link","best");return b?`Best: ${b}`:""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("pick","link")}
 /* ================= THE SCALES =================
    games.scales[.<id>]: a question that asks how far, six lines, and a pair of scales. The pupil puts each line on the side it helps,
    may make one of them the heaviest, and the beam tips. Then the guide says where it would put each line and why, and the tilt gives
@@ -12558,7 +12947,197 @@ AFTER.games=(a=>(x,y)=>{if(a)a(x,y);if(x!=="scales")return;const beam=$(".sc-bea
   const pans=$$(".sc-pan"),now=[beam,...pans].map(e=>e.style.transform),was=SC_WAS.id===V.sc?SC_WAS.t:null;SC_WAS={id:V.sc,t:now};
   if(!was)return;[beam,...pans].forEach((e,i)=>{e.style.transition="none";e.style.transform=was[i];void e.getBoundingClientRect();e.style.transition="";e.style.transform=now[i]})})(AFTER.games);
 gameCards.push(["scales","The scales","Weigh six lines for a question that asks how far, then write your judgement.",()=>scOpen().length>0,()=>{const n=scDone();return n?n+" of "+SC_L.length+" weighed":""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("scales")}
+/* ================= THE BRUMLEY EVENING POST =================
+   games.post[.<story id>]: an invented newspaper that gets the play wrong on purpose. A new story each day, the same for everybody.
+   Some facts are underlined; four are wrong. Tap one: an error is struck out and corrected in red, a sound fact is ticked and counts as
+   a false alarm. Then the story as it should have been, what the paper left out, and a result to copy that gives nothing away.
+   Content: POST, ADS (src/content/post.js). Kept under U.notes.post.<id> {t:[taps], up}, so saved work covers it. */
+const EP_L=typeof POST!=="undefined"?POST:[],EP_ADS=typeof ADS!=="undefined"?ADS:[];
+const epOpen=()=>EP_L.filter(p=>frAllowed(p.a));
+const epToday=()=>{const l=epOpen();return l.length?l[dayIndex()%l.length]:null};
+const epOf=id=>epOpen().find(p=>p.id===id);
+const epState=id=>nb("post."+id)||{};
+/* a story as pieces: text, or {i, t, fix, why} for an underlined fact */
+const epParts=p=>{let i=0;return p.t.split(/(\[[^\]]+\])/).filter(Boolean).map(s=>{if(s[0]!=="[")return s;
+  const b=s.slice(1,-1),j=b.indexOf(">");if(j<0)return {i:i++,t:b};const [fix,why]=b.slice(j+1).split("|");return {i:i++,t:b.slice(0,j),fix,why}})};
+const epFacts=p=>epParts(p).filter(isObj);
+const epScore=p=>{const st=epState(p.id),t=arr(st.t),f=epFacts(p),bad=f.filter(x=>x.fix);
+  return {bad:bad.length,got:bad.filter(x=>t.includes(x.i)).length,miss:t.filter(i=>f[i]&&!f[i].fix).length,up:!!st.up}};
+const epEnd=p=>{const s=epScore(p);return s.up||s.got===s.bad};
+const epDone=()=>EP_L.filter(epEnd).length;
+const epDate=()=>new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+VIEW_GAMES.post=(a,b)=>{
+  const list=epOpen(),day=epToday();if(!day)return gameHead("The Brumley Evening Post","")+empty("No paper yet");
+  const p=epOf(b)||day,s=epScore(p),end=epEnd(p),t=arr(epState(p.id).t),parts=epParts(p),n=EP_L.indexOf(p)+1;
+  const fact=x=>{const hit=t.includes(x.i);
+    if(hit&&x.fix)return `<span class="ep-bad"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
+    if(end&&x.fix)return `<span class="ep-bad missed"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
+    if(hit)return `<span class="ep-ok">${esc(x.t)}<span aria-hidden="true">✓</span><span class="sr"> (this is right)</span></span>`;
+    return end?esc(x.t):`<button type="button" class="ep-f" data-act="epTap" data-i="${x.i}">${esc(x.t)}</button>`};
+  const fixes=parts.filter(x=>isObj(x)&&x.fix&&(end||t.includes(x.i)));
+  const ads=EP_ADS.length?[0,9,18].map(k=>EP_ADS[(dayIndex()+k)%EP_ADS.length]):[];
+  return `${gameHead("The Brumley Evening Post","An invented paper that gets the play wrong on purpose. Four of the underlined facts are errors. Tap the ones you would correct.")}
+  <article class="ep" aria-label="${esc(p.h)}">
+   <header class="ep-mast"><p class="ep-ear" aria-hidden="true">Late<br>edition</p><p class="ep-name">Brumley Evening Post</p><p class="ep-ear" aria-hidden="true">One<br>halfpenny</p></header>
+   <p class="ep-date"><span>No. ${n}</span><span>${p===day?esc(epDate()):"Back number"}</span><span>${esc(p.sec)}</span></p>
+   <div class="ep-cols"><div class="ep-main"><h3 class="ep-h">${esc(p.h)}</h3>
+     <p class="ep-t">${parts.map(x=>typeof x==="string"?esc(x):fact(x)).join("")}</p>
+     <p class="ep-count" role="status">${end?(s.up?`You found ${s.got} of ${s.bad}. The rest are corrected above.`:s.miss?`All ${s.bad} errors found, with ${s.miss} false alarm${s.miss===1?"":"s"}.`:`All ${s.bad} errors found, and no false alarms.`):`${s.got} of ${s.bad} errors found${s.miss?`, ${s.miss} false alarm${s.miss===1?"":"s"}`:""}.`}</p>
+     ${end?"":`<p class="row"><button type="button" class="btn sm" data-act="epUp" data-k="${esc(p.id)}">Show me the rest</button></p>`}</div>
+    ${ads.length?`<aside class="ep-ads" aria-label="Small ads"><h4>Small ads</h4>${ads.map(x=>`<p>${esc(x)}</p>`).join("")}</aside>`:""}</div>
+  </article>
+  ${fixes.length?`<section class="panel flat ep-desk"><h4 class="lh">Corrections</h4><ul class="ep-fix">${fixes.map(x=>`<li><b>${esc(upFirst(x.fix))}</b>, not ${esc(x.t)}. ${esc(x.why||"")}</li>`).join("")}</ul>
+   ${end?`<p class="ep-left"><b>What the paper left out.</b> ${esc(p.left)}</p>
+   <div class="row"><button type="button" class="btn" data-act="epCopy" data-k="${esc(p.id)}">Copy my result</button><button type="button" class="btn quiet" data-act="epAgain" data-k="${esc(p.id)}">Clear and try again</button>${list.some(x=>!epEnd(x))?`<button type="button" class="btn pri" data-act="epNext">Another edition</button>`:""}</div>`:""}</section>`:""}
+  ${fold(`Back numbers (${list.length})`,`<p class="note">${epDone()} of ${EP_L.length} editions corrected. A new one is on the front page each day.</p><ul class="ep-back">${list.map(x=>{const y=epScore(x),e=epEnd(x);return `<li><button type="button" class="ep-bk${x===p?" on":""}" data-go="games.post.${x.id}"${x===p?' aria-current="page"':""}><b>${esc(x.h)}</b><span>${esc(x.sec)}, ${esc(actLabel(x.a))}${e?`. ${y.got} of ${y.bad}`:t&&x===day?". Today’s":""}</span></button></li>`}).join("")}</ul>${list.length<EP_L.length?`<p class="note">${EP_L.length-list.length} more are held back while First reading is on.</p>`:""}`)}`};
+const epPut=(id,o)=>{nbSet("post."+id,Object.assign({},epState(id),o));save();rerender()};
+const epCur=()=>epOf(ROUTE.b)||epToday();
+ACT.epTap=b=>{const p=epCur(),i=+b.dataset.i;if(!p||epEnd(p))return;const x=epFacts(p)[i],t=arr(epState(p.id).t);if(!x||t.includes(i))return;
+  epPut(p.id,{t:t.concat(i)});const e=epEnd(p);toastQ(e?"done":x.fix?"right":"wrong");
+  const f=$$(".ep-f"),n=f[Math.min(epFacts(p).filter(y=>y.i<i&&!arr(epState(p.id).t).includes(y.i)).length,f.length-1)];if(n)n.focus({preventScroll:true})};
+ACT.epUp=b=>epPut(b.dataset.k,{up:true});
+ACT.epAgain=b=>epPut(b.dataset.k,{t:[],up:false});
+ACT.epNext=()=>{const l=epOpen(),i=l.indexOf(epCur()),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>!epEnd(x));if(n)go("games.post."+n.id)};
+/* a result that spoils nothing: a filled square for each error found, a hollow one for each missed, a cross for a false alarm */
+ACT.epCopy=b=>{const p=epOf(b.dataset.k);if(!p)return;const s=epScore(p);
+  copyText(`Brumley Evening Post, No. ${EP_L.indexOf(p)+1}\n${"■".repeat(s.got)}${"□".repeat(s.bad-s.got)}${s.miss?" "+"×".repeat(s.miss):""}\n${s.got} of ${s.bad} errors found, ${s.miss} false alarm${s.miss===1?"":"s"}`)};
+gameCards.push(["post","The Brumley Evening Post","A newspaper that gets the play wrong. Find the four errors.",()=>epOpen().length>0,()=>{const n=epDone();return n?n+" corrected":""}]);
+/* ================= PACK YOUR CASE =================
+   games.pack: choose eight lines to know by heart, and see which of the past questions they reach. Tap a question to see which of your
+   lines would serve it and what is missing; then test the case on a question picked for you.
+   Content: PACK (src/content/pack.js). Kept under U.notes.pack {c:[quote ids]}, so saved work covers it. */
+const PC_M=typeof PACK!=="undefined"?PACK:{},PC_MAX=8;
+const pcIds=()=>arr((nb("pack")||{}).c).filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)).slice(0,PC_MAX);
+const pcQs=()=>PQL.filter(p=>PC_M[p.id]&&PC_M[p.id].some(id=>QUOTE(id)));
+const pcHit=(p,c)=>c.filter(id=>PC_M[p.id].includes(id));
+const pcReach=c=>pcQs().filter(p=>pcHit(p,c).length>=2).length;
+const pcUse=id=>pcQs().filter(p=>PC_M[p.id].includes(id)).length;
+/* a sound case to start from: no single swap reaches more questions with two lines */
+const PC_EG=["q22","q27","q37","q39","q40","q41","q55","q59"];
+function pcSay(c){const n=pcReach(c),N=pcQs().length;
+  return !c.length?`Nothing packed yet. ${N} past questions to reach.`:`${c.length} of ${PC_MAX} packed. ${n} of ${N} past questions have two lines or more.`}
+VIEW_GAMES.pack=()=>{
+  const c=pcIds(),qs=pcQs(),pick=PQ(V.pcq)&&PC_M[V.pcq]?PQ(V.pcq):null,T=V.pcT;
+  const intro=gameHead("Pack your case","You take no book into the exam, only what you remember. Choose eight lines and see how many past questions they reach.");
+  if(T)return intro+pcTest(c,T);
+  const slip=(id,i)=>{const q=id&&QUOTE(id);return q?`<li class="kase-slip"><p>${qtext(q)}</p><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span><button type="button" class="kase-out" data-act="pcTog" data-k="${id}" aria-label="Take out: ${esc(q.text)}">Take out</button></li>`:`<li class="kase-slip none"><span>${i+1}</span></li>`};
+  const who=V.pcw||"all",ppl=[...new Set(QB.map(q=>q.who))].filter(w=>w!=="sd").concat("sd");
+  const pool=QB.filter(q=>frAllowed(q.act)&&!c.includes(q.id)&&(who==="all"?pcUse(q.id):who==="kept"?isKept(q.id):who==="help"?pick&&PC_M[pick.id].includes(q.id):q.who===who)).sort((x,y)=>who==="all"?pcUse(y.id)-pcUse(x.id):0);
+  const cap=who==="all"&&!V.pcAll?8:99;
+  return `${intro}
+  <section class="kase" aria-label="Your case"><i class="kase-handle" aria-hidden="true"></i><ol class="kase-in">${[...Array(PC_MAX)].map((_,i)=>slip(c[i],i)).join("")}</ol></section>
+  <p class="kase-say" role="status">${pcSay(c)}</p>
+  ${c.length?`<div class="row"><button type="button" class="btn pri" data-act="pcTest"${c.length>=4?"":" disabled"}>Test my case</button><button type="button" class="btn" data-act="pcCopy">Copy the list</button><button type="button" class="btn quiet" data-act="pcEmpty">Empty it</button></div>`:`<div class="row"><button type="button" class="btn" data-act="pcEg">Start from ours</button>${U.saved.some(s=>QUOTE(s.id))?`<button type="button" class="btn" data-act="pcKept">Start from my kept lines</button>`:""}</div>`}
+  <section class="panel flat"><h3 class="lh" id="kase-add">${c.length>=PC_MAX?"Your case is full":"Add a line"}</h3>
+   ${c.length>=PC_MAX?`<p class="note">Take a line out to make room for another.</p>`:`<label class="qf-f" for="pc-w"><span class="lab">Show</span><select id="pc-w" data-ch="pc-w"><option value="all"${who==="all"?" selected":""}>Lines that reach the most questions</option>${pick?`<option value="help"${who==="help"?" selected":""}>Lines for the question I tapped</option>`:""}<option value="kept"${who==="kept"?" selected":""}>Lines I have kept</option>${ppl.map(w=>`<option value="${esc(w)}"${who===w?" selected":""}>${esc(whoName(w))}</option>`).join("")}</select></label>
+   ${pool.length?`<ul class="kase-pool">${pool.slice(0,cap).map(q=>`<li><button type="button" class="opt" data-act="pcTog" data-k="${q.id}"><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}. Reaches ${pcUse(q.id)||"no"} question${pcUse(q.id)===1?"":"s"}</span></button></li>`).join("")}</ul>${pool.length>cap?`<p class="row"><button type="button" class="btn sm" data-act="pcAll">Show all ${pool.length}</button></p>`:""}`:`<p class="note">${who==="kept"?"You have not kept any lines yet. Press Keep under a quotation.":"Nothing more here."}</p>`}`}</section>
+  <section class="panel flat"><h3 class="lh">Which questions does it reach?</h3>
+   <p class="note">A filled mark for each line of yours that would earn its place, up to three. This is our judgement, not a list from AQA. Tap a question to look inside.</p>
+   <ul class="kase-qs">${qs.map(p=>{const n=pcHit(p,c).length;return `<li><button type="button" class="kase-q n${Math.min(n,3)}" data-act="pcQ" data-k="${esc(p.id)}" aria-expanded="${pick===p}"><span class="kase-y">${esc(p.year)}</span><b>${esc(upFirst(p.focus))}</b><span class="kase-dots" role="img" aria-label="${n} line${n===1?"":"s"}">${[0,1,2].map(i=>`<i${i<n?' class="on"':""}></i>`).join("")}</span></button></li>`}).join("")}</ul>
+   ${pick?`<div class="kase-look" id="kase-look">${pqBlock(pick)}${(h=>h.length?`<p><b>In your case:</b> ${h.map(id=>`“${esc(QUOTE(id).text)}”`).join("; ")}.</p>`:`<p><b>Nothing in your case fits this one.</b> You could still answer it from the plot, but a line or two would help.</p>`)(pcHit(pick,c))}
+     <div class="row"><button type="button" class="btn sm" data-act="pcWho" data-k="help">See lines that would help</button>${pkOf(pick.id)?goBtn("games.pick."+pick.id,"Pick evidence for it","sm"):""}</div></div>`:""}</section>
+  ${fold("How to choose",`<ul class="list"><li><b>Pick lines that work twice.</b> “${esc(QUOTE("q41").text)}” is about class, women, hypocrisy, power and Mrs Birling.</li><li><b>Pick short ones.</b> Three words you remember exactly are worth more than ten you nearly do.</li><li data-d="2"><b>Spread them.</b> You want the start of the play and the end, so that you can show what changes.</li><li data-d="3"><b>Then break your own case.</b> Eric, Gerald and the start of Sheila’s story often get left out. Which question would you dread, and which one line would fix it?</li></ul>`)}`};
+function pcTest(c,T){const p=PQ(T.q),done=T.done,h=pcHit(p,c);
+  return `<section class="panel flat kase-test"><h3 class="lh">The paper is in front of you</h3>${pqBlock(p)}
+   <p>${done?"":"Tap every line in your case that you could use to answer this."}</p>
+   <ul class="kase-pool">${c.map(id=>{const q=QUOTE(id),on=T.c.includes(id),fit=h.includes(id);return `<li><button type="button" class="opt${done?(fit?" right":on?" wrong":""):on?" on":""}" data-act="pcPick" data-k="${id}" aria-pressed="${on}"${done?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoFirst(q.who))}${done?fit?on?". We would use it too":". You could have used this one":on?". We would not, but you may have a good reason":"":""}</span></button></li>`}).join("")}</ul>
+   ${done?`<p role="status"><b>${h.length>=3?"Your case is ready for this one.":h.length?`You have ${h.length} line${h.length===1?"":"s"} for this one.`:"Your case has nothing for this one."}</b> ${h.length<3?"Think about which line you would swap.":"Now decide which comes first, and why."}</p>
+   <div class="row"><button type="button" class="btn pri" data-act="pcTest">Another question</button><button type="button" class="btn" data-act="pcBack">Back to my case</button><button type="button" class="btn" data-act="pcPlan" data-k="${esc(p.id)}">Plan it</button></div>`
+   :`<div class="row"><button type="button" class="btn pri" data-act="pcCheck">Check</button><button type="button" class="btn quiet" data-act="pcBack">Back to my case</button></div>`}</section>`}
+const pcPut=c=>{nbSet("pack",{c:c.slice(0,PC_MAX)});const n=pcReach(c),o=nb("play.pack")||{};if(n>(+o.best||0))nbSet("play.pack",{best:n});save();rerender()};
+ACT.pcTog=b=>{const k=b.dataset.k,c=pcIds();if(c.includes(k))pcPut(c.filter(x=>x!==k));else if(c.length<PC_MAX)pcPut(c.concat(k));else toast("Your case is full. Take something out first.")};
+ACT.pcEg=()=>pcPut(PC_EG.filter(id=>frAllowed(QUOTE(id).act)));
+ACT.pcKept=()=>pcPut(U.saved.map(s=>s.id).filter(id=>QUOTE(id)));
+ACT.pcEmpty=()=>{const was=pcIds();pcPut([]);V.pcWas=was;toastUndo("Case emptied","pcUndo")};
+ACT.pcUndo=()=>{if(V.pcWas)pcPut(V.pcWas);V.pcWas=null;$("#toast").hidden=true};
+ACT.pcPlan=b=>{V.wq=b.dataset.k;go("write.plan")};
+ACT.pcCopy=()=>copyText("My eight lines for An Inspector Calls\n\n"+pcIds().map((id,i)=>{const q=QUOTE(id);return `${i+1}. “${q.text}” (${whoName(q.who)}, ${actLabel(q.act)})`}).join("\n"));
+ACT.pcQ=b=>{V.pcq=V.pcq===b.dataset.k?null:b.dataset.k;if(V.pcw==="help")V.pcw="all";rerender();const e=$("#kase-look");if(e)e.scrollIntoView({block:"nearest"})};
+ACT.pcWho=b=>{V.pcw=b.dataset.k;rerender();const e=$("#kase-add");if(e)e.scrollIntoView({block:"start"})};
+ACT.pcAll=()=>{V.pcAll=true;rerender()};
+CH["pc-w"]=t=>{V.pcw=t.value;rerender()};
+ACT.pcTest=()=>{const l=pcQs().filter(p=>!V.pcT||p.id!==V.pcT.q);V.pcT={q:l[Math.floor(Math.random()*l.length)].id,c:[],done:false};render(false)};
+ACT.pcPick=b=>{const T=V.pcT,k=b.dataset.k;if(!T||T.done)return;T.c=T.c.includes(k)?T.c.filter(x=>x!==k):T.c.concat(k);rerender()};
+ACT.pcCheck=()=>{V.pcT.done=true;rerender()};
+ACT.pcBack=()=>{V.pcT=null;render(false)};
+gameCards.push(["pack","Pack your case","Eight lines to know by heart. How many past questions do they reach?",()=>pcQs().length>0,()=>{const c=pcIds();return c.length?`${c.length} packed, ${pcReach(c)} reached`:""}]);
+/* ================= EVA'S WEEK =================
+   games.week: a budget on 22s 6d. Choose how to live, then four weeks go by, each with something to decide, and what is left goes in
+   the tin. Then half a crown more, then no wage at all. Content: WEEK (src/content/week.js), in old pence.
+   Kept under U.notes.week {p:{pick id: option}, ev:[event numbers], c:[choices], line}, so saved work covers it. */
+const WK=typeof WEEK!=="undefined"?WEEK:null;
+const money=d=>{const n=Math.abs(Math.round(d)),l=Math.floor(n/240),s=Math.floor(n%240/12),p=n%12;return (d<0?"minus ":"")+([l?"£"+l:"",s?s+"s":"",p?p+"d":""].filter(Boolean).join(" ")||"nothing")};
+const wkState=()=>nb("week")||{};
+const wkFixed=()=>WK.fixed.reduce((n,x)=>n+x[1],0);
+const wkCost=(p,ids)=>WK.pick.reduce((n,k)=>n+(p&&p[k.id]!=null?k.o[p[k.id]][1]:0),0)+wkFixed();
+/* what a week leaves, given its event and what was chosen; the clubs you pay into look after their own trouble */
+const wkCover=(st,e)=>e.skip&&(st.p||{})[e.skip[0]]>=e.skip[1];
+function wkRun(st){const base=WK.wage-wkCost(st.p),rows=[];let tin=0;
+  arr(st.ev).forEach((n,i)=>{const e=WK.events[n],c=arr(st.c)[i];if(c==null)return;const cov=wkCover(st,e),o=cov?null:e.o[c],lost=o&&o[3]==="day"?WK.day:0,cost=(o?o[1]:0)+lost;tin+=base-cost;rows.push({e,o,cov,cost,lost,left:base-cost,tin,note:cov?e.skip[2]:o[2]})});return {base,rows,tin}}
+VIEW_GAMES.week=()=>{
+  if(!WK)return gameHead("Eva’s week","")+empty("Nothing here yet");
+  const st=wkState(),p=st.p||{},ev=arr(st.ev),R_=wkRun(st),wk=R_.rows.length,going=ev.length>0,over=going&&wk>=ev.length;
+  const intro=gameHead("Eva’s week","At Birling’s works Eva Smith earned about 22s 6d a week, and asked for 25s. Try living on it.");
+  const left=WK.wage-wkCost(p),all=WK.pick.every(k=>p[k.id]!=null);
+  const ledger=`<table class="wk-t"><caption class="sr">Your week</caption><tbody><tr class="wk-in"><th scope="row">Wages</th><td>22s 6d</td></tr>${WK.fixed.map(([t,d])=>`<tr><th scope="row">${esc(t)}</th><td>${money(d)}</td></tr>`).join("")}${WK.pick.map(k=>p[k.id]==null?`<tr class="none"><th scope="row">${esc(k.t)}</th><td>?</td></tr>`:`<tr><th scope="row">${esc(k.t)}</th><td>${money(k.o[p[k.id]][1])}</td></tr>`).join("")}<tr class="wk-left"><th scope="row">Left over</th><td>${money(left)}</td></tr></tbody></table>`;
+  if(!going)return `${intro}
+  <section class="wk"><div class="wk-side"><div class="wk-purse"><p class="lab">What is left of the wage</p><p class="wk-coins" role="img" aria-label="${money(left)} left">${ART.coins?ART.coins(left):""}</p></div>${ledger}</div>
+   <div class="wk-main">${WK.pick.map(k=>`<fieldset class="wk-pick"><legend>${esc(k.t)}</legend>${k.o.map(([t,d,n],i)=>`<button type="button" class="opt wk-o${p[k.id]===i?" on":""}" data-act="wkPick" data-k="${k.id}" data-v="${i}" aria-pressed="${p[k.id]===i}"><span class="wk-ot">${esc(t)}</span><span class="wk-od">${d?money(d):"nothing"}</span>${p[k.id]===i?`<span class="wk-on">${esc(n)}</span>`:""}</button>`).join("")}</fieldset>`).join("")}
+    <div class="row"><button type="button" class="btn pri" data-act="wkStart"${all?"":" disabled"}>Live on it for four weeks</button>${all?"":`<span class="note">Choose one from each.</span>`}</div>
+    <p class="note">There were twelve pence (12d) in a shilling (1s) and twenty shillings in a pound. Prices are rounded from surveys made between 1910 and 1914, so they are about right, not exact. Rents and wages varied from town to town.</p></div></section>`;
+  const cur=over?null:WK.events[ev[wk]],cov=cur&&wkCover(st,cur);
+  const days=over?Math.max(0,Math.floor(R_.tin/((wkFixed()+WK.pick[0].o[0][1])/7))):0,more=(WK.rise-WK.wage)*ev.length;
+  return `${intro}
+  <section class="wk go"><div class="wk-side"><div class="wk-tin">${ART.tin?ART.tin(R_.tin/240):""}<p><span class="lab">In the tin</span><b>${R_.tin<0?"Nothing. You owe "+money(-R_.tin):money(R_.tin)}</b></p></div>
+     <ol class="wk-log">${R_.rows.map((r,i)=>`<li><b>Week ${i+1}</b> <span>${esc(r.e.t)} <i>${esc(r.o?r.o[0]:"Covered")}</i></span><em>${r.left<0?"minus "+money(-r.left):"plus "+money(r.left)}</em></li>`).join("")}</ol></div>
+   <div class="wk-main">${wk?`<p class="wk-note" role="status">${esc(R_.rows[wk-1].note)}${R_.rows[wk-1].cost?` <b>That cost ${money(R_.rows[wk-1].cost)}.</b>`:""}</p>`:`<p class="wk-note">After rent, food and the rest, you have ${money(R_.base)} a week to spare.</p>`}
+   ${over?`<h3 class="lh">Four weeks later</h3><p>${R_.tin>0?`You have saved ${money(R_.tin)}. On 25s you would have had another ${money(more)}.`:`You have saved nothing. On 25s you would have had another ${money(more)}.`}</p>
+     <h3 class="lh">${esc(WK.after.t)}</h3>${WK.after.p.map(x=>`<p>${rich(x)}</p>`).join("")}
+     <p class="wk-days"><b>${days} day${days===1?"":"s"}</b> <span>is how long your tin would last with no wage, paying only for the room, the fire and the plainest food.</span></p>
+     <h4 class="lh">Now listen to them argue about it</h4><ul class="wk-q">${WK.q.map(id=>{const q=QUOTE(id);return q?`<li>${qtext(q)} <span class="pk-who">${esc(whoName(q.who))}</span> ${lensBtn(id)}</li>`:""}).join("")}</ul>
+     <h4 class="lh">Use it in an essay</h4><p class="sc-frame">${rich(WK.use)}</p><p data-d="3"><b>Push it further.</b> ${rich(WK.push)}</p>
+     ${ta("notes.week.line","Half a crown a week meant … so when Birling …",2,"Your sentence")}
+     <div class="row"><button type="button" class="btn pri" data-act="wkAgain">Try a different week</button>${goBtn("person.eva","Eva’s page")}</div>`
+   :`<h3 class="lh">Week ${wk+1} of ${ev.length}</h3><p class="wk-ev">${esc(cur.t)}</p><div class="choices wk-c">${cov?`<button type="button" class="opt" data-act="wkDo" data-v="0"><span class="opt-n">Go to the club</span></button>`:cur.o.map(([t,d],i)=>`<button type="button" class="opt" data-act="wkDo" data-v="${i}"><span class="opt-n">${esc(t)}</span><span class="wk-od">${d?money(d):cur.o[i][3]?"a day’s pay, perhaps":"nothing"}</span></button>`).join("")}</div>`}</div></section>`};
+const wkPut=o=>{nbSet("week",Object.assign({},wkState(),o));save();rerender()};
+ACT.wkPick=b=>wkPut({p:Object.assign({},wkState().p,{[b.dataset.k]:+b.dataset.v})});
+ACT.wkStart=()=>{wkPut({ev:shuffle(WK.events.map((_,i)=>i)).slice(0,WK.weeks),c:[]});render(false)};
+ACT.wkDo=b=>{const st=wkState();if(arr(st.c).length>=arr(st.ev).length)return;wkPut({c:arr(st.c).concat(+b.dataset.v)});if(arr(wkState().c).length>=WK.weeks){const P_=nb("play.week")||{};nbSet("play.week",{n:(+P_.n||0)+1});save()}const n=$(".wk-c .opt")||$(".wk-main");if(n)n.focus({preventScroll:true})};
+ACT.wkAgain=()=>{wkPut({ev:[],c:[]});render(false)};
+gameCards.push(["week","Eva’s week","Live on 22s 6d for a month, and see what half a crown would have meant.",()=>!!WK,()=>{const n=+(nb("play.week")||{}).n||0;return n?`Lived it ${n===1?"once":n+" times"}`:""}]);
+/* ================= HEARD TWICE =================
+   games.heard[.<quote id>]: one line and two listeners. First what a guest at the table might make of it in 1912; then the pupil
+   chooses which of three things that happened afterwards changes it most; then what somebody in the stalls may hear in 1946, and a
+   sentence for an essay. Content: HEARD (src/content/heard.js). Kept under U.notes.heard.<quote id> {k, line}. */
+const HD_L=typeof HEARD!=="undefined"?HEARD:[];
+const hdOpen=()=>HD_L.filter(h=>QUOTE(h.q)&&frAllowed(QUOTE(h.q).act));
+const hdState=id=>nb("heard."+id)||{};
+const hdDone=()=>HD_L.filter(h=>hdState(h.q).k!=null).length;
+VIEW_GAMES.heard=(a,b)=>{
+  const list=hdOpen();if(!list.length)return gameHead("Heard twice","")+empty("Nothing here yet");
+  const h=list.find(x=>x.q===(b||V.hd))||list.find(x=>hdState(x.q).k==null)||list[0];V.hd=h.q;
+  const q=QUOTE(h.q),st=hdState(h.q),done=st.k!=null,i=list.indexOf(h),path="notes.heard."+h.q+".line";
+  const order=shuffleStable([0,1,2],pkSeed(h.q));
+  return `${gameHead("Heard twice","The play is set in 1912 and was written for people who knew what came next. One line, two listeners.")}
+  <section class="panel flat hd">
+   <label class="qf-f" for="hd-pick"><span class="lab">Line ${i+1} of ${list.length}</span><select id="hd-pick" data-ch="hd-pick">${list.map(x=>`<option value="${x.q}"${x===h?" selected":""}>${esc(QUOTE(x.q).text)}${hdState(x.q).k!=null?" (heard)":""}</option>`).join("")}</select></label>
+   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</figcaption></figure>
+   <div class="hd-two">
+    <section class="hd-ear hd-a"><div class="hd-pic">${artOf("ear","1912")||""}</div><h4>A guest at the table, 1912</h4><p>${rich(h.then)}</p></section>
+    <section class="hd-ear hd-b${done?"":" dark"}"><div class="hd-pic">${artOf("ear","1946")||""}</div><h4>Somebody in the stalls, 1946</h4>${done?`<p role="status">${rich(h.now)}</p>`:`<p class="note">First, choose what has happened in between.</p>`}</section></div>
+   <h4 class="lh">Which of these changes the line most?</h4>
+   <div class="choices hd-facts" role="group" aria-label="What happened in between">${order.map(k=>`<button type="button" class="opt${done?(k===h.k?" right":k===st.k?" wrong":""):""}" data-act="hdAns" data-k="${k}"${done?" disabled":""}><span class="opt-n">${esc(h.facts[k])}</span></button>`).join("")}</div>
+   ${done?`<div class="gfb"><p><b>${st.k===h.k?"Yes.":"That is not the one that matters here."}</b> ${st.k!==h.k&&/19(5|7)\d/.test(h.facts[st.k])?"The people in the stalls could not know about that yet.":""}</p>
+    <h4 class="lh">Use it in an essay</h4><p class="sc-frame">${rich(h.use)}</p>
+    <p data-d="2">Notice that the history arrives after the word <i>because</i>, <i>so</i> or <i>to an audience</i>. It explains the effect of the line. It is not a fact dropped in for its own sake.</p>
+    <p data-d="3"><b>Push it further.</b> Is there a third ear? Say what a listener today might hear that neither of these two would.</p>
+    <label class="lab" for="${fid(path)}">Your own version</label>${ta(path,"In 1912 this might sound … but to an audience in 1946 …",2,"Your own version")}
+    <div class="row">${lensBtn(h.q)}${keepBtn(h.q)}<button type="button" class="btn pri" data-act="hdNext">Another line</button></div></div>`:""}
+  </section>`};
+ACT.hdAns=b=>{const h=HD_L.find(x=>x.q===V.hd),k=+b.dataset.k;if(!h||hdState(h.q).k!=null)return;nbSet("heard."+h.q,Object.assign({},hdState(h.q),{k}));save();toastQ(k===h.k?"right":"wrong");rerender()};
+ACT.hdNext=()=>{const l=hdOpen(),i=l.findIndex(x=>x.q===V.hd),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>hdState(x.q).k==null)||l[(i+1)%l.length];go("games.heard."+n.q)};
+CH["hd-pick"]=t=>go("games.heard."+t.value);
+gameCards.push(["heard","Heard twice","One line, a 1912 ear and a 1946 ear. What changed in between?",()=>hdOpen().length>0,()=>{const n=hdDone();return n?n+" of "+HD_L.length+" heard":""}]);
 /* ================= FROM THE PROMPT CORNER =================
    games.prompt: the prompter's book shows who speaks, when, and the first letter of each word. Say or type the line, then see it.
    Lines come from the bank only (spoken lines of sixteen words or fewer). A line you miss is marked wrong in the review queue
@@ -12842,6 +13421,7 @@ VIEWS.home=()=>{
    <p class="bk-sh">Start here</p>
    <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
    <ol class="bk-acts" aria-label="The acts">${ACTL.filter(x=>/^\d$/.test(String(x.n))).map(x=>`<li><button type="button" data-go="act.${x.n}"><b>Act ${x.n}</b><i aria-hidden="true"></i><span>${esc(frAllowed(x.n)?x.title||"":"")}</span></button></li>`).join("")}</ol>
+${threeHTML(lot)}
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
@@ -12867,6 +13447,18 @@ ${townHTML()}
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
+/* ---------- Three for today, on the programme ----------
+   The day's paper, the day's line and one short exam job, the same for everybody. A line is ticked when you open it (the paper when it is
+   corrected). Kept under U.notes.three {d: day, k: [opened], n: evenings finished}. */
+const THREE_JOBS=[["games.heard","Hear one line twice, in 1912 and 1946"],["games.pick","Pick three lines for a past question"],["decode","Take a question apart"],["games.grade","Say what grade a paragraph is"],["games.scales","Weigh up a “how far” question"],["games.pack","Pack eight lines for the exam"],["games.link","Join two lines from different acts"],["games.interrogate","Answer the Inspector"]];
+const threeState=()=>{const t=nb("three")||{};return t.d===dayIndex()?t:{d:dayIndex(),k:[],n:t.n||0}};
+function threeTick(k){const t=threeState();if(t.k.includes(k))return;const x=t.k.concat(k);nbSet("three",{d:t.d,k:x,n:(t.n||0)+(x.length===3?1:0)});save()}
+function threeHTML(lot){const p=epToday(),job=THREE_JOBS[dayIndex()%THREE_JOBS.length];if(p&&epEnd(p))threeTick("paper");
+  const t=threeState(),rows=[p&&["paper","Correct the evening paper",p.h],lot&&["line","Look closer at one line","From "+actLabel(lot.act)+". Can you say who speaks it?"],["job","Five minutes for the exam",job[1]]].filter(Boolean);
+  return `<div class="three"><p class="bk-sh2">Three for today</p><ul>${rows.map(([k,h,d])=>{const on=t.k.includes(k);return `<li><button type="button" class="three-b${on?" on":""}" data-act="threeGo" data-k="${k}"><i aria-hidden="true">${on?"✓":""}</i><span><b>${esc(h)}</b><span>${esc(d)}${on?`<span class="sr"> (done today)</span>`:""}</span></span></button></li>`}).join("")}</ul>${t.k.length>=3?`<p class="three-end">That is today done. ${t.n>1?`You have finished ${t.n} evenings.`:"Come back tomorrow for three more."}</p>`:""}</div>`}
+ACT.threeGo=b=>{const k=b.dataset.k,pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));if(k==="paper")return go("games.post");threeTick(k);
+  if(k==="job")return go(THREE_JOBS[dayIndex()%THREE_JOBS.length][0]);
+  const lot=pool[dayIndex()%pool.length];rerender();if(lot)ACT.explode({dataset:{q:lot.id}})};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 /* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */

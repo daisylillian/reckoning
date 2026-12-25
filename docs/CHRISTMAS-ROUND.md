@@ -16,17 +16,21 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] The title page: Brumley below the house, one window for each line looked at.
 
 **3. New things**
-- [ ] The Brumley Evening Post: a newspaper that gets the play wrong (daily; back numbers; small ads).
-- [ ] Pack your case: eight lines, and which past questions they reach.
-- [ ] Eva's week: living on 22s 6d, from real budgets of the time.
-- [ ] Heard twice: one line with a 1912 ear and a 1945 ear.
-- [ ] Three for today, on the title page.
+- [x] The Brumley Evening Post: a newspaper that gets the play wrong (daily; back numbers; small ads).
+- [x] Pack your case: eight lines, and which past questions they reach.
+- [x] Eva's week: living on 22s 6d, from real budgets of the time.
+- [x] Heard twice: one line with a 1912 ear and a 1945 ear.
+- [x] Three for today, on the title page.
 
 **4. Games and teaching**
 - [ ] Direct it on a model stage that changes with each choice.
 - [ ] The Responsibility ledger as an account book on one screen. The Seating plan as a laid table.
 - [ ] Class word. A folded teacher's note for each act.
 - [ ] More days through the year.
+
+**From Daisy, 25 Dec**
+- [x] Title page: the chimneys joined to the roof, the Inspector redrawn.
+- [ ] The sites look zoomed in on a desktop: 100% should look close to 80%. The Hereafter thread sets the sizes in the shared note; apply them here. Phones, boards and the pupil's own text size stay as they are.
 
 ## Round two and after (the long list)
 **Exam and writing**
@@ -79,4 +83,5 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
 - [ ] Dead rules and unused art out; page weight down.
-- [ ] Journeys for every new tool.
+- [x] Journeys for the tools of set 3.
+- [ ] Journeys for the tools of set 4 and after.

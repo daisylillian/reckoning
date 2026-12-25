@@ -479,6 +479,57 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
+  async "games: the Evening Post, corrected, and the title page knows"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.post.dinner");
+    ok(await page.locator(".ep-f").count() >= 7, "the facts are underlined");
+    const tap = t => page.locator(".ep-f", { hasText: t }).first().click();
+    await tap("Sheila");
+    ok(await page.locator(".ep-ok").count() === 1 && /1 false alarm/.test(await page.textContent(".ep-count")), "a sound fact is ticked and counted as a false alarm");
+    for (const t of ["Eric", "Croft and Sons", "Sir George", "cocoa"]) await tap(t);
+    ok(await page.locator(".ep-bad").count() === 4 && await page.isVisible(".ep-left"), "four corrections, then what the paper left out");
+    ok(await page.locator(".ep-f").count() === 0, "nothing left to tap");
+    const days = await page.evaluate(() => { const l = document.querySelectorAll(".ep-bk"); return l.length; });
+    ok(days === 24, "24 back numbers");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    await goto(page, "home");
+    ok(await page.locator(".three-b").count() === 3, "three things for today on the title page");
+    await page.click('.three-b[data-k="line"]');
+    ok(await until(page, () => document.querySelector("dialog[open]")), "the day's line opens in Look closer");
+    await page.keyboard.press("Escape");
+    ok(await page.locator('.three-b.on[data-k="line"]').count() === 1, "and is ticked");
+    clean(errors); await ctx.close();
+  },
+  async "games: pack a case, test it, and hear a line twice"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.pack");
+    await page.locator('[data-act="pcTog"]').first().click();
+    ok(/^1 of 8 packed/.test(await page.textContent(".kase-say")), "one line packed");
+    await page.click('[data-act="pcEmpty"]'); await page.click("#toast .t-undo");
+    ok(await page.locator(".kase-slip:not(.none)").count() === 1, "emptying the case can be undone");
+    await page.click('[data-act="pcEmpty"]'); await page.click('[data-act="pcEg"]');
+    ok(/19 of 22/.test(await page.textContent(".kase-say")), "our case reaches 19 of 22 past questions");
+    await page.click('[data-act="pcTest"]'); await page.locator('[data-act="pcPick"]').first().click(); await page.click('[data-act="pcCheck"]');
+    ok(await page.locator(".kase-pool .opt:disabled").count() === 8, "the test marks all eight lines");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    await goto(page, "games.heard.q11");
+    ok(await page.locator(".hd-b.dark").count() === 1, "1946 waits in the dark");
+    await page.click('.hd-facts [data-k="0"]');
+    ok(await page.locator(".hd-b.dark").count() === 0 && await page.isVisible(".gfb .sc-frame"), "the lights come up, with a sentence to use");
+    clean(errors); await ctx.close();
+  },
+  async "games: Eva's week adds up"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.week");
+    ok(await page.isDisabled('[data-act="wkStart"]'), "a week cannot begin until it is planned");
+    for (let i = 0; i < 4; i++) await page.locator(".wk-pick").nth(i).locator(".wk-o").nth(0).click();
+    ok(/10s 9d/.test(await page.textContent(".wk-left")), "the plainest week leaves 10s 9d of 22s 6d");
+    await page.click('[data-act="wkStart"]');
+    for (let i = 0; i < 4; i++) await page.locator(".wk-c .opt").last().click();
+    ok(await page.locator(".wk-log li").count() === 4 && /days?$/.test(await page.textContent(".wk-days b")), "four weeks, then how long the tin lasts");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");

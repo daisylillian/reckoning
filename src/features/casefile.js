@@ -83,14 +83,15 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: who said it, the missing word, the order.",["review","who","gap","prompt","tf","pink","ransom"]],
- ["detect","Detective work","Follow the evidence and share out the blame.",["board","order","ledger","interrogate","seat","prints"]],
- ["make","Make something","Cut it, black it out, design it, judge it.",["blackout","poster","cards","direct","grade","quiz"]]];
-/* The hub, Hereafter's way: every game on one screen, in its three groups, as small ticket stubs with the best score. */
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","post","who","gap","prompt","tf","pink","ransom"]],
+ ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
+ ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
+ ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
+/* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
-   const due=k==="review"&&on&&dueToday()>0;
-   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
+   const due=k==="review"&&on&&dueToday()>0,fresh=k==="post"&&epToday()&&!epEnd(epToday());
+   return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${fresh?`<span class="chip">New today</span>`:s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
   const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
