@@ -44,7 +44,7 @@ function gasHTML(board){const l=gasActs();if(!l.length)return empty("Read Act 1 
 const gasBoard=()=>!!$("#main #board .gas");
 const gasRec=(n,o)=>nbSet("play.gas."+n,Object.assign({},nb("play.gas."+n)||{},o));
 /* finished: the first count is the one that is remembered, because it is the one with no help */
-function gasEnd(st,board){st.step=2;if(board)return;const rec=nb("play.gas."+st.n)||{},of=gasIds(st.n).length;gasRec(st.n,{prev:rec.last==null?null:rec.last,last:st.own,best:Math.max(rec.best||0,st.own),of,end:1});nbSet("gas_text."+st.n,st.text);save()}
+function gasEnd(st,board){st.step=2;if(board)return;const rec=nb("play.gas."+st.n)||{},of=gasIds(st.n).length;gasRec(st.n,{prev:rec.last==null?null:rec.last,last:st.own,best:Math.max(rec.best||0,st.own),of,end:1});nbSet("gas_text."+st.n,st.text);save();if(st.own===of)eggDo("gas-all")}
 /* the page is patched, not drawn again, so the writing is never interrupted */
 IN.gas=t=>{const board=gasBoard(),st=gasGo(board,gasN()),was=gasLit(st.n,st.text);if(st.step>1)return;st.text=t.value;if(!board)nbSet("gas_text."+st.n,st.text);
   const lit=gasLit(st.n,st.text),of=gasIds(st.n).length;

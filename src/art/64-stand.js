@@ -22,7 +22,7 @@
   +R("qk",70,40,70,50)+R("qp",76,46,58,38)+P("qr","M76 84V70L96 58L112 68L134 54V84Z")+R("qk",50,88,6,14)+R("qk",154,88,6,14)
   /* the sideboard, with the decanter and the telephone */
   +R("stn-wood",690,166,132,6)+R("stn-wood",698,172,116,56)+R("stn-wood",702,228,6,10)+R("stn-wood",804,228,6,10)+R("qsp stn-line",706,178,46,42)+R("qsp stn-line",760,178,46,42)
-  +P("qr","M716 166C708 160 710 148 718 146V136H726V146C734 148 736 160 728 166Z")+R("qk",717,130,10,7)+glass(746,166)+glass(760,166)
+  +`<g data-egg="decanter">${P("qr","M716 166C708 160 710 148 718 146V136H726V146C734 148 736 160 728 166Z")+R("qk",717,130,10,7)}<rect x="702" y="124" width="40" height="44" fill="transparent"/></g>`+glass(746,166)+glass(760,166)
   +G("translate(792 157)",P("qk","M-9 0H9L11 9H-11ZM-3-12H3V0H-3Z")+P("qk","M-16-18C-10-25 10-25 16-18L14-11H7L5-15H-5L-7-11H-14Z")+C("qp",0,4,2.8))
   /* the door, on the right */
   +R("qk",884,74,90,162)+P("qg stn-door","M892 82H966V236H892Z")+P("qk","M892 82L914 92V236H892Z")+C("qg",909,166,2.6)

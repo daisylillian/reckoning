@@ -23,6 +23,6 @@ ACT.alTap=b=>{const st=GS.alibi,a=AL.find(x=>x.id===st.id),i=+b.dataset.i;st.say
   if(st.step===0){if(i===a.lie)st.step=1;else if(!st.seen.includes(i)){st.seen.push(i);st.say="That one is true. Look at the note beside it, then try again."}}
   else if(st.step===2&&S.show>=3){if(i===a.half)st.step=3;else st.say=st.seen.includes(i)?"That one is plain enough. What does another sentence leave out?":"That one hides very little. Which sentence would Eva Smith want to add to?",st.seen.includes(i)||st.seen.push(i)}
   rerender()};
-ACT.alProof=b=>{const st=GS.alibi,a=AL.find(x=>x.id===st.id),q=b.dataset.q;if(q===a.proof[0]){st.step=2;st.say="";toastQ("right");bump("alibi");const n=isObj(nb("alibis"))?nb("alibis"):{};n[a.id]=1;nbSet("alibis",n)}
+ACT.alProof=b=>{const st=GS.alibi,a=AL.find(x=>x.id===st.id),q=b.dataset.q;if(q===a.proof[0]){st.step=2;st.say="";toastQ("right");bump("alibi");const n=isObj(nb("alibis"))?nb("alibis"):{};n[a.id]=1;nbSet("alibis",n);if(AL.every(x=>n[x.id]))eggDo("alibi-all")}
   else{st.bad.push(q);st.say="That line is in the play, but it does not show that the sentence is false."}rerender()};
 if(AL.length)gameCards.push(["alibi","Spot the lie","A statement for the police with one false sentence in it. Find the lie, then prove it.",()=>QB.length>0,()=>{const n=Object.keys(nb("alibis")||{}).length;return n?n+" of "+AL.length+" proved":""}]);

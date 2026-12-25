@@ -33,7 +33,7 @@ function miTick(){const st=GS.minute,el=$("#main .mi");if(!st||!st.run||!el){miO
   st.left--;el.style.setProperty("--c",st.left/MI_T);const b=$(".mi-clock b",el);if(b)b.textContent=st.left;
   if(st.left===MI_T/2){st.back=true;const m=MIN.find(x=>x.id===st.id),w=$(".mi-back",el);if(w)w.innerHTML=`<p><b>${esc(miFirst(m.by||"inspector"))}:</b> ${esc(m.back)}</p>`}
   if(st.left<=0)miEnd()}
-function miEnd(){miOff();const st=GS.minute;st.run=false;st.done=true;st.left=0;tone(440,0,1.2,.08);rerender();const h=$("#main .mi-tick");if(h)h.focus({preventScroll:true})}
+function miEnd(){miOff();const st=GS.minute;st.run=false;st.done=true;st.left=0;tone(440,0,1.2,.08);rerender();eggDo("candle");const h=$("#main .mi-tick");if(h)h.focus({preventScroll:true})}
 ACT.miGo=()=>{const st=miS();if(st.run){miEnd();return}st.run=true;miOff();miT=setInterval(miTick,1000);rerender()};
 ACT.miWho=b=>{miOff();const st=miS(),l=MIN.filter(m=>m.who===b.dataset.k);miNew((l.find(m=>m.id!==st.id)||l[0]).id);rerender()};
 ACT.miOther=()=>{const st=miS(),m=MIN.find(x=>x.id===st.id),l=MIN.filter(x=>x.who===m.who);miNew(l[(l.indexOf(m)+1)%l.length].id);rerender()};

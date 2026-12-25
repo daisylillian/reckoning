@@ -11,7 +11,9 @@ function bdFit(){const b=$("#board");if(!b)return;if(!bdOn()){b.style.zoom="";bd
   b.style.zoom=lo.toFixed(3);bdKey=V.cls+$$("#board *").length+innerWidth+innerHeight}
 const bdSoon=()=>requestAnimationFrame(()=>{const b=$("#board");if(!b||!bdOn())return;if(b.style.zoom&&bdKey===V.cls+$$("#board *").length+innerWidth+innerHeight)return;bdFit()});
 new MutationObserver(bdSoon).observe($("#main")||document.body,{childList:true,subtree:true});
-addEventListener("resize",bdSoon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bdSoon);
+addEventListener("resize",bdSoon);
+/* a typeface is read the first time a board uses it, and the words change size when it arrives, so fit again then */
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{if(bdOn())bdFit()});
 {const on=ACT.clsBoardMode;ACT.clsBoardMode=b=>{on(b);bdFit();const e=$("#board");if(bdOn()&&e)e.scrollTop=0;if(!bdOn()&&document.fullscreenElement)document.exitFullscreen()}}
 /* Full screen is Board mode with the browser's own bars away. Where the browser will not allow it, Board mode is still on. */
 ACT.clsFull=b=>{if(!bdOn())ACT.clsBoardMode(b);try{const p=R.requestFullscreen&&R.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
@@ -30,7 +32,7 @@ document.addEventListener("keydown",e=>{if(!bdOn()||e.altKey||e.ctrlKey||e.metaK
 const DB_AT=["Strongly agree","Agree","Not sure","Disagree","Strongly disagree"];
 const dbS=id=>{const s=V.dbl;return s&&s.id===id?s:(V.dbl={id,now:0,v:[[0,0,0,0,0],[0,0,0,0,0]]})};
 const DB_FIG=`<svg viewBox="0 0 20 34" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="4.6"/><path d="M3 33V18C3 13 6 12 10 12S17 13 17 18V33Z"/></svg>`;
-function dbBoard(){const pool=CDB.filter(tagFocus),l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0],s=dbS(d.id),v=s.v[s.now],was=s.v[0],n=v.reduce((a,x)=>a+x,0);
+function dbBoard(){const pool=CDB.filter(tagFocus),l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];V.clsD=d.id;const s=dbS(d.id),v=s.v[s.now],was=s.v[0],n=v.reduce((a,x)=>a+x,0);
   const lines=(h,ids)=>`<div><p class="lab">${h}</p>${arr(ids).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div>`;
   return `<p class="board-big">${rich(d.s)}</p>
   <div class="db-line" role="group" aria-label="Tap a place for each person who stands there">${DB_AT.map((t,i)=>`<button type="button" class="db-p" data-act="dbAdd" data-i="${i}" aria-label="${t}: ${v[i]} standing here. Tap to add one"><span class="db-f">${DB_FIG.repeat(v[i])}</span><i aria-hidden="true"></i><b>${t}</b>${n||s.now?`<small>${v[i]}${s.now&&v[i]!==was[i]?` <em>was ${was[i]}</em>`:""}</small>`:""}</button>`).join("")}</div>

@@ -233,6 +233,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `stairs.js`: `STAIRS`, one entry for each act (`1`, `2`, `3`, `end`) with five questions in rising order: `q`, a hint `h` and an answer `a`. From the third question on the page calls it one good answer.
 - `tableaux.js`: `TABLEAUX`, keyed by act and place in `ACTS[n].onstage` (`"2.3"`): `see` puts the drawn scene into words, `why` says what to notice in it. Each key needs a scene in `src/art/65-beats.js` and a title in `MOMENTS`.
 - `gas.js`: `GAS`, keyed like `TABLEAUX` for Acts 1 to 3. `w` lists what a pupil might write about the scene: each entry is a few word beginnings that must appear near each other in one sentence (`=ring` is that exact word). `ask` is the question shown if the scene stays dark.
+- `tableaux.js` also holds `SCENE_LINES {scene:[quote ids]}`: every line of the bank under one scene of its own act. Add a new line here as well as in `quotes.js`.
 - `stuck.js`: `STUCK [{id,t,g:[[game,why]]}]`, the buttons at the top of Games. `t` is what a pupil might say; `g` is up to three games, best first.
 - `asks.js`: `ASKS`, one entry for each past question id: `plain` (the question in plain words, ours), and `who` and `idea`, copied exactly from the question, where the decoder could not find them itself. A new past question needs an entry.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.

@@ -92,11 +92,12 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (64) Act pages as drawn scenes; Freeze frame (game, board, printed storyboard).
 - [x] (65) Question decoder on the question’s own words; tone notes checked against the stage directions; script order checked.
 - [x] (66) Step by step and Test soon use the drawn scenes; the Planner’s example fortnight.
-- [ ] Next: secrets and boards for the newer pages; pages without a picture of their own.
+- [ ] Next: a pass at Stretch as a pupil aiming for grade 9 (room to answer, harder ideas, models that open where the pupil is); a picture for Past questions and Model answers.
 - [x] (67) Every board opened in Board mode at 1366 and 1920 and put right.
 - [x] (68) Games fit a laptop screen; Stretch starts on Harder; phone filters behind one button.
 - [x] (69) Longest phone pages cut down; model paragraphs for four more past questions.
 - [x] (70) Turn up the gas (free recall by scene); What do you need today? on Games; the hub regrouped.
+- [x] (71) Quotations by scene, core lines first at Must know; ten secrets for the newer pages; two board bugs.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

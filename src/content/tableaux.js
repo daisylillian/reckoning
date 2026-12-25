@@ -18,3 +18,22 @@ const TABLEAUX={
 "3.4":{see:"The pink light is back. There is a telephone on the table, and Birling, Gerald and Mrs Birling are close together.",why:"The three who want to forget stand together as if nothing had happened. A comfortable room is not the same as an innocent one."},
 "3.5":{see:"Sheila and Eric stand on one side in shadow. Gerald and the parents stand on the other side in pink light, with a ring in the gap.",why:"The gap between the two groups is the end of the argument. Gerald is young, but he is standing with the parents."},
 "3.6":{see:"A very large telephone rings on a table. Sheila, her mother, Eric and Gerald stand still behind it.",why:"It stops the family just as the doorbell did. The play begins its questions again, and this time everybody knows what is coming."}};
+/* the lines of the bank under the scene they belong to, in the order they come (Quotes, By scene). Every line is here once. */
+const SCENE_LINES={
+"1.1":["q01","q02","q03","q04","q05","q06","q07","q09","q08"],
+"1.2":["q12","q11","q10"],
+"1.3":["q14","q13","q15","q16"],
+"1.4":["q17","q18","q19","q20","q29","q21"],
+"1.5":["q28","q27","q22","q24","q25","q23","q26","q30","q31","q32"],
+"1.6":["q33","q38"],
+"2.1":["q40","q35","q34"],
+"2.2":["q36","q37"],
+"2.3":["q39","q42"],
+"2.4":["q43","q41","q44"],
+"3.1":["q45","q46"],
+"3.2":["q47"],
+"3.3":["q51","q50","q52","q53","q54","q55"],
+"3.4":["q48","q49","q57"],
+"3.5":["q56","q60","q59","q58"],
+"3.6":["q61","q62"]
+};

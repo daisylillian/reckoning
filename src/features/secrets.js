@@ -20,12 +20,15 @@
      quiz-ins        in Which character are you?, lean towards the Inspector
      learn-line      write a line from memory in Learn your lines
      perfect-terms   get every word right in Name the method
+     gas-all         light every lamp of an act in Turn up the gas before any help
+     alibi-all       prove every statement in Spot the lie
+     candle          let the candle burn to the end in Sixty seconds
      town-lit        look closer at every line, so that every window in Brumley is lit
      konami          the Konami code on the keyboard (up up down down left right left right B A): the company take a bow
    Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
    Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
 const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
-const EGG_IDS={"learn-line":"learn-line","perfect-terms":"perfect-terms","town-lit":"town-lit","konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+const EGG_IDS={"gas-all":"gas-all","alibi-all":"alibi-all","candle":"candle","learn-line":"learn-line","perfect-terms":"perfect-terms","town-lit":"town-lit","konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);

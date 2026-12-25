@@ -70,9 +70,29 @@ ACT.cxMark=b=>{const id=b.dataset.k,v=+b.dataset.v;nbSet("ctx."+id,cxMark(id)===
 IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const pos=t.selectionStart;rerender();const n=$("#cx-q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)};
 
 /* ---------- quotations: filter by character, act, idea ---------- */
-function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase();
-  return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!f.core||q.core)&&(!s||(q.text+" "+whoName(q.who)+" "+(q.moment||"")).toLowerCase().includes(s)))}
-function qfBody(){const l=qfList();return `<p class="qf-count" id="qf-count" role="status">Showing ${l.length} of ${QB.length} quotation${QB.length===1?"":"s"}</p>${l.length?qcards(l.map(q=>q.id),{limit:V.qfAll?0:12}):empty("Nothing matches those filters","Try clearing one.")}`}
+/* at Must know the page opens on the core lines, until a filter is chosen or Core lines only is switched off */
+const qfCoreOn=()=>{const f=V.qf;return f.core==null?S.show===1&&QB.some(q=>q.core)&&!f.ch&&!f.act&&!f.th&&!f.kept&&!(f.q||"").trim():!!f.core};
+function qfList(){const f=V.qf,s=(f.q||"").trim().toLowerCase(),core=qfCoreOn();
+  return QB.filter(q=>(!f.ch||q.who===f.ch)&&(!f.act||String(q.act)===String(f.act))&&(!f.th||arr(q.themes).includes(f.th))&&(!f.kept||isKept(q.id))&&(!core||q.core)&&(!s||(q.text+" "+whoName(q.who)+" "+(q.moment||"")).toLowerCase().includes(s)))}
+/* By scene: the lines under the picture of the moment they come from (SCENE_LINES in content/tableaux.js), two scenes to a row.
+   Cover the lines leaves the first letter of each word; tap a line to see it. */
+const QSC=typeof SCENE_LINES!=="undefined"&&typeof ART!=="undefined"&&ART.beat&&QB.every(q=>Object.values(SCENE_LINES).some(l=>l.includes(q.id)))?SCENE_LINES:null;
+const qsOn=()=>QSC&&V.qsView!=="cards";
+function qsRow(id){const q=QUOTE(id),hid=V.qsCover&&!(V.qsSeen||{})[id];
+  return hid?`<div class="quote qs-r qs-hid" data-q="${id}"><button type="button" class="qs-h" data-act="qsShow" data-k="${id}" aria-label="A line by ${esc(whoName(q.who))}, covered. Show it">${pcHint(q.text)}</button><span class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span></span></div>`:qcard(id,{themes:false,cls:"qs-r"})}
+function qsBody(l){const has=new Set(l.map(q=>q.id)),keys=Object.keys(QSC).filter(k=>QSC[k].some(id=>has.has(id)));
+  const one=innerWidth<=640&&l.length>20;/* on a phone a long list opens one scene at a time */
+  return `<div class="qs">${keys.map(k=>{const [n,b]=k.split("."),m=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(m=>m.beat===b-1)||{},ids=QSC[k].filter(id=>has.has(id));
+   const open=!one||(V.qsOpen||keys[0])===k,h=`<small>${esc(actLabel(n))}${one?`, ${ids.length} line${ids.length===1?"":"s"}`:""}</small> ${esc(m.t||"")}`;
+   return `<section class="qs-s" aria-labelledby="qs-${n}-${b}"><div class="qs-p"><span aria-hidden="true">${ART.beat[k]}</span><h3 id="qs-${n}-${b}">${one?`<button type="button" data-act="qsTog" data-k="${k}" aria-expanded="${open}">${h}</button>`:h}</h3></div><div class="qs-l"${open?"":" hidden"}>${ids.map(qsRow).join("")}</div></section>`}).join("")}</div>`}
+ACT.qsTog=b=>{const was=b.getAttribute("aria-expanded")==="true";V.qsOpen=was?"none":b.dataset.k;
+  $$("#qf-body .qs-p button").forEach(x=>{const on=!was&&x===b;x.setAttribute("aria-expanded",String(on));$(".qs-l",x.closest(".qs-s")).hidden=!on});
+  if(!was)b.closest(".qs-s").scrollIntoView({block:"nearest"})};
+const qsBar=()=>QSC?`<span class="seg" role="group" aria-label="How to see them"><button type="button" data-act="qsView" data-k="scene" aria-pressed="${qsOn()}">By scene</button><button type="button" data-act="qsView" data-k="cards" aria-pressed="${!qsOn()}">On cards</button></span>${qsOn()?`<button type="button" class="btn sm" data-act="qsCover" aria-pressed="${!!V.qsCover}">${V.qsCover?"Show the lines":"Cover the lines"}</button>`:""}`:"";
+ACT.qsView=b=>{V.qsView=b.dataset.k;qfRedraw();const n=$(`#qf-body [data-act="qsView"][data-k="${b.dataset.k}"]`);if(n)n.focus({preventScroll:true})};
+ACT.qsCover=()=>{V.qsCover=!V.qsCover;V.qsSeen={};qfRedraw();const n=$('#qf-body [data-act="qsCover"]');if(n)n.focus({preventScroll:true})};
+ACT.qsShow=b=>{const id=b.dataset.k;(V.qsSeen=V.qsSeen||{})[id]=1;const r=b.closest(".qs-r");r.outerHTML=qsRow(id);const n=$(`#qf-body .qs-r[data-q="${id}"] button`);if(n)n.focus({preventScroll:true})};
+function qfBody(){const l=qfList();return `<div class="qs-bar"><p class="qf-count" id="qf-count" role="status">Showing ${qfCoreOn()?`the ${l.length} core lines`:`${l.length} of ${QB.length} quotations`}${qfCoreOn()&&l.length?` <button type="button" class="link" data-act="qfAll">Show all ${QB.length}</button>`:""}</p>${qsBar()}</div>${!l.length?empty("Nothing matches those filters","Try clearing one."):qsOn()?qsBody(l):qcards(l.map(q=>q.id),{limit:V.qfAll?0:12})}`}
 /* Show all: the rest of a long list of quotation cards; the first card it shows takes the focus. The bank remembers it while you filter. */
 ACT.qMore=b=>{const g=b.previousElementSibling;if(!g)return;if(b.closest("#qf-body"))V.qfAll=true;g.classList.remove("q-few");const f=g.querySelector(".q-x button");b.remove();if(f)try{f.focus()}catch(e){}};
 /* One-tap filters, Hereafter's way: a row of chips for who, act and idea, then words and Kept only. */
@@ -88,15 +108,16 @@ VIEWS.quotes=()=>{
    ${qfRow("ch","Who says it","Everyone",V.qf.ch,whos.map(w=>[w,whoName(w)]))}
    ${qfRow("act","Act","Whole play",V.qf.act,acts.map(a=>[a,actLabel(a)]))}
    ${qfRow("th","Theme","Any theme",V.qf.th,IDL.map(i=>[i.id,i.name]))}
-   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfCore" aria-pressed="${!!V.qf.core}" title="The lines that work for the most questions">◆ Core lines only</button><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
+   <div class="qfc-r qfc-w"><label class="qfc-l" for="qf-q">Words</label><span class="qfc-o"><input class="inp" id="qf-q" type="search" data-in="qfQ" value="${esc(V.qf.q||"")}" placeholder="Search the lines"><button type="button" class="qchipf" data-act="qfCore" aria-pressed="${qfCoreOn()}" title="The lines that work for the most questions">◆ Core lines only</button><button type="button" class="qchipf" data-act="qfKept" aria-pressed="${!!V.qf.kept}">Kept only</button><button type="button" class="link" data-act="qfClear">Clear filters</button></span></div>
   </div>
   <div id="qf-body">${qfBody()}</div>`};
-const qfRedraw=()=>{const b=$("#qf-body");if(b)b.innerHTML=qfBody()};
+const qfRedraw=()=>{const b=$("#qf-body"),c=$('#main [data-act="qfCore"]');if(b)b.innerHTML=qfBody();if(c)c.setAttribute("aria-pressed",String(qfCoreOn()))};
 ACT.qfSet=b=>{const f=b.dataset.f;if(!(f in V.qf))return;V.qf[f]=b.dataset.k;$$(`#main [data-act="qfSet"][data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const t=$(".qfc-t span");if(t)t.textContent=qfSays();qfRedraw()};
 IN.qfQ=t=>{V.qf.q=t.value;qfRedraw()};
 ACT.qfKept=b=>{V.qf.kept=!V.qf.kept;b.setAttribute("aria-pressed",String(V.qf.kept));qfRedraw()};
-ACT.qfCore=b=>{V.qf.core=!V.qf.core;b.setAttribute("aria-pressed",String(V.qf.core));qfRedraw()};
-ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,core:false,q:""};V.qfAll=false;rerender()};
+ACT.qfCore=()=>{V.qf.core=!qfCoreOn();qfRedraw()};
+ACT.qfAll=()=>{V.qf.core=false;qfRedraw();const n=$(".qs-bar .seg button");if(n)n.focus({preventScroll:true})};
+ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,core:null,q:""};V.qfAll=false;rerender()};
 
 /* ---------- glossary: TERMS {id: {term, g (group), def, eg (a quotation id), use (a sentence showing it in an answer)}} ---------- */
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);

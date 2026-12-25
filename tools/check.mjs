@@ -169,6 +169,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.UPGRADES || []).forEach((u, i) => { str(u.weak, `UPGRADES[${i}].weak`); str(u.better && u.better.t, `UPGRADES[${i}].better`); str(u.best && u.best.t, `UPGRADES[${i}].best`); });
   (C.HINGES || []).forEach((h, i) => { if (h.no && (h.no.length !== 4 || h.no.some((x, j) => !x !== (j === h.right)))) bad(`HINGES[${i}].no needs a line for each wrong answer and none for the right one`); if ((h.opts || []).length !== 4 || !(h.right >= 0 && h.right < 4)) bad(`HINGES[${i}] needs four options and a right answer 0 to 3`); str(h.q, `HINGES[${i}].q`); str(h.why, `HINGES[${i}].why`); });
   (C.CLS_DEBATES || []).forEach((d, i) => { str(d.s, `CLS_DEBATES[${i}].s`); [...(d.for || []), ...(d.against || [])].forEach(id => { if (!BY[id]) bad(`CLS_DEBATES[${i}]: ${id} is not in QUOTES`); }); });
+  if (C.SCENE_LINES) { const l = Object.values(C.SCENE_LINES).flat(); QUOTES.forEach(q => { const n = l.filter(x => x === q.id).length; if (n !== 1) bad(`SCENE_LINES: ${q.id} is under ${n} scenes, and should be under one`); }); Object.entries(C.SCENE_LINES).forEach(([k, ids]) => ids.forEach(id => { if (!BY[id]) bad(`SCENE_LINES ${k}: ${id} is not in QUOTES`); else if (String(BY[id].act) !== k.split(".")[0]) bad(`SCENE_LINES ${k}: ${id} is from Act ${BY[id].act}`); })); }
   Object.entries(C.GAS || {}).forEach(([id, g]) => { const [n, k] = id.split("."); if (!((((C.ACTS || []).find(a => String(a.n) === n) || {}).onstage || [])[k - 1])) bad(`GAS ${id}: no such scene in ACTS`); str(g.ask, `GAS ${id}.ask`); if (!(g.w || []).length) bad(`GAS ${id}: no words`); });
   (C.THESIS ? C.THESIS.methods || [] : []).forEach(m => { if (!TERM_IDS.has(m)) bad(`THESIS.methods: ${m} is not in TERMS`); });
   Object.keys(C.NOWUSE || {}).forEach(k => str(C.NOWUSE[k], `NOWUSE.${k}`));
@@ -227,7 +228,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.EDNA || []).forEach(e => { if (["tap", "visit", "look"].includes(e.how) && !String(e.arg || "").trim()) bad(`EDNA ${e.id}: ${e.how} needs arg`); if (e.how === "look" && !BY[e.arg]) bad(`EDNA ${e.id}: look arg ${e.arg} is not in QUOTES`); });
 }
 /* Edna’s list: the engine implements these mechanic ids (src/features/secrets.js) */
-const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins", "konami", "learn-line", "perfect-terms", "town-lit"];
+const HOWS = ["type", "bell3", "ring-return", "photo-each", "phone-last", "edna-corner", "dim", "morning", "hold-eva", "props-all", "tap", "visit", "look", "evening", "ledger-equal", "perfect-who", "direct-all", "quiz-ins", "konami", "learn-line", "perfect-terms", "town-lit", "gas-all", "alibi-all", "candle"];
 const seenEdna = new Set();
 (C.EDNA || []).forEach((e, i) => {
   if (seenEdna.has(e.id)) bad(`EDNA[${i}]: duplicate id ${e.id}`); seenEdna.add(e.id);

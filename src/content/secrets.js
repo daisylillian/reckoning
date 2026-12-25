@@ -12,6 +12,9 @@
    props-all     tap each character’s prop once
    learn-line    write one line from memory in Learn your lines
    perfect-terms get all eight right in Name the method
+   gas-all       light every lamp of an act in Turn up the gas before any help
+   alibi-all     prove every statement in Spot the lie
+   candle        let the candle burn to the end in Sixty seconds
    town-lit      look closer at every line, so that every window on the title page is lit */
 const EDNA=[
 {id:"s01",riddle:"Type the word that made an iceberg laugh.",how:"type",arg:"unsinkable|absolutely unsinkable|unsinkable absolutely unsinkable",hint:"Birling says it twice, in an after-dinner speech.",qid:"q11",
@@ -133,5 +136,25 @@ reveal:"Birling complains about George Bernard Shaw and H. G. Wells. Both of the
 {id:"s59",riddle:"Look in the glass where the actors get ready.",how:"tap",arg:"mirror",hint:"It is on the page called Learn your lines.",
 reveal:"The actor who plays Sheila has to look excited at the start of the evening and ashamed an hour later. How would you show the change without saying a word?"},
 {id:"s60",riddle:"Look closer at the last thing that the audience sees.",how:"look",arg:"q62",hint:"Find the final stage direction in the quotations.",
-reveal:"«As they stare guiltily and dumbfounded, the curtain falls.» Nobody speaks. After a whole evening of talking and excuses, the family has nothing left to say."}
+reveal:"«As they stare guiltily and dumbfounded, the curtain falls.» Nobody speaks. After a whole evening of talking and excuses, the family has nothing left to say."},
+{id:"s61",riddle:"Light a whole act from memory, with nobody to help you.",how:"gas-all",arg:"",hint:"In Games, play Turn up the gas. Light every lamp before you ask for the questions.",
+reveal:"You know the act well enough to walk through it in the dark. In an exam that means that you will never have to stop and think about what happens next."},
+{id:"s62",riddle:"Somebody left the decanter on the sideboard. Tap it before Eric does.",how:"tap",arg:"decanter",hint:"On People, in the picture of where everyone stands.",
+reveal:"In Act 3 Eric handles the decanter like somebody who is used to it. His mother had been told in Act 2 that he drinks too much, and she did not want to believe it."},
+{id:"s63",riddle:"Birling wants to praise somebody for the dinner, and his wife tells him off. Type who made it.",how:"type",arg:"cook|the cook",hint:"She is never seen, and she has no name. Her job is her name.",
+reveal:"Mrs Birling reminds her husband that he should not praise the dinner in front of a guest. She was born into a higher class than he was, so she knows the rules, and she makes sure that he remembers it."},
+{id:"s64",riddle:"What was the strike about? Type the difference: one coin.",how:"type",arg:"half a crown|a half crown|half crown|2s 6d|two and six|two and sixpence",hint:"They earned twenty-two and six. They asked for twenty-five shillings.",qid:"q22",
+reveal:"Two shillings and sixpence a week, which was one coin called half a crown. Birling never says that he could not afford it."},
+{id:"s65",riddle:"Prove that everybody’s statement has a lie in it.",how:"alibi-all",arg:"",hint:"In Games, play Spot the lie, and prove every statement.",
+reveal:"Hardly anybody in the play tells a plain lie. They leave things out, or they say something true in a way that hides the rest. That is worth a sentence in an essay about guilt."},
+{id:"s66",riddle:"Keep talking until the candle burns out.",how:"candle",arg:"",hint:"In Games, play Sixty seconds.",
+reveal:"A minute is a long time to defend yourself. The Inspector knows that. He asks a short question, waits, and lets people talk themselves into trouble."},
+{id:"s67",riddle:"Birling says that he knows the Chief Constable. Type the Chief Constable’s surname.",how:"type",arg:"roberts|colonel roberts",hint:"He is a colonel, and it is a common surname in Wales.",
+reveal:"Birling mentions Colonel Roberts to frighten the Inspector, and rings him as soon as he thinks that the Inspector was a fraud. He uses the people he knows as other men use money."},
+{id:"s68",riddle:"In 1940 millions of people listened to Priestley on the radio on Sunday nights. Type what the talks were called.",how:"type",arg:"postscripts|postscript|the postscripts",hint:"What you add at the bottom of a letter: PS.",
+reveal:"The Postscripts came after the nine o’clock news. Priestley said that the war should lead to a fairer country, and that people should not go back to the way things were. A few years later he put the same idea on a stage."},
+{id:"s69",riddle:"Type the city where Priestley grew up.",how:"type",arg:"bradford",hint:"In Yorkshire, and famous for wool.",
+reveal:"Priestley left school at sixteen to work in a wool office in Bradford, and he fought in the First World War. He had met men like Birling, and he had seen where their confidence led."},
+{id:"s70",riddle:"No London theatre was free. Type the city where the play was first performed.",how:"type",arg:"moscow",hint:"A capital city, a long way east of London.",
+reveal:"The first performances were in Moscow in 1945, and the play came to London in 1946. The Soviet Union was still an ally then, and a play about a rich factory owner who has to answer for himself was welcome there."}
 ];

@@ -288,7 +288,7 @@ const JOURNEYS = {
     ok(await has("hold"), "hold-eva: pressing and holding the empty frame finds it"); await close();
     await goto(page, "context"); await page.waitForTimeout(150);
     ok(await has("visit"), "visiting a page finds its secret");
-    await goto(page, "quotes"); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
+    await goto(page, "quotes"); if (await page.$('[data-act="qfAll"]')) await page.click('[data-act="qfAll"]'); await page.click('#main [data-act="explode"][data-q="q01"]'); await page.waitForTimeout(150); await close();
     ok(await has("look"), "looking closer at a line finds its secret");
     for (const k of ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]) await page.keyboard.press(k);
     await page.waitForTimeout(150);
@@ -1181,6 +1181,17 @@ const JOURNEYS = {
     await page.fill("#main .gas textarea", "The engagement. The Titanic. Edna. She drank disinfectant. Eva was sacked after the strike. Daisy Renton."); await page.click('[data-act="gasOn"]'); ok(/All 6.*Last time it was 3/s.test(await page.textContent("#main .gas-res")), "all six, and last time's count");
     await goto(page, "games"); await page.click('#main .stk-b[data-k="story"]'); ok(await page.$$eval("#main .stk-g", l => l.length) === 3, "What do you need today? gives three games"); await page.click("#main .stk-g"); ok(await until(page, () => location.hash === "#games.gas"), "and the first opens");
     clean(errors); await ctx.close();
+  },
+  async "quotations by scene: core lines first at Must know, every line on request, and Cover the lines"() {
+    const { ctx, page, errors } = await fresh(); const rows = () => page.$$eval("#main .qs-r", l => l.length), core = C.QUOTES.filter(q => q.core).length, all = C.QUOTES.length;
+    await page.click('[data-act="setShow"][data-v="1"], [data-act="show"][data-v="1"]').catch(() => {}); await goto(page, "quotes");
+    ok(await rows() === core, "Must know opens on the core lines"); await page.click('[data-act="qfAll"]'); ok(await rows() === all, "Show all shows every line");
+    await page.click('[data-act="qsCover"]'); ok(await page.$$eval("#main .qs-hid", l => l.length) === all, "Cover the lines covers them all"); await page.click("#main .qs-h"); ok(await page.$$eval("#main .qs-hid", l => l.length) === all - 1, "a tap shows one");
+    await page.click('#main [data-act="qfSet"][data-f="ch"][data-k="edna"]'); ok(await rows() === C.QUOTES.filter(q => q.who === "edna").length, "a filter still works"); await page.click('[data-act="qsView"][data-k="cards"]'); ok(await page.$("#main .quotes .quote"), "and so do the cards");
+    clean(errors); await ctx.close();
+    { const { ctx, page, errors } = await fresh(390); await goto(page, "quotes"); if (await page.$('[data-act="qfAll"]')) await page.click('[data-act="qfAll"]');
+      ok(await page.$$eval("#main .qs-l:not([hidden])", l => l.length) === 1, "390px: one scene open at a time"); await page.click('#main .qs-p button[aria-expanded="false"]'); ok(await page.$$eval("#main .qs-l:not([hidden])", l => l.length) === 1, "opening another closes the first"); ok(await noOverflow(page), "no sideways scroll");
+      clean(errors); await ctx.close(); }
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
