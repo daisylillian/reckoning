@@ -45,6 +45,7 @@
 /* the Through the year list on Edna’s list: plain ruled rows (not secrets, so not counted or struck through) */
 .yr-sec{margin-top:22px}
 .yr-ul{list-style:none;margin:0;padding:0}
+@media (min-width:760px){.yr-ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}}
 .yr-li{padding:10px 4px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
 .yr-li p{margin:0}
 .yr-li-t{font-family:var(--f-head);font-size:1.02rem}

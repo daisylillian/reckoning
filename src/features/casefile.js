@@ -83,7 +83,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","post","who","gap","prompt","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","prompt","tf","pink","ransom"]],
  ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];

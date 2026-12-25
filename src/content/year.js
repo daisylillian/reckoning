@@ -12,5 +12,15 @@ const YEAR_DAYS={
  valentine:{name:"Valentine’s Day",when:"in early February",charm:"ring",title:"The Fairy Prince",qid:"q36",
   note:"The engagement is celebrated in Act 1. By Act 2, Sheila’s “wonderful Fairy Prince” is said with an edge, and she gives the ring back. One reading: she has stopped believing in the romance she was promised."},
  titanic:{name:"The Titanic",when:"in mid-April",charm:"liner",title:"Unsinkable",qid:"q11",
-  note:"The Titanic sank on 15 April 1912, the same spring the play is set in. When Birling calls it “unsinkable, absolutely unsinkable”, the audience already knows. Dramatic irony: everything else he is sure of becomes doubtful too."}
+  note:"The Titanic sank on 15 April 1912, the same spring the play is set in. When Birling calls it “unsinkable, absolutely unsinkable”, the audience already knows. Dramatic irony: everything else he is sure of becomes doubtful too."},
+ mayday:{name:"May Day",when:"at the start of May",charm:"placard",title:"Twenty-five shillings",qid:"q23",
+  note:"The first of May is International Workers’ Day. Eva is one of the leaders of a strike for a small rise, and she loses her job for it. Eric asks the fair question at once: “Why shouldn’t they try for higher wages?” One reading: Priestley lets the youngest man in the room say it so that Birling has to answer his own son."},
+ exams:{name:"Exam season",when:"in the middle of May",charm:"pen",title:"One line at a time",qid:"q21",
+  note:"Good advice for a play and for a paper: “One person and one line of inquiry at a time. Otherwise, there’s a muddle.” Choose one of the two questions, underline what it asks, and answer that."},
+ nhs:{name:"The NHS",when:"in the first week of July",charm:"bottle",title:"Looking after everyone",qid:"q53",
+  note:"The National Health Service began on 5 July 1948, less than two years after the play opened in London. The Inspector had asked the audience to think about other people’s “suffering, and chance of happiness”. One reading: the play belongs to the same argument about looking after everyone."},
+ priestley:{name:"Priestley’s birthday",when:"in the middle of September",charm:"pipe",title:"Born in Bradford",qid:"q19",
+  note:"J. B. Priestley was born in Bradford on 13 September 1894. In 1940 he became one of the best-known voices on the radio, talking to the country on Sunday nights. One reading: the Inspector, with his habit of making people listen, has something of the broadcaster about him."},
+ firstnight:{name:"First night in London",when:"at the start of October",charm:"mask",title:"The curtain falls",qid:"q62",
+  note:"The play opened in London in October 1946, with Ralph Richardson as the Inspector and Alec Guinness as Eric. That audience watched the family “stare guiltily and dumbfounded” with the war only a year behind them."}
 };

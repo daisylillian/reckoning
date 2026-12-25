@@ -44,43 +44,49 @@ const PINKHARD=[
 
 /* Seating plan: who is in the room at four moments. Each fact comes from acts.js. present lists who is on stage with the family. */
 const SEATING={
-intro:"Four moments in the evening. At each one, decide who is in the room, then check.",
+intro:"Seven moments in the evening. Decide who is in the dining-room at each one, then check.",
 moments:[
  {id:"toast",title:"The toast, before the doorbell",act:"1",present:["birling","sybil","sheila","gerald","eric"],
   fact:"The family and Gerald celebrate the engagement. The Inspector has not arrived, and the light is pink and intimate."},
+ {id:"advice",title:"Birling’s advice, just before the doorbell",act:"1",present:["birling","gerald","eric"],
+  fact:"Mrs Birling and Sheila have gone to the drawing-room. Birling gives his views on business and looking after yourself to the two young men, and the doorbell cuts him off."},
+ {id:"alone",title:"The end of Act 1",act:"1",present:["sheila","gerald"],
+  fact:"Eric has taken the Inspector to the drawing-room. For a moment the couple are alone, and Sheila makes Gerald admit that he knew Daisy Renton. Then the Inspector opens the door."},
+ {id:"daisy",title:"Gerald tells the truth about Daisy Renton",act:"2",present:["birling","sybil","sheila","gerald","inspector"],
+  fact:"Everyone hears it except Eric, who is out of the room. Sheila insists on staying, because she wants to know."},
  {id:"sybil",title:"Mrs Birling is questioned",act:"2",present:["sybil","birling","sheila","inspector"],
   fact:"Gerald has left to compose himself, and Eric is absent for most of the act. Sheila tries to stop her mother, and the Inspector waits."},
  {id:"speech",title:"The Inspector’s closing speech",act:"3",present:["birling","sybil","sheila","eric","inspector"],
   fact:"Gerald is out of the house, and does not return until the Inspector has left. The Inspector warns of «fire and blood and anguish», then leaves."},
  {id:"call",title:"The last telephone call",act:"3",present:["birling","sybil","sheila","eric","gerald"],
   fact:"The Inspector has gone, and Gerald has come back. The family hear that «a police inspector is on his way here»."}],
-note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These four moments are only about who is present."
+note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These moments are only about who is present. Notice how often Eric is missing: the family never ask where he is until it matters."
 };
 
 /* Direct it: choices a director makes, and what each may do. Effects are readings (“may”), not rules. */
 const DIRECT={
-intro:"You are directing An Inspector Calls. Make six choices, and read what each one may do to the audience.",
+intro:"Six cues from the evening, on a model stage. Choose how to play each one and see what it may do to the audience.",
 choices:[
- {id:"light",title:"The lighting when the Inspector arrives",qid:"q17",options:[
-  {k:"snap",label:"A sudden change on his entrance",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
-  {k:"creep",label:"A slow brightening over several lines",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
-  {k:"none",label:"No change at all",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
- {id:"bell",title:"The doorbell",qid:"q15",options:[
-  {k:"sharp",label:"One loud, sharp ring that cuts across Birling",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
-  {k:"soft",label:"A polite ring, almost missed",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
- {id:"ins",title:"How the Inspector looks at people",qid:"q19",options:[
-  {k:"long",label:"A long look before every question",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
-  {k:"quick",label:"Questions fired quickly, no looks",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
- {id:"photo",title:"The photograph",qid:"q29",options:[
-  {k:"close",label:"Held close, shown to one person at a time",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
-  {k:"pass",label:"Passed round the table",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
- {id:"exit",title:"How the Inspector leaves",qid:"q54",options:[
-  {k:"walk",label:"He walks out and the door closes",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
-  {k:"fade",label:"The light drops and he is simply gone",effect:"An unexplained exit leans towards the Inspector as something more than a man."},
-  {k:"stay",label:"He stays at the edge of the stage for the telephone",effect:"His presence at the end makes the final call feel like his, and may suggest the lesson cannot be left behind."}]},
- {id:"call",title:"The final telephone",qid:"q62",options:[
-  {k:"loud",label:"A loud ring and silence",effect:"A loud ring and silence leaves the curtain to fall on a shock, which is close to the play’s ending."},
-  {k:"quiet",label:"A faint ring, heard half-way across a room",effect:"A faint ring pulls the audience in, so that they strain to hear it and feel the dread build."}]}
+ {id:"bell",title:"The doorbell",short:"The doorbell",qid:"q15",wait:"The family are at dinner in the pink light, and Birling is on his feet.",options:[
+  {k:"sharp",label:"One loud, sharp ring that cuts across Birling",see:"The bell rings hard beside the door and the talk stops.",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
+  {k:"soft",label:"A polite ring, almost missed",see:"The bell gives one small ring that a guest might miss.",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
+ {id:"light",title:"The lighting when the Inspector arrives",short:"The lighting",qid:"q17",wait:"The door is open and the Inspector is in it.",options:[
+  {k:"snap",label:"A sudden change on his entrance",see:"The room is suddenly bright, with a hard edge to the light.",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
+  {k:"creep",label:"A slow brightening over several lines",see:"The brightness spreads from the door and the pink drains away.",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
+  {k:"none",label:"No change at all",see:"He stands in the doorway and the room is still pink.",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
+ {id:"ins",title:"How the Inspector looks at people",short:"His look",qid:"q19",wait:"The Inspector faces Sheila while the others sit at the table.",options:[
+  {k:"long",label:"A long look before every question",see:"His look holds Sheila before a word is said.",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
+  {k:"quick",label:"Questions fired quickly, no looks",see:"The questions come one on top of another.",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
+ {id:"photo",title:"The photograph",short:"The photograph",qid:"q29",wait:"The Inspector has the photograph, and Birling is waiting.",options:[
+  {k:"close",label:"Held close, shown to one person at a time",see:"Birling leans in, and nobody at the table can see.",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
+  {k:"pass",label:"Passed round the table",see:"The photograph goes round the table from hand to hand.",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
+ {id:"exit",title:"How the Inspector leaves",short:"His exit",qid:"q54",wait:"The Inspector has finished speaking. Gerald is out of the house.",options:[
+  {k:"walk",label:"He walks out and the door closes",see:"He goes out by the door he came in by.",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
+  {k:"fade",label:"The light drops and he is simply gone",see:"The room goes dark, and he fades in the last of the light.",effect:"An unexplained exit leans towards the Inspector as something more than a man."},
+  {k:"stay",label:"He stays at the edge of the stage for the telephone",see:"He stands outside the frame of the room, watching it.",effect:"His presence at the end makes the final call feel like his, and may suggest the lesson cannot be left behind."}]},
+ {id:"call",title:"The final telephone",short:"The telephone",qid:"q62",wait:"The family and Gerald are together again, and the telephone is beside them.",options:[
+  {k:"loud",label:"A loud ring and silence",see:"The telephone is close to us, and everyone turns to it.",effect:"A loud ring and silence leaves the curtain to fall on a shock, which is close to the play’s ending."},
+  {k:"quiet",label:"A faint ring, heard half-way across a room",see:"The telephone is small and far off, by the back wall.",effect:"A faint ring pulls the audience in, so that they strain to hear it and feel the dread build."}]}
 ]};
 
 /* Which character are you? Each answer adds a point to the characters named. ins is the joke: the Inspector is never a result. */

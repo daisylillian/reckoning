@@ -93,12 +93,6 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .th-node{width:20px;height:20px;border-radius:50%;border:2px solid var(--line,#999);background:transparent;padding:0;cursor:pointer;opacity:.55}
 .th-node.lit{background:var(--red,#a3162c);border-color:var(--red,#a3162c);opacity:1;transform:scale(1.15)}
 .th-node[disabled]{opacity:.2;cursor:not-allowed}
-.seat-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;margin:10px 0}
-.seat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line,#999);border-radius:12px;background:var(--paper,transparent);cursor:pointer;color:inherit;font:inherit}
-.seat.on{border-color:var(--red,#a3162c);background:color-mix(in oklab,var(--red,#a3162c),transparent 90%)}
-.seat.right{border-color:var(--ok,#2c7a4b)}.seat.wrong{border-color:var(--bad,#a3162c);border-style:dashed}
-.seat .mount{width:56px;height:56px}.seat-table{display:none}
-@media (max-width:520px){.seat-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gap-blank{display:inline-block;min-width:4em;border-bottom:2px solid currentColor;text-align:center;opacity:.7}
 .gap-fill.right{color:var(--ok,#2c7a4b);font-weight:700}.gap-fill.wrong{color:var(--bad,#a3162c);font-weight:700}
 .seals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -1264,10 +1258,6 @@ mark.ao sup{font-family:var(--f-type);font-size:max(var(--fmin),.66em);margin-ri
 .ord-seq,.ord-pool{list-style:none;padding:0;display:grid;gap:7px}
 .ord-item{display:flex;gap:8px;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--index);border-radius:2px;padding:9px 11px;min-height:44px;color:var(--ink)}
 .ord-slot.right .ord-item{border-color:var(--good)}.ord-slot.wrong .ord-item{border-color:var(--bad)}
-.ledger .slider-row{margin:0 0 16px}.slider-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-head);font-weight:700}
-.shares{list-style:none;padding:0}.shares li{display:grid;grid-template-columns:7em 1fr 3em;gap:8px;align-items:center;margin:5px 0}
-.share-bar{display:block;height:12px;background:var(--blush);border-radius:2px;overflow:hidden}.share-bar i{display:block;height:100%;background:var(--red)}
-.share-n{font-family:var(--f-type)}
 .interrogate .inspector-asks,.inspector-asks{position:relative;padding:14px 16px 14px 78px;min-height:84px;background:var(--note-bg);color:var(--note-ink);border-radius:2px;margin-bottom:12px}
 .inspector-asks::before{content:"";position:absolute;left:10px;bottom:0;width:58px;height:74px;background:var(--note-ink);opacity:.9;-webkit-mask:var(--sil-inspector) center bottom/contain no-repeat;mask:var(--sil-inspector) center bottom/contain no-repeat}
 .ask{font-family:var(--f-hand);font-style:italic;font-size:1.15rem}
@@ -1335,7 +1325,7 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .sw-dlg textarea{width:100%}.sw-cats{list-style:none;padding:0}.sw-cat{border-top:1px solid var(--rule);padding:6px 0}
 .sw-warn{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:2px solid var(--bad);border-radius:var(--radius);padding:11px;z-index:100;box-shadow:var(--lift)}
 /* toast: a ticket handed over */
-.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600;border-left:6px solid var(--red)}
+.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600}
 .t-undo{background:none;border:1.5px solid currentColor;color:inherit;border-radius:var(--round);margin-left:8px;padding:3px 10px;min-height:32px}
 /* Edna, in from the hall with the tray: she stands in the drawing room in the masthead, never over the page */
 .edna-peek{position:absolute;z-index:2;right:13%;bottom:0;height:88%;min-width:24px;aspect-ratio:66/106;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;
@@ -1639,20 +1629,6 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .inspector-asks :is(.iq,.iq[role="button"]){color:var(--note-acc);text-decoration-color:currentColor}
 .interrogate .ta{font-family:var(--f-type);font-size:.98rem}
 
-/* ---------- the seating plan: chairs round the Birlings' dining table, seen from above ---------- */
-.seat-plan{row-gap:48px;padding:6px 0}
-.seat{border:1.5px solid var(--rule-2);border-radius:40px 40px 6px 6px;background:var(--card);padding:12px 8px 10px;min-height:44px;transition:transform .2s,background-color .2s}
-.seat .mount{width:58px;margin-bottom:4px}
-.seat span{font-family:var(--f-head);font-stretch:90%;font-weight:700;line-height:1.2}
-.seat small{font-family:var(--f-type);color:var(--muted)}
-.seat.on{background:var(--ticket-2);border-color:var(--red);border-width:2px}
-.seat.on small{color:var(--ink)}
-.seat.right{box-shadow:inset 0 0 0 2px var(--good)}.seat.wrong{border-style:dashed;box-shadow:inset 0 0 0 2px var(--bad)}
-.seat-table{display:block;position:absolute;z-index:-1;left:6%;right:6%;top:calc(50% - 17px);height:34px;border-radius:17px;background:var(--cv-sepia-2);box-shadow:0 4px 0 color-mix(in oklab,var(--cv-sepia-2),#000 25%)}
-.seat-table::after{content:"";position:absolute;left:8%;right:8%;top:11px;height:12px;background:var(--photo);opacity:.9;border-radius:2px}
-.seat-plan{isolation:isolate}
-@media (max-width:520px){.seat-table{display:none}.seat-plan{row-gap:10px}}
-.seat .mount{width:52px;height:auto}
 
 /* ---------- postcards: a picture postcard of 1912, its stamp perforated; the back ruled for the message ---------- */
 .pc-face{border:0;border-radius:3px;background:var(--photo);color:var(--ink);box-shadow:0 0 0 1px var(--rule),var(--lift);padding:22px 24px}
@@ -2397,6 +2373,7 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 /* the Through the year list on Edna’s list: plain ruled rows (not secrets, so not counted or struck through) */
 .yr-sec{margin-top:22px}
 .yr-ul{list-style:none;margin:0;padding:0}
+@media (min-width:760px){.yr-ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}}
 .yr-li{padding:10px 4px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
 .yr-li p{margin:0}
 .yr-li-t{font-family:var(--f-head);font-size:1.02rem}
@@ -3738,6 +3715,94 @@ html[data-calm] .hd-pic svg{transition:none}@media (prefers-reduced-motion:reduc
 @media (min-width:1180px){.ghub{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px}.ghub .gstub .chip{grid-column:2;grid-row:3;justify-self:start;margin-top:4px}}
 @media (min-width:700px) and (max-width:1179px){.ghub{grid-template-columns:1fr 1fr}}
 
+/* The model stage of Direct it (src/art/54-model.js) and the page round it. */
+.md-stage{display:block;width:100%;height:auto}
+.md-l.pink{fill:#eab0a6}.md-l.hard{fill:#fff4dc}
+.md-side{fill:#1d1018;opacity:.13}.md-floor{fill:#1d1018;opacity:.24}
+.md-cone{fill:#fffdf4;opacity:.75}
+.md-dark{fill:#1d1018;opacity:.6}.md-spot{fill:#fff4dc;opacity:.34}.md-gone{opacity:.32}
+.md-front{fill:#4a1626}.md-curt{fill:#8d1a2c}.md-stage .md-gilt{fill:none;stroke:#d9a441}.md-stage .md-fold{fill:none;stroke:#5a0f1e;opacity:.6}
+.md-glow{fill:#ffdf9e;opacity:.42}
+
+.md{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:0 30px;align-items:start;margin:0 0 20px}
+.md-fig{margin:0}.md-fig figcaption{margin:8px 2px 0;font-style:italic;color:var(--muted);font-size:.98rem}
+.md-side-p .count{margin:0 0 2px}.md-side-p .lh{margin:0 0 6px;font-size:1.4rem}
+.md-ch{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}
+.md-ch .opt{text-align:left;width:100%}
+.md-strip-h{margin:18px 0 8px}
+.md-strip{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.md-cue{display:block;width:100%;height:100%;text-align:left;padding:5px 5px 8px;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);font:inherit;cursor:pointer}
+.md-cue b{display:block;margin:6px 4px 0;font-family:var(--f-poster);font-weight:600;font-size:1rem;line-height:1.2}
+.md-cue span{display:block;margin:2px 4px 0;font-size:max(var(--fmin),.84rem);line-height:1.35;color:var(--muted)}
+.md-cue:hover{border-color:var(--ink)}.md-cue[aria-current]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.md-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px}
+@media (max-width:860px){.md,.md-note{grid-template-columns:1fr}.md-side-p{margin-top:12px}.md-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (max-width:520px){.md-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the part of the picture a choice changes arrives once: the bell's rays, the look, the questions */
+@keyframes md-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes md-in{from{opacity:0}to{opacity:1}}
+.md-fig .md-pop{transform-box:fill-box;transform-origin:center;animation:md-pop .38s ease-out both}
+.md-fig .md-q{animation:md-in .2s ease-out both;animation-delay:calc(var(--i)*.13s)}
+.md-fig .md-cone,.md-fig .md-dark{animation:md-in .25s ease-out both}
+.md-fig .md-creep{animation:md-in 1.4s ease-out both}
+.md-fig .md-gone{animation:md-fade 1.6s ease-out both}
+@keyframes md-fade{from{opacity:1}to{opacity:.32}}
+html[data-calm] .md-fig *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.md-fig *{animation:none!important}}
+@media print{.md{display:none}.md-strip{grid-template-columns:repeat(3,1fr)}}
+/* a director's choice is not right or wrong, so the one chosen is marked in ink, not green */
+.md-ch .opt.right{background:color-mix(in oklab,var(--card),var(--blush) 45%);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+/* the Responsibility ledger: an account book open at two pages */
+.led-q{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.led-book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--card);border:1px solid var(--rule-2);margin:0 0 20px}
+.led-page{padding:16px 24px 20px;min-width:0}
+.led-r{border-left:3px double var(--red)}
+.led-hd,.led-row,.led-sum{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 5.2em;gap:0 16px;align-items:center}
+.led-hd{font-family:var(--f-lab);font-style:italic;color:var(--muted);font-size:max(var(--fmin),.9rem);padding:0 8px 6px;border-bottom:1.5px solid var(--red)}
+.led-hd span:last-child,.led-row output{text-align:right}
+.led-row{padding:5px 8px;border-bottom:1px solid var(--rule)}
+.led-row.on{background:color-mix(in oklab,var(--card),var(--blush) 34%)}
+.led-row output{font-family:var(--f-body);font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.led-row input{width:100%;accent-color:var(--red);min-height:28px}
+.led-n{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.led-n .mount{width:34px;flex:none;margin:0}.led-n .mount svg{width:100%;height:auto;display:block}.led-n>span:last-child{text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.22em}
+.led-n:hover>span:last-child,.led-row.on .led-n>span:last-child{text-decoration-color:var(--red)}
+.led-sum{grid-template-columns:1fr auto;padding:8px;border-bottom:3px double var(--red);font-style:italic}.led-sum b{font-family:var(--f-poster);font-style:normal;font-size:1.25rem}
+.led-cmp{margin:12px 0 0;font-size:1rem}.led-page .row{margin-top:14px}
+.led-r .lh{margin:0 0 10px;font-size:1.35rem}
+@media (max-width:860px){.led-book{grid-template-columns:1fr}.led-page{padding:14px 14px 18px}.led-r{border-left:0;border-top:3px double var(--red)}
+ .led-hd{display:none}.led-row{grid-template-columns:minmax(0,1fr) auto;padding:6px 4px 8px}.led-row .led-n{grid-column:1}.led-row output{grid-column:2;grid-row:1}.led-row input{grid-column:1/-1;min-height:32px}}
+/* the Seating plan: the Birlings' table laid for dinner, seen from above, with a chair for each person (src/art/55-table.js) */
+.tb-room{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 34px;align-items:center}
+.seat-plan{position:relative;max-width:860px;aspect-ratio:860/470;margin:6px 0}
+.seat-plan .tb{position:absolute;left:13.5%;top:50%;width:73%;height:auto;max-width:none;transform:translateY(-50%)}.seat-plan .tb.tall{display:none}
+.st .tb-wood{fill:#3a1a1c}.st .tb-cloth{fill:#fbf3e6}.st .tb-lace{fill:none;stroke:#c9b69a;stroke-dasharray:1.5 5;stroke-width:2;stroke-linecap:round}
+.st .tb-plate{fill:#fffdf8;stroke:#a8262e;stroke-width:1.6}.st .tb-ring{fill:none;stroke:#d9a441;stroke-width:1.2}.st .tb-ag{fill:#a39a90}.st .tb-glass{fill:#e9dfd0;stroke:#8d8378}.st .tb-wax{fill:#fff4dc;stroke:#c9b69a;stroke-width:.8}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;width:112px;transform:translate(-50%,-50%);padding:4px 4px 6px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.seat .mount{width:56px;margin:0 0 2px;border-radius:50%;opacity:.28;filter:grayscale(1);transition:opacity .2s}
+.seat .mount svg{display:block;width:100%;height:auto}
+.seat>span:not(.mount){font-family:var(--f-poster);font-weight:600;font-size:1rem;line-height:1.15}
+.seat small{font-size:max(var(--fmin),.8rem);color:var(--muted)}
+.seat.on .mount{opacity:1;filter:none}.seat.on small{color:var(--ink)}
+.seat:not(:disabled):hover .mount{opacity:.75}.seat.on:not(:disabled):hover .mount{opacity:1}
+.seat.right.on .mount{outline:3px solid var(--good);outline-offset:2px}.seat.wrong .mount{opacity:1;outline:3px dashed var(--bad);outline-offset:2px}.seat.wrong small{color:var(--bad);font-weight:700}
+.seat-birling{left:7%;top:50%}.seat-sybil{left:93%;top:50%}.seat-sheila{left:37.5%;top:11%}.seat-gerald{left:62.5%;top:11%}.seat-eric{left:37.5%;top:89.5%}.seat-inspector{left:76%;top:89.5%}
+.tb-say .row{margin-top:12px}
+@media (max-width:860px){.tb-room{grid-template-columns:1fr}}
+@media (max-width:560px){.seat-plan{aspect-ratio:350/545;margin:14px 0 26px}.seat-plan .tb{left:25.5%;width:49%}.seat-plan .tb.wide{display:none}.seat-plan .tb.tall{display:block}
+ .seat{width:92px}.seat-birling{left:50%;top:8%}.seat-sybil{left:50%;top:92%}.seat-sheila{left:13%;top:39%}.seat-eric{left:13%;top:62%}.seat-gerald{left:87%;top:39%}.seat-inspector{left:87%;top:72%}}
+.yr-pipe{width:42px;margin-left:-21px}.yr-pen,.yr-bottle{width:24px;margin-left:-12px}
+/* Class word: the three words, large, and the notes for each act under the board */
+.cw-words{font-family:var(--f-poster);font-weight:600;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:1.1;text-align:center;margin:26px 0 18px}
+.cw-words i{font-style:normal;color:var(--gilt);font-weight:400}.cw-words.sm{font-size:1.5rem;text-align:left;margin:0 0 6px}
+.cw-words~.board-big,.cw-words~.note{text-align:center;max-width:none}.cw-words~.row{justify-content:center}
+.cw-f{font-size:1.25rem;min-width:min(100%,17em);flex:1 1 17em;max-width:26em}.cw-now{margin:-6px 0 10px}.cw-miss{list-style:none;padding:0;text-align:center}.cw-miss li{margin:6px 0}
+.an-sec{margin:22px 0}.an>summary{display:flex;gap:14px;align-items:baseline}.an-a{font-family:var(--f-poster);font-weight:600;font-size:1.15rem;flex:none}.an-aim{color:var(--muted);font-style:italic}
+.an-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.an-g .lh{margin:12px 0 2px}.an-g p{margin:0 0 6px}
+.an-slips{margin:0}.an-slips dt{font-weight:600;margin-top:6px}.an-slips dd{margin:0 0 6px}
+@media (max-width:760px){.an-g{grid-template-columns:1fr}.an>summary{display:block}.an-a{margin-right:8px}}
+@media (min-width:1101px){.cls-tools,.cls-focus,.cls-up{display:inline-flex;margin:0 26px 10px 0;vertical-align:top}}
+
 /* THE DESKTOP SCALE (Daisy, 25 Dec 2026: at 100% the page looked zoomed in). The four sites share these numbers: section 9 of the
    shared patterns note. From 1101px up the lettering is smaller and the page is wider, never narrower. --page is the width of the
    page, the header and the tabs; --fmin is the smallest letter allowed (0 elsewhere, so phones keep their own sizes). Everything in
@@ -4749,7 +4814,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",word:"ticket"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -5364,6 +5429,124 @@ const ART={
   return out.map(([t,r,m],i)=>`<svg class="coin coin-${m}" viewBox="-27 -27 54 54" style="width:${r*2}px;--i:${i}" aria-hidden="true" focusable="false"><circle r="26" class="cn-e"/><circle r="22" class="cn-r"/><text y="6">${t}</text></svg>`).join("")};
  ART.tin=f=>`<svg class="st tin" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${E("qk",60,40,46,13)}${E("qgl",60,40,40,9.6)}<clipPath id="tin-c"><path d="M20 40H100V116H20Z"/></clipPath><g clip-path="url(#tin-c)">${f>0?E("qg",60,41+(1-Math.min(1,f))*3,34,7):""}</g>${P("qk","M14 41Q60 64 106 41V112Q60 134 14 112Z")}${P("qp","M26 64Q60 78 94 64V96Q60 110 26 96Z")}${P("qr","M32 71Q60 81 88 71V76Q60 86 32 76Z")}${L("qs","M36 86Q60 94 84 86M42 93Q60 99 78 93",1.6)}</g></svg>`;
 })();
+
+/* THE MODEL STAGE for Direct it (Christmas round, 25 Dec 2026). A director's model box: a small proscenium with the dining-room
+   set inside it. ART.model(cue, picks) draws one cue of the evening with the choices made so far: the light chosen stays on for
+   every later cue, and an Inspector who stays for the telephone is still there when it rings. Until a choice is made the cue
+   shows the set waiting for it. Figures are those of 30-prints.js in stamp inks; Eva is only ever the back of a photograph. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit||!ART.prints)return;
+ const {P,R,C,E,L,G,goole}=ART.lit,A=ART.prints,W=640,H=360;
+ const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
+ const fig=(b,x,y,s,flip)=>G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,ink(b));
+ const who={birling:o=>A.gent({w:1.22,bald:1,...(o||{})}),sybil:()=>A.lady({train:1}),sheila:()=>A.lady({young:1}),gerald:()=>A.gent({}),eric:()=>A.youth()};
+ /* the set: walls, fireplace, picture, wall telephone, door */
+ const OPEN="M56 44H584V318H56Z";
+ const set=door=>P("md-side","M56 44L122 58V216L56 318ZM584 44L518 58V216L584 318Z")+P("md-floor","M56 318L122 216H518L584 318Z")
+  +L("qa1","M122 58V216H518V58M56 318L122 216M584 318L518 216",1.2)+L("qa1","M160 318L200 216M268 318L280 216M372 318L360 216M480 318L440 216",.7)
+  +P("qk","M142 216V142H136V134H220V142H214V216H198V160H158V216Z")+P("qg","M164 216C160 200 172 200 172 186C182 194 180 200 186 198C194 206 192 212 190 216Z")
+  +R("qk",150,76,56,46)+R("qp",155,81,46,36)+P("qb","M155 117V104L168 96L178 104L190 92L201 100V117Z")
+  +R("qk",146,126,5,9)+R("qk",205,126,5,9)
+  +(door==="open"?P("qk","M432 216V86H498V216H490V94H440V216Z")+R("qg",440,94,50,122)+P("qk","M440 94L416 86V230L440 216Z")+C("qg",421,160,2.4)
+   :R("qk",432,86,66,130)+R("qp",440,95,22,50,0,' opacity=".2"')+R("qp",468,95,22,50,0,' opacity=".2"')+R("qp",440,154,22,54,0,' opacity=".2"')+R("qp",468,154,22,54,0,' opacity=".2"')+C("qg",490,152,2.6));
+ const phone=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,P("qk","M-9 0H9L11 14H-11ZM-3-14H3V0H-3Z")+P("qk","M-16-20C-10-27 10-27 16-20L14-13H7L5-17H-5L-7-13H-14Z")+C("qp",0,6,3.6));
+ const phoneShelf=big=>big?"":R("qk",352,176,42,4)+R("qk",356,180,3,36)+R("qk",387,180,3,36)+phone(373,162,1);
+ const bell=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,P("qg","M-11 0C-8-3-8-8-7-13C-6-20 6-20 7-13C8-8 8-3 11 0Z")+C("qk",0,2.6,2.8)+P("qk","M-1.4-22H1.4V-17H-1.4Z"));
+ const table=(stuff)=>P("qk","M148 246H352L362 292H354L350 262V296H344V262H156V296H150V262L146 292H138Z")+P("qp","M150 238H350L354 250H146Z")+P("qp","M146 250H354L356 268Q330 262 304 268T250 268T196 268T144 268Z",' opacity=".9"')+L("qa1","M146 250H354",1)
+  +(stuff==null?[174,212,250,288,326].map(x=>P("qk",`M${x-4} 226H${x+4}Q${x+4} 233 ${x} 234Q${x-4} 233 ${x-4} 226Z`)+P("qr",`M${x-3.2} 229H${x+3.2}Q${x+2.6} 233 ${x} 233Q${x-2.6} 233 ${x-3.2} 229Z`)+R("qk",x-.8,234,1.6,6)+R("qk",x-4,240,8,1.6)).join(""):stuff);
+ const SEAT={birling:[166,0],sheila:[208,0],eric:[250,1],gerald:[292,1],sybil:[334,1]};
+ const seated=ids=>ids.map(k=>fig(who[k](),SEAT[k][0],292,1.06,SEAT[k][1])).join("");
+ const ins=(x,y,h)=>goole(x,y,h);
+ /* light. pink: the room before. hard: brighter, with an edge to it. creep: the pink going */
+ const light=(p,at)=>{const k=at==="bell"?"none":p.light||"none";
+  return `<path class="md-l ${k==="none"?"pink":"hard"}" d="${OPEN}"/>`+(k==="none"?P("md-glow","M222 108H278L370 318H130Z"):"")+(k==="snap"?`<path class="md-cone" d="M470 44L590 318H150Z"/>`:k==="creep"?`<path class="md-creep" d="${OPEN}" fill="url(#md-cr)"/>`:"")};
+ const lamp=p=>L("qs","M250 44V84",1.8)+P("qr","M250 82L280 108H220Z");
+ const rays=(x,y,r1,r2,n,w,cls)=>[...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2-.3,c=Math.cos(a),s=Math.sin(a),k=i%2?.8:1;return L(cls||"qsr",`M${(x+c*r1).toFixed(1)} ${(y+s*r1).toFixed(1)}L${(x+c*r2*k).toFixed(1)} ${(y+s*r2*k).toFixed(1)}`,w)}).join("");
+ const pop=b=>`<g class="md-pop">${b}</g>`;
+ const query=(x,y,s,i)=>`<g class="md-q" style="--i:${i}">${G(`translate(${x} ${y}) scale(${s})`,L("qsr","M-6-10C-6-20 8-20 8-10C8-3 0-4 0 4",3.4)+C("qr",0,11,2.4))}</g>`;
+ const photoBack=(x,y,s,r)=>G(`translate(${x} ${y}) rotate(${r||0}) scale(${s})`,R("qk",-8,-10.6,16,21)+R("qp",-6.8,-9.4,13.6,18.6)+L("qa1","M-4-4H4M-4 0H2",.9));
+ const all=["birling","sheila","eric","gerald","sybil"];
+ const CUE={
+  bell:p=>set("shut")+phoneShelf()+lamp({})+seated(all.slice(1))+fig(who.birling({arm:"glass"}),112,300,1.34)+table()
+   +(p.bell==="sharp"?pop(rays(404,112,21,48,14,3.8))+bell(404,122,1.6):p.bell==="soft"?pop(L("qsr","M389 120Q385 113 389 106M419 120Q423 113 419 106",1.6))+bell(404,119,.8):bell(404,120,1.1)),
+  light:p=>set("open")+phoneShelf()+lamp(p)+ins(465,222,112)+seated(all.slice(1))+fig(who.birling(),112,300,1.34)+table(),
+  ins:p=>set("shut")+phoneShelf()+lamp(p)+seated(["birling","eric","gerald","sybil"])+table()+fig(who.sheila(),408,304,1.4)+goole(508,306,154)
+   +(p.ins==="long"?pop(L("qsr","M494 171L428 182",2.2)+C("qr",428,182,3.6)):p.ins==="quick"?[[424,150,1,0],[404,116,1.25,1],[372,98,1.05,2],[340,112,.8,3]].map(a=>query(...a)).join(""):""),
+  photo:p=>p.photo==="pass"?set("shut")+phoneShelf()+lamp(p)+goole(430,300,150)+seated(all)+table("")
+    +pop(L("qsr","M166 232Q208 206 250 230T334 230",1.8)+[[196,214],[292,239]].map(([x,y],i)=>P("qr",i?`M${x} ${y}L${x-9} ${y-5}L${x-8} ${y+4}Z`:`M${x} ${y}L${x-10} ${y-1}L${x-4} ${y+7}Z`)).join(""))+photoBack(250,246,.9,82)
+   :set("shut")+phoneShelf()+lamp(p)+seated(all.slice(1))+table()+fig(who.birling(),p.photo==="close"?408:392,306,1.5)+goole(p.photo==="close"?486:506,306,154)+(p.photo==="close"?pop(photoBack(447,214,1.3,-6)):photoBack(483,232,1,8)),
+  exit:p=>set(p.exit==="walk"?"open":"shut")+phoneShelf()+lamp(p.exit==="fade"?{light:"snap"}:p)+seated(["birling","sheila","eric","sybil"])+table()
+   +(p.exit==="walk"?`<path class="qgl" d="M440 216H490L560 318H400Z"/>`+goole(465,222,112):p.exit==="fade"?`<path class="md-dark" d="${OPEN}"/><path class="md-spot" d="M452 44H478L516 306H412Z"/><g class="md-gone">${goole(464,300,152)}</g>`:p.exit==="stay"?"":goole(464,300,152)),
+  call:p=>set("shut")+(p.call==="quiet"?phoneShelf():"")+lamp(p)
+   +fig(who.sybil(),142,304,1.36)+fig(who.gerald(),186,304,1.42)+fig(who.sheila(),228,304,1.36)+fig(who.eric(),268,304,1.4)+fig(who.birling(),314,304,1.42)
+   +(p.call==="loud"?R("qk",357,238,72,6)+R("qk",364,244,5,62)+R("qk",417,244,5,62)+pop(rays(393,196,42,72,16,4))+phone(393,212,1.9):p.call==="quiet"?pop(L("qsr","M352 146Q346 154 351 163M396 146Q402 154 397 163",1.5)):R("qk",357,238,72,6)+R("qk",364,244,5,62)+R("qk",417,244,5,62)+phone(393,212,1.7))};
+ /* the front of the theatre stands over the set: arch, curtains, footlights */
+ const front=P("md-front","M12 12H628V348H12ZM56 318H584V60Q584 44 568 44H72Q56 44 56 60Z",' fill-rule="evenodd"')
+  +L("md-gilt","M56 318V60Q56 44 72 44H568Q584 44 584 60V318",2.4)+L("md-gilt","M20 20H620V340H20Z",1)
+  +P("md-curt","M56 60Q56 44 72 44H128C124 110 104 178 60 214Q64 268 58 318H56ZM584 60Q584 44 568 44H512C516 110 536 178 580 214Q576 268 582 318H584Z")
+  +L("md-fold","M74 44C76 100 70 160 60 196M92 44C92 96 82 150 64 190M110 44C108 96 94 146 70 186M566 44C564 100 570 160 580 196M548 44C548 96 558 150 576 190M530 44C532 96 546 146 570 186",1.2)
+  +P("md-curt","M72 44H568V58Q537 72 506 58Q475 72 444 58Q413 72 382 58Q351 72 320 58Q289 72 258 58Q227 72 196 58Q165 72 134 58Q103 72 72 58Z")+L("md-gilt","M72 58Q103 72 134 58Q165 72 196 58Q227 72 258 58Q289 72 320 58Q351 72 382 58Q413 72 444 58Q475 72 506 58Q537 72 568 58",1.4)
+  +[...Array(12)].map((_,i)=>P("qg",`M${92+i*41.4} 322A7 7 0 0 1 ${106+i*41.4} 322Z`)).join("");
+ ART.model=(at,p,small)=>`<svg xmlns="http://www.w3.org/2000/svg" class="st st-plate md-stage md-${at}${small?" sm":""}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><defs><linearGradient id="md-cr" x1="0" x2="1"><stop offset="0" stop-color="#e9a9a2"/><stop offset=".5" stop-color="#efc6b6" stop-opacity=".7"/><stop offset="1" stop-color="#fff6df" stop-opacity="0"/></linearGradient><clipPath id="md-clip"><path d="${OPEN}"/></clipPath></defs><g clip-path="url(#md-clip)">${light(p,at)}${CUE[at](p)}</g>${front}${p.exit==="stay"&&(at==="exit"||at==="call")?goole(76,346,214):""}</svg>`;
+})();
+
+/* THE LAID TABLE for the Seating plan (Christmas round, 25 Dec 2026), seen from above: a cloth with a scalloped edge, five covers, a
+   candelabrum, the port and a bowl of flowers. ART.laid(true) is the tall table for a phone. Chairs and people are HTML on top
+   (.seat in src/styles/zz-40-model.css), placed at the same spots. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit)return;
+ const {P,R,C,E,L,G}=ART.lit;
+ const cover=(x,y,a)=>G(`translate(${x} ${y}) rotate(${a})`,C("tb-plate",0,0,25)+`<circle class="tb-ring" cx="0" cy="0" r="17"/>`
+  +P("tb-ag","M-37-20H-35V-6Q-35-2-37 0V22H-40V0Q-42-2-42-6V-20H-40V-7H-39V-20H-38V-7H-37ZM36-20Q41-14 40 2H38V22H35V-20Z")+C("tb-glass",34,-34,8)+C("qr",34,-34,5.4));
+ const candle=(x,y)=>G(`translate(${x} ${y})`,`<g class="qgl">${C("qg",0,0,62)}</g>`+[0,72,144,216,288].map(a=>G(`rotate(${a})`,R("tb-ag",-2,-24,4,24)+C("tb-ag",0,-26,7)+C("tb-wax",0,-26,4.6)+C("qg",0,-26,2.4))).join("")+C("tb-ag",0,0,9));
+ const port=(x,y)=>G(`translate(${x} ${y})`,C("tb-ag",0,0,19)+C("qr",0,0,14)+C("tb-ag",0,0,5));
+ const bowl=(x,y)=>G(`translate(${x} ${y})`,C("tb-ag",0,0,22)+[0,60,120,180,240,300].map((a,i)=>G(`rotate(${a})`,C(i%2?"qr":"tb-wax",0,-11,7))).join("")+C("qr",0,0,6));
+ const scallop=(x,y,w,h,r)=>{let d=`M${x} ${y}`;const nx=Math.round(w/r),ny=Math.round(h/r),dx=w/nx,dy=h/ny;
+  for(let i=0;i<nx;i++)d+=`q${dx/2} ${-r*.42} ${dx} 0`;for(let i=0;i<ny;i++)d+=`q${r*.42} ${dy/2} 0 ${dy}`;for(let i=0;i<nx;i++)d+=`q${-dx/2} ${r*.42} ${-dx} 0`;for(let i=0;i<ny;i++)d+=`q${-r*.42} ${-dy/2} 0 ${-dy}`;return d+"Z"};
+ ART.laid=tall=>{const [w,h]=tall?[300,520]:[760,300];
+  return `<svg class="st tb ${tall?"tall":"wide"}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${P("tb-wood",`M14 6H${w-14}Q${w-6} 6 ${w-6} 14V${h-14}Q${w-6} ${h-6} ${w-14} ${h-6}H14Q6 ${h-6} 6 ${h-14}V14Q6 6 14 6Z`)}${P("tb-cloth",scallop(18,18,w-36,h-36,22))}<rect class="tb-lace" x="32" y="32" width="${w-64}" height="${h-64}"/>`
+   +(tall?candle(150,262)+port(150,168)+bowl(150,354)+cover(150,72,0)+cover(150,448,180)+cover(66,196,-90)+cover(66,330,-90)+cover(234,196,90)
+    :candle(380,150)+port(258,150)+bowl(500,150)+cover(74,150,-90)+cover(686,150,90)+cover(250,66,0)+cover(510,66,0)+cover(250,234,180))+"</svg>"};
+})();
+
+/* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
+   material, slips pupils make (t) with a way to answer them (fix), two questions worth the time, a job on this site (go, gl), and a
+   lighter and a further version. Facts of the play are plain; interpretation is worded as interpretation. */
+const ACT_NOTES=[
+{act:"1",aim:"Pupils can explain how Priestley makes us doubt Birling before the Inspector has said a word.",
+ read:"The opening stage directions, then Birling’s two speeches up to the doorbell. Give the change of light a minute of its own.",
+ care:"The Inspector describes a suicide within minutes of arriving. Say so before you read, and say who pupils can talk to.",
+ slips:[
+ {t:"Birling is stupid.",fix:"He is certain, and wrong. Ask what makes him sound sure: “unsinkable, absolutely unsinkable” only works because he means it."},
+ {t:"Sheila sacked Eva.",fix:"Sheila complained and Milwards dismissed her. The difference matters: her power is that of a good customer."},
+ {t:"The play was written in 1912.",fix:"It is set in 1912 and was first staged in 1945. Put both dates on the board and leave them there."}],
+ ask:["What exactly does the doorbell interrupt, and why there?","What does Birling say that a reasonable person might agree with?"],
+ go:"games.direct",gl:"Direct it: the doorbell and the lighting",
+ light:"Read only as far as the doorbell, with one job for each pupil: listen for money, listen for the future, listen for family.",
+ far:"Take “my duty to keep labour costs down” and argue that Birling believes it. Then say what Priestley does with that belief."},
+{act:"2",aim:"Pupils can show how Sheila and Mrs Birling hear the same evening differently.",
+ read:"Gerald’s account of Daisy Renton, then Mrs Birling’s interview from the first mention of the committee to the curtain.",
+ care:"The act deals with a man keeping a woman who depends on him, and with a pregnant woman being refused help.",
+ slips:[
+ {t:"Gerald is the good one.",fix:"Ask for one thing he gave and one thing he took. Most answers improve when both are in the same sentence."},
+ {t:"Eric hears his mother say it.",fix:"He is out of the house, so she condemns the father without knowing who he is. Sheila sees it first."},
+ {t:"Mrs Birling only followed the rules.",fix:"She used her influence to have the case refused. Ask who made the rules, and who could have bent them."}],
+ ask:["When do you realise who the father is? When does Sheila? When does Mrs Birling?","Why might Priestley give Gerald’s story more sympathy than Mrs Birling’s?"],
+ go:"games.seat",gl:"Seating plan: who is in the room, and who is missing",
+ light:"Give out six short lines from the act and sort them: defends, admits, warns.",
+ far:"Find the moments when Sheila sounds like the Inspector. Is Priestley using her to do his work?"},
+{act:"3",aim:"Pupils can argue whether anything has changed when the telephone rings.",
+ read:"Eric’s confession, the Inspector’s last speech, and everything from Gerald’s return to the curtain.",
+ care:"Eric describes forcing his way into Eva’s lodgings in words that half hide what he did. Name it calmly as sexual violence, so that nobody has to guess, and give pupils a way to step out.",
+ slips:[
+ {t:"The Inspector is a ghost.",fix:"The play never says. Teach pupils to write that he may be seen as one, and to use the doubt."},
+ {t:"It was a hoax, so they are innocent.",fix:"That is Birling’s argument. Eric answers it: each of them still did what they did."},
+ {t:"The word we in the last speech means the family.",fix:"Look at who is listening in 1945. “We are members of one body” reaches past the footlights."}],
+ ask:["Which is worse for this family: a real inspector, or a false one?","What would have to be true for Birling to be right at the end?"],
+ go:"games.ledger",gl:"The Responsibility ledger, by three different questions",
+ light:"Two columns: who has changed, who has not. One line of evidence for each, and no more.",
+ far:"Compare the opening stage picture with the closing one. What has moved, and what has Priestley left exactly where it was?"}
+];
 
 const ACTS=[
 {n:1,title:"A lovely evening, interrupted",
@@ -7200,43 +7383,49 @@ const PINKHARD=[
 
 /* Seating plan: who is in the room at four moments. Each fact comes from acts.js. present lists who is on stage with the family. */
 const SEATING={
-intro:"Four moments in the evening. At each one, decide who is in the room, then check.",
+intro:"Seven moments in the evening. Decide who is in the dining-room at each one, then check.",
 moments:[
  {id:"toast",title:"The toast, before the doorbell",act:"1",present:["birling","sybil","sheila","gerald","eric"],
   fact:"The family and Gerald celebrate the engagement. The Inspector has not arrived, and the light is pink and intimate."},
+ {id:"advice",title:"Birling’s advice, just before the doorbell",act:"1",present:["birling","gerald","eric"],
+  fact:"Mrs Birling and Sheila have gone to the drawing-room. Birling gives his views on business and looking after yourself to the two young men, and the doorbell cuts him off."},
+ {id:"alone",title:"The end of Act 1",act:"1",present:["sheila","gerald"],
+  fact:"Eric has taken the Inspector to the drawing-room. For a moment the couple are alone, and Sheila makes Gerald admit that he knew Daisy Renton. Then the Inspector opens the door."},
+ {id:"daisy",title:"Gerald tells the truth about Daisy Renton",act:"2",present:["birling","sybil","sheila","gerald","inspector"],
+  fact:"Everyone hears it except Eric, who is out of the room. Sheila insists on staying, because she wants to know."},
  {id:"sybil",title:"Mrs Birling is questioned",act:"2",present:["sybil","birling","sheila","inspector"],
   fact:"Gerald has left to compose himself, and Eric is absent for most of the act. Sheila tries to stop her mother, and the Inspector waits."},
  {id:"speech",title:"The Inspector’s closing speech",act:"3",present:["birling","sybil","sheila","eric","inspector"],
   fact:"Gerald is out of the house, and does not return until the Inspector has left. The Inspector warns of «fire and blood and anguish», then leaves."},
  {id:"call",title:"The last telephone call",act:"3",present:["birling","sybil","sheila","eric","gerald"],
   fact:"The Inspector has gone, and Gerald has come back. The family hear that «a police inspector is on his way here»."}],
-note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These four moments are only about who is present."
+note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These moments are only about who is present. Notice how often Eric is missing: the family never ask where he is until it matters."
 };
 
 /* Direct it: choices a director makes, and what each may do. Effects are readings (“may”), not rules. */
 const DIRECT={
-intro:"You are directing An Inspector Calls. Make six choices, and read what each one may do to the audience.",
+intro:"Six cues from the evening, on a model stage. Choose how to play each one and see what it may do to the audience.",
 choices:[
- {id:"light",title:"The lighting when the Inspector arrives",qid:"q17",options:[
-  {k:"snap",label:"A sudden change on his entrance",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
-  {k:"creep",label:"A slow brightening over several lines",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
-  {k:"none",label:"No change at all",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
- {id:"bell",title:"The doorbell",qid:"q15",options:[
-  {k:"sharp",label:"One loud, sharp ring that cuts across Birling",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
-  {k:"soft",label:"A polite ring, almost missed",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
- {id:"ins",title:"How the Inspector looks at people",qid:"q19",options:[
-  {k:"long",label:"A long look before every question",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
-  {k:"quick",label:"Questions fired quickly, no looks",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
- {id:"photo",title:"The photograph",qid:"q29",options:[
-  {k:"close",label:"Held close, shown to one person at a time",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
-  {k:"pass",label:"Passed round the table",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
- {id:"exit",title:"How the Inspector leaves",qid:"q54",options:[
-  {k:"walk",label:"He walks out and the door closes",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
-  {k:"fade",label:"The light drops and he is simply gone",effect:"An unexplained exit leans towards the Inspector as something more than a man."},
-  {k:"stay",label:"He stays at the edge of the stage for the telephone",effect:"His presence at the end makes the final call feel like his, and may suggest the lesson cannot be left behind."}]},
- {id:"call",title:"The final telephone",qid:"q62",options:[
-  {k:"loud",label:"A loud ring and silence",effect:"A loud ring and silence leaves the curtain to fall on a shock, which is close to the play’s ending."},
-  {k:"quiet",label:"A faint ring, heard half-way across a room",effect:"A faint ring pulls the audience in, so that they strain to hear it and feel the dread build."}]}
+ {id:"bell",title:"The doorbell",short:"The doorbell",qid:"q15",wait:"The family are at dinner in the pink light, and Birling is on his feet.",options:[
+  {k:"sharp",label:"One loud, sharp ring that cuts across Birling",see:"The bell rings hard beside the door and the talk stops.",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
+  {k:"soft",label:"A polite ring, almost missed",see:"The bell gives one small ring that a guest might miss.",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
+ {id:"light",title:"The lighting when the Inspector arrives",short:"The lighting",qid:"q17",wait:"The door is open and the Inspector is in it.",options:[
+  {k:"snap",label:"A sudden change on his entrance",see:"The room is suddenly bright, with a hard edge to the light.",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
+  {k:"creep",label:"A slow brightening over several lines",see:"The brightness spreads from the door and the pink drains away.",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
+  {k:"none",label:"No change at all",see:"He stands in the doorway and the room is still pink.",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
+ {id:"ins",title:"How the Inspector looks at people",short:"His look",qid:"q19",wait:"The Inspector faces Sheila while the others sit at the table.",options:[
+  {k:"long",label:"A long look before every question",see:"His look holds Sheila before a word is said.",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
+  {k:"quick",label:"Questions fired quickly, no looks",see:"The questions come one on top of another.",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
+ {id:"photo",title:"The photograph",short:"The photograph",qid:"q29",wait:"The Inspector has the photograph, and Birling is waiting.",options:[
+  {k:"close",label:"Held close, shown to one person at a time",see:"Birling leans in, and nobody at the table can see.",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
+  {k:"pass",label:"Passed round the table",see:"The photograph goes round the table from hand to hand.",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
+ {id:"exit",title:"How the Inspector leaves",short:"His exit",qid:"q54",wait:"The Inspector has finished speaking. Gerald is out of the house.",options:[
+  {k:"walk",label:"He walks out and the door closes",see:"He goes out by the door he came in by.",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
+  {k:"fade",label:"The light drops and he is simply gone",see:"The room goes dark, and he fades in the last of the light.",effect:"An unexplained exit leans towards the Inspector as something more than a man."},
+  {k:"stay",label:"He stays at the edge of the stage for the telephone",see:"He stands outside the frame of the room, watching it.",effect:"His presence at the end makes the final call feel like his, and may suggest the lesson cannot be left behind."}]},
+ {id:"call",title:"The final telephone",short:"The telephone",qid:"q62",wait:"The family and Gerald are together again, and the telephone is beside them.",options:[
+  {k:"loud",label:"A loud ring and silence",see:"The telephone is close to us, and everyone turns to it.",effect:"A loud ring and silence leaves the curtain to fall on a shock, which is close to the play’s ending."},
+  {k:"quiet",label:"A faint ring, heard half-way across a room",see:"The telephone is small and far off, by the back wall.",effect:"A faint ring pulls the audience in, so that they strain to hear it and feel the dread build."}]}
 ]};
 
 /* Which character are you? Each answer adds a point to the characters named. ins is the joke: the Inspector is never a result. */
@@ -9883,7 +10072,7 @@ order:"In one sentence, say why Priestley does not tell Eva’s story in the ord
 gap:"Choose one line from the game and write a sentence about the word that was missing. What does that one word do?",
 pink:"Choose one line and say, in a sentence, which kind of lighting it belongs to. One reading is enough, and use a word from the line.",
 seat:"Write one sentence for a director: where would you put one person at the table, and what does that say about them?",
-direct:"Write two sentences for a programme note: one choice you made as a director, and what it does to the audience.",
+direct:"Now for an essay: name one stage direction, and write a sentence on what it may make an audience feel.",
 grade:"Take one paragraph you misjudged. Write the single sentence that would lift it a grade.",
 review:"Pick one thing you got wrong today and write it out correctly in your own words, so it sticks.",
 ledger:"Write a sentence that argues the other side from the one you slid towards. Begin with the word However.",
@@ -10007,7 +10196,17 @@ const YEAR_DAYS={
  valentine:{name:"Valentine’s Day",when:"in early February",charm:"ring",title:"The Fairy Prince",qid:"q36",
   note:"The engagement is celebrated in Act 1. By Act 2, Sheila’s “wonderful Fairy Prince” is said with an edge, and she gives the ring back. One reading: she has stopped believing in the romance she was promised."},
  titanic:{name:"The Titanic",when:"in mid-April",charm:"liner",title:"Unsinkable",qid:"q11",
-  note:"The Titanic sank on 15 April 1912, the same spring the play is set in. When Birling calls it “unsinkable, absolutely unsinkable”, the audience already knows. Dramatic irony: everything else he is sure of becomes doubtful too."}
+  note:"The Titanic sank on 15 April 1912, the same spring the play is set in. When Birling calls it “unsinkable, absolutely unsinkable”, the audience already knows. Dramatic irony: everything else he is sure of becomes doubtful too."},
+ mayday:{name:"May Day",when:"at the start of May",charm:"placard",title:"Twenty-five shillings",qid:"q23",
+  note:"The first of May is International Workers’ Day. Eva is one of the leaders of a strike for a small rise, and she loses her job for it. Eric asks the fair question at once: “Why shouldn’t they try for higher wages?” One reading: Priestley lets the youngest man in the room say it so that Birling has to answer his own son."},
+ exams:{name:"Exam season",when:"in the middle of May",charm:"pen",title:"One line at a time",qid:"q21",
+  note:"Good advice for a play and for a paper: “One person and one line of inquiry at a time. Otherwise, there’s a muddle.” Choose one of the two questions, underline what it asks, and answer that."},
+ nhs:{name:"The NHS",when:"in the first week of July",charm:"bottle",title:"Looking after everyone",qid:"q53",
+  note:"The National Health Service began on 5 July 1948, less than two years after the play opened in London. The Inspector had asked the audience to think about other people’s “suffering, and chance of happiness”. One reading: the play belongs to the same argument about looking after everyone."},
+ priestley:{name:"Priestley’s birthday",when:"in the middle of September",charm:"pipe",title:"Born in Bradford",qid:"q19",
+  note:"J. B. Priestley was born in Bradford on 13 September 1894. In 1940 he became one of the best-known voices on the radio, talking to the country on Sunday nights. One reading: the Inspector, with his habit of making people listen, has something of the broadcaster about him."},
+ firstnight:{name:"First night in London",when:"at the start of October",charm:"mask",title:"The curtain falls",qid:"q62",
+  note:"The play opened in London in October 1946, with Ralph Richardson as the Inspector and Alec Guinness as Eric. That audience watched the family “stare guiltily and dumbfounded” with the war only a year behind them."}
 };
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -10214,7 +10413,7 @@ const SUB={
  exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
- games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
+ games:()=>[["games","All games"],["games.review","Review today"],["games.word","Class word"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
@@ -11559,8 +11758,8 @@ AFTER.steps=(a,b)=>{const key=ROUTE.key;if(/^steps\.(story|people|ideas|quotes|e
   const h=document.getElementById("sb-h");if(h&&LASTSB!==key){LASTSB=key;try{h.focus({preventScroll:true})}catch(e){}}};
 let LASTSB="";
 /* ================= GAMES =================
-   #games (hub) · games.who · games.order · games.ledger · games.interrogate · games.tf · games.review.
-   Content: WHOSAID, ORDER, LEDGER, INTERROGATE, TRUEFALSE (docs/CONTENT-SCHEMA.md). Scores and ledger values live under U.notes.play / U.notes.ledger,
+   #games (hub) · games.who · games.order · games.ledger (its own file, ledger.js) · games.interrogate · games.tf · games.review.
+   Content: WHOSAID, ORDER, INTERROGATE, TRUEFALSE (docs/CONTENT-SCHEMA.md). Scores and ledger values live under U.notes.play / U.notes.ledger,
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). */
 const GS=V.game;
 const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));return l.length?l:QB.filter(q=>!q.sd&&frAllowed(q.act)).map(q=>q.id)};
@@ -11576,14 +11775,14 @@ const gameCards=[
  ["review","Review today","Questions that are due, then a few new ones. Ten at most.",()=>true,()=>{const n=dueToday();return n?n+" due":"Nothing due"}],
  ["gap","Fill the gap","A line with one word missing. Pick the word.",()=>GAPS.length>3,()=>{const b=best("gap","best");return b?`Best: ${b}`:""}],
  ["pink","Pink or hard?","Which lighting does this moment belong to?",()=>PNK.length>3,()=>{const b=best("pink","best");return b?`Best: ${b}`:""}],
- ["seat","Seating plan","Who is in the room at four moments of the evening?",()=>!!SET_L,()=>{return ""}],
+ ["seat","Seating plan","Who is in the room at seven moments of the evening?",()=>!!SET_L,()=>{return ""}],
  ["direct","Direct it","Six choices a director makes, and what each may do.",()=>!!DIR_L,()=>{const n=DIR_L?DIR_L.choices.filter(c=>nb("direct."+c.id)).length:0;return n?n+" of "+DIR_L.choices.length+" made":""}],
  ["grade","Guess the grade","Read a paragraph and say which grade it is.",()=>true,()=>{const s=nb("play.grade");return s&&s.total?s.right+" of "+s.total+" right":""}],
  ["quiz","Which character are you?","Eight small questions. The Inspector is not on offer.",()=>!!WAI,()=>""],
  ["cards","Postcards","A line on the front, a note to your future self on the back.",()=>true,()=>{const n=Object.values(nb("cards")||{}).filter(x=>String(x).trim()).length;return n?n+" written":""}],
  ["who","Who said it?","Read the line, name the speaker.",()=>gamePool().length>1,()=>{const b=best("who","best");return b?`Best: ${b}`:""}],
  ["order","Order the chain","Put Eva’s story in order: as it happened, then as Priestley reveals it.",()=>CHN.length>1||(ORD&&arr(ORD.items).length>1),()=>{const b=best("order","best");return b?`Best: ${b}`:""}],
- ["ledger","The Responsibility ledger","Slide to share out the responsibility, then read it two ways.",()=>true,()=>Object.keys(nb("ledger")||{}).length?"Your ledger is saved":""],
+ ["ledger","The Responsibility ledger","One pound of blame and five people. Share it out, then read it two ways.",()=>true,()=>Object.keys(nb("ledger")||{}).length?"Your ledger is saved":""],
  ["interrogate","Interrogation","The Inspector asks about a line. Answer, then reveal a model.",()=>INT_L.length>0,()=>{const n=Object.keys(nb("interrogate")||{}).length;return n?n+" answered":""}],
  ["tf","True or false","Short claims about the play: spot the false ones.",()=>TF_L.length>0,()=>{const b=best("tf","best");return b?`Best: ${b}`:""}],
  ];
@@ -11645,32 +11844,6 @@ ACT.ordRemove=b=>{const st=GS.order;st.seq=st.seq.filter(n=>n!==b.dataset.n);rer
 ACT.ordClear=()=>{GS.order.seq=[];rerender()};
 ACT.ordCheck=()=>{const st=GS.order,items=orderItems();st.checked=true;const right=orderRight(items,st.mode);const sc=st.seq.filter((id,i)=>right[i].id===id).length;
   const p=nb("play.order")||{};nbSet("play.order",{best:Math.max(p.best||0,sc),plays:(p.plays||0)+1});save();rerender()};
-/* --- the Responsibility ledger ---
-   LEDGER[] {id (a person), who (their name), did, power, prompts[], rv[{label,text}], share (the kind of harm)}. Slider values live in U.notes.ledger.<id>. */
-function ledgerRows(){const rows=LDG&&arr(LDG.rows||LDG.characters||(Array.isArray(LDG)?LDG:null));
-  const norm=(rows||[]).map(r=>typeof r==="string"?{id:r}:r).filter(r=>r&&(r.id||r.who)).map(r=>{const id=String(r.id||r.who);
-    return Object.assign({},r,{id,name:r.id&&r.who&&!PERSON(r.who)?r.who:whoName(id),prompts:arr(r.prompts||r.prompt),rv:arr(r.rv||r.readings)})});
-  if(norm.length)return norm;
-  return SUSPECTS.filter(id=>PERSON(id)).map(id=>({id,name:whoName(id),prompts:[],rv:[]}))}
-const ledVal=id=>{const v=nb("ledger."+id);return typeof v==="number"?v:50};
-VIEW_GAMES.ledger=()=>{
-  const rows=ledgerRows(),ids=rows.map(r=>r.id);
-  const st=gstate("ledger",()=>({shown:false}));
-  return `${gameHead("The Responsibility ledger",(LDG&&!Array.isArray(LDG)&&pick(LDG,"intro","prompt"))||"How much of Eva Smith’s story does each person carry? Read what each did, slide, then compare.")}
-  <section class="panel flat ledger">${rows.map(r=>{const id=r.id;return `<div class="slider-row" data-p="${esc(id)}"><div class="slider-top"><label class="lab" for="led-${esc(id)}">${esc(r.name)}</label><output class="mono" id="out-${esc(id)}">${ledVal(id)}</output></div>${r.did?`<p><b>What they did:</b> ${rich(r.did)}</p>`:""}${r.power?`<p><b>The power they held:</b> ${rich(r.power)}</p>`:""}${r.prompts.length?fold("Questions to ask before you slide",plist(r.prompts)):""}<input type="range" id="led-${esc(id)}" data-in="ledSlide" data-p="${esc(id)}" min="0" max="100" step="5" value="${ledVal(id)}" aria-label="${esc(r.name)}: how responsible, from 0 to 100"></div>`}).join("")}
-  <div class="ledger-shares" id="led-bars" aria-live="polite">${ledgerBars(ids)}</div>
-  <div class="row"><button type="button" class="btn pri" data-act="ledShow">${st.shown?"Hide the two readings":"Read it two ways"}</button><button type="button" class="btn" data-act="ledReset">Reset the sliders</button></div>
-  ${st.shown?`<div class="gfb">${ledgerReadings(rows,ids)}</div>`:""}</section>`};
-const ledName=id=>{const r=ledgerRows().find(x=>x.id===id);return r?r.name:whoName(id)};
-function ledgerBars(ids){const vals=ids.map(ledVal),tot=vals.reduce((a,b)=>a+b,0)||1;return `<ul class="shares">${ids.map((id,i)=>`<li><span class="share-n">${esc(ledName(id))}</span><span class="share-bar"><i style="width:${Math.round(vals[i]/tot*100)}%"></i></span><span class="mono">${Math.round(vals[i]/tot*100)}%</span></li>`).join("")}</ul><p class="note">Shares of the total you gave out.</p>`}
-function ledgerReadings(rows,ids){const vals=ids.map(ledVal),mx=Math.max(...vals),mn=Math.min(...vals);const top=ids.filter((id,i)=>vals[i]===mx),low=ids.filter((id,i)=>vals[i]===mn);
-  const sum=mx===mn?`<p>You gave everyone the same, so you have not ranked them.</p>`:`<p>You gave the most to <b>${top.map(ledName).join(" and ")}</b> and the least to <b>${low.map(ledName).join(" and ")}</b>.</p>`;
-  const per=rows.filter(r=>r.rv.length||r.share);
-  const rs=LDG&&!Array.isArray(LDG)&&arr(LDG.readings);
-  return sum+(rs&&rs.length?readingsHTML(rs):"")+(per.length?`<p class="note">The harms are not all of one kind, so a number can start an argument but cannot settle it.</p>`+per.map(r=>`<div class="led-reading"><h4 class="lh">${esc(r.name)}</h4>${r.share?`<p><b>The kind of harm:</b> ${rich(r.share)}</p>`:""}${readingsHTML(r.rv)}</div>`).join(""):(!(rs&&rs.length)?`<p class="note">Two readings are not written yet.</p>`:""))}
-IN.ledSlide=t=>{const id=t.dataset.p;nbSet("ledger."+id,+t.value);const o=$("#out-"+id);if(o)o.textContent=t.value;const bars=$("#led-bars");if(bars)bars.innerHTML=ledgerBars(ledgerRows().map(r=>r.id))};
-ACT.ledShow=()=>{GS.ledger.shown=!GS.ledger.shown;if(GS.ledger.shown){const ids=ledgerRows().map(r=>r.id),v=ids.map(ledVal);if(ids.length>1&&Object.keys(nb("ledger")||{}).length>0&&v.every(x=>x===v[0]))eggDo("ledger-equal")}rerender()};
-ACT.ledReset=()=>{ledgerRows().forEach(r=>nbSet("ledger."+r.id,50));save();rerender()};
 /* --- Interrogation --- */
 VIEW_GAMES.interrogate=()=>{
   const list=INT_L.filter(x=>QUOTE(x.qid));if(!list.length)return `${gameHead("Interrogation","")}${empty("No questions yet")}`;
@@ -11702,6 +11875,56 @@ VIEW_GAMES.review=()=>{
   return `${gameHead("Review queue",`${due.length} due.`)}<section class="panel flat">${body}</section>`};
 ACT.revAns=b=>{const st=GS.rev,it=(st.cur&&ITEMS[st.cur])||dueItems()[0];if(!it||st.ans!=null)return;st.cur=it.id;let ok;if(it.type==="who")ok=b.dataset.k===QUOTE(it.q).who;else ok=b.dataset.k===String(tfOf(TF_L[it.i]).a);st.ans=b.dataset.k;mark(it.id,ok);rerender()};
 ACT.revNext=()=>{GS.rev.ans=null;GS.rev.cur=null;rerender()};
+/* ================= THE RESPONSIBILITY LEDGER =================
+   games.ledger: an account book open at two pages. The left page has a line for each person, with a slider and their share of a pound
+   (twenty shillings, shared out in old money). The right page is the account of the person chosen: what they did, the power they held,
+   questions to ask, and two readings. The same five can be weighed by three questions, because "responsible" has more than one meaning
+   and a good essay says which it is using.
+   Content: LEDGER[] {id (a person), who, did, power, prompts[], rv[{label,text}], share (the kind of harm)} (src/content/games.js).
+   Saved: U.notes.ledger.<id> for the first question, U.notes.ledq.<question>.<id> for the others. */
+const LED_Q=[["harm","Who did the most harm?","by harm"],["choice","Who was most free to choose differently?","by freedom to choose"],["learn","Who has most still to learn at the end?","by what is still to learn"]];
+function ledgerRows(){const rows=LDG&&arr(LDG.rows||LDG.characters||(Array.isArray(LDG)?LDG:null));
+  const norm=(rows||[]).map(r=>typeof r==="string"?{id:r}:r).filter(r=>r&&(r.id||r.who)).map(r=>{const id=String(r.id||r.who);
+    return Object.assign({},r,{id,name:r.id&&r.who&&!PERSON(r.who)?r.who:whoName(id),prompts:arr(r.prompts||r.prompt),rv:arr(r.rv||r.readings)})});
+  if(norm.length)return norm;
+  return SUSPECTS.filter(id=>PERSON(id)).map(id=>({id,name:whoName(id),prompts:[],rv:[]}))}
+const ledQ=()=>(LED_Q.find(q=>q[0]===V.ledQ)||LED_Q[0])[0];
+const ledPath=(id,q)=>(q||ledQ())==="harm"?"ledger."+id:"ledq."+(q||ledQ())+"."+id;
+const ledVal=(id,q)=>{const v=nb(ledPath(id,q));return typeof v==="number"?v:50};
+const ledSet=q=>ledgerRows().some(r=>typeof nb(ledPath(r.id,q))==="number");
+const ledName=id=>{const r=ledgerRows().find(x=>x.id===id);return r?r.name:whoName(id)};
+/* shares of 240 pence that always add up to the pound: the odd pennies go to the largest remainders */
+function ledPence(ids){const v=ids.map(id=>ledVal(id)),t=v.reduce((a,b)=>a+b,0);if(!t)return ids.map(()=>0);
+  const raw=v.map(x=>x/t*240),out=raw.map(Math.floor);let left=240-out.reduce((a,b)=>a+b,0);
+  raw.map((x,i)=>[x-out[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>out[i]++);return out}
+const ledMoney=d=>d>=240?"£1":(d>=12?Math.floor(d/12)+"s ":"")+(d%12||d<12?(d%12)+"d":"");
+const ledTop=q=>{const ids=ledgerRows().map(r=>r.id),v=ids.map(id=>ledVal(id,q)),m=Math.max(...v);return v.every(x=>x===m)?null:ids.filter((_,i)=>v[i]===m)};
+/* what the three questions, taken together, say about the pupil's own judgement */
+function ledCompare(){const set=LED_Q.filter(q=>ledSet(q[0])).map(q=>[q,ledTop(q[0])]).filter(x=>x[1]);if(set.length<2)return "";
+  const line=set.map(([q,t])=>`${q[2]}, ${t.map(id=>`<b>${esc(ledName(id))}</b>`).join(" and ")}`).join("; "),same=new Set(set.map(x=>x[1].join())).size===1;
+  return `<p class="led-cmp">You put first: ${line}. ${same?"The answer holds whichever way you ask, which makes it a strong line of argument.":"The answer changes with the question, so say in your essay which kind of responsibility you mean."}</p>`}
+VIEW_GAMES.ledger=()=>{
+  const rows=ledgerRows(),ids=rows.map(r=>r.id),st=gstate("ledger",()=>({shown:false,who:ids[0]})),q=ledQ();
+  const cur=rows.find(r=>r.id===st.who)||rows[0],d=ledPence(ids);
+  return `${gameHead("The Responsibility ledger","One pound of blame, shared between five people. Choose a question, slide each name, and read the account of anyone you are unsure about.")}
+  <div class="choices led-q" role="group" aria-label="The question you are asking">${LED_Q.map(x=>`<button type="button" class="qchipf" data-act="ledAsk" data-k="${x[0]}" aria-pressed="${x[0]===q}">${esc(x[1])}</button>`).join("")}</div>
+  <section class="ledger led-book">
+   <div class="led-page led-l"><div class="led-hd" aria-hidden="true"><span>Name</span><span>How much of it is theirs</span><span>Share</span></div>
+    ${rows.map((r,i)=>{const id=r.id,on=r===cur;return `<div class="slider-row led-row${on?" on":""}" data-p="${esc(id)}"><button type="button" class="led-n" data-act="ledWho" data-p="${esc(id)}" aria-pressed="${on}">${personArt(id)}<span>${esc(r.name)}</span></button>
+     <input type="range" id="led-${esc(id)}" data-in="ledSlide" data-p="${esc(id)}" min="0" max="100" step="5" value="${ledVal(id)}" aria-label="${esc(r.name)}: ${esc(LED_Q.find(x=>x[0]===q)[1])} From 0 to 100"><output class="mono" id="out-${esc(id)}" for="led-${esc(id)}">${ledMoney(d[i])}</output></div>`}).join("")}
+    <div class="led-sum"><span>Shared out in full</span><b>£1</b></div>
+    <div id="led-cmp" aria-live="polite">${ledCompare()}</div>
+    <div class="row"><button type="button" class="btn pri" data-act="ledShow" aria-pressed="${st.shown}">${st.shown?"Hide the two readings":"Read it two ways"}</button><button type="button" class="btn" data-act="ledReset">Start this question again</button></div></div>
+   <div class="led-page led-r" aria-live="polite"><h3 class="lh">The account of ${esc(cur.name)}</h3>
+    ${cur.did?`<p><b>What they did:</b> ${rich(cur.did)}</p>`:""}${cur.power?`<p><b>The power they held:</b> ${rich(cur.power)}</p>`:""}
+    ${st.shown?`<div class="gfb">${cur.share?`<p><b>The kind of harm:</b> ${rich(cur.share)}</p>`:""}${readingsHTML(cur.rv)}<p class="note">The harms are not all of one kind, so a number can start an argument but cannot settle it.</p></div>`
+      :cur.prompts.length?`<p class="lab">Ask before you slide</p>${plist(cur.prompts)}`:""}</div></section>`};
+IN.ledSlide=t=>{nbSet(ledPath(t.dataset.p),+t.value);const ids=ledgerRows().map(r=>r.id),d=ledPence(ids);ids.forEach((id,i)=>{const o=$("#out-"+id);if(o)o.textContent=ledMoney(d[i])});
+  const c=$("#led-cmp"),h=ledCompare();if(c&&c.innerHTML!==h)c.innerHTML=h};
+ACT.ledWho=b=>{GS.ledger.who=b.dataset.p;rerender()};
+ACT.ledAsk=b=>{V.ledQ=b.dataset.k;rerender()};
+ACT.ledShow=()=>{GS.ledger.shown=!GS.ledger.shown;if(GS.ledger.shown){const v=ledgerRows().map(r=>ledVal(r.id));if(v.length>1&&ledSet()&&v.every(x=>x===v[0]))eggDo("ledger-equal")}rerender()};
+ACT.ledReset=()=>{ledgerRows().forEach(r=>nbSet(ledPath(r.id),50));save();rerender()};
 /* ================= THE NEWER GAMES =================
    games.review (Review today) · games.gap (Fill the gap) · games.pink (Pink or hard?) · games.seat (Seating plan) · games.direct (Direct it)
    games.grade (Guess the grade) · games.quiz (Which character are you?) · games.cards (Postcards).
@@ -11793,33 +12016,42 @@ VIEW_GAMES.seat=()=>{
   const right=m.present,ok=st.checked&&SEAT_WHO.every(w=>!!on[w]===right.includes(w));
   return `${gameHead("Seating plan",`Moment ${st.i+1} of ${ms.length}. Score ${st.score}. ${SET_L.intro||""}`)}<section class="panel flat">
   <h3 class="lh">${esc(m.title)} <span class="chip">${esc(actLabel(m.act))}</span></h3>
-  <div class="seat-plan" role="group" aria-label="Who is in the room">${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
-   return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${sel?"In the room":"Not here"}</small></button>`}).join("")}<div class="seat-table" aria-hidden="true"></div></div>
-  ${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
-   :`<p class="note">Tap everyone who is on stage at this moment. Edna comes and goes, so she is not counted.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</section>`};
+  <div class="tb-room"><div class="seat-plan" role="group" aria-label="Who is in the room">${typeof ART!=="undefined"&&ART.laid?ART.laid()+ART.laid(true):""}${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
+   return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${st.checked&&bad?(sel?"Not in the room":"Was in the room"):sel?"In the room":w==="inspector"?"By the door?":"Empty chair"}</small></button>`}).join("")}</div>
+  <div class="tb-say">${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><p class="note" data-d="2">Who is missing, and what does that let the others say?</p><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
+   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The chairs are only a drawing: the play never says who sits where.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</div></div></section>`};
 ACT.seatTog=b=>{const st=GS.seat;st.pick[b.dataset.w]=!st.pick[b.dataset.w];rerender()};
 ACT.seatCheck=()=>{const st=GS.seat,m=SET_L.moments.filter(x=>frAllowed(x.act))[st.i];st.checked=true;const ok=SEAT_WHO.every(w=>!!st.pick[w]===m.present.includes(w));if(ok)st.score++;toastQ(ok?"right":"wrong");rerender()};
 ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
 
 /* ---------- Direct it ---------- */
+/* one cue at a time beside the model stage (src/art/54-model.js); V.dirAt is the cue being looked at. With all six chosen the page adds
+   the whole evening as six small pictures and the programme note. */
 const dirPick=id=>nb("direct."+id);
+const dirAll=()=>Object.fromEntries(DIR_L.choices.map(c=>[c.id,dirPick(c.id)||""]));
+const dirSee=c=>{const o=c.options.find(x=>x.k===dirPick(c.id));return (o&&o.see)||c.wait||""};
 VIEW_GAMES.direct=()=>{
   if(!DIR_L||!arr(DIR_L.choices).length)return `${gameHead("Direct it","")}${empty("No choices yet")}`;
-  const cs=DIR_L.choices,done=cs.filter(c=>dirPick(c.id)).length,all=done===cs.length;
-  const note=all?cs.map(c=>{const o=c.options.find(x=>x.k===dirPick(c.id));return o?o.effect:""}).filter(Boolean):[];
+  const cs=DIR_L.choices,done=cs.filter(c=>dirPick(c.id)).length,all=done===cs.length,picks=dirAll();
+  if(V.dirAt==null)V.dirAt=Math.max(0,cs.findIndex(c=>!dirPick(c.id)));
+  const n=Math.min(V.dirAt,cs.length-1),c=cs[n],pk=dirPick(c.id),o=c.options.find(x=>x.k===pk),pic=(k,s)=>typeof ART!=="undefined"&&ART.model?ART.model(k,picks,s):"";
   return `${gameHead("Direct it",DIR_L.intro||"")}
-  <p class="note" role="status">${done} of ${cs.length} choices made.</p>
-  ${cs.map(c=>{const pk=dirPick(c.id),o=c.options.find(x=>x.k===pk);
-   return `<section class="panel flat dir-choice" data-choice="${esc(c.id)}"><h3 class="lh">${esc(c.title)}</h3>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}
-   <div class="choices" role="group" aria-label="${esc(c.title)}">${c.options.map(x=>`<button type="button" class="opt${pk===x.k?" right":""}" data-act="dirPick" data-c="${esc(c.id)}" data-k="${esc(x.k)}" aria-pressed="${pk===x.k}">${esc(x.label)}</button>`).join("")}</div>
-   ${o?`<div class="gfb"><p><b>One effect:</b> ${rich(o.effect)}</p></div>`:""}</section>`}).join("")}
-  ${all?`<section class="panel flat dir-note"><h3 class="lh">Your programme note</h3><p class="note">Your choices, in the order you made them, with what each may do. Write your own version underneath.</p><ol class="list">${note.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>
-   <label class="lab" for="${fid("notes.direct.note")}">In your own words</label>${ta("notes.direct.note","Two sentences for the programme: one choice you made, and what it does to the audience.",4,"Your programme note")}
-   <div class="row"><button type="button" class="btn" data-act="dirReset">Start again</button></div></section>${nowUse("direct")}`:""}`};
+  <section class="md" aria-label="The model stage">
+   <figure class="md-fig">${pic(c.id)}<figcaption role="status">${esc(dirSee(c))}</figcaption></figure>
+   <div class="md-side-p dir-choice" data-choice="${esc(c.id)}"><p class="count">Cue ${n+1} of ${cs.length}</p><h3 class="lh">${esc(c.title)}</h3>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}
+    <div class="choices md-ch" role="group" aria-label="${esc(c.title)}">${c.options.map(x=>`<button type="button" class="opt${pk===x.k?" right":""}" data-act="dirPick" data-c="${esc(c.id)}" data-k="${esc(x.k)}" aria-pressed="${pk===x.k}">${esc(x.label)}</button>`).join("")}</div>
+    ${o?`<div class="gfb"><p><b>One effect:</b> ${rich(o.effect)}</p></div><p class="note" data-d="3">Now argue for the choice you did not make. Which words in the play would you use?</p>`:""}
+    <div class="row">${n>0?`<button type="button" class="btn" data-act="dirAt" data-n="${n-1}">← Back</button>`:""}${n<cs.length-1?`<button type="button" class="btn${o?" pri":""}" data-act="dirAt" data-n="${n+1}">Next cue →</button>`:""}</div></div></section>
+  <h3 class="lh md-strip-h">${all?"Your evening, in six pictures":"The six cues"}</h3>
+  <ol class="md-strip">${cs.map((x,i)=>{const y=x.options.find(z=>z.k===dirPick(x.id));return `<li><button type="button" class="md-cue" data-act="dirAt" data-n="${i}"${i===n?' aria-current="true"':""}>${pic(x.id,1)}<b>${i+1}. ${esc(x.short||x.title)}</b><span>${y?esc(y.label):"Not chosen yet"}</span></button></li>`}).join("")}</ol>
+  ${all?`<section class="panel flat dir-note"><h3 class="lh">Your programme note</h3><p class="note">Each choice, with what it may do. Write your own version beside it.</p><div class="md-note"><ol class="list">${cs.map(x=>x.options.find(z=>z.k===dirPick(x.id))).map(z=>`<li>${rich(z.effect)}</li>`).join("")}</ol>
+   <div><label class="lab" for="${fid("notes.direct.note")}">In your own words</label>${ta("notes.direct.note","Two sentences for the programme: one choice you made, and what it does to the audience.",5,"Your programme note")}
+   <div class="row"><button type="button" class="btn" data-act="dirReset">Start again</button></div></div></div></section>${nowUse("direct")}`:""}`};
+ACT.dirAt=b=>{V.dirAt=+b.dataset.n;rerender();const f=$(".md-fig");if(f&&b.classList.contains("md-cue")&&f.getBoundingClientRect().top<0)f.scrollIntoView({block:"start"})};
 ACT.dirPick=b=>{nbSet("direct."+b.dataset.c,b.dataset.k);save();const cs=DIR_L.choices;
   if(cs.every(c=>dirPick(c.id))){if(!nb("n.direct")){bump("direct");toast(quip("done","That is revision banked."))}eggDo("direct-all")}
   rerender()};
-ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));save();rerender()};
+ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));V.dirAt=0;save();rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
@@ -12079,7 +12311,7 @@ const leftList=ls=>`<ul class="secrets">${ls.map(e=>`<li class="secret"><p class
    order (Who said it?), so the evening is told by Christmas Eve. Then every bulb stays lit until Twelfth Night, and a
    Christmas cracker opens Christmas (New Year on 31 Dec and 1 Jan). Other days (YEAR_DAYS, src/content/year.js) hang
    their own charm. Nothing appears on arrival. Found days and doors are kept in notes.yr (nb/nbSet), already saved. */
-const YR_ORDER=["halloween","remembrance","advent","christmas","newyear","valentine","titanic"];
+const YR_ORDER=["priestley","firstnight","halloween","remembrance","advent","christmas","newyear","valentine","titanic","mayday","exams","nhs"];
 function yrToday(){const t=new Date(),m=t.getMonth()+1,d=t.getDate(),n=m*100+d;
  if(m===12&&d<=24)return {k:"advent",door:d};
  if(n===1231||n===101)return {k:"newyear"};
@@ -12088,6 +12320,11 @@ function yrToday(){const t=new Date(),m=t.getMonth()+1,d=t.getDate(),n=m*100+d;
  if(n>=1105&&n<=1111)return {k:"remembrance"};
  if(n>=207&&n<=214)return {k:"valentine"};
  if(n>=410&&n<=415)return {k:"titanic"};
+ if(n>=430&&n<=505)return {k:"mayday"};
+ if(n>=510&&n<=524)return {k:"exams"};
+ if(n>=701&&n<=707)return {k:"nhs"};
+ if(n>=910&&n<=916)return {k:"priestley"};
+ if(n>=928&&n<=1005)return {k:"firstnight"};
  return null}
 const YD=typeof YEAR_DAYS!=="undefined"&&isObj(YEAR_DAYS)?YEAR_DAYS:{};
 function yrGot(){const a=nb("yr");return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}
@@ -12104,6 +12341,11 @@ const YR_ART={
  cracker:'<svg viewBox="0 0 44 20"><path class="yr-red" d="M12 4H32V16H12Z"/><path class="yr-ink" d="M12 4L4 1V19L12 16ZM32 4L40 1V19L32 16Z"/><path class="yr-gold" d="M19 4H25V16H19Z"/></svg>',
  clock:'<svg viewBox="0 0 34 34"><circle class="yr-ink" cx="17" cy="17" r="15"/><circle class="yr-face" cx="17" cy="17" r="12"/><path class="yr-hand" d="M17 17V7M17 17V8.5"/><circle class="yr-ink" cx="17" cy="17" r="1.6"/></svg>',
  ring:'<svg viewBox="0 0 30 36"><path class="yr-gold" d="M10 10L15 3L20 10L15 14Z"/><circle class="yr-band" cx="15" cy="23" r="10"/></svg>',
+ placard:'<svg viewBox="0 0 34 40"><path class="yr-gold" d="M15.4 20H18.6V40H15.4Z"/><path class="yr-ink" d="M2 2L32 4V24L2 22Z"/><path class="yr-hole" d="M6 7L28 8.4V11L6 9.6ZM6 13L28 14.4V17L6 15.6Z"/></svg>',
+ pen:'<svg viewBox="0 0 22 40"><path class="yr-red" d="M7 0H15V16H7Z"/><path class="yr-gold" d="M7 16H15V19H7Z"/><path class="yr-ink" d="M6.5 19H15.5C17 26 14 32 11 39C8 32 5 26 6.5 19Z"/><circle class="yr-hole" cx="11" cy="26" r="1.8"/><path class="yr-hole" d="M10.5 27H11.5V37H10.5Z"/></svg>',
+ bottle:'<svg viewBox="0 0 24 38"><path class="yr-gold" d="M8 0H16V5H8Z"/><path class="yr-ink" d="M9 5H15V11C20 13 22 16 22 20V36H2V20C2 16 4 13 9 11Z"/><path class="yr-hole" d="M5 21H19V32H5Z"/><path class="yr-red" d="M10.6 22.4H13.4V25.2H16.2V28H13.4V30.8H10.6V28H7.8V25.2H10.6Z"/></svg>',
+ pipe:'<svg viewBox="0 0 44 30"><path class="yr-ink" d="M2 4H9L11 6C20 6 24 10 26 16V6H42V20C42 26 38 29 33 29C25 29 22 24 20 17C18 11 14 9.4 9 9.4L2 8Z"/><path class="yr-gold" d="M24.6 4H43.4V7.4H24.6Z"/></svg>',
+ mask:'<svg viewBox="0 0 34 36"><path class="yr-gold" d="M2 3C12 7 22 7 32 3C33 18 29 30 17 35C5 30 1 18 2 3Z"/><path class="yr-ink" d="M7 13C10 10 13 11 14.4 14C12 15.6 9 15.6 7 13ZM27 13C24 10 21 11 19.6 14C22 15.6 25 15.6 27 13ZM10 26C12 21 22 21 24 26C20 24 14 24 10 26Z"/></svg>',
  liner:'<svg viewBox="0 0 48 24"><path class="yr-ink" d="M2 14H46L41 22H8Z"/><path class="yr-ink" d="M10 9H38V14H10Z"/><path class="yr-gold" d="M13 2H17V9H13ZM20 2H24V9H20ZM27 2H31V9H27ZM34 2H38V9H34Z"/></svg>'};
 const YR_BAUBLE='<svg viewBox="0 0 16 24"><path d="M8 0V5" stroke="#8a6420" stroke-width="1"/><path d="M5.5 4H10.5V7.5H5.5Z" fill="#b88a2e"/><circle cx="8" cy="15" r="7.5" fill="var(--bb,#c8233a)"/><path d="M1.5 13.5C4 11.5 12 11.5 14.5 13.5" fill="none" stroke="#f7e3a0" stroke-width="1.2" opacity=".9"/><path d="M1.6 17C4 19 12 19 14.4 17" fill="none" stroke="#f7e3a0" stroke-width="1" opacity=".7"/><ellipse cx="5.2" cy="12" rx="1.8" ry="2.6" fill="#fff" opacity=".55"/></svg>';
 const YR_CHAIN='<svg viewBox="0 0 16 48"><ellipse cx="8" cy="6" rx="5.5" ry="5.2" fill="none" stroke="#c8233a" stroke-width="3"/><rect x="6.3" y="9.5" width="3.4" height="11" rx="1.7" fill="#e2b75a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="24" rx="5.5" ry="5.2" fill="none" stroke="#2f6b6a" stroke-width="3"/><rect x="6.3" y="27.5" width="3.4" height="11" rx="1.7" fill="#c8233a" stroke="#7a1428" stroke-width=".5"/><ellipse cx="8" cy="42" rx="5.5" ry="5.2" fill="none" stroke="#e2b75a" stroke-width="3"/></svg>';
@@ -12716,7 +12958,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","post","who","gap","prompt","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","prompt","tf","pink","ransom"]],
  ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
@@ -13435,6 +13677,75 @@ CH.clsQ=t=>{V.clsQ=t.value;rerender()};CH.clsE=t=>{V.clsE=t.value;rerender()};
 function boardRefresh(){if(ROUTE.v==="classroom"&&V.cls==="explode")rerender()}
 CH.clsP=t=>{V.clsP=t.value;rerender()};
 
+/* ================= THE CLASS WORD =================
+   Three words on the board give every device in the room the same ten questions, with nothing sent anywhere: the words are the quiz.
+   Each word stands for five bits, so three hold what the teacher chose (how far the class has read, what kind of question) and a number that
+   picks the ten. The teacher's side is a board in Classroom; the pupil's is games.word (#games.word.port-ring-bell opens it filled in).
+   Questions, marking and the review queue are those of Review today (ITEMS, itemHTML), so a missed one comes back in a few days. */
+const CW_WORDS="port ring bell lamp hat diary photograph telephone strike wages mirror counter palace brumley knighthood profits engagement door chain duty guilt conscience committee milwards whisky liner cigar curtain fire stairs scandal apron".split(" ");
+const CW_KIND=[["mix","A mixture"],["who","Who said it?"],["gap","Fill the gap"],["tf","True or false"]];
+const CW_N=10;
+/* the number and the words: the mixing step only stops two quizzes in a row from sharing their first two words */
+const cwPack=(up,kind,seed)=>{const n=(up<<13|kind<<11|seed)*20077+4711&32767;return [n>>10,n>>5&31,n&31].map(i=>CW_WORDS[i])};
+const CW_INV=(()=>{for(let i=1;i<32768;i+=2)if((i*20077&32767)===1)return i})();
+const cwRead=s=>{const w=String(s||"").toLowerCase().split(/[^a-z]+/).filter(Boolean);if(w.length!==3)return null;
+  const n=w.map(x=>x.length<3?-1:CW_WORDS.findIndex(y=>y.startsWith(x)));if(n.some(x=>x<0))return {bad:w.filter((_,i)=>n[i]<0)};
+  const v=Math.imul((n[0]<<10|n[1]<<5|n[2])-4711&32767,CW_INV)&32767;return {up:v>>13,kind:v>>11&3,seed:v&2047,words:n.map(i=>CW_WORDS[i])}};
+/* the same ten on every device: a small seeded shuffle over the items in their own order */
+function cwList(c){let s=(c.seed+1)*2654435761>>>0;const rnd=()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,s|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};
+  const act=it=>it.type==="tf"?0:+actNo((QUOTE(it.q)||{}).act)||0,kind=CW_KIND[c.kind][0];
+  const ok=Object.values(ITEMS).filter(it=>(kind==="mix"?it.type!=="pink":it.type===kind)&&(!c.up||(it.type!=="tf"&&act(it)<=c.up)));
+  const by={};ok.map(it=>[rnd(),it]).sort((a,b)=>a[0]-b[0]).forEach(([,it])=>(by[it.type]||(by[it.type]=[])).push(it));
+  const out=[],used=new Set(),ks=Object.keys(by).sort();
+  for(let i=0;out.length<CW_N&&ks.some(k=>by[k].length);i++){const it=by[ks[i%ks.length]].shift();if(it&&!used.has(it.q||it.id)){used.add(it.q||it.id);out.push(it.id)}}
+  return out}
+const cwSay=c=>`${CW_KIND[c.kind][1]}, ${c.up?"up to the end of "+actLabel(String(c.up)):"the whole play"}`;
+
+/* ---------- the pupil's side ---------- */
+VIEW_GAMES.word=(a,b)=>{
+  const st=GS.word;if(b&&!st){const c=cwRead(b);if(c&&!c.bad)GS.word=cwStart(c)}
+  const s=GS.word;
+  if(!s)return `${gameHead("Class word","Your teacher has three words on the board. Type them and your class gets the same ten questions.")}
+   <section class="panel flat cw-in"><label class="lab" for="cw-w">The three words</label><div class="row"><input class="inp cw-f" id="cw-w" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(["ring","port","door"].join(" "))}" data-in="cwType" value="${esc(V.cwT||"")}"><button type="button" class="btn pri" data-act="cwGo">Start</button></div>
+   <p class="note" id="cw-msg" role="status">${esc(V.cwMsg||"The first three letters of each word are enough.")}</p></section>`;
+  const c=s.c,name=c.words.join(" ");
+  if(s.i>=s.list.length)return `${gameHead("Class word","")}<section class="panel flat gend"><p class="cw-words sm">${c.words.map(esc).join(" <i>·</i> ")}</p><p class="big">${s.score} of ${s.list.length}</p><p>${s.wrong.length?`Look again at ${s.wrong.length===1?"this one":"these"} before the next lesson. ${s.wrong.length===1?"It":"They"} will come back in Review today.`:"Every one. Hold it up."}</p>
+   ${s.wrong.length?`<ul class="list cw-miss">${s.wrong.map(id=>{const it=ITEMS[id];return `<li>${it.type==="tf"?rich(tfOf(TF_L[it.i]).s)+` <b>${tfOf(TF_L[it.i]).a?"True":"False"}.</b>`:qchip(it.q)+` ${esc(whoName(QUOTE(it.q).who))}, ${esc(actLabel(QUOTE(it.q).act))}`}</li>`}).join("")}</ul>`:""}
+   <div class="row"><button type="button" class="btn pri" data-act="cwAgain">Same ten again</button><button type="button" class="btn" data-act="cwNew">New words</button>${goBtn("games","All games")}</div></section>`;
+  return `${gameHead("Class word",`Question ${s.i+1} of ${s.list.length}. ${cwSay(c)}.`)}<p class="note cw-now">Playing <b>${esc(name)}</b></p><section class="panel flat">${itemHTML(ITEMS[s.list[s.i]],s,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${s.i+1>=s.list.length?"See my score":"Next"}</button></div>`)}</section>`};
+const cwStart=c=>({c,list:cwList(c),i:0,score:0,ans:null,opts:{},wrong:[]});
+IN.cwType=t=>{V.cwT=t.value};
+ACT.cwGo=()=>{const c=cwRead(V.cwT);if(!c)V.cwMsg="Type all three words, with a space between them.";else if(c.bad)V.cwMsg="Check “"+c.bad.join("” and “")+"”: it is not one of the words.";else{V.cwMsg="";GS.word=cwStart(c)}rerender()};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cw-w"){e.preventDefault();V.cwT=e.target.value;ACT.cwGo()}});
+ACT.cwAns=b=>{const st=GS.word;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);rerender()};
+ACT.cwNext=()=>{const st=GS.word;st.i++;st.ans=null;if(st.i>=st.list.length){bump("word");save()}rerender()};
+ACT.cwAgain=()=>{GS.word=cwStart(GS.word.c);rerender()};
+ACT.cwNew=()=>{delete GS.word;V.cwT="";rerender()};
+gameCards.push(["word","Class word","Three words from the board, and the whole class has the same ten questions.",()=>true,()=>""]);
+
+/* ---------- the teacher's side: a board in Classroom ---------- */
+function cwBoard(){const k=Math.max(0,CW_KIND.findIndex(x=>x[0]===V.cwK)),up=k===3?0:Math.min(3,+clsUp()||0);
+  if(V.cwS==null)V.cwS=Math.floor(Math.random()*2048);const words=cwPack(up,k,V.cwS),c=cwRead(words.join(" ")),list=cwList(c),n=V.cwAt;
+  const kinds=`<span class="seg" role="group" aria-label="Questions">${CW_KIND.map(([v,l],i)=>`<button type="button" data-act="cwKind" data-v="${v}" aria-pressed="${i===k}">${l}</button>`).join("")}</span>`;
+  if(n==null)return `<div class="row">${kinds}</div><p class="cw-words">${words.map(esc).join(" <i>·</i> ")}</p><p class="board-big">Open Games, then Class word, and type these three words.</p>
+   <p class="note">Ten questions, the same on every screen: ${esc(cwSay(c).replace(/^A /,"a "))}. Nothing is sent or collected, so ask for hands up at eight, nine and ten.</p>
+   <p class="row"><button type="button" class="btn pri" data-act="cwAt" data-n="0">Go through the answers</button><button type="button" class="btn" data-act="cwWords">New words</button></p>`;
+  const it=ITEMS[list[n]],q=it.type==="tf"?null:QUOTE(it.q),t=it.type==="tf"?tfOf(TF_L[it.i]):null;
+  const ask=t?`<p class="board-big">${rich(t.s)}</p><p>${hold(`<b>${t.a?"True":"False"}.</b> ${rich(t.why)}`)}</p>`
+   :it.type==="gap"?(()=>{const g=gapOf(it.q),w=gapWord(g),i=q.text.indexOf(w);return `<p class="board-big">“${esc(q.text.slice(0,i))}_____${esc(q.text.slice(i+w.length))}”</p><p>${hold(`<b>${esc(w)}</b>. ${esc(whoName(q.who))}, ${esc(actLabel(q.act))}.`)}</p>`})()
+   :`<p class="board-big">Who said it? ${qtext(q)}</p><p>${hold(`<b>${esc(whoName(q.who))}</b>, ${esc(actLabel(q.act))}.`)}</p>`;
+  return `<p class="note">${words.map(esc).join(" · ")}. Question ${n+1} of ${list.length}.</p>${ask}<p class="row">${n>0?`<button type="button" class="btn" data-act="cwAt" data-n="${n-1}">← Back</button>`:""}${n<list.length-1?`<button type="button" class="btn pri" data-act="cwAt" data-n="${n+1}">Next →</button>`:""}<button type="button" class="btn" data-act="cwAt" data-n="">Show the words</button></p>`}
+BOARDS.splice(1,0,["word","Class word"]);
+{const _bb=boardBody;boardBody=k=>k==="word"?cwBoard():_bb(k)}
+ACT.cwKind=b=>{V.cwK=b.dataset.v;V.cwAt=null;rerender()};
+ACT.cwWords=()=>{V.cwS=Math.floor(Math.random()*2048);rerender()};
+ACT.cwAt=b=>{V.cwAt=b.dataset.n===""?null:+b.dataset.n;rerender()};
+
+/* ---------- notes for the teacher on each act, folded under the board (ACT_NOTES, src/content/actnotes.js) ---------- */
+{const NT=typeof ACT_NOTES!=="undefined"?arr(ACT_NOTES):[],_c=VIEWS.classroom;
+ const one=n=>fold(`<span class="an-a">${esc(actLabel(n.act))}</span> <span class="an-aim">${rich(n.aim,{plain:true})}</span>`,`<div class="an-g"><div><h4 class="lh">Read together</h4><p>${rich(n.read)}</p><h4 class="lh">Before you start</h4><p>${rich(n.care)}</p><h4 class="lh">Questions worth the time</h4>${plist(n.ask)}<p>${goBtn(n.go,n.gl)}</p></div>
+  <div><h4 class="lh">What pupils often write</h4><dl class="an-slips">${n.slips.map(s=>`<dt>${rich(s.t)}</dt><dd>${rich(s.fix)}</dd>`).join("")}</dl><h4 class="lh">A shorter way in</h4><p>${rich(n.light)}</p><h4 class="lh">Further</h4><p>${rich(n.far)}</p></div></div>`,{cls:"an"});
+ VIEWS.classroom=(a,b)=>{const h=_c(a,b),i=h.lastIndexOf("</section>")+10;return h.slice(0,i)+(NT.length?`<section class="an-sec"><h3 class="lh">Notes for each act</h3><p class="note">Advice from the classroom, for you and not for the board.</p>${NT.map(one).join("")}</section>`:"")+h.slice(i)}}
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
 /* the three doors: Learn the play, Practise, The exam */

@@ -182,7 +182,7 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
 - `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
-- `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices and what each may do), `WHOAMI` (questions, characters, `ins` the joke result).
+- `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices with `short`, `wait` (the stage before a choice) and options `k`, `label`, `see` (the stage after it), `effect`), `WHOAMI` (questions, characters, `ins` the joke result).
 - `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
@@ -219,6 +219,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `post.js`: `POST` (`id`, `a` the latest act it needs, `sec`, `h`, `t`, `left`). In `t`, `[right as printed]` and `[wrong>right|where the play says so]`; exactly four errors and at least three sound facts. No quotation marks in the copy, because none of it is from the play. `ADS`: small ads, three a day.
 - `heard.js`: `HEARD` (`q` bank id, `then`, `facts` three, `k` the one that matters, `now`, `use`).
 - `pack.js`: `PACK`, past question id to every bank line that would earn its place. Add a line here when a past question is added. A judgement, never described as AQA's.
+- `actnotes.js`: `ACT_NOTES`, the teacher’s page for each act (`aim`, `read`, `care`, `slips` of `t` and `fix`, `ask`, `go` and `gl`, `light`, `far`). A slip is a pupil’s wrong idea in plain words, without quotation marks.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
 
 ## Ids and checks

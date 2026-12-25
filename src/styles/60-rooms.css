@@ -98,10 +98,6 @@ mark.ao sup{font-family:var(--f-type);font-size:max(var(--fmin),.66em);margin-ri
 .ord-seq,.ord-pool{list-style:none;padding:0;display:grid;gap:7px}
 .ord-item{display:flex;gap:8px;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--index);border-radius:2px;padding:9px 11px;min-height:44px;color:var(--ink)}
 .ord-slot.right .ord-item{border-color:var(--good)}.ord-slot.wrong .ord-item{border-color:var(--bad)}
-.ledger .slider-row{margin:0 0 16px}.slider-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-head);font-weight:700}
-.shares{list-style:none;padding:0}.shares li{display:grid;grid-template-columns:7em 1fr 3em;gap:8px;align-items:center;margin:5px 0}
-.share-bar{display:block;height:12px;background:var(--blush);border-radius:2px;overflow:hidden}.share-bar i{display:block;height:100%;background:var(--red)}
-.share-n{font-family:var(--f-type)}
 .interrogate .inspector-asks,.inspector-asks{position:relative;padding:14px 16px 14px 78px;min-height:84px;background:var(--note-bg);color:var(--note-ink);border-radius:2px;margin-bottom:12px}
 .inspector-asks::before{content:"";position:absolute;left:10px;bottom:0;width:58px;height:74px;background:var(--note-ink);opacity:.9;-webkit-mask:var(--sil-inspector) center bottom/contain no-repeat;mask:var(--sil-inspector) center bottom/contain no-repeat}
 .ask{font-family:var(--f-hand);font-style:italic;font-size:1.15rem}
@@ -169,7 +165,7 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .sw-dlg textarea{width:100%}.sw-cats{list-style:none;padding:0}.sw-cat{border-top:1px solid var(--rule);padding:6px 0}
 .sw-warn{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:2px solid var(--bad);border-radius:var(--radius);padding:11px;z-index:100;box-shadow:var(--lift)}
 /* toast: a ticket handed over */
-.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600;border-left:6px solid var(--red)}
+.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600}
 .t-undo{background:none;border:1.5px solid currentColor;color:inherit;border-radius:var(--round);margin-left:8px;padding:3px 10px;min-height:32px}
 /* Edna, in from the hall with the tray: she stands in the drawing room in the masthead, never over the page */
 .edna-peek{position:absolute;z-index:2;right:13%;bottom:0;height:88%;min-width:24px;aspect-ratio:66/106;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;

@@ -89,33 +89,42 @@ VIEW_GAMES.seat=()=>{
   const right=m.present,ok=st.checked&&SEAT_WHO.every(w=>!!on[w]===right.includes(w));
   return `${gameHead("Seating plan",`Moment ${st.i+1} of ${ms.length}. Score ${st.score}. ${SET_L.intro||""}`)}<section class="panel flat">
   <h3 class="lh">${esc(m.title)} <span class="chip">${esc(actLabel(m.act))}</span></h3>
-  <div class="seat-plan" role="group" aria-label="Who is in the room">${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
-   return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${sel?"In the room":"Not here"}</small></button>`}).join("")}<div class="seat-table" aria-hidden="true"></div></div>
-  ${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
-   :`<p class="note">Tap everyone who is on stage at this moment. Edna comes and goes, so she is not counted.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</section>`};
+  <div class="tb-room"><div class="seat-plan" role="group" aria-label="Who is in the room">${typeof ART!=="undefined"&&ART.laid?ART.laid()+ART.laid(true):""}${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
+   return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${st.checked&&bad?(sel?"Not in the room":"Was in the room"):sel?"In the room":w==="inspector"?"By the door?":"Empty chair"}</small></button>`}).join("")}</div>
+  <div class="tb-say">${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><p class="note" data-d="2">Who is missing, and what does that let the others say?</p><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
+   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The chairs are only a drawing: the play never says who sits where.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</div></div></section>`};
 ACT.seatTog=b=>{const st=GS.seat;st.pick[b.dataset.w]=!st.pick[b.dataset.w];rerender()};
 ACT.seatCheck=()=>{const st=GS.seat,m=SET_L.moments.filter(x=>frAllowed(x.act))[st.i];st.checked=true;const ok=SEAT_WHO.every(w=>!!st.pick[w]===m.present.includes(w));if(ok)st.score++;toastQ(ok?"right":"wrong");rerender()};
 ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
 
 /* ---------- Direct it ---------- */
+/* one cue at a time beside the model stage (src/art/54-model.js); V.dirAt is the cue being looked at. With all six chosen the page adds
+   the whole evening as six small pictures and the programme note. */
 const dirPick=id=>nb("direct."+id);
+const dirAll=()=>Object.fromEntries(DIR_L.choices.map(c=>[c.id,dirPick(c.id)||""]));
+const dirSee=c=>{const o=c.options.find(x=>x.k===dirPick(c.id));return (o&&o.see)||c.wait||""};
 VIEW_GAMES.direct=()=>{
   if(!DIR_L||!arr(DIR_L.choices).length)return `${gameHead("Direct it","")}${empty("No choices yet")}`;
-  const cs=DIR_L.choices,done=cs.filter(c=>dirPick(c.id)).length,all=done===cs.length;
-  const note=all?cs.map(c=>{const o=c.options.find(x=>x.k===dirPick(c.id));return o?o.effect:""}).filter(Boolean):[];
+  const cs=DIR_L.choices,done=cs.filter(c=>dirPick(c.id)).length,all=done===cs.length,picks=dirAll();
+  if(V.dirAt==null)V.dirAt=Math.max(0,cs.findIndex(c=>!dirPick(c.id)));
+  const n=Math.min(V.dirAt,cs.length-1),c=cs[n],pk=dirPick(c.id),o=c.options.find(x=>x.k===pk),pic=(k,s)=>typeof ART!=="undefined"&&ART.model?ART.model(k,picks,s):"";
   return `${gameHead("Direct it",DIR_L.intro||"")}
-  <p class="note" role="status">${done} of ${cs.length} choices made.</p>
-  ${cs.map(c=>{const pk=dirPick(c.id),o=c.options.find(x=>x.k===pk);
-   return `<section class="panel flat dir-choice" data-choice="${esc(c.id)}"><h3 class="lh">${esc(c.title)}</h3>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}
-   <div class="choices" role="group" aria-label="${esc(c.title)}">${c.options.map(x=>`<button type="button" class="opt${pk===x.k?" right":""}" data-act="dirPick" data-c="${esc(c.id)}" data-k="${esc(x.k)}" aria-pressed="${pk===x.k}">${esc(x.label)}</button>`).join("")}</div>
-   ${o?`<div class="gfb"><p><b>One effect:</b> ${rich(o.effect)}</p></div>`:""}</section>`}).join("")}
-  ${all?`<section class="panel flat dir-note"><h3 class="lh">Your programme note</h3><p class="note">Your choices, in the order you made them, with what each may do. Write your own version underneath.</p><ol class="list">${note.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>
-   <label class="lab" for="${fid("notes.direct.note")}">In your own words</label>${ta("notes.direct.note","Two sentences for the programme: one choice you made, and what it does to the audience.",4,"Your programme note")}
-   <div class="row"><button type="button" class="btn" data-act="dirReset">Start again</button></div></section>${nowUse("direct")}`:""}`};
+  <section class="md" aria-label="The model stage">
+   <figure class="md-fig">${pic(c.id)}<figcaption role="status">${esc(dirSee(c))}</figcaption></figure>
+   <div class="md-side-p dir-choice" data-choice="${esc(c.id)}"><p class="count">Cue ${n+1} of ${cs.length}</p><h3 class="lh">${esc(c.title)}</h3>${c.qid&&QUOTE(c.qid)?`<p>${qchip(c.qid)}</p>`:""}
+    <div class="choices md-ch" role="group" aria-label="${esc(c.title)}">${c.options.map(x=>`<button type="button" class="opt${pk===x.k?" right":""}" data-act="dirPick" data-c="${esc(c.id)}" data-k="${esc(x.k)}" aria-pressed="${pk===x.k}">${esc(x.label)}</button>`).join("")}</div>
+    ${o?`<div class="gfb"><p><b>One effect:</b> ${rich(o.effect)}</p></div><p class="note" data-d="3">Now argue for the choice you did not make. Which words in the play would you use?</p>`:""}
+    <div class="row">${n>0?`<button type="button" class="btn" data-act="dirAt" data-n="${n-1}">← Back</button>`:""}${n<cs.length-1?`<button type="button" class="btn${o?" pri":""}" data-act="dirAt" data-n="${n+1}">Next cue →</button>`:""}</div></div></section>
+  <h3 class="lh md-strip-h">${all?"Your evening, in six pictures":"The six cues"}</h3>
+  <ol class="md-strip">${cs.map((x,i)=>{const y=x.options.find(z=>z.k===dirPick(x.id));return `<li><button type="button" class="md-cue" data-act="dirAt" data-n="${i}"${i===n?' aria-current="true"':""}>${pic(x.id,1)}<b>${i+1}. ${esc(x.short||x.title)}</b><span>${y?esc(y.label):"Not chosen yet"}</span></button></li>`}).join("")}</ol>
+  ${all?`<section class="panel flat dir-note"><h3 class="lh">Your programme note</h3><p class="note">Each choice, with what it may do. Write your own version beside it.</p><div class="md-note"><ol class="list">${cs.map(x=>x.options.find(z=>z.k===dirPick(x.id))).map(z=>`<li>${rich(z.effect)}</li>`).join("")}</ol>
+   <div><label class="lab" for="${fid("notes.direct.note")}">In your own words</label>${ta("notes.direct.note","Two sentences for the programme: one choice you made, and what it does to the audience.",5,"Your programme note")}
+   <div class="row"><button type="button" class="btn" data-act="dirReset">Start again</button></div></div></div></section>${nowUse("direct")}`:""}`};
+ACT.dirAt=b=>{V.dirAt=+b.dataset.n;rerender();const f=$(".md-fig");if(f&&b.classList.contains("md-cue")&&f.getBoundingClientRect().top<0)f.scrollIntoView({block:"start"})};
 ACT.dirPick=b=>{nbSet("direct."+b.dataset.c,b.dataset.k);save();const cs=DIR_L.choices;
   if(cs.every(c=>dirPick(c.id))){if(!nb("n.direct")){bump("direct");toast(quip("done","That is revision banked."))}eggDo("direct-all")}
   rerender()};
-ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));save();rerender()};
+ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));V.dirAt=0;save();rerender()};
 
 /* ---------- Guess the grade: paragraphs from the models, grades 4, 6, 8 and 9 ---------- */
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));

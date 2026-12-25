@@ -1,6 +1,6 @@
 /* ================= GAMES =================
-   #games (hub) · games.who · games.order · games.ledger · games.interrogate · games.tf · games.review.
-   Content: WHOSAID, ORDER, LEDGER, INTERROGATE, TRUEFALSE (docs/CONTENT-SCHEMA.md). Scores and ledger values live under U.notes.play / U.notes.ledger,
+   #games (hub) · games.who · games.order · games.ledger (its own file, ledger.js) · games.interrogate · games.tf · games.review.
+   Content: WHOSAID, ORDER, INTERROGATE, TRUEFALSE (docs/CONTENT-SCHEMA.md). Scores and ledger values live under U.notes.play / U.notes.ledger,
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). */
 const GS=V.game;
 const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));return l.length?l:QB.filter(q=>!q.sd&&frAllowed(q.act)).map(q=>q.id)};
@@ -16,14 +16,14 @@ const gameCards=[
  ["review","Review today","Questions that are due, then a few new ones. Ten at most.",()=>true,()=>{const n=dueToday();return n?n+" due":"Nothing due"}],
  ["gap","Fill the gap","A line with one word missing. Pick the word.",()=>GAPS.length>3,()=>{const b=best("gap","best");return b?`Best: ${b}`:""}],
  ["pink","Pink or hard?","Which lighting does this moment belong to?",()=>PNK.length>3,()=>{const b=best("pink","best");return b?`Best: ${b}`:""}],
- ["seat","Seating plan","Who is in the room at four moments of the evening?",()=>!!SET_L,()=>{return ""}],
+ ["seat","Seating plan","Who is in the room at seven moments of the evening?",()=>!!SET_L,()=>{return ""}],
  ["direct","Direct it","Six choices a director makes, and what each may do.",()=>!!DIR_L,()=>{const n=DIR_L?DIR_L.choices.filter(c=>nb("direct."+c.id)).length:0;return n?n+" of "+DIR_L.choices.length+" made":""}],
  ["grade","Guess the grade","Read a paragraph and say which grade it is.",()=>true,()=>{const s=nb("play.grade");return s&&s.total?s.right+" of "+s.total+" right":""}],
  ["quiz","Which character are you?","Eight small questions. The Inspector is not on offer.",()=>!!WAI,()=>""],
  ["cards","Postcards","A line on the front, a note to your future self on the back.",()=>true,()=>{const n=Object.values(nb("cards")||{}).filter(x=>String(x).trim()).length;return n?n+" written":""}],
  ["who","Who said it?","Read the line, name the speaker.",()=>gamePool().length>1,()=>{const b=best("who","best");return b?`Best: ${b}`:""}],
  ["order","Order the chain","Put Eva’s story in order: as it happened, then as Priestley reveals it.",()=>CHN.length>1||(ORD&&arr(ORD.items).length>1),()=>{const b=best("order","best");return b?`Best: ${b}`:""}],
- ["ledger","The Responsibility ledger","Slide to share out the responsibility, then read it two ways.",()=>true,()=>Object.keys(nb("ledger")||{}).length?"Your ledger is saved":""],
+ ["ledger","The Responsibility ledger","One pound of blame and five people. Share it out, then read it two ways.",()=>true,()=>Object.keys(nb("ledger")||{}).length?"Your ledger is saved":""],
  ["interrogate","Interrogation","The Inspector asks about a line. Answer, then reveal a model.",()=>INT_L.length>0,()=>{const n=Object.keys(nb("interrogate")||{}).length;return n?n+" answered":""}],
  ["tf","True or false","Short claims about the play: spot the false ones.",()=>TF_L.length>0,()=>{const b=best("tf","best");return b?`Best: ${b}`:""}],
  ];
@@ -85,32 +85,6 @@ ACT.ordRemove=b=>{const st=GS.order;st.seq=st.seq.filter(n=>n!==b.dataset.n);rer
 ACT.ordClear=()=>{GS.order.seq=[];rerender()};
 ACT.ordCheck=()=>{const st=GS.order,items=orderItems();st.checked=true;const right=orderRight(items,st.mode);const sc=st.seq.filter((id,i)=>right[i].id===id).length;
   const p=nb("play.order")||{};nbSet("play.order",{best:Math.max(p.best||0,sc),plays:(p.plays||0)+1});save();rerender()};
-/* --- the Responsibility ledger ---
-   LEDGER[] {id (a person), who (their name), did, power, prompts[], rv[{label,text}], share (the kind of harm)}. Slider values live in U.notes.ledger.<id>. */
-function ledgerRows(){const rows=LDG&&arr(LDG.rows||LDG.characters||(Array.isArray(LDG)?LDG:null));
-  const norm=(rows||[]).map(r=>typeof r==="string"?{id:r}:r).filter(r=>r&&(r.id||r.who)).map(r=>{const id=String(r.id||r.who);
-    return Object.assign({},r,{id,name:r.id&&r.who&&!PERSON(r.who)?r.who:whoName(id),prompts:arr(r.prompts||r.prompt),rv:arr(r.rv||r.readings)})});
-  if(norm.length)return norm;
-  return SUSPECTS.filter(id=>PERSON(id)).map(id=>({id,name:whoName(id),prompts:[],rv:[]}))}
-const ledVal=id=>{const v=nb("ledger."+id);return typeof v==="number"?v:50};
-VIEW_GAMES.ledger=()=>{
-  const rows=ledgerRows(),ids=rows.map(r=>r.id);
-  const st=gstate("ledger",()=>({shown:false}));
-  return `${gameHead("The Responsibility ledger",(LDG&&!Array.isArray(LDG)&&pick(LDG,"intro","prompt"))||"How much of Eva Smith’s story does each person carry? Read what each did, slide, then compare.")}
-  <section class="panel flat ledger">${rows.map(r=>{const id=r.id;return `<div class="slider-row" data-p="${esc(id)}"><div class="slider-top"><label class="lab" for="led-${esc(id)}">${esc(r.name)}</label><output class="mono" id="out-${esc(id)}">${ledVal(id)}</output></div>${r.did?`<p><b>What they did:</b> ${rich(r.did)}</p>`:""}${r.power?`<p><b>The power they held:</b> ${rich(r.power)}</p>`:""}${r.prompts.length?fold("Questions to ask before you slide",plist(r.prompts)):""}<input type="range" id="led-${esc(id)}" data-in="ledSlide" data-p="${esc(id)}" min="0" max="100" step="5" value="${ledVal(id)}" aria-label="${esc(r.name)}: how responsible, from 0 to 100"></div>`}).join("")}
-  <div class="ledger-shares" id="led-bars" aria-live="polite">${ledgerBars(ids)}</div>
-  <div class="row"><button type="button" class="btn pri" data-act="ledShow">${st.shown?"Hide the two readings":"Read it two ways"}</button><button type="button" class="btn" data-act="ledReset">Reset the sliders</button></div>
-  ${st.shown?`<div class="gfb">${ledgerReadings(rows,ids)}</div>`:""}</section>`};
-const ledName=id=>{const r=ledgerRows().find(x=>x.id===id);return r?r.name:whoName(id)};
-function ledgerBars(ids){const vals=ids.map(ledVal),tot=vals.reduce((a,b)=>a+b,0)||1;return `<ul class="shares">${ids.map((id,i)=>`<li><span class="share-n">${esc(ledName(id))}</span><span class="share-bar"><i style="width:${Math.round(vals[i]/tot*100)}%"></i></span><span class="mono">${Math.round(vals[i]/tot*100)}%</span></li>`).join("")}</ul><p class="note">Shares of the total you gave out.</p>`}
-function ledgerReadings(rows,ids){const vals=ids.map(ledVal),mx=Math.max(...vals),mn=Math.min(...vals);const top=ids.filter((id,i)=>vals[i]===mx),low=ids.filter((id,i)=>vals[i]===mn);
-  const sum=mx===mn?`<p>You gave everyone the same, so you have not ranked them.</p>`:`<p>You gave the most to <b>${top.map(ledName).join(" and ")}</b> and the least to <b>${low.map(ledName).join(" and ")}</b>.</p>`;
-  const per=rows.filter(r=>r.rv.length||r.share);
-  const rs=LDG&&!Array.isArray(LDG)&&arr(LDG.readings);
-  return sum+(rs&&rs.length?readingsHTML(rs):"")+(per.length?`<p class="note">The harms are not all of one kind, so a number can start an argument but cannot settle it.</p>`+per.map(r=>`<div class="led-reading"><h4 class="lh">${esc(r.name)}</h4>${r.share?`<p><b>The kind of harm:</b> ${rich(r.share)}</p>`:""}${readingsHTML(r.rv)}</div>`).join(""):(!(rs&&rs.length)?`<p class="note">Two readings are not written yet.</p>`:""))}
-IN.ledSlide=t=>{const id=t.dataset.p;nbSet("ledger."+id,+t.value);const o=$("#out-"+id);if(o)o.textContent=t.value;const bars=$("#led-bars");if(bars)bars.innerHTML=ledgerBars(ledgerRows().map(r=>r.id))};
-ACT.ledShow=()=>{GS.ledger.shown=!GS.ledger.shown;if(GS.ledger.shown){const ids=ledgerRows().map(r=>r.id),v=ids.map(ledVal);if(ids.length>1&&Object.keys(nb("ledger")||{}).length>0&&v.every(x=>x===v[0]))eggDo("ledger-equal")}rerender()};
-ACT.ledReset=()=>{ledgerRows().forEach(r=>nbSet("ledger."+r.id,50));save();rerender()};
 /* --- Interrogation --- */
 VIEW_GAMES.interrogate=()=>{
   const list=INT_L.filter(x=>QUOTE(x.qid));if(!list.length)return `${gameHead("Interrogation","")}${empty("No questions yet")}`;

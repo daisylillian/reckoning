@@ -530,6 +530,63 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
+  async "games: Direct it on the model stage"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games.direct");
+    for (let i = 0; i < 6; i++) {
+      const before = await page.innerHTML(".md-fig svg");
+      await page.locator(".md-ch .opt").first().click();
+      ok(await page.innerHTML(".md-fig svg") !== before, `cue ${i + 1}: the stage changes with the choice`);
+      if (i < 5) await page.click('.md-side-p .row .btn:last-child');
+    }
+    ok(await page.locator(".dir-note li").count() === 6, "six choices make a programme note of six");
+    await page.locator(".md-cue").nth(1).click();
+    ok(/Cue 2 of 6/.test(await page.textContent(".md-side-p")), "a small picture opens its cue again");
+    clean(errors); await ctx.close();
+  },
+  async "games: the ledger by three questions, and the laid table"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.ledger");
+    await page.locator("#led-sybil").fill("100");
+    const pence = async () => (await page.$$eval(".led-row output", o => o.map(x => x.textContent))).reduce((t, s) => t + (+(s.match(/(\d+)s/) || [0, 0])[1]) * 12 + (+(s.match(/(\d+)d/) || [0, 0])[1]), 0);
+    ok(await pence() === 240, "the shares always add up to one pound");
+    await page.click('[data-act="ledAsk"][data-k="learn"]');
+    ok(await page.inputValue("#led-sybil") === "50", "a second question starts its own page");
+    await page.locator("#led-birling").fill("100");
+    ok(/changes with the question/.test(await page.textContent("#led-cmp")), "the two answers are compared");
+    await page.click('[data-act="ledAsk"][data-k="harm"]');
+    ok(await page.inputValue("#led-sybil") === "100", "the first question keeps its own answer");
+    await goto(page, "games.seat");
+    for (const w of ["birling", "sybil", "sheila", "gerald", "eric"]) await page.click(".seat-" + w);
+    await page.click('[data-act="seatCheck"]');
+    ok(/Yes\./.test(await page.textContent(".tb-say")), "everyone but the Inspector is there for the toast");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
+  async "Class word: the board and a pupil's phone agree"() {
+    const t = await fresh(), p = await fresh(390);
+    await goto(t.page, "classroom");
+    await t.page.click('[data-act="clsUp"][data-v="1"]');
+    await t.page.click('[data-act="clsPick"][data-k="word"]');
+    const words = (await t.page.textContent(".cw-words")).split("·").map(s => s.trim());
+    ok(words.length === 3, "the board shows three words");
+    await goto(p.page, "games.word");
+    await p.page.fill("#cw-w", "port zoo bell"); await p.page.click('[data-act="cwGo"]');
+    ok(/zoo/.test(await p.page.textContent("#cw-msg")), "a wrong word is named");
+    await p.page.fill("#cw-w", words.map(w => w.slice(0, 3).toUpperCase()).join(" ")); await p.page.keyboard.press("Enter");
+    ok(/Question 1 of 10/.test(await p.page.textContent("#main")) && /end of Act 1/.test(await p.page.textContent("#main")), "three letters of each word are enough, and the act limit travels with them");
+    await t.page.click('[data-act="cwAt"][data-n="0"]');
+    let same = 0;
+    for (let i = 0; i < 10; i++) {
+      const bare = s => s.replace(/[^a-z]/gi, "").toLowerCase(), board = bare(await t.page.textContent("#board .board-big")), q = bare(await p.page.textContent("#main .game-q blockquote"));
+      if (board.includes(q.slice(0, 12)) || q.includes(board.slice(0, 12))) same++;
+      await p.page.locator("#main .opt").first().click(); await p.page.click('[data-act="cwNext"]');
+      if (i < 9) await t.page.click('#board .btn.pri');
+    }
+    ok(same === 10, `the ten questions are the same on both (${same} of 10)`);
+    ok(/of 10/.test(await p.page.textContent("#main .big")), "the pupil sees a score out of ten");
+    clean(t.errors); clean(p.errors); await t.ctx.close(); await p.ctx.close();
+  },
   async "classroom and Present"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "classroom");

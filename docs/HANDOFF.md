@@ -320,6 +320,13 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - `goole()` in `46-plates.js` is the one drawing of the Inspector for the plates and scenes: hat, neck, sloping shoulders, coat to the calf, one hand in a pocket. Chimneys on the title page run down behind the roof line.
 - Styles: `src/styles/zz-30-round.css`.
 
+- **Direct it** (in `newgames.js`): one cue at a time beside a model stage, `ART.model(cue, picks, small)` in `src/art/54-model.js`. The light chosen stays on for later cues, and an Inspector who stays is still there for the telephone. `V.dirAt` is the cue shown; choices are in `notes.direct.<id>` as before. Each option in `DIRECT` has `see` (what the stage shows) as well as `effect`.
+- **The Responsibility ledger** (`src/features/ledger.js`, taken out of `games.js`): shares are pence out of £1 and always add up. Three questions (`LED_Q`): the first saves where it always did, `notes.ledger.<id>`, the others in `notes.ledq.<question>.<id>`.
+- **Seating plan**: `ART.laid(tall)` in `src/art/55-table.js` is the table from above; the chairs are buttons placed by CSS (`zz-40-model.css`). Seven moments.
+- **Class word** (`src/features/classword.js`): `games.word[.<three-words>]` for pupils, the `word` board in Classroom for the teacher. The words carry 15 bits (acts read, kind, seed); `cwList` picks the ten with a seeded shuffle over `ITEMS`, so **changing the order or number of items changes which ten a set of words gives**. That is fine from one lesson to the next, since the words are made fresh.
+- **Notes for each act** (`src/content/actnotes.js`, `ACT_NOTES`), folded under the boards in Classroom.
+- **Through the year** has twelve days (`YR_ORDER`, `yrToday`, charms in `YR_ART`).
+
 ## The desktop scale (25 Dec 2026)
 - `src/styles/zz-90-desk.css`, from 1101px up. One root size (14.12px) scales everything, because the styles are in rem. `--page` (1320 to 1520px, 84vw) is the one page width: header, tabs, trail, page and footer all use it. Phones and tablets are untouched.
 - `--fmin` (12.5px there, 0 elsewhere) is the smallest letter: small text is written `font-size:max(var(--fmin),.78rem)`. Do the same for any new size under .9rem.

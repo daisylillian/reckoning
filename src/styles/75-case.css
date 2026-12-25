@@ -62,20 +62,6 @@
 .inspector-asks :is(.iq,.iq[role="button"]){color:var(--note-acc);text-decoration-color:currentColor}
 .interrogate .ta{font-family:var(--f-type);font-size:.98rem}
 
-/* ---------- the seating plan: chairs round the Birlings' dining table, seen from above ---------- */
-.seat-plan{row-gap:48px;padding:6px 0}
-.seat{border:1.5px solid var(--rule-2);border-radius:40px 40px 6px 6px;background:var(--card);padding:12px 8px 10px;min-height:44px;transition:transform .2s,background-color .2s}
-.seat .mount{width:58px;margin-bottom:4px}
-.seat span{font-family:var(--f-head);font-stretch:90%;font-weight:700;line-height:1.2}
-.seat small{font-family:var(--f-type);color:var(--muted)}
-.seat.on{background:var(--ticket-2);border-color:var(--red);border-width:2px}
-.seat.on small{color:var(--ink)}
-.seat.right{box-shadow:inset 0 0 0 2px var(--good)}.seat.wrong{border-style:dashed;box-shadow:inset 0 0 0 2px var(--bad)}
-.seat-table{display:block;position:absolute;z-index:-1;left:6%;right:6%;top:calc(50% - 17px);height:34px;border-radius:17px;background:var(--cv-sepia-2);box-shadow:0 4px 0 color-mix(in oklab,var(--cv-sepia-2),#000 25%)}
-.seat-table::after{content:"";position:absolute;left:8%;right:8%;top:11px;height:12px;background:var(--photo);opacity:.9;border-radius:2px}
-.seat-plan{isolation:isolate}
-@media (max-width:520px){.seat-table{display:none}.seat-plan{row-gap:10px}}
-.seat .mount{width:52px;height:auto}
 
 /* ---------- postcards: a picture postcard of 1912, its stamp perforated; the back ruled for the message ---------- */
 .pc-face{border:0;border-radius:3px;background:var(--photo);color:var(--ink);box-shadow:0 0 0 1px var(--rule),var(--lift);padding:22px 24px}

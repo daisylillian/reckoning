@@ -1,0 +1,87 @@
+/* The model stage of Direct it (src/art/54-model.js) and the page round it. */
+.md-stage{display:block;width:100%;height:auto}
+.md-l.pink{fill:#eab0a6}.md-l.hard{fill:#fff4dc}
+.md-side{fill:#1d1018;opacity:.13}.md-floor{fill:#1d1018;opacity:.24}
+.md-cone{fill:#fffdf4;opacity:.75}
+.md-dark{fill:#1d1018;opacity:.6}.md-spot{fill:#fff4dc;opacity:.34}.md-gone{opacity:.32}
+.md-front{fill:#4a1626}.md-curt{fill:#8d1a2c}.md-stage .md-gilt{fill:none;stroke:#d9a441}.md-stage .md-fold{fill:none;stroke:#5a0f1e;opacity:.6}
+.md-glow{fill:#ffdf9e;opacity:.42}
+
+.md{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:0 30px;align-items:start;margin:0 0 20px}
+.md-fig{margin:0}.md-fig figcaption{margin:8px 2px 0;font-style:italic;color:var(--muted);font-size:.98rem}
+.md-side-p .count{margin:0 0 2px}.md-side-p .lh{margin:0 0 6px;font-size:1.4rem}
+.md-ch{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}
+.md-ch .opt{text-align:left;width:100%}
+.md-strip-h{margin:18px 0 8px}
+.md-strip{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.md-cue{display:block;width:100%;height:100%;text-align:left;padding:5px 5px 8px;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);font:inherit;cursor:pointer}
+.md-cue b{display:block;margin:6px 4px 0;font-family:var(--f-poster);font-weight:600;font-size:1rem;line-height:1.2}
+.md-cue span{display:block;margin:2px 4px 0;font-size:max(var(--fmin),.84rem);line-height:1.35;color:var(--muted)}
+.md-cue:hover{border-color:var(--ink)}.md-cue[aria-current]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.md-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px}
+@media (max-width:860px){.md,.md-note{grid-template-columns:1fr}.md-side-p{margin-top:12px}.md-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (max-width:520px){.md-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the part of the picture a choice changes arrives once: the bell's rays, the look, the questions */
+@keyframes md-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes md-in{from{opacity:0}to{opacity:1}}
+.md-fig .md-pop{transform-box:fill-box;transform-origin:center;animation:md-pop .38s ease-out both}
+.md-fig .md-q{animation:md-in .2s ease-out both;animation-delay:calc(var(--i)*.13s)}
+.md-fig .md-cone,.md-fig .md-dark{animation:md-in .25s ease-out both}
+.md-fig .md-creep{animation:md-in 1.4s ease-out both}
+.md-fig .md-gone{animation:md-fade 1.6s ease-out both}
+@keyframes md-fade{from{opacity:1}to{opacity:.32}}
+html[data-calm] .md-fig *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.md-fig *{animation:none!important}}
+@media print{.md{display:none}.md-strip{grid-template-columns:repeat(3,1fr)}}
+/* a director's choice is not right or wrong, so the one chosen is marked in ink, not green */
+.md-ch .opt.right{background:color-mix(in oklab,var(--card),var(--blush) 45%);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+/* the Responsibility ledger: an account book open at two pages */
+.led-q{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.led-book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--card);border:1px solid var(--rule-2);margin:0 0 20px}
+.led-page{padding:16px 24px 20px;min-width:0}
+.led-r{border-left:3px double var(--red)}
+.led-hd,.led-row,.led-sum{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 5.2em;gap:0 16px;align-items:center}
+.led-hd{font-family:var(--f-lab);font-style:italic;color:var(--muted);font-size:max(var(--fmin),.9rem);padding:0 8px 6px;border-bottom:1.5px solid var(--red)}
+.led-hd span:last-child,.led-row output{text-align:right}
+.led-row{padding:5px 8px;border-bottom:1px solid var(--rule)}
+.led-row.on{background:color-mix(in oklab,var(--card),var(--blush) 34%)}
+.led-row output{font-family:var(--f-body);font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.led-row input{width:100%;accent-color:var(--red);min-height:28px}
+.led-n{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.led-n .mount{width:34px;flex:none;margin:0}.led-n .mount svg{width:100%;height:auto;display:block}.led-n>span:last-child{text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.22em}
+.led-n:hover>span:last-child,.led-row.on .led-n>span:last-child{text-decoration-color:var(--red)}
+.led-sum{grid-template-columns:1fr auto;padding:8px;border-bottom:3px double var(--red);font-style:italic}.led-sum b{font-family:var(--f-poster);font-style:normal;font-size:1.25rem}
+.led-cmp{margin:12px 0 0;font-size:1rem}.led-page .row{margin-top:14px}
+.led-r .lh{margin:0 0 10px;font-size:1.35rem}
+@media (max-width:860px){.led-book{grid-template-columns:1fr}.led-page{padding:14px 14px 18px}.led-r{border-left:0;border-top:3px double var(--red)}
+ .led-hd{display:none}.led-row{grid-template-columns:minmax(0,1fr) auto;padding:6px 4px 8px}.led-row .led-n{grid-column:1}.led-row output{grid-column:2;grid-row:1}.led-row input{grid-column:1/-1;min-height:32px}}
+/* the Seating plan: the Birlings' table laid for dinner, seen from above, with a chair for each person (src/art/55-table.js) */
+.tb-room{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 34px;align-items:center}
+.seat-plan{position:relative;max-width:860px;aspect-ratio:860/470;margin:6px 0}
+.seat-plan .tb{position:absolute;left:13.5%;top:50%;width:73%;height:auto;max-width:none;transform:translateY(-50%)}.seat-plan .tb.tall{display:none}
+.st .tb-wood{fill:#3a1a1c}.st .tb-cloth{fill:#fbf3e6}.st .tb-lace{fill:none;stroke:#c9b69a;stroke-dasharray:1.5 5;stroke-width:2;stroke-linecap:round}
+.st .tb-plate{fill:#fffdf8;stroke:#a8262e;stroke-width:1.6}.st .tb-ring{fill:none;stroke:#d9a441;stroke-width:1.2}.st .tb-ag{fill:#a39a90}.st .tb-glass{fill:#e9dfd0;stroke:#8d8378}.st .tb-wax{fill:#fff4dc;stroke:#c9b69a;stroke-width:.8}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;width:112px;transform:translate(-50%,-50%);padding:4px 4px 6px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.seat .mount{width:56px;margin:0 0 2px;border-radius:50%;opacity:.28;filter:grayscale(1);transition:opacity .2s}
+.seat .mount svg{display:block;width:100%;height:auto}
+.seat>span:not(.mount){font-family:var(--f-poster);font-weight:600;font-size:1rem;line-height:1.15}
+.seat small{font-size:max(var(--fmin),.8rem);color:var(--muted)}
+.seat.on .mount{opacity:1;filter:none}.seat.on small{color:var(--ink)}
+.seat:not(:disabled):hover .mount{opacity:.75}.seat.on:not(:disabled):hover .mount{opacity:1}
+.seat.right.on .mount{outline:3px solid var(--good);outline-offset:2px}.seat.wrong .mount{opacity:1;outline:3px dashed var(--bad);outline-offset:2px}.seat.wrong small{color:var(--bad);font-weight:700}
+.seat-birling{left:7%;top:50%}.seat-sybil{left:93%;top:50%}.seat-sheila{left:37.5%;top:11%}.seat-gerald{left:62.5%;top:11%}.seat-eric{left:37.5%;top:89.5%}.seat-inspector{left:76%;top:89.5%}
+.tb-say .row{margin-top:12px}
+@media (max-width:860px){.tb-room{grid-template-columns:1fr}}
+@media (max-width:560px){.seat-plan{aspect-ratio:350/545;margin:14px 0 26px}.seat-plan .tb{left:25.5%;width:49%}.seat-plan .tb.wide{display:none}.seat-plan .tb.tall{display:block}
+ .seat{width:92px}.seat-birling{left:50%;top:8%}.seat-sybil{left:50%;top:92%}.seat-sheila{left:13%;top:39%}.seat-eric{left:13%;top:62%}.seat-gerald{left:87%;top:39%}.seat-inspector{left:87%;top:72%}}
+.yr-pipe{width:42px;margin-left:-21px}.yr-pen,.yr-bottle{width:24px;margin-left:-12px}
+/* Class word: the three words, large, and the notes for each act under the board */
+.cw-words{font-family:var(--f-poster);font-weight:600;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:1.1;text-align:center;margin:26px 0 18px}
+.cw-words i{font-style:normal;color:var(--gilt);font-weight:400}.cw-words.sm{font-size:1.5rem;text-align:left;margin:0 0 6px}
+.cw-words~.board-big,.cw-words~.note{text-align:center;max-width:none}.cw-words~.row{justify-content:center}
+.cw-f{font-size:1.25rem;min-width:min(100%,17em);flex:1 1 17em;max-width:26em}.cw-now{margin:-6px 0 10px}.cw-miss{list-style:none;padding:0;text-align:center}.cw-miss li{margin:6px 0}
+.an-sec{margin:22px 0}.an>summary{display:flex;gap:14px;align-items:baseline}.an-a{font-family:var(--f-poster);font-weight:600;font-size:1.15rem;flex:none}.an-aim{color:var(--muted);font-style:italic}
+.an-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.an-g .lh{margin:12px 0 2px}.an-g p{margin:0 0 6px}
+.an-slips{margin:0}.an-slips dt{font-weight:600;margin-top:6px}.an-slips dd{margin:0 0 6px}
+@media (max-width:760px){.an-g{grid-template-columns:1fr}.an>summary{display:block}.an-a{margin-right:8px}}
+@media (min-width:1101px){.cls-tools,.cls-focus,.cls-up{display:inline-flex;margin:0 26px 10px 0;vertical-align:top}}

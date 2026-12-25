@@ -20,7 +20,7 @@ order:"In one sentence, say why Priestley does not tell Eva’s story in the ord
 gap:"Choose one line from the game and write a sentence about the word that was missing. What does that one word do?",
 pink:"Choose one line and say, in a sentence, which kind of lighting it belongs to. One reading is enough, and use a word from the line.",
 seat:"Write one sentence for a director: where would you put one person at the table, and what does that say about them?",
-direct:"Write two sentences for a programme note: one choice you made as a director, and what it does to the audience.",
+direct:"Now for an essay: name one stage direction, and write a sentence on what it may make an audience feel.",
 grade:"Take one paragraph you misjudged. Write the single sentence that would lift it a grade.",
 review:"Pick one thing you got wrong today and write it out correctly in your own words, so it sticks.",
 ledger:"Write a sentence that argues the other side from the one you slid towards. Begin with the word However.",
