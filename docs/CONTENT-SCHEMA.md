@@ -225,6 +225,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `pack.js`: `PACK`, past question id to every bank line that would earn its place. Add a line here when a past question is added. A judgement, never described as AQA's.
 - `actnotes.js`: `ACT_NOTES`, the teacher’s page for each act (`aim`, `read`, `care`, `slips` of `t` and `fix`, `ask`, `go` and `gl`, `light`, `far`). A slip is a pupil’s wrong idea in plain words, without quotation marks.
 - `qmaker.js`: `QMAKE`, the parts of Make a question (`people` with `use` and `far`, `ideas`, `alone`, `kinds`). A question’s id is its keys (`mk-far-sheila-strong`) and plans are saved under it, so never rename a key.
+- `minute.js`: `MINUTE`, the charges in Sixty seconds (`who`, `by`, `charge`, `get` three things to get in, `use` bank ids, `ban` a word they may not say, `start`, `back` the second question, `after`). The charges are made up from what happens in the play and the page says so. Nobody speaks for Eva.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
 
 ## Ids and checks

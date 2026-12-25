@@ -61,9 +61,9 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Learning and memory**
 - [x] Learn a line by losing a word at a time, with a spaced return (Learn your lines, version 52).
 - [x] Cue cards to print and cut, by person, act and theme (version 52).
-- [ ] Sort the lines: drag to a person, a theme, an act.
+- [x] Sort the lines: became First to last, one person’s lines in the order of the play (58).
 - [x] Before and after: two lines by one person, compared (version 54).
-- [ ] Mind the gap: which acts and people have you never opened?
+- [x] (58, people; the acts were already in So far) Mind the gap: which acts and people have you never opened?
 
 **For pupils who need it calmer or plainer**
 - [ ] Plain words switch on the longest pages. (Word help on tap: done, version 52.)
@@ -85,7 +85,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 
 **Fun**
 - [ ] More secrets, tied to the new pages. Edna's asides. Small ads that change daily.
-- [ ] Which side of the table: argue as a character for sixty seconds.
+- [x] (58, Sixty seconds) Which side of the table: argue as a character for sixty seconds.
 - [ ] Alibi: spot the lie in a statement.
 - [ ] A reward for the whole of Brumley lit.
 
