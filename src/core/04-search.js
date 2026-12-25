@@ -9,7 +9,9 @@ function buildIndex(){
   IDL.forEach(i=>INDEX.push({k:"Theme",t:i.name,s:i.line||"",go:"idea."+i.id}));
   CTX.forEach(c=>INDEX.push({k:"Context",t:c.title,s:c.fact||"",go:"context"}));
   QB.forEach(q=>INDEX.push({k:"Quotation",t:q.text,s:whoName(q.who)+", "+actLabel(q.act)+(q.moment?", "+q.moment:""),q:q.ex?q.id:"",go:q.ex?"":"quotes",a:q.act}));
-  Object.keys(SUB).forEach(sec=>SUB[sec]().forEach(([go,l])=>{if(!INDEX.some(x=>x.go===go))INDEX.push({k:"Tool",t:l,s:"",go})}));
+  Object.keys(SUB).forEach(sec=>SUB[sec]().forEach(([go,l])=>{if(!INDEX.some(x=>x.go===go))INDEX.push({k:"Tool",t:l.replace(/ \(\d+\)$/,""),s:"",go})}));
+  LE_L.forEach((x,i)=>INDEX.push({k:"Lesson",t:x.t,s:"Lesson "+(i+1)+". "+x.aim,go:"classroom.lesson."+x.id+"-1"}));
+  Object.keys(PS).forEach(k=>INDEX.push({k:"To print",t:PS[k].t,s:PS[k].d,go:"classroom.print."+k}));
   RVL.forEach(r=>INDEX.push({k:"Rival readings",t:r.q,s:"Two readings, and the lines for each",go:"ideas..rivals"}));
   Object.keys(TRM).forEach(k=>{const t=TERM(k);INDEX.push({k:"Term",t:t.term||k,s:t.def||"",go:"glossary"})});
   PQL.forEach(p=>INDEX.push({k:"Past question",t:p.q,s:[p.year,p.series].filter(Boolean).join(" "),go:"steps.essay."+p.id}));

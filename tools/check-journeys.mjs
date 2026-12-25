@@ -98,6 +98,48 @@ const JOURNEYS = {
     ok(await page.evaluate(() => location.hash) === "#write.thesis" && await page.$eval("#main .q-bar select", s => s.value) === qid, "Open goes back to the tool, with the same question");
     clean(errors); await ctx.close();
   },
+  async "learn your lines: five goes, a bulb, and the line comes back"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "quotes.learn.q14");
+    const press = async t => { await page.click(`#main .ln-go .btn:has-text("${t}")`); await page.waitForTimeout(120); };
+    await press("I have said it twice"); await page.click("#main .ln-gap"); ok((await page.textContent("#main .ln-back")).length > 2, "a gap shows its word");
+    await page.click("#main .ln-go .btn.pri"); await page.waitForTimeout(120); await press("Check"); await press("I had it");
+    await page.fill("#ln-t", "Community and that nonsence"); await page.keyboard.press("Enter"); await page.waitForTimeout(120);
+    ok((await page.textContent("#main .ln-miss")) === "all" && (await page.textContent("#main .ln-sp")) === "nonsense", "a missing word and a misspelt one are marked apart");
+    await press("Try it again"); await page.fill("#ln-t", "community and all that nonsense"); await press("Check it"); await press("Next");
+    ok(/comes back tomorrow/.test(await page.evaluate(() => { document.querySelector("#main .ln-u").click(); return document.querySelector("#main .ln-end").textContent; })), "it comes back tomorrow");
+    ok(await page.$$eval("#main .lb.a", l => l.length) === 1, "one bulb is lit");
+    await page.waitForTimeout(500); await page.evaluate(() => { const k = "rk-u-notes", n = JSON.parse(localStorage.getItem(k)); n.learn.q14 = n.learn.q14.replace(/\d+$/, d => +d - 1); localStorage.setItem(k, JSON.stringify(n)); });
+    await page.reload(); await goto(page, "quotes.learn"); ok(await page.$("#ln-t") !== null, "the next day it asks for the line from memory");
+    await page.fill("#ln-t", "community and all that nonsense"); await press("Check it"); await press("Carry on"); await page.waitForTimeout(500); ok(await page.evaluate(() => /^2\|/.test(JSON.parse(localStorage.getItem("rk-u-notes")).learn.q14)), "known twice, so it waits longer");
+    clean(errors); await ctx.close();
+  },
+  async "classroom: a lesson runs step by step, and a sheet has its own answers"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "classroom.lesson"); await page.click("#main .le-c"); await page.waitForTimeout(150);
+    for (let i = 0; i < 5; i++) { await page.click("#main .sn-nav .btn.pri"); await page.waitForTimeout(100); }
+    ok((await page.textContent("#main .sn-t h2")) === "Before you go", "six steps to the end");
+    await page.click("#main .sn-nav .btn.pri"); await page.waitForTimeout(100); ok(/photograph-1$/.test(page.url()), "and on to the next lesson");
+    for (const k of ["quiz", "gaps", "cards", "look", "plan", "paper", "board", "post"]) { await goto(page, "classroom.print." + k);
+      for (const h of [0, 1, 2]) { await page.evaluate(n => { const b = document.querySelectorAll('#main [data-act="psHelp"]')[n]; if (b) b.click(); }, h); await page.waitForTimeout(40);
+        const over = await page.$$eval("#main .ps-page", l => l.filter(p => p.scrollHeight > p.clientHeight + 2 || [...p.querySelectorAll(".ps-in *")].some(e => e.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom + 2)).length); if (over) ok(false, k + " fits its page at help " + h); } }
+    await goto(page, "classroom.print.quiz"); const bad = await page.evaluate(() => { const [q, a] = [...document.querySelectorAll("#main .ps-page")].map(p => [...p.querySelectorAll(".ps-ol > li")].map(x => x.textContent)); return q.slice(4, 7).filter((t, i) => !/True or false/.test(t) || !/^(True|False)\./.test(a[i + 4])).length + (q.length === 10 && a.length === 10 ? 0 : 10); });
+    ok(bad === 0, "ten questions and ten answers of the same kinds");
+    const same = async () => page.$$eval("#main .ps-page", l => { const g = [...l[0].querySelectorAll(".ps-gap,.ps-big")].length, A = [...l[1].querySelectorAll("li")].map(x => x.textContent.toLowerCase()), Q = [...l[0].querySelectorAll(".ps-big")].map(p => p.textContent.toLowerCase().replace(/[“”]/g, "").split(/\s+/).filter(w => w.length > 3)); return g && Q.every((ws, i) => ws.every(w => A[i].includes(w))); });
+    await goto(page, "classroom.print.gaps"); await page.click('#main [data-act="psHelp"][data-v="0"]'); await page.waitForTimeout(100); ok(await same(), "the answers belong to the lines on the sheet");
+    await page.click('#main [data-act="psNew"]'); await page.waitForTimeout(100); ok(await same(), "and still do in another version");
+    clean(errors); await ctx.close();
+  },
+  async "word help: a hard word explains itself, once a page, and can be kept or switched off"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "person.birling"); const w = await page.$eval("#main .wh", x => x.textContent);
+    await page.click("#main .wh"); ok((await page.textContent("#whp b")) === w, "the slip names the word");
+    await page.click('#whp [data-act="whKeep"]'); await page.waitForTimeout(100); ok(await page.$("#whp") === null, "keeping it closes the slip");
+    await page.focus("#main .wh"); await page.keyboard.press("Enter"); ok(await page.$("#whp") !== null, "it opens from the keyboard"); await page.keyboard.press("Escape"); ok(await page.$("#whp") === null && await page.evaluate(() => document.activeElement.className) === "wh", "and Escape goes back to the word");
+    await goto(page, "book"); ok((await page.textContent("#main .bk-wall")).toLowerCase().includes(w.toLowerCase()), "the word is in the notebook");
+    await page.click("#t-settings"); await page.click('#disp-panel [data-k="words"]'); await goto(page, "person.birling"); ok(await page.$("#main .wh") === null, "Settings turns it off");
+    clean(errors); await ctx.close();
+  },
   async "notes survive a reload"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "quotes");

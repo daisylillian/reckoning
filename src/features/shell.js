@@ -48,7 +48,7 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 /* ---------- Next step: every page ends with one (pages that make their own keep theirs) ---------- */
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
- quotes:[["Test yourself on them","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
+ quotes:[["Learn your lines","Five short goes at one line, until you can type it.",go_("quotes.learn")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  chain:[["Trace a person through the play","See who carries the weight, act by act.",go_("trace")],["Order the chain","Put Eva’s story in order, both ways.",go_("games.order")]],
  trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Weigh the evidence","Test a claim against the lines.",go_("quotes.weigh")]],
  arcs:[["Trace one person","Follow them line by line.",go_("trace")],["Responsibility ledger","Share out the blame, then argue the other side.",go_("games.ledger")]],
@@ -62,6 +62,7 @@ const NEXT_DEFAULT={
  edna:[["Back to the play","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
+ "quotes.learn":[["From the prompt corner","Six lines, from their first letters.",go_("games.prompt")],["Write a sentence","Use the line you have just learned.",go_("write.upgrade")]],
  "quotes.weigh":[["Interpretation clinic","Repair a sentence that says too much.",go_("quotes.clinic")],["Rival readings","Two readings, and the lines for each.",go_("ideas..rivals")]],
  "quotes.clinic":[["Sentence upgrade","Turn a weak sentence into a strong one.",go_("write.upgrade")],["AO check","Check your own paragraph.",go_("write.check")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","The calmer route, one small step at a time.",go_("steps")]],

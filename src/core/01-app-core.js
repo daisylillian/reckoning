@@ -20,7 +20,7 @@ function load(){
   Object.keys(U_FIELDS).forEach(f=>{const v=lsJSON("rk-u-"+f);if(v!==undefined&&Array.isArray(v)===Array.isArray(U_FIELDS[f]))o.U[f]=v});
   return o}
 const STORED=load();
-const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
+const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,words:true,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
 const S=Object.assign({},S_DEFAULTS,STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in S_DEFAULTS?S_DEFAULTS[k]:null});
@@ -180,7 +180,7 @@ function dispPanel(){
    <div class="dp-tg">
      ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}${tgBtn("tglS","contrast","High contrast",S.contrast,"Black and white, stronger colours, no paper texture")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
-     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
+     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","words","Word help",S.words!==false,"A dotted line under hard words. Press one for its meaning")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Morning light, for a page that is not an evening")}</div>
    </div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
@@ -192,8 +192,8 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
+const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser",classroom:"Classroom"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
@@ -215,7 +215,7 @@ function routeTitle(r){
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
-  if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
+  if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g.replace(/ \(\d+\)$/,"")}
   return PAGE_TITLES[r.v]||r.v}
 /* Your trail: the last 30 pages opened (key, title, time), newest first, kept in U.notes.trail */
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
@@ -244,6 +244,7 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{runFoot(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
+  try{whClose();wordHelp($("#main"))}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
@@ -318,7 +319,7 @@ ACT.setSpacing=b=>{S.spacing=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="curtain")try{curtainRise()}catch(e){}};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big","words"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
 ACT.tglTimed=()=>{S.timed=timedOn()?"off":"on";applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();rerender()};
 ACT.stepsBtn=()=>{if(ROUTE.v==="steps")go(V.fullKey&&V.fullKey!=="steps"?V.fullKey:"home");else go("steps")};

@@ -228,3 +228,8 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ## Exam practice (`writing.js`)
 `SLIPS` `{id, pq, d, t, slips:[[job, sentence]], stray?:[sentence, why], next}`: a paragraph in the right order. Each sentence needs a word that points back (this, that, she, yet), so that only one order works. `ENDS` `{id, pq, k:"open"|"end", o:[{t, ok?, why}] (three, one right), start}`. `PROOF` `{id, d, t, p}` with six `{wrong|right|why}`. `CHOICE` one line for each past question on what its wording asks for. `check:quotes` checks all four.
 
+## Added in version 52
+- `LESSONS` (`lessons.js`): six lessons, `{id, t, act, scene, aim, start:[[q, a]×3], words:[[word, meaning]], read:{what, parts[], jobs[3]}, line (a QUOTES id), write:{q, frame, more}, exit:{q, a}, notes[6]}`. A job is written `Topic: what to listen for`.
+- `PLAIN` (`plainwords.js`): `["form form form", "plain meaning"]`. One meaning per entry, in words easier than the word itself.
+- `QUOTES` is in the order of the play. Keep it so.
+

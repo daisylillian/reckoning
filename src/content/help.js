@@ -49,7 +49,7 @@ const HELP=[
 {id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",go:"edna",body:[
 "Edna, the maid, has a list of secrets hidden around the guide. Some are words to type. Some are things to tap or hold. Each tells you something true about a line in the play, and each has a hint if you are stuck."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board."]},
+"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has eight sheets, each with three amounts of help and an answers page."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present makes the text of any page larger for a board. It is in the bar on a computer and in Settings on a phone."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[

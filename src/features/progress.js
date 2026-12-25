@@ -17,6 +17,7 @@ const SEALS=[
  ["magpie","Magpie","Keep five lines in your notebook",()=>U.saved.length>=5],
  ["regular","Regular","Finish Review today five times",()=>cnt("review")>=5],
  ["gap-filler","Gap filler","Fill ten gaps in lines",()=>cnt("gap")>=10],
+ ["understudy","Understudy","Learn five lines by heart",()=>QB.filter(q=>lnState(q.id)).length>=5],
  ["lighting","Lighting designer","Sort the lighting in Pink or hard?",()=>cnt("pink")>=1],
  ["director","Director","Make all six choices in Direct it",()=>cnt("direct")>=1],
  ["fair","Fair-minded","Weigh five claims",()=>cnt("weigh")>=5],

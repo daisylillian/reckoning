@@ -44,6 +44,7 @@ function nbSoFar(){
   const P=progressStats(),got=sealsEarned(),due=dueToday(),all=QB.filter(q=>q.ex).length,bar=(n,t)=>`<span class="meter-bar"><i style="width:${Math.min(100,Math.round(n/Math.max(1,t)*100))}%"></i></span>`;
   return `<aside class="bk-far" aria-label="So far"><h3>So far</h3>
    <p class="bk-acts2">${ACTL.map(a=>`<button type="button" class="bk-door${U.studied["act."+a.n]?" open":""}" data-go="act.${a.n}" aria-label="${esc(actLabel(a.n))}: ${U.studied["act."+a.n]?"read":"not read yet"}">${ART.notebook?ART.notebook.door(!!U.studied["act."+a.n]):""}<small>${esc(actLabel(a.n))}</small></button>`).join("")}</p>
+   <p><b>${lnCore().filter(lnState).length}</b> of ${lnCore().length} core lines <button type="button" class="link" data-go="quotes.learn">learned</button>${bar(lnCore().filter(lnState).length,lnCore().length)}</p>
    <p><b>${P.looked}</b> of ${all} lines looked at closely${bar(P.looked,all)}</p>
    <p><b>${got.length}</b> of ${SEALS.length} seals earned${bar(got.length,SEALS.length)}</p>
    <p><b>${U.eggs.length}</b> of ${EGGS.length} secrets found <button type="button" class="link" data-go="edna">Edna’s list</button></p>

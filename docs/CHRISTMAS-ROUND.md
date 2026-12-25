@@ -47,7 +47,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] Introductions and endings: six ways to open, six to close, with what each commits you to.
 - [x] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
 - [ ] Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
-- [ ] A 45-minute paper to print, with two questions and lines.
+- [x] A 45-minute paper to print, with two questions and lines (version 52).
 
 **Accuracy (existing content as well as new)**
 - [x] First pass (25 Dec): 23 slips corrected across the content files, most of them which act or moment a line belongs to and who is in the room. Class word notes, sections.js and past-question wordings were not covered.
@@ -57,20 +57,20 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [ ] Readings labelled as readings; nothing stated as certain that the play leaves open.
 
 **Learning and memory**
-- [ ] Quotation of the week with a spaced return; learn a line by losing a word at a time.
-- [ ] Cue cards to print and cut, by person and by theme.
+- [x] Learn a line by losing a word at a time, with a spaced return (Learn your lines, version 52).
+- [x] Cue cards to print and cut, by person, act and theme (version 52).
 - [ ] Sort the lines: drag to a person, a theme, an act.
 - [ ] Before and after: two lines by one person, what moved?
 - [ ] Mind the gap: which acts and people have you never opened?
 
 **For pupils who need it calmer or plainer**
-- [ ] Plain words switch on the longest pages. Word help on hover or tap for hard words (portentous, solidity, prejudice).
+- [ ] Plain words switch on the longest pages. (Word help on tap: done, version 52.)
 - [ ] Hear it on every quotation, with a slow speed.
 - [ ] Keyboard and screen reader walk through every new tool.
 
 **Teachers**
-- [ ] Lesson starters by act, five minutes each, one button to the board.
-- [ ] Printables: seating plan, case board, Evening Post, ledger, cue cards.
+- [x] A whole lesson: six lessons that read the play, each beginning with a starter (version 52).
+- [x] Things to print: eight sheets with three amounts of help and answers (version 52). Not made: seating plan, ledger.
 - [ ] Lucky dip: name picker without names (seat numbers).
 - [ ] A board for each new tool.
 
