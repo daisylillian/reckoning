@@ -336,3 +336,10 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - Present stays large (20px) and `#board` keeps its old size through `zoom`.
 - Fixed on the way: a pressed Present or Recall in the toolbar was white on white.
 - Check at 1520 by 650 as well as 1280 and 390.
+
+## Look closer in three parts, and the wording pass (25 Dec 2026)
+- `core/03-explode.js`: `EX_PARTS` (lens, method, write), kept for the visit in `V.exPart`; `ACT.exPart` switches. Every part is in the DOM and the others are `hidden`. `ACT.showModel` reads its button's `data-lab` and `data-hide`.
+- **Who hears it**: `HEARS` (`src/content/hears.js`) lists who is on stage for each quotation, with a staging note; `exHears` draws it with `ART.hears` (`src/art/56-hears.js`). The wall turns from pink to plain at q17. A line whose company is not certain (q57) is left out: do not guess. `check:quotes` checks the ids.
+- The writing box saves in `U.notes.lens.<id>.w`. The styles are in `zz-60-look.css`.
+- **Wording**: `/this may encourage us|is positioned/` had been in nearly every note; each of the 62 has its own sentences now, and `into` is a model of two or three sentences, as the task asks. The unused `how` field has gone. Interrogation items have `model` (an honest answer in character, made up) and `shows` (what the line shows).
+- A quotation that opens a sentence may take a capital (`segOk` in `tools/check.mjs`).

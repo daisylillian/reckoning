@@ -64,3 +64,5 @@ npm run check          # build, then views, journeys and saved work
 | 44 | 25 Dec 2026 | 1798160069-0633 | The laptop scale: smaller lettering and a shorter header on a page as wide as before, with closed sections two to a row; a pressed Present or Recall can be read again. |
 | 45 | 25 Dec 2026 | 1798160774-b240 | The Christmas round, fourth set: Direct it on a model stage, the Responsibility ledger as an account book with three questions, the Seating plan as a laid table, Class word, notes for each act, five more days through the year. |
 | 46 | 25 Dec 2026 | 1798161447-e163 | 23 slips of fact corrected: which act or moment some lines belong to, who is in the room, and small counts and dates. |
+| 47 | 25 Dec 2026 | 1798177050-173f | The existing games rebuilt on one shared round: pictures, beads for the score, the missed ones again, a Harder switch, keyboard play. |
+| 48 | 25 Dec 2026 | 1798177923-ab4b | Look closer in three parts, with a stage showing who hears each line, plain words and a box to write in. The notes on all 62 quotations, the grade 9 models and the Interrogation answers reworded. |

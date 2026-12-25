@@ -36,9 +36,10 @@ let nq = 0;
 /* a quotation segment (the text between « » or “ ”) must be inside one bank entry; “…” may join two exact fragments */
 const segOk = seg => String(seg).split(/\s*(?:…|\.\.\.)\s*/).every(part => {
   part = flat(part).replace(/^[«“‘"]+|[»”’"]+$/g, "").replace(/[.,;:!?]+$/, "").replace(/^[.,;:!?]+/, "").trim();
-  return !part || BANK.some(b => b.includes(part));
+  /* a quotation that opens a sentence may take a capital */
+  return !part || BANK.some(b => b.includes(part) || b.includes(part[0].toLowerCase() + part.slice(1)));
 });
-const FIELDS = ["says", "method", "how", "context", "arg", "earlier", "later", "into", "rv", "w", "st"];
+const FIELDS = ["says", "method", "context", "arg", "earlier", "later", "into", "rv", "w", "st"];
 QUOTES.forEach(q => {
   const at = `quote ${q.id}`;
   if (!q.text || typeof q.text !== "string") bad(`${at}: no text`);
@@ -92,6 +93,7 @@ QUOTES.forEach(q => { if (q.ex) walk(q.ex, `quote ${q.id}.ex`, "", null); if (q.
     Object.keys(o).forEach(k => { if (!L5.includes(k)) bad(`quote ${q.id}.${f}.${k}: not one of ${L5.join(", ")}`); });
   })); }
 // the bank's reference lists
+Object.entries(C.HEARS || {}).forEach(([id, h]) => { if (!BY[id]) bad(`HEARS: ${id} is not in QUOTES`); if (!Array.isArray(h.on) || !h.on.length || h.on.some(p => !WHOS.includes(p) || p === "eva")) bad(`HEARS ${id}: on must list people who are on stage`); if (BY[id] && h.on.includes(BY[id].who)) bad(`HEARS ${id}: the speaker is listed as a listener`); if (!String(h.n || "").trim()) bad(`HEARS ${id}: needs n`); });
 (C.WHOSAID || []).forEach(id => { if (!BY[id]) bad(`WHOSAID: ${id} is not in QUOTES`); });
 (C.PEOPLE || []).forEach(p => { ["key"].forEach(k => (p[k] || []).forEach(id => { if (!BY[id]) bad(`PEOPLE ${p.id}.${k}: ${id} is not in QUOTES`); })); if (p.foil) { const f = typeof p.foil === "string" ? { id: p.foil } : p.foil; if (!f || !PEOPLE_IDS.has(f.id)) bad(`PEOPLE ${p.id}.foil: ${f && f.id} is not a person`); else if (typeof p.foil === "object" && !String(f.why || "").trim()) bad(`PEOPLE ${p.id}.foil needs a why`); } });
 (C.IDEAS || []).forEach(i => (i.pastq || []).forEach(id => { if (!PQ_IDS.has(id)) bad(`IDEAS ${i.id}.pastq: ${id} is not in PASTQ`); }));

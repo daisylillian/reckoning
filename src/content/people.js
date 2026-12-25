@@ -5,7 +5,7 @@ role:"A plain-suited visitor who investigates a death one person at a time, then
 arc:"unchanged",path:["arrives","interrogates","warns"],
 prop:"The photograph, shown to one person at a time and never to the whole room",
 first:"q18",
-summary:"Priestley uses the Inspector to put the family, and the audience, on trial and to voice his socialist message. He controls the evening: one line of inquiry, one person at a time. He gets his authority from attention, silence and timing, not from rank or volume. His identity is never settled: police officer, ghost, conscience or Priestley himself are all possible readings, and the play withholds proof of any of them. What it does show is that his moral challenge survives the doubt about who he is.",
+summary:"The Inspector puts the family on trial, and the audience with them. Priestley also uses him to voice a socialist message. He controls the evening: one line of inquiry, one person at a time. His authority comes from attention, silence and timing, in a house where everyone else depends on rank. His identity is never settled: police officer, ghost, conscience or Priestley himself are all possible readings, and the play withholds proof of any of them. What it does show is that his moral challenge survives the doubt about who he is.",
 byAct:{
 1:"He arrives as the doorbell cuts off Birling’s speech, and the light turns brighter and harder. He makes the death physical and specific, then draws out Birling’s and Sheila’s parts in a chain of events, and ends the act on a name that makes Gerald flinch.",
 2:"He lets Gerald tell his own story, then turns patiently to Sybil. He does not shout; he waits and repeats her own words until she walks into a trap of her own making, and Eric arrives.",
@@ -24,7 +24,7 @@ role:"Prosperous manufacturer, former Lord Mayor and magistrate, desperate for a
 arc:"unchanged",path:["smug","rattled","relieved"],
 prop:"The port and the cigar: the comforts he serves himself while he lectures the young",
 first:"q03",
-summary:"Priestley uses Birling to satirise selfish capitalism. He is new money who hopes for a knighthood, a man who treats wages as costs and workers as replaceable. His confident predictions about the Titanic and peace are wrong, which means the audience stops trusting him on the question that matters. He is not stupid commercially, but he is fatally overconfident in treating commercial success as general wisdom. When the Inspector leaves and punishment seems unlikely, he is the first to relax.",
+summary:"Birling is Priestley’s satire of selfish capitalism. He is new money, and hopes for a knighthood. He treats wages as costs and workers as replaceable. His confident predictions about the Titanic and peace are wrong, which means the audience stops trusting him on the question that matters. He is a capable businessman who has mistaken being good at business for being wise. When the Inspector leaves and punishment seems unlikely, he is the first to relax.",
 byAct:{
 1:"He dominates the room with toasts, advice and predictions about unsinkable ships and the impossibility of war. The doorbell cuts off his creed that a man should look after himself and his own. He admits sacking Eva for leading a strike for higher pay, and says the decision was his duty.",
 2:"He protests at his wife being questioned, and the Inspector answers that public men have responsibilities as well as privileges. He is mostly an anxious spectator while the focus moves to Sybil.",
@@ -42,7 +42,7 @@ role:"Arthur’s wife, his social superior by birth, and a prominent member of t
 arc:"unchanged",path:["certain","shaken","recovered"],
 prop:"The dining table at which she presides (the play’s own picture of her authority)",
 first:"q04",
-summary:"Priestley uses Sybil to expose class prejudice and the hypocrisy of charity. She chairs the committee that turned Eva away, and she let personal dislike (Eva called herself Mrs Birling) shape a decision about someone in desperate need. Her language is formal, polite and full of class labels, and politeness becomes the way she excludes. Her tragedy is a trap she builds herself: she demands that the father of the child be found and blamed, not knowing he is her son.",
+summary:"Priestley uses Sybil to expose class prejudice and the hypocrisy of charity. She chairs the committee that turned Eva away, and she let personal dislike (Eva called herself Mrs Birling) shape a decision about someone in desperate need. Her language is formal, polite and full of class labels, and she can shut a person out without raising her voice. She walks into a trap she has built herself: she demands that the father of the child be found and blamed, not knowing he is her son.",
 byAct:{
 1:"She sits at the far end of the table from her husband and corrects his manners. She takes Sheila to the drawing-room before the doorbell rings, so she misses the Inspector’s arrival and everything Sheila admits.",
 2:"She sweeps in bright and confident, speaks of “Girls of that class –” and is then questioned about the committee, where she took a desperate applicant’s name as an insult. She refuses all blame and insists that the father of the child be found and blamed. She does not realise she has condemned Eric.",
@@ -61,7 +61,7 @@ role:"The Birlings’ daughter, newly engaged to Gerald, who once got Eva sacked
 arc:"changes",path:["spoilt","ashamed","independent"],
 prop:"The engagement ring, given, returned, refused",
 first:"q05",
-summary:"Priestley uses Sheila to show the young can change: a young woman takes the moral voice. She harms Eva out of jealousy and wounded vanity, but she is the first to feel real shame and to see what the Inspector is doing. She challenges her father’s language, questions Gerald, returns the ring and, after the Inspector has gone, refuses to pretend nothing has happened. The play is careful not to make her a saint: her recognition follows serious harm, and her future conduct is left unwritten.",
+summary:"Sheila changes more than anyone, and by Act 3 a young woman is the family’s moral voice. She harms Eva out of jealousy and wounded vanity, but she is the first to feel real shame and to see what the Inspector is doing. She challenges her father’s language, questions Gerald, returns the ring and, after the Inspector has gone, refuses to pretend nothing has happened. The play is careful not to make her a saint: her recognition follows serious harm, and her future conduct is left unwritten.",
 byAct:{
 1:"Excited about her ring, she objects to her father’s ‘cheap labour’ language, then discovers her own part in Eva’s dismissal from Milwards. She runs out when she sees the photograph, comes back chastened, and starts to ask what Gerald was doing last summer.",
 2:"She presses Gerald, mocks his role as the Fairy Prince, returns the ring and tells him they are not the same people who sat down to dinner. She warns the others about what the Inspector knows, and tries to stop her mother walking into a trap.",
@@ -80,7 +80,7 @@ role:"Sheila’s fiancé, son of Sir George Croft, whose older, larger firm Arth
 arc:"between",path:["charming","moved","escapes"],
 prop:"The engagement ring, held out again in Act 3",
 first:"q06",
-summary:"Priestley uses Gerald to show upper-class privilege and the pull of the old ways. He is not a plain villain: he rescued Daisy from Alderman Meggarty, gave her food, rooms and money, and is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
+summary:"Gerald shows how privilege can look like charm. Priestley does not make him a plain villain: he rescued Daisy from Alderman Meggarty, gave her food, rooms and money, and is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
 byAct:{
 1:"He is the easy, well-bred young man and a polite foil to Birling’s speeches. At the end of the act, his reaction to the name Daisy Renton gives him away.",
 2:"He tells his story: the Palace bar, Meggarty, the rooms lent by Charlie Brunswick, and the affair. He insists his motives were kind. Sheila punctures the fairy-tale version and returns the ring, and he leaves to clear his head.",
@@ -98,7 +98,7 @@ role:"The Birlings’ son, who drinks too much, forces his way into Eva’s lodg
 arc:"changes",path:["resentful","exposed","accusing"],
 prop:"The glass and the decanter: the habit the family minimises",
 first:"q07",
-summary:"Priestley uses Eric to expose what respectable men hide: drink, sexual exploitation, theft and a father’s failure. He starts awkward and uneasy, sympathetic to the workers, and ends accusing his parents and refusing to join the denial. His admission is grave: he intimidated Eva, the circumstances raise serious consent concerns, and he stole money, which she refused once she knew where it came from. The play does not treat his change and Sheila’s as the same: Sheila’s first wrong was vindictive; Eric’s was intimate and coercive.",
+summary:"Through Eric, Priestley exposes what a respectable family hides: drink, sexual exploitation, theft and a father’s failure. He starts awkward and uneasy, sympathetic to the workers, and ends accusing his parents and refusing to join the denial. His admission is grave: he intimidated Eva, the circumstances raise serious consent concerns, and he stole money, which she refused once she knew where it came from. The play does not treat his change and Sheila’s as the same: Sheila’s first wrong was vindictive; Eric’s was intimate and coercive.",
 byAct:{
 1:"Awkward, drinking, a little out of place. He asks why workers should not ask for higher wages when the firm asks for the highest possible prices, which shows his early sympathy but is not evidence of innocence.",
 2:"He is absent for most of the act. His entrance at the very end, pale and distressed, is the cliffhanger: we see him under everyone’s gaze before he can explain.",
@@ -116,7 +116,7 @@ role:"A young working woman whose story the Inspector reconstructs: sacked from 
 arc:"between",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",
-summary:"Priestley uses Eva to stand for the powerless working class, especially women. She never appears onstage: we only hear other people’s versions of her, and her letter and “a sort of diary”. That absence is a structural choice: questions of who tells the story, and who is left out, are built into the play. She has agency, striking for higher pay, changing her name, refusing Eric’s stolen money, approaching a charity, so describing her as merely helpless is a mistake. Her surname, Smith, is England’s commonest, so she could be anyone; “Eva” echoes Eve, a plausible reading and not a proved intention.",
+summary:"Priestley uses Eva to stand for the powerless working class, especially women. She never appears onstage: we only hear other people’s versions of her, and her letter and “a sort of diary”. Priestley keeps her offstage on purpose, so that we ask who is telling her story and who has been left out of it. She has agency, striking for higher pay, changing her name, refusing Eric’s stolen money, approaching a charity, so describing her as merely helpless is a mistake. Her surname, Smith, is England’s commonest, so she could be anyone; “Eva” echoes Eve, a plausible reading and not a proved intention.",
 byAct:{
 1:"Her death is announced and made physical; her story begins with the strike at Birling’s works and the dismissal from Milwards. The audience never sees her, and Sheila’s reaction to the photograph is all we have.",
 2:"She becomes Daisy Renton in Gerald’s story, grateful and dependent, and an applicant refused help by Sybil’s committee. The refusal was not to a nameless case but to a woman who gave her name as Mrs Birling.",

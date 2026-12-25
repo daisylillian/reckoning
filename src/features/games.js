@@ -97,17 +97,17 @@ const ordShown=()=>{rerender();const o=$("#main .ord");if(GS.order.done&&o&&o.ge
 ACT.ordShow=()=>{const st=GS.order;st.shown=true;st.seq=orderRight(orderItems(st.mode),st.mode).map(c=>c.id);st.seq.forEach(id=>st.pin[id]=1);ordDone(st);ordShown()};
 
 /* --- Interrogation: one person across the table from the Inspector, your answer, then a model and two questions to check yours by --- */
-const intWho=x=>{const m=/Mrs Birling|Mr Birling|Miss Birling|Mr Croft|Eric/.exec(x.ask||"");return m?{"Mrs Birling":"sybil","Mr Birling":"birling","Miss Birling":"sheila","Mr Croft":"gerald",Eric:"eric"}[m[0]]:"inspector"};
+const intWho=x=>{const m=/^(?:Mrs Birling|Mr Birling|Miss Birling|Mr Croft|Eric)/.exec(x.ask||"");return m?{"Mrs Birling":"sybil","Mr Birling":"birling","Miss Birling":"sheila","Mr Croft":"gerald",Eric:"eric"}[m[0]]:"inspector"};
 VIEW_GAMES.interrogate=()=>{
   const list=INT_L.filter(x=>QUOTE(x.qid)&&qOK(x.qid));if(!list.length)return `${gameHead("Interrogation","")}${empty("No questions yet")}`;
   const st=gstate("int",()=>({i:Math.max(0,list.findIndex(x=>!String(nb("interrogate."+x.qid)||"").trim())),show:false}));st.i=Math.min(st.i,list.length-1);const x=list[st.i],w=intWho(x),q=QUOTE(x.qid),done=y=>!!String(nb("interrogate."+y.qid)||"").trim();
   const you=w==="inspector"?"Now you are the Inspector. Explain your own words.":`You are ${whoName(w)}. Answer as ${/^s/.test(w)?"she":"he"} would, but honestly.`;
-  return `${gameHead("Interrogation","Answer in character, in your own words, then compare with a model.")}
+  return `${gameHead("Interrogation","Answer in character, then hear what they might say if they were honest.")}
   <section class="panel flat iv"><div class="iv-l"><figure class="iv-fig"><figcaption class="iv-ask"><small>${w==="inspector"?"Someone asks the Inspector":"The Inspector asks"}</small>${rich(x.ask||"")}</figcaption>${typeof ART!=="undefined"&&ART.interview?ART.interview(w):""}</figure>
    <p class="iv-line">${qchip(x.qid)} <span class="note">${esc(actLabel(q.act))}</span></p></div>
   <div class="iv-r"><p class="count">Question ${st.i+1} of ${list.length}</p><label class="lab" for="${fid("notes.interrogate."+x.qid)}">${esc(you)}</label>${ta("notes.interrogate."+x.qid,w==="inspector"?"I chose those words because …":"I said it because … What I see now is …",5,"Your answer")}
-   <div class="row"><button type="button" class="btn pri" data-act="intShow" aria-pressed="${st.show}">${st.show?"Hide the model":"Compare with a model"}</button></div>
-   ${st.show?`<div class="gfb"><p class="lab">A model, not the only answer</p><p>${rich(x.model||"")}</p></div><p class="note">Check yours. Did you pick out a word from the line? Did you say what it shows about you, as well as what happened?</p>`:""}
+   <div class="row"><button type="button" class="btn pri" data-act="intShow" aria-pressed="${st.show}">${st.show?"Hide the answer":"Hear an honest answer"}</button></div>
+   ${st.show?`<div class="gfb iv-say"><p class="lab">${esc(whoName(w))}, if ${/^s/.test(w)?"she":"he"} were honest</p><p>${rich(x.model||"")}</p></div>${x.shows?`<p class="iv-shows"><b>For your essay.</b> ${rich(x.shows)}</p>`:""}<p class="note">The honest answer is made up, so never quote it. Did yours pick out a word from the line, and say what it gives away?</p>`:""}
    <nav class="iv-nav" aria-label="Questions">${list.map((y,i)=>`<button type="button" class="${done(y)?"has":""}" data-act="intAt" data-i="${i}"${i===st.i?' aria-current="true"':""} aria-label="Question ${i+1}, ${esc(whoName(intWho(y)))}${done(y)?", answered":""}">${i+1}</button>`).join("")}</nav></div></section>`};
 ACT.intShow=()=>{GS.int.show=!GS.int.show;rerender()};
 ACT.intAt=b=>{GS.int.i=+b.dataset.i;GS.int.show=false;rerender()};

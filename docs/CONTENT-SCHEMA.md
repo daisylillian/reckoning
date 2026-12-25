@@ -22,7 +22,6 @@ const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; k
   ex:{                  // Look closer. Every field below is required when ex is present
     says:"Plain meaning.",                         // Must know. Covered in Recall
     method:["rhetoric","imperative"],              // TERMS ids; each is shown with its definition (Must know)
-    how:"How the method works here (AO2).",        // Must know
     context:"Context that changes the reading (AO3).",   // Useful
     arg:"A claim a pupil could use as a topic sentence.",   // the box is headed “It helps prove” (AO1), so do not repeat those words. Must know
     earlier:["q02"], later:["q09"],                // quote ids; Useful. May be empty lists
@@ -133,7 +132,7 @@ const WHOSAID_HINTS={q08:"A hint, shown before answering."};
 const ORDER={note:"Caption for the both-orders grid.", happened:["birling",…], revealed:["birling",…],
   items:[{id:"birling", label:"Birling sacks Eva", clue:"…", when:"…", act:1, qid:"q22"}], why:"Why Priestley reveals it in this order."};
 const LEDGER=[{id:"birling", who:"Arthur Birling", did:"…", power:"…", prompts:["…"], rv:[{label,text},{label,text}], share:"The kind of harm."}];
-const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks about the line.", model:"A model answer to reveal."}];
+const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks. It opens with the person’s name (Mr Birling, … / Inspector, …), which decides who sits in the chair.", model:"An honest answer in their voice (made up, and the page says so).", shows:"What the line shows, for an essay."}];
 const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
 ```
 Without ORDER the chain game is made from CHAIN; without LEDGER the five the Inspector questions are used.
