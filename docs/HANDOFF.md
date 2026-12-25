@@ -382,6 +382,9 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Lucky dip (version 57)**: a Classroom board, `src/features/dip.js`. Only the size of the class is kept (`U.notes.dipn`). No names.
 - **Sixty seconds (version 58)**: `games.minute`, `src/features/minute.js`, content `src/content/minute.js`, picture `ART.minute` (`63-minute.js`; the candle’s height is `--c`). The clock stops when the page changes. Answers in `U.notes.minute_text.<id>`. Also a Classroom board.
 - **First to last (version 58)**: `games.road`, `src/features/road.js`. Lines come from the bank, which is in the order of the play. `U.notes.road_text.<who>`, `U.notes.roads`.
+- **The act pictures move (version 59)**: `src/features/touch.js`, words in `src/content/touch.js`, moving parts are the `pt-` groups in `46-plates.js`, moved by `zz-99c-touch.css` when the figure has `.go`. At rest they look as they always did.
+- **What kind of play is it? (version 59)**: `#kind.<id>`, `src/features/kind.js`, content `src/content/kinds.js` (`KINDS`, `SAID`). The reviews are word for word from their sources; the comment at the top of the file says which. Notes in `U.notes.kind_text`, `said`, `said_text`.
+- **Spot the lie (version 59)**: `games.alibi`, `src/features/alibi.js`, content `src/content/alibi.js`. `U.notes.alibis`, `alibi_text`.
 - **Whose lines you have looked at (version 58)**: `nbFaces()` in `notebook.js`.
 - **Edna’s list (version 57)**: secrets that are a word have a box on the bell’s card (`blTry`), because a phone has no keyboard until there is a box.
 - **Checked 25 Dec 2026**: every past question from 2017 to 2025 against AQA’s papers or school lists of them (the 2026 pair is still only reported), and the examiners’ summaries against the 2023 and 2025 reports.

@@ -48,7 +48,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] Two-question choice: the exam gives a choice of two. Practise choosing in one minute, and why.
 - [x] Introductions and endings: six ways to open, six to close, with what each commits you to.
 - [x] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
-- [ ] Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
+- [x] (59, What kind of play is it?) Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
 - [x] A 45-minute paper to print, with two questions and lines (version 52).
 
 **Accuracy (existing content as well as new)**
@@ -86,7 +86,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Fun**
 - [ ] More secrets, tied to the new pages. Edna's asides. Small ads that change daily.
 - [x] (58, Sixty seconds) Which side of the table: argue as a character for sixty seconds.
-- [ ] Alibi: spot the lie in a statement.
+- [x] (59) Alibi: spot the lie in a statement.
 - [ ] A reward for the whole of Brumley lit.
 
 **Code**
