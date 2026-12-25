@@ -22,6 +22,9 @@ function foldPanels(r){
     sum.addEventListener("click",()=>{if(!d.open)d.classList.add("opening")});   /* only a fold the pupil opens fades in */
     s.replaceWith(d);
   });
+  /* on a wide screen a run of four or more sits in two columns while closed; an open one takes the full width (zz-90-desk.css) */
+  if(!["act","home"].includes(r.v))$$("#main details.panel").forEach(d=>{if(d.parentElement.classList.contains("folds"))return;const run=[d];let n=d.nextElementSibling;while(n&&n.matches("details.panel")){run.push(n);n=n.nextElementSibling}
+    if(run.length<4)return;const w=document.createElement("div");w.className="folds";d.before(w);w.append(...run)});
   /* On this page: a jump to each section, then Open all and Close all, as in the sister books. The title page writes its own list. */
   const first=$("#main details.panel");
   if(!first||$("#main .pn-all"))return;
@@ -29,6 +32,6 @@ function foldPanels(r){
   const otp=$("#main .otp");
   if(otp){otp.insertAdjacentHTML("beforeend",ctl);return}
   /* Sections, then Open all and Close all, as on Hereafter: the numbered titles already show the shape of the page */
-  first.insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
+  (first.closest(".folds")||first).insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
 }
 ACT.foldAll=b=>{const open=b.dataset.v==="1";$$("#main details.panel").forEach(d=>{d.open=open})};

@@ -11,8 +11,8 @@
 /* the stage: the Birlings' dining room in cut paper, drawn in src/art/30-prints.js (ART.stage) and put into .proscenium
    at load. Its colours are the lighting's print inks, so a change of lighting cross-fades the room with the page.
    Phones see the middle of the room (the window, the lamp, the table) at a slimmer height. */
-.mast{--stage-h:clamp(64px,calc(min(100vw,1280px) / 8.6),148px)}
-.proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:1280px;margin:0 auto;overflow:hidden;background:var(--band-2)}
+.mast{--stage-h:clamp(64px,calc(min(100vw,var(--page)) / 8.6),148px)}
+.proscenium{position:relative;z-index:2;display:block;height:var(--stage-h);max-width:var(--page);margin:0 auto;overflow:hidden;background:var(--band-2)}
 .stage-svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%);aspect-ratio:1200/170}
 @media (max-width:640px){.stage-svg{width:auto;height:100%;transform:translateX(-41%)}}
 .stage-svg .st-wall{fill:var(--lp-rose)}.stage-svg .st-wain{fill:var(--lp-dusk)}.stage-svg .st-frame{fill:var(--lp-ink)}.stage-svg .st-panel{fill:var(--lp-dusk)}
@@ -50,7 +50,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 
 /* the band: crest, bell, wordmark and Menu on one line; cream on velvet, like the spine of a programme */
 .bar{position:relative;z-index:20}
-.bar-in{position:relative;display:flex;align-items:center;gap:6px 14px;padding:10px var(--gutter);flex-wrap:wrap;max-width:1280px;margin:0 auto;color:var(--band-ink)}
+.bar-in{position:relative;display:flex;align-items:center;gap:6px 14px;padding:10px var(--gutter);flex-wrap:wrap;max-width:var(--page);margin:0 auto;color:var(--band-ink)}
 .bar-in::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--fringe),transparent 30%) 20%,color-mix(in oklab,var(--fringe),transparent 30%) 80%,transparent);pointer-events:none}
 :root:is([data-theme="hard"],[data-theme="light"]) .bar-in::after{left:0;right:0;height:4px;background:var(--red)}
 /* the school crest and a divider, as in the sister books; the crest turns purple when pressed */
@@ -60,7 +60,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .mast-div,.bar-div{flex:none;width:1px;align-self:stretch;min-height:34px;background:color-mix(in oklab,var(--band-ink),transparent 78%);margin:0 2px}
 .brand{background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand .wm{display:block;font-family:var(--f-poster);font-weight:600;font-size:1.85rem;line-height:.95;color:var(--band-ink);letter-spacing:-.01em;font-variation-settings:"opsz" 28}
-.brand small{display:block;color:var(--band-muted);font-family:var(--f-poster);font-style:italic;font-size:.88rem;margin-top:4px;letter-spacing:.01em}
+.brand small{display:block;color:var(--band-muted);font-family:var(--f-poster);font-style:italic;font-size:max(var(--fmin),.88rem);margin-top:4px;letter-spacing:.01em}
 /* the bell push: brass, worn bright where thumbs go */
 .bell{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;color:var(--band-2);
  background:#e2b75a;box-shadow:inset 0 0 0 2px #e2b75a,inset 0 0 0 3px #7a5418,0 0 0 2px var(--band),0 0 0 3px color-mix(in oklab,var(--fringe),transparent 30%)}
@@ -75,7 +75,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .tabs .ntab:hover{opacity:1}.tabs .ntab:hover::after{transform:scaleX(.6)}
 .tabs .ntab[aria-current="true"]{opacity:1;color:var(--band-acc)}
 .tabs .ntab[aria-current="true"]::after{transform:scaleX(1)}
-.ntab small{display:block;color:var(--muted);font-size:.8em;font-weight:400;font-family:var(--f-body);font-style:italic}
+.ntab small{display:block;color:var(--muted);font-size:max(var(--fmin),.8em);font-weight:400;font-family:var(--f-body);font-style:italic}
 .ntab kbd{display:none}
 .nt-help{font-style:italic}
 .tsep{width:6px;height:6px;background:var(--band-acc);opacity:.6;margin:0 6px;transform:rotate(45deg)}
@@ -95,7 +95,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .menu[hidden]{display:none}
 .menu .ntab.m-top{display:flex;align-items:center;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--port);border-radius:2px;background:none;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem;color:var(--port);text-align:left}
 .menu .mg{margin-top:6px}
-.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
+.menu .mg-h{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin:0;padding:0 14px;border:1px solid var(--rule-2);border-radius:2px;background:none;font-family:var(--f-mono);font-size:max(var(--fmin),.75rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--port);cursor:pointer;text-align:left}
 .menu .mg-h::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .menu .mg-h[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
 .menu .mg-h:hover{border-color:var(--port)}
@@ -103,7 +103,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .menu .mg-l[hidden]{display:none}
 .menu .ntab{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--rule);border-radius:2px;background:none;padding:8px 10px;min-height:44px;color:var(--ink);font-family:var(--f-ui);font-weight:500;font-size:1rem;opacity:1}
 .menu .ntab .nt-e{width:28px;height:28px;flex:none}
-.menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.3}
+.menu .ntab small{display:block;font-family:var(--f-body);font-style:italic;font-weight:400;font-size:max(var(--fmin),.8rem);color:var(--muted);line-height:1.3}
 .menu .ntab:hover{background:var(--hl);border-color:var(--rule-2)}
 .menu .ntab[aria-current="true"]{border-color:var(--port);box-shadow:inset 0 0 0 1px var(--port);color:var(--port)}
 @media (min-width:360px) and (max-width:640px){.menu .mg-l{grid-template-columns:1fr 1fr}}
@@ -120,7 +120,7 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .tools .sp{flex:1}
 .tools .lab{font-family:var(--f-poster);font-style:italic;color:var(--muted);font-size:.98rem}
 .tog{display:inline-flex;align-items:center;gap:7px}
-.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:.74em;opacity:.55}
+.tog kbd{border:1px solid currentColor;border-radius:3px;padding:0 4px;font-size:max(var(--fmin),.74em);opacity:.55}
 .tog svg{width:1.1em;height:1.1em;flex:none}
 .tools .tog{background:var(--card);border:1.5px solid var(--rule-2);border-radius:3px;padding:5px 12px;min-height:36px}
 .tools .tog .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}.tools .tog[aria-pressed="true"] .dot{background:currentColor;box-shadow:inset 0 0 0 2px var(--pri)}
@@ -135,11 +135,11 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 @media (max-width:640px){
  .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px var(--gutter)}
  .tools .ph-hide,.tools #t-present,.tools #t-recall,.tools .showhint,.tools .sp{display:none}
- .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:.88rem}
+ .tools .grp-show{flex:1 1 100%;display:flex;gap:10px}.tools .grp-show .seg{flex:1}.tools .grp-show .seg button{flex:1;padding:4px 6px;font-size:max(var(--fmin),.88rem)}
  .tools>.tog,.tools>.disp{flex:1 1 0}.tools>.disp>.tog{width:100%}
- .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:.88rem;white-space:nowrap}
+ .tools>.tog,.tools>.disp>.tog{justify-content:center;min-height:42px;font-size:max(var(--fmin),.88rem);white-space:nowrap}
  .tools .tog kbd{display:none}
- .brand .wm{font-size:1.55rem}.brand small{font-size:.78rem}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
+ .brand .wm{font-size:1.55rem}.brand small{font-size:max(var(--fmin),.78rem)}.crest{width:30px;height:36px}.bell{width:36px;height:36px}
  .bar-in{gap:8px 10px;padding:8px var(--gutter)}
  .menu-btn{order:9;flex:1 1 100%;justify-content:flex-start;padding:6px 14px;min-height:42px}
 }

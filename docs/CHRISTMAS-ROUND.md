@@ -30,7 +30,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 
 **From Daisy, 25 Dec**
 - [x] Title page: the chimneys joined to the roof, the Inspector redrawn.
-- [ ] The sites look zoomed in on a desktop: 100% should look close to 80%. The Hereafter thread sets the sizes in the shared note; apply them here. Phones, boards and the pupil's own text size stay as they are.
+- [x] (`zz-90-desk.css`) The sites look zoomed in on a desktop: 100% should look close to 80%, with the page as wide as before. The Hereafter thread sets the sizes in the shared note; apply them here. Phones, boards and the pupil's own text size stay as they are.
 
 ## Round two and after (the long list)
 **Exam and writing**

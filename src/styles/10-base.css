@@ -12,7 +12,7 @@ img,svg{max-width:100%}
 ::selection{background:var(--hl);color:var(--ink)}
 .mono{font-family:var(--f-type);font-size:.88em;letter-spacing:.01em}
 .note{color:var(--muted);font-size:.94em}
-.lab{font-family:var(--f-ui);font-size:.86em;color:var(--muted)}
+.lab{font-family:var(--f-ui);font-size:max(var(--fmin),.86em);color:var(--muted)}
 .ic{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
 kbd{font-family:var(--f-type)}
 /* buttons: printed card stock, a poster red for the main one */
@@ -20,7 +20,7 @@ kbd{font-family:var(--f-type)}
 .btn{display:inline-flex;align-items:center;gap:7px;text-align:left}
 .btn:hover,.tog:hover,.x:hover{border-color:var(--port);background:color-mix(in oklab,var(--card),var(--blush) 35%)}
 .btn:active{transform:translateY(1px)}
-.btn.sm{padding:4px 12px;min-height:34px;font-size:.86rem}
+.btn.sm{padding:4px 12px;min-height:34px;font-size:max(var(--fmin),.86rem)}
 .btn.pri,.tog[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
 .btn.pri:hover{background:color-mix(in oklab,var(--pri),#000 14%);border-color:color-mix(in oklab,var(--pri),#000 14%)}
 .btn[disabled],.opt[disabled]{opacity:.5;cursor:default;transform:none}

@@ -94,7 +94,7 @@
 .album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
 .album .person-card .pc-main{padding:10px 8px 8px}
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
-.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
+.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:max(var(--fmin),.72rem);color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .path{justify-content:center}
 .album .pc-main .tag{color:var(--who-c,var(--port))}

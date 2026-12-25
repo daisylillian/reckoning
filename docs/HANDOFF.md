@@ -319,3 +319,11 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - The games hub has four groups (`GAME_GROUPS` in `casefile.js`); a new game is added to `gameCards` in its own file and to a group there.
 - `goole()` in `46-plates.js` is the one drawing of the Inspector for the plates and scenes: hat, neck, sloping shoulders, coat to the calf, one hand in a pocket. Chimneys on the title page run down behind the roof line.
 - Styles: `src/styles/zz-30-round.css`.
+
+## The desktop scale (25 Dec 2026)
+- `src/styles/zz-90-desk.css`, from 1101px up. One root size (14.12px) scales everything, because the styles are in rem. `--page` (1320 to 1520px, 84vw) is the one page width: header, tabs, trail, page and footer all use it. Phones and tablets are untouched.
+- `--fmin` (12.5px there, 0 elsewhere) is the smallest letter: small text is written `font-size:max(var(--fmin),.78rem)`. Do the same for any new size under .9rem.
+- Room gained goes to side-by-side layouts, not longer lines: `.head` puts the page's purpose beside its name, `.folds` (made in `fold.js` from a run of four or more sections) sets closed sections two to a row, and `.way` puts the section's views and Your trail on one line.
+- Present stays large (20px) and `#board` keeps its old size through `zoom`.
+- Fixed on the way: a pressed Present or Recall in the toolbar was white on white.
+- Check at 1520 by 650 as well as 1280 and 390.

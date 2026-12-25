@@ -40,8 +40,8 @@
 .eggcard .yr-ec .ec-t{display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible}
 .yr-title{margin:0 0 4px;font-family:var(--f-head);font-size:1.15rem}
 .yr-q{font-family:var(--f-body);font-style:italic;margin-bottom:2px}
-.yr-who{margin:0 0 6px;font-family:var(--f-ui);font-size:.82rem;color:var(--muted)}
-.yr-which summary{cursor:pointer;font-family:var(--f-ui);font-size:.85rem;color:var(--red);margin-bottom:6px}
+.yr-who{margin:0 0 6px;font-family:var(--f-ui);font-size:max(var(--fmin),.82rem);color:var(--muted)}
+.yr-which summary{cursor:pointer;font-family:var(--f-ui);font-size:max(var(--fmin),.85rem);color:var(--red);margin-bottom:6px}
 /* the Through the year list on Edna’s list: plain ruled rows (not secrets, so not counted or struck through) */
 .yr-sec{margin-top:22px}
 .yr-ul{list-style:none;margin:0;padding:0}
@@ -63,8 +63,8 @@
 :root.yr-xmas .bk-card{z-index:1}
 @media print{:root.yr-xmas .bk-card::after,:root.yr-xmas .bk-cover::after{display:none}}
 /* the trim hangs below the masthead: whatever comes first under it (Your trail, the section chips or the page) starts below it */
-.mast:has(.yr)+.crumbs:not([hidden]),.mast:has(.yr)+.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
-.mast:has(.yr)+.crumbs[hidden]+.subnav[hidden]+#main>.view:not(#v-home){padding-top:26px}
+.mast:has(.yr)+.way>.crumbs:not([hidden]),.mast:has(.yr)+.way>.crumbs[hidden]+.subnav:not([hidden]){margin-top:26px}
+.mast:has(.yr)+.way:not(:has(>:not([hidden])))+#main>.view:not(#v-home){padding-top:26px}
 /* Step by step hides Your trail without taking it off the page, so its path needs the same room */
 @media (min-width:641px){.mast:has(.yr)~#main>#v-steps{padding-top:44px!important}}
 @media (max-width:640px){.mast:has(.yr)~#main>#v-steps{padding-top:14px!important}}

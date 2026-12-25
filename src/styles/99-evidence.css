@@ -9,7 +9,7 @@
 .pk-li{display:flex;flex-direction:column;gap:6px;margin:0}
 .pk-line,.lk-opt{display:flex;flex-direction:column;gap:4px;height:100%;border-left-width:4px}
 .pk-q{font-family:var(--f-body);font-size:1.02rem;line-height:1.4}
-.pk-who{font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.pk-who{font-family:var(--f-ui);font-size:max(var(--fmin),.8rem);color:var(--muted)}
 .pk-line.on{border-color:var(--string);background:color-mix(in oklab,var(--string) 7%,var(--card));outline:none}
 .pk-line[disabled]{opacity:1}
 .pk-li.ours .pk-line,.pk-li.right .pk-line{border-left-color:var(--gilt)}
@@ -17,7 +17,7 @@
 .pk-li.wrong .pk-line{border-color:var(--bad);background:color-mix(in oklab,var(--bad) 10%,var(--card))}
 .pk-li.dim .pk-line{opacity:.55}
 .pk-v{font-size:.95rem;line-height:1.45;padding:0 4px 0 8px;border-left:2px solid var(--rule)}
-.pk-tag{display:inline-block;font-family:var(--f-ui);font-size:.78rem;padding:1px 7px;border:1.5px solid currentColor;border-radius:var(--radius);margin-right:4px;vertical-align:1px}
+.pk-tag{display:inline-block;font-family:var(--f-ui);font-size:max(var(--fmin),.78rem);padding:1px 7px;border:1.5px solid currentColor;border-radius:var(--radius);margin-right:4px;vertical-align:1px}
 .pk-tag.pk-best{color:var(--gilt-ink)}
 .pk-tag.pk-alt{color:var(--sage-ink)}
 .pk-tag.pk-trap{color:var(--bad)}

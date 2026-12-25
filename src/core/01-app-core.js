@@ -132,7 +132,8 @@ function drawToolsNow(){
 }
 /* the hint after Show shows only while the whole strip fits on one row without spilling, as in the sister books */
 function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
-  const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16||t.scrollWidth>t.clientWidth+1)h.classList.add("hint-off")}
+  const rs=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect()),tops=rs.map(r=>r.top),end=t.getBoundingClientRect().right-parseFloat(getComputedStyle(t).paddingRight);
+  if(Math.max(...tops)-Math.min(...tops)>16||Math.max(...rs.map(r=>r.right))>end+1)h.classList.add("hint-off")}
 /* the Settings panel hangs from the right of its button; when the toolbar wraps and the button sits near the left edge, it lines up with the button's left instead of running off the page, and it is never taller than the space below it */
 function fitPanel(){const p=$("#disp-panel");if(!p)return;p.style.left=p.style.right=p.style.maxHeight="";if(getComputedStyle(p).position==="fixed")return;
   const r=p.getBoundingClientRect(),w=document.documentElement.clientWidth;

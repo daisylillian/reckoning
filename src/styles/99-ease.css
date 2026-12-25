@@ -36,8 +36,8 @@
 .tools .showhint.hint-off{display:none}
 
 /* ---------- a wider page; running text keeps its measure ---------- */
-main{max-width:1280px}
-.subnav,.crumbs{max-width:1280px}
+main{max-width:var(--page)}
+.subnav,.crumbs{max-width:var(--page)}
 .view .panel :is(p,li,dd):not(.quote *,.cards *,.chain *,.hp-start *),.view>p,.view .lede{max-width:78ch}
 .view .byact.by3 dd{max-width:none}
 
@@ -45,10 +45,10 @@ main{max-width:1280px}
 .quotes{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 16px;align-items:start}
 .quotes>.quote{padding:14px 16px 12px;height:100%;display:flex;flex-direction:column}
 .quotes>.quote .q-text{font-size:1.06rem;line-height:1.42;margin:0 0 6px}
-.quotes>.quote .q-meta{font-size:.8rem;gap:3px 8px;margin:0 0 8px}
-.quotes>.quote .q-meta .chip{font-size:.7rem;padding:1px 6px}
+.quotes>.quote .q-meta{font-size:max(var(--fmin),.8rem);gap:3px 8px;margin:0 0 8px}
+.quotes>.quote .q-meta .chip{font-size:max(var(--fmin),.7rem);padding:1px 6px}
 .quotes>.quote .q-actions{margin-top:auto;gap:6px}
-.quotes>.quote .q-actions .btn{min-height:30px;padding:3px 9px;font-size:.74rem}
+.quotes>.quote .q-actions .btn{min-height:30px;padding:3px 9px;font-size:max(var(--fmin),.74rem)}
 html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .quotes.q-few>.q-x{display:none}
 .btn.q-more{margin:14px 0 4px}
@@ -75,9 +75,9 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start .btn{justify-self:start;margin-top:6px}
 
 /* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
-.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:.74rem}
-.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fmin),.74rem)}
+.tools .lab{font-family:var(--f-mono);font-style:normal;font-size:max(var(--fmin),.66rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:max(var(--fmin),.72rem)}
 .menu-btn .mb-now{text-transform:none;letter-spacing:0}
 
 /* proportions matched with the sister books (Daisy, 3 Dec 2026): on phones every button is a full tap target, as in Hereafter
