@@ -1169,6 +1169,19 @@ const JOURNEYS = {
     ok(await until(page, () => document.querySelector("#dlg").open && document.querySelector("#dlg").dataset.who === "sybil"), "a face in My notebook opens a line by that person");
     clean(errors); await ctx.close();
   },
+  async "turn up the gas: writing lights the scenes, a question for the dark ones, and the count is kept"() {
+    const { ctx, page, errors } = await fresh(); const lit = () => page.$$eval("#main .gas-c.on", l => l.map(x => x.dataset.id).join(" "));
+    await goto(page, "games.gas.1"); await page.fill("#main .gas textarea", "Birling is a capitalist and he hates Eva."); ok(await lit() === "", "an opinion lights nothing");
+    await page.fill("#main .gas textarea", "They celebrate the enguagement. Birling says the titanic wont sink. The inspector arrives"); ok(await lit() === "1.1 1.2 1.3", "three scenes, one of them misspelt");
+    await page.click('[data-act="gasOn"]'); ok(await page.$$eval("#main .gas-ask", l => l.length) === 3, "a question for each dark scene");
+    await page.type("#main .gas textarea", ". A girl has died from drinking disinfectant"); ok(await lit() === "1.1 1.2 1.3 1.4", "a question answered lights another");
+    await page.click('[data-act="gasOn"]'); ok(/3 of 6/.test(await page.textContent("#main .gas-res")) && /1 more/.test(await page.textContent("#main .gas-res")), "the count before help is the one that is kept");
+    await page.reload(); await goto(page, "games.gas.1"); ok(await page.$("#main .gas-res"), "still finished after a reload"); await page.click('[data-act="gasNew"]'); ok(await page.inputValue("#main .gas textarea") === "", "another go starts clean");
+    await page.click("#toast .t-undo"); ok(/titanic/.test(await page.inputValue("#main .gas textarea")), "Undo brings the writing back"); await page.click('[data-act="gasNew"]');
+    await page.fill("#main .gas textarea", "The engagement. The Titanic. Edna. She drank disinfectant. Eva was sacked after the strike. Daisy Renton."); await page.click('[data-act="gasOn"]'); ok(/All 6.*Last time it was 3/s.test(await page.textContent("#main .gas-res")), "all six, and last time's count");
+    await goto(page, "games"); await page.click('#main .stk-b[data-k="story"]'); ok(await page.$$eval("#main .stk-g", l => l.length) === 3, "What do you need today? gives three games"); await page.click("#main .stk-g"); ok(await until(page, () => location.hash === "#games.gas"), "and the first opens");
+    clean(errors); await ctx.close();
+  },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);
     await page.evaluate(() => { location.hash = "quotes"; }); await page.waitForTimeout(300);

@@ -62,7 +62,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","gas","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;

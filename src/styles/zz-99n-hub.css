@@ -1,0 +1,25 @@
+/* ================= GAMES: what do you need today? (stkHTML in src/features/casefile.js), and the hub under it ================= */
+.stk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 34px;align-items:center;margin:2px 0 22px;padding:16px 20px;background:var(--card);border:1px solid var(--rule-2)}
+.stk-h{margin:0 0 10px;font:600 1.4rem/1.2 var(--f-head);color:var(--ink)}
+.stk-c{display:flex;flex-wrap:wrap;gap:7px}
+.stk-b{min-height:34px;padding:5px 12px;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--ink);font:400 max(var(--fmin),.92rem)/1.3 var(--f-ui);cursor:pointer}
+.stk-b:hover{border-color:var(--ink)}.stk-b[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--card)}
+.stk-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stk-l>li{margin:0;display:grid}
+.stk-g{display:grid;grid-template-rows:auto 1fr;justify-items:start;gap:6px;width:100%;padding:10px 12px;text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);cursor:pointer;animation:stk-in .3s ease-out both}
+.stk-l>li:nth-child(2) .stk-g{animation-delay:.07s}.stk-l>li:nth-child(3) .stk-g{animation-delay:.14s}
+.stk-g:hover{border-color:var(--ink)}.stk-l>li:first-child .stk-g{border:2px solid var(--ink)}
+.stk-e svg{display:block;width:40px;height:40px}.stk-g b{font:600 1.1rem/1.2 var(--f-head)}
+.stk-1{display:block;margin-top:2px;font:italic 400 .92rem/1.2 var(--f-body);color:var(--red)}.stk-w{display:block;margin-top:3px;font-size:.92rem;line-height:1.4;color:var(--ink-2)}
+@keyframes stk-in{from{opacity:0;transform:translateY(8px)}}
+.stk-top.ghub{display:block;margin:0}.stk-top .ghub-l{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stk-top .ghub-l .gstub{height:100%}
+.ghub-two{display:grid;gap:18px;align-content:start}
+@media (max-width:1000px){.stk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .stk{padding:14px;gap:12px}.stk-c{display:grid;grid-template-columns:1fr 1fr}.stk-b{min-height:44px;padding:5px 9px;text-align:left}.stk-c .stk-b:last-child:nth-child(odd){grid-column:1/-1}.stk-l{grid-template-columns:minmax(0,1fr)}.stk-g{grid-template-rows:none;grid-template-columns:40px minmax(0,1fr);gap:12px}
+ .stk-top .ghub-l{grid-template-columns:minmax(0,1fr)}
+ /* the whole list: two to a row, by name. What each one is for is in the games themselves */
+ .ghub:not(.stk-top) .ghub-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ghub:not(.stk-top) .gstub .gc-d{display:none}.ghub:not(.stk-top) .gstub b{grid-row:1;align-self:center;font-size:1rem}
+ .ghub:not(.stk-top) .game-card.gstub{padding:6px 8px;min-height:52px;grid-template-rows:auto auto;align-content:center}.ghub:not(.stk-top) .gstub .chip{grid-column:2;grid-row:2;justify-self:start;margin-top:2px;max-width:100%}
+}
+.ghub .ghub-h{font:600 1.25rem/1.2 var(--f-head);letter-spacing:0;color:var(--red);border-bottom:2px solid var(--ink)}

@@ -169,6 +169,7 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
   (C.UPGRADES || []).forEach((u, i) => { str(u.weak, `UPGRADES[${i}].weak`); str(u.better && u.better.t, `UPGRADES[${i}].better`); str(u.best && u.best.t, `UPGRADES[${i}].best`); });
   (C.HINGES || []).forEach((h, i) => { if (h.no && (h.no.length !== 4 || h.no.some((x, j) => !x !== (j === h.right)))) bad(`HINGES[${i}].no needs a line for each wrong answer and none for the right one`); if ((h.opts || []).length !== 4 || !(h.right >= 0 && h.right < 4)) bad(`HINGES[${i}] needs four options and a right answer 0 to 3`); str(h.q, `HINGES[${i}].q`); str(h.why, `HINGES[${i}].why`); });
   (C.CLS_DEBATES || []).forEach((d, i) => { str(d.s, `CLS_DEBATES[${i}].s`); [...(d.for || []), ...(d.against || [])].forEach(id => { if (!BY[id]) bad(`CLS_DEBATES[${i}]: ${id} is not in QUOTES`); }); });
+  Object.entries(C.GAS || {}).forEach(([id, g]) => { const [n, k] = id.split("."); if (!((((C.ACTS || []).find(a => String(a.n) === n) || {}).onstage || [])[k - 1])) bad(`GAS ${id}: no such scene in ACTS`); str(g.ask, `GAS ${id}.ask`); if (!(g.w || []).length) bad(`GAS ${id}: no words`); });
   (C.THESIS ? C.THESIS.methods || [] : []).forEach(m => { if (!TERM_IDS.has(m)) bad(`THESIS.methods: ${m} is not in TERMS`); });
   Object.keys(C.NOWUSE || {}).forEach(k => str(C.NOWUSE[k], `NOWUSE.${k}`));
   /* the case file (src/content/casefile.js) */

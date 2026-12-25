@@ -5120,6 +5120,75 @@ html[data-boardmode] #board .hinge-opts~.note{display:none}
 /* the board is dark in every lighting, so its marking pens are the light set (marks only: chips on the board keep their own colours) */
 .board mark,.board .ao-notes{--ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a}
 
+/* ================= TURN UP THE GAS (games.gas and a board): src/features/gas.js =================
+   The writing on the left, the scenes in the dark on the right. A lamp over each; .on when the writing has mentioned it, .late when the guide lit it. */
+.gas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:20px 30px;align-items:start}
+.gas-w{display:grid;gap:10px}.gas-w>*{margin:0}.gas-w .row{margin:0}
+.gas-h{font:600 1.35rem/1.25 var(--f-head);color:var(--ink)}
+.gas .ta{width:100%;min-height:190px;margin:0;font-size:1.06rem;line-height:1.55;resize:vertical}
+.gas .ta[readonly]{min-height:0;background:transparent;border-style:dashed}
+.gas-n{font:600 1rem/1.3 var(--f-ui);color:var(--ink)}
+.gas-f>*{margin:0 0 10px}.gas-f .row{align-items:center;gap:10px}.gas-res{font-size:1.08rem;line-height:1.5}
+.gas-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 16px}
+.gas-c{grid-column:span 2;margin:0;padding:0;text-align:center;position:relative}
+.gas[data-of="5"] .gas-c:nth-child(4){grid-column:2/span 2}
+.gas-lamp{display:block;width:40px;height:34px;margin:0 auto -9px;position:relative;z-index:1}
+.gas-arm{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gas-glass{fill:var(--card);stroke:var(--ink);stroke-width:1.8;transition:fill .5s ease}
+.gas-fl{fill:#e0a52e;transform-origin:20px 23px;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.gas-p{position:relative;overflow:hidden;border:2px solid var(--ink);background:#140d14;line-height:0}
+.gas-p .st{display:block;width:100%;height:auto;filter:brightness(.16) saturate(.3);transition:filter .7s ease}
+.gas-p::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(255,206,110,.42),transparent 70%);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.gas-t{margin:7px 0 0;font:600 .98rem/1.3 var(--f-head);color:var(--ink);text-wrap:balance}
+.gas-no{font:400 .86rem/1.3 var(--f-ui);color:var(--ink-3,var(--ink-2))}.gas-ask{font:italic 400 .98rem/1.32 var(--f-body)}
+.gas-say{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:var(--ink-2)}
+.gas-c.on .gas-p .st{filter:none}.gas-c.on .gas-p::after{opacity:1}.gas-c.on .gas-glass{fill:#ffe6a6}.gas-c.on .gas-fl{transform:none}
+.gas-c.late .gas-p .st{filter:brightness(.62) saturate(.6)}.gas-c.late .gas-p{border-style:dashed}.gas-c.late .gas-t{font-weight:500}
+.gas-l:not(:has(.gas-c:not(.on))) .gas-fl{animation:gas-up 1.1s ease-out both}
+@keyframes gas-up{0%{transform:none}40%{transform:scale(1.35)}100%{transform:none}}
+@media (max-width:860px){.gas{grid-template-columns:minmax(0,1fr)}.gas-l{order:-1}}
+@media (max-width:860px){.gas[data-step="2"] .gas-l{order:0}}
+@media (max-width:640px){
+ .gas[data-step="1"] .gas-c.had{display:none}
+ .gas:not([data-step="2"]) .gas-l{gap:4px 8px}.gas:not([data-step="2"]) .gas-lamp{width:28px;height:24px;margin-bottom:-6px}
+ .gas[data-step="0"] .gas-t{font-size:.78rem}.gas[data-step="0"] .gas-no{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .gas[data-step="1"] .gas-l,.gas[data-step="2"] .gas-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gas[data-step="1"] .gas-c,.gas[data-step="2"] .gas-c,.gas[data-of="5"][data-step] .gas-c:nth-child(4):not(.x){grid-column:auto}
+ .gas[data-step="0"][data-of="5"] .gas-c:nth-child(4){grid-column:2/span 2}.gas[data-step="0"] .gas-c{grid-column:span 2}
+}
+/* on the class board */
+.board .gas-arm,.board .gas-glass{stroke:var(--board-ink,#f3ead8)}.board .gas-glass{fill:transparent}.board .gas-c.on .gas-glass{fill:#ffe6a6}
+.board .gas-p{border-color:#0d1512}.board .gas-t,.board .gas-n,.board .gas-h{color:inherit}.board .gas-no,.board .gas-say{color:inherit;opacity:.85}
+.board .gas .ta{font-size:1.15rem;min-height:150px}
+.gas-f [data-d="3"]{padding-top:6px}
+@media screen and (min-width:1101px) and (max-height:780px){.gas{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px 28px}.gas-p{aspect-ratio:300/158}.gas-p .st{margin-top:-6%}.gas-l{gap:2px 14px}.gas-t{margin-top:5px}.gas-lamp{height:30px;margin-bottom:-10px}}
+
+/* ================= GAMES: what do you need today? (stkHTML in src/features/casefile.js), and the hub under it ================= */
+.stk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 34px;align-items:center;margin:2px 0 22px;padding:16px 20px;background:var(--card);border:1px solid var(--rule-2)}
+.stk-h{margin:0 0 10px;font:600 1.4rem/1.2 var(--f-head);color:var(--ink)}
+.stk-c{display:flex;flex-wrap:wrap;gap:7px}
+.stk-b{min-height:34px;padding:5px 12px;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--ink);font:400 max(var(--fmin),.92rem)/1.3 var(--f-ui);cursor:pointer}
+.stk-b:hover{border-color:var(--ink)}.stk-b[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--card)}
+.stk-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stk-l>li{margin:0;display:grid}
+.stk-g{display:grid;grid-template-rows:auto 1fr;justify-items:start;gap:6px;width:100%;padding:10px 12px;text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);cursor:pointer;animation:stk-in .3s ease-out both}
+.stk-l>li:nth-child(2) .stk-g{animation-delay:.07s}.stk-l>li:nth-child(3) .stk-g{animation-delay:.14s}
+.stk-g:hover{border-color:var(--ink)}.stk-l>li:first-child .stk-g{border:2px solid var(--ink)}
+.stk-e svg{display:block;width:40px;height:40px}.stk-g b{font:600 1.1rem/1.2 var(--f-head)}
+.stk-1{display:block;margin-top:2px;font:italic 400 .92rem/1.2 var(--f-body);color:var(--red)}.stk-w{display:block;margin-top:3px;font-size:.92rem;line-height:1.4;color:var(--ink-2)}
+@keyframes stk-in{from{opacity:0;transform:translateY(8px)}}
+.stk-top.ghub{display:block;margin:0}.stk-top .ghub-l{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stk-top .ghub-l .gstub{height:100%}
+.ghub-two{display:grid;gap:18px;align-content:start}
+@media (max-width:1000px){.stk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .stk{padding:14px;gap:12px}.stk-c{display:grid;grid-template-columns:1fr 1fr}.stk-b{min-height:44px;padding:5px 9px;text-align:left}.stk-c .stk-b:last-child:nth-child(odd){grid-column:1/-1}.stk-l{grid-template-columns:minmax(0,1fr)}.stk-g{grid-template-rows:none;grid-template-columns:40px minmax(0,1fr);gap:12px}
+ .stk-top .ghub-l{grid-template-columns:minmax(0,1fr)}
+ /* the whole list: two to a row, by name. What each one is for is in the games themselves */
+ .ghub:not(.stk-top) .ghub-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ghub:not(.stk-top) .gstub .gc-d{display:none}.ghub:not(.stk-top) .gstub b{grid-row:1;align-self:center;font-size:1rem}
+ .ghub:not(.stk-top) .game-card.gstub{padding:6px 8px;min-height:52px;grid-template-rows:auto auto;align-content:center}.ghub:not(.stk-top) .gstub .chip{grid-column:2;grid-row:2;justify-self:start;margin-top:2px;max-width:100%}
+}
+.ghub .ghub-h{font:600 1.25rem/1.2 var(--f-head);letter-spacing:0;color:var(--red);border-bottom:2px solid var(--ink)}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -5724,6 +5793,8 @@ const ART={
   /* the empty chair */
   chair:()=>P("qk","M17 5H47V10H44V33H40V10H24V33H20V10H17Z")+R("qk",29,11,6,22)+R("qk",13,32,38,6,1.5)+R("qk",15,38,4.4,22)+R("qk",44.6,38,4.4,22)+R("qk",19,48,26,2.6),
   /* the table lamp with its fringed shade */
+  /* a gas lamp on its bracket, turned up */
+  gasjet:()=>C("qgl an-gl",38,24,24)+R("qk",4,30,6,26,1.5)+P("qk","M10 45H34C37 45 38 43 38 40V38H42V41C42 46 39 49 34 49H10Z")+R("qk",30,35,20,4,1)+P("qp","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z")+L("qs","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z",2.2)+R("qk",32,6,16,5,1)+P("qr","M40 33C33 29 35 22 40 14C45 22 47 29 40 33Z")+P("qg","M40 32C37 30 38 26 40 23C42 26 43 30 40 32Z")+R("qr",10,51,7,3.4,1),
   lamp:()=>C("qgl an-gl",32,24,26)+P("qr","M19 9H45L55 32H9Z")+P("qk","M9 32H55V35.5H9Z")+[12,18,24,30,36,42,48].map(x=>R("qk",x,35,2.4,4)).join("")+R("qk",30.4,38,3.2,13)+P("qk","M19 58C19 53 25 50 32 50S45 53 45 58Z"),
   /* the house on the hill */
   house:()=>P("qk","M15 15H21V24L15 29ZM43 13H49V29L43 24Z")+P("qk","M7 31L32 11L57 31V58H7Z")+[[13,35],[28.5,35],[44,35],[13,46],[44,46]].map(([x,y])=>R("qg",x,y,7,7)).join("")+R("qg",28.5,46,7,12),
@@ -5838,7 +5909,7 @@ const ART={
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
- const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
+ const GM={review:"review",who:"masks",gap:"nib",gas:"gasjet",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
   seat:"chair",freeze:"mask",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
@@ -8507,6 +8578,30 @@ const TRUEFALSE=[
 {s:"Eva has no agency in the story.",a:false,why:"She strikes, changes her name, refuses stolen money and approaches a charity. Calling her only helpless ignores these."},
 {s:"The Inspector’s identity is explained by the end.",a:false,why:"The play never settles whether he is a police officer, impostor, supernatural visitor or conscience."}
 ];
+
+/* GAS: Turn up the gas (games.gas, src/features/gas.js). For each scene drawn in src/art/65-beats.js:
+   w: what a pupil might write about it. Each entry is a few word beginnings that must all appear close together in one sentence;
+      “=ring” means that exact word. Small spelling slips in longer words are allowed for by the engine.
+   ask: the question that is asked if the lamp stays out. */
+const GAS={
+"1.1":{ask:"What are the family celebrating?",w:["engage","celebrat","champagne","sheila =ring","gerald =ring","port dinner","family dinner","birling dinner"]},
+"1.2":{ask:"What is Birling so sure about?",w:["titanic","unsinkable","knighthood","birling speech","birling war","no war","lower costs","birling profit","higher prices"]},
+"1.3":{ask:"What interrupts Birling’s advice to the young men?",w:["doorbell","door bell","bell ring","bell rang","edna","inspector arriv","inspector interrupt","inspector turn up","inspector enter","inspector come","inspector came","inspector knock"]},
+"1.4":{ask:"What news does the Inspector bring?",w:["disinfectant","suicide","killed herself","kill herself","kills herself","girl dead","girl die","girl death","eva dead","eva die","eva death","woman dead","woman die","woman death","photo"]},
+"1.5":{ask:"Who took away Eva’s first two jobs, and why?",w:["strike","sack","discharg","=fired","milwards","wage","pay rise","higher pay","more money birling","shop sheila","=hat sheila","jealous","lost job"]},
+"1.6":{ask:"Which name gives Gerald away?",w:["daisy","renton","chang name","new name","gerald secret","gerald shock","gerald hide"]},
+"2.1":{ask:"Where did Gerald meet Daisy Renton, and what did he do?",w:["palace","meggarty","alderman","gerald mistress","gerald affair","gerald rescu","gerald sav","gerald =bar","gerald theatre","gerald met","gerald daisy","gerald confess","gerald rooms","gerald flat","gerald cheat","morgan"]},
+"2.2":{ask:"What does Sheila hand back?",w:["=ring back","sheila =ring","return =ring","gives =ring","gave =ring","engagement off","engagement over","engagement end","gerald walk","sheila respect"]},
+"2.3":{ask:"Who turned Eva away when she asked for help?",w:["charity","committee","organisation","organization","sybil refus","birling refus","refus help","turned away","claim mrs","pregnant help"]},
+"2.4":{ask:"Who does Mrs Birling say is to blame?",w:["father blam","father respons","father child","father baby","find father","sheila beg","sheila warn","sheila stop","sheila guess","drunken young","public confess","father punish"]},
+"2.5":{ask:"Who walks in at the very end?",w:["eric walk","eric enter","eric come","eric came","eric arriv","eric appear","eric back","eric return","eric father baby","eric father child","curtain","cliffhanger"]},
+"3.1":{ask:"What did Eric do, and where did the money come from?",w:["eric drunk","eric drink","eric forc","eric rap","eric assault","eric stole","eric steal","stolen money","stole money","eric money","fifty pounds","eric confess","eric met","eric pregnant","eric threaten"]},
+"3.2":{ask:"What does Eric find out about his mother?",w:["blam mum","blam mother","=his mum","=his mother","eric mother","eric mum","eric sybil","eric mrs","grandchild","eric blam","eric father help","eric dad","eric parents"]},
+"3.3":{ask:"What does the Inspector say before he goes?",w:["=fire","blood","anguish","one body","members","millions","inspector leav","inspector left","inspector goes","inspector speech","responsible each other","responsible everyone","eva smiths"]},
+"3.4":{ask:"What does Gerald find out while he is out?",w:["hoax","fake","fraud","real inspector","not real","infirmary","hospital","policeman","sergeant","gerald back","gerald return","gerald came","no girl","trick"]},
+"3.5":{ask:"What does Gerald offer again, and what is the answer?",w:["too soon","gerald =ring","sheila =ring","=ring again","sheila refus","sheila eric still","sheila eric chang","sheila eric learn","nothing chang","not chang","younger learn","pretend nothing"]},
+"3.6":{ask:"What happens in the last few seconds?",w:["telephone ring","telephone rang","phone ring","phone rang","phone call","telephone call","another inspector","second inspector","new inspector","inspector way","another girl","girl just","last moment"]}
+};
 
 const TERMS={
 /* Dramatic methods: what you can see and hear on stage */
@@ -12118,6 +12213,17 @@ slip:"A last paragraph that begins In conclusion and says everything again.",
 teacher:"Give pupils a finished paragraph and ask for one more sentence beginning However. Vote on which ones the evidence supports."}
 ];
 
+/* STUCK: the way in at the top of the games (src/features/casefile.js). t: what a pupil might say; g: up to three games, the best first, each with why it helps. */
+const STUCK=[
+{id:"story",t:"I forget what happens",g:[["gas","Write an act from memory and see which scenes stay dark."],["freeze","Look at one scene and say what is going on."],["order","Put Eva’s story in order, then in the order we hear it."]]},
+{id:"who",t:"I mix up who says what",g:[["who","Six lines at a time, and the ones you miss come round again."],["road","One person’s lines in order, so you hear how they change."],["ransom","A line cut from newspapers, with no clues but the words."]]},
+{id:"learn",t:"I can’t remember quotations",g:[["prompt","Say a line from its first letters."],["gap","One missing word, and why Priestley chose it."],["pack","Eight lines that cover the most questions."]]},
+{id:"explain",t:"I can’t explain a quotation",g:[["terms","The name for what a line is doing."],["heard","What a line meant in 1912, and to people after the war."],["link","The other line in the play that it answers."]]},
+{id:"write",t:"I don’t know what to write",g:[["stairs","Start with a fact and finish with an argument, a step at a time."],["pick","Three good lines for a real question."],["grade","Read four paragraphs and see what makes one better."]]},
+{id:"argue",t:"I want harder ideas",g:[["scales","How far do you agree? Weigh both sides."],["ledger","Share out the blame, then defend your sums."],["minute","Argue as a character until the candle burns out."]]},
+{id:"five",t:"I have five minutes",g:[["tf","Six claims about the play. Some are wrong."],["post","Four mistakes in today’s newspaper."],["alibi","One lie in a statement to the police."]]}
+];
+
 /* Small things the shell uses: QUIPS (toast lines in character), NOWUSE (the task after a game), CNOTES (content notes, off by default).
    Quotations in « » must be in the bank (tools/check.mjs). */
 const QUIPS={
@@ -12135,6 +12241,7 @@ seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
 freeze:"Choose one scene and write two sentences: what the audience can see, and what Priestley wants them to think.",
+gas:"Choose the scene you left dark for longest. Write two sentences about it: what happens, and why Priestley needs it.",
 stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
 who:"Pick one line you got wrong. Write one sentence that uses it as evidence for an idea: responsibility, class, gender, age or hypocrisy.",
 tf:"Take one of the false claims and write the true version as a sentence an examiner would like, with a short quotation.",
@@ -15467,19 +15574,31 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","freeze","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
- ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["stairs","pack","pick","link","scales","heard","before","grade"]],
- ["detect","Detective work","Follow the evidence and share out the blame.",["alibi","week","photo","board","order","ledger","interrogate","minute","seat","prints"]],
- ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
+ ["story","Know the story","What happens, in what order, and where.",["gas","freeze","order","post","alibi","tf","pink","seat"]],
+ ["lines","Know the lines","Who says what, and what it answers.",["who","gap","prompt","ransom","road","before","link","heard"]],
+ ["argue","Argue about it","Weigh the evidence and share out the blame.",["stairs","ledger","scales","interrogate","minute","board","photo","week"]],
+ ["exam","Get ready for the exam","Choose evidence and judge an answer.",["pick","pack","grade","terms"]],
+ ["make","Make something","Stage it, design it, or go looking.",["direct","poster","blackout","cards","quiz","prints"]]];
+/* These two stand at the top, beside the question of where you get stuck (STUCK, src/content/stuck.js) */
+const GAME_TOP=["review","word"];
+const STK=typeof STUCK!=="undefined"?STUCK:[];
+const stkCan=k=>{const c=gameCards.find(x=>x[0]===k);return c&&c[3]()?c:null};
+function stkHTML(stub){const on=STK.find(x=>x.id===V.stk);
+  return `<section class="stk" aria-labelledby="stk-h"><div class="stk-q"><h3 class="stk-h" id="stk-h">What do you need today?</h3>
+   <div class="stk-c" role="group" aria-labelledby="stk-h">${STK.map(x=>`<button type="button" class="stk-b" data-act="stk" data-k="${x.id}" aria-pressed="${x===on}">${esc(x.t)}</button>`).join("")}</div></div>
+   <div class="stk-a" role="status">${on?`<ol class="stk-l">${on.g.filter(([k])=>stkCan(k)).map(([k,why],i)=>`<li><button type="button" class="stk-g" data-go="games.${k}">${artOf("game",k)?`<span class="stk-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<span><b>${esc(stkCan(k)[1])}</b>${i?"":`<i class="stk-1">Start here</i>`}<span class="stk-w">${esc(why)}</span></span></button></li>`).join("")}</ol>`:`<div class="ghub stk-top"><div class="ghub-l">${GAME_TOP.map(stub).join("")}</div></div>`}</div></section>`}
+ACT.stk=b=>{V.stk=V.stk===b.dataset.k?null:b.dataset.k;rerender();const n=$(`#main .stk-b[data-k="${b.dataset.k}"]`);if(n)n.focus({preventScroll:true})};
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
    const due=k==="review"&&on&&dueToday()>0,fresh=k==="post"&&epToday()&&!epEnd(epToday());
    return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${fresh?`<span class="chip">New today</span>`:s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
-  const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
+  const placed=new Set(GAME_TOP.concat(GAME_GROUPS.flatMap(g=>g[3]))),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
+  const sec=([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`;
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
-  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>${trophyShelf()}`}}
+  ${stkHTML(stub)}
+  <div class="ghub">${groups.slice(0,3).map(sec).join("")}<div class="ghub-two">${groups.slice(3).map(sec).join("")}</div></div>${trophyShelf()}`}}
 /* The trophy shelf, under the hub: each game you have a score or a saved piece for is pressed here as a stamp, with the seals beside it */
 function trophyShelf(){
   const got=gameCards.filter(c=>{try{return c[0]!=="review"&&c[3]()&&c[4]()}catch(e){return false}});
@@ -16722,7 +16841,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","gas","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -16775,7 +16894,7 @@ const NB_FROM=[
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
  ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["alibi_text",1,"w","The whole truth",()=>"games.alibi",id=>{const a=AL.find(x=>x.id===id);return a?a.name:""}],["kind_text",1,"w","What kind of play is it?",id=>"kind."+id,id=>{const k=KI.find(x=>x.id===id);return k?k.name:""}],["said_text",1,"w","An answer to a reviewer",()=>"kind",id=>{const s=SAY.find(x=>x.id===id);return s?s.who+": “"+s.words+"”":""}],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
- ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["stairs_text",1,"w","Five questions",id=>"games.stairs."+id,id=>actLabel(id)],["stand",0,"n","Where everyone stands",()=>"people"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
+ ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["stairs_text",1,"w","Five questions",id=>"games.stairs."+id,id=>actLabel(id)],["gas_text",1,"n","An act from memory",id=>"games.gas."+id,id=>actLabel(id)],["gas_why",1,"n","Why the scenes come in that order",id=>"games.gas."+id,id=>actLabel(id)],["stand",0,"n","Where everyone stands",()=>"people"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
  ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
 const nbText=v=>nestVals(v).filter(x=>typeof x==="string"&&x.trim().length>2).map(x=>x.trim());
@@ -16994,6 +17113,69 @@ const fzBoard=()=>{const l=fzPool();if(!l.length)return empty("Nothing here yet"
 ACT.fzShow=()=>{V.fzShow=true;rerender()};
 ACT.fzGo=b=>{const l=fzPool(),v=+b.dataset.v;V.fz=v?l[l.indexOf(V.fz)+v]||V.fz:shuffle(l.filter(x=>x!==V.fz))[0];V.fzShow=false;rerender()};
 {const _bb=boardBody;boardBody=k=>k==="freeze"?fzBoard():_bb(k)}
+/* ================= TURN UP THE GAS =================
+   games.gas, and a Classroom board. Free recall: the scenes of an act are drawn in the dark, and as you write what happened the lamp over
+   each scene you mention comes on. Then a question for each lamp still out, then the rest. Which words light which scene: GAS
+   (src/content/gas.js). Pictures: ART.beat. The writing is U.notes.gas_text.<act>; the counts are U.notes.play.gas.<act>. The class board saves nothing. */
+const GAS_=typeof GAS!=="undefined"&&typeof ART!=="undefined"&&ART.beat?GAS:{};
+const gasIds=n=>Object.keys(GAS_).filter(id=>id.split(".")[0]===String(n));
+const gasActs=()=>[1,2,3].filter(n=>frAllowed(n)&&gasIds(n).length);
+const gasAt=id=>{const [n,k]=id.split("."),m=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(m=>m.beat===k-1)||{};return {t:m.t||"",say:arr((ACTN(n)||{}).onstage)[k-1]||""}};
+const gasNorm=t=>String(t||"").toLowerCase().replace(/[’']s\b/g,"").replace(/[’']/g,"").replace(/&/g," and ");
+/* one letter wrong, missing, extra or swapped with its neighbour */
+function gasNear(a,b){if(a===b)return true;const d=a.length-b.length;if(Math.abs(d)>1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+  if(d===0)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));return d>0?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+const gasIs=(w,stem)=>stem[0]==="="?w===stem.slice(1):w.startsWith(stem)||(stem.length>5&&w.length>=stem.length-1&&[-1,0,1].some(d=>gasNear(w.slice(0,stem.length+d),stem)));
+/* which scenes of this act the writing mentions: all the words of one entry within fourteen words of each other in a sentence */
+function gasLit(n,text){const parts=gasNorm(text).split(/[.!?;:\n]+/).map(s=>s.split(/[^\p{L}\p{N}]+/u).filter(Boolean)).filter(l=>l.length);
+  return gasIds(n).filter(id=>GAS_[id].w.some(e=>{const st=e.split(" ");
+    return parts.some(ws=>{const at=st.map(s=>ws.reduce((l,w,i)=>gasIs(w,s)?l.concat(i):l,[]));
+      return at.every(l=>l.length)&&at[0].some(i=>at.every(l=>l.some(j=>Math.abs(i-j)<=14)))})}))}
+/* lines from the play that turn up in the writing: four words of one in a row, or all of a shorter one */
+const gasQuoted=(n,text)=>{const ws=x=>gasNorm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean),t=" "+ws(text).join(" ")+" ";return QB.filter(q=>String(q.act)===String(n)&&!q.sd).filter(q=>{const w=ws(q.text),k=Math.min(4,w.length);if(k<3)return false;for(let i=0;i+k<=w.length;i++)if(t.includes(" "+w.slice(i,i+k).join(" ")+" "))return true;return false}).map(q=>q.id)};
+
+/* where a go has got to: 0 writing, 1 with the questions, 2 finished. The board and the game keep separate goes. */
+const gasGo=(board,n)=>{const k=(board?"gasB":"gas")+n;if(!GS[k]){const text=board?"":nb("gas_text."+n)||"",rec=nb("play.gas."+n)||{};GS[k]={n,text,step:!board&&text&&rec.end?2:0,own:!board&&rec.end?rec.last||0:0}}return GS[k]};
+const gasN=()=>{const l=gasActs();return l.includes(+V.gasN)?+V.gasN:l[0]};
+const gasLamp=`<svg class="gas-lamp" viewBox="0 0 40 34" aria-hidden="true" focusable="false"><path class="gas-arm" d="M20 34V26M12 26H28"/><path class="gas-glass" d="M13 25C8 19 8 12 13 8L15 3H25L27 8C32 12 32 19 27 25Z"/><path class="gas-fl" d="M20 23C15 20 16 15 20 9C24 15 25 20 20 23Z"/></svg>`;
+function gasCell(id,st,lit){const on=lit.includes(id),a=gasAt(id),end=st.step>1;
+  return `<li class="gas-c${on?" on":end?" late":""}${arr(st.had).includes(id)?" had":""}" data-id="${id}">${gasLamp}<div class="gas-p">${ART.beat[id]}</div>
+   <p class="gas-t">${on||end?esc(a.t):st.step?`<span class="gas-ask">${esc(GAS_[id].ask)}</span>`:`<span class="gas-no">Still dark</span>`}</p>${end&&!on?`<p class="gas-say">${rich(a.say.split(". ")[0].replace(/\.$/,"")+".")}</p>`:""}</li>`}
+const gasCount=(k,of)=>k===0?`${of} lamps, all out`:k===of?`All ${of} lamps are lit`:`${k} of ${of} lamps lit`;
+function gasFoot(st,lit,board){const all=gasIds(st.n),left=all.length-lit.length,rec=nb("play.gas."+st.n)||{};
+  if(st.step>1){const q=gasQuoted(st.n,st.text);
+    return `<p class="gas-res">${left?(st.own?`You lit <b>${st.own} of ${all.length}</b> before any help${lit.length>st.own?`, and ${lit.length-st.own} more with a question`:""}.`:`You lit <b>${lit.length} of ${all.length}</b>${lit.length?" with the questions":""}.`):st.own===all.length?`<b>All ${all.length}</b>, with no help. That is ${esc(actLabel(st.n))} from memory.`:`<b>All ${all.length}</b> in the end, and ${st.own} before any help.`}${!board&&rec.prev!=null?` Last time it was ${rec.prev} before any help.`:""}</p>
+     ${q.length?`<p class="gas-q">You remembered words from the play: ${q.slice(0,4).map(qchip).join(" ")}</p>`:board?"":`<p class="note">Next time, try to get a few words of the play in as well.</p>`}
+     <p class="row"><button type="button" class="btn pri" data-act="gasNew">Another go</button>${board?"":left?goBtn("act."+st.n,"Read "+actLabel(st.n)+" again","sm"):goBtn("games.stairs."+st.n,"Now five questions on it","sm")}</p>
+     ${board?"":`<div data-d="3"><label class="lab" for="${fid("notes.gas_why."+st.n)}">Choose two scenes that come next to each other. Why might Priestley have put them in that order?</label>${ta("notes.gas_why."+st.n,"Priestley puts … straight after … so that",2,"Why the scenes come in that order")}</div>`}`}
+  return `<p class="row"><button type="button" class="btn pri" data-act="gasOn">${!left?"Finish":st.step?"Light the rest":`That is all ${board?"we":"I"} remember`}</button><span class="note">${!left?"The whole act is lit. Finish your sentence first.":st.step?"There is a question under each dark scene.":board?"Books shut. Call it out, and somebody types.":"Any order. Spelling does not matter here."}</span></p>`}
+function gasHTML(board){const l=gasActs();if(!l.length)return empty("Read Act 1 first");const n=gasN(),st=gasGo(board,n),lit=gasLit(n,st.text),ids=gasIds(n),key=board?"b":"p";
+  return `<div class="gas" data-b="${board?1:0}" data-step="${st.step}" data-of="${ids.length}">
+   <div class="gas-w"><div class="row"><span class="seg" role="group" aria-label="Which act">${l.map(a=>`<button type="button" data-act="gasAct" data-v="${a}" aria-pressed="${a===n}">${esc(actLabel(a))}</button>`).join("")}</span></div>
+    <label class="gas-h" for="gas-${key}">${board?"What happens in ":"Write what happens in "}${esc(actLabel(n))}${board?"?":"."}</label>
+    <textarea class="ta" id="gas-${key}" data-in="gas" rows="7" placeholder="${["It begins with","Gerald tells them","Eric comes back and"][n-1]} …"${st.step>1?" readonly":""}>${esc(st.text)}</textarea>
+    <p class="gas-n" role="status">${gasCount(lit.length,ids.length)}</p><div class="gas-f">${gasFoot(st,lit,board)}</div></div>
+   <ol class="gas-l" aria-label="The scenes of ${esc(actLabel(n))}">${ids.map(id=>gasCell(id,st,lit)).join("")}</ol></div>`}
+const gasBoard=()=>!!$("#main #board .gas");
+const gasRec=(n,o)=>nbSet("play.gas."+n,Object.assign({},nb("play.gas."+n)||{},o));
+/* finished: the first count is the one that is remembered, because it is the one with no help */
+function gasEnd(st,board){st.step=2;if(board)return;const rec=nb("play.gas."+st.n)||{},of=gasIds(st.n).length;gasRec(st.n,{prev:rec.last==null?null:rec.last,last:st.own,best:Math.max(rec.best||0,st.own),of,end:1});nbSet("gas_text."+st.n,st.text);save()}
+/* the page is patched, not drawn again, so the writing is never interrupted */
+IN.gas=t=>{const board=gasBoard(),st=gasGo(board,gasN()),was=gasLit(st.n,st.text);if(st.step>1)return;st.text=t.value;if(!board)nbSet("gas_text."+st.n,st.text);
+  const lit=gasLit(st.n,st.text),of=gasIds(st.n).length;
+  lit.filter(id=>!was.includes(id)).forEach((id,i)=>tone(330+60*gasIds(st.n).indexOf(id),i*.12,.7,.05));
+  $$("#main .gas-c").forEach(c=>{const id=c.dataset.id,on=lit.includes(id);if(on!==c.classList.contains("on")){c.classList.toggle("on",on);$(".gas-t",c).innerHTML=on?esc(gasAt(id).t):st.step?`<span class="gas-ask">${esc(GAS_[id].ask)}</span>`:`<span class="gas-no">Still dark</span>`}});
+  if(lit.length!==was.length)$("#main .gas-n").textContent=gasCount(lit.length,of);
+  if((lit.length===of)!==(was.length===of))$("#main .gas-f").innerHTML=gasFoot(st,lit,board)};
+ACT.gasOn=()=>{const board=gasBoard(),st=gasGo(board,gasN());if(!st.step){st.had=gasLit(st.n,st.text);st.own=st.had.length;if(st.own===gasIds(st.n).length){gasEnd(st,board);return rerender()}st.step=1;rerender();const t=$("#main .gas textarea");if(t&&!board){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}}else{gasEnd(st,board);rerender()}};
+ACT.gasAct=b=>{V.gasN=+b.dataset.v;rerender()};
+ACT.gasNew=()=>{const board=gasBoard(),n=gasN(),k=(board?"gasB":"gas")+n,old=GS[k];GS[k]={n,text:"",step:0,own:0};if(!board){nbSet("gas_text."+n,"");gasRec(n,{end:0});V.gasOld=old;save();toastUndo("A clean page.","gasBack")}rerender();const t=$("#main .gas textarea");if(t)t.focus({preventScroll:true})};
+ACT.gasBack=()=>{const o=V.gasOld;if(!o)return;GS["gas"+o.n]=o;V.gasN=o.n;nbSet("gas_text."+o.n,o.text);gasRec(o.n,{end:1});V.gasOld=null;save();$("#toast").hidden=true;if((location.hash||"").includes("games.gas"))rerender();else go("games.gas")};
+if(Object.keys(GAS_).length){
+ VIEW_GAMES.gas=(a,b)=>{const n=+(b||a);if(gasActs().includes(n)&&V.gasR!==n){V.gasR=n;V.gasN=n}return `${gameHead("Turn up the gas","Shut your book and write what you remember. The lamp comes on over every scene you mention.")}<section class="panel flat">${gasHTML(false)}</section>${gasGo(false,gasN()).step>1?nowUse("gas"):""}`};
+ gameCards.push(["gas","Turn up the gas","Write what you remember of an act, and light its scenes.",()=>gasActs().length>0,()=>{const o=nb("play.gas")||{},l=Object.keys(o).filter(n=>o[n]&&o[n].of);if(!l.length)return "";return "Lit: "+l.reduce((s,n)=>s+(o[n].best||0),0)+" of "+[1,2,3].reduce((s,n)=>s+gasIds(n).length,0)}]);
+ BOARDS.push(["gas","Turn up the gas"]);
+ const _bb=boardBody;boardBody=k=>k==="gas"?gasHTML(true):_bb(k)}
 /* ================= BOARD MODE, AND TWO BOARDS REBUILT =================
    Board mode fills the screen with the board. bdFit() finds the largest size at which everything on it still fits, so a short question is read
    from the back of the room and a long one does not need a scroll. It runs again whenever what is on the board changes.

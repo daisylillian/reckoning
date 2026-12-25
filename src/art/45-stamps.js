@@ -55,6 +55,8 @@
   /* the empty chair */
   chair:()=>P("qk","M17 5H47V10H44V33H40V10H24V33H20V10H17Z")+R("qk",29,11,6,22)+R("qk",13,32,38,6,1.5)+R("qk",15,38,4.4,22)+R("qk",44.6,38,4.4,22)+R("qk",19,48,26,2.6),
   /* the table lamp with its fringed shade */
+  /* a gas lamp on its bracket, turned up */
+  gasjet:()=>C("qgl an-gl",38,24,24)+R("qk",4,30,6,26,1.5)+P("qk","M10 45H34C37 45 38 43 38 40V38H42V41C42 46 39 49 34 49H10Z")+R("qk",30,35,20,4,1)+P("qp","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z")+L("qs","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z",2.2)+R("qk",32,6,16,5,1)+P("qr","M40 33C33 29 35 22 40 14C45 22 47 29 40 33Z")+P("qg","M40 32C37 30 38 26 40 23C42 26 43 30 40 32Z")+R("qr",10,51,7,3.4,1),
   lamp:()=>C("qgl an-gl",32,24,26)+P("qr","M19 9H45L55 32H9Z")+P("qk","M9 32H55V35.5H9Z")+[12,18,24,30,36,42,48].map(x=>R("qk",x,35,2.4,4)).join("")+R("qk",30.4,38,3.2,13)+P("qk","M19 58C19 53 25 50 32 50S45 53 45 58Z"),
   /* the house on the hill */
   house:()=>P("qk","M15 15H21V24L15 29ZM43 13H49V29L43 24Z")+P("qk","M7 31L32 11L57 31V58H7Z")+[[13,35],[28.5,35],[44,35],[13,46],[44,46]].map(([x,y])=>R("qg",x,y,7,7)).join("")+R("qg",28.5,46,7,12),
@@ -169,7 +171,7 @@
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
- const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
+ const GM={review:"review",who:"masks",gap:"nib",gas:"gasjet",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
   seat:"chair",freeze:"mask",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());

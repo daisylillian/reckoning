@@ -40,19 +40,31 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","freeze","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
- ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["stairs","pack","pick","link","scales","heard","before","grade"]],
- ["detect","Detective work","Follow the evidence and share out the blame.",["alibi","week","photo","board","order","ledger","interrogate","minute","seat","prints"]],
- ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
+ ["story","Know the story","What happens, in what order, and where.",["gas","freeze","order","post","alibi","tf","pink","seat"]],
+ ["lines","Know the lines","Who says what, and what it answers.",["who","gap","prompt","ransom","road","before","link","heard"]],
+ ["argue","Argue about it","Weigh the evidence and share out the blame.",["stairs","ledger","scales","interrogate","minute","board","photo","week"]],
+ ["exam","Get ready for the exam","Choose evidence and judge an answer.",["pick","pack","grade","terms"]],
+ ["make","Make something","Stage it, design it, or go looking.",["direct","poster","blackout","cards","quiz","prints"]]];
+/* These two stand at the top, beside the question of where you get stuck (STUCK, src/content/stuck.js) */
+const GAME_TOP=["review","word"];
+const STK=typeof STUCK!=="undefined"?STUCK:[];
+const stkCan=k=>{const c=gameCards.find(x=>x[0]===k);return c&&c[3]()?c:null};
+function stkHTML(stub){const on=STK.find(x=>x.id===V.stk);
+  return `<section class="stk" aria-labelledby="stk-h"><div class="stk-q"><h3 class="stk-h" id="stk-h">What do you need today?</h3>
+   <div class="stk-c" role="group" aria-labelledby="stk-h">${STK.map(x=>`<button type="button" class="stk-b" data-act="stk" data-k="${x.id}" aria-pressed="${x===on}">${esc(x.t)}</button>`).join("")}</div></div>
+   <div class="stk-a" role="status">${on?`<ol class="stk-l">${on.g.filter(([k])=>stkCan(k)).map(([k,why],i)=>`<li><button type="button" class="stk-g" data-go="games.${k}">${artOf("game",k)?`<span class="stk-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<span><b>${esc(stkCan(k)[1])}</b>${i?"":`<i class="stk-1">Start here</i>`}<span class="stk-w">${esc(why)}</span></span></button></li>`).join("")}</ol>`:`<div class="ghub stk-top"><div class="ghub-l">${GAME_TOP.map(stub).join("")}</div></div>`}</div></section>`}
+ACT.stk=b=>{V.stk=V.stk===b.dataset.k?null:b.dataset.k;rerender();const n=$(`#main .stk-b[data-k="${b.dataset.k}"]`);if(n)n.focus({preventScroll:true})};
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
 {const _g=VIEWS.games;VIEWS.games=(a,b)=>{if(a&&VIEW_GAMES[a])return _g(a,b);
   const stub=k=>{const c=gameCards.find(x=>x[0]===k);if(!c)return "";const [,t,d,ok,stat]=c,on=ok(),s=on?stat():"Needs more content";
    const due=k==="review"&&on&&dueToday()>0,fresh=k==="post"&&epToday()&&!epEnd(epToday());
    return `<button type="button" class="game-card gstub${due?" due":""}" data-go="games.${k}" data-game="${k}" title="${esc(d)}"${on?"":" disabled"}>${artOf("game",k)?`<span class="gc-e" aria-hidden="true">${artOf("game",k)}</span>`:""}<b>${esc(t)}</b><span class="gc-d">${esc(d)}</span>${fresh?`<span class="chip">New today</span>`:s?`<span class="chip">${esc(s)}</span>`:""}</button>`};
-  const placed=new Set(GAME_GROUPS.flatMap(g=>g[3])),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
+  const placed=new Set(GAME_TOP.concat(GAME_GROUPS.flatMap(g=>g[3]))),rest=gameCards.map(c=>c[0]).filter(k=>!placed.has(k));
   const groups=GAME_GROUPS.concat(rest.length?[["more","More","",rest]]:[]);
+  const sec=([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`;
   return `${head("","Games","Short games, each training something the exam asks for. Wrong answers come back in Review today.")}
-  <div class="ghub">${groups.map(([id,t,d,ks])=>`<section class="ghub-g" aria-labelledby="gh-${id}"><h3 class="ghub-h" id="gh-${id}">${esc(t)}</h3>${d?`<p class="ghub-d">${esc(d)}</p>`:""}<div class="ghub-l">${ks.map(stub).join("")}</div></section>`).join("")}</div>${trophyShelf()}`}}
+  ${stkHTML(stub)}
+  <div class="ghub">${groups.slice(0,3).map(sec).join("")}<div class="ghub-two">${groups.slice(3).map(sec).join("")}</div></div>${trophyShelf()}`}}
 /* The trophy shelf, under the hub: each game you have a score or a saved piece for is pressed here as a stamp, with the seals beside it */
 function trophyShelf(){
   const got=gameCards.filter(c=>{try{return c[0]!=="review"&&c[3]()&&c[4]()}catch(e){return false}});

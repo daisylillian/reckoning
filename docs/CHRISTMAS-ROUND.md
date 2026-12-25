@@ -92,10 +92,11 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (64) Act pages as drawn scenes; Freeze frame (game, board, printed storyboard).
 - [x] (65) Question decoder on the question’s own words; tone notes checked against the stage directions; script order checked.
 - [x] (66) Step by step and Test soon use the drawn scenes; the Planner’s example fortnight.
-- [ ] Next: The dark house (write what you remember, and the scenes light up); a way in to the 35 games; pages without a picture of their own.
+- [ ] Next: secrets and boards for the newer pages; pages without a picture of their own.
 - [x] (67) Every board opened in Board mode at 1366 and 1920 and put right.
 - [x] (68) Games fit a laptop screen; Stretch starts on Harder; phone filters behind one button.
 - [x] (69) Longest phone pages cut down; model paragraphs for four more past questions.
+- [x] (70) Turn up the gas (free recall by scene); What do you need today? on Games; the hub regrouped.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
