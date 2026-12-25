@@ -52,11 +52,7 @@ const PANEL_NOTES={
 "exam.examiner":"What examiners’ reports praise and warn against.",
 "exam.practice":"Questions written in the style of the paper.",
 "exam.tools":"Timers, planners and checklists.",
-"book.kept":"The lines you have kept.",
-"book.notes":"Everything you have written in this guide.",
-"book.words":"Terms you have collected.",
 "book.seals":"One for each thing you have done.",
-"book.progress":"What you have opened and what is left.",
 "book.trail":"The pages you opened, newest first.",
 "book.mywork":"Copy your work out, or bring it in from another device."
 };

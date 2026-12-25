@@ -65,29 +65,24 @@ const sbPage=(body,cur)=>`<div class="sbv" data-sb="${esc(cur)}">${sbBar(cur)}${
 /* ---------- start ---------- */
 /* Laid out like Hereafter's start (title with a line from the play and a drawing, In short, five tickets in a row, the grade,
    the examiner and the levels side by side, teacher notes), drawn in this site's own stamps and type. */
-const SB_LEVELS=[["m","The core. Everyone learns this first."],["u","Learn this next. It helps you move up."],["x","For pupils working towards a 5."]];
 function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last)&&last!=="steps"&&last!=="steps.teachers";
   const nextStep=SBST.find(s=>sbDone(s.id)<3);
-  const aim=[[1,"4","Working towards a 4","Get the core of every step secure.","Shows: Must know. Add Useful when you are ready."],[3,"5","Working towards a 5","More quotations, and a sentence to push each one.","Shows: everything, including Stretch."]];
+  const aim=[[1,"4","Working towards a 4","The core of every step. Learn this first.","Shows Must know. Add Useful when you are ready."],[3,"5","Working towards a 5","The core, more quotations, and a question that pushes each one.","Shows everything, up to Stretch."]];
   const ao=arr(EXM.aos),ep=QUOTE("q21");
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who))}, Act ${ep.act}</cite></blockquote>`:""}
-   <p class="lede">The Inspector takes one person at a time. So can you: the play, the people, the ideas and the quotations in small pieces, then one paragraph of your own.</p></div>
+   <p class="lede">The Inspector takes one person at a time. You can do the same. There are five short steps: the story, the people, the themes, the quotations, and a paragraph of your own.</p>${sbSay("There are five short steps: the story, the people, the themes, the quotations, and a paragraph of your own. Do them in order. Tick the boxes at the end of each step.")}</div>
    ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
-  <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through An Inspector Calls.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through An Inspector Calls. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
    <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}"><span class="n" aria-hidden="true">${s.n}</span>${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<b>${esc(s.h)}</b><span class="sbgoal">${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
    <div class="row sbgo">${nextStep?`<button type="button" class="btn pri big" data-go="steps.${nextStep.id}">${sbDone(nextStep.id)||nextStep.n>1?"Carry on with":"Start with"} Step ${nextStep.n}: ${esc(nextStep.t)} →</button>`:`<button type="button" class="btn pri big" data-go="write.worked">All five kept. Practise a full essay →</button>`}${lastOK?`<button type="button" class="btn" data-go="${esc(last)}">Back to where you were</button>`:""}</div></section>
   <section class="sbsec sbaim" aria-labelledby="sb-aim"><h3 class="ph3" id="sb-aim">Which grade are you working towards?</h3>
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
-  <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">Four things</h3>
+  <div class="sbone">
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><h3 class="h3" id="sb-ao">What the examiner wants</h3>
     <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
-   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
-    <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
-    <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
   </div>
   <section class="sbbox sbtcta"><span class="sbtc-em" aria-hidden="true">${artOf("emblem","classroom")}</span><div><h3 class="ph3">Teacher notes</h3><p>A note for each step, a quick diagnosis table and a plan for six sessions, behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></div></section>`}
 

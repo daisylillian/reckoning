@@ -86,6 +86,18 @@ const JOURNEYS = {
     ok((await store(page, "rk-u-saved") || "").includes(`"id":"${id}"`), "Undo puts the line back");
     clean(errors); await ctx.close();
   },
+  async "my notebook pins up what is written, and opens it again"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "book"); ok(await page.$$eval("#main .bk-none .nb-art", l => l.length) === 1, "an empty notebook shows the empty board");
+    await goto(page, "write.thesis"); const qid = await page.$eval("#main .q-bar select", s => { s.selectedIndex = 3; s.dispatchEvent(new Event("change", { bubbles: true })); return s.value; }); await page.waitForTimeout(150);
+    await page.fill('#main textarea[data-store^="notes.thesis_text"]', "Priestley shows a pinned test sentence."); await page.waitForTimeout(500);
+    await goto(page, "book");
+    ok((await page.textContent("#main .bk-w")).includes("a pinned test sentence"), "the thesis is pinned up");
+    await page.evaluate(() => { location.hash = "write.check"; }); await page.waitForTimeout(100); await page.evaluate(() => { const s = document.querySelector("#main select"); if (s) { s.selectedIndex = 0; s.dispatchEvent(new Event("change", { bubbles: true })); } });
+    await goto(page, "book"); await page.click('#main .bk-w [data-act="nbGo"]'); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => location.hash) === "#write.thesis" && await page.$eval("#main .q-bar select", s => s.value) === qid, "Open goes back to the tool, with the same question");
+    clean(errors); await ctx.close();
+  },
   async "notes survive a reload"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "quotes");

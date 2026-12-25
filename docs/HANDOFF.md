@@ -352,3 +352,5 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - `PROOF` passages: six mistakes each, written `{wrong|right|why}`. A single short word joins the one before it, so that every piece is wide enough to tap.
 - Marking uses the `ao` spans of `MODELS`: a sentence counts for an objective if one of our spans touches it. The grade is shown only with our advice.
 - **Exam room set (version 50)**: marks are tickets (`tix()`), the four objectives and the six levels are pictures (`.aoc`, `.lvst`), Past questions has What has come up (`pqGrid()`, from `PQ_ABOUT` in `exam.js`), Context is a cabinet of tiles (`zz-64-exam.css`). Test soon and the planner: `zz-66-soon.css`, `58-soon.js`. Two steps of one page count as one place in Your trail.
+- **My notebook (version 51)** is `src/features/notebook.js`: a wall of everything kept or written, read from where each tool already saves it (`NB_FROM`). A new tool that saves text needs one line there. Art in `59-notebook.js`.
+- **The bank is in play order** (`quotes.js`): Trace and every list follow it. After moving or adding a line, check that `earlier`/`later` still point the right way.

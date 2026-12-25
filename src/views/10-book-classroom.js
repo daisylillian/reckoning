@@ -1,26 +1,10 @@
-/* ================= VIEWS: My notebook, classroom ================= */
+/* ================= VIEWS: classroom, and the kept-line card My notebook uses (the page itself is src/features/notebook.js) ================= */
 const trailRows=()=>arr(U.notes.trail).map(s=>String(s).split("\t")).filter(x=>x[0]&&x[1]);
 const ago=iso=>{const d=Date.now()-new Date(iso).getTime();if(!(d>=0))return "";const m=Math.round(d/6e4);return m<2?"just now":m<60?m+" minutes ago":m<1440?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"};
 function keptCard(s){const q=QUOTE(s.id);
   return `<article class="quote kept-card kept" data-q="${esc(s.id)}" data-who="${q?esc(q.who):""}"><blockquote class="q-text"><p>${q?qtext(q):"“"+esc(s.q)+"”"}</p></blockquote><p class="q-meta"><span class="q-who">${q?esc(whoName(q.who)):""}</span><span class="q-where">${q?esc(actLabel(q.act)):""}${s.l?" · "+esc(s.l):""}</span></p>
    <label class="lab" for="${fid("bookNotes."+s.id)}">Your note</label>${ta("bookNotes."+s.id,"Why does this line matter?",2,"Your note on this line")}
    <div class="q-actions">${q?lensBtn(s.id):""}${keepBtn(s.id)}</div></article>`}
-const notedEx=()=>{const l=nb("lens")||{};const has=id=>(U.ex&&U.ex[id]&&String(U.ex[id].note||"").trim())||(isObj(l[id])&&Object.keys(l[id]).some(k=>String(l[id][k]||"").trim()));return [...new Set(Object.keys(U.ex||{}).concat(Object.keys(l)))].filter(has)};
-const doneSteps=()=>{let n=0;Object.keys(U.steps||{}).forEach(q=>Object.keys(U.steps[q]||{}).forEach(k=>{if(String(U.steps[q][k]||"").trim())n++}));return n};
-VIEWS.book=()=>{
-  const kept=U.saved.slice().sort((a,b)=>b.t-a.t);const noted=notedEx();const trail=trailRows();
-  const acts=ACTL.filter(a=>U.studied["act."+a.n]).length;const looked=Object.keys(nb("seenEx")||{}).length;
-  const answered=Object.keys(nb("interrogate")||{}).filter(k=>String((nb("interrogate")||{})[k]||"").trim()).length;
-  const ledgerSet=Object.keys(nb("ledger")||{}).length;
-  const w=U.words;
-  return `${head("Yours","My notebook","What you keep: lines, notes, words and the pages you have been to. It lives in this browser. Save it to a file from Save or move my work, below.")}
-  ${panel("kept",`Kept lines (${kept.length})`,kept.length?`<div class="quotes">${kept.map(keptCard).join("")}</div>`:`<p class="note">Nothing kept yet. Press the pin beside a quotation to keep it.</p><p class="row">${goBtn("quotes","Find lines to keep","sm")}</p>`)}
-  ${panel("notes","Your notes and drafts",(noted.length||doneSteps()||answered?`<ul class="list">${noted.length?`<li>${noted.length} note${noted.length===1?"":"s"} on quotations: ${noted.slice(0,8).map(id=>`<button type="button" class="qchip" data-act="explode" data-q="${esc(id)}">${QUOTE(id)?esc(QUOTE(id).text.slice(0,36))+"…":esc(id)}</button>`).join(" ")}</li>`:""}${doneSteps()?`<li>${doneSteps()} step${doneSteps()===1?"":"s"} written in Step by step. ${goBtn("steps","Open","sm")}</li>`:""}${answered?`<li>${answered} Interrogation answer${answered===1?"":"s"}. ${goBtn("games.interrogate","Open","sm")}</li>`:""}</ul>`:`<p class="note">Notes you write in Look closer, Step by step and the Interrogation will gather here.</p>`)+(ledgerSet?`<p class="note">Your Responsibility ledger is saved. ${goBtn("games.ledger","Open it","sm")}</p>`:""))}
-  ${panel("words",`Terms (${w.length})`,w.length?`<ul class="list words">${w.map((x,i)=>`<li><b>${esc(x.w)}</b> ${esc(x.m)} <button type="button" class="link" data-act="dropWord" data-i="${i}">Remove</button></li>`).join("")}</ul>`:`<p class="note">Press “Keep term” next to a method in Look closer to collect it here.</p>`,{d:2})}
-  ${panel("seals","Seals",sealsHTML())}
-  ${panel("progress","Your progress",`<ul class="list progress"><li>Acts read: ${acts} of ${ACTL.length}</li><li>Quotations looked closer at: ${looked} of ${QB.filter(q=>q.ex).length}</li><li>Lines kept: ${kept.length}</li><li>Games: ${[["who","Who said it?"],["tf","True or false"],["order","Order the chain"],["gap","Fill the gap"],["pink","Pink or hard?"]].map(([k,l])=>best(k,"best")?l+" best "+best(k,"best"):"").filter(Boolean).join(", ")||"not played yet"}</li><li>Reviews due: ${dueToday()} ${goBtn("games.review","Review today","sm")}</li><li>Reviews finished: ${cnt("review")}</li><li>Edna’s list: ${U.eggs.length} of ${EGGS.length} found ${goBtn("edna","Open","sm")}</li></ul>`)}
-  ${panel("trail","Your trail",trail.length?`<ol class="trail">${trail.slice(0,12).map(([k,t,iso])=>`<li><button type="button" class="link" data-go="${esc(k)}">${esc(t)}</button> <span class="note">${esc(ago(iso))}</span></li>`).join("")}</ol>`:`<p class="note">The pages you open will appear here.</p>`)}
-  ${panel("mywork","Save or move my work",`<div class="bp-sw"><p>Save everything in this notebook to a file, or bring it back from one. Do this before you clear your browser, and to move to another computer.</p><div class="row"><button type="button" class="btn pri" data-sw-open>Save or move my work</button></div></div>`)}`};
 ACT.dropWord=b=>{const i=+b.dataset.i;if(U.words[i]){U.words.splice(i,1);save();rerender()}};
 ACT.addWord=b=>{const w=b.dataset.w;if(!U.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){U.words.push({w,m:b.dataset.m||"",h:""});save();toast("Added to your terms")}else toast("Already in your terms")};
 

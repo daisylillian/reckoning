@@ -51,7 +51,7 @@ VIEWS.trace=(kind,id)=>{
   const tog=(go,on,label)=>`<button type="button" class="tog" data-go="${go}" aria-pressed="${on}">${esc(label)}</button>`;
   const pick=`<div class="tr-pick">${row("People","who change, or refuse to",TRACE_WHO.filter(w=>PERSON(w)||QB.some(q=>q.who===w)).map(w=>tog("trace.person."+w,k==="person"&&tid===w,whoName(w))).join(""))}
    ${row("Themes","what the play argues",IDL.map(i=>tog("trace.idea."+i.id,k==="idea"&&tid===i.id,i.name)).join(""))}</div>`;
-  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>Telescope · the whole play</span>${ok?`<span class="tr-follow">Following: ${esc(name)}</span>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
+  const scope=`<div class="tr-scope"><p class="tr-scope-h"><span>The whole play on one line</span>${ok?`<span class="tr-follow">Following: ${esc(name)}</span>`:""}</p>${traceScope(ok?steps:[],1000)}${traceScope(ok?steps:[],420,1)}</div>`;
   let trail="";
   if(ok){
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
@@ -61,13 +61,13 @@ VIEWS.trace=(kind,id)=>{
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
+    const TRBTN=`<div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div>`;
     trail=`<section class="tr-trail" aria-labelledby="tr-name">
      <div class="tr-head"><div><p class="tr-kind">${k==="person"?"Trace a person":"Trace a theme"}</p><h3 class="tr-name" id="tr-name">${esc(name)}.</h3>${line?`<p class="tr-line">${esc(line)}</p>`:""}</div><p class="tr-count"><b>${open.length}</b><span>${hid?"so far":open.length===1?"line on the thread":"lines on the thread"}</span></p></div>
      ${hid?`<p class="note">${hid} more line${hid===1?" is":"s are"} in acts you have not read yet.</p>`:""}
-     <ol class="tr-steps">${items}</ol>
-     ${f?`<div class="tr-essay"><div><p class="tr-kind">Telescope</p><h4>How it changes</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants the audience to notice.</p></div>
-      <div><p class="tr-kind">Try it</p><h4>An essay question</h4><p class="tr-qn">“${esc(qn)}”</p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows Priestley doing.</p></div></div>`:""}
-     <div class="row">${k==="person"?goBtn("person."+tid,"Read about "+name,"sm"):goBtn("idea."+tid,"Read about this theme","sm")}${goBtn("write.plan","Plan an essay on it","sm pri")}</div></section>`;
+     <div class="tr-two"><ol class="tr-steps">${items}</ol>
+     ${f?`<div class="tr-essay"><div><h4>What has changed?</h4><p>It begins with ${f.sd?`<i>${esc(short(f))}</i>`:`“${esc(short(f))}”`} (${esc(actLabel(f.act))})${l?` and ends with ${l.sd?`<i>${esc(short(l))}</i>`:`“${esc(short(l))}”`} (${esc(actLabel(l.act))})`:""}. Say in one sentence what has changed between those two lines, and why Priestley wants us to notice.</p></div>
+      <div><h4>Try an essay question</h4><p class="tr-qn">“${esc(qn)}”</p><p class="note">One way in (advice): take three lines from this thread, one from each act, and say what each one shows.</p></div>${TRBTN}</div>`:`<div class="tr-essay">${TRBTN}</div>`}</div></section>`;
     if(chose&&!nb("trace."+k+"_"+tid)){nbSet("trace."+k+"_"+tid,1);bump("trace")}
   }
   return `<h2 class="h2 sr" id="trace-h" tabindex="-1">Trace</h2>${scope}${pick}${trail||`<p class="note tr-empty">Choose a person or a theme above. Their lines light up on the play, and the thread opens below.</p>`}`};

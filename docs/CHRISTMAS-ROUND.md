@@ -34,9 +34,9 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] Improve the games that were already here (Daisy, 25 Dec, 01:03). Ten question games share one round (`round.js`): pictures, beads, the missed ones again, Harder. Order the chain, Interrogation, the prompt corner and the quiz rebuilt. Every hint in Who said it? rewritten as a real clue.
 - [ ] Still to improve: Postcards, Make a 1945 poster and Blackout on one laptop screen; Pick the evidence says the question twice.
 - [ ] **Every batch from here (Daisy, 01:08):** push pictures, animation and layout; reword or cut AI-sounding phrases and repetition in text already on the site as well as new text; clear at Must know, Useful and Stretch. To do first: the word notes in `quotes.js` (“The word X …” begins far too many), the model answers in `INTERROGATE`.
-- [x] First wording pass: all notes behind the 62 quotations, grade 9 models, the essay, Interrogation, people summaries. Look closer in three parts with a stage (version 48). Exam advice and Test soon done in version 50. Still to read for wording: steps.js, help.js, glossary `use` lines, sections.js, Class word notes.
+- [x] First wording pass: all notes behind the 62 quotations, grade 9 models, the essay, Interrogation, people summaries. Look closer in three parts with a stage (version 48). Exam advice and Test soon done in version 50. steps.js, help.js and the glossary done in version 51. Still to read: Class word notes, act notes.
 - [x] Exam room, Past questions, Context, Test soon and the planner rebuilt as pictures (version 50).
-- [ ] Next in the fresh look: My notebook empty state, Step by step (repeats the four objectives), Trace length, home page's last row of two.
+- [x] My notebook as an evidence board, Step by step start, Trace beside its questions, the title page (version 51). The quotation bank put in play order: Trace had an Act 1 line after two from Act 2.
 
 ## Round two and after (the long list)
 **Exam and writing** (version 49: `writelab.js`, `writing.js`; the seven older writing tools laid out side by side)
