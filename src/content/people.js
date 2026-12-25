@@ -38,14 +38,14 @@ foil:{id:"inspector",why:"Birling measures people by what they cost; the Inspect
 
 {id:"sybil",name:"Sybil Birling",also:"Mrs Birling; the snob",nick:"The snob",
 tag:"Chairs the charity, rules out the charity case.",
-role:"Arthur’s wife, his social superior by birth, and the head of the Brumley Women’s Charity Organisation.",
+role:"Arthur’s wife, his social superior by birth, and a prominent member of the Brumley Women’s Charity Organisation.",
 arc:"unchanged",path:["certain","shaken","recovered"],
 prop:"The dining table at which she presides (the play’s own picture of her authority)",
 first:"q04",
 summary:"Priestley uses Sybil to expose class prejudice and the hypocrisy of charity. She chairs the committee that turned Eva away, and she let personal dislike (Eva called herself Mrs Birling) shape a decision about someone in desperate need. Her language is formal, polite and full of class labels, and politeness becomes the way she excludes. Her tragedy is a trap she builds herself: she demands that the father of the child be found and blamed, not knowing he is her son.",
 byAct:{
-1:"She enters late, into an atmosphere that has already changed, still carrying the confidence of a hostess. She treats the Inspector as an inconvenience, and tries to steer her daughter away from adult knowledge.",
-2:"She is questioned about the committee, speaks of “Girls of that class –” and treats a desperate applicant’s name as an insult. She refuses all blame and insists that the father of the child be found and blamed. She does not realise she has condemned Eric.",
+1:"She sits at the far end of the table from her husband and corrects his manners. She takes Sheila to the drawing-room before the doorbell rings, so she misses the Inspector’s arrival and everything Sheila admits.",
+2:"She sweeps in bright and confident, speaks of “Girls of that class –” and is then questioned about the committee, where she took a desperate applicant’s name as an insult. She refuses all blame and insists that the father of the child be found and blamed. She does not realise she has condemned Eric.",
 3:"She cannot turn her alarm about Eric into any admission about her own prejudice. When the Inspector’s credentials collapse, she joins Birling in wanting the old respectability back."},
 key:["q04","q40","q41","q42","q43","q44"],
 readings:[
@@ -87,9 +87,9 @@ byAct:{
 3:"He returns having found there is no Inspector Goole on the force, and starts the counter-investigation. He rejoices at the apparent escape and offers the ring back; Sheila says it is too soon."},
 key:["q06","q09","q33","q34","q35","q60"],
 readings:[
-{label:"One reading: the sympathetic elder in young clothes",text:"His distress is real and so was his kindness. He shows that decency is not enough without the willingness to be changed."},
+{label:"One reading: kind, but not changed",text:"His distress is real and so was his kindness. He shows that decency is not enough without the willingness to be changed."},
 {label:"Another reading: the most dangerous",text:"Because he is likeable and clever, his scepticism gives the family its way out. Cleverness used to avoid looking at himself is the play’s warning about intelligence without conscience."}],
-stretch:"Most sympathetic elder, or most dangerous: he finds the escape route. Which fits the evidence better?",
+stretch:"The kindest of the men, or the most dangerous? He is the one who finds the way out. Which fits the evidence better?",
 foil:{id:"sheila",why:"They go through the same evening and leave it in different places. Sheila follows the guilt; Gerald follows the way out."}},
 
 {id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
@@ -132,13 +132,13 @@ foil:{id:"sheila",why:"They are close in age but opposite in power: one can end 
 tag:"Opens the door, and is never asked what she thinks.",
 role:"The Birlings’ maid, who clears the table, brings the news and is not asked what she thinks.",
 arc:"unchanged",path:["serves","announces","watches"],
-prop:"The tray of glasses and the port decanter she clears",
+prop:"The tray: she clears the champagne glasses and sets out the port",
 first:"q16",
 summary:"Priestley uses Edna to make the labour behind the family’s comfort visible. She clears the table and announces the Inspector, and she is hardly given a line. She is not Eva, and her silence tells us about class-based invisibility, not about whether she agrees or disagrees with what happens. Reading her as significant is an inference, but a fair one: the person who announces the reckoning is the person nobody asks.",
 byAct:{
 1:"She clears the dinner things and announces the Inspector. “Please, sir” is all it takes to show who serves whom.",
 2:"The family’s debate goes on without her; the work that keeps the house running stays off the stage.",
-3:"The family argues about guilt, and the person who keeps their house is not asked to join in."},
+3:"She announces that Mr Croft has come back. The family argues about guilt around her, and nobody asks what she thinks."},
 key:["q16"],
 readings:[
 {label:"One reading: the unseen workforce",text:"A servant is the first to meet the visitor and the last to be asked, and the play keeps that order in view."},

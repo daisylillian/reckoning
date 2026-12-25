@@ -34,7 +34,7 @@ sixSentences:[
 doNow:[
 {q:"Who is the Inspector, and what do we know for certain about him?",a:"Inspector Goole, who says he is a police inspector. We cannot be sure whether he is a police officer, a fraud, a ghost or a conscience, and the play never settles it."},
 {q:"What do Birling and the Inspector each believe about responsibility?",a:"Birling: a man looks after himself and his own. Inspector: we are members of one body and responsible for each other."},
-{q:"What happens at the end of Act 1?",a:"The Inspector gives Eva’s later name, Daisy Renton. Gerald’s reaction gives him away, and Sheila questions him. The curtain falls with the answer withheld."},
+{q:"What happens at the end of Act 1?",a:"The Inspector gives Eva’s later name, Daisy Renton. Gerald’s reaction gives him away. Alone with Sheila he admits he knew her and asks Sheila to keep it from the Inspector. Then the Inspector opens the door."},
 {q:"What does Eric do, and what does Eva do in reply?",a:"He forces his way into her lodgings while drunk, she becomes pregnant and he steals money to support her. She refuses the money when she learns it is stolen."},
 {q:"Which two sound cues frame the play?",a:"The doorbell in Act 1 (interrupting Birling’s speech) and the telephone at the end (interrupting the family’s relief)."},
 {q:"Name the two lightings in the opening stage directions.",a:"“pink and intimate”, then “brighter and harder” when the Inspector arrives."},

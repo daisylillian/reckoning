@@ -26,7 +26,7 @@ reveal:"Port, champagne and cigars are the opening ritual of abundance and prest
 {id:"s07",riddle:"Type the two words that make a metaphor about everybody.",how:"type",arg:"one body",hint:"The Inspector says we are members of it.",qid:"q54",
 reveal:"“We don’t live alone. We are members of one body.” The metaphor presents interdependence as a fact of life, not a choice. A biblical echo (Romans 12:4 to 5) is a plausible resonance and not a proved source."},
 {id:"s08",riddle:"Ring the bell. Then ring it again. And once more.",how:"bell3",arg:"3",hint:"Find the doorbell and give it three sharp taps.",qid:"q15",
-reveal:"Priestley asks for one sharp ring that cuts across Birling’s speech about looking after yourself. The doorbell at the start and the telephone at the end are the play’s two audible signals. Both arrive just as a comfortable reading is closing."},
+reveal:"Priestley asks for one sharp ring that cuts across Birling’s speech about looking after yourself. The doorbell at the start and the telephone at the end frame the evening. Both arrive just as a comfortable reading is closing."},
 {id:"s09",riddle:"Give back what Gerald gave her.",how:"ring-return",arg:"",hint:"Look for Sheila and something small and gold.",qid:"q59",
 reveal:"Sheila returns the ring in Act 2, and in Act 3 refuses to take it back at once: “No, not yet. It’s too soon.” A prop has no single meaning. The ring moves from a prize to a test of whether a social ritual can be restored without any ethical change."},
 {id:"s10",riddle:"Show the photograph to all five, and notice who never gets it.",how:"photo-each",arg:"5",hint:"Try all five, even the two the Inspector would never show it to.",qid:"q29",

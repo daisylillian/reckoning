@@ -63,7 +63,7 @@ const SBS_SPINE=[
   ev:"After he leaves, the family finds out that the Inspector may not be a real police officer. Birling and Gerald are relieved and want to forget it. Sheila and Eric do not.",
   who:"The older ones go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
  {id:"phone",act:"end",t:"The telephone",people:["birling","sybil","sheila","gerald","eric"],
-  ev:"The telephone rings. A girl has just died, and a real police inspector is coming to ask questions. The curtain falls.",
+  ev:"The telephone rings. A girl has just died, and a police inspector is coming to ask questions. The curtain falls.",
   who:"The family is stunned and guilty.",idea:["R"],qid:"q61",quote:"a police inspector is on his way here"}
 ];
 
@@ -72,8 +72,8 @@ const SBS_PEOPLE=[
  {id:"birling",who:"Mr Birling is rich and proud. He owns a factory and hopes to get a knighthood.",
   wants:"To get richer, and to be respected.",end:"He learns nothing. He worries about the scandal, not about Eva.",change:"no",
   how:"At the end he is as sure of himself as at the start."},
- {id:"sybil",who:"Mrs Birling is Arthur’s wife and the head of a charity. She thinks she is better than other people.",
-  wants:"To keep her family’s good name.",end:"She blames everyone else. She does not see that she turned away Eva, or that the father is her own son.",change:"no",
+ {id:"sybil",who:"Mrs Birling is Arthur’s wife and an important member of a charity. She thinks she is better than other people.",
+  wants:"To keep her family’s good name.",end:"She blames everyone else. She learns that the father is her own son, but she never says that she did wrong.",change:"no",
   how:"She is shaken for a moment, then sure again."},
  {id:"sheila",who:"Sheila is the Birlings’ daughter. She is young and has just got engaged to Gerald.",
   wants:"At first, to be happy and have nice things. Later, to do what is right.",end:"She learns from what she did, and she does not forget it.",change:"yes",
@@ -88,7 +88,7 @@ const SBS_PEOPLE=[
   wants:"To make each person see what they did. He also wants to teach them.",end:"He leaves after his speech. The telephone call suggests he was right.",change:"no",
   how:"He does not change. He makes other people change."},
  {id:"eva",who:"Eva Smith (also called Daisy Renton) is a young working woman. We never see her. We only hear about her.",
-  wants:"A job, a safe home, and to be treated fairly.",end:"She dies before the play begins. Her story is told through everybody else.",change:"little",
+  wants:"A job, a safe home, and to be treated fairly.",end:"We never meet her. Her story is told through everybody else.",change:"little",
   how:"We only see her through the people who hurt her."}
 ];
 
@@ -282,7 +282,7 @@ const SBS_Q=[
   use:[["H","Secrets come into the light."],["R","The Inspector makes them face it."]],
   up:"One reading: light that is “harder” has an edge, so being found out feels physical, like bumping into something. This matters because the family cannot look away."},
  {qid:"q61",tier:"x",quote:"a police inspector is on his way here",learn:"a police inspector is on his way",
-  say:"Birling repeats the telephone message: a real police inspector is coming.",
+  say:"Birling repeats the telephone message: a police inspector is coming.",
   k:[["on his way","coming, about to arrive"],["inspector","a police officer who investigates"]],
   L:{m:["What does the call say?","A girl has just died, and a police inspector is coming to ask questions."],
    i:["What do you picture?","Someone walking up the path to the door, with the bell about to ring again."],
@@ -316,7 +316,7 @@ const SBS_ESSAY={
   ["I do not know what to say.","Ask the five questions: meaning, picture, feeling, aim, link. Pick the one with most to say."],
   ["I have gone off the question.","Write the question word and the topic again, then carry on from there."],
   ["I have too many ideas.","Pick the one with the best evidence. Leave the rest."]],
- context:"The play is set in 1912 but was written in 1945, so the audience knows what the Birlings do not."
+ context:"The play is set in 1912 but was written in 1944 and 1945, so the audience knows what the Birlings do not."
 };
 
 /* teacher notes: behind the Teachers switch. Practical, short. */

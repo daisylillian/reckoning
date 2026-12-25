@@ -33,16 +33,15 @@
  const pop=b=>`<g class="md-pop">${b}</g>`;
  const query=(x,y,s,i)=>`<g class="md-q" style="--i:${i}">${G(`translate(${x} ${y}) scale(${s})`,L("qsr","M-6-10C-6-20 8-20 8-10C8-3 0-4 0 4",3.4)+C("qr",0,11,2.4))}</g>`;
  const photoBack=(x,y,s,r)=>G(`translate(${x} ${y}) rotate(${r||0}) scale(${s})`,R("qk",-8,-10.6,16,21)+R("qp",-6.8,-9.4,13.6,18.6)+L("qa1","M-4-4H4M-4 0H2",.9));
- const all=["birling","sheila","eric","gerald","sybil"];
  const CUE={
-  bell:p=>set("shut")+phoneShelf()+lamp({})+seated(all.slice(1))+fig(who.birling({arm:"glass"}),112,300,1.34)+table()
+  bell:p=>set("shut")+phoneShelf()+lamp({})+seated(["gerald","eric"])+fig(who.birling({arm:"glass"}),112,300,1.34)+table()
    +(p.bell==="sharp"?pop(rays(404,112,21,48,14,3.8))+bell(404,122,1.6):p.bell==="soft"?pop(L("qsr","M389 120Q385 113 389 106M419 120Q423 113 419 106",1.6))+bell(404,119,.8):bell(404,120,1.1)),
-  light:p=>set("open")+phoneShelf()+lamp(p)+ins(465,222,112)+seated(all.slice(1))+fig(who.birling(),112,300,1.34)+table(),
-  ins:p=>set("shut")+phoneShelf()+lamp(p)+seated(["birling","eric","gerald","sybil"])+table()+fig(who.sheila(),408,304,1.4)+goole(508,306,154)
+  light:p=>set("open")+phoneShelf()+lamp(p)+ins(465,222,112)+seated(["gerald","eric"])+fig(who.birling(),112,300,1.34)+table(),
+  ins:p=>set("shut")+phoneShelf()+lamp(p)+seated(["gerald","eric"])+table()+fig(who.sheila(),408,304,1.4)+goole(508,306,154)
    +(p.ins==="long"?pop(L("qsr","M494 171L428 182",2.2)+C("qr",428,182,3.6)):p.ins==="quick"?[[424,150,1,0],[404,116,1.25,1],[372,98,1.05,2],[340,112,.8,3]].map(a=>query(...a)).join(""):""),
-  photo:p=>p.photo==="pass"?set("shut")+phoneShelf()+lamp(p)+goole(430,300,150)+seated(all)+table("")
+  photo:p=>p.photo==="pass"?set("shut")+phoneShelf()+lamp(p)+goole(430,300,150)+seated(["birling","gerald","eric"])+table("")
     +pop(L("qsr","M166 232Q208 206 250 230T334 230",1.8)+[[196,214],[292,239]].map(([x,y],i)=>P("qr",i?`M${x} ${y}L${x-9} ${y-5}L${x-8} ${y+4}Z`:`M${x} ${y}L${x-10} ${y-1}L${x-4} ${y+7}Z`)).join(""))+photoBack(250,246,.9,82)
-   :set("shut")+phoneShelf()+lamp(p)+seated(all.slice(1))+table()+fig(who.birling(),p.photo==="close"?408:392,306,1.5)+goole(p.photo==="close"?486:506,306,154)+(p.photo==="close"?pop(photoBack(447,214,1.3,-6)):photoBack(483,232,1,8)),
+   :set("shut")+phoneShelf()+lamp(p)+seated(["gerald","eric"])+table()+fig(who.birling(),p.photo==="close"?408:392,306,1.5)+goole(p.photo==="close"?486:506,306,154)+(p.photo==="close"?pop(photoBack(447,214,1.3,-6)):photoBack(483,232,1,8)),
   exit:p=>set(p.exit==="walk"?"open":"shut")+phoneShelf()+lamp(p.exit==="fade"?{light:"snap"}:p)+seated(["birling","sheila","eric","sybil"])+table()
    +(p.exit==="walk"?`<path class="qgl" d="M440 216H490L560 318H400Z"/>`+goole(465,222,112):p.exit==="fade"?`<path class="md-dark" d="${OPEN}"/><path class="md-spot" d="M452 44H478L516 306H412Z"/><g class="md-gone">${goole(464,300,152)}</g>`:p.exit==="stay"?"":goole(464,300,152)),
   call:p=>set("shut")+(p.call==="quiet"?phoneShelf():"")+lamp(p)

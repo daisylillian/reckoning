@@ -37,7 +37,7 @@ const PINKHARD=[
 {qid:"q31",side:"hard",why:"Spoken in the Inspector’s inquiry."},
 {qid:"q33",side:"hard",why:"The name that ends Act 1 is spoken in the Inspector’s light."},
 {qid:"q44",side:"hard",why:"Sybil is being questioned in Act 2: the light stays hard."},
-{qid:"q49",side:"hard",why:"Eric’s confession takes place under the Inspector’s inquiry."},
+{qid:"q49",side:"hard",why:"The Inspector has gone, but the light has not softened, and Eric will not let his parents forget."},
 {qid:"q51",side:"hard",why:"The Inspector’s verdict in the hard light."},
 {qid:"q54",side:"hard",why:"His closing speech is the hardest light in the play."}
 ];
@@ -60,26 +60,26 @@ moments:[
   fact:"Gerald is out of the house, and does not return until the Inspector has left. The Inspector warns of «fire and blood and anguish», then leaves."},
  {id:"call",title:"The last telephone call",act:"3",present:["birling","sybil","sheila","eric","gerald"],
   fact:"The Inspector has gone, and Gerald has come back. The family hear that «a police inspector is on his way here»."}],
-note:"The play never tells you where anyone sits, so a seating plan is a director’s choice. These moments are only about who is present. Notice how often Eric is missing: the family never ask where he is until it matters."
+note:"The opening stage direction seats them: Birling at one end, his wife at the other, Eric nearest the audience, and Sheila and Gerald side by side at the back. After the doorbell the seats are the director’s choice. Notice how much of Act 2 Eric misses."
 };
 
 /* Direct it: choices a director makes, and what each may do. Effects are readings (“may”), not rules. */
 const DIRECT={
 intro:"Six cues from the evening, on a model stage. Choose how to play each one and see what it may do to the audience.",
 choices:[
- {id:"bell",title:"The doorbell",short:"The doorbell",qid:"q15",wait:"The family are at dinner in the pink light, and Birling is on his feet.",options:[
+ {id:"bell",title:"The doorbell",short:"The doorbell",qid:"q15",wait:"Dinner is over. Sheila and Mrs Birling have gone, and Birling is giving Gerald and Eric his advice in the pink light.",options:[
   {k:"sharp",label:"One loud, sharp ring that cuts across Birling",see:"The bell rings hard beside the door and the talk stops.",effect:"A sharp ring interrupts his speech about looking after himself, so the play answers him at once."},
   {k:"soft",label:"A polite ring, almost missed",see:"The bell gives one small ring that a guest might miss.",effect:"A polite ring makes the arrival ordinary, and may suggest that nobody in the room yet realises it matters."}]},
  {id:"light",title:"The lighting when the Inspector arrives",short:"The lighting",qid:"q17",wait:"The door is open and the Inspector is in it.",options:[
   {k:"snap",label:"A sudden change on his entrance",see:"The room is suddenly bright, with a hard edge to the light.",effect:"The audience sees the change before anyone says anything, so the Inspector arrives like a shock."},
   {k:"creep",label:"A slow brightening over several lines",see:"The brightness spreads from the door and the pink drains away.",effect:"The family would not notice the change, but the audience might, which may make the Inspector feel like something gradual and unavoidable."},
   {k:"none",label:"No change at all",see:"He stands in the doorway and the room is still pink.",effect:"Without the change, the audience has only the dialogue to tell them the evening has turned. It may make the play feel more like a drawing-room drama and less like a trial."}]},
- {id:"ins",title:"How the Inspector looks at people",short:"His look",qid:"q19",wait:"The Inspector faces Sheila while the others sit at the table.",options:[
+ {id:"ins",title:"How the Inspector looks at people",short:"His look",qid:"q19",wait:"The Inspector faces Sheila. Gerald and Eric are the only ones left at the table.",options:[
   {k:"long",label:"A long look before every question",see:"His look holds Sheila before a word is said.",effect:"A long look makes the audience wait with the person being questioned, so the silence becomes part of the pressure."},
   {k:"quick",label:"Questions fired quickly, no looks",see:"The questions come one on top of another.",effect:"A quick pace may make him seem more like an ordinary detective, and the family’s answers sound more like admissions."}]},
  {id:"photo",title:"The photograph",short:"The photograph",qid:"q29",wait:"The Inspector has the photograph, and Birling is waiting.",options:[
   {k:"close",label:"Held close, shown to one person at a time",see:"Birling leans in, and nobody at the table can see.",effect:"Only the person questioned (and the audience) can see his reaction, so the audience does not know what the photograph shows."},
-  {k:"pass",label:"Passed round the table",see:"The photograph goes round the table from hand to hand.",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
+  {k:"pass",label:"Passed round the table",see:"The photograph goes from hand to hand round the table.",effect:"A photograph that passes round makes everyone a witness, and loses some of the secrecy."}]},
  {id:"exit",title:"How the Inspector leaves",short:"His exit",qid:"q54",wait:"The Inspector has finished speaking. Gerald is out of the house.",options:[
   {k:"walk",label:"He walks out and the door closes",see:"He goes out by the door he came in by.",effect:"A plain exit lets the audience decide whether he is a policeman or something else."},
   {k:"fade",label:"The light drops and he is simply gone",see:"The room goes dark, and he fades in the last of the light.",effect:"An unexplained exit leans towards the Inspector as something more than a man."},

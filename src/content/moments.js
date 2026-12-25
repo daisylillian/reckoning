@@ -8,11 +8,11 @@ const MOMENTS={
  {t:"The doorbell",beat:2,q:["q15","q16","q17","q18","q19"]},
  {t:"A girl has died",beat:3,q:["q20","q21"]},
  {t:"Birling, then Sheila",beat:4,q:["q22","q23","q24","q25","q26","q27","q30","q31","q32"]},
- {t:"Daisy Renton",beat:5,q:["q28","q29","q33"]}]},
+ {t:"Daisy Renton",beat:5,q:["q28","q29","q33","q38"]}]},
 2:{tag:"Secrets",bigQ:"Who is more to blame: Gerald, who was kind, or Sybil, who was cold?",moments:[
- {t:"Gerald’s story",beat:0,q:["q38","q34","q35"]},
+ {t:"Mrs Birling comes in, then Gerald’s story",beat:0,q:["q40","q34","q35"]},
  {t:"Sheila returns the ring",beat:1,q:["q36","q37"]},
- {t:"Sybil and the committee",beat:2,q:["q39","q40","q41","q42"]},
+ {t:"Sybil and the committee",beat:2,q:["q39","q41","q42"]},
  {t:"Find the father",beat:3,q:["q43","q44"]},
  {t:"Eric walks in",beat:4,q:[]}]},
 3:{tag:"Verdict",bigQ:"Does the family change, or only the two youngest?",moments:[

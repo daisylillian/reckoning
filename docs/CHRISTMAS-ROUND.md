@@ -45,6 +45,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [ ] A 45-minute paper to print, with two questions and lines.
 
 **Accuracy (existing content as well as new)**
+- [x] First pass (25 Dec): 23 slips corrected across the content files, most of them which act or moment a line belongs to and who is in the room. Class word notes, sections.js and past-question wordings were not covered.
 - [ ] Read every fact on the site against the play, the exam board's own pages and good histories: acts, dates, money, who knows what when, first performances, Beveridge, the vote, the Titanic.
 - [ ] Every quotation: speaker, act and moment as well as the words.
 - [ ] Every exam claim (marks, timings, levels, past questions) against the current specification and papers.

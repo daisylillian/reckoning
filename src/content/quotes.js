@@ -274,7 +274,7 @@ ex:{
 says:"Birling brags that the great new ship cannot sink, and says it twice to be sure.",
 method:["dramatic-irony","repetition","hyperbole"],
 how:"The adjective is already absolute, so “absolutely” is an intensifier stacked on top of an extreme: that is hyperbole by repetition. Priestley wrote it so that a 1945 audience could laugh nervously, because they know the ship sank on its first voyage in April 1912, the very month in which the play is set. That is dramatic irony: the audience knows more than the speaker. The comma pause gives the line the sound of a man asserting rather than thinking.",
-context:"1912: the Titanic sailed on 10 April and sank on 15 April, a few days after the play’s evening. 1945: audiences also knew the war Birling denies. The boast belongs to Arthur as a character, not as a statement of what everyone believed.",
+context:"1912: the Titanic sailed on 10 April and sank on 15 April. Birling says it sails next week, so the play’s evening is less than a fortnight before. 1945: audiences also knew the war Birling denies. The boast belongs to Arthur as a character, not as a statement of what everyone believed.",
 arg:"Birling’s certainty about progress is wrong, so the audience learns not to trust him on the more important question of responsibility.",
 earlier:["q03","q10"],later:["q12","q13","q58"],
 into:"Birling’s claim that the Titanic is “unsinkable, absolutely unsinkable” is dramatic irony, because the audience knows it sank, so his confident voice loses authority before he speaks about responsibility.",
@@ -674,7 +674,7 @@ f:"The tone is calm and cutting, and the audience is positioned to enjoy a first
 a:"Priestley reframes who is greedy, and this may encourage us to see the powerful as takers and the powerless as askers.",
 l:"The contrast returns when Eva asked for a small rise and was dismissed, and again in the Inspector’s final speech about shared responsibility. In 1912 workers had few legal protections and could mostly only ask; by 1945 voters had brought in a Labour government."}},
 
-{id:"q26",core:true,text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila protests while Birling defends the sacking",sd:false,src:"notes",themes:["C","W","Y"],
+{id:"q26",core:true,text:"But these girls aren’t cheap labour – they’re people.",who:"sheila",act:1,moment:"Sheila answers the talk of cheap labour in factories",sd:false,src:"notes",themes:["C","W","Y"],
 ex:{
 says:"Sheila corrects her father: the girls who work for him are human beings, not goods bought cheap.",
 method:["contrast","interruption","punctuation"],
@@ -732,7 +732,7 @@ l:"The Inspector answers with “Public men, Mr Birling, have responsibilities a
 ex:{
 says:"The Inspector says each person’s act is a link, and together they led to a death.",
 method:["metaphor","minor-sentence","structure"],
-how:"A three-word minor sentence, with no verb, has the weight of a title. The metaphor of a chain turns separate people into linked parts: you can break a chain only by removing a link, and the play’s structure obeys it, because we hear each person’s part in turn. “A chain of events” is also the play’s structural plan, so it is a method statement as well as an idea. Compare Birling’s picture of each man alone (q13): the Inspector’s picture is connected.",
+how:"A four-word minor sentence, with no verb, has the weight of a title. The metaphor of a chain turns separate people into linked parts: you can break a chain only by removing a link, and the play’s structure obeys it, because we hear each person’s part in turn. “A chain of events” is also the play’s structural plan, so it is a method statement as well as an idea. Compare Birling’s picture of each man alone (q13): the Inspector’s picture is connected.",
 context:"1912: the lives of the rich and poor were deeply linked by work, shopping and service, even if the rich ignored it. 1945: wartime had made interdependence visible, in rationing, shelters and the home front, so a chain of consequence was a familiar idea.",
 arg:"Guilt in this play is shared and sequential: no one act caused the death, but each act made the next one possible.",
 earlier:["q13","q21"],later:["q54","q55"],
@@ -813,7 +813,7 @@ l:"The Inspector answers, “It’s too late. She’s dead.”, so the play begi
 ex:{
 says:"The Inspector tells Sheila bluntly that help is no use now because Eva has died.",
 method:["short-sentences","tone","dramatic-tension"],
-how:"Two very short sentences, the second only three words, leave no room for comfort. The blunt syntax mirrors the finality of death: there is nothing to add. The first, “It’s too late”, is also the play’s warning about timing, because the Inspector is telling the family what they must learn before it is again too late. His harshness is unusual for a policeman visiting a rich house, and it stops Sheila’s feeling becoming self-comfort.",
+how:"Two very short sentences, the second only two words, leave no room for comfort. The blunt syntax mirrors the finality of death: there is nothing to add. The first, “It’s too late”, is also the play’s warning about timing, because the Inspector is telling the family what they must learn before it is again too late. His harshness is unusual for a policeman visiting a rich house, and it stops Sheila’s feeling becoming self-comfort.",
 context:"1912: the poor often died for want of timely help, in an age of workhouses and patchy charity. 1945: the audience stood on the edge of reconstruction, and ‘too late’ was a warning to act while there was a chance.",
 arg:"Responsibility must be taken before consequences are irreversible, a point the ending turns into a test.",
 earlier:["q30"],later:["q54","q55","q61"],
@@ -830,7 +830,7 @@ f:"How harsh is the Inspector’s tone, and what does it stop Sheila doing?",
 a:"Why might Priestley make the Inspector refuse comfort?",
 l:"How does “too late” come back in later scenes?"},
 lens:{
-m:"Literally Eva is dead and nothing can now be done for her. The two short sentences, the second only three words, leave no room for comfort, and “too late” is also a warning about timing.",
+m:"Literally Eva is dead and nothing can now be done for her. The two short sentences, the second only two words, leave no room for comfort, and “too late” is also a warning about timing.",
 i:"There is little imagery, and the starkness is the point: bare facts with nothing to soften them.",
 f:"The tone is blunt and final. The audience is positioned to feel the shock of a refusal to comfort, and Sheila may feel her sympathy punctured.",
 a:"Priestley turns sympathy into a lesson, and this may encourage us to see that responsibility must be taken before consequences are irreversible.",
@@ -951,7 +951,7 @@ method:["sarcasm","allusion","tone"],
 how:"Sheila takes the language of romance, “wonderful Fairy Prince”, and uses it as a weapon. Fairy tales feature rescuers who save helpless girls, and Gerald has just told that story about himself. By naming the genre she exposes how flattering it is. Priestley gives her sarcasm in place of shouting, a sign of her sharper mind. Sarcasm also shows a character both hurt and clear-sighted: she is angry and still able to see the shape of his story.",
 context:"1912: stories about gallant men and grateful women were part of how society understood these relationships. 1945: women who had worked and served in the war were less likely to accept the passive role of the rescued.",
 arg:"Sheila punctures Gerald’s self-image and shows she can read narratives critically.",
-earlier:["q34","q35"],later:["q37","q38"],
+earlier:["q34","q35"],later:["q37","q59"],
 into:"Sheila’s sarcastic “You were the wonderful Fairy Prince” turns Gerald’s account into a fairy tale, so Priestley uses her tone to expose the romance in his version of events.",
 rv:[
 {label:"One reading: moral insight",text:"Her mockery shows she sees through the flattering version and is already questioning the roles women are given."},
@@ -998,17 +998,17 @@ f:"Sheila is firm and sorrowful, and the audience is positioned to feel loss as 
 a:"Priestley presents change as irreversible within the evening, and this may encourage us to hear her as the play’s model of learning.",
 l:"It contrasts with the parents’ attempt in Act 3 to treat the evening as erased, and with Sheila’s own “No, not yet. It’s too soon. I must think.” In 1912 an engagement ring was a promise of status as well as love; in 1945 a war had made people unrecognisable to themselves."}},
 
-{id:"q38",text:"And I hate to think how much he knows that we don’t know yet.",who:"sheila",act:2,moment:"Sheila’s warning as Act 2 gets under way",sd:false,src:"text",themes:["R","Y"],
+{id:"q38",text:"And I hate to think how much he knows that we don’t know yet.",who:"sheila",act:1,moment:"Sheila warns Gerald at the end of Act 1",sd:false,src:"text",themes:["R","Y"],
 ex:{
-says:"Sheila warns that the Inspector already knows more than anyone has told him, and that it is frightening.",
+says:"Sheila tells Gerald that the Inspector already knows about them, and that more is coming. It frightens her.",
 method:["modal-verb","foreshadowing","tone"],
-how:"“I hate to think” is a nervous opening, and the sentence trails into the unknown, ending on “yet”, which promises more revelations. Sheila sees the investigator’s method before her parents: he controls what he tells and when. She is the audience’s guide here, saying aloud what the audience suspects. The line also prepares the cliffhanger structure: more will come out, and “yet” tells us it is not finished.",
-context:"1912: a daughter’s warning to her elders about an official visitor would normally be brushed aside. 1945: the idea that a figure of authority knows more than he lets on had grown familiar in wartime, with secrecy and censorship.",
+how:"“I hate to think” is a nervous opening, and the sentence trails into the unknown, ending on “yet”, which promises more revelations. Sheila sees the investigator’s method before her parents: he controls what he tells and when. She is the audience’s guide here, saying aloud what the audience suspects. Seconds later the Inspector opens the door and Act 1 ends, so “yet” carries the audience over the interval.",
+context:"1912: a young woman was expected to leave dealing with officials to the men. Gerald has just asked her to keep the affair from the Inspector, and she laughs at the idea. 1945: the idea that a figure of authority knows more than he lets on had grown familiar in wartime, with secrecy and censorship.",
 arg:"Sheila acts as an ally of the Inspector’s method, which separates her from her mother’s defensiveness.",
-earlier:["q09","q36"],later:["q43","q44"],
+earlier:["q09","q33"],later:["q43","q44"],
 into:"Sheila’s warning “I hate to think how much he knows that we don’t know yet” makes her the audience’s guide, so Priestley shows her ahead of her parents in reading the Inspector.",
 rv:[
-{label:"One reading: perceptive young woman",text:"Sheila understands how the investigation works and tries, in vain, to warn the others to be careful."},
+{label:"One reading: perceptive young woman",text:"Sheila understands how the investigation works before anyone else. She warns Gerald here, and her mother in Act 2, and neither listens."},
 {label:"Another reading: a clue about the Inspector",text:"His knowledge goes beyond the ordinary. The line may point to the uncanny, to the idea he is more than a policeman."}],
 w:{word:"yet",note:"The word “yet” promises more to come. A single small word turns the sentence from a worry into a prediction."},
 st:"Does the play need us to solve the Inspector’s knowledge, or does it work better unsolved? Argue from the effect on the family, not from theory."},
@@ -1023,7 +1023,7 @@ m:"Literally Sheila fears the Inspector knows much more than he has said. The wo
 i:"The image is conceptual: a hidden store of knowledge behind his calm.",
 f:"Sheila’s tone is nervous and perceptive; the audience is positioned alongside her as a fellow watcher. The mood is dread.",
 a:"Priestley makes Sheila the audience’s guide, and this may encourage us to trust her reading ahead of her parents’.",
-l:"It prepares for the revelations about Gerald and Sybil, and for the later question of what the Inspector really is. In 1945 secrecy and censorship had made the idea of an authority knowing more than he says familiar."}},
+l:"It prepares for the revelations about Gerald, Sybil and Eric in Act 2, and for the later question of what the Inspector really is. In 1945 secrecy and censorship had made the idea of an authority knowing more than he says familiar."}},
 
 {id:"q39",core:true,text:"Public men, Mr Birling, have responsibilities as well as privileges.",who:"inspector",act:2,moment:"The Inspector answers Birling’s protest on his wife’s behalf",sd:false,src:"notes",themes:["R","C"],
 ex:{
@@ -1052,11 +1052,11 @@ f:"The tone is controlled and firm, and the audience is positioned to hear a reb
 a:"Priestley rejects status as an excuse and ties it to duty, and this may encourage us to see power as a debt.",
 l:"It answers “I can’t accept any responsibility.” and prepares “We are responsible for each other.” In 1912 a former Lord Mayor expected deference; in 1945, arguments for a fairer society stressed that privilege carries obligation."}},
 
-{id:"q40",core:true,text:"Girls of that class –",who:"sybil",act:2,moment:"Sybil dismisses Eva’s appeal to the committee",sd:false,src:"notes",themes:["C","W","H"],
+{id:"q40",core:true,text:"Girls of that class –",who:"sybil",act:2,moment:"Mrs Birling explains Eva’s death, before Gerald’s story",sd:false,src:"notes",themes:["C","W","H"],
 ex:{
-says:"Mrs Birling lumps Eva into a social group she does not respect, and cuts her sentence short.",
+says:"Mrs Birling starts to say that girls like Eva are different from her family. Sheila cuts in to stop her.",
 method:["stereotype","punctuation","pronoun"],
-how:"The noun phrase “girls of that class” does the thinking for her: it replaces a person with a category. “That” is a distancing demonstrative, pointing away from herself. The dash leaves the sentence unfinished, which suggests both contempt (she need not finish) and an assumption that everyone will agree with the rest. Priestley gives the Inspector a chance to repeat the phrase, using her own words to hold the prejudice up for inspection.",
+how:"The noun phrase “girls of that class” does the thinking for her: it replaces a person with a category. “That” is a distancing demonstrative, pointing away from herself. The dash marks an interruption: Sheila breaks in before her mother can finish. The audience never hears the rest of the thought, but Sheila’s alarm tells us what kind of thought it is.",
 context:"1912: charitable committees decided who counted as ‘deserving’, and class judgement shaped help. 1945: the move towards a welfare state was a move from deserving to entitled, and from charity to rights.",
 arg:"Sybil judges Eva by her class rather than by her need, showing prejudice in the language of respectability.",
 earlier:["q04","q25"],later:["q41","q43"],
@@ -1064,18 +1064,18 @@ into:"Sybil’s “Girls of that class –” replaces Eva with a category, so P
 rv:[
 {label:"One reading: class prejudice",text:"The phrase is an assumption about people, built into a respectable voice."},
 {label:"Another reading: class beats solidarity between women",text:"As the knowledge organiser asks, a woman who condemns a woman: does class matter more to her than gender? Sybil seems to answer yes."}],
-w:{word:"that",note:"The word “that” points away. It is the smallest word in the line and carries her distance from Eva."},
+w:{word:"that",note:"The word “that” points away from the speaker. It is the smallest word in the line and carries her distance from Eva."},
 st:"What is the difference between a rule and a prejudice? Which is Sybil using?"},
 ask:{
-m:"What does “that class” do to Eva as a person, and what does the dash leave unsaid?",
+m:"What does “that class” do to Eva as a person, and who stops the sentence at the dash?",
 i:"What picture is formed when a person becomes a category?",
-f:"What does Sybil feel towards “Girls of that class”, and how does the unfinished sentence position us?",
-a:"Why might Priestley leave the sentence unfinished?",
+f:"What does Sybil feel towards “Girls of that class”, and how does Sheila’s interruption position us?",
+a:"Why might Priestley let Sheila stop her mother before the sentence ends?",
 l:"How does this phrase link to Sybil’s later claim that she did nothing wrong?"},
 lens:{
-m:"Literally Sybil refers to Eva as one of a type. The word “that” is a distancing word, and the dash leaves the sentence unfinished, as if the rest need not be said.",
+m:"Literally Sybil refers to Eva as one of a type. The word “that” is a distancing word, and the dash shows Sheila breaking in before her mother can finish.",
 i:"There is no vivid image; the point is a blank, a person reduced to a label.",
-f:"Sybil’s tone is contempt, assuming agreement, and the audience is positioned to hear prejudice passing as common sense.",
+f:"Sybil sounds calm and sure that everyone agrees. Sheila’s alarm positions the audience to hear prejudice passing as common sense.",
 a:"Priestley shows prejudice working through small words, and this may encourage us to listen to how respectable people talk.",
 l:"It prepares for her “I did nothing I’m ashamed of” and fits the coldness of her stage direction. In 1912 charity committees decided who was ‘deserving’; the welfare state would move from charity to rights."}},
 
@@ -1133,11 +1133,11 @@ f:"Sybil sounds composed and above reproach, and the audience is positioned to f
 a:"Priestley sets up a claim of innocence the play will test, and this may encourage us to wait for it to fail.",
 l:"The claim leads straight into “Go and look for the father of the child. It’s his responsibility.”, where her own words trap her. In 1912 a spotless name was a respectable woman’s capital."}},
 
-{id:"q43",core:true,text:"Go and look for the father of the child. It’s his responsibility.",who:"sybil",act:2,moment:"Sybil demands the unknown father be found",sd:false,src:"notes",themes:["R","W","H"],
+{id:"q43",core:true,text:"Go and look for the father of the child. It’s his responsibility.",who:"sybil",act:2,moment:"Mrs Birling repeats what she told Eva at the committee",sd:false,src:"notes",themes:["R","W","H"],
 ex:{
-says:"Mrs Birling tells the Inspector to hunt down the man who got Eva pregnant, and says the blame is his.",
+says:"Mrs Birling repeats what she told Eva: find the man who got you pregnant, because the blame is his.",
 method:["imperative","dramatic-irony","structure"],
-how:"The imperative “Go and look” orders an Inspector about in his own investigation, a sign of her assumed authority. The short second sentence, “It’s his responsibility”, uses the play’s keyword in a trap: she assigns responsibility to the unknown man without knowing he is her son. This is dramatic irony through delay: the audience, and Sheila, begin to see where it leads before she does, and the Inspector’s silence lets her go on. Her own words become the verdict on her family.",
+how:"The imperative “Go and look” was her answer to a woman asking for help: an order in place of money. She is proud enough of it to repeat it to the Inspector. The short second sentence, “It’s his responsibility”, uses the play’s keyword as a trap: she assigns responsibility to the unknown man without knowing he is her son. This is dramatic irony through delay: the audience, and Sheila, begin to see where it leads before she does, and the Inspector’s silence lets her go on. Her own words become the verdict on her family.",
 context:"1912: an unmarried pregnant woman faced severe social and material penalties while the man often faced none. 1945: a reader or audience weighs the double standard against the later welfare commitments to mothers and children.",
 arg:"Sybil condemns the person who is Eric, which shows how prejudice rebounds on the person who holds it.",
 earlier:["q21","q42"],later:["q44","q47","q49"],
@@ -1148,13 +1148,13 @@ rv:[
 w:{word:"responsibility",note:"The play’s keyword, used here as a weapon. She is the one who defines it, and she is the first to fall within it."},
 st:"If the principle is right, why is Sybil wrong?"},
 ask:{
-m:"What does the imperative “Go and look” show about Sybil’s assumed authority, and who is “the father”?",
+m:"Who was first told to “Go and look”, and what had she come to ask for? Who is “the father”?",
 i:"Whom does Sybil imagine she is describing: what sort of man?",
 f:"How certain does she sound, and how does the audience’s growing knowledge position us?",
 a:"Why might Priestley let the Inspector stay silent while she speaks?",
 l:"How does this line become a verdict on her own family?"},
 lens:{
-m:"Literally Sybil tells the Inspector to find the man responsible for Eva’s pregnancy and says the blame is his. The imperative orders him about in his own inquiry, and she uses the keyword “responsibility” without knowing where it will land.",
+m:"Literally Sybil repeats her answer to Eva: find the man responsible, because the blame is his. The imperative sends a desperate woman away with an order instead of help, and she uses the keyword “responsibility” without knowing where it will land.",
 i:"She pictures a faceless, guilty stranger; the audience begins to picture Eric.",
 f:"Sybil is confident and righteous, and the audience is positioned in dramatic irony, watching her build a trap for herself.",
 a:"Priestley lets her own principle indict her son, and this may encourage us to see how prejudice rebounds on the person who holds it.",
@@ -1621,7 +1621,7 @@ l:"It echoes the older generation’s relief and is contradicted by the telephon
 
 {id:"q61",text:"a police inspector is on his way here",who:"birling",act:3,moment:"Birling repeats the telephone message",sd:false,src:"text",themes:["R","H"],
 ex:{
-says:"Birling tells the others that a real inspector is coming to question them.",
+says:"Birling tells the others that a police inspector is on his way to question them.",
 method:["cyclical-structure","sound-cue","cliffhanger"],
 how:"The final news is delivered second-hand, in Birling’s voice, after a ring. That means the family hears its own sentence repeated, and the audience hears Act 1’s arrival return as an ending. The circular structure turns the play back to its first event: someone coming to call. Notice that the play stops before the new inspector appears: we are given the knock, not the questions. The silence is part of the ending, and it is the audience who must decide what the family does.",
 context:"1912: the Birlings’ comfortable closure collapses. 1945: the audience sits in a world newly at peace, which the ending warns may also be fragile, and a returning knock could mean another round of reckoning.",
@@ -1640,7 +1640,7 @@ f:"What mood does the news create, and how does the ending position us?",
 a:"Why might Priestley end before the new inspector arrives?",
 l:"How does this return to the beginning?"},
 lens:{
-m:"Literally Birling repeats the message of a telephone call. The phrase “on his way” points forward in time, and a real inspector is about to arrive to question them.",
+m:"Literally Birling repeats the message of a telephone call. The phrase “on his way” points forward in time, and a police inspector is about to arrive to question them.",
 i:"The image is of a figure approaching, a door about to open.",
 f:"The mood turns from relief to dread, and the audience is positioned inside the moment of the family’s undoing.",
 a:"Priestley ends on an arrival and no answer, and this may encourage us to carry the question out of the theatre.",

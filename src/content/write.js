@@ -27,7 +27,7 @@ const UPGRADES=[
  best:{t:"The Inspector’s plural «each of you» refuses the family any place to hide, and the audience may feel it aimed at them as well.",moves:["Zoom in on a word","Say what it does","Widen to the audience"],ao:["AO1","AO2"]}},
 {id:"u04",weak:"Mrs Birling is horrible to Eva.",
  better:{t:"Mrs Birling is cold about Eva, saying «Girls of that class –».",moves:["Add a quotation"]},
- best:{t:"The demonstrative «that» in «Girls of that class –» pushes Eva away as a category, and the unfinished dash suggests Mrs Birling assumes everyone agrees with her.",moves:["Zoom in on a word","Notice the punctuation","Say what it does"],ao:["AO2"]}},
+ best:{t:"The demonstrative «that» in «Girls of that class –» pushes Eva away as a category, and the dash marks the moment Sheila cuts in, so the audience hears the prejudice and the objection together.",moves:["Zoom in on a word","Notice the punctuation","Say what it does"],ao:["AO2"]}},
 {id:"u05",weak:"The doorbell is important.",
  better:{t:"The doorbell rings just as Birling finishes his speech about looking after himself.",moves:["Say when it happens"]},
  best:{t:"Priestley times the doorbell, «the sharp ring of a front door bell», to cut across Birling’s advice about minding «his own business», so that the world answers him before any character does.",moves:["Quote the stage direction","Link two moments","Say what it does"],ao:["AO1","AO2"]}},

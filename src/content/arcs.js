@@ -16,7 +16,7 @@ const ARCS=[
  {v:8,why:"He stands with Sheila against the family’s relief."}]},
 {who:"gerald",label:"Gerald",pts:[
  {v:1,why:"He is «the easy well-bred young man-about-town»: charming, and sure of his place."},
- {v:2,why:"His silence at the name Daisy Renton gives him away, but he has not owned up."},
+ {v:2,why:"He admits to Sheila that he knew Daisy Renton, but asks her to hide it from the Inspector."},
  {v:5,why:"He tells his story and is visibly moved, but he casts himself as the rescuer."},
  {v:2,why:"He returns with news that no Inspector Goole exists, and he is first to want it all to be over."},
  {v:2,why:"He is ready to say «Everything’s all right now, Sheila.»"}]},

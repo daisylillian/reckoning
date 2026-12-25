@@ -48,7 +48,7 @@ what:[
 "Link to the question’s idea and to one piece of context that changes the reading, not a history lesson."],
 example:{pq:"2024-01",q:"q40",lines:[
 "Meaning: she labels Eva by class.",
-"Imagery and method: the pointing word ‘that’ and a dash that stops the sentence.",
+"Imagery and method: the pointing word ‘that’, and the dash where Sheila stops her.",
 "Feeling: contempt that does not need to explain itself.",
 "Link: Later she says “As if a girl of that sort would ever refuse money!”, the same category thinking.",
 "Writer’s aims: to show prejudice working through everyday polite language, for an audience debating who deserves help."]},
@@ -63,7 +63,7 @@ what:[
 "Weave in context where it explains the choice, then link back to the question or forward to your next point."],
 example:{pq:"2024-01",lines:[
 "Claim: Priestley shows Mrs Birling’s class prejudice turning charity into exclusion.",
-"Evidence and method: “Girls of that class –” uses the pointing ‘that’ and an unfinished dash to replace Eva with a category.",
+"Evidence and method: “Girls of that class –” uses the pointing ‘that’ to replace Eva with a category, and the dash shows Sheila cutting in.",
 "Effect and purpose: it makes the audience hear politeness as cruelty, so they distrust discretion.",
 "Context: in 1912 charitable help often depended on committees judging who deserved it, so her prejudice has real power.",
 "Link: this sets up the trap that follows."]},
