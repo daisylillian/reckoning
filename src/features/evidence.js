@@ -28,18 +28,19 @@ VIEW_GAMES.pick=(a,b)=>{
       <span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>
       ${v&&(v.tag||on)?`<div class="pk-v">${v.tag?`<span class="pk-tag pk-${v.k}">${esc(v.tag)}</span> `:""}${v.why?rich(v.why):on?"It could support a point, but it does less for this question than the lines marked above.":""}</div>`:""}</li>`};
   const good=done?chosen.filter(id=>{const k=pkKind(cur,id).k;return k==="best"||k==="alt"}).length:0;
-  const sel=`<label class="qf-f" for="pk-q"><span class="lab">Question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
-  return `${gameHead("Pick the evidence","Eight lines from the guide. Choose the three that would carry an answer to this question, then compare with ours.")}
-  <section class="panel flat pk">
-   <div class="row">${sel}</div>
+  const sel=`<label class="qf-f" for="pk-q"><span class="lab">Try another question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
+  const tray=[0,1,2].map(i=>{const q=chosen[i]&&QUOTE(chosen[i]);return `<li class="${q?"has":""}">${q?`<span>${qtext(q)}</span><small>${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</small>`:`<small>${["Early in the play","A turning point","Near the end"][i]}?</small>`}</li>`}).join("");
+  return `${gameHead("Pick the evidence","Choose the three lines that you would use to answer the question. Then compare them with ours.")}
+  <section class="panel flat pk"><div class="pk-two"><div class="pk-side">
    ${pqBlock(p)}
+   <ol class="pk-tray" aria-label="Your three lines">${tray}</ol>
    ${done?`<p class="pk-sum" role="status"><b>${good===3?"All three are strong choices.":good?good+" of your three are among the strongest.":"None of your three are among the strongest this time."}</b> ${good<3?"Read why the marked lines work, then try another question.":"Now say how they fit together."}</p>`
          :`<p class="pk-count" aria-live="polite">${chosen.length} of 3 chosen</p>
    <details class="hint"><summary>A hint</summary><p>Look for one line near the start of the play, one at a turning point and one near the end. If the question names more than one person, try a line for each.</p></details>`}
-   <ul class="pk-lines">${shown.map(line).join("")}</ul>
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
    <div class="row">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div>
    ${done?`<h4 class="lh">One sentence that links your three lines to the question</h4>${ta("notes.pick."+cur.pq+".line","Priestley presents … from … to …, so that …",2,"Your sentence")}`:""}
+   ${sel}</div><div><ul class="pk-lines">${shown.map(line).join("")}</ul>
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}</div></div>
   </section>
   ${done?nextStep([["Plan this question","Take your three lines into Step by step.",`data-go="steps.essay.${cur.pq}"`],["Another question","Eight new lines to choose from.",`data-act="pkNext"`]]):""}`};
 ACT.pkTog=b=>{const id=V.pkq,st=pkState(id);if(st.done)return;let c=arr(st.c).slice();const k=b.dataset.k;

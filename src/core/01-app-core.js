@@ -228,9 +228,11 @@ function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";con
 const FOCUSABLE="button,summary,input,textarea,select,a[href],[tabindex='0']";
 const focusSig=el=>el.tagName+(el.id?"#"+el.id:"")+[...el.attributes].filter(x=>x.name.startsWith("data-")).map(x=>x.name+"="+x.value).join(" ");
 function focusWas(){const m=$("#main"),el=document.activeElement;if(!el||el===m||!m.contains(el))return null;
+  if(!el.matches(FOCUSABLE))return {head:true};
   const all=$$(FOCUSABLE,m),name=focusSig(el),typed=el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&["text","search"].includes(el.type));
   return {name,at:all.indexOf(el),nth:all.filter(x=>focusSig(x)===name).indexOf(el),sel:typed?[el.selectionStart,el.selectionEnd]:null}}
 function focusBack(w){if(!w)return;const m=$("#main"),cur=document.activeElement;if(cur&&cur!==document.body&&m.contains(cur))return;
+  if(w.head){const h=$(".h2",m)||$(".home-title",m);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}return}
   const all=$$(FOCUSABLE,m),ok=x=>x&&!x.disabled&&x.offsetParent!==null,same=all.filter(x=>focusSig(x)===w.name);
   const el=[same[w.nth],same[0]].find(ok)||all.slice(Math.max(0,w.at)).find(ok)||all.filter(ok).pop();if(!el)return;
   try{el.focus({preventScroll:true});if(w.sel&&el.setSelectionRange)el.setSelectionRange(w.sel[0],w.sel[1])}catch(e){}}

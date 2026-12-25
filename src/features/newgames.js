@@ -148,17 +148,24 @@ function cardList(){
 VIEW_GAMES.cards=()=>{
   const L=cardList(),kept=U.saved.length;if(!L.length)return `${gameHead("Postcards","")}${empty("No lines to put on a postcard")}`;
   const i=((V.pcI||0)%L.length+L.length)%L.length,id=L[i],q=QUOTE(id);
-  return `${gameHead("Postcards","A line on the front, and on the back a note to the you who sits the exam: what it shows, and the one word to zoom in on. Turn it over to test yourself. Print the ones worth keeping.")}
-  <div class="row no-print"><span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"&&kept?"kept":"all",[["all","Any line"]].concat(kept?[["kept","My kept lines ("+kept+")"]]:[]))}</span>
-   ${V.pcSrc==="kept"&&kept?"":`<label class="qf-f" for="pc-th"><span class="lab">Theme</span><select id="pc-th" data-ch="pcTh"><option value="">All</option>${IDL.map(x=>`<option value="${x.id}"${V.pcTh===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}</div>
+  const pic=artOf("scene",q.who)||artOf("scene",V.pcTh||arr(q.themes)[0])||"",note=x=>String((nb("cards")||{})[x]||"").trim(),rack=QB.filter(x=>x.ex&&qOK(x.id)&&note(x.id)&&x.id!==id);
+  return `${gameHead("Postcards","A line on the front, and a note on the back to yourself on the day of the exam. Say what the line shows, and which word you would choose.")}
+
   <div class="pc-wrap" data-print="postcard"><div class="pc${V.pcFlip?" flip":""}" data-who="${esc(q.who)}">
-   <div class="pc-face pc-front"><span class="pc-stamp"><i>${esc(actLabel(q.act))}</i></span><p class="pc-q">${qtext(q)}</p><p class="pc-by">${esc(whoName(q.who))}${q.moment?", "+esc(q.moment):""}</p></div>
-   <div class="pc-face pc-back"><p class="pc-dear">Dear future me,</p>${ta("notes.cards."+id,"What does this line show? Which one word would you zoom in on, and why?",5,"Your note on the back")}<p class="pc-sig">Love, me (revising, ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})})</p></div></div></div>
+   <div class="pc-face pc-front">${pic?`<span class="pc-pic" aria-hidden="true">${pic}</span>`:""}<div class="pc-cap"><p class="pc-q">${qtext(q)}</p><p class="pc-by">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</p></div></div>
+   <div class="pc-face pc-back"><div class="pc-msg"><p class="pc-dear">Dear future me,</p>${ta("notes.cards."+id,"This line shows … The word I would choose is … because …",5,"Your note on the back")}<p class="pc-sig">From me, ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})}</p></div>
+    <div class="pc-adr" aria-hidden="true"><span class="pc-st">${typeof ART!=="undefined"&&ART.symbol&&ART.symbol.cameo||""}<b>1d</b></span><svg class="pc-pm" viewBox="0 0 90 60" focusable="false"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="16"/><path d="M52 18q9-6 18 0t18 0M54 30q9-6 18 0t18 0M52 42q9-6 18 0t18 0"/><text x="30" y="28">BRUMLEY</text><text x="30" y="37">1912</text></svg><p>Me</p><p>The exam room</p><p>Next summer</p></div></div></div></div>
   <div class="row pc-tools no-print"><button type="button" class="btn sm" data-act="pcMove" data-d="-1" aria-label="Previous card">←</button><span class="mono">${i+1} of ${L.length}</span><button type="button" class="btn sm" data-act="pcMove" data-d="1" aria-label="Next card">→</button>
-   <button type="button" class="btn sm pri" data-act="pcFlip">${V.pcFlip?"Turn to the front":"Turn it over"}</button>${lensBtn(id)}<button type="button" class="btn sm" data-act="printPage" data-what="postcard">Print</button></div>${nowUse("cards")}`};
+   <button type="button" class="btn sm pri" data-act="pcFlip">${pcFlipSay()}</button>${lensBtn(id)}<button type="button" class="btn sm" data-act="printPage" data-what="postcard">Print</button></div>
+  <div class="row pc-from no-print">${kept?`<span class="seg" role="group" aria-label="Cards from">${segBtns("pcSrc",V.pcSrc==="kept"?"kept":"all",[["all","Any line"],["kept","My kept lines ("+kept+")"]])}</span>`:""}
+   ${V.pcSrc==="kept"&&kept?"":`<label class="cl-f" for="pc-th"><span class="lab">Lines about</span><select id="pc-th" data-ch="pcTh"><option value="">Anything</option>${IDL.map(x=>`<option value="${x.id}"${V.pcTh===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`}</div>
+  ${rack.length?`<section class="pc-rack no-print" aria-label="Cards you have written"><h3 class="lh">Cards you have written</h3><div class="pc-row">${rack.map(x=>`<button type="button" class="pc-mini" data-act="pcOpen" data-k="${x.id}"><span aria-hidden="true">${artOf("scene",x.who)||artOf("scene",arr(x.themes)[0])||""}</span><b>${esc(x.text.length>44?x.text.slice(0,42)+"…":x.text)}</b></button>`).join("")}</div></section>`:""}${nowUse("cards")}`};
+/* on a wide screen both sides lie on the table and the button covers the line, to test yourself; on a phone the card turns over */
+const pcWide=()=>matchMedia("(min-width:861px)").matches,pcFlipSay=()=>pcWide()?(V.pcFlip?"Show the line":"Cover the line"):V.pcFlip?"Turn to the front":"Turn it over";
+ACT.pcOpen=b=>{V.pcSrc="all";V.pcTh="";V.pcI=Math.max(0,cardList().indexOf(b.dataset.k));V.pcFlip=false;rerender();scrollTo({top:0,behavior:"instant"})};
 ACT.pcSrc=b=>{V.pcSrc=b.dataset.v;V.pcI=0;V.pcFlip=false;rerender()};
 CH.pcTh=t=>{V.pcTh=t.value;V.pcI=0;V.pcFlip=false;rerender()};
 ACT.pcMove=b=>{V.pcI=(V.pcI||0)+ +b.dataset.d;V.pcFlip=false;rerender()};
-ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=V.pcFlip?"Turn to the front":"Turn it over";if(V.pcFlip)setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
+ACT.pcFlip=()=>{V.pcFlip=!V.pcFlip;const c=$(".pc");if(c){c.classList.toggle("flip",V.pcFlip);const b=$('[data-act="pcFlip"]');if(b)b.textContent=pcFlipSay();if(V.pcFlip&&!pcWide())setTimeout(()=>{const t=$(".pc-back textarea");t&&t.focus({preventScroll:true})},450)}};
 /* printing: html[data-printing=<what>] shows only what is marked data-print=<what> (src/styles/00-engine.css) */
 ACT.printPage=b=>{R.dataset.printing=b.dataset.what||"page";save();setTimeout(()=>{try{window.print()}catch(e){toast("Printing is not available here. Use your browser’s print option.")}setTimeout(()=>{delete R.dataset.printing},500)},50)};
