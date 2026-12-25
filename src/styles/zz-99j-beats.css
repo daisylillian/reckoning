@@ -1,0 +1,49 @@
+/* THE ACT IN PICTURES: a small stage for each thing that happens, in a row like the frames of a film */
+.bts .stn-wall{fill:#e9d9c2}.bts .stn-dado{fill:#d8c2a4}.bts .stn-floor{fill:#b99a7a}.bts .stn-wood{fill:#5b3226}
+.bts.pink .stn-wall{fill:#eec1b4}.bts.pink .stn-dado{fill:#dda596}.bts.pink .stn-floor{fill:#b9806f}.bts.pink .stn-glow{fill:#ffd9b0;opacity:.55}
+.bts.turn .stn-wall{fill:#ebccb9}.bts.turn .stn-dado{fill:#d9b19b}.bts.turn .stn-floor{fill:#b98b74}
+.bts.speech .stn-wall{fill:#c9483f}.bts.speech .stn-dado,.bts.speech .stn-pan{fill:#a9322f}.bts.speech .stn-floor{fill:#7c2027}.bts.speech .qa1{opacity:.12}
+.bts.dark .stn-wall{fill:#6b4a4a}.bts.dark .stn-dado{fill:#5a3a3c}.bts.dark .stn-floor{fill:#472b30}
+svg.st.bts{overflow:hidden}
+.bts .stn-lit{fill:#fff3cf}.bts .bts-far{fill:#6d1a22}
+/* on the act pages: the picture above its words, three across on a laptop; the lights come up on one scene after another, once */
+.beats.bt .beat.has-pic{grid-template-columns:minmax(0,1fr);gap:10px}
+.beats.bt .bt-pic{border:1.5px solid var(--ink);line-height:0}
+.view:not(.still) .bt-pic .bts{animation:bts-up .9s ease-out calc(var(--i,0)*.22s) both}
+@keyframes bts-up{from{filter:brightness(.35)}to{filter:none}}
+html[data-calm] .bt-pic .bts{animation:none!important}
+@media (prefers-reduced-motion:reduce){.bt-pic .bts{animation:none!important}}
+@media (min-width:1101px){
+ .beats.bt{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px}
+ .beats.bt[data-n="5"] .beat:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+}
+@media (min-width:561px) and (max-width:1100px){.beats.bt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.beats.bt .bt-pic{max-width:none}}
+@media print{.beats.bt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tl-fig .bts{border:0}
+/* Freeze frame */
+.rd .fz-side .rd-fb{grid-template-columns:1fr}.rd .fz-side .rd-fb>.row{justify-content:flex-start}.rd .fz-side .rd-fb>.fz-why{margin:2px 0 6px}.fz-side .choices{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fz{display:grid;gap:14px 26px;align-items:start}
+.fz-pic{display:block;border:1.5px solid var(--ink);line-height:0}
+.fz-ask{font-family:var(--f-head);font-size:1.25rem;margin:0 0 10px;line-height:1.25}
+.fz-why{margin:.5em 0 0}
+.fz-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fz-o{display:block;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fz-o b{display:block;font-weight:600;font-size:max(var(--fmin),.88rem);line-height:1.25;padding-top:5px}
+.fz-o:is(:hover,:focus-visible):not(:disabled) .fz-pic{outline:3px solid var(--gold,#d99a2b)}
+.fz-o.right .fz-pic{outline:4px solid var(--ok)}.fz-o.wrong .fz-pic{outline:4px solid var(--red)}.fz-o:disabled{cursor:default}.fz-o:disabled:not(.right,.wrong) .fz-pic{opacity:.45}
+.fz-q{margin:0 0 16px;padding-left:1.3em;font-size:1.25em;line-height:1.5}
+.fz-t{font-family:var(--f-head);font-size:1.6em;margin:0 0 8px;font-weight:500}
+.fz-b .fz-pic{border-color:currentColor}
+@media (min-width:861px){.fz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media (max-width:560px){.fz-three{grid-template-columns:1fr 1fr}.fz-three .fz-o:last-child:nth-child(3){grid-column:1/-1;max-width:50%}}
+.bt-row{margin:6px 0 0}
+.fz-b .row{margin-top:16px}
+/* the printed storyboard */
+.ps-frames{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5mm 7mm}.ps-frames section{display:flex;flex-direction:column;min-height:0}
+.ps-frames svg.st{width:100%;height:auto;border:1pt solid #000;box-sizing:border-box;flex:none}
+.ps-fr{flex:1;display:grid;grid-template-columns:8mm 1fr;gap:2mm;padding-top:2mm}.ps-fr>div{display:flex;flex-direction:column}.ps-fn{width:7mm;height:7mm;border:.8pt solid #000;display:grid;place-items:center;font-weight:600}
+.ps-fr .ps-st{margin:0;font-size:10pt}
+@media screen and (min-width:1101px){.ps-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Ctrl+P on Things to print gives the sheet alone, as its Print button does */
+@media print{.view:has(.ps-sheet)>:not(.ps-sheet){display:none!important}}

@@ -234,7 +234,7 @@ const SBS_Q=[
   use:[["Y","Not everyone young learns."],["H","Keeping up appearances."],["R","Responsibility is not only about being caught."]],
   up:"The word “now” suggests the problem was only the danger of being found out, not the harm to Eva. That matters because it shows what Gerald cares about."},
  {qid:"q41",tier:"u",quote:"As if a girl of that sort would ever refuse money!",learn:"a girl of that sort",
-  say:"Mrs Birling laughs at the idea that a poor girl would refuse money.",
+  say:"Mrs Birling will not believe that a poor girl would refuse money.",
   k:[["of that sort","of that kind or class"],["refuse","say no to"]],
   L:{m:["What does Mrs Birling think of Eva?","That poor girls are greedy. She does not believe Eva said no to money."],
    i:["What picture does “a girl of that sort” give?","A label on a box. She puts people into groups and does not see each person."],

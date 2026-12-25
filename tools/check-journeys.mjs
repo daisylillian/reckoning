@@ -1090,6 +1090,19 @@ const JOURNEYS = {
     await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="stairs"]'); await page.click('[data-act="srShow"]'); ok(await page.locator('.sts [data-act="srMark"]').count() === 0, "on the class board nobody is marked");
     clean(errors); await ctx.close();
   },
+  async "scenes: tell an act from its pictures, stop the play, and print a storyboard"() {
+    const { ctx, page, errors } = await fresh(390); await goto(page, "act.2");
+    ok(await page.locator(".beats .bts").count() === 5, "a scene for each thing that happens");
+    await page.click('[data-act="btOnly"]'); ok(!/Fairy Prince|theatre bar/.test(await page.textContent(".beats")), "the words are put away");
+    await page.click('[data-act="btSee"]'); ok(/theatre bar/.test(await page.textContent(".beats")), "and come back one scene at a time");
+    await goto(page, "games.freeze"); await page.click('[data-act="rdAns"]'); ok(/In the picture/.test(await page.textContent(".fz")), "an answer says what to notice");
+    await page.click('[data-act="rdHard"]'); ok(await page.locator(".fz-three .fz-o").count() === 3, "Harder: which picture comes next?");
+    await page.click(".fz-o"); ok(await page.locator(".fz-o.right").count() === 1, "one of them is right"); ok(await noOverflow(page), "no sideways scroll at 390");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="freeze"]'); ok(!/In the picture/.test(await page.textContent("#board")), "the board keeps the answer back");
+    await page.click('[data-act="fzGo"][data-v="1"]'); await page.click('[data-act="fzShow"]'); ok(/Titanic/.test(await page.textContent("#board")), "until it is asked for");
+    await goto(page, "classroom.print.frames"); await page.click('[data-act="psHelp"][data-v="2"]'); ok(await page.locator(".ps-frames svg.bts").count() === 6 && /numbered \d, \d/.test(await page.textContent(".ps-answers")), "a storyboard out of order, with its answers");
+    clean(errors); await ctx.close();
+  },
   async "people: where everyone stands, and they walk from one point to the next"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "people");
     const x = who => page.$eval(`.stn-f[data-w="${who}"]`, e => +e.style.getPropertyValue("--x"));

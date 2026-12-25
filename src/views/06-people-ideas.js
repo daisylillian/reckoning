@@ -53,6 +53,9 @@ VIEWS.ideas=()=>`${head("An Inspector Calls","Themes","Five themes run through t
   ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
 /* a line on its own, smaller than a quotation card: tap it to look closer */
 const lineBtn=id=>{const q=QUOTE(id);return `<button type="button" class="line-b" data-act="explode" data-q="${id}"><span>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</span><small>${esc(q.sd?"Stage direction":whoName(q.who))}</small></button>`};
+/* a theme's thread through the play: whoever speaks at each stop, hung on one red thread (across on a laptop, down on a phone) */
+const throughThread=n=>{let d="M50 6";for(let i=1;i<n;i++)d+=`Q${i*100} ${i%2?26:20} ${i*100+50} 6`;return `<svg class="thr-line" viewBox="0 0 ${n*100} 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" pathLength="1"/></svg>`};
+const throughFace=t=>{const q=t.qid&&QUOTE(t.qid);return `<span class="thr-face" aria-hidden="true">${q&&PERSON(q.who)?personArt(q.who):`<span class="thr-em">${artOf("emblem","play")}</span>`}</span>`};
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in the guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
@@ -61,7 +64,7 @@ VIEWS.idea=a=>{
   return `${head("Theme",i.name,i.line)}
   <div class="row act-bar">${IDL.map(x=>`<button type="button" class="btn sm${x.id===i.id?" pri":""}" data-go="idea.${x.id}">${esc(x.name)}</button>`).join("")}</div>
   ${panel("about","What the idea is",sceneArt(i.id,"side")+(i.plain?para(i.plain,"plain-lead")+`<div data-d="2">${para(i.summary)}</div>`:para(i.summary)))}
-  ${panel("through","Through the play",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?lineBtn(t.qid):""}</div></li>`).join("")}</ol>`:"")}
+  ${panel("through","Through the play",through.length?`<div class="thr-w" style="--n:${through.length}">${throughThread(through.length)}<ol class="through">${through.map(t=>`<li class="through-item">${throughFace(t)}<span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?lineBtn(t.qid):""}</div></li>`).join("")}</ol></div>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}

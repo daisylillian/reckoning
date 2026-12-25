@@ -4920,6 +4920,93 @@ html[data-calm] .town.dawn :is(.tn-sun,.tn-out){animation:none!important}
 @media (prefers-reduced-motion:reduce){.town.dawn :is(.tn-sun,.tn-out){animation:none!important}}
 @media print{.sts-flight{display:none!important}.sts{grid-template-columns:1fr}}
 
+/* THE WAYS IN, in three columns with a name for each */
+.cat-three{display:grid;gap:6px 40px}
+.cat-gh{margin:0 0 6px;font-family:var(--f-head);font-size:1.35rem;font-weight:600;color:var(--red)}
+.cat-g .cat li{display:grid}
+@media (min-width:861px){
+ .cat-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cat-g .cat{grid-template-columns:1fr}
+ .cat-g .cat-e{grid-template-columns:36px 1fr;align-items:center;padding:8px 6px 8px 2px}
+ .cat-g .cat-em{width:36px}
+ .cat-g .cat-t span{margin-top:1px;line-height:1.3}
+}
+@media (max-width:860px){.cat-gh{margin-top:14px}}
+/* THROUGH THE PLAY, on a theme page: the speaker at each stop, hung on one red thread. It runs down the page on a phone and
+   across it on a laptop, from Act 1 to the end. */
+.thr-line{display:none}
+.thr-face{position:absolute;left:-13px;top:0;width:42px}
+.thr-face .mount{display:block;width:100%;height:auto;margin:0}
+.thr-face :is(svg,img){display:block;width:100%;height:auto}
+.thr-em{display:block;padding:2px}
+.through-item{padding-left:42px;min-height:64px}
+.through-item::before{display:none}
+@media screen and (min-width:1101px){
+ .thr-w{position:relative}
+ .thr-line{display:block;position:absolute;left:0;top:14px;width:100%;height:26px;overflow:visible;fill:none;stroke:var(--red);stroke-width:2.5px}
+ .thr-line path{vector-effect:non-scaling-stroke}
+ .view:not(.still) .thr-line{animation:tw-along 2.2s cubic-bezier(.4,0,.2,1) .1s both}
+ .through{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0}
+ .through::before{display:none}
+ .through-item{padding:0 9px 8px;text-align:center}
+ .thr-face{position:relative;left:auto;display:block;width:64px;margin:0 auto 8px}
+ .through-item .act-no{display:block;color:var(--muted)}
+ .through-item .line-b{text-align:center}.through-item .line-b small{display:block;margin:3px 0 0}
+}
+@keyframes tw-along{from{clip-path:inset(-9px 100% -9px 0)}to{clip-path:inset(-9px 0 -9px 0)}}
+html[data-calm] .thr-line{animation:none!important}
+@media (prefers-reduced-motion:reduce){.thr-line{animation:none!important}}
+
+/* THE ACT IN PICTURES: a small stage for each thing that happens, in a row like the frames of a film */
+.bts .stn-wall{fill:#e9d9c2}.bts .stn-dado{fill:#d8c2a4}.bts .stn-floor{fill:#b99a7a}.bts .stn-wood{fill:#5b3226}
+.bts.pink .stn-wall{fill:#eec1b4}.bts.pink .stn-dado{fill:#dda596}.bts.pink .stn-floor{fill:#b9806f}.bts.pink .stn-glow{fill:#ffd9b0;opacity:.55}
+.bts.turn .stn-wall{fill:#ebccb9}.bts.turn .stn-dado{fill:#d9b19b}.bts.turn .stn-floor{fill:#b98b74}
+.bts.speech .stn-wall{fill:#c9483f}.bts.speech .stn-dado,.bts.speech .stn-pan{fill:#a9322f}.bts.speech .stn-floor{fill:#7c2027}.bts.speech .qa1{opacity:.12}
+.bts.dark .stn-wall{fill:#6b4a4a}.bts.dark .stn-dado{fill:#5a3a3c}.bts.dark .stn-floor{fill:#472b30}
+svg.st.bts{overflow:hidden}
+.bts .stn-lit{fill:#fff3cf}.bts .bts-far{fill:#6d1a22}
+/* on the act pages: the picture above its words, three across on a laptop; the lights come up on one scene after another, once */
+.beats.bt .beat.has-pic{grid-template-columns:minmax(0,1fr);gap:10px}
+.beats.bt .bt-pic{border:1.5px solid var(--ink);line-height:0}
+.view:not(.still) .bt-pic .bts{animation:bts-up .9s ease-out calc(var(--i,0)*.22s) both}
+@keyframes bts-up{from{filter:brightness(.35)}to{filter:none}}
+html[data-calm] .bt-pic .bts{animation:none!important}
+@media (prefers-reduced-motion:reduce){.bt-pic .bts{animation:none!important}}
+@media (min-width:1101px){
+ .beats.bt{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px}
+ .beats.bt[data-n="5"] .beat:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+}
+@media (min-width:561px) and (max-width:1100px){.beats.bt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.beats.bt .bt-pic{max-width:none}}
+@media print{.beats.bt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tl-fig .bts{border:0}
+/* Freeze frame */
+.rd .fz-side .rd-fb{grid-template-columns:1fr}.rd .fz-side .rd-fb>.row{justify-content:flex-start}.rd .fz-side .rd-fb>.fz-why{margin:2px 0 6px}.fz-side .choices{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fz{display:grid;gap:14px 26px;align-items:start}
+.fz-pic{display:block;border:1.5px solid var(--ink);line-height:0}
+.fz-ask{font-family:var(--f-head);font-size:1.25rem;margin:0 0 10px;line-height:1.25}
+.fz-why{margin:.5em 0 0}
+.fz-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fz-o{display:block;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fz-o b{display:block;font-weight:600;font-size:max(var(--fmin),.88rem);line-height:1.25;padding-top:5px}
+.fz-o:is(:hover,:focus-visible):not(:disabled) .fz-pic{outline:3px solid var(--gold,#d99a2b)}
+.fz-o.right .fz-pic{outline:4px solid var(--ok)}.fz-o.wrong .fz-pic{outline:4px solid var(--red)}.fz-o:disabled{cursor:default}.fz-o:disabled:not(.right,.wrong) .fz-pic{opacity:.45}
+.fz-q{margin:0 0 16px;padding-left:1.3em;font-size:1.25em;line-height:1.5}
+.fz-t{font-family:var(--f-head);font-size:1.6em;margin:0 0 8px;font-weight:500}
+.fz-b .fz-pic{border-color:currentColor}
+@media (min-width:861px){.fz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media (max-width:560px){.fz-three{grid-template-columns:1fr 1fr}.fz-three .fz-o:last-child:nth-child(3){grid-column:1/-1;max-width:50%}}
+.bt-row{margin:6px 0 0}
+.fz-b .row{margin-top:16px}
+/* the printed storyboard */
+.ps-frames{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5mm 7mm}.ps-frames section{display:flex;flex-direction:column;min-height:0}
+.ps-frames svg.st{width:100%;height:auto;border:1pt solid #000;box-sizing:border-box;flex:none}
+.ps-fr{flex:1;display:grid;grid-template-columns:8mm 1fr;gap:2mm;padding-top:2mm}.ps-fr>div{display:flex;flex-direction:column}.ps-fn{width:7mm;height:7mm;border:.8pt solid #000;display:grid;place-items:center;font-weight:600}
+.ps-fr .ps-st{margin:0;font-size:10pt}
+@media screen and (min-width:1101px){.ps-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Ctrl+P on Things to print gives the sheet alone, as its Print button does */
+@media print{.view:has(.ps-sheet)>:not(.ps-sheet){display:none!important}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -5633,13 +5720,13 @@ const ART={
  /* ================= EMBLEMS: one symbol, one ink and the red, on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false"><g filter="url(#st-e)">${b}</g></svg>`;
  const EM={play:"stage",people:"bust",ideas:"spool",context:"ship",quotes:"lens",glossary:"books",games:"ticket",write:"nib",soon:"clock",planner:"calendar",
-  exam:"paper",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
+  exam:"paper",day:"hourglass",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
   steps:"stairs",trace:"caseboard",chain:"chain",learn:"stage",practise:"ticket",examroom:"paper",notebook:"notebook",search:"lens",settings:"sliders",home:"door",review:"review",arcs:"chain"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
+  seat:"chair",freeze:"mask",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -6415,6 +6502,7 @@ const ART={
   plan:ln(9,11,28)+bx(8,16,30,8)+[27,38,49].map(y=>bx(8,y,30,9)+`<path class="px-l" d="M23 ${y}v9"/>`).join(""),
   paper:bx(8,8,5,5)+bx(13,8,5,5)+ln(21,11,16)+bx(8,20,5,5)+bx(13,20,5,5)+ln(21,23,16)+bx(8,31,30,27,"r"),
   board:[[8,8],[28,8],[8,44],[28,44],[18,26]].map(([x,y],i)=>bx(x,y,10,13)).join("")+`<path class="px-r" d="M13 14L33 14L23 32L13 50L33 50"/>`,
+  frames:[0,1,2].map(i=>[8,24].map((x,j)=>bx(x,7+i*18,14,9,(i+j)%2?"":"r")+ln(x,20+i*18,12)).join("")).join(""),
   stairs:`${[0,1,2,3,4].map(i=>bx(8+i*6,52-i*9,6,6+i*9,i<3?"r":"")).join("")}${ln(8,11,18)}`,
   post:`<path class="px-m" d="M8 11h30"/>`+ln(8,17,30)+ln(8,24,13)+ln(8,29,13)+ln(8,34,13)+bx(25,23,13,13,"r")+ln(8,43,30)+ln(8,49,30)+ln(8,55,18)
  };
@@ -6471,6 +6559,8 @@ const ART={
  const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
  const who={birling:()=>A.gent({w:1.22,bald:1}),sybil:()=>A.lady({train:1}),sheila:()=>A.lady({young:1}),gerald:()=>A.gent({}),eric:()=>A.youth(),edna:()=>A.maid({tray:true}),inspector:()=>goole(0,0,100)};
  const tall={birling:.97,sybil:.94,sheila:.92,gerald:1,eric:.96,edna:.9,inspector:1.06};
+ /* the same figure as loose shapes, feet at 0 0, for a picture that holds several (65-beats.js) */
+ ART.figIn=(id,x,y,s,flip)=>who[id]?G(`translate(${x} ${y}) scale(${(flip?-s:s)*tall[id]} ${s*tall[id]})`,ink(who[id]())):"";
  ART.standFig=id=>who[id]?`<svg xmlns="http://www.w3.org/2000/svg" class="st stn-svg" viewBox="-34 -108 68 110" aria-hidden="true" focusable="false">${G(`scale(${tall[id]})`,ink(who[id]()))}</svg>`:"";
  const glass=(x,y)=>P("qr",`M${x-4} ${y-13}H${x+4}Q${x+3.4} ${y-6} ${x} ${y-6}Q${x-3.4} ${y-6} ${x-4} ${y-13}Z`)+R("qk",x-.7,y-6,1.4,5)+R("qk",x-3.6,y-1.4,7.2,1.4);
  ART.standRoom=()=>`<svg xmlns="http://www.w3.org/2000/svg" class="st st-plate stn-room" viewBox="0 0 1000 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">`
@@ -6493,6 +6583,56 @@ const ART={
   +L("qs","M500 0V72",2)+P("qr","M500 68L552 102H448Z")+[...Array(13)].map((_,i)=>R("qk",450+i*8,102,1.4,5)).join("")+P("stn-glow","M448 107H552L760 330H240Z")
   +P("qk","M330 202H640V208H330ZM346 208H354V250H346ZM616 208H624V250H616Z")+P("qp","M322 194H648L654 220Q620 212 588 220T524 220T460 220T396 220T316 220Z")+[372,420,468,536,590].map(x=>glass(x,194)).join("")
   +`</svg>`;
+})();
+
+/* THE ACT IN PICTURES: one small stage for each thing that happens (ACTS[n].onstage), for the act pages. The figures are those of
+   64-stand.js, the things are the stamps of 45-stamps.js, and the light follows the play: rose, then hard and white, rose again when the
+   family thinks it is safe. ART.beat["2.3"] is Act 2, third beat. 300 by 190, floor line at 128, feet at about 174. Eva is never drawn:
+   where the talk is of her there is an empty chair in the light. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit||!ART.figIn)return;
+ const {NS,P,C,E,R,L,G,S,at}=ART.kit,F=ART.figIn;
+ const stripes=[...Array(12)].map((_,i)=>L("qa1",`M${14+i*25} 0V104`,.8)).join(""),pans=[0,1,2,3,4].map(i=>`<rect class="stn-pan" x="${8+i*59}" y="109" width="48" height="13"/>`).join("");
+ const sc=(light,back,front,o)=>`<svg ${NS} class="st bts ${light}" viewBox="0 0 300 190" aria-hidden="true" focusable="false">${R("stn-wall",0,0,300,128)}${stripes}${R("stn-dado",0,104,300,24)}${R("qk",0,103,300,1.6)}${pans}${R("stn-floor",0,128,300,62)}${R("qk",0,127,300,2)}${back}${front}</svg>`;
+ const lamp=(x,y)=>L("qs",`M${x} 0V${y-22}`,1.6)+P("qr",`M${x} ${y-24}L${x+30} ${y}H${x-30}Z`)+[...Array(8)].map((_,i)=>R("qk",x-29+i*8,y,1.2,4)).join("");
+ const beam=(x,y,w)=>P("stn-glow",`M${x-26} ${y}H${x+26}L${x+w} 190H${x-w}Z`);
+ /* the dinner table, seen from the front, with the cloth */
+ const table=(x,y,w)=>P("qp",`M${x-w} ${y}H${x+w}L${x+w+7} ${y+40}H${x-w-7}Z`)+[...Array(9)].map((_,i)=>L("qa1",`M${x-w+w*(i+.5)/4.5} ${y+5}L${x-w-6+(w+6)*(i+.5)/4.5} ${y+38}`,1)).join("")+R("qk",x-w-1,y-1,w*2+2,2.2);
+ const glass=(x,y)=>P("qr",`M${x-4} ${y-13}H${x+4}Q${x+3.4} ${y-6} ${x} ${y-6}Q${x-3.4} ${y-6} ${x-4} ${y-13}Z`)+R("qk",x-.7,y-6,1.4,5)+R("qk",x-3.6,y-1.4,7.2,1.4);
+ const door=(x,lit)=>R("qk",x-5,28,72,102)+(lit?R("stn-lit",x,33,62,95)+P("stn-glow",`M${x} 128H${x+62}L${x+82} 190H${x-26}Z`):P("stn-wood",`M${x} 33H${x+62}V128H${x}Z`)+R("stn-line",x+8,42,46,32)+R("stn-line",x+8,82,46,38)+C("qg",x+9,79,2.4));
+ const leaf=(x,w)=>P("stn-wood",`M${x} 33L${x+w} 26V138L${x} 128Z`)+C("qg",x+w-w*.2,82,2);
+ const frame=(x,y,w,h,b)=>R("qk",x-4,y-4,w+8,h+8)+R("qp",x,y,w,h)+b;
+ const chair=(x,y,s)=>at(x,y,s,S.chair());
+ const card=(x,y,s,r)=>at(x,y,s,S.photo(),r||0);
+ const ph=(x,y,s,ring)=>at(x,y,s,S.phone())+(ring?L("qsr",`M${x-34*s} ${y-22*s}Q${x-44*s} ${y-4*s} ${x-34*s} ${y+12*s}M${x+34*s} ${y-22*s}Q${x+44*s} ${y-4*s} ${x+34*s} ${y+12*s}`,2.6):"");
+ const crowd=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,ART.prints.crowd(17).replace(/class="[^"]*"/g,'class="bts-far"'));
+ const sil=(id,x,y,s,f)=>F(id,x,y,s,f);
+ ART.beat={
+  /* Act 1 */
+  "1.1":sc("pink",beam(150,46,150)+lamp(150,46)+frame(26,34,40,30,P("qr","M30 60L42 44L50 52L56 46L62 60Z")),
+    F("birling",42,164,1.12)+F("eric",92,160,1.02)+F("sybil",258,162,1.08,1)+F("gerald",162,160,1.06)+F("sheila",206,160,1.04,1)+table(150,136,132)+[62,104,138,176,214,246].map(x=>glass(x,137)).join("")),
+  "1.2":sc("pink",frame(150,20,116,72,at(208,54,1.02,S.ship())),F("birling",76,176,1.42)+F("eric",196,170,1.02,1)+F("gerald",250,172,1.08,1)),
+  "1.3":sc("turn",door(196,1)+leaf(258,24)+sil("inspector",226,130,.84,1),F("edna",176,170,1.08,1)+F("gerald",24,166,1.04)+F("birling",74,176,1.24)+at(122,40,.86,S.bell())+L("qsr","M90 26Q82 40 90 56M154 26Q162 40 154 56",2.6)),
+  "1.4":sc("hard",beam(196,40,86)+lamp(196,40),F("inspector",122,176,1.32)+card(166,96,.62,6)+F("birling",226,176,1.24,1)+F("gerald",40,168,1.06)+F("eric",274,166,.96,1)),
+  "1.5":sc("hard",door(222,1)+frame(152,16,54,42,at(179,38,.6,S.factory())),F("birling",44,176,1.18)+F("inspector",124,176,1.28)+card(166,98,.56,8)+F("sheila",226,172,1.14)),
+  "1.6":sc("hard",door(210,1)+leaf(272,18)+sil("inspector",242,130,.86,1),F("gerald",68,176,1.3)+F("sheila",136,176,1.2,1)),
+  /* Act 2 */
+  "2.1":sc("hard",beam(208,40,64)+lamp(208,40)+chair(208,136,1.05),F("gerald",128,176,1.3)+F("sheila",76,174,1.14)+F("inspector",32,166,1.04)+F("sybil",270,166,1.02,1)),
+  "2.2":sc("hard",door(224),F("sheila",92,176,1.26)+at(148,92,.86,S.ring())+F("gerald",208,176,1.3,1)),
+  "2.3":sc("hard",frame(116,20,62,44,R("qk",124,28,46,3)+R("qk",124,36,46,3)+L("qsr","M126 44L170 58M170 44L126 58",3.4)),F("sybil",222,166,1.2,1)+P("stn-wood","M150 136H290V178H150Z")+R("qk",146,132,148,5)+at(170,118,.5,S.gavel())+F("inspector",46,176,1.32)+chair(108,146,.78)),
+  "2.4":sc("hard",beam(118,38,74)+lamp(118,38),F("sybil",118,176,1.32)+at(176,120,.62,S.gavel())+F("sheila",62,176,1.14)+F("birling",20,170,1.1)+F("inspector",232,176,1.32,1)),
+  "2.5":sc("hard",door(118,1)+leaf(118,-22)+sil("eric",150,134,.96),F("inspector",40,176,1.26)+F("sheila",92,180,1.06)+F("sybil",226,178,1.18,1)+F("birling",272,178,1.18,1)),
+  /* Act 3 */
+  "3.1":sc("hard",beam(124,40,60)+lamp(124,40),F("eric",124,176,1.3)+P("stn-wood","M166 130H222V176H166Z")+R("qk",162,126,64,5)+at(180,113,.42,S.tumbler())+at(205,114,.42,S.coins())+F("inspector",264,174,1.18,1)+F("birling",40,172,1.1)),
+  "3.2":sc("hard",beam(150,34,120)+lamp(150,34),F("birling",74,176,1.34)+F("sheila",150,166,1.02)+F("eric",226,176,1.28,1)+F("sybil",276,164,1,1)),
+  "3.3":sc("speech",G("",crowd(150,130,1.22)),beam(150,-30,96)+F("inspector",150,180,1.52)+F("birling",26,180,.92)+F("sybil",62,180,.9)+F("eric",240,180,.92,1)+F("sheila",276,180,.9,1)),
+  "3.4":sc("pink",beam(150,46,150)+lamp(150,46),P("stn-wood","M14 118H86V176H14Z")+R("qk",10,114,80,5)+ph(50,98,.62)+F("birling",112,176,1.26,1)+F("gerald",182,176,1.28,1)+F("sybil",246,176,1.18,1)),
+  "3.5":sc("pink",beam(230,46,110)+lamp(230,46),F("sheila",44,176,1.2)+F("eric",88,178,1.2)+at(146,100,.6,S.ring())+F("gerald",196,176,1.26,1)+F("birling",240,176,1.16,1)+F("sybil",274,172,1.08,1)),
+  "3.6":sc("hard",F("sybil",30,152,.86)+F("sheila",74,152,.86)+F("eric",226,152,.88,1)+F("gerald",268,152,.9,1),P("stn-wood","M66 158H234V190H66Z")+R("qk",58,152,184,7)+ph(150,112,1.4,1)),
+  /* The end */
+  "end.1":sc("hard",beam(150,40,96)+lamp(150,40),P("stn-wood","M84 142H216V190H84Z")+R("qk",76,136,148,7)+ph(150,98,1.35,1)+F("birling",34,180,1.2)),
+  "end.2":sc("dark",door(119,1)+leaf(181,26),F("birling",30,182,1.02)+F("sybil",66,182,.98)+F("sheila",232,182,.98,1)+F("eric",264,182,1.02,1)),
+  "end.3":sc("hard","",[[54,"bell"],[150,"hourglass"],[246,"gavel"]].map(([x,k])=>C("qp",x,84,38)+`<circle class="qs" cx="${x}" cy="84" r="38" stroke-width="2"/>`+at(x,84,.86,S[k]())).join("")+L("qsr","M0 150C40 140 50 128 54 122M54 122C70 150 134 150 150 122M150 122C168 150 230 150 246 122M246 122C254 138 280 148 300 148",2.6))};
 })();
 
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
@@ -8297,7 +8437,7 @@ const HELP=[
 {id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",go:"edna",body:[
 "Edna, the maid, has a list of secrets hidden around the guide. Some are words to type. Some are things to tap or hold. Each tells you something true about a line in the play, and each has a hint if you are stuck."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has nine sheets, each with three amounts of help and an answers page."]},
+"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has ten sheets, each with three amounts of help and an answers page."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present makes the text of any page larger for a board. It is in the bar on a computer and in Settings on a phone."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
@@ -8317,13 +8457,13 @@ const IDEAS=[
 plain:"Everyone in the family did something that hurt Eva Smith. The Inspector says that we are all responsible for each other. Priestley wants the audience to ask who will admit what they did, and who will only pretend.",
 summary:"The play asks who caused the harm, and what they should do once they know. Priestley separates being legally guilty from being morally responsible: Birling broke no law, yet a girl is dead. The Inspector first shows a chain of events in which every link matters. Then he makes a bigger claim: society is like one body, so we are all responsible for each other. The test comes after he leaves, when the characters no longer fear being caught. Only Sheila and Eric still feel responsible.",
 through:[
-{act:1,moment:"Birling refuses any share of blame",qid:"q27"},
-{act:1,moment:"The Inspector links the family in a chain of events",qid:"q28"},
-{act:1,moment:"Sheila’s vow after Milwards",qid:"q32"},
-{act:2,moment:"Sybil sets a rule that traps her",qid:"q43"},
-{act:3,moment:"Eric: what matters is that a girl is dead",qid:"q49"},
-{act:3,moment:"The Inspector’s one body argument",qid:"q54"},
-{act:"end",moment:"The telephone returns the question",qid:"q61"}],
+{act:1,moment:"Birling refuses to take any blame",qid:"q27"},
+{act:1,moment:"The Inspector says each cruelty led to the next",qid:"q28"},
+{act:1,moment:"Sheila admits what she did at Milwards and promises to change",qid:"q32"},
+{act:2,moment:"Sybil blames the father, and does not know he is her son",qid:"q43"},
+{act:3,moment:"Eric says the death matters more than the scandal",qid:"q49"},
+{act:3,moment:"The Inspector gives his message for everyone",qid:"q54"},
+{act:"end",moment:"The telephone rings, and it may all begin again",qid:"q61"}],
 readings:[
 {label:"One reading: shared guilt",text:"Everyone helped to cause Eva’s death, so everyone shares the blame. The confessions follow one another like links in a chain, so the shape of the play makes the same point."},
 {label:"Another reading: degrees of guilt",text:"They share the blame, but not equally. What Eric did to Eva was far worse than what Birling did, and a careful essay says so."}],
@@ -8334,13 +8474,13 @@ pastq:["2019-01","2021-01","2020-01","spec-02","2026-a","2026-b"]},
 plain:"Class is about money, family and rank. The Birlings are rich, so they can make choices that change Eva’s life. Eva is poor, so she cannot stop them. Priestley shows that this is unfair.",
 summary:"The Birlings are rich but not aristocratic: Birling is new money, hungry for a knighthood, and Sybil’s upbringing places her above him. Power moves through employment, shops and charity committees, and each time the person with less power pays. Priestley criticises people who care only about their own money and status. He is not attacking every business. Gerald’s generosity and Sheila’s growth complicate any claim that the play condemns all wealthy people.",
 through:[
-{act:1,moment:"The toast treats marriage as a merger",qid:"q08"},
-{act:1,moment:"A wage demand becomes “asking for the earth”",qid:"q24"},
-{act:1,moment:"Sheila: workers are people",qid:"q26"},
-{act:2,moment:"Sybil’s class labels decide who deserves help",qid:"q40"},
-{act:2,moment:"The Inspector: public men owe duties",qid:"q39"},
-{act:3,moment:"Money offered at the wrong time",qid:"q50"},
-{act:3,moment:"Millions of Eva Smiths and John Smiths",qid:"q52"}],
+{act:1,moment:"Birling’s engagement toast turns into a toast to business",qid:"q08"},
+{act:1,moment:"Birling makes a small pay rise sound greedy",qid:"q24"},
+{act:1,moment:"Sheila sees the workers as people",qid:"q26"},
+{act:2,moment:"Sybil judges a girl by her class",qid:"q40"},
+{act:2,moment:"The Inspector reminds Birling that power brings duties",qid:"q39"},
+{act:3,moment:"Birling offers money when it is too late to help",qid:"q50"},
+{act:3,moment:"The Inspector says there are many more like Eva",qid:"q52"}],
 readings:[
 {label:"One reading: an attack on capitalism",text:"Birling cuts wages to raise his profits, and replaces any worker who complains. On this reading the whole system is to blame, and not only one man."},
 {label:"Another reading: an attack on a habit of mind",text:"Priestley’s target is the belief that you only need to look after yourself. The Inspector asks people to care for each other, but he does not set out a plan for the economy."}],
@@ -8351,13 +8491,13 @@ pastq:["2018-02","2021-02","2022-02","2024-01","2025-02","2017-02","2024-02"]},
 plain:"In 1912 women had fewer rights than men, and could not vote for Parliament. Men with money use Eva, and richer women look down on her. Priestley also shows women who speak up, such as Sheila and Eva herself.",
 summary:"Women in 1912 had no parliamentary vote, and unmarried pregnancy cost a woman far more than a man. Eva is doubly powerless: men use her and respectable women judge her. But this is not a simple story of men against women. Sybil decides who deserves charity, and Sheila gets a shop girl sacked, so both women use their class against another woman. Gerald’s rescue and Eric’s violence show two different kinds of male power.",
 through:[
-{act:1,moment:"Sheila notices what a fiancé’s silence means",qid:"q09"},
-{act:1,moment:"Sheila’s protest for the girls",qid:"q26"},
-{act:2,moment:"Gerald on his motive for the rooms",qid:"q35"},
-{act:2,moment:"Sheila mocks the rescuer story",qid:"q36"},
-{act:2,moment:"Sybil’s stereotype of a girl of that class",qid:"q40"},
-{act:3,moment:"Eric’s euphemism for intimidation",qid:"q45"},
-{act:3,moment:"Eric’s picture of Eva",qid:"q46"}],
+{act:1,moment:"Sheila hints that Gerald stayed away last summer",qid:"q09"},
+{act:1,moment:"Sheila stands up for the factory girls",qid:"q26"},
+{act:2,moment:"Gerald insists that he did not plan an affair",qid:"q35"},
+{act:2,moment:"Sheila mocks Gerald for enjoying the part of the hero",qid:"q36"},
+{act:2,moment:"Sybil thinks she knows what poor girls are like",qid:"q40"},
+{act:3,moment:"Eric makes his violence sound like bad temper",qid:"q45"},
+{act:3,moment:"Eric describes Eva by her looks and the fun he had",qid:"q46"}],
 readings:[
 {label:"One reading: women as victims of a system",text:"Eva’s choices are narrowed at every point by men with money and by a society that blames the woman."},
 {label:"Another reading: women as agents too",text:"Eva strikes, changes her name, refuses stolen money and asks a charity for help, so she is not only a victim. Sheila and Sybil show women exercising power for good and ill."}],
@@ -8368,13 +8508,13 @@ pastq:["2023-01","2020-02","2026-b","2017-01"]},
 plain:"Sheila and Eric, the younger ones, are sorry and want to change. Their parents are not, and want to forget it all. Priestley is asking the young people in his audience to do better than their parents did.",
 summary:"Sheila and Eric respond to the Inspector and Birling and Sybil do not. Priestley sets young against old so the 1945 audience can see which generation will build the future. But the pattern is not a law: Sheila and Eric caused grave harm, and Gerald is young but thinks old. What makes the younger two different is that they face what they did, even after the danger has passed.",
 through:[
-{act:1,moment:"Sheila’s early sympathy for the girls",qid:"q26"},
-{act:1,moment:"Eric on higher wages and highest prices",qid:"q23"},
-{act:2,moment:"Sheila: we are not the same people",qid:"q37"},
-{act:3,moment:"Eric to his father: you are not the kind of father",qid:"q47"},
-{act:3,moment:"Sheila: it frightens me the way you talk",qid:"q56"},
-{act:3,moment:"Birling sneers at the famous younger generation",qid:"q58"},
-{act:3,moment:"Gerald wants everything to be all right",qid:"q60"}],
+{act:1,moment:"Sheila argues with her father about the girls",qid:"q26"},
+{act:1,moment:"Eric sees that his father has one rule for himself and one for workers",qid:"q23"},
+{act:2,moment:"Sheila says that she and Gerald have changed",qid:"q37"},
+{act:3,moment:"Eric tells his father why he never asked for help",qid:"q47"},
+{act:3,moment:"Sheila is frightened that her parents have learned nothing",qid:"q56"},
+{act:3,moment:"Birling laughs at his children for believing it",qid:"q58"},
+{act:3,moment:"Gerald, who is young too, wants to go back to normal",qid:"q60"}],
 readings:[
 {label:"One reading: hope lies with the young",text:"In 1945 the young people who had fought in the war were about to rebuild Britain. Sheila and Eric show that people can learn."},
 {label:"Another reading: attitude beats age",text:"Gerald is young and does not change, and Sheila and Eric both did real harm. Being willing to learn matters more than being young."}],
@@ -8385,13 +8525,13 @@ pastq:["2018-01","2019-02","2022-01","2023-02","2025-01","spec-01"]},
 plain:"The Birlings want people to think that they are a good family. In fact they are hiding drinking, an affair and stolen money. A person who acts good in public but is not good in private is a hypocrite.",
 summary:"Behind the respectable evening lie affairs, drink, theft and prejudice. The Birlings guard their reputation more fiercely than their conscience: Birling’s fear is of scandal and a lost knighthood, Sybil’s of being seen to be wrong. Priestley shows how polite language, committee procedure and family loyalty can all protect people from the truth. To be respectable is to be thought well of by other people. The play asks for something harder, which is to be honest with yourself.",
 through:[
-{act:1,moment:"A dining-room built for display",qid:"q01"},
-{act:1,moment:"Just a knighthood, of course",qid:"q10"},
-{act:2,moment:"Sybil’s claim to stand any investigation",qid:"q42"},
-{act:2,moment:"Sybil demands the father be found",qid:"q43"},
-{act:3,moment:"Eric’s euphemism",qid:"q45"},
-{act:3,moment:"Eric: what does a knighthood matter now",qid:"q48"},
-{act:3,moment:"Birling’s relapse into mockery",qid:"q58"}],
+{act:1,moment:"The dining-room looks expensive but not comforting",qid:"q01"},
+{act:1,moment:"Birling boasts about an honour, as if it were nothing",qid:"q10"},
+{act:2,moment:"Sybil is sure that she has nothing to hide",qid:"q42"},
+{act:2,moment:"Sybil demands a public example, and it will be her own son",qid:"q43"},
+{act:3,moment:"Eric softens what he did to Eva",qid:"q45"},
+{act:3,moment:"Eric laughs at his father’s worry about the knighthood",qid:"q48"},
+{act:3,moment:"Birling goes back to jokes when he feels safe",qid:"q58"}],
 readings:[
 {label:"One reading: exposure as the point",text:"The Inspector takes away the soft light, the polite words and the excuses, until we see what the Birlings are really like."},
 {label:"Another reading: respectability as a human need",text:"People protect their names out of fear as well as pride. The play criticises the Birlings for choosing their good name over the truth. It also lets us see that we might do the same."}],
@@ -10523,11 +10663,11 @@ i:"We picture flames, bloodshed and a long aftermath; “anguish” moves from t
 f:"It is grave, like a prophecy. For the family it is a threat; for the first audiences it was already true.",
 a:"Priestley warns a 1945 audience with their own memories. They know what it looks like when a society refuses to learn.",
 l:"Here is the reply to “fiddlesticks!”. The man who laughed at the idea of war is told what the lesson will cost."}},
-{id:"q48",text:"What does it matter now whether they give you a knighthood or not?",who:"eric",act:3,moment:"Eric shouts at Birling's concern for his honour",sd:false,src:"text",themes:["C","H","Y"],
+{id:"q48",text:"What does it matter now whether they give you a knighthood or not?",who:"eric",act:3,moment:"Eric laughs wildly at his father’s worry about his knighthood",sd:false,src:"text",themes:["C","H","Y"],
 ex:{
 says:"Eric asks his father why his possible knighthood matters when a girl is dead.",
 method:["rhetorical-question","contrast","tone"],
-context:"1912: honours rewarded public standing, and scandal could end a hope of one. 1945: Priestley himself declined a knighthood, and the war had made titles look small beside what ordinary people had faced.",
+context:"1912: honours rewarded public standing, and scandal could end a hope of one. 1945: the war had made titles look small beside what ordinary people had faced. Priestley later turned down a knighthood himself.",
 arg:"Birling’s true priority is reputation, and the younger generation sees it clearly.",
 earlier:["q10","q47"],later:["q58"],
 into:"“What does it matter now whether they give you a knighthood or not?” asks Eric. The rhetorical question sets an honour beside a death and leaves his father to do the comparison. Priestley planted the knighthood in Act 1 as a small joke, and here he lets it show exactly where Birling’s values lie.",
@@ -10539,13 +10679,13 @@ st:"Are the younger characters better people, or only quicker to see what matter
 ask:{
 m:"What two sizes of problem does the question set side by side, and what does “now” change?",
 i:"What does a title look like next to a death?",
-f:"How does Eric’s anger shape the mood, and how does the question position us?",
+f:"Eric laughs as he says this. What sort of laugh is it, and how does the question position us?",
 a:"Why might Priestley bring the knighthood back at this point?",
 l:"Which earlier line does this answer?"},
 lens:{
 m:"Eric asks why his father’s honour matters when a girl is dead. It is a rhetorical question that sets a title against a death, and “now” says the scale of what has happened has changed everything.",
 i:"The picture is a small shining badge beside a body: a vanity made tiny by tragedy.",
-f:"He is furious, and for once nobody can answer him. Most of us are on his side in this.",
+f:"The stage direction says that he laughs, and it is not a happy laugh. For once nobody can answer him, and most of us are on his side.",
 a:"Priestley takes the thing Birling wanted most and holds it up next to a dead woman. It has never looked smaller.",
 l:"It completes a pattern that began over the port with “Just a knighthood, of course.”"}},
 {id:"q49",core:true,text:"the girl’s dead and we all helped to kill her – and that’s what matters",who:"eric",act:3,moment:"Eric to his parents, as they try to move on",sd:false,src:"notes",themes:["R","Y"],
@@ -10986,7 +11126,7 @@ const SBS_Q=[
   use:[["Y","Not everyone young learns."],["H","Keeping up appearances."],["R","Responsibility is not only about being caught."]],
   up:"The word “now” suggests the problem was only the danger of being found out, not the harm to Eva. That matters because it shows what Gerald cares about."},
  {qid:"q41",tier:"u",quote:"As if a girl of that sort would ever refuse money!",learn:"a girl of that sort",
-  say:"Mrs Birling laughs at the idea that a poor girl would refuse money.",
+  say:"Mrs Birling will not believe that a poor girl would refuse money.",
   k:[["of that sort","of that kind or class"],["refuse","say no to"]],
   L:{m:["What does Mrs Birling think of Eva?","That poor girls are greedy. She does not believe Eva said no to money."],
    i:["What picture does “a girl of that sort” give?","A label on a box. She puts people into groups and does not see each person."],
@@ -11344,7 +11484,7 @@ const PANEL_NOTES={
 "edna.do":"Some take a little patience.",
 "edna.tap":"Each is somewhere on a page you know.",
 "edna.word":"Work out the word, then type it on any page, or into Search.",
-"act.onstage":"The act, beat by beat.",
+"act.onstage":"Who is in the room at each point, and what changes.",
 "act.learn":"What we find out, and where the act changes direction.",
 "act.stagecraft":"What the staging does in this act.",
 "act.irony":"What the audience knows that the family does not.",
@@ -11647,6 +11787,7 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+freeze:"Choose one scene and write two sentences: what the audience can see, and what Priestley wants them to think.",
 stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
 who:"Pick one line you got wrong. Write one sentence that uses it as evidence for an idea: responsibility, class, gender, age or hypocrisy.",
 tf:"Take one of the false claims and write the true version as a sentence an examiner would like, with a short quotation.",
@@ -11671,6 +11812,27 @@ const CNOTES=[
 {id:"drink",h:"A note on drink",where:["person.eric","act.3"],text:"Eric’s drinking comes up here. The play treats it as one more thing the family prefers not to look at."},
 {id:"class",h:"A note on language",where:["person.sybil","person.birling","quotes"],text:"Some of the lines are cruel about poor people and about women. They are quoted so that you can see how the play exposes them."}
 ];
+
+/* TABLEAUX: the scenes drawn for each act (src/art/65-beats.js), by act and place in ACTS[n].onstage. see: what is in the picture, for
+   anyone who cannot see it and as the clue in Freeze frame. why: one thing about the picture that is worth saying in an essay. */
+const TABLEAUX={
+"1.1":{see:"Five people in evening dress stand behind a long table with a white cloth and wine glasses. The light is pink.",why:"The pink light and the full glasses make the family look safe. Priestley wants us to enjoy the party, and then to doubt it."},
+"1.2":{see:"Birling stands and talks to two younger men. A picture of a great ship hangs behind them.",why:"Everybody in the theatre in 1946 knew what happened to that ship, so they know not to trust the speaker."},
+"1.3":{see:"A bell is ringing. The maid turns towards an open door, and a man in a hat and a long coat stands in the bright light outside.",why:"The bell cuts Birling off as he says that people should look after themselves. The next person to speak will disagree with him."},
+"1.4":{see:"The man in the hat holds up a photograph to Birling. Gerald and Eric are kept away from it.",why:"Nobody else is allowed to look. Whoever controls the photograph controls the room."},
+"1.5":{see:"Birling stands under a picture of a factory. Sheila has turned from the photograph and is running through an open door.",why:"The father argues and stays. The daughter sees the face and runs. Their bodies show the difference before their words do."},
+"1.6":{see:"Gerald and Sheila are alone together. Behind them the door is opening, and the man in the hat is there.",why:"The act ends with him in the doorway. He has the last word, and the audience must wait for the answer."},
+"2.1":{see:"Gerald stands beside an empty chair with a light on it. Sheila, her mother and the Inspector are listening.",why:"The girl he is talking about is not there to give her side. We only ever hear about her from other people."},
+"2.2":{see:"Sheila and Gerald face each other. There is a diamond ring between them.",why:"In Act 1 the ring made Sheila feel really engaged. Here she hands it back, and she is calmer than he is."},
+"2.3":{see:"Mrs Birling stands behind a table with a gavel on it. On the wall is a form with a red cross through it. An empty chair faces the table.",why:"She behaves as if she were the judge, but in this scene she is the one being questioned."},
+"2.4":{see:"Mrs Birling stands under the lamp. Sheila is just behind her, and the Inspector waits at the other side with a gavel between them.",why:"The Inspector asks questions and does not argue. He lets her pass sentence, and only she does not know who it is on."},
+"2.5":{see:"A young man stands in a bright doorway. Everybody in the room is looking at him.",why:"Nobody needs to explain. An entrance and a silence give the answer, and then the curtain falls."},
+"3.1":{see:"Eric stands alone under the lamp. On a small table are a glass of whisky and a pile of coins. His father and the Inspector watch him.",why:"The drink and the money are the two things that he reached for. Neither of them helped Eva."},
+"3.2":{see:"Birling and Eric face each other. Sheila stands between them, and her mother is behind Eric.",why:"The family has turned on itself. The Inspector hardly has to do anything now."},
+"3.3":{see:"The Inspector stands in the middle, much larger than the four Birlings. Behind him is a crowd, and the light is red.",why:"He has stopped speaking about one girl and is speaking about everybody, so the crowd in the picture is us."},
+"3.4":{see:"The pink light is back. There is a telephone on the table, and Birling, Gerald and Mrs Birling are close together.",why:"The three who want to forget stand together as if nothing had happened. A comfortable room is not the same as an innocent one."},
+"3.5":{see:"Sheila and Eric stand on one side in shadow. Gerald and the parents stand on the other side in pink light, with a ring in the gap.",why:"The gap between the two groups is the end of the argument. Gerald is young, but he is standing with the parents."},
+"3.6":{see:"A very large telephone rings on a table. Sheila, her mother, Eric and Gerald stand still behind it.",why:"It stops the family just as the doorbell did. The play begins its questions again, and this time everybody knows what is coming."}};
 
 /* TOUCH: the big picture on each act page can be set going, once, by the button under it (src/features/touch.js; the moving parts are the pt-
    groups in src/art/46-plates.js, moved by src/styles/zz-99c-touch.css). Keys are act numbers. btn: the button; happen: what moves, in plain
@@ -12858,7 +13020,7 @@ function timelineHTML(a,b){
     ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
     ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
     <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
-   <aside class="tl-side">${m.pic?`<div class="tl-fig" aria-hidden="true">${m.pic}</div>`:""}${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
+   <aside class="tl-side">${m.scene||m.pic?`<div class="tl-fig" aria-hidden="true">${m.scene||m.pic}</div>`:""}${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
    <nav class="tl-pn" aria-label="Moments">${prev?`<button type="button" class="tl-pv" data-go="play.${prev.n}.${prev.i}"><span>Previous · ${prev.n}.${prev.i}</span><b>${esc(prev.t)}</b></button>`:"<span></span>"}${next?`<button type="button" class="tl-nx" data-go="play.${next.n}.${next.i}"><span>Next · ${next.n}.${next.i}</span><b>${esc(next.t)}</b></button>`:"<span></span>"}</nav>
   </article>`;
   return `${line}${head(actLabel(g.n),(x.title||actLabel(g.n))+".",x.summary||"")}${g.bigQ?`<p class="tl-bq"><span>Big question</span> ${rich(g.bigQ)}</p>`:""}
@@ -12896,7 +13058,7 @@ AFTER.play=()=>tlThread();
 /* adapter: the acts and their moments come from MOMENTS (content/moments.js), what happens from ACTS[n].onstage */
 const TL_WHOLE="The whole play · tap a moment",TL_READ="";
 function TL_GROUPS(){const M=typeof MOMENTS!=="undefined"?MOMENTS:{};return ACTL.filter(a=>M[a.n]).map(a=>{const g=M[a.n];
-  return {n:a.n,tag:g.tag,bigQ:g.bigQ,ms:arr(g.moments).map((m,k)=>({n:a.n,i:k+1,t:m.t,sum:arr(a.onstage)[m.beat]||"",pic:artOf("moment",a.n+"."+(k+1)),q:arr(m.q)}))}})}
+  return {n:a.n,tag:g.tag,bigQ:g.bigQ,ms:arr(g.moments).map((m,k)=>({n:a.n,i:k+1,t:m.t,sum:arr(a.onstage)[m.beat]||"",pic:artOf("moment",a.n+"."+(k+1)),scene:(ART.beat||{})[a.n+"."+(m.beat+1)]||"",q:arr(m.q)}))}})}
 /* ================= VIEWS: the play, acts, the chain ================= */
 VIEWS.play=(a,b)=>{
   if(a==="games")return VIEWS.games(b,"");
@@ -12913,7 +13075,10 @@ VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in t
 /* what happens, one moment at a time: the picture from the Timeline, a plain line or two, and from Useful the detail worth adding */
 const beatsHTML=x=>{const beats=arr(x.onstage),more=arr(x.detail),ms=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[x.n]||{}).moments);
   const pic=i=>{const k=ms.findIndex(m=>m.beat===i),n=x.n==="end"&&i===0?"3.6":k>=0?x.n+"."+(k+1):"";return n?artOf("moment",n):""};
-  return beats.length?`<ol class="beats bt">${beats.map((b,i)=>{const p=pic(i);return `<li class="beat${p?" has-pic":""}">${p?`<span class="bt-pic" aria-hidden="true">${p}</span>`:""}<div class="bt-t"><p>${richBeat(b)}</p>${more[i]?`<p class="bt-more" data-d="2">${rich(more[i])}</p>`:""}</div></li>`}).join("")}</ol>`:""};
+  const only=V.btOnly&&!!ART.beat,seen=V.btSeen||{};
+  return beats.length?`${ART.beat?`<p class="row bt-row"><button type="button" class="btn sm" data-act="btOnly" aria-pressed="${!!only}">${only?"Show all the words":"Tell it from the pictures"}</button>${x.n==="end"?"":goBtn("games.freeze","Freeze frame","sm")}</p>`:""}<ol class="beats bt" data-n="${beats.length}">${beats.map((b,i)=>{const p=(ART.beat||{})[x.n+"."+(i+1)]||pic(i);return `<li class="beat${p?" has-pic":""}">${p?`<span class="bt-pic" aria-hidden="true" style="--i:${i}">${p}</span>`:""}<div class="bt-t">${only&&!seen[x.n+"."+i]?`<p>Say what happens here, then check.</p><p><button type="button" class="btn sm" data-act="btSee" data-k="${x.n}.${i}">Check scene ${i+1}</button></p></div></li>`:`<p>${richBeat(b)}</p>${more[i]?`<p class="bt-more" data-d="2">${rich(more[i])}</p>`:""}</div></li>`}`}).join("")}</ol>`:""};
+ACT.btOnly=()=>{V.btOnly=!V.btOnly;V.btSeen={};rerender()};
+ACT.btSee=b=>{(V.btSeen=V.btSeen||{})[b.dataset.k]=1;rerender()};
 VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The play","Act "+esc(a||""))}${empty("This act is not written yet","Try the list of acts.")}${goBtn("play","The play")}`;
   if(!frAllowed(x.n))return `${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),"")}${frLocked(x.n)}`;
@@ -12988,6 +13153,9 @@ VIEWS.ideas=()=>`${head("An Inspector Calls","Themes","Five themes run through t
   ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
 /* a line on its own, smaller than a quotation card: tap it to look closer */
 const lineBtn=id=>{const q=QUOTE(id);return `<button type="button" class="line-b" data-act="explode" data-q="${id}"><span>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</span><small>${esc(q.sd?"Stage direction":whoName(q.who))}</small></button>`};
+/* a theme's thread through the play: whoever speaks at each stop, hung on one red thread (across on a laptop, down on a phone) */
+const throughThread=n=>{let d="M50 6";for(let i=1;i<n;i++)d+=`Q${i*100} ${i%2?26:20} ${i*100+50} 6`;return `<svg class="thr-line" viewBox="0 0 ${n*100} 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" pathLength="1"/></svg>`};
+const throughFace=t=>{const q=t.qid&&QUOTE(t.qid);return `<span class="thr-face" aria-hidden="true">${q&&PERSON(q.who)?personArt(q.who):`<span class="thr-em">${artOf("emblem","play")}</span>`}</span>`};
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in the guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
@@ -12996,7 +13164,7 @@ VIEWS.idea=a=>{
   return `${head("Theme",i.name,i.line)}
   <div class="row act-bar">${IDL.map(x=>`<button type="button" class="btn sm${x.id===i.id?" pri":""}" data-go="idea.${x.id}">${esc(x.name)}</button>`).join("")}</div>
   ${panel("about","What the idea is",sceneArt(i.id,"side")+(i.plain?para(i.plain,"plain-lead")+`<div data-d="2">${para(i.summary)}</div>`:para(i.summary)))}
-  ${panel("through","Through the play",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?lineBtn(t.qid):""}</div></li>`).join("")}</ol>`:"")}
+  ${panel("through","Through the play",through.length?`<div class="thr-w" style="--n:${through.length}">${throughThread(through.length)}<ol class="through">${through.map(t=>`<li class="through-item">${throughFace(t)}<span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?lineBtn(t.qid):""}</div></li>`).join("")}</ol></div>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
@@ -14951,7 +15119,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
+ ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","freeze","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
  ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["stairs","pack","pick","link","scales","heard","before","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["alibi","week","photo","board","order","ledger","interrogate","minute","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
@@ -16208,7 +16376,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -16404,6 +16572,35 @@ ACT.dpDeal=()=>{const s=dpS(),l=shuffle(Array.from({length:s.n},(_,i)=>i+1).filt
 ACT.dpOff=b=>{const s=dpS(),n=+b.dataset.n;s.off=s.off.includes(n)?s.off.filter(x=>x!==n):s.off.concat(n);s.out=s.out.filter(x=>x!==n);s.groups=null;rerender()};
 BOARDS.push(["dip","Lucky dip"],["minute","Sixty seconds"],["kind","What kind of play?"],["stand","Where everyone stands"],["stairs","Five questions"]);
 {const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():k==="minute"?miHTML():k==="stairs"?srBoard():k==="stand"?stnHTML(true):k==="kind"?`<div class="kb">${kiHTML(KIB,true)}</div>`:_bb(k)}
+/* ================= FREEZE FRAME =================
+   A scene from the play, stopped. Say what is happening; on Harder, choose the picture that comes next. The pictures are ART.beat
+   (src/art/65-beats.js), the titles are MOMENTS, what happens is ACTS[n].onstage, and what to notice is TABLEAUX. Also a Classroom board,
+   where the words wait until somebody asks for them. Scores are U.notes.play.freeze, as in every round. */
+const FZ=typeof TABLEAUX!=="undefined"&&typeof ART!=="undefined"&&ART.beat?TABLEAUX:{};
+const fzAt=id=>{const [n,k]=id.split("."),x=ACTN(n)||{},m=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(m=>m.beat===k-1)||{};return {id,n,t:m.t||"",say:arr(x.onstage)[k-1]||"",more:arr(x.detail)[k-1]||"",see:FZ[id].see,why:FZ[id].why}};
+const fzPool=()=>Object.keys(FZ).filter(id=>frAllowed(+id[0])&&ART.beat[id]&&fzAt(id).t);
+const fzPic=id=>`<span class="fz-pic" role="img" aria-label="${esc(FZ[id].see)}">${ART.beat[id]}</span>`;
+const fzNext=id=>{const l=fzPool();return l[l.indexOf(id)+1]};
+/* three choices that stay put while the question is open: titles, or on Harder the next picture with two from elsewhere in the play */
+const fzOpts=(id,st)=>{const right=st.hard?fzNext(id):id,l=fzPool().filter(x=>x!==right&&x!==id);
+  return st.opts[id]||(st.opts[id]=shuffle([right].concat(shuffle(l).slice(0,st.hard?2:3))))};
+if(fzPool().length>5){rdDef("freeze",{title:"Freeze frame",each:"Scene",say:()=>"The play has been stopped. Look at who is there, where they stand and the light, then say what is happening.",hard:"Look at the scene, then choose the picture that comes next.",
+  list:h=>{const l=fzPool();return shuffle(h?l.slice(0,-1):l).slice(0,6)},right:(id,st)=>st.hard?fzNext(id):id,
+  q:(id,st)=>{const a=fzAt(id),done=st.log.length>st.i,nx=st.hard&&fzAt(fzNext(id)),o=fzOpts(id,st);
+    return `<div class="fz">${fzPic(id)}<div class="fz-side"><p class="fz-ask">${st.hard?`${esc(a.t)}. What comes next?`:"What is happening here?"}</p>
+     ${st.hard?`<div class="fz-three" role="group">${o.map(k=>`<button type="button" class="fz-o${done?k===nx.id?" right":k===st.ans?" wrong":"":""}" data-act="rdAns" data-k="${k}"${done?" disabled":""}>${fzPic(k)}${done?`<b>${esc(fzAt(k).t)}</b>`:""}</button>`).join("")}</div>`:choices(o.map(k=>[k,fzAt(k).t]),st.ans,id,"rdAns")}
+     ${done?rdFb(st,rich(st.hard?nx.say:a.say),"",`<p class="fz-why"><b>In the picture:</b> ${rich(st.hard?nx.why:a.why)}</p>`):""}</div></div>`},
+  miss:id=>{const a=fzAt(id);return `${esc(a.t)} (${esc(actLabel(a.n))}): ${rich(a.say.split(". ")[0].replace(/\.$/,"")+".")}`},
+  end:()=>"If you can picture who is in the room, you can place almost any line in the play.",more:goBtn("act.1","The scenes, act by act")});
+ gameCards.push(["freeze","Freeze frame","The play has been stopped. What is happening, and what comes next?",()=>fzPool().length>5,()=>{const b=best("freeze","best");return b?`Best: ${b}`:""}]);
+ BOARDS.push(["freeze","Freeze frame"])}
+/* the class board: the picture large, three things to ask, and the answer when you want it */
+const fzBoard=()=>{const l=fzPool();if(!l.length)return empty("Nothing here yet");if(!l.includes(V.fz))V.fz=l[0];const a=fzAt(V.fz),i=l.indexOf(V.fz);
+  return `<div class="fz fz-b">${fzPic(a.id)}<div class="fz-side">${V.fzShow?`<h4 class="fz-t">${esc(a.t)}</h4><p>${rich(a.say)}</p><p class="fz-why"><b>In the picture:</b> ${rich(a.why)}</p>`:`<ol class="fz-q"><li>Who is in the room, and who is not?</li><li>What has just happened?</li><li>What does the light tell you?</li></ol>`}
+   <div class="row">${V.fzShow?"":`<button type="button" class="btn pri" data-act="fzShow">Show the answer</button>`}<button type="button" class="btn" data-act="fzGo" data-v="-1"${i<1?" disabled":""}>← Back</button><button type="button" class="btn" data-act="fzGo" data-v="1"${i>=l.length-1?" disabled":""}>Next scene →</button><button type="button" class="btn" data-act="fzGo" data-v="0">Any scene</button></div></div></div>`};
+ACT.fzShow=()=>{V.fzShow=true;rerender()};
+ACT.fzGo=b=>{const l=fzPool(),v=+b.dataset.v;V.fz=v?l[l.indexOf(V.fz)+v]||V.fz:shuffle(l.filter(x=>x!==V.fz))[0];V.fzShow=false;rerender()};
+{const _bb=boardBody;boardBody=k=>k==="freeze"?fzBoard():_bb(k)}
 /* ================= THE GLOSSARY, AND NAME THE METHOD =================
    #glossary[.<term>]: every word on the left, grouped by what it helps you to notice, and one of them open on a card at the side. On a
    narrow screen the card opens under the group you tapped. Must know shows TERMS_CORE and Useful shows the rest (the filter finds them all).
@@ -16476,7 +16673,7 @@ ACT.tmTyped=()=>{const st=GS.terms,id=st.list[st.i],a=tmNorm(st.typed),w=tmNorm(
   const ok=near(a.replace(/s$/,""),w.replace(/s$/,""))||w.split(" and ").includes(a);st.ans=ok?id:"no";rdFinish(ok,true)};
 if(RD.terms){gameCards.push(["terms","Name the method","Read what a word means, and choose the word.",()=>tmPool().length>7,()=>{const b=best("terms","best");return b?`Best: ${b}`:""}])}
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: nine A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: ten A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.
@@ -16536,6 +16733,12 @@ const PS={
   part:()=>{const l=SR.filter(s=>upOk({act:s.act}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const s=PS.stairs.part();return s?[`<p class="ps-sub">${esc(actLabel(s.act))}</p><ol class="ps-ol ps-stairs">${s.q.map((x,i)=>`<li><p class="ps-lab">${SR_STEP[i]}</p><p class="ps-big">${rich(x.q,{plain:true})}</p>${o.h===0?`<p class="ps-st">${rich(x.h,{plain:true})}</p>`:""}${psRule((i<2?1:i<4?3:4)+(o.h===2?1:0))}</li>`).join("")}</ol>`]:[empty("Nothing here yet")]},
   ans:()=>{const s=PS.stairs.part();return s?`<p>${esc(actLabel(s.act))}. From the third question on, this is one good answer among several.</p><ol class="ps-ol">${s.q.map(x=>`<li>${rich(x.a,{plain:true})}</li>`).join("")}</ol>`:""}},
+ frames:{t:"Storyboard",d:"One act in pictures. Pupils write what happens under each scene.",help:["With the first words","Pictures and space","Out of order"],
+  part:()=>{const l=ACTL.filter(a=>+a.n&&upOk({act:a.n})&&frAllowed(a.n));return l.length?l[V.ps.v%l.length]:null},
+  /* the scenes of the act as [place, picture, what happens]; for Out of order the same version always gives the same shuffle */
+  set:o=>{const x=PS.frames.part(),l=x?arr(x.onstage).map((t,i)=>[i+1,(ART.beat||{})[x.n+"."+(i+1)]||"",t]):[];return o.h===2?o.r(l):l},
+  make:o=>{const x=PS.frames.part();return x?[`<p class="ps-sub">${esc(actLabel(x.n))}. ${o.h===2?"Number the scenes in the order they happen, then write what happens in each.":"Write what happens in each scene."}</p><div class="ps-frames">${PS.frames.set(o).map(([n,pic,t])=>`<section>${pic}<div class="ps-fr"><span class="ps-fn">${o.h===2?"":n}</span><div>${o.h===0?`<p class="ps-st">${esc(String(t).split(/\s+/).slice(0,5).join(" "))} …</p>`:""}${psRule(o.h===0?2:3)}</div></div></section>`).join("")}</div>`]:[empty("Nothing here yet")]},
+  ans:o=>{const x=PS.frames.part();return x?`<p>${esc(actLabel(x.n))}${o.h===2?`. On the sheet, reading across, the scenes are numbered ${PS.frames.set(o).map(s=>s[0]).join(", ")}.`:""}</p><ol class="ps-ol">${arr(x.onstage).map(t=>`<li>${rich(t,{plain:true})}</li>`).join("")}</ol>`:""}},
  post:{t:"The Evening Post",d:"A newspaper that gets the play wrong. Pupils find four errors and correct them.",help:["Facts underlined","Told there are four","Told nothing"],
   story:o=>{const l=epOpen().filter(p=>upOk({act:p.a}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const p=PS.post.story(o);if(!p)return [empty("No paper yet")];return [`<article class="ps-news"><p class="ps-mast">Brumley Evening Post</p><p class="ps-dl2"><span>No. ${EP_L.indexOf(p)+1}</span><span>${esc(p.sec)}</span><span>One halfpenny</span></p><h3>${esc(p.h)}</h3><p>${epParts(p).map(x=>typeof x==="string"?esc(x):o.h===0?`<u>${esc(x.t)}</u>`:esc(x.t)).join("")}</p></article>
@@ -16634,16 +16837,17 @@ const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DA
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
- return [["play","play","Begin the play","What happens in each act, and how it is staged"],["people","people","Meet the people","Eight people, one evening, and who changes"],
+ return [["Learn the play",[["play","play","Begin the play","What happens in each act, and how it is staged"],["people","people","Meet the people","Eight people, one evening, and who changes"],
  ["ideas","ideas","The five themes","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
  ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or theme, all the way through"],
- ["glossary","glossary","Glossary","The terms, each with a sentence to borrow"],["steps","steps","Step by step","A calmer route, one small step at a time"],
+ ["glossary","glossary","Glossary","The terms, each with a sentence to borrow"]]],
+ ["Practise",[["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to a 1945 poster":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
- ["exam","exam","Exam room","Paper 2, Section A: what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and what comes up most"],
+ ["planner","planner","Planner","A calendar from today to the test"],["book","book","My notebook","Everything you keep and write, pinned up"]]],
+ ["Get ready for the exam",[["exam","exam","Exam room","Paper 2, Section A: what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and what comes up most"],
  ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],["day","day","The day itself","Your start time, and when to leave each question"],
- ["organiser","organiser","Organiser","The whole play on one page"],["planner","planner","Planner","A calendar from today to the test"],
- ["book","book","My notebook","Everything you keep and write, pinned up"],["classroom","classroom","Classroom","Boards for the front of the room"]]};
+ ["organiser","organiser","Organiser","The whole play on one page"],["classroom","classroom","Classroom","Boards, lessons and sheets for teachers"]]]]};
 /* Brumley at night: a window for every line in the bank, lit once you have looked closer at it (notes.seenEx, kept by Look closer) */
 const townLines=()=>QB.filter(q=>q.ex);
 function townHTML(){if(typeof ART==="undefined"||!ART.town)return "";
@@ -16698,7 +16902,7 @@ ${threeHTML(lot)}
 ${townHTML()}
 <section class="cat-sec" aria-labelledby="cat-h">
  <div class="cat-head"><h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Choose where to start.</p></div>
- <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+ <div class="cat-three">${CATALOGUE().map(([h,l])=>`<section class="cat-g"><h3 class="cat-gh">${h}</h3><ul class="cat">${l.map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul></section>`).join("")}</div>
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};

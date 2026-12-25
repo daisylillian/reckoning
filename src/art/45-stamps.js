@@ -164,13 +164,13 @@
  /* ================= EMBLEMS: one symbol, one ink and the red, on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false"><g filter="url(#st-e)">${b}</g></svg>`;
  const EM={play:"stage",people:"bust",ideas:"spool",context:"ship",quotes:"lens",glossary:"books",games:"ticket",write:"nib",soon:"clock",planner:"calendar",
-  exam:"paper",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
+  exam:"paper",day:"hourglass",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
   steps:"stairs",trace:"caseboard",chain:"chain",learn:"stage",practise:"ticket",examroom:"paper",notebook:"notebook",search:"lens",settings:"sliders",home:"door",review:"review",arcs:"chain"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
+  seat:"chair",freeze:"mask",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */

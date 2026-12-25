@@ -6,6 +6,8 @@
  const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
  const who={birling:()=>A.gent({w:1.22,bald:1}),sybil:()=>A.lady({train:1}),sheila:()=>A.lady({young:1}),gerald:()=>A.gent({}),eric:()=>A.youth(),edna:()=>A.maid({tray:true}),inspector:()=>goole(0,0,100)};
  const tall={birling:.97,sybil:.94,sheila:.92,gerald:1,eric:.96,edna:.9,inspector:1.06};
+ /* the same figure as loose shapes, feet at 0 0, for a picture that holds several (65-beats.js) */
+ ART.figIn=(id,x,y,s,flip)=>who[id]?G(`translate(${x} ${y}) scale(${(flip?-s:s)*tall[id]} ${s*tall[id]})`,ink(who[id]())):"";
  ART.standFig=id=>who[id]?`<svg xmlns="http://www.w3.org/2000/svg" class="st stn-svg" viewBox="-34 -108 68 110" aria-hidden="true" focusable="false">${G(`scale(${tall[id]})`,ink(who[id]()))}</svg>`:"";
  const glass=(x,y)=>P("qr",`M${x-4} ${y-13}H${x+4}Q${x+3.4} ${y-6} ${x} ${y-6}Q${x-3.4} ${y-6} ${x-4} ${y-13}Z`)+R("qk",x-.7,y-6,1.4,5)+R("qk",x-3.6,y-1.4,7.2,1.4);
  ART.standRoom=()=>`<svg xmlns="http://www.w3.org/2000/svg" class="st st-plate stn-room" viewBox="0 0 1000 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">`

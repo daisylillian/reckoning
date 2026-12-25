@@ -88,6 +88,8 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (58, Sixty seconds) Which side of the table: argue as a character for sixty seconds.
 - [x] (59) Alibi: spot the lie in a statement.
 - [x] (62) A reward for the whole of Brumley lit: morning.
+- [x] (63) Title page in three named groups; theme pages on one thread.
+- [x] (64) Act pages as drawn scenes; Freeze frame (game, board, printed storyboard).
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

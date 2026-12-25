@@ -14,7 +14,10 @@ VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in t
 /* what happens, one moment at a time: the picture from the Timeline, a plain line or two, and from Useful the detail worth adding */
 const beatsHTML=x=>{const beats=arr(x.onstage),more=arr(x.detail),ms=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[x.n]||{}).moments);
   const pic=i=>{const k=ms.findIndex(m=>m.beat===i),n=x.n==="end"&&i===0?"3.6":k>=0?x.n+"."+(k+1):"";return n?artOf("moment",n):""};
-  return beats.length?`<ol class="beats bt">${beats.map((b,i)=>{const p=pic(i);return `<li class="beat${p?" has-pic":""}">${p?`<span class="bt-pic" aria-hidden="true">${p}</span>`:""}<div class="bt-t"><p>${richBeat(b)}</p>${more[i]?`<p class="bt-more" data-d="2">${rich(more[i])}</p>`:""}</div></li>`}).join("")}</ol>`:""};
+  const only=V.btOnly&&!!ART.beat,seen=V.btSeen||{};
+  return beats.length?`${ART.beat?`<p class="row bt-row"><button type="button" class="btn sm" data-act="btOnly" aria-pressed="${!!only}">${only?"Show all the words":"Tell it from the pictures"}</button>${x.n==="end"?"":goBtn("games.freeze","Freeze frame","sm")}</p>`:""}<ol class="beats bt" data-n="${beats.length}">${beats.map((b,i)=>{const p=(ART.beat||{})[x.n+"."+(i+1)]||pic(i);return `<li class="beat${p?" has-pic":""}">${p?`<span class="bt-pic" aria-hidden="true" style="--i:${i}">${p}</span>`:""}<div class="bt-t">${only&&!seen[x.n+"."+i]?`<p>Say what happens here, then check.</p><p><button type="button" class="btn sm" data-act="btSee" data-k="${x.n}.${i}">Check scene ${i+1}</button></p></div></li>`:`<p>${richBeat(b)}</p>${more[i]?`<p class="bt-more" data-d="2">${rich(more[i])}</p>`:""}</div></li>`}`}).join("")}</ol>`:""};
+ACT.btOnly=()=>{V.btOnly=!V.btOnly;V.btSeen={};rerender()};
+ACT.btSee=b=>{(V.btSeen=V.btSeen||{})[b.dataset.k]=1;rerender()};
 VIEWS.act=a=>{
   const x=ACTN(a);if(!x)return `${head("The play","Act "+esc(a||""))}${empty("This act is not written yet","Try the list of acts.")}${goBtn("play","The play")}`;
   if(!frAllowed(x.n))return `${head(x.n==="end"?"The end":"Act "+x.n,x.title||actLabel(x.n),"")}${frLocked(x.n)}`;

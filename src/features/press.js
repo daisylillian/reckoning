@@ -1,5 +1,5 @@
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: nine A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: ten A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.
@@ -59,6 +59,12 @@ const PS={
   part:()=>{const l=SR.filter(s=>upOk({act:s.act}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const s=PS.stairs.part();return s?[`<p class="ps-sub">${esc(actLabel(s.act))}</p><ol class="ps-ol ps-stairs">${s.q.map((x,i)=>`<li><p class="ps-lab">${SR_STEP[i]}</p><p class="ps-big">${rich(x.q,{plain:true})}</p>${o.h===0?`<p class="ps-st">${rich(x.h,{plain:true})}</p>`:""}${psRule((i<2?1:i<4?3:4)+(o.h===2?1:0))}</li>`).join("")}</ol>`]:[empty("Nothing here yet")]},
   ans:()=>{const s=PS.stairs.part();return s?`<p>${esc(actLabel(s.act))}. From the third question on, this is one good answer among several.</p><ol class="ps-ol">${s.q.map(x=>`<li>${rich(x.a,{plain:true})}</li>`).join("")}</ol>`:""}},
+ frames:{t:"Storyboard",d:"One act in pictures. Pupils write what happens under each scene.",help:["With the first words","Pictures and space","Out of order"],
+  part:()=>{const l=ACTL.filter(a=>+a.n&&upOk({act:a.n})&&frAllowed(a.n));return l.length?l[V.ps.v%l.length]:null},
+  /* the scenes of the act as [place, picture, what happens]; for Out of order the same version always gives the same shuffle */
+  set:o=>{const x=PS.frames.part(),l=x?arr(x.onstage).map((t,i)=>[i+1,(ART.beat||{})[x.n+"."+(i+1)]||"",t]):[];return o.h===2?o.r(l):l},
+  make:o=>{const x=PS.frames.part();return x?[`<p class="ps-sub">${esc(actLabel(x.n))}. ${o.h===2?"Number the scenes in the order they happen, then write what happens in each.":"Write what happens in each scene."}</p><div class="ps-frames">${PS.frames.set(o).map(([n,pic,t])=>`<section>${pic}<div class="ps-fr"><span class="ps-fn">${o.h===2?"":n}</span><div>${o.h===0?`<p class="ps-st">${esc(String(t).split(/\s+/).slice(0,5).join(" "))} …</p>`:""}${psRule(o.h===0?2:3)}</div></div></section>`).join("")}</div>`]:[empty("Nothing here yet")]},
+  ans:o=>{const x=PS.frames.part();return x?`<p>${esc(actLabel(x.n))}${o.h===2?`. On the sheet, reading across, the scenes are numbered ${PS.frames.set(o).map(s=>s[0]).join(", ")}.`:""}</p><ol class="ps-ol">${arr(x.onstage).map(t=>`<li>${rich(t,{plain:true})}</li>`).join("")}</ol>`:""}},
  post:{t:"The Evening Post",d:"A newspaper that gets the play wrong. Pupils find four errors and correct them.",help:["Facts underlined","Told there are four","Told nothing"],
   story:o=>{const l=epOpen().filter(p=>upOk({act:p.a}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const p=PS.post.story(o);if(!p)return [empty("No paper yet")];return [`<article class="ps-news"><p class="ps-mast">Brumley Evening Post</p><p class="ps-dl2"><span>No. ${EP_L.indexOf(p)+1}</span><span>${esc(p.sec)}</span><span>One halfpenny</span></p><h3>${esc(p.h)}</h3><p>${epParts(p).map(x=>typeof x==="string"?esc(x):o.h===0?`<u>${esc(x.t)}</u>`:esc(x.t)).join("")}</p></article>

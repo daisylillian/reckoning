@@ -12,7 +12,7 @@ const PANEL_NOTES={
 "edna.do":"Some take a little patience.",
 "edna.tap":"Each is somewhere on a page you know.",
 "edna.word":"Work out the word, then type it on any page, or into Search.",
-"act.onstage":"The act, beat by beat.",
+"act.onstage":"Who is in the room at each point, and what changes.",
 "act.learn":"What we find out, and where the act changes direction.",
 "act.stagecraft":"What the staging does in this act.",
 "act.irony":"What the audience knows that the family does not.",

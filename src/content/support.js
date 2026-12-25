@@ -14,6 +14,7 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+freeze:"Choose one scene and write two sentences: what the audience can see, and what Priestley wants them to think.",
 stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
 who:"Pick one line you got wrong. Write one sentence that uses it as evidence for an idea: responsibility, class, gender, age or hypocrisy.",
 tf:"Take one of the false claims and write the true version as a sentence an examiner would like, with a short quotation.",
