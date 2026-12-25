@@ -138,7 +138,7 @@ const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
 Without ORDER the chain game is made from CHAIN; without LEDGER the five the Inspector questions are used.
 
 ## `soon.js`: `SOON`
-`const SOON={intro, plans:[{id:"ten"|"thirty"|…, title, tag, steps[]}], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. Every part is optional. `ten` and `thirty` plans get a timer.
+`const SOON={intro, plans:[{id:"ten"|"thirty"|"night"|"morning", title, tag, run:[[minutes, heading, what to do, part]]}], calm[], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. `part` is a key of `SOON_PART` in `soon-planner.js` (`six`, `donow.N`, `five`, `lines`, `chain`, `words`, `who`, `plan.N`, `draft`, `calm`, `sleep`); a step of 0 minutes has no timer.
 
 ## `teachers.js`: `TEACH`
 `const TEACH=[{k:"starters", h:"Lesson starters", note:"…", items:[{t:"Title", how:"How."}]}, …]`. Practical adaptations for SEND and EAL pupils go here and nowhere else.
