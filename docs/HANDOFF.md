@@ -388,6 +388,8 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **On paper (version 60)**: `zz-99z-print.css` is the last stylesheet and holds what every page does under Ctrl+P; `reach.js` opens closed sections on `beforeprint` and closes them after. Sheets printed by a button (`data-printing`) keep their own rules.
 - **Side by side (version 60)**: `zz-99f-bench.css`. From 1101px, `.sc-bench`, `.hd-two`, `.kase-room` and `.ask-row` put the pressing and the result together.
 - **Case board, Harder (version 60)**: `cbCard`, `cbNew` in `casefile.js`; `say` and `beside` in `CASEBOARD`. Kept under `U.notes.hard.board`, `play.board.hbest`, `board.gap`. Under 700px the thread runs down the edge of the board.
+- **Where everyone stands (version 61)**: `src/features/stand.js`, content `src/content/stand.js` (`STAND`), room and figures `src/art/64-stand.js`, look `zz-99g-stand.css`. Figures are buttons that stay in the page between points, so `stnSet` only changes `--x` and `--f` and the walk is a CSS transition. `U.notes.stand` holds the Stretch answer. Where people stand is a reading, labelled as one.
+- **Hear it, Slowly (version 61)**: `sbSayTwo` in `09-steps.js`.
 - **Whose lines you have looked at (version 58)**: `nbFaces()` in `notebook.js`.
 - **Edna’s list (version 57)**: secrets that are a word have a box on the bell’s card (`blTry`), because a phone has no keyboard until there is a box.
 - **Checked 25 Dec 2026**: every past question from 2017 to 2025 against AQA’s papers or school lists of them (the 2026 pair is still only reported), and the examiners’ summaries against the 2023 and 2025 reports.

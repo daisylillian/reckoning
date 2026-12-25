@@ -54,7 +54,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **Accuracy (existing content as well as new)**
 - [x] First pass (25 Dec): 23 slips corrected across the content files, most of them which act or moment a line belongs to and who is in the room. Class word notes, sections.js and past-question wordings were not covered.
 - [ ] Read every fact on the site against the play, the exam board's own pages and good histories: acts, dates, money, who knows what when, first performances, Beveridge, the vote, the Titanic.
-- [ ] Every quotation: speaker, act and moment as well as the words.
+- [x] (61) Every quotation: speaker, act and moment as well as the words.
 - [x] (version 57) Past questions 2017 to 2025 and the 2023 and 2025 examiners’ reports checked. The May 2026 pair is still only reported: check when AQA puts the paper up.
 - [ ] Readings labelled as readings; nothing stated as certain that the play leaves open.
 
@@ -67,7 +67,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 
 **For pupils who need it calmer or plainer**
 - [ ] Plain words switch on the longest pages. (Word help on tap: done, version 52.)
-- [ ] Hear it on every quotation, with a slow speed.
+- [x] (61) Hear it on every quotation, with a slow speed.
 - [ ] Keyboard and screen reader walk through every new tool.
 
 **Teachers**

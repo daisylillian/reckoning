@@ -1078,6 +1078,19 @@ const JOURNEYS = {
     await goto(page, "book"); ok(/Time turns back/.test(await page.textContent("#main")), "the sentence is in My notebook");
     clean(errors); await ctx.close();
   },
+  async "people: where everyone stands, and they walk from one point to the next"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "people");
+    const x = who => page.$eval(`.stn-f[data-w="${who}"]`, e => +e.style.getPropertyValue("--x"));
+    const were = await x("sheila"); ok(await page.locator(".stn-f.gone").count() === 1 && await page.locator('.stn-f[data-w="inspector"].gone').count() === 1, "before the doorbell there is no Inspector");
+    await page.click('[data-act="stnStep"][data-v="1"]'); ok(await x("sheila") > were && await page.locator(".stn-stage.hard").count() === 1, "Sheila crosses the room and the light is hard");
+    ok(/Sheila Birling/.test(await page.textContent(".stn-one h4")), "the words are about the person who moved most");
+    await page.click('.stn-f[data-w="birling"]'); ok(/did nothing wrong/.test(await page.textContent(".stn-one")), "press a figure to read about them");
+    for (const s of C.STAND) { await page.click(`[data-act="stnGo"][data-k="${s.id}"]`); ok(await page.locator(".stn-f:not(.gone)").count() === Object.keys(s.p).length, s.title); }
+    ok(await page.isDisabled('[data-act="stnStep"][data-v="1"]'), "and there it stops");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="stand"]'); await page.click('[data-act="stnGo"][data-k="one"]');
+    ok(/Who has moved/.test(await page.textContent(".stn-words")), "the class is asked first"); await page.click('[data-act="stnShow"]'); ok(await page.locator(".stn-one h4").count() === 1, "then one answer");
+    clean(errors); await ctx.close();
+  },
   async "on paper: closed sections open for the printer, the organiser is two sheets, and nothing changes afterwards"() {
     const { ctx, page, errors } = await fresh(); const pages = async () => ((await page.pdf({ format: "A4" })).toString("latin1").match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
     await goto(page, "act.1"); const open = () => page.$$eval("#main details.panel[open]", l => l.length), was = await open();

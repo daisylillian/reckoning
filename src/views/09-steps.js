@@ -31,7 +31,9 @@ const sbIdeaChip=k=>`<span class="chip th th-${pcls(k)} sb-idea"><span class="sb
 const sbMount=id=>personArt(id,"sb-mount");
 const sbBy=id=>SBQ.find(q=>q.qid===id);
 const sbSay=t=>("speechSynthesis" in window)?`<button type="button" class="btn sm sbhear" data-act="sbSay" data-t="${esc(t)}" aria-label="Hear it read aloud">Hear it</button>`:"";
-ACT.sbSay=b=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(b.dataset.t||"").replace(/___/g,"blank"));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
+/* a line at two speeds, for Look closer and Learn your lines */
+const sbSayTwo=t=>{const h=sbSay(t);return h?`<span class="say2">${h}${h.replace("data-act",`data-r=".6" data-act`).replace("Hear it read aloud","Hear it slowly").replace(">Hear it<",">Slowly<")}</span>`:""};
+ACT.sbSay=b=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(b.dataset.t||"").replace(/___/g,"blank"));u.lang="en-GB";u.rate=b.dataset.r?+b.dataset.r:.95;speechSynthesis.speak(u)}catch(e){}};
 const sbRefocus=sel=>requestAnimationFrame(()=>{const e=document.querySelector(sel);if(e&&!e.disabled)try{e.focus({preventScroll:true})}catch(x){}});
 /* a sentence with [[gaps]]: each gap is a button that shows its word when tapped */
 function sbGaps(text){const t="\u0001";let i=0;const words=[];
