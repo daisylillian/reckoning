@@ -25,6 +25,7 @@ src/views/06-people-ideas.js
 src/views/07-context-quotes.js
 src/views/08-exam.js
 src/views/09-steps.js
+src/features/round.js
 src/features/games.js
 src/features/ledger.js
 src/features/newgames.js

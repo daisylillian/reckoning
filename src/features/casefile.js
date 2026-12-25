@@ -111,21 +111,11 @@ const RN_N=8;
 function ransomHTML(t,seed){let k=0;
   return `<p class="rn" role="img" aria-label="${esc(t)}">${t.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?`<span class="rn-sp"> </span>`:`<span class="rn-w">${[...w].map(ch=>{k++;const r=cfRnd(k,seed),r2=cfRnd(k+40,seed),r3=cfRnd(k+90,seed);
     return `<span class="rn-l rn-f${Math.floor(r*5)} rn-b${Math.floor(r2*5)}" style="--rot:${((r3-.5)*14).toFixed(1)}deg">${esc(ch)}</span>`}).join("")}</span>`).join("")}</p>`}
-VIEW_GAMES.ransom=()=>{
-  const pool=gamePool().filter(id=>{const q=QUOTE(id);return q&&!q.sd&&q.text.length<=72});
-  if(pool.length<4)return `${gameHead("Anonymous note","")}${empty("Not enough lines yet")}`;
-  const st=gstate("ransom",()=>({list:shuffle(pool).slice(0,Math.min(RN_N,pool.length)),i:0,score:0,ans:null,seed:Math.floor(Math.random()*999)}));
-  if(st.i>=st.list.length){const P=nb("play.ransom")||{};
-    return `${gameHead("Anonymous note","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every sender found. The Inspector would be proud.":"The ones you missed will come back in Review today."}</p>${P.best?`<p class="note">Your best: ${P.best}.</p>`:""}
-    <div class="row"><button type="button" class="btn pri" data-act="rnAgain">Another set of notes</button>${goBtn("games","All games")}</div></section>${nowUse("who")}`}
-  const id=st.list[st.i],q=QUOTE(id);
-  return `${gameHead("Anonymous note",`Note ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}
-  <section class="panel flat rn-game"><div class="rn-paper">${ransomHTML(q.text,st.seed+st.i)}</div>
-   ${choices(whoOptions(id).filter(([w])=>w!=="sd"),st.ans,q.who,"rnAns")}
-   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${st.ans===q.who?"Yes.":"Not quite."}</b> ${esc(whoName(q.who))}, ${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}.</p><div class="row">${lensBtn(id)}${keepBtn(id)}<button type="button" class="btn pri" data-act="rnNext">${st.i+1>=st.list.length?"See how it went":"Next note"}</button></div></div>`:""}</section>`};
-ACT.rnAns=b=>{const st=GS.ransom;if(!st||st.ans!=null)return;const id=st.list[st.i],ok=b.dataset.k===QUOTE(id).who;st.ans=b.dataset.k;if(ok)st.score++;if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");rerender()};
-ACT.rnNext=()=>{const st=GS.ransom;st.i++;st.ans=null;if(st.i>=st.list.length){const P=nb("play.ransom")||{};if(st.score>(+P.best||0))nbSet("play.ransom",{best:st.score});bump("ransom");save()}rerender()};
-ACT.rnAgain=()=>{delete GS.ransom;rerender()};
+rdDef("ransom",{title:"Anonymous note",each:"Note",say:()=>"Someone has cut a line out of the newspapers. Who said it?",hard:"No portraits, and you need the act as well as the speaker.",again:"Another set of notes",use:"who",
+  more0:()=>({seed:Math.floor(Math.random()*999)}),
+  list:()=>{const p=gamePool().filter(id=>{const q=QUOTE(id);return q&&!q.sd&&q.text.length<=72});return p.length<4?[]:shuffle(p).slice(0,RN_N).map(id=>"who."+id)},step:(id,st,ok)=>st.hard&&ok,
+  q:(id,st)=>{const q=QUOTE(ITEMS[id].q);return whoQ(q.id,st).replace(/<figure class="quote game-q">[\s\S]*?<\/figure>/,`<div class="rn-paper">${ransomHTML(q.text,st.seed+st.i)}</div>`)},
+  end:(st,all)=>all?"Every sender found.":"The ones you missed will come back in Review today."});
 
 /* ---------- Case board: pin a person to a clue, and the red thread draws itself ---------- */
 VIEW_GAMES.board=()=>{

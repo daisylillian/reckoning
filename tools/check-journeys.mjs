@@ -413,8 +413,8 @@ const JOURNEYS = {
     await goto(page, "games.who");
     await page.click("#main .opt");
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "answering shows feedback with the act and a Look closer button");
-    await page.click('[data-act="whoNext"]');
-    ok(/Question 2/.test(await page.textContent("#main")), "Next moves to question two");
+    await page.click('[data-act="rdNext"]');
+    ok(/Line 2 of 8/.test(await page.textContent("#main")), "Next moves to the second line");
     await goto(page, "games.ledger");
     const sl = page.locator('#main input[type="range"]').first();
     await sl.fill("85"); await page.waitForTimeout(450);
@@ -423,6 +423,42 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .gfb .reading", r => r.length) >= 2 || (await page.textContent("#main .gfb")).length > 20, "the two readings appear");
     await page.reload(); await page.waitForTimeout(300); await goto(page, "games.ledger");
     ok(await page.locator('#main input[type="range"]').first().inputValue() === "85", "the slider is where you left it after a reload");
+    clean(errors); await ctx.close();
+  },
+  async "games: a round, the ones you missed, and Harder"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games.tf");
+    for (let i = 0; i < 10; i++) { await page.locator('#main [data-act="rdAns"]').first().click(); await page.click('[data-act="rdNext"]'); }
+    ok(/\d+ of 10/.test(await page.textContent("#main .big")), "ten statements end in a score");
+    const missed = await page.locator("#main .rd-miss li").count();
+    ok(missed > 0 && missed === await page.locator("#main .rd-thread i.no").count(), `the ${missed} missed are listed, one open ring each`);
+    await page.click('[data-act="rdMissed"]');
+    ok(new RegExp(`1 of ${missed}`).test(await page.textContent("#main .count")), "Try those again asks only the missed ones");
+    await goto(page, "games.gap");
+    await page.click('[data-act="rdHard"]');
+    ok(await page.locator("#rd-type").count() === 1 && await page.locator('#main [data-act="rdAns"]').count() === 0, "Harder takes the choices away and asks you to type");
+    await page.fill("#rd-type", "zebra"); await page.keyboard.press("Enter");
+    ok(/Not quite/.test(await page.textContent("#main .gfb")), "a typed answer is marked");
+    await page.keyboard.press("Enter");
+    ok(/Line 2/.test(await page.textContent("#main .count")), "Enter goes on to the next line");
+    await page.reload(); await page.waitForTimeout(300); await goto(page, "games.gap");
+    ok(await page.locator("#rd-type").count() === 1, "Harder is still on after a reload");
+    await goto(page, "games.who");
+    await page.keyboard.press("2");
+    ok(await page.locator("#main .gfb").count() === 1, "a number key answers");
+    clean(errors); await ctx.close();
+  },
+  async "games: the chain pins what is right and gives the rest back"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games.order");
+    const put = async id => page.click(`[data-act="ordAdd"][data-n="${id}"]`);
+    for (const id of ["birling", "sheila", "gerald", "sybil", "eric"]) await put(id);
+    await page.click('[data-act="ordCheck"]');
+    ok(await page.locator(".ord-slot.pinned").count() === 3 && await page.locator('[data-act="ordAdd"]').count() === 2, "three are pinned and two come back");
+    await put("eric"); await put("sybil"); await page.click('[data-act="ordCheck"]');
+    ok(/3 of 5/.test(await page.textContent(".ord .big")) && await page.locator(".ox svg path.moved").count() === 2, "the first try is the score, and two threads cross");
+    await page.click('[data-act="ordMode"][data-v="long"]');
+    ok(await page.locator('[data-act="ordAdd"]').count() === 8, "Harder has eight events");
     clean(errors); await ctx.close();
   },
   async "steps and the exam room on a phone"() {
@@ -462,7 +498,7 @@ const JOURNEYS = {
     ok(await until(page, pq => { try { return JSON.parse(localStorage.getItem("rk-u-notes") || "{}").pick[pq].done === true; } catch { return false; } }, pq), "the picks are saved under notes");
     await goto(page, "games.link");
     await page.locator(".lk-opt").first().click();
-    ok(await until(page, () => !!document.querySelector(".lk .gfb")), "Link it explains the link after an answer");
+    ok(await until(page, () => !!document.querySelector(".rd-link .gfb")), "Link it explains the link after an answer");
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
@@ -580,7 +616,7 @@ const JOURNEYS = {
     for (let i = 0; i < 10; i++) {
       const bare = s => s.replace(/[^a-z]/gi, "").toLowerCase(), board = bare(await t.page.textContent("#board .board-big")), q = bare(await p.page.textContent("#main .game-q blockquote"));
       if (board.includes(q.slice(0, 12)) || q.includes(board.slice(0, 12))) same++;
-      await p.page.locator("#main .opt").first().click(); await p.page.click('[data-act="cwNext"]');
+      await p.page.locator("#main .opt").first().click(); await p.page.click('[data-act="rdNext"]');
       if (i < 9) await t.page.click('#board .btn.pri');
     }
     ok(same === 10, `the ten questions are the same on both (${same} of 10)`);
@@ -611,15 +647,15 @@ const JOURNEYS = {
     ok(await page.$$eval("#main .game-card", c => c.length) >= 8, "the games hub lists every game");
     ok(await page.$$eval("#main .game-card .chip", c => c.every(x => x.textContent.trim().length > 0)), "no game card carries an empty chip");
     await goto(page, "games.gap");
-    await page.locator('#main [data-act="gapAns"]').first().click();
+    await page.locator('#main [data-act="rdAns"]').first().click();
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Fill the gap answers with feedback");
     await goto(page, "games.pink");
-    await page.locator('#main [data-act="pinkAns"]').first().click();
+    await page.locator('#main [data-act="rdAns"]').first().click();
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Pink or hard? answers with feedback");
     await goto(page, "games.review");
     ok((await page.textContent("#main")).trim().length > 40 && await noOverflow(page), "Review today draws");
     await goto(page, "games.grade");
-    await page.locator('#main [data-act="gradeAns"]').first().click();
+    await page.locator('#main [data-act="rdAns"]').first().click();
     ok(await page.$$eval("#main .gfb", g => g.length) === 1, "Guess the grade reveals the mark");
     await goto(page, "games.quiz");
     for (let i = 0; i < 12; i++) { const b = page.locator('#main [data-act="quizAns"]').first(); if (!(await b.count())) break; await b.click(); }

@@ -25,23 +25,17 @@ const cwSay=c=>`${CW_KIND[c.kind][1]}, ${c.up?"up to the end of "+actLabel(Strin
 /* ---------- the pupil's side ---------- */
 VIEW_GAMES.word=(a,b)=>{
   const st=GS.word;if(b&&!st){const c=cwRead(b);if(c&&!c.bad)GS.word=cwStart(c)}
-  const s=GS.word;
-  if(!s)return `${gameHead("Class word","Your teacher has three words on the board. Type them and your class gets the same ten questions.")}
+  if(!GS.word)return `${gameHead("Class word","Your teacher has three words on the board. Type them and your class gets the same ten questions.")}
    <section class="panel flat cw-in"><label class="lab" for="cw-w">The three words</label><div class="row"><input class="inp cw-f" id="cw-w" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(["ring","port","door"].join(" "))}" data-in="cwType" value="${esc(V.cwT||"")}"><button type="button" class="btn pri" data-act="cwGo">Start</button></div>
    <p class="note" id="cw-msg" role="status">${esc(V.cwMsg||"The first three letters of each word are enough.")}</p></section>`;
-  const c=s.c,name=c.words.join(" ");
-  if(s.i>=s.list.length)return `${gameHead("Class word","")}<section class="panel flat gend"><p class="cw-words sm">${c.words.map(esc).join(" <i>·</i> ")}</p><p class="big">${s.score} of ${s.list.length}</p><p>${s.wrong.length?`Look again at ${s.wrong.length===1?"this one":"these"} before the next lesson. ${s.wrong.length===1?"It":"They"} will come back in Review today.`:"Every one. Hold it up."}</p>
-   ${s.wrong.length?`<ul class="list cw-miss">${s.wrong.map(id=>{const it=ITEMS[id];return `<li>${it.type==="tf"?rich(tfOf(TF_L[it.i]).s)+` <b>${tfOf(TF_L[it.i]).a?"True":"False"}.</b>`:qchip(it.q)+` ${esc(whoName(QUOTE(it.q).who))}, ${esc(actLabel(QUOTE(it.q).act))}`}</li>`}).join("")}</ul>`:""}
-   <div class="row"><button type="button" class="btn pri" data-act="cwAgain">Same ten again</button><button type="button" class="btn" data-act="cwNew">New words</button>${goBtn("games","All games")}</div></section>`;
-  return `${gameHead("Class word",`Question ${s.i+1} of ${s.list.length}. ${cwSay(c)}.`)}<p class="note cw-now">Playing <b>${esc(name)}</b></p><section class="panel flat">${itemHTML(ITEMS[s.list[s.i]],s,"cwAns",`<div class="row"><button type="button" class="btn pri" data-act="cwNext">${s.i+1>=s.list.length?"See my score":"Next"}</button></div>`)}</section>`};
-const cwStart=c=>({c,list:cwList(c),i:0,score:0,ans:null,opts:{},wrong:[]});
+  return rdView("word")};
+rdDef("word",{own:true,title:"Class word",each:"Question",say:s=>cwSay(s.c)+".",list:()=>[],ownStats:true,again:"New words",fresh:()=>{delete GS.word;V.cwT=""},
+  above:s=>`<p class="cw-words sm">${s.c.words.map(esc).join(" <i>·</i> ")}</p>`,more0:()=>({c:(GS.word||{}).c}),
+  end:(s,all)=>all?"Every one. Hold it up.":"Look at these again before the next lesson. They will come back in Review today."});
+const cwStart=c=>Object.assign(rdStart("word",cwList(c)),{c,again:false});
 IN.cwType=t=>{V.cwT=t.value};
 ACT.cwGo=()=>{const c=cwRead(V.cwT);if(!c)V.cwMsg="Type all three words, with a space between them.";else if(c.bad)V.cwMsg="Check “"+c.bad.join("” and “")+"”: it is not one of the words.";else{V.cwMsg="";GS.word=cwStart(c)}rerender()};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cw-w"){e.preventDefault();V.cwT=e.target.value;ACT.cwGo()}});
-ACT.cwAns=b=>{const st=GS.word;if(!st||st.ans!=null)return;const it=ITEMS[st.list[st.i]],ok=b.dataset.k===itemRight(it);st.ans=b.dataset.k;if(ok)st.score++;else st.wrong.push(it.id);mark(it.id,ok);rerender()};
-ACT.cwNext=()=>{const st=GS.word;st.i++;st.ans=null;if(st.i>=st.list.length){bump("word");save()}rerender()};
-ACT.cwAgain=()=>{GS.word=cwStart(GS.word.c);rerender()};
-ACT.cwNew=()=>{delete GS.word;V.cwT="";rerender()};
 gameCards.push(["word","Class word","Three words from the board, and the whole class has the same ten questions.",()=>true,()=>""]);
 
 /* ---------- the teacher's side: a board in Classroom ---------- */

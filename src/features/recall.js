@@ -12,27 +12,16 @@ function pcMatch(line,tryT){const a=pcWords(line),b=pcWords(tryT);if(!b.length)r
   const L=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)L[i][j]=a[i-1]===b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
   return {got:L[a.length][b.length],of:a.length}}
-VIEW_GAMES.prompt=()=>{
-  const pool=pcPool();if(pool.length<4)return `${gameHead("From the prompt corner","")}${empty("Not enough lines yet")}`;
-  const st=gstate("prompt",()=>({list:shuffle(pool).slice(0,Math.min(PC_N,pool.length)),i:0,score:0,shown:false,tryT:"",res:null}));
-  if(st.i>=st.list.length){const P=nb("play.prompt")||{};
-    return `${gameHead("From the prompt corner","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Word perfect. You could prompt the whole cast.":"The lines you missed come back in Review today."}</p>${P.best?`<p class="note">Your best: ${P.best}.</p>`:""}
-    <div class="row"><button type="button" class="btn pri" data-act="pcAgain">Six more lines</button>${goBtn("games","All games")}</div></section>${nowUse("who")}`}
-  const id=st.list[st.i],q=QUOTE(id),m=st.shown?st.res:null;
-  return `${gameHead("From the prompt corner",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}
-  <section class="panel flat pc-game"><div class="pc-book">
-   <p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></p>
-   <p class="pc-hint" aria-label="The first letter of each word">${pcHint(q.text)}</p>
-   ${st.shown?`<figure class="quote game-q pc-line"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>`:""}</div>
-   ${st.shown?`<div class="gfb" role="status">${m?`<p>Your try had <b>${m.got} of ${m.of}</b> words in the right order.</p>`:""}<p>Did you have it, word for word?</p>
-     <div class="row"><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button><button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button>${lensBtn(id)}</div></div>`
-   :`<p class="note">Say the line aloud, or type it. Then check.</p><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="pcTry" placeholder="Type the line, if you like">${esc(st.tryT)}</textarea>
-     <div class="row"><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}
-  </section>`};
-IN.pcTry=t=>{const st=GS.prompt;if(st)st.tryT=t.value};
-ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;const q=QUOTE(st.list[st.i]);st.res=pcMatch(q.text,st.tryT);st.shown=true;rerender()};
-ACT.pcMark=b=>{const st=GS.prompt;if(!st||!st.shown)return;const id=st.list[st.i],ok=b.dataset.k==="1";if(ok)st.score++;
-  if(ITEMS["who."+id])mark("who."+id,ok);toastQ(ok?"right":"wrong");st.i++;st.shown=false;st.tryT="";st.res=null;
-  if(st.i>=st.list.length){const P=nb("play.prompt")||{};if(st.score>(+P.best||0))nbSet("play.prompt",{best:st.score});bump("prompt");save()}rerender()};
-ACT.pcAgain=()=>{delete GS.prompt;rerender()};
+rdDef("prompt",{title:"From the prompt corner",each:"Line",say:()=>"The actor has dried. Say the line aloud from its first letters, or type it, then check.",hard:"Only every other letter is in the book.",
+  list:()=>{const p=pcPool();return p.length<4?[]:shuffle(p).slice(0,PC_N).map(id=>ITEMS["who."+id]?"who."+id:id)},right:()=>"1",use:"who",again:"Six more lines",
+  q:(id,st)=>{const q=QUOTE((ITEMS[id]||{q:id}).q),m=st.shown?pcMatch(q.text,st.typed):null;let n=0;
+   const hint=st.hard?pcHint(q.text).replace(/<b>(.*?)<\/b>/g,(x,l)=>n++%2?`<b class="off">_</b>`:x):pcHint(q.text);
+   return `<div class="pc-book"><p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</span></p>
+    <p class="pc-hint" aria-label="The first letter of each word">${hint}</p>${st.shown?`<p class="pc-full">${qtext(q)}</p>`:""}</div>
+   ${st.shown?`<div class="gfb rd-fb" role="status"><p>${m?`Your try had <b>${m.got} of ${m.of}</b> words in the right order. `:""}Did you have it, word for word?</p><div class="row">${lensBtn(q.id)}<button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button></div></div>`
+    :`<div class="pc-say"><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="rdType" placeholder="Type the line, if you like">${esc(st.typed||"")}</textarea><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}`},
+  miss:id=>{const q=QUOTE((ITEMS[id]||{q:id}).q);return `${qchip(q.id)} ${esc(whoName(q.who))}`},
+  end:(st,all)=>all?"Word perfect. You could prompt the whole cast.":"Try the missed ones again now, while you can still hear them."});
+ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;st.shown=true;rerender()};
+ACT.pcMark=(b,e)=>{const st=GS.prompt;if(!st||!st.shown)return;st.ans=b.dataset.k;rdFinish(st.ans==="1");st.shown=false;ACT.rdNext(b,e)};
 gameCards.push(["prompt","From the prompt corner","The prompter’s book gives you the first letter of each word. Can you say the line?",()=>pcPool().length>3,()=>{const b=best("prompt","best");return b?`Best: ${b}`:""}]);

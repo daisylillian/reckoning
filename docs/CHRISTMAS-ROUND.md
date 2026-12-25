@@ -31,7 +31,9 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 **From Daisy, 25 Dec**
 - [x] Title page: the chimneys joined to the roof, the Inspector redrawn.
 - [x] (`zz-90-desk.css`) The sites look zoomed in on a desktop: 100% should look close to 80%, with the page as wide as before. The Hereafter thread sets the sizes in the shared note; apply them here. Phones, boards and the pupil's own text size stay as they are.
-- [ ] Improve the games that were already here (Daisy, 25 Dec, 01:03), after what is queued: look at every one as a pupil would; more to find, better feedback, a harder level, one screen, a picture that belongs to it.
+- [x] Improve the games that were already here (Daisy, 25 Dec, 01:03). Ten question games share one round (`round.js`): pictures, beads, the missed ones again, Harder. Order the chain, Interrogation, the prompt corner and the quiz rebuilt. Every hint in Who said it? rewritten as a real clue.
+- [ ] Still to improve: Postcards, Make a 1945 poster and Blackout on one laptop screen; Pick the evidence says the question twice.
+- [ ] **Every batch from here (Daisy, 01:08):** push pictures, animation and layout; reword or cut AI-sounding phrases and repetition in text already on the site as well as new text; clear at Must know, Useful and Stretch. To do first: the word notes in `quotes.js` (“The word X …” begins far too many), the model answers in `INTERROGATE`.
 
 ## Round two and after (the long list)
 **Exam and writing**

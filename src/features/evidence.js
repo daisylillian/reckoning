@@ -64,21 +64,19 @@ function lkRound(L,dir){
   return {L,dir,shown,want,opts:shuffle([want,...fill])}}
 function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOTE(L.a).act)&&frAllowed(QUOTE(L.b).act));
   return shuffle(ok).slice(0,6).map((L,i)=>lkRound(L,i%2?"earlier":"later"))}
-VIEW_GAMES.link=()=>{
-  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null}));
-  if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
-  if(st.i>=st.list.length)return `${gameHead("Link it","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every link found. Two linked lines make a strong paragraph, because they cover the play.":"Each pair is worth a paragraph. Play again for different pairs."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="link">Play again</button>${goBtn("quotes.echoes","Echoes")}${goBtn("games","All games")}</div></section>`;
-  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
-  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>`};
-  return `${gameHead("Link it",`Pair ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat lk">
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${esc(whoName(s.who))}, ${esc(actLabel(s.act))}</figcaption></figure>
-   <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
-   <div class="choices" role="group">${r.opts.map(opt).join("")}</div>
-   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
-   <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
-  </section>`};
-ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;if(st.ans===r.want)st.score++;rerender()};
-ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+/* the two lines are tied together with red thread once you have answered */
+rdDef("link",{title:"Link it",each:"Pair",say:()=>"Priestley plants a line and lets another answer it. Find its partner.",hard:"The three lines have no names or acts to help you.",
+  list:()=>lkList(),right:r=>r.want,
+  q:(r,st)=>{const s=QUOTE(r.shown),done=st.log.length>st.i,at=r.opts.indexOf(r.want),y=(at+.5)/r.opts.length*100;
+   const by=q=>`<span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span>`;
+   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${done?(id===r.want?" right":id===st.ans?" wrong":""):""}" data-act="rdAns" data-k="${esc(id)}"${done?" disabled":""}><span class="pk-q">${qtext(q)}</span>${st.hard&&!done?"":by(q)}</button>`};
+   return `<p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
+   <div class="lk-tie"><figure class="lk-from"><blockquote><p>${qtext(s)}</p></blockquote><figcaption>${by(s)}</figcaption></figure>
+    <svg class="lk-cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${done?`<path d="M0 50C46 ${(50+14)} 52 ${(y+16).toFixed(1)} 100 ${y.toFixed(1)}"/>`:""}</svg>
+    <div class="choices" role="group" aria-label="Three lines">${r.opts.map(opt).join("")}</div></div>
+   ${done?rdFb(st,`<b>${esc(r.L.kind||"A link")}.</b> ${rich(r.L.how||"")}`,lensBtn(r.shown).replace("Look closer","The first line")+lensBtn(r.want).replace("Look closer","Its partner")):""}`},
+  miss:r=>`${qchip(r.shown)} and ${qchip(r.want)}`,more:goBtn("quotes.echoes","Echoes"),
+  end:(st,all)=>`${all?"Every pair tied. ":""}Two linked lines make a strong paragraph, because they cover more than one part of the play.`});
 
 /* ---------- on the hub, under Detective work ---------- */
 gameCards.push(

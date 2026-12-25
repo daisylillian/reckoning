@@ -17,7 +17,6 @@ const GAPLINES=[
 /* Pink or hard?: which lighting does this moment belong to. The stage direction asks for «pink and intimate» before the Inspector arrives and
    «brighter and harder» when he does, so side comes from where the line falls in the evening. A director may realise it differently. */
 const PINKHARD=[
-{qid:"q02",side:"pink",why:"The stage direction names it: the lighting is pink and intimate while the family is at ease."},
 {qid:"q08",side:"pink",why:"A toast at the engagement dinner, before the doorbell. Nobody has been questioned."},
 {qid:"q09",side:"pink",why:"Sheila teasing Gerald is dinner-table chat: the evening is still easy."},
 {qid:"q10",side:"pink",why:"Birling is showing off to Gerald at the table. The Inspector has not arrived."},
@@ -25,7 +24,6 @@ const PINKHARD=[
 {qid:"q12",side:"pink",why:"Birling dismissing war is a pink-light line: he is comfortable enough to laugh at danger."},
 {qid:"q13",side:"pink",why:"The last thing he says before the doorbell cuts him off."},
 {qid:"q14",side:"pink",why:"He mocks the idea of community while the family’s evening is still intact."},
-{qid:"q17",side:"hard",why:"The stage direction describes the change itself, as the Inspector arrives."},
 {qid:"q18",side:"hard",why:"The Inspector’s entrance is when the light turns."},
 {qid:"q19",side:"hard",why:"Once he is in the room, the light has changed, and he fixes people with a look."},
 {qid:"q20",side:"hard",why:"Spoken once the Inspector has arrived: nothing about it is intimate."},
