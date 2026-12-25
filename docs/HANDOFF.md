@@ -305,3 +305,4 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Running foot** (`runFoot()`, `#runfoot`): the act and the page, as in a programme.
 - **The scales** (`src/features/scales.js`, content `src/content/scales.js`, route `games.scales`): eight “how far” practice questions; put six lines on the side they help, choose the one that weighs most, write the judgement. Saved in `notes.scales.<id>`.
 - Trail and page titles name the step (“Step 2: People”).
+- **Settings panel** (`fitPanel()` in `src/core/01-app-core.js`, after Hereafter's `fitDisp`): when the toolbar wraps and Settings lands near the left edge, the panel lines up with the button's left instead of running off the page; it is never taller than the space below it.
