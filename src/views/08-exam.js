@@ -48,42 +48,46 @@ VIEWS.pastq=()=>{
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
+/* a word or two for each part of the decoder, in the order of DECODE */
+const DEC_SHORT=["Priestley","The person","The idea","How far","The method words","The bullets","The whole play"];
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
   return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
   ${p?pqBlock(p):""}
-  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
+  ${steps.length?oneAt("decode",steps.map((d,i)=>{const x=decItem(d,i);return {t:DEC_SHORT[i]||"Step "+(i+1),h:`<div class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</div>`}}),{num:true,label:"Parts of the question"}):empty("The decoder is not written yet")}
   ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
 CH["dec-q"]=t=>go("decode."+t.value);
 
 /* ---------- model answers, annotated by objective ---------- */
 function annotate(text,aos){text=String(text||"");const spans=[];
   arr(aos).forEach(x=>{if(!x||!x.span)return;const i=text.indexOf(x.span);if(i>=0&&!spans.some(s=>i<s.e&&i+x.span.length>s.i))spans.push({i,e:i+x.span.length,ao:x.ao,note:x.note,k:spans.length+1})});
-  spans.sort((a,b)=>a.i-b.i);let out="",at=0;
+  spans.sort((a,b)=>a.i-b.i).forEach((s,n)=>{s.k=n+1});let out="",at=0;   /* numbered in reading order */
   spans.forEach(s=>{out+=esc(text.slice(at,s.i))+`<mark class="ao ${aoClass(s.ao)}" tabindex="0" title="${esc((s.ao||"")+": "+(s.note||""))}"><sup>${s.k}</sup>${esc(text.slice(s.i,s.e))}</mark>`;at=s.e});
   out+=esc(text.slice(at));
   const notes=spans.map(s=>`<li class="${aoClass(s.ao)}"><span class="ao-tag">${esc(s.ao||"")}</span> <b>${s.k}</b> ${rich(s.note||"")}</li>`).join("");
   const loose_=arr(aos).filter(x=>x&&x.span&&!spans.some(s=>s.ao===x.ao&&s.note===x.note)).map(x=>`<li class="${aoClass(x.ao)}"><span class="ao-tag">${esc(x.ao||"")}</span> ${rich(x.note||"")}</li>`).join("");
   return {html:out,notes:(notes||loose_)?`<ol class="ao-notes">${notes}${loose_}</ol>`:""}}
 const GRADES=[4,6,8,9];
+/* in Guess the grade the paragraphs come in a shuffled order that stays the same for the visit, so the place in the row gives nothing away */
+const guessOrder=(qid,ms)=>{const o=V.mgo||(V.mgo={});if(!o[qid]||o[qid].length!==ms.length)o[qid]=shuffle(ms.map((_,i)=>i));return o[qid].map(i=>ms[i])};
 const isEssay=m=>m&&(m.essay||m.full||Array.isArray(m.paras));
-function modelCard(m,guess){const A=annotate(m.text,m.ao);
+function modelCard(m,guess,below){const A=annotate(m.text,m.ao);
   const gk="g."+m.qid+"."+m.grade+"."+(m.text||"").length;const done=V.gs[gk];
   return `<article class="model${guess?" guess":""}" data-grade="${esc(m.grade)}">
    <div class="model-top">${guess?`<span class="chip">Which grade?</span>`:`<span class="chip grade">Grade ${esc(m.grade)}</span>`}</div>
-   <p class="model-text">${A.html}</p>
+   ${below&&below.lift?`<p class="model-from"><b>What the grade ${esc(below.grade)} paragraph still needed:</b> ${rich(below.lift)}</p>`:""}<div class="model-two"><p class="model-text">${A.html}</p>
    ${guess?`<div class="guess-row" role="group" aria-label="Guess the grade">${GRADES.map(g=>`<button type="button" class="btn sm${done&&+done.pick===g?(done.ok?" right":" wrong"):""}" data-act="guessGrade" data-k="${esc(gk)}" data-g="${g}" data-t="${esc(m.grade)}" ${done?"disabled":""}>${g}</button>`).join("")}</div><div class="guess-out" aria-live="polite">${done?`<p><b>${done.ok?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}`:""}</div>`
-        :`${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
+        :A.notes}</div>${guess?"":`${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
   </article>`}
 /* the one full model essay: ESSAY {qid, label, note, q, plan[], paras[{kind, text, ao[]}], why} */
 function essayHTML(){const e=ESY;if(!e||!arr(e.paras).length)return "";const pq=PQ(e.qid);
   const paras=arr(e.paras).map((x,i)=>{const A=annotate(x.text,x.ao);
-    return `<article class="essay-para"><h4 class="lh">${esc(x.kind||"Paragraph "+(i+1))}</h4><p class="model-text">${A.html}</p>${A.notes?fold("What each marked phrase does",A.notes):""}</article>`}).join("");
+    return {t:String(x.kind||"Paragraph "+(i+1)).replace(/^Body paragraph \d+:\s*/,"").replace(/^./,c=>c.toUpperCase()),h:`<article class="essay-para"><h4 class="lh">${esc(x.kind||"Paragraph "+(i+1))}</h4><div class="model-two"><p class="model-text">${A.html}</p>${A.notes}</div></article>`}});
   return `<p class="advice-label">${badge("Teaching illustration")} ${rich(e.note||"")}</p>
   <blockquote class="pq-focus"><p class="pq-meta">${pq?esc(pqLine(pq)):"Model question"}</p><p class="pq-q">${rich(e.q||(pq&&pq.q)||"")}</p></blockquote>
   ${arr(e.plan).length?fold("The plan behind it",`<ol class="list plan-list">${arr(e.plan).map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`):""}
-  <div class="essay">${paras}</div>
+  <div class="essay">${oneAt("essay",paras,{label:"Paragraphs of the essay"})}</div>
   ${e.why?`<h4 class="lh">Why it works</h4><p>${cover(rich(e.why))}</p>`:""}
   ${pq?`<p class="row">${goBtn("steps.essay."+pq.id,"Plan this question yourself","sm")}</p>`:""}`}
 VIEWS.models=a=>{
@@ -99,7 +103,7 @@ VIEWS.models=a=>{
   ${p?pqBlock(p):""}
   <p class="note aokey">${[["AO1","response and quotation"],["AO2","language, form and structure"],["AO3","context"],["AO4","accuracy"]].map(([a,t])=>`<span><span class="ao-tag ao-${a}">${a}</span> ${t}</span>`).join("")}<span>Tap an underlined phrase to see its note.</span></p>
   ${guess?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
-  ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?ms.map(m=>modelCard(m,guess)).join(""):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
+  ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?oneAt("mod."+(guess?"g.":"")+qid,(guess?guessOrder(qid,ms):ms).map((m,i)=>({t:guess?"Paragraph "+(i+1):"Grade "+m.grade,h:modelCard(m,guess,guess?null:ms[i-1])})),{label:guess?"Paragraphs":"Grades"}):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
   ${panel("essay",(ESY&&ESY.label)||"A full model essay",essay)}
   ${nextStep([p?["Plan this question","Take it through Step by step.",`data-go="steps.essay.${qid}"`]:null,["Question decoder","Take a question apart first.",`data-go="decode${qid?"."+qid:""}"`]])}`};
 CH["mod-q"]=t=>go("models."+t.value);

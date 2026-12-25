@@ -66,7 +66,7 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
  const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</blockquote><details class="yr-which"><summary>Name ${q.sd?"the moment":"the speaker"}, then check</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-t">Then say what one word in it does.</p><p class="ec-row">${yrLook(q)}${nav}${close}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}${close}</p>`;
  yrCard(YR_ART.cracker,`Advent · door ${n} of 24`,body,q.sd?"Where is it?":"Who said it?")};
 
-/* ---------- Through the year, on Edna's list (a plain section, not a panel: a third panel would fold the list) ---------- */
+/* ---------- Through the year, on Edna's list (a plain section, so it is always open) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
  const row=(ok,t,r)=>`<li class="yr-li${ok?" got":""}"><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
  return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+

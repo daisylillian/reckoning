@@ -20,6 +20,16 @@ const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},n
  ["organiser","organiser","Organiser","The whole play on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
  ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
  ["edna","edna","Edna’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+/* Brumley at night: a window for every line in the bank, lit once you have looked closer at it (notes.seenEx, kept by Look closer) */
+const townLines=()=>QB.filter(q=>q.ex);
+function townHTML(){if(typeof ART==="undefined"||!ART.town)return "";
+  const seen=nb("seenEx")||{},ls=townLines(),lit=ls.map(q=>!!seen[q.id]),n=lit.filter(Boolean).length,all=n===ls.length;
+  return `<section class="town-sec" aria-label="Brumley at night"><div class="town-pic"><div class="town-w">${ART.town(lit)}</div><div class="town-p">${ART.town(lit,true)}</div></div>
+   <div class="town-t"><p><b>${all?"Every window in Brumley is lit.":n?`${n} of ${ls.length} windows lit.`:"Brumley is dark."}</b> ${all?"You have looked closer at every line in the bank.":"Each window is a line from the play. Look closer at the line and its light comes on."}</p>${all?goBtn("games.gap","Keep them alight","sm"):`<button type="button" class="btn sm" data-act="townNext">${n?"Light another":"Light the first"}</button>`}</div></section>`}
+ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&frAllowed(q.act));if(!q){toast("The next windows are in acts you have not read yet.");return}
+  openExplode(q.id,b)};
+/* back from Look closer on the title page: the town is drawn again with the new window lit */
+{const d=$("#dlg");if(d)d.addEventListener("close",()=>{const s=$("#main .town-sec");if(!s)return;const had=document.activeElement&&s.contains(document.activeElement);s.outerHTML=townHTML();const b=$("#main .town-t .btn");if(had&&b)b.focus({preventScroll:true})})}
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
   const res=resumeTarget();
@@ -45,7 +55,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play</p>`:""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>
@@ -60,8 +70,9 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+${townHTML()}
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
+ <div class="cat-head"><h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}

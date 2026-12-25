@@ -57,7 +57,7 @@ VIEWS.trace=(kind,id)=>{
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
     const line=p?(p.tag||p.role||""):i?(i.line||""):"";
     const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
-      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${end?"End":"Act "+n}</b></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</blockquote><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div><div class="tr-go">${end?"":`<button type="button" class="btn sm" data-go="act.${n}">Open the act →</button>`}<button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></div></li>`}).join("");
+      return `<li class="tr-step" data-who="${esc(q.who)}">${end?`<span class="tr-no" aria-hidden="true"><b>End</b></span>`:`<button type="button" class="tr-no" data-go="act.${n}" aria-label="Open Act ${n}"><b>Act ${n}</b></button>`}<div class="tr-body"><h5>${esc(st.moment)}</h5><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
@@ -108,7 +108,7 @@ function relationMap(sel){
 const REL_KINDS={family:"Family",romance:"Engaged",power:"Business and power",harm:"What each did to Eva",inquiry:"Questioned by the Inspector",service:"Below stairs"};
 VIEWS.arcs=()=>{
   const on=isObj(V.arcOn)?V.arcOn:(V.arcOn={sheila:true,eric:true,gerald:true,birling:true,sybil:true});
-  const sel=V.mapSel||"",rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
+  const sel=V.mapSel==null?"eva":V.mapSel,rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
   const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
   return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and not measurements of it.")}
   ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. You are meant to disagree with some of these numbers, and say why.</p>
@@ -117,14 +117,14 @@ VIEWS.arcs=()=>{
    <div class="arc-say"><h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
    ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}</div></div>
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Person</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
-  ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties. Lines are coloured by kind.</p>
-   <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
-   <div class="map-wrap">${relationMap(sel)}</div>
-   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul>`:empty("No ties written yet"))}
+  ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties, or show everyone at once.</p>
+   <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}<button type="button" class="tog" data-act="mapPick" data-who="" aria-pressed="${!sel}">Everyone</button></div>
+   <div class="${sel?"pmap":"pmap-all"}"><div class="map-wrap">${relationMap(sel)}</div>
+   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul></div>`:empty("No ties written yet"))}
   ${nextStep([["Trace one person","Follow them line by line.",`data-go="trace"`],["Responsibility ledger","Share out the blame, then argue the other side.",`data-go="games.ledger"`]])}`};
 ACT.arcTog=b=>{const o=V.arcOn||(V.arcOn={});o[b.dataset.who]=!o[b.dataset.who];rerender()};
 ACT.arcWho=b=>{V.arcWho=b.dataset.who;rerender()};
-ACT.mapPick=b=>{const w=b.dataset.who||b.getAttribute("data-who")||"";V.mapSel=V.mapSel===w?"":w;rerender()};
+ACT.mapPick=b=>{const w=b.dataset.who||b.getAttribute("data-who")||"";V.mapSel=w;rerender()};
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".map-node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.mapPick(g)}});
 
 /* ---------- Rival readings: two readings and the lines that fit each. Sort the evidence, then check ---------- */

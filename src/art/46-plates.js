@@ -120,4 +120,6 @@
   +`<g class="ring">${G("translate(78 126) scale(1.7)",P("qk","M-10-34H10L5.4-25H-5.4Z")+R("qk",-3.6,-26,7.2,58)+P("qk","M-18 50C-16 38-8 32-3 31H3C8 32 16 38 18 50Z")+E("qk",0,50,18,4)+L("qs","M-2-14H-14",2.6)+P("qk","M-25-20H-11V-14H-15V6H-11V12H-25V6H-21V-14H-25Z")+R("qr",-4,-6,8,3)+C("qp",0,42,3.4))}</g>`
   +TH("M44 148Q34 190 56 212T122 226Q160 232 150 252T96 262",2.4,1)
   +`<g class="rng">${L("qsr","M108 72Q118 80 118 94M118 62Q134 76 133 98M48 72Q38 80 38 94M38 62Q22 76 23 98",2.6)}</g>`);
+ /* the tools of these plates, for the scenes in 46-scenes.js */
+ ART.lit={P,R,C,E,L,G,TH,plate,win,tree,goole,lampAt,flame};
 })();

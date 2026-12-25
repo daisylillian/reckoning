@@ -23,6 +23,9 @@ The page is one HTML fragment, `dist/reckoning.html`, joined from `src/` in the 
 | `core/02-data.js` | Guarded aliases for content, lookups (`QUOTE`, `PERSON`, `ACTN`, `IDEA`, `PQ`, `TERM`), `rich()`, `qcard()`, Keep, panels, `loose()`, the chain, `nextStep()` |
 | `core/03-explode.js` | Look closer: `exHTML(id)`, `openExplode`, `ACT.explode` |
 | `core/04-search.js` | Search index and dialog; Enter checks typed secrets |
+| `features/oneat.js` | One at a time: `oneAt(key, [{t, h}], {num, label})` shows one part of a job with named tabs, Back, Next and Show them all; the rest stays on the page, hidden, so Search, Print and typed work are safe. Used by Model answers, the full essay and the decoder. The place is in `V.oa` |
+| `art/46-scenes.js`, `art/52-town.js`, `content/scenes.js` | A lit scene for each person and theme (`ART.scene`, `sceneArt(id)`), with its caption in `SCENES` (`SCENE_ACT` hides it until that act in First reading); Brumley at night (`ART.town(lit, phone)`, `townHTML()` on the title page), a window for each line in `notes.seenEx` |
+| `styles/zz-10-shape.css`, `zz-20-scenes.css` | The Christmas round (25 Dec 2026): shorter pages, one voice for labels (`--f-lab`, Bodoni italic), the scenes. New files for this round start `zz-` so they load last |
 | `features/fold.js` | `foldPanels` (sections to `<details>`), `FOLD_OPEN`, Open every section |
 | `views/05-play.js` | `play` (acts, chain, timeline, stagecraft, irony), `act.<n>`, `chain` |
 | `views/06-people-ideas.js` | `people`, `person.<id>` (nick, path, foil with why; ring and photograph tokens; Eva’s held mount), `ideas` (with Debates), `idea.<id>` |

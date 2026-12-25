@@ -62,6 +62,8 @@ The shared defs (the halftone patterns, the glow, the beam and the sky gradients
 | `ART.cover` | `home` (the title page's poster cover), and `1`, `2`, `3`, `end` (the act plates) | `artOf("cover", k)` |
 | `ART.era` | `1912`, `1945`, `priestley`, `form`, `after` (the plates on Context) | `artOf("era", k)` |
 | `ART.plate` | `collage.<person>` (the person in their scene), `person.<person>` (their things), `idea.<R\|C\|W\|Y\|H>`, `ctx.<id>` (such as `c-titanic`), `trace`, `chain`, `steps` | `artOf("plate", key)` |
+| `ART.scene` | `<person>` and `<theme letter>`: the lit scenes, 420 by 250 (`46-scenes.js`). They use `ART.lit`, the tools of `46-plates.js`, and stand the figures of `30-prints.js` in them through `fig()` | `sceneArt(id)` |
+| `ART.town(lit, phone)` | Brumley at night on the title page, a window for each line (`52-town.js`) | `townHTML()` |
 | `ART.page` | route to emblem: the engraving beside a page title (`.head.has-art`) | `artOf("page", route)` |
 | `ART.emblem` | the round emblems for pages, the menu, the doors and the phone dock (`[data-emb]`) | `artOf("emblem", k)` |
 | `ART.game` | game key to the emblem on its ticket (`.gc-e`) | `artOf("game", k)` |

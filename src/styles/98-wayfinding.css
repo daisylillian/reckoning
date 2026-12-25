@@ -7,13 +7,13 @@
 
 /* ---------- Your trail: a typed line, as Hereafter's ---------- */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1040px;margin:0 auto;padding:12px var(--gutter) 0}
-.crumbs .tr-h{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted)}
+.crumbs .tr-h{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted)}
 .crumbs ol{flex:1 1 auto;min-width:0;font-style:normal;font-size:.9rem}
 .crumbs li+li::before{content:"›";width:auto;height:auto;margin:0 8px;background:none;transform:none;color:var(--red);opacity:1}
 .crumbs .link{font-family:var(--f-body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2);min-height:30px}
 .crumbs .link:hover{color:var(--red);border-bottom-color:currentColor}
 .crumbs .crumb-here{color:var(--red);font-weight:600;border-bottom:2px solid currentColor;padding-bottom:1px}
-.crumbs .tr-x{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
+.crumbs .tr-x{font-family:var(--f-ui);font-size:0.84rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
 .crumbs .tr-x:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- section views as chips, the way Hereafter's Quotes hub shows its modes ---------- */
@@ -42,7 +42,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 
 /* ---------- the games hub: every game on one screen, as ticket stubs in three groups ---------- */
 .ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px;margin:4px 0 22px}
-.ghub-h{font-family:var(--f-mono);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
+.ghub-h{font-family:var(--f-ui);font-size:0.88rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
 .ghub-d{font-size:.92rem;color:var(--muted);margin:6px 0 8px;line-height:1.4}
 .ghub-l{display:flex;flex-direction:column;gap:6px}
 .ghub .game-card.gstub{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;min-height:46px;margin:0;padding:6px 12px 6px 10px;text-align:left;
@@ -52,7 +52,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 .ghub .gstub .gc-e{grid-column:1;width:28px;height:28px;margin:0;position:static;display:block}
 .ghub .gstub .gc-e svg{width:100%;height:100%;display:block}
 .ghub .gstub b{grid-column:2;font-family:var(--f-head);font-size:1.05rem;font-weight:500;line-height:1.2;margin:0}
-.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-mono);font-size:.72rem;padding:2px 7px;white-space:nowrap}
+.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-ui);font-size:0.84rem;padding:2px 7px;white-space:nowrap}
 .ghub .gstub:disabled{opacity:.55}
 .ghub .gstub.due{border-color:var(--red);background:color-mix(in oklab,var(--card),var(--red) 6%)}
 @media (max-width:640px){.ghub{gap:14px}.ghub .game-card.gstub{min-height:44px}}
@@ -60,14 +60,14 @@ html[data-tap="large"] .subnav button{min-height:44px}
 /* ---------- Quotations: one-tap filter chips (Hereafter's Quotes) ---------- */
 .qfc{display:grid;gap:8px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--rule-2)}
 .qfc-r{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:baseline;gap:6px 12px}
-.qfc-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
+.qfc-l{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
 .qfc-o{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qchipf{min-height:36px;padding:5px 11px;border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.93rem;line-height:1.2;cursor:pointer}
 .qchipf:hover{border-color:var(--ink)}
 .qchipf[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}
 .qfc-w .inp{flex:1 1 200px;max-width:320px;min-height:38px}
 .qfc-w .link{margin-left:4px}
-.qf-count{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
+.qf-count{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
 @media (max-width:640px){.qfc-r{grid-template-columns:1fr;gap:4px}.qfc-l{padding-top:0}.qchipf{min-height:36px;padding:4px 10px;font-size:.9rem}}
 html[data-tap="large"] .qchipf{min-height:44px}
 
@@ -91,9 +91,9 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set{margin:0 0 12px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .ex-set>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;cursor:pointer;list-style:none;min-height:40px}
 .ex-set>summary::-webkit-details-marker{display:none}
-.ex-set>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:12px}
+.ex-set>summary::before{content:"+";font-family:var(--f-ui);color:var(--red);width:12px}
 .ex-set[open]>summary::before{content:"−"}
-.ex-set-h{font-family:var(--f-mono);font-size:.78rem;color:var(--ink)}
+.ex-set-h{font-family:var(--f-ui);font-size:0.86rem;color:var(--ink)}
 .ex-set-now{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
 .ex-set[open]>summary .ex-set-now{display:none}
 .ex-set .ex-lvl{margin:2px 0 8px}

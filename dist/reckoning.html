@@ -1,4 +1,5 @@
 <title>Reckoning</title>
+<meta name="claude:search" content="An illustrated revision guide to J. B. Priestley’s An Inspector Calls for AQA GCSE English Literature: the acts, characters, themes, context, a quotation bank to look closer at, step by step essays, past questions, model answers, and games. Pupils read, practise and save their own notes; teachers open boards for the class. It looks like a theatre programme and a case file.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3b1019">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,6 +210,7 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
  --f-bill:"Jost","Futura","Century Gothic",system-ui,sans-serif;
  --f-ui:"Jost","Futura","Century Gothic",system-ui,sans-serif;
  --f-body:"Literata",Georgia,"Times New Roman",serif;
+ --f-lab:var(--f-head);   /* small labels: Bodoni italic, sentence case */
  --f-type:"Jost","Futura","Century Gothic",system-ui,sans-serif;
  --f-hand:"Bodoni Moda","Bodoni 72",Georgia,serif;
  --gutter:clamp(16px,3vw,38px);--stage-h:88px;--u:calc(var(--stage-h) / 170);
@@ -1209,7 +1211,7 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .pqy{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 30px;border-top:1px solid var(--rule-2);padding:18px 0 16px}
 .pqyl .pqy:last-child{border-bottom:1px solid var(--rule-2)}
 .pqy-h h3{font-family:var(--f-poster);font-weight:500;font-size:2.15rem;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
-.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:.74rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
+.pqy-h p{margin:8px 0 0;font-family:var(--f-ui);font-size:0.84rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
 .pqy-l{list-style:none;margin:0;padding:0}
 .pqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start}
 .pqr+.pqr{border-top:1px dotted var(--rule-2);margin-top:14px;padding-top:14px}
@@ -1317,14 +1319,14 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .hp-g{border-top:1px solid var(--rule);max-width:80ch}.hp-g:last-of-type{border-bottom:1px solid var(--rule)}
 .hp-g>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;font-family:var(--f-head);font-size:1.22rem;line-height:1.25}
 .hp-g>summary::-webkit-details-marker{display:none}
-.hp-g>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:1em;flex:none}.hp-g[open]>summary::before{content:"−"}
-.hp-c{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.hp-g>summary::before{content:"+";font-family:var(--f-ui);color:var(--red);width:1em;flex:none}.hp-g[open]>summary::before{content:"−"}
+.hp-c{font-family:var(--f-ui);font-size:0.84rem;color:var(--muted)}
 .hp-items{margin:0 0 16px;padding:0 0 0 2.6em;display:grid;gap:10px}
-.hp-items>li{padding-left:.2em;line-height:1.55}.hp-items>li::marker{font-family:var(--f-mono);font-size:.8em;color:var(--red)}
+.hp-items>li{padding-left:.2em;line-height:1.55}.hp-items>li::marker{font-family:var(--f-ui);font-size:.8em;color:var(--red)}
 .hp-items>li p{margin:0 0 6px}.hp-items>li p:last-child{margin:0}
 .hp-items b{font-family:var(--f-head);font-weight:500;color:var(--red)}
 .hp-one{padding:0 0 14px 1.6em}.hp-one p{margin:0 0 6px}
-.hp-go{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:transparent;color:inherit;min-height:28px;padding:2px 9px;margin-left:6px;vertical-align:.05em;cursor:pointer}
+.hp-go{font-family:var(--f-ui);font-size:0.84rem;border:1px solid var(--rule);background:transparent;color:inherit;min-height:28px;padding:2px 9px;margin-left:6px;vertical-align:.05em;cursor:pointer}
 .hp-go:hover{border-color:currentColor}
 #hdlg .dlg-top .note{margin:4px 0 0}
 /* My work dialog and the storage warning */
@@ -2437,6 +2439,7 @@ details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:cen
 /* today's light: a tap area of 32px around the small bulb (the bulb itself does not move) */
 .yr-b.today{width:32px;height:34px;margin-left:-16px;z-index:2}
 .yr-b.today::after{left:5px}
+.yr-end.yr-tap{min-width:44px;min-height:26px}
 
 /* REFINE (29 Oct 2026): brings the look to the sister books' standard. Calmer stock, one typewriter face for the
    controls, the tab bar always in view on a laptop, a title page set out as an object, On this page with Open all
@@ -2485,7 +2488,7 @@ html[data-calm] .stage-svg>.lp-ink{filter:none}
 
 /* ---------- On this page, with Open all and Close all ---------- */
 .otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.otp-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);flex:none}
+.otp-l{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted);flex:none}
 .otp-j{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 280px}
 .otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
 .otp .link:hover{color:var(--red);border-bottom-color:currentColor}
@@ -2539,8 +2542,8 @@ html[data-calm] .mount .cut{filter:none}
 
 /* ---------- small fixes ---------- */
 figure.plate.side~:is(.quote,.quotes,.qcards,h4){clear:both}
-.bk-card .seg button{font-family:var(--f-mono);font-size:.78rem;white-space:nowrap;padding-left:10px;padding-right:10px}
-.q-actions .btn,.btn.sm{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+.bk-card .seg button{font-family:var(--f-ui);font-size:0.86rem;white-space:nowrap;padding-left:10px;padding-right:10px}
+.q-actions .btn,.btn.sm{font-family:var(--f-ui);font-size:0.88rem;letter-spacing:.01em}
 
 /* ---------- emblems in the menu: kept small ---------- */
 .menu .ntab .nt-e svg{width:28px;height:28px}
@@ -2569,13 +2572,13 @@ ul.list.dyk .dyk-item{transform:none;margin:0;padding:12px 14px;border-color:var
 
 /* ---------- Your trail: a typed line, as Hereafter's ---------- */
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:1040px;margin:0 auto;padding:12px var(--gutter) 0}
-.crumbs .tr-h{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted)}
+.crumbs .tr-h{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted)}
 .crumbs ol{flex:1 1 auto;min-width:0;font-style:normal;font-size:.9rem}
 .crumbs li+li::before{content:"›";width:auto;height:auto;margin:0 8px;background:none;transform:none;color:var(--red);opacity:1}
 .crumbs .link{font-family:var(--f-body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2);min-height:30px}
 .crumbs .link:hover{color:var(--red);border-bottom-color:currentColor}
 .crumbs .crumb-here{color:var(--red);font-weight:600;border-bottom:2px solid currentColor;padding-bottom:1px}
-.crumbs .tr-x{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
+.crumbs .tr-x{font-family:var(--f-ui);font-size:0.84rem;padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
 .crumbs .tr-x:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- section views as chips, the way Hereafter's Quotes hub shows its modes ---------- */
@@ -2604,7 +2607,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 
 /* ---------- the games hub: every game on one screen, as ticket stubs in three groups ---------- */
 .ghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 26px;margin:4px 0 22px}
-.ghub-h{font-family:var(--f-mono);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
+.ghub-h{font-family:var(--f-ui);font-size:0.88rem;font-weight:500;letter-spacing:.02em;color:var(--muted);margin:0;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
 .ghub-d{font-size:.92rem;color:var(--muted);margin:6px 0 8px;line-height:1.4}
 .ghub-l{display:flex;flex-direction:column;gap:6px}
 .ghub .game-card.gstub{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;min-height:46px;margin:0;padding:6px 12px 6px 10px;text-align:left;
@@ -2614,7 +2617,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 .ghub .gstub .gc-e{grid-column:1;width:28px;height:28px;margin:0;position:static;display:block}
 .ghub .gstub .gc-e svg{width:100%;height:100%;display:block}
 .ghub .gstub b{grid-column:2;font-family:var(--f-head);font-size:1.05rem;font-weight:500;line-height:1.2;margin:0}
-.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-mono);font-size:.72rem;padding:2px 7px;white-space:nowrap}
+.ghub .gstub .chip{grid-column:3;margin:0;font-family:var(--f-ui);font-size:0.84rem;padding:2px 7px;white-space:nowrap}
 .ghub .gstub:disabled{opacity:.55}
 .ghub .gstub.due{border-color:var(--red);background:color-mix(in oklab,var(--card),var(--red) 6%)}
 @media (max-width:640px){.ghub{gap:14px}.ghub .game-card.gstub{min-height:44px}}
@@ -2622,14 +2625,14 @@ html[data-tap="large"] .subnav button{min-height:44px}
 /* ---------- Quotations: one-tap filter chips (Hereafter's Quotes) ---------- */
 .qfc{display:grid;gap:8px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--rule-2)}
 .qfc-r{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:baseline;gap:6px 12px}
-.qfc-l{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
+.qfc-l{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted);padding-top:9px}
 .qfc-o{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qchipf{min-height:36px;padding:5px 11px;border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.93rem;line-height:1.2;cursor:pointer}
 .qchipf:hover{border-color:var(--ink)}
 .qchipf[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}
 .qfc-w .inp{flex:1 1 200px;max-width:320px;min-height:38px}
 .qfc-w .link{margin-left:4px}
-.qf-count{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
+.qf-count{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
 @media (max-width:640px){.qfc-r{grid-template-columns:1fr;gap:4px}.qfc-l{padding-top:0}.qchipf{min-height:36px;padding:4px 10px;font-size:.9rem}}
 html[data-tap="large"] .qchipf{min-height:44px}
 
@@ -2653,9 +2656,9 @@ html[data-view="steps"] .bar-in{padding-bottom:10px}
 .ex-set{margin:0 0 12px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .ex-set>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;cursor:pointer;list-style:none;min-height:40px}
 .ex-set>summary::-webkit-details-marker{display:none}
-.ex-set>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:12px}
+.ex-set>summary::before{content:"+";font-family:var(--f-ui);color:var(--red);width:12px}
 .ex-set[open]>summary::before{content:"−"}
-.ex-set-h{font-family:var(--f-mono);font-size:.78rem;color:var(--ink)}
+.ex-set-h{font-family:var(--f-ui);font-size:0.86rem;color:var(--ink)}
 .ex-set-now{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
 .ex-set[open]>summary .ex-set-now{display:none}
 .ex-set .ex-lvl{margin:2px 0 8px}
@@ -2732,7 +2735,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
  border:1px solid color-mix(in oklab,var(--ink),transparent 72%);;border-radius:2px}
 .hp-start li>:not(.hp-n){grid-column:2}
-.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem}
+.hp-n{grid-row:1 / span 3;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--pri-ink);display:grid;place-items:center;font-family:var(--f-ui);font-size:0.94rem}
 .hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
 .hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
 .hp-start .btn{justify-self:start;margin-top:6px}
@@ -2790,7 +2793,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 /* Glossary: one row of group chips, then the lines a term is named in */
 .gl-chips{margin:0 0 12px}
 .gl-more{margin:6px 0 0}
-.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gl-more>summary{cursor:pointer;font-family:var(--f-ui);font-size:0.86rem;color:var(--muted)}
 .gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 
 /* People: the map beside who is tied to whom */
@@ -2806,7 +2809,7 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 
 /* Whose line is it? on the line-of-the-day ticket */
 .lot-who{margin:8px 0 4px}
-.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.lot-ask{margin:0 0 6px;font-family:var(--f-ui);font-size:0.88rem;color:var(--muted)}
 .lot-opts{display:flex;flex-wrap:wrap;gap:6px}
 .lot-who.said .lot-said{animation:rk-ink-in .6s ease-out both}
 @keyframes rk-ink-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -2821,12 +2824,12 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .ts-row li:nth-child(even) .ts-stamp{transform:rotate(5deg)}
 .ts-stamp svg{width:100%;height:100%;display:block}
 .ts-item b{font-family:var(--f-head);font-size:.86rem;font-weight:500;line-height:1.15}
-.ts-item span:last-child{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.ts-item span:last-child{font-family:var(--f-ui);font-size:0.84rem;color:var(--muted)}
 .ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
 
 /* From the prompt corner: a page of the prompter's book */
 .pc-book{border:1px solid var(--rule-2);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
-.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
+.pc-cue{margin:0 0 8px;font-family:var(--f-lab);font-size:1.13rem;font-style:italic}
 .pc-who{font-weight:600}
 .pc-where{color:var(--muted)}
 .pc-hint{margin:0;font-family:var(--f-mono);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}
@@ -2914,7 +2917,7 @@ html[data-calm] :is(.sc-beam,.sc-pan){transition:none!important}
 .head.has-ph .h2{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08}
 @media (max-width:640px){.head.has-ph .h2{font-size:clamp(1.7rem,7.4vw,2.1rem)}}
 /* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
-.bk-btn b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
+.bk-btn b{font-family:var(--f-lab);font-weight:500;font-size:1.10rem;line-height:1.3;font-style:italic}
 /* Phone header nearer the sisters' height (cross-site set B): a slimmer drawing-room banner. */
 @media (max-width:640px){.bar-in .proscenium{max-height:34px}}
 /* 40px touch targets on phones for the quotation filter chips (cross-site set B). */
@@ -2979,8 +2982,8 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
    as moments with a round act badge, the line, who says it, what it shows, and Open the act / Look closer on the right.
    When a thread is chosen its arcs draw in order and each lit moment pops, as Hereafter's scene nodes do. */
 .tr-scope{border-top:0;padding-top:4px}
-.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tr-follow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--string);background:none;border:1px solid var(--string);border-radius:2px;padding:6px 10px;min-height:32px;cursor:default}
+.tr-scope-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 6px;font-family:var(--f-lab);font-size:0.99rem;color:var(--muted);font-style:italic}
+.tr-follow{font-family:var(--f-lab);font-size:0.99rem;color:var(--string);background:none;border:1px solid var(--string);border-radius:2px;padding:6px 10px;min-height:32px;cursor:default;font-style:italic}
 .tr-brk{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
 .tr-al{font-size:16px}
 .tr-at{font-size:14px}
@@ -2991,18 +2994,18 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .view:not(.still) .tr-dot{animation:rk-trpop .45s ease-out var(--d,0s) both}
 @keyframes rk-trdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes rk-trpop{0%{transform:scale(.3)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
-.tr-lab span{display:block;font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tr-lab span{display:block;font-family:var(--f-lab);font-weight:400;font-size:1.02rem;color:var(--muted);font-style:italic}
 .tr-lab em{font-style:italic}
 .tr-opts .tog[aria-pressed="true"]{--on:color-mix(in oklab,var(--string),#000 14%);background:var(--on);border-color:var(--on);color:#fff}
-.tr-kind{font-family:var(--f-mono);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.tr-kind{font-family:var(--f-lab);font-size:1.02rem;color:var(--red);font-style:italic}
 .tr-name{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1}
 .tr-line{margin:0;max-width:40ch;font-size:1.15rem;line-height:1.4}
 .tr-count b{font-size:2.6rem;font-style:italic}
-.tr-count span{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.tr-count span{display:block;font-family:var(--f-ui);font-size:0.84rem;}
 .tr-steps::before{left:31px;top:20px;bottom:20px}
 .tr-step{align-items:center;padding:14px 0 14px 84px;min-height:92px}
 .tr-no{top:50%;transform:translateY(-50%);width:62px;height:62px;font-size:1rem}
-.tr-no b{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--string)}
+.tr-no b{font-family:var(--f-ui);font-weight:500;font-size:0.94rem;color:var(--string)}
 .tr-q{margin:0 0 2px;padding:0;border:0;font-family:var(--f-body);font-style:italic;font-size:1.12rem;line-height:1.35;color:var(--string)}
 .tr-q i{font-style:italic}
 .tr-who{margin:0 0 4px;font-family:var(--f-body);font-style:italic;font-size:.86rem;color:var(--muted)}
@@ -3014,7 +3017,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .view.within{animation:none}
 
 /* ---------- Context, as Hereafter's (12 Dec 2026): tabs, search and era chips, a list of cards beside one open card ---------- */
-.cx-prog{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:-6px 0 14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-prog{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:-6px 0 14px;font-family:var(--f-ui);font-size:0.84rem;color:var(--muted)}
 .cx-dots{display:flex;flex-wrap:wrap;gap:4px}
 .cx-dots i{width:11px;height:11px;border-radius:50%;border:1.2px solid color-mix(in oklab,var(--ink),transparent 45%)}
 .cx-dots i.seen{background:color-mix(in oklab,var(--ink),transparent 85%)}
@@ -3022,17 +3025,17 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
 .cx-tab{display:block;text-align:left;padding:10px 14px 9px;background:none;border:0;border-bottom:3px solid transparent;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);cursor:pointer}
 .cx-tab+.cx-tab{border-left:1px solid var(--rule)}
-.cx-tab small{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-tab small{display:block;font-family:var(--f-lab);font-size:0.92rem;color:var(--muted);font-style:italic}
 .cx-tab[aria-selected="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-bottom-color:var(--pri);color:var(--pri)}
 .cx-filt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
 .cx-q{flex:1 1 220px;max-width:340px;min-height:38px}
 .cx-chips{display:flex;flex-wrap:wrap;gap:6px}
 .cx-mode{margin-left:auto}
 .cx-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
-.cx-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-lab{margin:0 0 6px;font-family:var(--f-lab);font-size:0.94rem;color:var(--muted);font-style:italic}
 .cx-list ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .cx-li{display:grid;grid-template-columns:30px 1fr 12px;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 8px 8px 6px;background:none;border:0;border-bottom:1px solid var(--rule);border-left:3px solid transparent;color:var(--ink);font-family:var(--f-head);font-size:1.02rem;line-height:1.2;cursor:pointer}
-.cx-li small{display:block;margin-top:2px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cx-li small{display:block;margin-top:2px;font-family:var(--f-lab);font-size:0.92rem;color:var(--muted);font-style:italic}
 .cx-li[aria-current="true"]{background:color-mix(in oklab,var(--pri),transparent 90%);border-left-color:var(--pri);color:var(--pri)}
 .cx-li:hover{background:color-mix(in oklab,var(--ink),transparent 94%)}
 .cx-li-e{width:30px;height:30px;display:block;overflow:hidden;border-radius:50%}
@@ -3043,10 +3046,10 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .cx-top .cx-plate{margin:0;width:76px;height:76px;padding:0;box-shadow:none}
 .cx-top .cx-plate svg{width:100%;height:100%;display:block}
-.cx-kick{margin:0 0 2px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-kick{margin:0 0 2px;font-family:var(--f-lab);font-size:0.97rem;color:var(--pri);font-style:italic}
 .cx-title{margin:0;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:var(--ink)}
 .cx-sum{margin:0;font-family:var(--f-head);font-size:1.3rem;line-height:1.4;color:var(--ink)}
-.cx-facts summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cx-facts summary{cursor:pointer;font-family:var(--f-lab);font-size:0.97rem;color:var(--muted);font-style:italic}
 .cx-facts p{margin:6px 0 0;line-height:1.55;color:var(--ink)}
 .cx-dyk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 88%);padding:12px 14px}
 .cx-dyk:not(:has(.dyk-em)){grid-template-columns:1fr}
@@ -3069,7 +3072,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .cx-use .tog[aria-pressed="true"]{background:color-mix(in oklab,var(--ink),transparent 90%);color:var(--ink);border-color:var(--ink)}
 .cx-next{margin:0;border-top:2px solid var(--ink);padding-top:10px;text-align:right}
 .cx-nb{background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--f-head);font-size:1.12rem;color:var(--ink);text-align:right}
-.cx-nb span{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.cx-nb span{display:block;font-family:var(--f-lab);font-size:0.94rem;color:var(--pri);font-style:italic}
 .cx-nb span::after{content:" →"}
 @media (max-width:760px){
  .cx-wrap{grid-template-columns:minmax(0,1fr)}
@@ -3087,7 +3090,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 
 /* ---------- the organiser on screen, as Hereafter's (12 Dec 2026): big question, Revise it strip, numbered folds; the A4 sheets print ---------- */
 @media screen{.org-print{display:none!important}}
-.og-lab{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
+.og-lab{margin:0 0 6px;font-family:var(--f-lab);font-size:0.97rem;color:var(--pri);font-style:italic}
 .og-bq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0 16px;margin:4px 0 18px}
 .og-q{margin:0;max-width:30ch;font-family:var(--f-poster,var(--f-head));font-weight:var(--w-poster,400);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;color:var(--ink)}
 .og-rev{border:1px solid var(--ink);background:var(--card);padding:14px 16px 16px;margin:0 0 18px}
@@ -3175,7 +3178,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 /* views in this section: a strip of small spaced capitals, the current one underlined, as on Commonplace */
 .subnav{display:flex;flex-wrap:wrap;gap:0 2px;padding-top:10px;padding-bottom:0;border-bottom:1px solid var(--rule-2)}
 .subnav button{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;
-  color:var(--muted)!important;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;font-weight:500;
+  color:var(--muted)!important;font-family:var(--f-ui);font-size:0.86rem;font-weight:500;
   padding:8px 10px 7px!important;min-height:34px;margin-bottom:-1px}
 .subnav button:hover{color:var(--ink)!important;border-bottom-color:var(--rule)!important}
 .subnav button[aria-current="true"]{color:var(--ink)!important;border-bottom-color:var(--red)!important;font-weight:600}
@@ -3187,7 +3190,7 @@ html[data-tap="large"] .subnav button{min-height:44px}
 
 /* sections */
 .otp.secbar{justify-content:space-between;align-items:center;padding:6px 0;margin:6px 0 0;border-top:0;border-bottom:1px solid var(--rule)}
-.otp.secbar .otp-l{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem}
+.otp.secbar .otp-l{font-family:var(--f-ui);font-size:0.86rem}
 details.panel{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;
   padding:0 0 0 46px!important;margin:0!important}
 details.panel>summary{display:grid!important;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center;margin:0 0 0 -46px!important;
@@ -3196,12 +3199,12 @@ details.panel>summary:hover{background:none!important}
 details.panel>summary:hover .ph3{color:var(--red)}
 details.panel>summary::before{display:none!important}
 details.panel>summary .pn-n{grid-column:1;grid-row:1;align-self:center;display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 4px;
-  background:var(--red);color:var(--paper);font-family:var(--hl-label);font-size:.74rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  background:var(--red);color:var(--paper);font-family:var(--f-ui);font-size:0.84rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 details.panel>summary .ph3{grid-column:2;grid-row:1;margin:0;font-family:var(--hl-title);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.15;font-weight:500;letter-spacing:0;color:var(--ink);text-transform:none}
 details.panel>summary .pn-note{grid-column:2;grid-row:2;margin-top:3px;font-family:var(--f-body);font-style:italic;font-size:.95rem;line-height:1.4;color:var(--muted)}
 details.panel>summary::after{grid-column:3;grid-row:1;align-self:center;content:"Open"!important;width:auto!important;height:auto!important;
   background:none!important;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:0!important;padding:5px 9px 4px;
-  font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;color:var(--ink);transform:none!important}
+  font-family:var(--f-ui);font-size:0.84rem;color:var(--ink);transform:none!important}
 details.panel[open]>summary::after{content:"Close"!important}
 details.panel>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 details.panel[open]{padding-bottom:22px!important}
@@ -3219,7 +3222,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* the Timeline (src/views/04-timeline.js), laid out as Hereafter's */
 .tl{margin:16px 0 4px}
-.tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:500}
+.tl-l,.tl-lab,.tl-meta,.tl-bq>span,.tl-no,.tl-open,.tl-pn span{font-family:var(--f-ui);font-size:0.84rem;font-weight:500}
 .tl-l{color:var(--muted);margin:0 0 6px}
 .tl-line{display:flex;gap:18px;align-items:flex-start;position:relative}
 .tl-run{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -3227,14 +3230,14 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .tl-g{position:relative}
 .tl-g{min-width:0}
 .tl-gh{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:4px 0 5px;cursor:pointer;color:var(--muted);
-  font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;text-align:center}
+  font-family:var(--f-ui);font-size:0.86rem;text-align:center}
 .tl-gh .tl-r{font-family:var(--hl-title);font-size:1rem;letter-spacing:0;text-transform:none;margin-right:4px}
 .tl-g.on .tl-gh{color:var(--red);border-bottom-color:var(--red)}
 .tl-gh:hover{color:var(--ink)}
 .tl-dots{display:flex;justify-content:space-between;padding:12px 2px 0;background:linear-gradient(var(--rule),var(--rule)) left 19px/100% 1px no-repeat}
 .tl-d{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:4px 2px;min-width:22px;cursor:pointer;color:var(--muted)}
 .tl-d i{display:block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);box-sizing:border-box}
-.tl-d span{font-family:var(--hl-label);font-size:.62rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl-d span{font-family:var(--f-ui);font-size:0.84rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .tl-d:hover i{background:var(--rule)}
 .tl-d.on i{width:16px;height:16px;margin-top:-3px;background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px color-mix(in oklab,var(--red),transparent 78%)}
 .tl-d.on span{color:var(--red);font-weight:600}
@@ -3299,18 +3302,18 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 
 /* a character at a glance (dossierHTML in 06-people-ideas.js), as on Hereafter's character pages */
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:0 34px;margin:6px 0 24px;padding:20px 0 4px;border-top:1px solid var(--rule)}
-.dos-lab{font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem;font-weight:500;color:var(--red);margin:0 0 8px}
+.dos-lab{font-family:var(--f-lab);font-size:0.94rem;font-weight:500;color:var(--red);margin:0 0 8px;font-style:italic}
 .dos-main .dos-lab:not(:first-child){margin-top:20px}
 .dos-use{border:1px solid var(--rule);padding:14px 16px}
 .dos-use p{margin:0;font-size:1.08rem;line-height:1.55}
 .dos-reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .dos-r{border:1px solid var(--rule);padding:12px 14px}
-.dos-rl{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.09em;font-size:.62rem;color:var(--muted);margin-bottom:4px}
+.dos-rl{display:block;font-family:var(--f-lab);font-size:0.92rem;color:var(--muted);margin-bottom:4px;font-style:italic}
 .dos-r b{display:block;font-family:var(--hl-title);font-weight:500;font-size:1.12rem;line-height:1.25;margin-bottom:4px}
 .dos-r p{margin:0;font-size:.93rem;line-height:1.5;color:var(--ink)}
 .dos-j{border-left:1px solid var(--rule-2);padding-left:22px}
 .dos-j ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.dos-a{display:block;font-family:var(--hl-label);text-transform:uppercase;letter-spacing:.08em;font-size:.64rem;color:var(--muted)}
+.dos-a{display:block;font-family:var(--f-lab);font-size:0.92rem;color:var(--muted);font-style:italic}
 .dos-a b{color:var(--red);font-weight:600}
 .dos-q{display:block;background:none;border:0;padding:3px 0 2px;text-align:left;cursor:pointer;font-family:var(--f-body);font-style:italic;font-size:1rem;line-height:1.35;color:var(--red)}
 .dos-q:hover{text-decoration:underline;text-underline-offset:3px}
@@ -3335,13 +3338,13 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 .loom-svg .lm-p{filter:none}
 .loom-svg .lm-card{stroke:var(--rule-2)}
 .chain-toggle{border-top:1px solid var(--rule);padding-top:14px}
-.chain-toggle .lab{font-family:var(--hl-label);font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chain-toggle .lab{font-family:var(--f-lab);font-size:0.99rem;color:var(--muted);font-style:italic}
 .chain::before{width:1px;left:calc(16px - .5px);background:var(--rule);-webkit-mask:none;mask:none;animation:none}
 .chain-item{gap:18px;margin:0;animation:none}
-.chain-no{width:32px;height:26px;border-radius:0;margin-top:14px;background:var(--red);color:var(--paper);border:0;box-shadow:none;font-family:var(--hl-label);font-size:.74rem;font-weight:600;letter-spacing:.04em}
+.chain-no{width:32px;height:26px;border-radius:0;margin-top:14px;background:var(--red);color:var(--paper);border:0;box-shadow:none;font-family:var(--f-ui);font-size:0.84rem;font-weight:600;letter-spacing:.04em}
 .chain-card{border:0;border-bottom:1px solid var(--rule-2);border-radius:0;background:none;box-shadow:none;padding:12px 0 14px;transform:none!important}
 .chain-card::after{display:none}
-.chain-when{border:0;padding:0;font-family:var(--hl-label);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.chain-when{border:0;padding:0;font-family:var(--f-lab);font-size:0.99rem;color:var(--red);font-style:italic}
 .chain-who{font-family:var(--hl-title);font-size:1.3rem;font-weight:500;font-stretch:normal;margin:2px 0 4px!important}
 .chain-who .link{text-decoration:none;border-bottom:1px solid var(--rule)}
 .chain-card .when{font-family:var(--f-body);font-style:italic;font-size:.9rem;color:var(--muted)}
@@ -3449,6 +3452,178 @@ html{scroll-padding-top:calc(var(--mast-v,46px) + 10px)}
 .view section.panel.flat:has(>figure.loom-art)>figure.loom-art{top:calc(var(--mast-v,46px) + 14px)!important}
 /* the trail on a phone: one line, swiped sideways, with this page in view */
 @media (max-width:640px){.crumbs .tr-h{display:none}.crumbs,.crumbs ol{flex-wrap:nowrap}.crumbs ol{overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}.crumbs li{flex:none}.crumbs .tr-x{flex:none}}
+
+/* ================= The shape of a page (Christmas round, 25 Dec 2026) =================
+   Shorter pages and calmer lettering. Four voices only: Bodoni for heads, Bodoni italic for labels (--f-lab), Jost for
+   controls and counts, Literata for reading. The typewriter capitals are left to the toolbar at the top of the page. */
+html{font-optical-sizing:none}   /* at its automatic size Bodoni's hairlines vanish, and a 4 or an 11 cannot be read */
+
+/* section heads: a plain red figure, and a word to open it by */
+details.panel>summary .pn-n{background:none;color:var(--red);font-family:var(--f-head);font-size:1.32rem;font-weight:500;letter-spacing:0;min-width:32px;height:auto;padding:0;place-items:center start;font-variant-numeric:lining-nums}
+details.panel>summary::after{box-shadow:none!important;padding:5px 2px 4px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+details.panel>summary:hover::after{color:var(--red);text-decoration-color:currentColor}
+@media (max-width:640px){details.panel>summary .pn-n{font-size:1.15rem;height:auto;min-width:26px}}
+
+/* one at a time (src/features/oneat.js) */
+.oa{margin:8px 0 6px}
+.oa-bar{display:flex;align-items:flex-end;gap:8px 18px;border-bottom:1px solid var(--ink);margin:0 0 14px}
+.oa-tabs{display:flex;flex-wrap:wrap;gap:0 4px;flex:1 1 auto;min-width:0}
+.oa-t{display:inline-flex;align-items:baseline;gap:7px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-family:var(--f-ui);font-size:.95rem;font-weight:500;padding:8px 10px 6px;min-height:40px;cursor:pointer;margin-bottom:-1px}
+.oa-t i{font-family:var(--f-head);font-style:normal;color:var(--red);font-size:1.02rem;font-variant-numeric:lining-nums}
+.oa-t:hover{color:var(--ink)}
+.oa-t[aria-current="step"]{color:var(--ink);border-bottom-color:var(--red)}
+.oa-all{flex:none;font-family:var(--f-ui);font-size:.9rem;padding:8px 0;white-space:nowrap}
+.oa:not(.all)>.oa-i:not(.on){display:none}
+.oa:not(.all)>.oa-i>:last-child{margin-bottom:0}
+.oa.all>.oa-nav{display:none}
+.oa-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px}
+.oa-n{font-family:var(--f-lab);font-style:italic;color:var(--muted)}
+.view:not(.still) .oa:not(.all)>.oa-i.on{animation:rk-oa .28s ease-out}
+@keyframes rk-oa{from{opacity:0;transform:translateY(5px)}}
+html[data-calm] .oa>.oa-i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.oa>.oa-i{animation:none!important}}
+@media print{.oa>.oa-i{display:block!important;break-inside:avoid}.oa-bar,.oa-nav{display:none!important}}
+@media (max-width:640px){
+ .oa-bar{flex-direction:column;align-items:stretch;gap:0}
+ .oa-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative;order:2}.oa-tabs::-webkit-scrollbar{display:none}
+ .oa-t{flex:none}.oa-all{order:1;align-self:flex-end;padding:2px 0}
+}
+
+/* a model paragraph with its notes beside it, so the eye goes across and not down */
+.model{background:none;border:0;border-radius:0;padding:0}
+.model .model-text{border-top:0;padding-top:0;margin-top:0;max-width:none!important}
+.model-from{border-top:0;margin:0 0 12px;color:var(--muted)}
+.model-from b{color:var(--ink);font-weight:600}
+.model .model-top{margin-bottom:8px}
+@media (min-width:900px){
+ .model-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 36px;align-items:start}
+ .model-two>.ao-notes{margin:2px 0 0;border-left:1px solid var(--rule);padding-left:20px}
+}
+.essay-para{margin:0}.essay-para>.lh{margin-top:4px}
+
+/* the question decoder: a step fills the space on its own, so it needs no box or badge */
+.oa .decode-step{background:none;border:0;padding:0;margin:0}
+.oa .decode-step::before{display:none}
+.oa.all .oa-i+.oa-i{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+
+/* Glossary: a list of words that open */
+.glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:6px 0 0}
+.gl-item{background:none;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;box-shadow:none;padding:0}
+.gl-item[hidden]{display:none}
+.gl-item>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:9px 2px 8px;min-height:40px;font-family:var(--f-head);font-size:1.12rem;font-weight:500;color:var(--ink);font-stretch:normal}
+.gl-item>summary::-webkit-details-marker{display:none}
+.gl-item>summary::after{content:"+";font-family:var(--f-ui);font-weight:400;color:var(--red);font-size:1.1rem;line-height:1}
+.gl-item[open]>summary::after{content:"–"}
+.gl-item>summary:hover{color:var(--red)}
+.gl-item[open]{grid-column:1/-1;border-bottom:1px solid var(--ink);border-top:1px solid var(--ink);margin-top:-1px;padding:0 0 10px}
+.gl-item[open]>summary{font-size:1.4rem;color:var(--red)}
+.gl-body{max-width:74ch}.gl-body>p{margin:0 0 8px}.gl-def{font-size:1.06rem}
+@media (max-width:1000px){.glossary{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
+@media (max-width:640px){.gl-item>summary{font-size:1.02rem;min-height:44px}}
+
+/* Trace: the act is the button, the line is the button */
+.tr-step{grid-template-columns:minmax(0,1fr);min-height:0;padding:11px 0 11px 78px;gap:0}
+button.tr-no{cursor:pointer;color:var(--string);padding:0}
+button.tr-no:hover{background:var(--string)}button.tr-no:hover b{color:var(--card)}
+.tr-no{width:54px;height:54px}.tr-no b{font-size:.88rem}
+.tr-steps::before{left:27px}
+button.tr-q{display:block;width:100%;background:none;text-align:left;cursor:pointer;padding:2px 0}
+button.tr-q:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tr-count b{font-style:normal;font-variant-numeric:lining-nums}
+@media (min-width:900px){.tr-step .tr-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 34px;align-items:center}
+ .tr-body>:not(.tr-says){grid-column:1}.tr-body>.tr-says{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--rule-2);padding-left:18px;font-size:.98rem}}
+@media (max-width:640px){.tr-step{padding-left:60px}.tr-no{width:46px;height:46px;top:14px}.tr-steps::before{left:22px}.tr-says{font-size:.96rem}}
+
+/* a line on its own: Themes, Through the play */
+.line-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;width:100%;background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;color:var(--red);font-family:var(--f-body);font-style:italic;font-size:1.08rem;line-height:1.4;min-height:32px}
+.line-b small{font-family:var(--f-ui);font-style:normal;font-size:.86rem;color:var(--muted)}
+.line-b:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.through-item>div>p{margin:0 0 2px}
+
+/* who is tied to whom, on Arcs: the list sits beside the map, or in columns under it for everyone */
+.pmap .rel-list,.pmap-all .rel-list{list-style:none;padding:0}
+@media (min-width:900px){.pmap:has(>.rel-list){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:start}
+ .pmap-all .map-wrap{margin:0 auto 14px}.pmap-all .rel-list{columns:2;column-gap:40px}.pmap-all .rel-item{break-inside:avoid}}
+
+/* Step by step, quotations: two to a row, smaller, on a laptop; no chips on a phone */
+@media (min-width:900px){.sbquotes:not(.sbpicks){grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--rule)}}
+.sbquotes:not(.sbpicks) .sbqc{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:14px 0 12px;display:flex;flex-direction:column}
+.sbquotes:not(.sbpicks) .sbqc>.row{margin-top:auto}
+.sbquotes:not(.sbpicks) .sbqc .q-text p{font-size:1.14rem;line-height:1.38}
+.sbqc :is(.q-meta,.sbqsay,.sbuse){margin:0 0 6px}
+@media (max-width:640px){.sbquotes:not(.sbpicks){gap:0}.sbquotes:not(.sbpicks) .sbuse{display:none}}
+
+/* the ways in, on a phone: two to a row, the emblem and its name */
+@media (max-width:560px){.cat{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.cat-e{grid-template-columns:34px 1fr;gap:9px;align-items:center;padding:9px 0;min-height:52px}.cat-em{width:34px}.cat-t b{font-size:1.05rem}.cat-t span{display:none}
+ .cards.people{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 10px}.album .pc-main :is(.role,.path,.chip){display:none}.album .pc-main .tag{font-size:.9rem;line-height:1.35}}
+
+/* quotation cards: the themes as plain words, and the two small jobs without boxes */
+figure.quote .chip.th{border:0;background:none;padding:0;font-size:.84rem}
+.quotes>.quote .q-actions .btn:not(.lens){border-color:transparent;background:none;box-shadow:none}
+.quotes>.quote .q-actions .btn:not(.lens):hover{border-color:var(--rule);color:var(--red)}
+.quotes>.quote .q-actions .btn.keep[aria-pressed="true"]{color:var(--red);font-weight:600}
+
+/* past questions: the paper's name keeps to one line */
+.pqy-h h3{font-size:1.8rem;overflow-wrap:normal;hyphens:none}
+
+/* the end of a page sits closer to it */
+.runfoot{margin-top:28px}
+
+/* phones: Menu beside the name, where it had a row of its own */
+@media (max-width:640px){.menu-btn{order:3;flex:0 0 auto;padding:6px 11px;min-height:42px}.menu-btn .mb-now{display:none}}
+
+/* after looking */
+.model{box-shadow:none!important}
+.oa:not(.all) .model:not(.guess)>.model-top,.oa:not(.all) .essay-para>.lh{display:none}
+.lift{font-family:var(--f-body);font-style:normal;font-size:1rem;margin:12px 0 0}
+.tr-count b{font-family:var(--f-body);font-weight:600;font-size:2.1rem}
+details.panel{display:flow-root}
+main{padding-bottom:26px}
+@media (max-width:640px){
+ .tr-opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--gutter) * -1);padding:1px var(--gutter) 1px 0}.tr-opts::-webkit-scrollbar{display:none}.tr-opts>.tog{flex:none}
+ .tr-head{align-items:baseline}.tr-count{text-align:left}.tr-count b,.tr-count span{display:inline}.tr-count b{font-size:1.2rem;margin-right:5px}
+}
+@media (max-width:640px){.subnav:has(>button:nth-of-type(4)){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative}.subnav:has(>button:nth-of-type(4))::-webkit-scrollbar{display:none}.subnav:has(>button:nth-of-type(4))>button{flex:none;white-space:nowrap;margin-bottom:0}}
+
+/* SCENES (src/art/46-scenes.js): the printed figures standing in the lit plates */
+.st .f-sp{fill:none;stroke:var(--lp-paper);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.st .f-sk{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.st .f-sg{fill:none;stroke:var(--lp-gold);stroke-width:2.2;stroke-linecap:round}
+.st .f-sr{fill:none;stroke:var(--lp-red);stroke-width:1.6;stroke-linecap:round}
+.st .st-ghost{opacity:1}.st .st-ghost .ghost{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-dasharray:3 2.6}
+.st .st-ghost.pale .ghost{stroke:var(--lp-paper)}
+
+/* BRUMLEY AT NIGHT (src/art/52-town.js), on the title page: always night, in every lighting */
+:root{--tw-sky:#2b1a26;--tw-hill:#3c2733;--tw-ink:#150a11;--tw-off:#4d3644}
+:root:is([data-theme="hard"],[data-theme="light"]){--tw-sky:#1d2440;--tw-hill:#2c355a;--tw-ink:#0c0d14;--tw-off:#414b74}
+:root:is([data-theme="black"],[data-theme="dark"]){--tw-sky:#1a1c30;--tw-hill:#272a45;--tw-ink:#08080f;--tw-off:#3b3f60}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--tw-sky:#1a1c30;--tw-hill:#272a45;--tw-ink:#08080f;--tw-off:#3b3f60}}
+svg.town{display:block;width:100%;height:auto}
+.town .ts{fill:var(--tw-sky)}.town .th{fill:var(--tw-hill)}.town .tk{fill:var(--tw-ink)}.town .tu{fill:var(--tw-off)}
+.town .tm2{fill:color-mix(in oklab,var(--tw-hill),var(--tw-off) 45%)}.town .tp{fill:#f3e6cf}.town .tg{fill:#f0b94e}.town .tr{fill:#b8303f}.town .td{fill:var(--tw-hill)}.town .tm{fill:#f3e6cf;opacity:.14}.town .tl{fill:none;stroke:var(--tw-ink);stroke-linecap:round}
+.town .smk{animation:lt-smoke 13s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.view:not(.still) .town .tw.on{animation:lt-on .6s ease-out both;animation-delay:calc(.3s + var(--i,0)*.09s)}
+html[data-calm] .town :is(.smk,.tw){animation:none!important}
+@media (prefers-reduced-motion:reduce){.town :is(.smk,.tw){animation:none!important}}
+.town-sec{margin:18px 0 26px}
+.town-pic{border:1px solid var(--rule);line-height:0}
+.town-p{display:none}
+.town-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:9px 2px 0}
+.town-t p{margin:0;font-family:var(--f-body);max-width:none;color:var(--muted)}.town-t b{color:var(--ink)}
+@media (max-width:640px){.town-w{display:none}.town-p{display:block}}
+@media print{.town-sec{display:none}}
+
+/* the scene on a person's page and a theme's */
+figure.plate.scene{background:none;box-shadow:none;border-radius:0;overflow:visible}
+figure.plate.scene svg{border-radius:1px;box-shadow:0 0 0 1px color-mix(in oklab,var(--ink),transparent 82%)}
+figure.plate.scene figcaption{font-family:var(--f-body);font-size:.92rem;line-height:1.45;color:var(--muted);padding:8px 2px 0;max-width:52ch}
+figure.plate.scene:hover{transform:none}
+figure.plate.scene.side{width:min(46%,430px);margin:2px 0 14px 30px}
+.person-top figure.plate.scene{flex:0 1 420px;margin:0}
+@media (min-width:900px){.person-top{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,400px);gap:20px 26px;align-items:start}.person-top .mount.big{width:140px}}
+@media (max-width:899px){.person-top figure.plate.scene{grid-column:1/-1;flex-basis:100%}}
+@media (max-width:640px){figure.plate.scene.side{float:none;width:100%;margin:0 0 16px}}
+.idea-card .idea-pl svg.st-scene,.cards.ideas .idea-card .idea-pl svg.st-scene{height:auto;width:100%}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -4621,6 +4796,163 @@ const ART={
   +`<g class="ring">${G("translate(78 126) scale(1.7)",P("qk","M-10-34H10L5.4-25H-5.4Z")+R("qk",-3.6,-26,7.2,58)+P("qk","M-18 50C-16 38-8 32-3 31H3C8 32 16 38 18 50Z")+E("qk",0,50,18,4)+L("qs","M-2-14H-14",2.6)+P("qk","M-25-20H-11V-14H-15V6H-11V12H-25V6H-21V-14H-25Z")+R("qr",-4,-6,8,3)+C("qp",0,42,3.4))}</g>`
   +TH("M44 148Q34 190 56 212T122 226Q160 232 150 252T96 262",2.4,1)
   +`<g class="rng">${L("qsr","M108 72Q118 80 118 94M118 62Q134 76 133 98M48 72Q38 80 38 94M38 62Q22 76 23 98",2.6)}</g>`);
+ /* the tools of these plates, for the scenes in 46-scenes.js */
+ ART.lit={P,R,C,E,L,G,TH,plate,win,tree,goole,lampAt,flame};
+})();
+
+/* SCENES: one lit picture for each of the eight people and the five themes (Christmas round, 25 Dec 2026). They follow the
+   recipe of the lit plates in 46-plates.js (one ink and its tints, the red thread, gold only where there is light, a
+   hand-printed edge) with the figures of 30-prints.js standing in them. Each shows the place where that person's part in
+   Eva's story happens, or the theme as something you could stage. Eva herself is never drawn: a dashed outline, the back of
+   a photograph, or an empty chair. Read by artOf("scene", id): a person's id, or a theme's letter. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit||!ART.prints)return;
+ const {P,R,C,E,L,G,TH,plate,win,tree,goole,lampAt}=ART.lit,A=ART.prints,W=420,H=250,FL=204;
+ /* the printed figures wear xk, xp and so on; here they take the stamp inks */
+ const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
+ const fig=(b,x,y,s,flip)=>G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,ink(b));
+ const lit=(i,b)=>`<g class="lt" style="--i:${i}">${b}</g>`;
+ const wall=(h,cls)=>P(cls||"qa",`M12 12H408V${h}H12Z`);
+ const floor=(y,x)=>P("qk",`M12 ${y}H408V238H12Z`)+(x||"");
+ const scene=(back,body,over)=>plate(W,H,"st-scene",back,body,over);
+ const chair=(x,y,s,paper)=>G(`translate(${x} ${y}) scale(${s})`,P("qk","M-22-104H22V-97H18V-58H24V-49H17V0H11V-40H-11V0H-17V-49H-24V-58H-18V-97H-22Z")+P(paper||"qp","M-11-96H-5V-60H-11ZM-2.4-96H2.4V-60H-2.4ZM5-96H11V-60H5Z"));
+ const bottle=(x,y,h,c)=>P(c||"qk",`M${x-3} ${y}V${y-h*.6}Q${x-3} ${y-h*.7} ${x-1.2} ${y-h*.76}V${y-h}H${x+1.2}V${y-h*.76}Q${x+3} ${y-h*.7} ${x+3} ${y-h*.6}V${y}Z`);
+ const ghost=(x,y,s,flip)=>`<g class="st-ghost">${G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,A.absent())}</g>`;
+ const gas=(x,y)=>L("qs",`M${x} ${y+22}V${y+8}`,2.4)+`<g class="fl k2">${P("qg",`M${x} ${y-12}C${x+6} ${y-3} ${x+6} ${y+5} ${x} ${y+7}C${x-6} ${y+5} ${x-6} ${y-3} ${x} ${y-12}Z`)}</g>`;
+ const S=ART.scene={};
+
+ /* ---------- the people ---------- */
+ /* Arthur Birling: his office, his chimneys, and the strikers at the gate */
+ S.birling=scene(wall(FL)+lit(0,R("qg",34,30,218,122)),
+  P("qk","M34 128V104H58V82H64V104H84V72H91V104H122L122 90L142 104V90L162 104V90L182 104V78H189V104H214V86H220V104H252V128Z")
+  +G("",P("qb","M60 80C54 76 72 72 64 58S80 44 72 34C92 44 80 58 84 64S70 78 65 90Z"),"smk")+G("",P("qb","M86 70C82 60 100 62 94 48S110 40 106 34C122 44 112 52 114 58S100 64 92 70ZM185 76C180 70 198 68 192 54S208 44 202 34C220 44 208 56 212 62S196 66 190 76Z"),"smk s2")
+  +[...Array(8)].map((_,i)=>R("qg",42+i*26,112,9,7)).join("")
+  +R("qk",28,24,230,7)+R("qk",28,150,230,8)+R("qk",28,24,7,132)+R("qk",251,24,7,132)+R("qk",105,24,3.4,130)+R("qk",178,24,3.4,130)+R("qk",30,70,226,2.6)
+  +floor(FL)
+  +fig(A.crowd(6),88,151,.46)+fig(A.crowd(6),196,151,.46,1)+L('qs','M142 150V126',1.6)+P('qr','M124 122H160V134H124Z')+R('qk',28,150,230,8)
+  +P("qk","M12 176H226V184H214V238H200V184H36V238H22V184H12Z")
+  +R("qr",44,166,50,5)+R("qp",46,162,46,4)+R("qk",44,171,50,5)
+  +[0,1,2,3,4].map(i=>E("qg",124,173-i*4,10,2.6)).join("")+[0,1,2].map(i=>E("qg",150,173-i*4,10,2.6)).join("")
+  +G("translate(190 176) scale(.7)",R("qk",-14,-4,28,5)+R("qk",-1.6,-34,3.2,32)+P("qr","M-10-58H10L20-32H-20Z"))
+  +fig(A.gent({w:1.22,bald:1,arm:"glass"}),318,228,1.62,1)
+  +R("qk",356,44,34,44)+R("qp",361,49,24,34)+P("qk","M373 53C378 53 379 59 377 62C382 64 383 70 383 76H363C363 70 364 65 369 63C367 59 368 53 373 53Z"));
+ /* Sybil Birling: the Brumley Women's Charity Organization, sitting; and the chair in front of them */
+ S.sybil=scene(P("qk","M12 12H408V238H12Z",' opacity=".88"')+lit(0,P("qg","M194 40H226L330 214H90Z",' opacity=".9"')),
+  lampAt(210,34,1.06)
+  +fig(A.lady({hat:"big"}),118,214,1.12)+fig(A.lady({train:1}),302,214,1.08,1)+fig(A.lady({hat:"big",young:1}),212,212,1.36)
+  +P("qp","M62 150H358V158H62Z")+P("qk","M66 158H354V206H66Z")+L("qsp","M96 160V204M134 160V204M172 160V204M210 160V204M248 160V204M286 160V204M324 160V204",.8)
+  +R("qp",102,141,34,9)+R("qp",106,137,30,4)+R("qp",236,143,26,7)+C("qr",250,142,4.6)+R("qp",288,140,30,10)
+  +P("qk","M12 206H408V238H12Z")
+  +chair(210,236,.8).replace(/qp/g,"qX").replace(/qk/g,"qp").replace(/qX/g,"qk"),"");
+ /* Sheila Birling: Milwards, the hat, the looking-glass, and the girl who held the dress up */
+ S.sheila=scene(wall(FL)+[60,96,132,300,336,372].map(x=>L("qa1",`M${x} 14V${FL}`,.8)).join("")+C("qgl an-gl",214,110,92),
+  gas(40,52)+gas(384,52)
+  +R("qk",20,112,72,5)+R("qk",20,166,72,5)+R("qk",26,112,4,94)+R("qk",84,112,4,94)
+  +[[38,111],[70,111]].map(([x,y])=>R("qk",x-1.2,y-16,2.4,16)+P("qk",`M${x-15} ${y-15}Q${x} ${y-20} ${x+15} ${y-15}Q${x+7} ${y-17} ${x+7} ${y-24}Q${x} ${y-30} ${x-7} ${y-24}Q${x-7} ${y-17} ${x-15} ${y-15}Z`)).join("")+P("qr","M66 88Q82 80 86 90Q76 86 66 92Z")
+  +R("qk",34,144,22,22)+R("qr",34,152,22,3)+R("qk",62,150,18,16)+R("qp",62,156,18,2)
+  +floor(FL)
+  +G("translate(262 0)",E("qk",0,112,45,74)+lit(0,E("qg",0,112,38,67))+P("qk","M-52 100H-46V200H-40V206H-60V200H-52ZM46 100H52V200H60V206H40V200H46Z")+P("qp","M-24 74Q-8 58 10 56L-26 100ZM-28 116L22 66L26 72L-28 128Z",' opacity=".6"'))
+  +fig(A.lady({hat:"big",young:1}),172,228,1.58)
+  +ghost(352,226,1.42,1));
+ /* Gerald Croft: the bar at the Palace, late, and the stool beside his */
+ S.gerald=scene(P("qk","M12 12H408V238H12Z",' opacity=".88"')+lit(0,P("qg","M60 150V84Q60 34 118 34T176 84V150ZM188 150V74Q188 24 246 24T304 74V150ZM316 150V84Q316 40 362 34T408 62V150Z")),
+  [[60,116],[188,116],[316,92]].map(([x,w])=>R("qk",x,86,w,4)+R("qk",x,120,w,4)).join("")
+  +[70,84,98,112,126,140,154,168].map((x,i)=>bottle(x,86,[26,34,22,30,36,24,32,26][i],i===3||i===6?"qr":"qk")).join("")+[74,90,106,122,138,154,166].map((x,i)=>bottle(x,120,[22,26,20,28,22,25,20][i],i===1?"qr":"qk")).join("")
+  +[198,212,226,240,254,268,282,294].map((x,i)=>bottle(x,86,[32,24,36,28,22,34,26,30][i],i===4?"qr":"qk")).join("")+[328,342,356,370,384,398].map((x,i)=>bottle(x,86,[24,34,26,32,22,30][i],i===2?"qr":"qk")).join("")+[200,216,232,248,264,280,296].map((x,i)=>bottle(x,120,[20,27,22,25,28,21,24][i],i===5?"qr":"qk")).join("")
+  +R("qp",12,150,396,5)+P("qk","M12 155H408V238H12Z")+L("qsp","M36 166H176V222H36ZM196 166H384V222H196ZM36 228H384",.9)
+  +fig(A.gent({hat:"top"}),150,240,1.66)
+  +G("translate(214 137) scale(.5)",P("qk","M-13-26H13Q13 0 0 3Q-13 0-13-26Z")+P("qr","M-11-16H11Q10-1 0 .6Q-10-1-11-16Z")+R("qk",-1.6,2,3.2,18)+E("qk",0,21,11,3))
+  +G("translate(262 137) scale(.5)",P("qk","M-13-26H13Q13 0 0 3Q-13 0-13-26Z")+R("qk",-1.6,2,3.2,18)+E("qk",0,21,11,3))
+  +`<g class="st-ghost pale">${G("translate(292 240) scale(-1.46 1.46)",A.absent())}</g>`);
+ /* Eric Birling: his father's office after dark, and the safe */
+ S.eric=scene(P("qk","M12 12H408V238H12Z",' opacity=".9"')+P("qp","M44 34H128V136H44Z",' opacity=".34"')+P("qg","M98 50A17 17 0 1 0 108 80A15 15 0 1 1 98 50Z"),
+  R("qk",40,30,92,5)+R("qk",40,134,92,6)+R("qk",40,30,5,108)+R("qk",127,30,5,108)+R("qk",84,30,3,108)+R("qk",42,80,88,3)
+  +P("qk","M12 12H34Q30 90 14 146H12Z")+P("qk","M160 12H136Q142 88 158 150H160Z")
+  +floor(FL)
+  +lit(1,P("qg","M292 92L176 62V232L292 188Z",' opacity=".92"'))
+  +P("qk","M288 74H392V206H288Z")+lit(1,R("qg",298,84,84,112))+R("qk",298,120,84,4)+R("qk",298,158,84,4)
+  +[304,316,328,340].map(x=>R("qk",x,98,8,22)).join("")+R("qr",356,102,18,18)+[0,1,2,3].map(i=>E("qk",314,156-i*4,9,2.4)).join("")+[0,1].map(i=>E("qk",338,156-i*4,9,2.4)).join("")+R("qk",304,176,30,20)+R("qk",342,182,32,14)
+  +P("qk","M288 74L250 60V218L288 206Z")+C("qg",262,140,4)+L("qsp","M258 72V208M256 126V154M249 140H263",1.1)
+  +P("qk","M296 206H308V214H296ZM372 206H384V214H372Z")
+  +fig(A.youth(),200,234,1.62));
+ /* Inspector Goole: the harder light comes in with him */
+ S.inspector=scene(P("qk","M12 12H408V238H12Z",' opacity=".88"'),
+  R("qk",40,22,112,184)+lit(0,R("qg",50,32,92,174))+lit(0,P("qg","M50 206H142L404 238H12L30 228Z"))
+  +P("qk","M12 206H50L28 238H12ZM142 206H408V236Z")
+  +goole(97,208,158)+P("qk","M84 208H112L206 238H116Z",' opacity=".9"')
+  +P("qk","M34 16H158V24H34Z")
+  +lit(1,P("qg","M282 50H318L396 204H226Z",' opacity=".62"'))+lampAt(300,46,.86)
+  +fig(A.gent({w:1.18,bald:1}),238,222,1.16,1)+fig(A.lady(),282,220,1.12,1)+fig(A.lady({young:1}),322,222,1.1,1)+fig(A.gent(),352,220,1.14,1)+fig(A.youth(),386,224,1.12,1)
+  +P("qp","M214 196Q310 186 408 194V200Q310 192 214 202Z")+P("qk","M214 202Q310 192 408 200V238H226Z"));
+ /* Eva Smith: a lodging room, nobody in it */
+ S.eva=scene(wall(FL)+C("qgl an-gl",306,120,74)+P("qk","M46 30H150V132H46Z")+P("qp","M118 46A14 14 0 1 0 126 72A12 12 0 1 1 118 46Z"),
+  P("qb","M46 132V108H64V96H70V108H88L100 98L112 108H126V92H132V108H150V132Z")+R("qk",40,24,116,6)+R("qk",40,130,116,7)+R("qk",40,24,6,110)+R("qk",150,24,6,110)+L("qsp","M98 30V130M46 78H150",2.2)
+  +R("qp",68,114,5,5)+R("qp",114,114,5,5)
+  +floor(FL)
+  +P("qk","M20 150H25V228H20ZM26 158H30V176H26ZM36 158H40V176H36ZM46 158H50V176H46ZM56 158H60V176H56ZM20 154H66V158H20ZM64 154H68V180H64Z")+P("qp","M26 178Q40 170 62 176H190V196H26Z")+P("qk","M26 194H194V204H26ZM190 170H195V230H190Z")+L("qa1","M80 178V194M110 178V194M140 178V194M168 178V194",1)
+  +G("",chair(238,230,1.02,"qp"),"")+P("qr","M214 134C222 130 254 130 262 134L268 178C262 182 258 170 256 164V186H220V164C218 170 214 182 208 178Z",' opacity=".95"')+L("qsp","M238 134V184M226 136L230 150M250 136L246 150",.9)
+  +R("qk",288,160,92,6)+R("qk",294,166,5,64)+R("qk",369,166,5,64)
+  +R("qk",304,150,26,10)+R("qp",306,152,22,6)+R("qr",304,150,5,10)
+  +G("rotate(-7 350 140)",R("qk",336,122,28,38,1)+R("qp",338,124,24,34)+L("qa1","M342 132H358M342 137H354",1.3))
+  +R("qk",310,146,16,4)+R("qp",315,130,6,16)+`<g class="fl k2">${P("qg","M318 112C323 119 323 126 318 129C313 126 313 119 318 112Z")}</g>`);
+ /* Edna: the passage below, the row of bells, the stairs up to the light */
+ S.edna=scene(wall(FL),
+  R("qk",26,34,196,9)+["","","r","","",""].map((r,i)=>{const x=44+i*32;return `<g class="${r?"ring":""}">${L("qs",`M${x} 43Q${x+9} 48 ${x+3} 56`,2.2)+P(r?"qr":"qk",`M${x-7} 72Q${x-5} 58 ${x+2} 56Q${x+9} 58 ${x+11} 72Z`)+C(r?"qr":"qk",x+2,75,2.4)}</g>`+R("qp",x-7,36,16,5)}).join("")
+  +R("qk",40,132,4,74)+R("qk",124,132,4,74)+R("qk",32,126,104,7)+R("qk",44,112,22,14)+P("qk","M80 126V108Q80 102 88 102T96 108V126Z")+P("qr","M104 126H122L119 114H107Z")
+  +floor(FL)
+  +P("qk","M232 204H252V184H272V164H292V144H312V124H332V104H352V84H408V238H232Z")+lit(0,P("qg","M350 24H400V84H350Z"))+R("qk",344,18,60,6)+R("qk",344,18,6,66)+P("qk","M350 24L364 30V84H350Z")
+  +lit(1,P("qg","M352 84H400L408 92V96H352Z"))+[0,1,2,3,4].map(i=>lit(2+i*.5,R("qg",332-i*20,104+i*20,20,3))).join("")
+  +L("qs","M240 160L352 48",3)+[0,1,2,3,4].map(i=>L("qs",`M${248+i*20} ${152-i*20}V${200-i*20}`,1.4)).join("")
+  +fig(A.maid(),186,230,1.62));
+
+ /* ---------- the themes ---------- */
+ /* Responsibility: one thread through every hand, and the chair it ends at */
+ S.R=scene(wall(FL)+C("qgl an-gl",210,112,104),
+  floor(FL)+lit(0,P("qg","M60 206H352L392 236H28Z",' opacity=".9"'))
+  +fig(A.gent({w:1.2,bald:1}),60,224,1.36)+fig(A.lady({young:1}),122,224,1.32)+fig(A.gent(),186,224,1.36)+fig(A.youth(),246,226,1.34)+fig(A.lady(),304,224,1.32)
+  +chair(370,226,.96)
+  +TH("M22 172C44 188 60 176 84 164S128 168 146 158S188 170 210 162S250 176 270 164S314 158 326 160S350 176 358 150S366 126 370 122",2.8,0)+C("qr",370,120,4));
+ /* Class and capitalism: one house in three floors, and the light runs out on the way down */
+ S.C=scene(P("qk","M12 12H408V238H12Z",' opacity=".9"')+lit(0,R("qg",40,26,340,76)),
+  R("qk",12,12,28,226)+R("qk",380,12,28,226)+R("qk",12,100,396,8)+R("qk",12,166,396,8)
+  +lampAt(210,24,.6)+fig(A.gent({arm:"glass"}),166,104,.62)+fig(A.lady({young:1}),210,104,.6,1)+fig(A.youth(),252,104,.6,1)+P("qp","M130 80H290V84H130Z")+P("qk","M134 84H286V88H282V100H278V88H142V100H138V88H134Z")
+  +fig(A.gent({w:1.2,bald:1,arm:"glass"}),96,101,.66)+fig(A.lady({arm:"fan"}),322,101,.64,1)
+  +R("qk",124,100,176,4)
+  +P("qp","M40 108H380V166H40Z",' opacity=".34"')+fig(A.maid(),120,167,.54)+P("qk","M200 130H272V166H200Z")+R("qr",212,146,20,14)+C("qp",250,152,5)+R("qk",256,112,7,20)+[300,318,336].map(x=>P("qk",`M${x-7} 166V152Q${x} 146 ${x+7} 152V166Z`)).join("")
+  +P("qp","M40 174H380V238H40Z",' opacity=".3"')+[52,86,120,154,188,222,256,290,324].map((x,i)=>P("qk",`M${x} 226V196L${x+16} 184L${x+32} 196V226Z`)+R("qk",x+23,180,5,14)+(i===4||i===7?R("qg",x+7,202,6,7):R("qp",x+7,202,6,7,0,' opacity=".25"'))).join("")
+  +P("qk","M12 224H408V238H12Z"));
+ /* Women and gender: three windows of the same shop, and what each girl is said to be worth */
+ S.W=scene(wall(FL,"qb"),
+  P("qk","M12 60H408V238H12Z")
+  +[...Array(12)].map((_,i)=>P(i%2?"qp":"qr",`M${12+i*33} 24H${45+i*33}L${45+i*33} 58Q${28.5+i*33} 72 ${12+i*33} 58Z`)).join("")+R("qk",12,18,396,7)
+  +[[30,0],[156,1],[282,2]].map(([x,i])=>lit(i,P("qg",`M${x} 212V104Q${x} 80 ${x+54} 80T${x+108} 104V212Z`))+R("qk",x,206,108,8)).join("")
+  +fig(A.lady({arm:"fan",train:1}),78,207,1.2)+fig(A.maid(),200,207,1.16)+ghost(338,207,1.14)
+  +[[116,2],[244,1],[372,0]].map(([x,n])=>L("qs",`M${x-4} 84L${x} 106`,1.4)+G(`rotate(8 ${x} 118)`,P("qp",`M${x-9} 108L${x} 102L${x+9} 108V132H${x-9}Z`)+C("qk",x,109,1.8)+[...Array(3)].map((_,k)=>R(k<=n?"qr":"qa",x-5.4,114+k*5.4,10.8,3)).join(""))).join("")
+  +R("qp",30,222,108,2.4)+R("qp",156,222,108,2.4)+R("qp",282,222,108,2.4));
+ /* Young and old: two on the stairs, going up; two who have turned back to the fire */
+ S.Y=scene(wall(FL)+C("qgl an-gl",70,150,76),
+  P("qk","M12 92H104V100H98V206H12Z")+P("qg","M12 206V128Q40 112 74 128V206Z")+P("qk","M12 206V134Q40 120 68 134V206Z")
+  +G("translate(38 204)",`<g class="fl">${P("qr","M0 0C-20 0-26-16-20-30C-17-24-14-22-11-22C-16-38-4-46-2-62C8-52 8-42 6-34C10-36 12-40 12-46C22-34 26-20 20-9C16-2 8 0 0 0Z")}</g>`+`<g class="fl k2">${G("scale(.6)",P("qg","M0 0C-20 0-26-16-20-30C-17-24-14-22-11-22C-16-38-4-46-2-62C8-52 8-42 6-34C10-36 12-40 12-46C22-34 26-20 20-9C16-2 8 0 0 0Z"))}</g>`)
+  +R("qk",30,66,38,26)+C("qp",49,79,9)+L("qs","M49 79V73M49 79L53 81",1.4)
+  +floor(FL)
+  +fig(A.gent({w:1.2,bald:1}),136,228,1.4,1)+fig(A.lady(),184,228,1.34,1)
+  +P("qk","M226 206H252V184H278V162H304V140H330V118H408V238H226Z")+lit(0,P("qg","M348 26H398V118H348Z"))+R("qk",342,20,62,7)+R("qk",342,20,6,98)+R("qk",398,20,6,98)
+  +lit(1,P("qg","M330 118H408V121H330Z"))+[1,2,3,4].map(i=>lit(1+i*.4,R("qg",330-i*26,118+i*22,26,2.6))).join("")
+  +fig(A.youth(),268,184,1.16)+fig(A.lady({young:1}),322,140,1.1)
+  +L("qs","M228 164L340 68",3.2));
+ /* Respectability and hypocrisy: the front of the house, and what is holding it up */
+ S.H=scene(P("qk","M12 12H408V238H12Z",' opacity=".9"')+lit(1,P("qp","M354 12H392L408 60V238H330Z",' opacity=".5"'))+lit(0,P("qg","M12 206H224L250 238H12Z",' opacity=".9"')),
+  P("qk","M12 206H408V238H12Z",' opacity=".35"')
+  +P("qp","M34 206V84L128 34L222 84V206Z")+P("qr","M24 88L128 30L232 88L226 96L128 42L30 96Z")
+  +[52,162].map(x=>lit(1,R("qg",x,104,42,34))+R("qk",x-3,100,48,4)+R("qk",x-3,138,48,5)+R("qk",x+20,104,2.4,34)+P("qr",`M${x} 104H${x+12}Q${x+9} 122 ${x} 128ZM${x+42} 104H${x+30}Q${x+33} 122 ${x+42} 128Z`)).join("")
+  +R("qk",108,146,40,60)+R("qr",112,150,32,56)+C("qg",138,180,2.6)+P("qg","M112 150A16 10 0 0 1 144 150Z")+R("qk",100,200,56,6)+L("qa1","M46 160H92M46 172H92M46 184H92M164 160H210M164 172H210M164 184H210",1.2)
+  +C("qk",128,66,9)+C("qp",128,66,6)
+  /* the back of the flat: timber, struts, a sandbag */
+  +P("qk","M222 84H230V206H222Z")+L("qsp","M230 92L330 206M230 140L292 206M230 92V206M230 148H262M230 180H280",2.6)
+  +P("qp","M318 206Q312 190 326 188T350 190Q360 200 354 206Z",' opacity=".7"')+P("qp","M286 206Q282 194 294 192T314 194Q320 202 316 206Z",' opacity=".55"')
+  +L("qsp","M300 14V74",1.6)+P("qp","M292 74H308L313 98Q300 108 287 98Z",' opacity=".85"')
+  +R("qk",58,34,12,40)+R("qk",55,30,18,5)+R("qk",186,34,12,40)+R("qk",183,30,18,5)
+  +E("qp",376,234,34,4)+fig(A.gent({w:1.18,bald:1}),380,232,1.3,1)+L("qsr","M362 168Q330 130 232 96",2.4));
 })();
 
 /* MOMENTS: a stamp for each of the seventeen moments on The play, in the house rules of 45-stamps.js (one ink, gaslight
@@ -4765,6 +5097,44 @@ const ART={
  ART.loom=`<svg viewBox="0 0 640 440" class="loom-svg" role="img" aria-label="An evidence board: a photograph of each person pinned to cork, with red string from Arthur Birling, Sheila, Gerald, Eric and Sybil Birling to Eva Smith’s photograph in the middle, numbered in the order it happened" focusable="false">`+
   `<rect class="lm-cork" x="6" y="6" width="628" height="428" rx="3"/><g class="lm-speck">${cork}</g><rect class="lm-frame" x="6" y="6" width="628" height="428" rx="3"/>`+
   print+glass+photos.join("")+`<g class="lm-strings">${strings.join("")}</g>`+tags.join("")+tag+pins+`</svg>`;
+})();
+
+/* BRUMLEY AT NIGHT (Christmas round, 25 Dec 2026): the town under the Birlings' hill, on the title page. Every window is one
+   line of the quotation bank; it comes on when a pupil has looked closer at that line, so the town fills with light as the
+   play is learned. ART.town(lit, phone): lit is an array of true and false in bank order. Two layouts of the same buildings,
+   one long street for a laptop and three streets climbing the hill for a phone. Inks as the lit plates (46-plates.js). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit)return;
+ const {P,R,C,L,G}=ART.lit;
+ /* each building is drawn standing on y=0, and asks for its windows through w(x,y,width,height) */
+ const mill=w=>P("tk","M0 0V-58H6V-122H16V-58H34V-104H43V-58H60L60-74L84-58V-74L108-58V-74L132-58V-74L156-58H180V0Z")
+  +R("tk",4,-125,14,5)+R("tk",32,-107,13,5)+G("",P("tm","M11-128C5-142 21-146 15-160S27-174 21-184C37-172 29-160 33-152S21-138 15-128Z"),"smk")
+  +[...Array(8)].map((_,i)=>w(8+i*21.5,-49,11,14)+w(8+i*21.5,-26,11,14)).join("");
+ const row=n=>w=>[...Array(n)].map((_,i)=>{const x=i*40;return P("tk",`M${x} 0V-46L${x+20}-62L${x+40}-46V0Z`)+R("tk",x+29,-70,7,20)+w(x+8,-42,9,12)+w(x+23,-20,9,12)+R("td",x+8,-19,8,19)}).join("");
+ const hall=w=>P("tk","M0 0V-66H30V-104L45-126L60-104V-66H90V0Z")+C("tp",45,-92,8.5)+L("tl","M45-92V-98M45-92L49-90",1.6)+R("tk",43.6,-140,2.8,18)+w(10,-54,10,16)+w(70,-54,10,16)+w(10,-28,10,16)+w(70,-28,10,16)+P("td","M36 0V-26Q45-36 54-26V0Z");
+ const palace=w=>P("tk","M0 0V-62H20Q22-98 57-98T94-62H115V0Z")+R("tk",55,-112,4,16)+C("tr",57,-114,4)+R("tr",10,-22,95,7)+[...Array(6)].map((_,i)=>w(9+i*17,-52,11,18,1)).join("")+[22,48,74].map(x=>R("td",x,-13,17,13)).join("");
+ const ward=w=>P("tk","M0 0V-64H98V0Z")+P("tk","M-3-64H101L94-74H4Z")+P("tr","M46-90H52V-84H58V-78H52V-72H46V-78H40V-84H46Z")+[...Array(4)].map((_,i)=>w(8+i*23.5,-55,11,15)+w(8+i*23.5,-28,11,15)).join("");
+ const house=w=>P("tk","M0 0V-50L26-88L52-50V-60H86L100-50V0Z")+R("tk",60,-84,9,28)+R("tk",80,-80,8,24)+P("tk","M-4-48L26-93L56-48L51-45L26-82L1-45Z")+w(12,-42,10,14)+w(30,-42,10,14)+w(62,-46,10,14)+w(80,-46,10,14)+w(10,-20,14,14)+w(66,-22,11,15)+P("tr","M42 0V-20H55V0Z");
+ const lamp=(x,y)=>R("tk",x-1,y-34,2,34)+R("tk",x-4,y-36,8,2.4)+C("tg",x,y-40,3.4);
+ ART.town=(lit,phone)=>{let k=0;
+  const w=(x,y,a,b,arch)=>{const i=k++;const on=lit[i];if(i>=lit.length)return "";const d=arch?P(on?"tg":"tu",`M${x} ${y+b}V${y+a/2}Q${x} ${y} ${x+a/2} ${y}T${x+a} ${y+a/2}V${y+b}Z`):R(on?"tg":"tu",x,y,a,b);
+   return `<g class="${on?"tw on":"tw"}" style="--i:${i%16}">${d}${on?R("tk",x+a/2-.6,y,1.2,b)+R("tk",x,y+b*.42,a,1.2):""}</g>`};
+  const at=(x,y,s,f)=>G(`translate(${x} ${y})${s!==1?` scale(${s})`:""}`,f(w));
+  const [W,H]=phone?[400,322]:[1200,232];
+  let b="";
+  if(phone){
+   b=C("tp",168,34,15)+C("ts",175,30,14)+[[60,60],[250,22],[388,60],[130,84]].map(([x,y])=>C("tp",x,y,1)).join("")
+   +P("th","M0 124Q120 106 220 96T400 74V160H0Z")+at(294,84,.84,house)+at(14,130,.84,mill)+at(200,124,.8,hall)
+   +P("tm2","M0 214Q200 190 400 196V330H0Z")+at(8,226,.88,palace)+at(122,222,.86,row(5))+at(306,220,.88,ward)
+   +P("tk","M0 304Q200 296 400 304V330H0Z")+at(60,306,1.12,row(6))+lamp(34,304)+lamp(362,304);
+  }else{
+   b=C("tp",250,40,18)+C("ts",258,35,17)+[[60,30],[420,24],[560,50],[660,22],[840,34],[930,18],[330,58],[1010,46]].map(([x,y])=>C("tp",x,y,1)).join("")
+   +P("th","M0 150Q160 120 330 142T700 128T930 140Q1060 128 1200 96V232H0Z")
+   +P("tk","M960 214Q1040 158 1100 154T1200 158V232H960Z")
+   +at(20,214,1,mill)+at(216,214,1,row(6))+at(472,214,1,hall)+at(578,214,1,palace)+at(708,214,1,row(5))+at(916,214,1,ward)+at(1078,157,1,house)
+   +P("tk","M0 212H1200V232H0Z")+P("tg","M1124 158H1134L1112 232H1066Q1098 196 1124 158Z",' opacity=".35"')+[208,464,700,1030].map(x=>lamp(x,213)).join("");
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="town" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${b}</svg>`};
 })();
 
 const ACTS=[
@@ -8707,6 +9077,25 @@ const SCALES=[
  judge:"One reading: the hope is handed to the audience. The family’s second chance happens after the curtain, and ours starts when we leave the theatre."}
 ];
 
+/* SCENES: a line under each lit picture (src/art/46-scenes.js), by person id or theme letter: where we are, and one thing to
+   notice. Shown on People and Themes pages. No quotations here, so nothing to check against the bank. */
+const SCENES={
+birling:"His office at the works. The strike is outside the window and the money is on the desk. Which one is he looking at?",
+sybil:"The charity committee, sitting. One chair faces them, and it is empty. Who has the power in this room, and how can you tell?",
+sheila:"Milwards. Sheila looks in the glass; the shop assistant is only an outline. Who does Sheila see?",
+gerald:"The bar at the Palace. Two glasses, one of them hers. He tells it as a rescue: what else could it be called?",
+eric:"His father’s office after dark. The money he takes is meant to help. Does that change what he has done?",
+inspector:"He has not come in yet, and the light has already changed. Notice who stands together, and who stands alone.",
+eva:"A lodging room with nobody in it. We never meet her. What do her things tell you, and why does Priestley leave us only those?",
+edna:"Below stairs. A bell rings and she goes up. The family hardly speak to her: how much do you think she hears?",
+R:"One thread runs through every hand and ends at an empty chair. Take any one person away: does the line still hold?",
+C:"One house, three floors, and the light runs out on the way down. Who is holding up whom?",
+W:"Three windows of one shop, each with a ticket. Who decides what each woman is worth?",
+Y:"Two on the stairs, going up to the light. Two who have turned back to the fire. Which of them has to live in 1945?",
+H:"From the street it is a handsome house. From the side it is paint and props, and somebody has to hold the rope."};
+/* the act that gives a scene away: hidden until then while First reading is on */
+const SCENE_ACT={gerald:2,sybil:2,eric:3};
+
 /* Edna’s list. Each secret: id, riddle (what the pupil reads), how (mechanic id), arg (parameter for the mechanic), hint, qid (optional bank quote), reveal (what the pupil learns).
    Mechanic ids used here:
    type          pupil types arg (case-insensitive, spaces ignored) into the secrets box
@@ -8836,6 +9225,10 @@ const PANEL_NOTES={
 "play.timeline":"The same events in the order they happened.",
 "play.stagecraft":"How the set, the light and the sounds make meaning.",
 "play.irony":"Lines the audience hears differently from the characters.",
+"edna.found":"Yours to keep.",
+"edna.do":"Some take a little patience.",
+"edna.tap":"Each is somewhere on a page you know.",
+"edna.word":"Work out the word, then type it on any page, or into Search.",
 "act.onstage":"The act, beat by beat.",
 "act.learn":"What we find out, and where the act changes direction.",
 "act.stagecraft":"What the staging does in this act.",
@@ -9580,6 +9973,8 @@ const artOf=(k,sub)=>{const A=typeof ART!=="undefined"&&ART[k];const v=sub==null
 const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" data-cover="${esc(k)}" aria-hidden="true">${s}</figure>`:""};
 /* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
 const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
+/* a lit scene and the line under it: a person’s id, or a theme’s letter (src/art/46-scenes.js, src/content/scenes.js) */
+const sceneArt=(id,cls)=>{const s=artOf("scene",id),t=typeof SCENES!=="undefined"&&SCENES[id],a=typeof SCENE_ACT!=="undefined"&&SCENE_ACT[id];return s&&(!a||frAllowed(a))?`<figure class="plate scene${cls?" "+cls:""}" data-plate="scene.${esc(id)}">${s}${t?`<figcaption>${esc(t)}</figcaption>`:""}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
 /* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
@@ -9963,7 +10358,7 @@ function cameoPlay(){
    Long pages are built from <section class="panel"><h3 class="ph3" id="pn-x">. When a view has three or more, each becomes a <details>,
    so a pupil sees the shape of the page before the detail. FOLD_OPEN sets which start open (default: the first); what you open is
    remembered for this visit (V.fold). A link to #view.a.x opens the panel with id pn-x. */
-const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["-"],act:["onstage","key"],person:["about","quotes"],people:["map","cast"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-detect","g-make"],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"]};
+const FOLD_OPEN={home:["lot","cast"],pastq:["y2025"],soon:["plans"],play:["-"],act:["onstage","key"],person:["quotes"],people:["map","cast"],idea:["about","through"],exam:["paper","aos"],quotes:["filters","list"],games:["g-remember","g-detect","g-make"],book:["kept","mywork"],context:["era-1912"],ideas:["five"],models:["paras"],write:["tools"],arcs:["arcs"],trace:["thread","detail"],edna:["found","do"],glossary:["-"]};
 const PNOTES=typeof PANEL_NOTES!=="undefined"?PANEL_NOTES:{};
 function foldPanels(r){
   const ps=$$("#main section.panel").filter(s=>s.firstElementChild&&s.firstElementChild.classList.contains("ph3"));
@@ -9993,6 +10388,33 @@ function foldPanels(r){
   first.insertAdjacentHTML("beforebegin",`<div class="otp secbar"><span class="otp-l">Sections</span>${ctl}</div>`);
 }
 ACT.foldAll=b=>{const open=b.dataset.v==="1";$$("#main details.panel").forEach(d=>{d.open=open})};
+/* ================= ONE AT A TIME =================
+   A job with several parts shows one part, with a row of named steps above it, Back and Next below, and Show them all for
+   anyone who would rather scroll. Everything is on the page the whole time (the rest is only hidden), so Search, Print and
+   what a pupil has typed are never lost. Used by Model answers, the full essay and the Question decoder.
+   items: [{t: a short name, h: HTML}]. The place is kept for this visit in V.oa. */
+V.oa={};
+function oneAt(key,items,o){
+  o=o||{};items=items.filter(Boolean);if(!items.length)return "";if(items.length===1)return items[0].h;
+  const st=V.oa[key]||(V.oa[key]={i:o.start||0,all:false});st.i=Math.max(0,Math.min(st.i,items.length-1));
+  const tabs=items.map((x,i)=>`<button type="button" class="oa-t" data-act="oaGo" data-i="${i}"${i===st.i?' aria-current="step"':""}>${o.num?`<i aria-hidden="true">${i+1}</i>`:""}<span>${esc(x.t)}</span></button>`).join("");
+  return `<div class="oa${st.all?" all":""}${o.cls?" "+o.cls:""}" data-oa="${esc(key)}" data-n="${items.length}">
+   <div class="oa-bar"><div class="oa-tabs" role="group" aria-label="${esc(o.label||"Steps")}">${tabs}</div><button type="button" class="link oa-all" data-act="oaAll" aria-pressed="${st.all}">${st.all?"One at a time":"Show them all"}</button></div>
+   ${items.map((x,i)=>`<div class="oa-i${i===st.i?" on":""}" data-i="${i}">${x.h}</div>`).join("")}
+   <div class="oa-nav"><button type="button" class="btn sm" data-act="oaStep" data-d="-1"${st.i?"":" disabled"}>← Back</button><span class="oa-n" role="status">${st.i+1} of ${items.length}</span><button type="button" class="btn sm" data-act="oaStep" data-d="1"${st.i<items.length-1?"":" disabled"}>Next →</button></div></div>`}
+const oaKids=(box,sel)=>[...box.children].filter(c=>c.matches(sel));
+function oaShow(box,i){
+  const n=+box.dataset.n,st=V.oa[box.dataset.oa]||(V.oa[box.dataset.oa]={});st.i=i=Math.max(0,Math.min(i,n-1));
+  oaKids(box,".oa-i").forEach((d,k)=>d.classList.toggle("on",k===i));
+  const bar=oaKids(box,".oa-bar")[0],nav=oaKids(box,".oa-nav")[0];
+  $$(".oa-t",bar).forEach((b,k)=>{if(k===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  const [bk,nx]=$$("[data-act=oaStep]",nav);bk.disabled=!i;nx.disabled=i>=n-1;$(".oa-n",nav).textContent=(i+1)+" of "+n;
+  const cur=$("[aria-current]",bar),row=cur&&cur.parentElement;if(row&&row.scrollWidth>row.clientWidth)row.scrollLeft=cur.offsetLeft-row.clientWidth/2+cur.offsetWidth/2;
+  if(st.all){const d=oaKids(box,".oa-i")[i];if(d)d.scrollIntoView({block:"start",behavior:S.calm?"auto":"smooth"});return}
+  const y=box.getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-100)}
+ACT.oaGo=b=>oaShow(b.closest(".oa"),+b.dataset.i);
+ACT.oaStep=b=>{const x=b.closest(".oa");oaShow(x,(V.oa[x.dataset.oa].i||0)+(+b.dataset.d))};
+ACT.oaAll=b=>{const x=b.closest(".oa"),st=V.oa[x.dataset.oa];st.all=!st.all;x.classList.toggle("all",st.all);b.setAttribute("aria-pressed",String(st.all));b.textContent=st.all?"One at a time":"Show them all"};
 /* ================= TIMELINE: the text as a line of moments =================
    As Hereafter's Timeline shows Macbeth (Daisy, 12 Dec 2026): the whole text on one line at the top, then the act or stave
    with its big question, a row of moment cards, and the open moment (what happens, the lines from it, what changes).
@@ -10122,7 +10544,7 @@ VIEWS.person=a=>{
   const first=p.first&&QUOTE(p.first);
   const ringTok=p.id==="sheila"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="takeRing" aria-pressed="${!!V.ring}">${art("ring")}<span>${V.ring?"You are holding the ring":"Take off the ring"}</span></button>`:p.id==="gerald"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="giveRing"${V.ring?"":" disabled"}>${art("ring")}<span>${V.ring?"Hand the ring back":"Hold out your hand"}</span></button>`:"";
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div></div>
+  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${p.also&&p.also!==p.nick?`<p class="note">Also called: ${esc(p.also)}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div>${sceneArt(p.id)}</div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${dossierHTML(p,byAct)}
   ${hatPegHTML(p.id)}${panel("about","Who they are",spoilGate(para(p.summary),"This summary may give away what happens later.")+(first?`<h4 class="lh">How Priestley first presents them</h4>${qcard(first.id)}`:""))}
@@ -10136,10 +10558,12 @@ VIEWS.person=a=>{
 
 const debateHTML=d=>fold(rich(d.q,{plain:true}),`<dl class="debate"><dt>What the evidence supports</dt><dd>${rich(d.known||"")}</dd><dt>What it does not settle, or what complicates it</dt><dd>${rich(d.unknown||"")}</dd><dt>A line you can defend</dt><dd>${cover(rich(d.best||""))}</dd></dl>`,{cls:"debate-fold"});
 VIEWS.ideas=()=>`${head("An Inspector Calls","Themes","Five themes run through the play. Whatever the question, your essay will be arguing about at least one of them.")}
-  ${panel("five","The five themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("plate","idea."+i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("plate","idea."+i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
+  ${panel("five","The five themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("scene",i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("scene",i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
   ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one idea. Numbers show how many lines in the quotation bank carry each idea in each act.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Idea</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${[1,2,3].map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the play leaves open",DBT.length?`<p class="note">Questions the play leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
   ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
+/* a line on its own, smaller than a quotation card: tap it to look closer */
+const lineBtn=id=>{const q=QUOTE(id);return `<button type="button" class="line-b" data-act="explode" data-q="${id}"><span>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</span><small>${esc(q.sd?"Stage direction":whoName(q.who))}</small></button>`};
 VIEWS.idea=a=>{
   const i=IDEA(a);if(!i)return `${head("Themes","Not found")}${empty("That theme is not in the guide yet","Try the list of themes.")}${goBtn("ideas","Themes")}`;
   const tagged=QB.filter(q=>arr(q.themes).includes(i.id)).map(q=>q.id);
@@ -10147,8 +10571,8 @@ VIEWS.idea=a=>{
   const pqs=arr(i.pastq).map(PQ).filter(Boolean);
   return `${head("Theme",i.name,i.line)}
   <div class="row act-bar">${IDL.map(x=>`<button type="button" class="btn sm${x.id===i.id?" pri":""}" data-go="idea.${x.id}">${esc(x.name)}</button>`).join("")}</div>
-  ${panel("about","What the idea is",plateArt("idea."+i.id,"side")+para(i.summary))}
-  ${panel("through","Through the play",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?qcard(t.qid,{themes:false}):""}</div></li>`).join("")}</ol>`:"")}
+  ${panel("about","What the idea is",sceneArt(i.id,"side")+para(i.summary))}
+  ${panel("through","Through the play",through.length?`<ol class="through">${through.map(t=>`<li class="through-item"><span class="act-no">${esc(actLabel(t.act))}</span><div><p>${rich(t.moment||"")}</p>${t.qid&&QUOTE(t.qid)?lineBtn(t.qid):""}</div></li>`).join("")}</ol>`:"")}
   ${panel("quotes","Every line that carries it",tagged.length?qcards(tagged):"",{d:2})}
   ${panel("readings","Readings",readingsHTML(i.readings),{d:2})}
   ${panel("pastq","Past questions on it",pqs.length?`<ul class="list pastq">${pqs.map(p=>`<li><span class="pq-yr">${esc(p.year||"")}</span> ${rich(p.q)} ${goBtn("steps.essay."+p.id,"Plan it","sm")}</li>`).join("")}</ul>`:"")}
@@ -10268,17 +10692,19 @@ ACT.qfClear=()=>{V.qf={ch:"",act:"",th:"",kept:false,core:false,q:""};V.qfAll=fa
 const termList=()=>Object.keys(TRM).map(k=>Object.assign({id:k},TERM(k))).filter(t=>t&&t.term);
 /* the bank lines whose Look closer names this method (QUOTES[].ex.method holds TERMS keys) */
 const glLines=k=>QB.filter(q=>q.ex&&arr(q.ex.method).includes(k)&&frAllowed(q.act)).map(q=>q.id);
-const termHTML=t=>`<div class="gl-item" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><dt>${esc(t.term)}</dt><dd>${rich(t.def||"")}${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${(()=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""})()}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></dd></div>`;
+/* each word is a line that opens; one open at a time in a group, so the page stays a list you can see the shape of */
+const termHTML=t=>`<details class="gl-item" name="gl" id="gl-${esc(t.id)}" data-t="${esc((t.term+" "+(t.def||"")).toLowerCase())}"><summary>${esc(t.term)}</summary><div class="gl-body"><p class="gl-def">${rich(t.def||"")}</p>${t.eg&&QUOTE(t.eg)?`<p class="gl-eg"><span class="lab">See it in:</span> ${qchip(t.eg)}</p>`:""}${(()=>{const ls=glLines(t.id).filter(i=>i!==t.eg);return ls.length?`<details class="gl-more" data-d="2"><summary>Every line it is named in (${ls.length})</summary><p class="gl-lines">${ls.map(qchip).join("")}</p></details>`:""})()}${t.use?`<p class="gl-use" data-d="2"><span class="lab">How you might use it:</span> ${cover(rich(t.use))}</p>`:""}<p class="row"><button type="button" class="link" data-act="addWord" data-w="${esc(t.term)}" data-m="${esc(t.def||"")}">Keep term</button></p></div></details>`;
 VIEWS.glossary=()=>{
   const ts=termList(),gs=[...new Set(ts.map(t=>t.g||"Terms"))];
   return `${head("Words for the exam","Glossary","Every term the guide uses, with a line from the play to see it in. Name a method only to explain what it does here.")}
   <div class="qfc gl-chips" role="group" aria-label="Show one group"><div class="qfc-r"><span class="qfc-l">Group</span><span class="qfc-o">${[["","All"]].concat(gs.map(g=>[g,g])).map(([v,l])=>`<button type="button" class="qchipf" data-act="glGroup" data-k="${esc(v)}" aria-pressed="${(V.glG||"")===v}">${esc(l)}</button>`).join("")}</span></div></div>
   <p class="row"><label class="sr" for="gl-q">Filter terms</label><input class="inp" id="gl-q" type="search" data-in="glFilter" placeholder="Filter, for example irony"><span class="note" id="gl-count" role="status">${ts.filter(t=>!V.glG||(t.g||"Terms")===V.glG).length} terms</span></p>
-  ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<dl class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</dl>`)).join("")||empty("No terms written yet")}
+  ${gs.filter(g=>!V.glG||V.glG===g).map(g=>panel("g-"+pcls(g).toLowerCase(),g+" ("+ts.filter(t=>(t.g||"Terms")===g).length+")",`<div class="glossary">${ts.filter(t=>(t.g||"Terms")===g).map(termHTML).join("")}</div>`)).join("")||empty("No terms written yet")}
   ${nextStep([["Look closer at a line","Each quotation names its methods.",`data-go="quotes"`],["Sentence frames","Use a term to say what a choice does.",`data-go="exam..frames"`]])}`};
 ACT.glGroup=b=>{V.glG=b.dataset.k||"";rerender()};
 IN.glFilter=t=>{const q=t.value.trim().toLowerCase();let n=0;$$("#main .gl-item").forEach(d=>{const on=!q||d.dataset.t.includes(q);d.hidden=!on;if(on)n++});
   $$("#main details.panel").forEach(p=>{const any=!!$$(".gl-item",p).some(x=>!x.hidden);p.hidden=!any;if(q&&any)p.open=true});
+  const shown=$$("#main .gl-item:not([hidden])");if(q&&shown.length&&shown.length<4)shown[0].open=true;
   const c=$("#gl-count");if(c)c.textContent=n+" term"+(n===1?"":"s")};
 /* ================= VIEWS: exam room, past questions, decoder, model answers ================= */
 const aoClass=ao=>"ao-"+String(ao||"").replace(/[^\w]/g,"");
@@ -10330,42 +10756,46 @@ VIEWS.pastq=()=>{
   ${PRL.length?nextStep([["Practice questions","More questions written for this guide, not set by the exam board.",`data-go="exam.x.practice"`],["Plan one","Take a question through Step by step.",`data-go="steps"`]]):""}`};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
+/* a word or two for each part of the decoder, in the order of DECODE */
+const DEC_SHORT=["Priestley","The person","The idea","How far","The method words","The bullets","The whole play"];
 VIEWS.decode=a=>{
   const p=PQ(a)||PQL[0];const steps=DEC;
   return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
   <div class="row">${PQL.length?pqSelect("dec-q",p&&p.id,false,true):""}</div>
   ${p?pqBlock(p):""}
-  ${steps.length?`<ol class="decode">${steps.map((d,i)=>{const x=decItem(d,i);return `<li class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</li>`}).join("")}</ol>`:empty("The decoder is not written yet")}
+  ${steps.length?oneAt("decode",steps.map((d,i)=>{const x=decItem(d,i);return {t:DEC_SHORT[i]||"Step "+(i+1),h:`<div class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</div>`}}),{num:true,label:"Parts of the question"}):empty("The decoder is not written yet")}
   ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
 CH["dec-q"]=t=>go("decode."+t.value);
 
 /* ---------- model answers, annotated by objective ---------- */
 function annotate(text,aos){text=String(text||"");const spans=[];
   arr(aos).forEach(x=>{if(!x||!x.span)return;const i=text.indexOf(x.span);if(i>=0&&!spans.some(s=>i<s.e&&i+x.span.length>s.i))spans.push({i,e:i+x.span.length,ao:x.ao,note:x.note,k:spans.length+1})});
-  spans.sort((a,b)=>a.i-b.i);let out="",at=0;
+  spans.sort((a,b)=>a.i-b.i).forEach((s,n)=>{s.k=n+1});let out="",at=0;   /* numbered in reading order */
   spans.forEach(s=>{out+=esc(text.slice(at,s.i))+`<mark class="ao ${aoClass(s.ao)}" tabindex="0" title="${esc((s.ao||"")+": "+(s.note||""))}"><sup>${s.k}</sup>${esc(text.slice(s.i,s.e))}</mark>`;at=s.e});
   out+=esc(text.slice(at));
   const notes=spans.map(s=>`<li class="${aoClass(s.ao)}"><span class="ao-tag">${esc(s.ao||"")}</span> <b>${s.k}</b> ${rich(s.note||"")}</li>`).join("");
   const loose_=arr(aos).filter(x=>x&&x.span&&!spans.some(s=>s.ao===x.ao&&s.note===x.note)).map(x=>`<li class="${aoClass(x.ao)}"><span class="ao-tag">${esc(x.ao||"")}</span> ${rich(x.note||"")}</li>`).join("");
   return {html:out,notes:(notes||loose_)?`<ol class="ao-notes">${notes}${loose_}</ol>`:""}}
 const GRADES=[4,6,8,9];
+/* in Guess the grade the paragraphs come in a shuffled order that stays the same for the visit, so the place in the row gives nothing away */
+const guessOrder=(qid,ms)=>{const o=V.mgo||(V.mgo={});if(!o[qid]||o[qid].length!==ms.length)o[qid]=shuffle(ms.map((_,i)=>i));return o[qid].map(i=>ms[i])};
 const isEssay=m=>m&&(m.essay||m.full||Array.isArray(m.paras));
-function modelCard(m,guess){const A=annotate(m.text,m.ao);
+function modelCard(m,guess,below){const A=annotate(m.text,m.ao);
   const gk="g."+m.qid+"."+m.grade+"."+(m.text||"").length;const done=V.gs[gk];
   return `<article class="model${guess?" guess":""}" data-grade="${esc(m.grade)}">
    <div class="model-top">${guess?`<span class="chip">Which grade?</span>`:`<span class="chip grade">Grade ${esc(m.grade)}</span>`}</div>
-   <p class="model-text">${A.html}</p>
+   ${below&&below.lift?`<p class="model-from"><b>What the grade ${esc(below.grade)} paragraph still needed:</b> ${rich(below.lift)}</p>`:""}<div class="model-two"><p class="model-text">${A.html}</p>
    ${guess?`<div class="guess-row" role="group" aria-label="Guess the grade">${GRADES.map(g=>`<button type="button" class="btn sm${done&&+done.pick===g?(done.ok?" right":" wrong"):""}" data-act="guessGrade" data-k="${esc(gk)}" data-g="${g}" data-t="${esc(m.grade)}" ${done?"disabled":""}>${g}</button>`).join("")}</div><div class="guess-out" aria-live="polite">${done?`<p><b>${done.ok?"Yes":"Not quite"}: this is grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}</p>${A.notes}`:""}</div>`
-        :`${A.notes}${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
+        :A.notes}</div>${guess?"":`${m.lift?`<p class="lift"><b>What would lift it:</b> ${rich(m.lift)}</p>`:""}`}
   </article>`}
 /* the one full model essay: ESSAY {qid, label, note, q, plan[], paras[{kind, text, ao[]}], why} */
 function essayHTML(){const e=ESY;if(!e||!arr(e.paras).length)return "";const pq=PQ(e.qid);
   const paras=arr(e.paras).map((x,i)=>{const A=annotate(x.text,x.ao);
-    return `<article class="essay-para"><h4 class="lh">${esc(x.kind||"Paragraph "+(i+1))}</h4><p class="model-text">${A.html}</p>${A.notes?fold("What each marked phrase does",A.notes):""}</article>`}).join("");
+    return {t:String(x.kind||"Paragraph "+(i+1)).replace(/^Body paragraph \d+:\s*/,"").replace(/^./,c=>c.toUpperCase()),h:`<article class="essay-para"><h4 class="lh">${esc(x.kind||"Paragraph "+(i+1))}</h4><div class="model-two"><p class="model-text">${A.html}</p>${A.notes}</div></article>`}});
   return `<p class="advice-label">${badge("Teaching illustration")} ${rich(e.note||"")}</p>
   <blockquote class="pq-focus"><p class="pq-meta">${pq?esc(pqLine(pq)):"Model question"}</p><p class="pq-q">${rich(e.q||(pq&&pq.q)||"")}</p></blockquote>
   ${arr(e.plan).length?fold("The plan behind it",`<ol class="list plan-list">${arr(e.plan).map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`):""}
-  <div class="essay">${paras}</div>
+  <div class="essay">${oneAt("essay",paras,{label:"Paragraphs of the essay"})}</div>
   ${e.why?`<h4 class="lh">Why it works</h4><p>${cover(rich(e.why))}</p>`:""}
   ${pq?`<p class="row">${goBtn("steps.essay."+pq.id,"Plan this question yourself","sm")}</p>`:""}`}
 VIEWS.models=a=>{
@@ -10381,7 +10811,7 @@ VIEWS.models=a=>{
   ${p?pqBlock(p):""}
   <p class="note aokey">${[["AO1","response and quotation"],["AO2","language, form and structure"],["AO3","context"],["AO4","accuracy"]].map(([a,t])=>`<span><span class="ao-tag ao-${a}">${a}</span> ${t}</span>`).join("")}<span>Tap an underlined phrase to see its note.</span></p>
   ${guess?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
-  ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?ms.map(m=>modelCard(m,guess)).join(""):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
+  ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?oneAt("mod."+(guess?"g.":"")+qid,(guess?guessOrder(qid,ms):ms).map((m,i)=>({t:guess?"Paragraph "+(i+1):"Grade "+m.grade,h:modelCard(m,guess,guess?null:ms[i-1])})),{label:guess?"Paragraphs":"Grades"}):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
   ${panel("essay",(ESY&&ESY.label)||"A full model essay",essay)}
   ${nextStep([p?["Plan this question","Take it through Step by step.",`data-go="steps.essay.${qid}"`]:null,["Question decoder","Take a question apart first.",`data-go="decode${qid?"."+qid:""}"`]])}`};
 CH["mod-q"]=t=>go("models."+t.value);
@@ -10538,7 +10968,7 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
 /* ---------- step 4: the quotations ---------- */
 function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
   return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}"><blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p><p class="sbqsay">${cover(esc(q.say))}</p>
-   <p class="sbuse"><span class="lab">Use it for</span> ${q.use.map(u=>sbIdeaChip(u[0])).join(" ")}</p>
+   <p class="sbuse"><span class="lab">Use it for</span> ${[...new Set(q.use.map(u=>u[0]))].map(sbIdeaChip).join(" ")}</p>
    <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);
@@ -11182,7 +11612,10 @@ VIEWS.edna=()=>{
   <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
   ${!tot?empty("Edna has not written her list yet"):""}
   ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""))}`};
+  ${left.length?EGG_KINDS.map(([k,t,has])=>{const ls=left.filter(e=>has(e.mech));return ls.length?panel(k,`${t} (${ls.length})`,leftList(ls)):""}).join(""):tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""}`};
+/* what is still to find, by what your hands have to do */
+const EGG_KINDS=[["do","Things to do",m=>m!=="type"&&m!=="tap"],["tap","Things to tap",m=>m==="tap"],["word","Words to type",m=>m==="type"]];
+const leftList=ls=>`<ul class="secrets">${ls.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`;
 /* ================= THROUGH THE YEAR =================
    A small charm hangs from the foot of the masthead on certain days, with one thing to tap. Advent (1 to 24 December):
    a red thread of gaslight bulbs, one more lit each day; the newest opens that day's door, a line from the bank in play
@@ -11251,7 +11684,7 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
  const body=frAllowed(q.act)?`<blockquote class="ec-q yr-q">${q.sd?"<i>"+esc(q.text)+"</i>":"“"+esc(q.text)+"”"}</blockquote><details class="yr-which"><summary>Name ${q.sd?"the moment":"the speaker"}, then check</summary><p class="yr-who">${esc(whoName(q.who))} · ${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</p></details><p class="ec-t">Then say what one word in it does.</p><p class="ec-row">${yrLook(q)}${nav}${close}</p>`:`<p class="ec-t">A line from ${esc(actLabel(q.act))}, under wraps while First reading is on.</p><p class="ec-row">${nav}${close}</p>`;
  yrCard(YR_ART.cracker,`Advent · door ${n} of 24`,body,q.sd?"Where is it?":"Who said it?")};
 
-/* ---------- Through the year, on Edna's list (a plain section, not a panel: a third panel would fold the list) ---------- */
+/* ---------- Through the year, on Edna's list (a plain section, so it is always open) ---------- */
 {const _e=VIEWS.edna;VIEWS.edna=(a,b)=>{const f=yrGot(),n=yrDoors(f);
  const row=(ok,t,r)=>`<li class="yr-li${ok?" got":""}"><p class="yr-li-t">${ok?"✓ "+t:t}</p><p class="note">${r}</p></li>`;
  return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+
@@ -11383,7 +11816,7 @@ VIEWS.trace=(kind,id)=>{
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
     const line=p?(p.tag||p.role||""):i?(i.line||""):"";
     const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
-      return `<li class="tr-step" data-who="${esc(q.who)}"><span class="tr-no" aria-hidden="true"><b>${end?"End":"Act "+n}</b></span><div class="tr-body"><h5>${esc(st.moment)}</h5><blockquote class="tr-q">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</blockquote><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div><div class="tr-go">${end?"":`<button type="button" class="btn sm" data-go="act.${n}">Open the act →</button>`}<button type="button" class="btn sm" data-act="explode" data-q="${st.q}">Look closer</button></div></li>`}).join("");
+      return `<li class="tr-step" data-who="${esc(q.who)}">${end?`<span class="tr-no" aria-hidden="true"><b>End</b></span>`:`<button type="button" class="tr-no" data-go="act.${n}" aria-label="Open Act ${n}"><b>Act ${n}</b></button>`}<div class="tr-body"><h5>${esc(st.moment)}</h5><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
@@ -11434,7 +11867,7 @@ function relationMap(sel){
 const REL_KINDS={family:"Family",romance:"Engaged",power:"Business and power",harm:"What each did to Eva",inquiry:"Questioned by the Inspector",service:"Below stairs"};
 VIEWS.arcs=()=>{
   const on=isObj(V.arcOn)?V.arcOn:(V.arcOn={sheila:true,eric:true,gerald:true,birling:true,sybil:true});
-  const sel=V.mapSel||"",rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
+  const sel=V.mapSel==null?"eva":V.mapSel,rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
   const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
   return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and not measurements of it.")}
   ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. You are meant to disagree with some of these numbers, and say why.</p>
@@ -11443,14 +11876,14 @@ VIEWS.arcs=()=>{
    <div class="arc-say"><h4 class="lh">Why these numbers?</h4><div class="row" role="group" aria-label="Whose reasons">${ARCS_L.map(a=>`<button type="button" class="btn sm${a.who===who?" pri":""}" data-act="arcWho" data-who="${a.who}">${esc(a.label)}</button>`).join("")}</div>
    ${A?`<ol class="arc-why">${A.pts.map((p,i)=>`<li><b>${esc(ARC_ST[i])}: ${p.v}</b> ${rich(p.why)}</li>`).join("")}</ol>`:""}</div></div>
    <details class="fold"><summary>The same numbers as a table</summary><div class="fold-body matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Person</th>${ARC_ST.map((s,i)=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead><tbody>${ARCS_L.map(a=>`<tr><th scope="row">${esc(a.label)}</th>${a.pts.map(p=>`<td>${p.v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:empty("No arcs written yet"))}
-  ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties. Lines are coloured by kind.</p>
-   <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}${sel?`<button type="button" class="btn sm" data-act="mapPick" data-who="">Show everyone</button>`:""}</div>
-   <div class="map-wrap">${relationMap(sel)}</div>
-   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul>`:empty("No ties written yet"))}
+  ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties, or show everyone at once.</p>
+   <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}<button type="button" class="tog" data-act="mapPick" data-who="" aria-pressed="${!sel}">Everyone</button></div>
+   <div class="${sel?"pmap":"pmap-all"}"><div class="map-wrap">${relationMap(sel)}</div>
+   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul></div>`:empty("No ties written yet"))}
   ${nextStep([["Trace one person","Follow them line by line.",`data-go="trace"`],["Responsibility ledger","Share out the blame, then argue the other side.",`data-go="games.ledger"`]])}`};
 ACT.arcTog=b=>{const o=V.arcOn||(V.arcOn={});o[b.dataset.who]=!o[b.dataset.who];rerender()};
 ACT.arcWho=b=>{V.arcWho=b.dataset.who;rerender()};
-ACT.mapPick=b=>{const w=b.dataset.who||b.getAttribute("data-who")||"";V.mapSel=V.mapSel===w?"":w;rerender()};
+ACT.mapPick=b=>{const w=b.dataset.who||b.getAttribute("data-who")||"";V.mapSel=w;rerender()};
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".map-node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();ACT.mapPick(g)}});
 
 /* ---------- Rival readings: two readings and the lines that fit each. Sort the evidence, then check ---------- */
@@ -12377,6 +12810,16 @@ const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},n
  ["organiser","organiser","Organiser","The whole play on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
  ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
  ["edna","edna","Edna’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+/* Brumley at night: a window for every line in the bank, lit once you have looked closer at it (notes.seenEx, kept by Look closer) */
+const townLines=()=>QB.filter(q=>q.ex);
+function townHTML(){if(typeof ART==="undefined"||!ART.town)return "";
+  const seen=nb("seenEx")||{},ls=townLines(),lit=ls.map(q=>!!seen[q.id]),n=lit.filter(Boolean).length,all=n===ls.length;
+  return `<section class="town-sec" aria-label="Brumley at night"><div class="town-pic"><div class="town-w">${ART.town(lit)}</div><div class="town-p">${ART.town(lit,true)}</div></div>
+   <div class="town-t"><p><b>${all?"Every window in Brumley is lit.":n?`${n} of ${ls.length} windows lit.`:"Brumley is dark."}</b> ${all?"You have looked closer at every line in the bank.":"Each window is a line from the play. Look closer at the line and its light comes on."}</p>${all?goBtn("games.gap","Keep them alight","sm"):`<button type="button" class="btn sm" data-act="townNext">${n?"Light another":"Light the first"}</button>`}</div></section>`}
+ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&frAllowed(q.act));if(!q){toast("The next windows are in acts you have not read yet.");return}
+  openExplode(q.id,b)};
+/* back from Look closer on the title page: the town is drawn again with the new window lit */
+{const d=$("#dlg");if(d)d.addEventListener("close",()=>{const s=$("#main .town-sec");if(!s)return;const had=document.activeElement&&s.contains(document.activeElement);s.outerHTML=townHTML();const b=$("#main .town-t .btn");if(had&&b)b.focus({preventScroll:true})})}
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
   const res=resumeTarget();
@@ -12402,7 +12845,7 @@ VIEWS.home=()=>{
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play</p>`:""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>
@@ -12417,8 +12860,9 @@ VIEWS.home=()=>{
   <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+${townHTML()}
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
+ <div class="cat-head"><h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
  <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}

@@ -18,6 +18,7 @@ src/core/03-explode.js
 src/core/04-search.js
 src/features/shell.js
 src/features/fold.js
+src/features/oneat.js
 src/views/04-timeline.js
 src/views/05-play.js
 src/views/06-people-ideas.js

@@ -83,6 +83,8 @@ const artOf=(k,sub)=>{const A=typeof ART!=="undefined"&&ART[k];const v=sub==null
 const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" data-cover="${esc(k)}" aria-hidden="true">${s}</figure>`:""};
 /* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
 const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
+/* a lit scene and the line under it: a person’s id, or a theme’s letter (src/art/46-scenes.js, src/content/scenes.js) */
+const sceneArt=(id,cls)=>{const s=artOf("scene",id),t=typeof SCENES!=="undefined"&&SCENES[id],a=typeof SCENE_ACT!=="undefined"&&SCENE_ACT[id];return s&&(!a||frAllowed(a))?`<figure class="plate scene${cls?" "+cls:""}" data-plate="scene.${esc(id)}">${s}${t?`<figcaption>${esc(t)}</figcaption>`:""}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
 /* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();

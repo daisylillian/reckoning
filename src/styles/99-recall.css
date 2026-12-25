@@ -9,7 +9,7 @@
 /* Glossary: one row of group chips, then the lines a term is named in */
 .gl-chips{margin:0 0 12px}
 .gl-more{margin:6px 0 0}
-.gl-more>summary{cursor:pointer;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.gl-more>summary{cursor:pointer;font-family:var(--f-ui);font-size:0.86rem;color:var(--muted)}
 .gl-lines{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 
 /* People: the map beside who is tied to whom */
@@ -25,7 +25,7 @@
 
 /* Whose line is it? on the line-of-the-day ticket */
 .lot-who{margin:8px 0 4px}
-.lot-ask{margin:0 0 6px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.lot-ask{margin:0 0 6px;font-family:var(--f-ui);font-size:0.88rem;color:var(--muted)}
 .lot-opts{display:flex;flex-wrap:wrap;gap:6px}
 .lot-who.said .lot-said{animation:rk-ink-in .6s ease-out both}
 @keyframes rk-ink-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -40,12 +40,12 @@
 .ts-row li:nth-child(even) .ts-stamp{transform:rotate(5deg)}
 .ts-stamp svg{width:100%;height:100%;display:block}
 .ts-item b{font-family:var(--f-head);font-size:.86rem;font-weight:500;line-height:1.15}
-.ts-item span:last-child{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.ts-item span:last-child{font-family:var(--f-ui);font-size:0.84rem;color:var(--muted)}
 .ts-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.9rem}
 
 /* From the prompt corner: a page of the prompter's book */
 .pc-book{border:1px solid var(--rule-2);padding:12px 14px;background:var(--card-0,transparent);margin:0 0 12px}
-.pc-cue{margin:0 0 8px;font-family:var(--f-mono);font-size:.82rem}
+.pc-cue{margin:0 0 8px;font-family:var(--f-lab);font-size:1.13rem;font-style:italic}
 .pc-who{font-weight:600}
 .pc-where{color:var(--muted)}
 .pc-hint{margin:0;font-family:var(--f-mono);font-size:1.25rem;line-height:1.6;letter-spacing:.06em;word-spacing:.25em}

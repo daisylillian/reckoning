@@ -6,14 +6,14 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 
 ## Round one
 **1. Shape and lettering**
-- [ ] In-page labels in the programme's own lettering (Bodoni italic), no typewriter capitals; buttons in one face; sturdy numerals; section heads without numbered boxes.
-- [ ] Phone header one row shorter.
-- [ ] One at a time: Model answers, Question decoder, Glossary, Step by step quotations, Edna's list, Trace, one theme's thread, the ties on Arcs.
-- [ ] Quieter quotation cards. Past questions: "Specimen" no longer breaks. Games page no longer wider than the window.
+- [x] In-page labels in the programme's own lettering (Bodoni italic), no typewriter capitals; buttons in one face; sturdy numerals; section heads without numbered boxes.
+- [x] Phone header one row shorter.
+- [x] One at a time: Model answers, Question decoder, Glossary, Step by step quotations, Edna's list, Trace, one theme's thread, the ties on Arcs.
+- [x] Quieter quotation cards. Past questions: "Specimen" no longer breaks. Games page no longer wider than the window.
 
 **2. Pictures**
-- [ ] A lit scene for each of the eight people and the five themes.
-- [ ] The title page: Brumley below the house, one window for each line looked at.
+- [x] A lit scene for each of the eight people and the five themes.
+- [x] The title page: Brumley below the house, one window for each line looked at.
 
 **3. New things**
 - [ ] The Brumley Evening Post: a newspaper that gets the play wrong (daily; back numbers; small ads).
@@ -38,6 +38,12 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [ ] AO4 clinic: names, apostrophes, the words pupils misspell in this essay.
 - [ ] Stretch: critics' questions, genre (morality play, whodunnit, well-made play) argued as claims.
 - [ ] A 45-minute paper to print, with two questions and lines.
+
+**Accuracy (existing content as well as new)**
+- [ ] Read every fact on the site against the play, the exam board's own pages and good histories: acts, dates, money, who knows what when, first performances, Beveridge, the vote, the Titanic.
+- [ ] Every quotation: speaker, act and moment as well as the words.
+- [ ] Every exam claim (marks, timings, levels, past questions) against the current specification and papers.
+- [ ] Readings labelled as readings; nothing stated as certain that the play leaves open.
 
 **Learning and memory**
 - [ ] Quotation of the week with a spaced return; learn a line by losing a word at a time.

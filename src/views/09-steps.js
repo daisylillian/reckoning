@@ -148,7 +148,7 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
 /* ---------- step 4: the quotations ---------- */
 function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
   return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}"><blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p><p class="sbqsay">${cover(esc(q.say))}</p>
-   <p class="sbuse"><span class="lab">Use it for</span> ${q.use.map(u=>sbIdeaChip(u[0])).join(" ")}</p>
+   <p class="sbuse"><span class="lab">Use it for</span> ${[...new Set(q.use.map(u=>u[0]))].map(sbIdeaChip).join(" ")}</p>
    <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);

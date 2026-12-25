@@ -191,4 +191,7 @@ VIEWS.edna=()=>{
   <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
   ${!tot?empty("Edna has not written her list yet"):""}
   ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""))}`};
+  ${left.length?EGG_KINDS.map(([k,t,has])=>{const ls=left.filter(e=>has(e.mech));return ls.length?panel(k,`${t} (${ls.length})`,leftList(ls)):""}).join(""):tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""}`};
+/* what is still to find, by what your hands have to do */
+const EGG_KINDS=[["do","Things to do",m=>m!=="type"&&m!=="tap"],["tap","Things to tap",m=>m==="tap"],["word","Words to type",m=>m==="type"]];
+const leftList=ls=>`<ul class="secrets">${ls.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`;

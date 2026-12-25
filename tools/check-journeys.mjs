@@ -591,6 +591,7 @@ const JOURNEYS = {
       await goto(page, "arcs.x.map");
       await page.evaluate(() => document.querySelectorAll("#main details").forEach(d => { d.open = true; }));
       ok(await page.$$eval("#main .pm3 .map-node", g => g.length) >= 6, `${w}px: the map shows the people`);
+      await page.locator('#main .tog[data-act="mapPick"][data-who=""]').click();   // Everyone; the map opens on Eva
       const all = await page.$$eval("#main .rel-item", l => l.length);
       await page.locator('#main .pm3 .map-node[data-who="sheila"]').click();
       ok(await until(page, () => document.querySelector('#main .pm3 .map-node[data-who="sheila"]').getAttribute("aria-pressed") === "true"), `${w}px: a portrait can be chosen`);
