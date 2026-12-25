@@ -69,16 +69,6 @@ ACT.pqView=b=>{V.pqV=b.dataset.v;rerender()};
 ACT.pqDot=b=>{const ks=b.dataset.ks.split(" "),i=ks.indexOf(V.pqG);V.pqG=ks[(i+1)%ks.length];rerender();const f=$$("#main .pg-d").find(x=>x.dataset.ks===b.dataset.ks&&x.getAttribute("aria-label")===b.getAttribute("aria-label"));if(f)f.focus({preventScroll:true})};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
-/* a word or two for each part of the decoder, in the order of DECODE */
-const DEC_SHORT=["Priestley","The person","The idea","How far","The method words","The bullets","The whole play"];
-VIEWS.decode=a=>{
-  const p=PQ(a)||PQL[0];const steps=DEC;
-  return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
-  ${p?`<div class="q-bar">${pqBlock(p)}<div class="no-print">${pqSelect("dec-q",p.id,false,true)}</div></div>`:""}
-  ${steps.length?oneAt("decode",steps.map((d,i)=>{const x=decItem(d,i);return {t:DEC_SHORT[i]||"Step "+(i+1),h:`<div class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</div>`}}),{num:true,label:"Parts of the question"}):empty("The decoder is not written yet")}
-  ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
-CH["dec-q"]=t=>go("decode."+t.value);
-
 /* ---------- model answers, annotated by objective ---------- */
 function annotate(text,aos){text=String(text||"");const spans=[];
   arr(aos).forEach(x=>{if(!x||!x.span)return;const i=text.indexOf(x.span);if(i>=0&&!spans.some(s=>i<s.e&&i+x.span.length>s.i))spans.push({i,e:i+x.span.length,ao:x.ao,note:x.note,k:spans.length+1})});

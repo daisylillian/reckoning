@@ -90,6 +90,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (62) A reward for the whole of Brumley lit: morning.
 - [x] (63) Title page in three named groups; theme pages on one thread.
 - [x] (64) Act pages as drawn scenes; Freeze frame (game, board, printed storyboard).
+- [x] (65) Question decoder on the question’s own words; tone notes checked against the stage directions; script order checked.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

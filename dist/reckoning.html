@@ -5007,6 +5007,34 @@ html[data-calm] .bt-pic .bts{animation:none!important}
 /* Ctrl+P on Things to print gives the sheet alone, as its Print button does */
 @media print{.view:has(.ps-sheet)>:not(.ps-sheet){display:none!important}}
 
+/* THE QUESTION DECODER: the question on its paper, each part underlined, and a thread from the part you choose to what it means */
+.dc-bar{justify-content:space-between;align-items:end;margin:0 0 12px}.row.dc-bar .qf-f{margin:0;display:flex;flex-flow:row wrap;align-items:center;gap:4px 12px;max-width:none;flex:0 1 auto}.dc-bar .qf-f .lab{margin:0;width:auto;flex:none}.dc-bar select{width:auto;max-width:min(100%,30rem)}
+.dc{position:relative;display:grid;gap:18px}
+.dc-p{background:var(--card);border:1.5px solid var(--ink);padding:18px 22px}
+.dc-p .pq-meta{margin:0 0 6px}
+.dc-q{font-family:var(--f-body);font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.95;margin:0 0 10px}
+.dc-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid var(--red);padding:0;margin:0;cursor:pointer;display:inline;text-align:left;border-radius:0}
+.dc-q .dc-w{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:3px 0 1px}
+.dc-q .dc-w:focus-visible{outline-offset:1px}.dc-w:hover{background:color-mix(in oklab,var(--card),var(--hl) 55%)}
+.dc-w[aria-pressed=true]{background:var(--red);color:var(--card)}
+.dc-left{margin:0 0 12px;line-height:2.1}.dc-left span{color:var(--muted)}.dc-left .dc-w{min-height:28px;margin-right:12px;padding:2px 3px}
+.dc-plain{border-top:1px solid var(--rule-2);padding-top:12px;font-size:1.05em;line-height:1.5}
+.dc-e{min-width:0}.dc-i{margin:0 0 14px}
+.dc-h{font-family:var(--f-head);font-weight:500;font-size:1.45rem;line-height:1.25;margin:0 0 8px}.dc-h span{color:var(--red)}
+.dc-i p{max-width:62ch}.dc-nav{align-items:center;gap:14px}
+.dc.all .dc-e{display:grid;gap:14px 34px}.dc.all .dc-i{border-top:1px solid var(--rule-2);padding-top:12px;margin:0}
+.dc-th{display:none}
+@media screen and (min-width:1101px){
+ .dc:not(.all){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 62px;align-items:start}
+ .dc.all .dc-e{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dc:not(.all) .dc-e{padding-top:14px}
+ .dc-th{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+ .dc-th path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:dc-run .8s cubic-bezier(.4,0,.2,1) both}
+}
+@keyframes dc-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html[data-calm] .dc-th path{animation:none!important}
+@media (prefers-reduced-motion:reduce){.dc-th path{animation:none!important}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -7017,6 +7045,32 @@ ev:[{qid:"q61",side:"a",note:"The last call ends the family’s relief. The stor
 {qid:"q57",side:"b",note:"A young woman accepts a share of the blame in plain words."},
 {qid:"q62",side:"both",note:"They look guilty at last. It could be the end of something, or the start."}]}
 ];
+
+/* ASKS: what each past question is asking, in plain words (the Question decoder). who and idea are the words in the question that name the
+   person and the idea, copied exactly, where the decoder could not find them for itself. The plain words are ours, never AQA's. */
+const ASKS={
+"spec-01":{idea:"change",plain:"What is Sheila like at the start, what is she like at the end, and what happens in between to cause it?"},
+"spec-02":{idea:"responsibility",plain:"Who takes the blame in this play, who will not, and what does Priestley want us to do about it?"},
+"2017-01":{idea:"unlikeable",plain:"Does Priestley want us to dislike Mrs Birling? Is there anything that makes us dislike her less?"},
+"2017-02":{idea:"ways that society could be improved",plain:"What does the Inspector say and do that shows how people could treat each other better?"},
+"2018-01":{idea:"changes his attitudes towards himself and others",plain:"By the end, does Eric see himself differently? Does he see other people differently? How much?"},
+"2018-02":{idea:"the importance of social class",plain:"What difference does class make to how people in this play are treated?"},
+"2019-01":{idea:"selfishness and its effects",plain:"Who thinks only of themselves, and what happens to other people because of it? You need both halves."},
+"2019-02":{idea:"learns important lessons about herself and society",plain:"What does Sheila find out about herself, and what does she find out about the world? You need both halves."},
+"2020-01":{who:"Mr Birling as a man",idea:"cares only for himself and his family",plain:"Is Birling as selfish as he sounds in that line? Is there anything else that he cares about?"},
+"2020-02":{who:"male characters",idea:"irresponsible",plain:"Do the men avoid the blame? Are some worse than others, and does any man accept it?"},
+"2021-01":{idea:"ideas about responsibility",plain:"What do we learn about owning up, and about not owning up, by watching Gerald?"},
+"2021-02":{idea:"society as unfair",plain:"How badly are some people treated in this society, and is anything about it fair?"},
+"2022-01":{idea:"learns important lessons about society",plain:"What does Eric learn about how people should be treated, and how sure are we that he has learnt it?"},
+"2022-02":{idea:"inequality in society leads to tragedy",plain:"Did Eva die because other people had money and power and she had none? Is that the whole reason?"},
+"2023-01":{idea:"what life is like for women",plain:"What could women do in 1912, what were they stopped from doing, and how much did it depend on money?"},
+"2023-02":{who:"older and younger characters",idea:"respond to the Inspector",plain:"How do the parents react to the Inspector, how do the young ones react, and does everybody fit the pattern?"},
+"2024-01":{idea:"ideas about social class",plain:"What does Mrs Birling show us about people who think that they are better than others?"},
+"2024-02":{idea:"the need for social change",plain:"How does Priestley use the Inspector to tell us that things cannot stay as they are?"},
+"2025-01":{who:"Gerald and Sheila",idea:"changing relationship",plain:"How are they with each other at the engagement party, after the truth about Daisy, and at the end?"},
+"2025-02":{idea:"ideas about power",plain:"Who can control other people in this play, how do they do it, and does the power ever change hands?"},
+"2026-a":{idea:"selfishness",plain:"What does Birling show us about people who put themselves first?"},
+"2026-b":{who:"female characters",idea:"ideas about responsibility",plain:"What do Sheila, Mrs Birling, Eva and Edna show us about who takes the blame and who refuses it?"}};
 
 /* Before and after (games.before): two lines by one person, compared. Engine: src/features/before.js.
    BEFORE {id, who, a, b: the earlier and later quote ids, name: a short label, turn: "turned" (the person has changed), "same" (has not) or
@@ -13358,16 +13412,6 @@ ACT.pqView=b=>{V.pqV=b.dataset.v;rerender()};
 ACT.pqDot=b=>{const ks=b.dataset.ks.split(" "),i=ks.indexOf(V.pqG);V.pqG=ks[(i+1)%ks.length];rerender();const f=$$("#main .pg-d").find(x=>x.dataset.ks===b.dataset.ks&&x.getAttribute("aria-label")===b.getAttribute("aria-label"));if(f)f.focus({preventScroll:true})};
 const qfcRow=(label,opts,cur,act)=>`<div class="qfc-r" role="group" aria-label="${esc(label)}"><span class="qfc-l">${esc(label)}</span><span class="qfc-o">${opts.map(([v,l])=>`<button type="button" class="qchipf" data-act="${act}" data-k="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</span></div>`;
 ACT.pqTheme=b=>{V.pqT=b.dataset.k;rerender();const x=$$('[data-act="pqTheme"]').find(e=>e.dataset.k===V.pqT);if(x)x.focus({preventScroll:true})};
-/* a word or two for each part of the decoder, in the order of DECODE */
-const DEC_SHORT=["Priestley","The person","The idea","How far","The method words","The bullets","The whole play"];
-VIEWS.decode=a=>{
-  const p=PQ(a)||PQL[0];const steps=DEC;
-  return `${head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.")}
-  ${p?`<div class="q-bar">${pqBlock(p)}<div class="no-print">${pqSelect("dec-q",p.id,false,true)}</div></div>`:""}
-  ${steps.length?oneAt("decode",steps.map((d,i)=>{const x=decItem(d,i);return {t:DEC_SHORT[i]||"Step "+(i+1),h:`<div class="decode-step"><h4 class="lh">${esc(x.h)}</h4><p>${rich(x.t)}</p>${x.ask?`<p class="note"><b>Ask:</b> ${rich(x.ask)}</p>`:""}${p?ta("notes.decode."+p.id+"."+((d&&d.n)||i+1),"Your answer for this question",2):""}${x.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(x.slip))}</p>`:""}</div>`}}),{num:true,label:"Parts of the question"}):empty("The decoder is not written yet")}
-  ${p?nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]]):""}`};
-CH["dec-q"]=t=>go("decode."+t.value);
-
 /* ---------- model answers, annotated by objective ---------- */
 function annotate(text,aos){text=String(text||"");const spans=[];
   arr(aos).forEach(x=>{if(!x||!x.span)return;const i=text.indexOf(x.span);if(i>=0&&!spans.some(s=>i<s.e&&i+x.span.length>s.i))spans.push({i,e:i+x.span.length,ao:x.ao,note:x.note,k:spans.length+1})});
@@ -16547,6 +16591,56 @@ ACT.cwAt=b=>{V.cwAt=b.dataset.n===""?null:+b.dataset.n;rerender()};
  const one=n=>fold(`<span class="an-a">${esc(actLabel(n.act))}</span> <span class="an-aim">${rich(n.aim,{plain:true})}</span>`,`<div class="an-g"><div><h4 class="lh">Read together</h4><p>${rich(n.read)}</p><h4 class="lh">Before you start</h4><p>${rich(n.care)}</p><h4 class="lh">Questions worth the time</h4>${plist(n.ask)}<p>${goBtn(n.go,n.gl)}</p></div>
   <div><h4 class="lh">What pupils often write</h4><dl class="an-slips">${n.slips.map(s=>`<dt>${rich(s.t)}</dt><dd>${rich(s.fix)}</dd>`).join("")}</dl><h4 class="lh">A shorter way in</h4><p>${rich(n.light)}</p><h4 class="lh">Further</h4><p>${rich(n.far)}</p></div></div>`,{cls:"an"});
  VIEWS.classroom=(a,b)=>{return _c(a,b)+(NT.length?`<section class="an-sec"><h3 class="lh">Notes for each act</h3><p class="note">Advice from the classroom, for you and not for the board.</p>${NT.map(one).join("")}</section>`:"")}}
+/* ================= THE QUESTION DECODER =================
+   #decode.<question id>: the question itself, large, with each part that matters underlined. Tap a part and a red thread runs from it to what it
+   means. Under the question are the jobs that are not in its words but still have to be done. The parts are DECODE (n 1 to 7), found in the
+   question by dcParts; ASKS gives the plain words, and the who and idea of a past question. Answers stay under notes.decode.<question id>.<n>. */
+const DC_ASK=typeof ASKS!=="undefined"?ASKS:{};
+const DC_NAME={1:"Priestley",2:"The person",3:"The idea",4:"How far",5:"The method word",6:"The bullets",7:"The whole play"};
+const DC_LEFT={1:"The question leaves Priestley out. Put him back in your first sentence.",3:"The question names no idea. Choose one, and argue it all the way through.",7:""};
+const DC_WHO=/(?:the character of )?(?:the relationship between .+? and .+?(?= to | in An|\?)|Gerald and Sheila|Mr Birling|Mrs Birling|Sheila|Eric(?: Birling)?|Gerald(?: Croft)?|(?:the )?(?<!An )Inspector(?: Goole)?|Eva(?: Smith)?|characters who are learning)/;
+/* each part as {n, at, end}, in the order of the words; two parts never overlap, and an authored part goes first */
+function dcParts(p){
+  const q=p.q,a=DC_ASK[p.id]||{},out=[],from=Math.max(0,q.search(/How (far|does|and why)/)),free=(i,e)=>i>=0&&!out.some(x=>i<x.end&&e>x.at);
+  const add=(n,i,len)=>{if(i>=0&&len&&free(i,i+len))out.push({n,at:i,end:i+len})},re=(n,r,g)=>{const m=r.exec(q.slice(from));if(m)add(n,from+m.index+(g?m[0].lastIndexOf(m[g]):0),(g?m[g]:m[0]).length)};
+  const far=q.indexOf("How far");if(far>=0)add(4,far,7);
+  add(1,q.indexOf("Priestley",a.who||a.idea?0:from),9);
+  if(a.who)add(2,q.lastIndexOf(a.who),a.who.length);else re(2,DC_WHO);
+  if(a.idea)add(3,q.lastIndexOf(a.idea),a.idea.length);
+  else{const r=[/ as (?:an? )?(.+?)(?= in An| in the play| during|\?|\.$)/,/ to (?:explore|suggest|present|promote|encourage) (.+?)(?= in An| in the play| during|\?|\.$)/,/(?:present|explore) (.+?)(?= in An| in the play| during|\?|\.$)/];for(const x of r){if(out.some(o=>o.n===3))break;re(3,x,1)}}
+  re(5,/\b(presents?|explores?|uses?|shows)\b/);
+  re(7,/An Inspector Calls|(?:in|during) the play/);
+  return out.sort((x,y)=>x.at-y.at)}
+/* the parts to work through: those in the words, then those that are not but still count. A question that names nobody has no part for a person */
+const dcList=p=>{const l=dcParts(p),has=n=>l.some(x=>x.n===n);return l.concat([1,3,7,6].filter(n=>!has(n)).map(n=>({n})))};
+/* spans, because a button cannot run on from one line to the next; the keys are at the foot of this file */
+function dcQ(p,list,cur){let out="",at=0;list.filter(x=>x.end).forEach(x=>{out+=esc(p.q.slice(at,x.at))+`<span role="button" tabindex="0" class="dc-w" data-act="dcGo" data-n="${x.n}" aria-pressed="${x.n===cur}">${esc(p.q.slice(x.at,x.end))}</span>`;at=x.end});return out+esc(p.q.slice(at))}
+const dcStep=(p,x)=>{const d=decItem(DEC.find(d=>d.n===x.n)||{},x.n-1),w=x.end?p.q.slice(x.at,x.end):"";
+  return `<div class="dc-i"><h4 class="dc-h"><span>${esc(DC_NAME[x.n])}</span>${w&&x.n!==1&&x.n!==4?` ‘${esc(w)}’`:""}</h4>${!w&&DC_LEFT[x.n]?`<p><b>${esc(DC_LEFT[x.n])}</b></p>`:""}<p>${rich(d.t)}</p>${d.ask?`<p class="note"><b>Ask:</b> ${rich(d.ask)}</p>`:""}${ta("notes.decode."+p.id+"."+x.n,"Your answer for this question",2,DC_NAME[x.n]+": your answer for this question")}${d.slip?`<p class="note"><b>A common slip:</b> ${cover(rich(d.slip))}</p>`:""}</div>`};
+VIEWS.decode=a=>{
+  const p=PQ(a)||PQL[0],top=head("Paper 2, Section A","Question decoder","Take the question apart before you write a word, so that you answer the one on the paper.");
+  if(!p||!DEC.length)return top+empty("The decoder is not written yet");
+  const l=dcList(p),s=V.dc&&V.dc.q===p.id?V.dc:(V.dc={q:p.id,n:l[0].n,all:false}),i=Math.max(0,l.findIndex(x=>x.n===s.n)),left=l.filter(x=>!x.end),k=DC_ASK[p.id];
+  return `${top}<div class="row dc-bar no-print">${pqSelect("dec-q",p.id,false,true)}<button type="button" class="btn sm" data-act="dcAll" aria-pressed="${s.all}">${s.all?"One at a time":"Show them all"}</button></div>
+  <div class="dc${s.all?" all":""}"><svg class="dc-th" aria-hidden="true" focusable="false"><path pathLength="1" d=""/></svg>
+   <section class="dc-p" aria-label="The question"><p class="pq-meta">${esc(pqLine(p))} ${pqBadge(p)}</p><p class="dc-q">${dcQ(p,l,s.all?0:l[i].n)}</p>
+    ${left.length?`<p class="dc-left"><span>Also remember:</span> ${left.map(x=>`<button type="button" class="dc-w" data-act="dcGo" data-n="${x.n}" aria-pressed="${!s.all&&x.n===l[i].n}">${esc(DC_NAME[x.n].toLowerCase().replace("priestley","Priestley"))}</button>`).join(" ")}</p>`:""}
+    ${k?`<div class="dc-plain"><b>In plain words:</b> ${cover(esc(k.plain))}</div>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</section>
+   <section class="dc-e" aria-label="What this part means">${s.all?l.map(x=>dcStep(p,x)).join(""):`${dcStep(p,l[i])}<p class="row dc-nav"><button type="button" class="btn sm" data-act="dcStep" data-v="-1"${i?"":" disabled"}>← Back</button><span role="status">${i+1} of ${l.length}</span><button type="button" class="btn sm" data-act="dcStep" data-v="1"${i<l.length-1?"":" disabled"}>Next →</button></p>`}</section></div>
+  ${nextStep([["Plan this question","Take it through Step by step.",`data-go="steps.essay.${p.id}"`],["See the models","How a question is answered at different grades.",`data-go="models${MOD.some(m=>m.qid===p.id)?"."+p.id:""}"`]])}`};
+CH["dec-q"]=t=>go("decode."+t.value);
+const dcAt=(n,sel)=>{V.dc.n=n;V.dc.all=false;const y=scrollY;rerender();scrollTo(0,y);const b=$(sel);if(b)b.focus({preventScroll:true})};
+ACT.dcGo=b=>dcAt(+b.dataset.n,`#main .dc-w[data-n="${b.dataset.n}"]`);
+ACT.dcStep=b=>{const l=dcList(PQ(V.dc.q)),i=l.findIndex(x=>x.n===V.dc.n)+(+b.dataset.v);if(l[i])dcAt(l[i].n,`#main [data-act="dcStep"][data-v="${l[i+(+b.dataset.v)]?b.dataset.v:-b.dataset.v}"]`)};
+ACT.dcAll=()=>{V.dc.all=!V.dc.all;rerender()};
+/* the thread: along under the words to the edge of the paper, then across to the explanation. Only where the two stand side by side */
+function dcThread(){const x=$("#main .dc"),w=x&&$(".dc-w[aria-pressed=true]",x),t=x&&$(".dc-th path",x),h=x&&$(".dc-h",x);if(!t)return;
+  if(!w||!h||innerWidth<1101){t.setAttribute("d","");return}
+  const o=x.getBoundingClientRect(),r=[...w.getClientRects()].pop(),c=$(".dc-p",x).getBoundingClientRect(),e=h.getBoundingClientRect(),X=c.right-o.left,y=r.bottom-o.top+1,y2=e.top-o.top+e.height/2,x2=e.left-o.left-8;
+  t.setAttribute("d",`M${r.left-o.left} ${y}H${X-18}C${X+14} ${y} ${X-6} ${y2} ${x2} ${y2}`)}
+AFTER.decode=()=>{dcThread();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dcThread)};
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("span.dc-w")){e.preventDefault();e.target.click()}});
+addEventListener("resize",()=>{if(ROUTE.v==="decode")dcThread()});
 /* ================= LUCKY DIP (a Classroom board) =================
    Seat numbers in the Inspector's hat, so that no pupil's name is ever typed in. Draw one at a time (nobody twice until the hat is empty), or deal
    the whole class into pairs, threes or fours. A tap on a number takes it out for the lesson (an absent pupil) or puts it back.

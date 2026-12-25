@@ -64,6 +64,7 @@ src/features/learn.js
 src/views/10-book-classroom.js
 src/features/notebook.js
 src/features/classword.js
+src/features/decoder.js
 src/features/dip.js
 src/features/freeze.js
 src/features/words.js

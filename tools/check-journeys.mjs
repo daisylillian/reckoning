@@ -1090,6 +1090,16 @@ const JOURNEYS = {
     await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="stairs"]'); await page.click('[data-act="srShow"]'); ok(await page.locator('.sts [data-act="srMark"]').count() === 0, "on the class board nobody is marked");
     clean(errors); await ctx.close();
   },
+  async "decoder: the question's own words open their part, and answers are kept"() {
+    const { ctx, page, errors } = await fresh(1520); await goto(page, "decode.2018-01");
+    ok(await page.locator(".dc-q .dc-w").count() === 6, "six parts are underlined in the question"); ok(/How far/.test(await page.textContent(".dc-h")), "it begins with the first");
+    ok(await until(page, () => (document.querySelector(".dc-th path").getAttribute("d") || "").length > 20), "a thread runs to the explanation");
+    await page.focus('.dc-q .dc-w[data-n="3"]'); await page.keyboard.press("Enter"); ok(/changes his attitudes/.test(await page.textContent(".dc-h")), "a part opens from the keyboard");
+    await page.fill(".dc-i textarea", "He tells the truth in the end."); await page.click('[data-act="dcStep"][data-v="1"]'); await page.click('[data-act="dcAll"]');
+    ok(await page.locator(".dc-i").count() === 7 && await page.inputValue('[data-store="notes.decode.2018-01.3"]') === "He tells the truth in the end.", "all seven at once, with the answer kept");
+    await goto(page, "decode.pr-09"); ok(/the relationship between Eva and Gerald/.test(await page.textContent('.dc-w[data-n="2"]')), "it finds the people in a practice question");
+    clean(errors); await ctx.close();
+  },
   async "scenes: tell an act from its pictures, stop the play, and print a storyboard"() {
     const { ctx, page, errors } = await fresh(390); await goto(page, "act.2");
     ok(await page.locator(".beats .bts").count() === 5, "a scene for each thing that happens");

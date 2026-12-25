@@ -108,6 +108,7 @@ Object.entries(C.HEARS || {}).forEach(([id, h]) => { if (!BY[id]) bad(`HEARS: ${
   (C.IDEAS || []).forEach(i => run(`IDEAS ${i.id}.through`, (i.through || []).map(t => t.qid).filter(Boolean)));
   (C.ACTS || []).forEach(a => run(`ACTS ${a.n}.key`, a.key || [])); (C.PEOPLE || []).forEach(p => run(`PEOPLE ${p.id}.key`, p.key || [])); }
 (C.IDEAS || []).forEach(i => (i.pastq || []).forEach(id => { if (!PQ_IDS.has(id)) bad(`IDEAS ${i.id}.pastq: ${id} is not in PASTQ`); }));
+(C.PASTQ || []).forEach(p => { const a = (C.ASKS || {})[p.id]; if (!a || !a.plain) return bad(`ASKS: ${p.id} has no plain words`); ["who", "idea"].forEach(k => { if (a[k] && !p.q.includes(a[k])) bad(`ASKS ${p.id}.${k}: “${a[k]}” is not in the question`); }); });
 (C.CHAIN || []).forEach(c => { if (c.who && !WHOS.includes(c.who)) bad(`CHAIN ${c.n}: who “${c.who}” is not a known speaker`); });
 /* the other content: shapes the views read */
 const str = (v, at) => { if (typeof v !== "string" || !v.trim()) bad(`${at}: needs text`); };

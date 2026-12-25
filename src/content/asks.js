@@ -1,0 +1,25 @@
+/* ASKS: what each past question is asking, in plain words (the Question decoder). who and idea are the words in the question that name the
+   person and the idea, copied exactly, where the decoder could not find them for itself. The plain words are ours, never AQA's. */
+const ASKS={
+"spec-01":{idea:"change",plain:"What is Sheila like at the start, what is she like at the end, and what happens in between to cause it?"},
+"spec-02":{idea:"responsibility",plain:"Who takes the blame in this play, who will not, and what does Priestley want us to do about it?"},
+"2017-01":{idea:"unlikeable",plain:"Does Priestley want us to dislike Mrs Birling? Is there anything that makes us dislike her less?"},
+"2017-02":{idea:"ways that society could be improved",plain:"What does the Inspector say and do that shows how people could treat each other better?"},
+"2018-01":{idea:"changes his attitudes towards himself and others",plain:"By the end, does Eric see himself differently? Does he see other people differently? How much?"},
+"2018-02":{idea:"the importance of social class",plain:"What difference does class make to how people in this play are treated?"},
+"2019-01":{idea:"selfishness and its effects",plain:"Who thinks only of themselves, and what happens to other people because of it? You need both halves."},
+"2019-02":{idea:"learns important lessons about herself and society",plain:"What does Sheila find out about herself, and what does she find out about the world? You need both halves."},
+"2020-01":{who:"Mr Birling as a man",idea:"cares only for himself and his family",plain:"Is Birling as selfish as he sounds in that line? Is there anything else that he cares about?"},
+"2020-02":{who:"male characters",idea:"irresponsible",plain:"Do the men avoid the blame? Are some worse than others, and does any man accept it?"},
+"2021-01":{idea:"ideas about responsibility",plain:"What do we learn about owning up, and about not owning up, by watching Gerald?"},
+"2021-02":{idea:"society as unfair",plain:"How badly are some people treated in this society, and is anything about it fair?"},
+"2022-01":{idea:"learns important lessons about society",plain:"What does Eric learn about how people should be treated, and how sure are we that he has learnt it?"},
+"2022-02":{idea:"inequality in society leads to tragedy",plain:"Did Eva die because other people had money and power and she had none? Is that the whole reason?"},
+"2023-01":{idea:"what life is like for women",plain:"What could women do in 1912, what were they stopped from doing, and how much did it depend on money?"},
+"2023-02":{who:"older and younger characters",idea:"respond to the Inspector",plain:"How do the parents react to the Inspector, how do the young ones react, and does everybody fit the pattern?"},
+"2024-01":{idea:"ideas about social class",plain:"What does Mrs Birling show us about people who think that they are better than others?"},
+"2024-02":{idea:"the need for social change",plain:"How does Priestley use the Inspector to tell us that things cannot stay as they are?"},
+"2025-01":{who:"Gerald and Sheila",idea:"changing relationship",plain:"How are they with each other at the engagement party, after the truth about Daisy, and at the end?"},
+"2025-02":{idea:"ideas about power",plain:"Who can control other people in this play, how do they do it, and does the power ever change hands?"},
+"2026-a":{idea:"selfishness",plain:"What does Birling show us about people who put themselves first?"},
+"2026-b":{who:"female characters",idea:"ideas about responsibility",plain:"What do Sheila, Mrs Birling, Eva and Edna show us about who takes the blame and who refuses it?"}};
