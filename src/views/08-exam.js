@@ -45,7 +45,7 @@ VIEWS.exam=()=>{
 /* every past question in one list, newest first: the year stands once beside its questions, and one row of chips narrows the
    list to a theme. A question you have begun says so. */
 const pqBegun=id=>{const e=nb("sbs.essay."+id);return !!e&&typeof e==="object"&&Object.values(e).some(Boolean)};
-const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p><p class="pqr-m">${esc([p.n&&p.n!=="?"?"Question "+(+p.n||p.n):"",p.focus?"Focus: "+String(p.focus).replace(/ \/ /g,", "):""].filter(Boolean).join(" · "))} ${pqBadge(p)}</p></div>
+const pqRow=p=>`<li class="pqr" data-id="${esc(p.id)}"><div><p class="pq-q">${rich(p.q)}</p><p class="pqr-m">${esc([p.n&&p.n!=="?"?"Question "+(+p.n||p.n):"",""].filter(Boolean).join(" · "))}${p.focus?`<span class="pqr-f"> · Focus: ${esc(String(p.focus).replace(/ \/ /g,", "))}</span>`:""} ${pqBadge(p)}</p></div>
    <div class="row">${goBtn("steps.essay."+p.id,pqBegun(p.id)?"Carry on":"Plan it","sm pq-go")}${goBtn("decode."+p.id,"Decode it","sm pq-lk")}${pkOf(p.id)?goBtn("games.pick."+p.id,"Pick evidence","sm pq-lk"):""}${MOD.some(m=>m.qid===p.id)?goBtn("models."+p.id,"See models","sm pq-lk"):""}</div></li>`;
 VIEWS.pastq=a=>{
   if(V.pqA!==a){V.pqA=a;if(a)V.pqV=a==="make"?"make":a==="grid"?"grid":"list"}
@@ -95,7 +95,7 @@ function essayHTML(){const e=ESY;if(!e||!arr(e.paras).length)return "";const pq=
   const paras=arr(e.paras).map((x,i)=>{const A=annotate(x.text,x.ao);
     return {t:String(x.kind||"Paragraph "+(i+1)).replace(/^Body paragraph \d+:\s*/,"").replace(/^./,c=>c.toUpperCase()),h:`<article class="essay-para"><h4 class="lh">${esc(x.kind||"Paragraph "+(i+1))}</h4><div class="model-two"><p class="model-text">${A.html}</p>${A.notes}</div></article>`}});
   return `<p class="advice-label">${badge("Teaching illustration")} ${rich(e.note||"")}</p>
-  <blockquote class="pq-focus"><p class="pq-meta">${pq?esc(pqLine(pq)):"Model question"}</p><p class="pq-q">${rich(e.q||(pq&&pq.q)||"")}</p></blockquote>
+  ${pq?"":`<blockquote class="pq-focus"><p class="pq-q">${rich(e.q||"")}</p></blockquote>`}
   ${arr(e.plan).length?fold("The plan behind it",`<ol class="list plan-list">${arr(e.plan).map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`):""}
   <div class="essay">${oneAt("essay",paras,{label:"Paragraphs of the essay"})}</div>
   ${e.why?`<h4 class="lh">Why it works</h4><p>${cover(rich(e.why))}</p>`:""}
@@ -105,15 +105,15 @@ VIEWS.models=a=>{
   const ms=MOD.filter(m=>m.qid===qid&&!isEssay(m)).sort((x,y)=>x.grade-y.grade);
   const p=PQ(qid);const guess=V.mg==="guess";const sc=nb("play.grade")||{right:0,total:0,best:0};
   const withModels=[...new Set(MOD.map(m=>m.qid).concat(ESY&&ESY.qid?[ESY.qid]:[]))].map(PQ).filter(Boolean);
-  const essay=essayHTML();
+  const essay=essayHTML(),whole=!essay||ESY.qid===qid;   // the essay answers one question, so it stands only under that one
   return `${head("Paper 2, Section A","Model answers","Paragraphs at different grades, marked up by objective. They are models to learn from, not the only way to write.")}
   ${MODN?`<p class="advice-label"><span class="badge lab-note">Teaching illustrations</span> ${rich(MODN)}</p>`:""}
   <div class="q-bar">${p?pqBlock(p):""}<div class="no-print">${withModels.length?`<label class="qf-f" for="mod-q"><span class="lab">Question</span><select id="mod-q" data-ch="mod-q">${withModels.map(x=>pqOpt(x,qid)).join("")}</select></label>`:""}</div></div>
-  <div class="row"><span class="seg" role="group" aria-label="Mode">${segBtns("setMg",V.mg||"read",[["read","Read the models"],["guess","Guess the grade"]])}</span></div>
+  ${ms.length?`<div class="row"><span class="seg" role="group" aria-label="Mode">${segBtns("setMg",V.mg||"read",[["read","Read the models"],["guess","Guess the grade"]])}</span>${whole?"":goBtn("models."+ESY.qid,"Read a whole essay","sm")}</div>`:""}
   <p class="note aokey">${[["AO1","response and quotation"],["AO2","language, form and structure"],["AO3","context"],["AO4","accuracy"]].map(([a,t])=>`<span><span class="ao-tag ao-${a}">${a}</span> ${t}</span>`).join("")}<span>Tap an underlined phrase to see its note.</span></p>
-  ${guess?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
-  ${panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?oneAt("mod."+(guess?"g.":"")+qid,(guess?guessOrder(qid,ms):ms).map((m,i)=>({t:guess?"Paragraph "+(i+1):"Grade "+m.grade,h:modelCard(m,guess,guess?null:ms[i-1])})),{label:guess?"Paragraphs":"Grades"}):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
-  ${panel("essay",(ESY&&ESY.label)||"A full model essay",essay)}
+  ${guess&&sc.total?`<p class="note" role="status">Your guesses: ${sc.right} right of ${sc.total}${sc.best?`, best run ${sc.best}`:""}.</p>`:""}
+  ${!ms.length&&whole&&essay?"":panel("paras",guess?"Guess the grade":"Paragraphs by grade",ms.length?oneAt("mod."+(guess?"g.":"")+qid,(guess?guessOrder(qid,ms):ms).map((m,i)=>({t:guess?"Paragraph "+(i+1):"Grade "+m.grade,h:modelCard(m,guess,guess?null:ms[i-1])})),{label:guess?"Paragraphs":"Grades"}):empty("No graded paragraphs for this question yet",essay&&ESY.qid===qid?" The full model essay for it is below.":" Pick another question from the list."))}
+  ${whole&&essay?panel("essay",(ESY&&ESY.label)||"A full model essay",essay):""}
   ${nextStep([p?["Plan this question","Take it through Step by step.",`data-go="steps.essay.${qid}"`]:null,["Question decoder","Take a question apart first.",`data-go="decode${qid?"."+qid:""}"`]])}`};
 CH["mod-q"]=t=>go("models."+t.value);
 ACT.setMg=b=>{V.mg=b.dataset.v;rerender()};

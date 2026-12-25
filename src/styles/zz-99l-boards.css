@@ -58,3 +58,12 @@ html[data-boardmode] #board .hinge-opts~.note{display:none}
 }
 .qfc-t{display:none}
 @media (max-width:640px){.qfc-q .qfc-t{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.qfc-t i{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.qfc-q.open .qfc-t i{transform:translateY(2px) rotate(225deg)}.qfc-q:not(.open) .qfc-r:not(.qfc-w){display:none}.qfc-q .qfc-w{order:-1}.qfc-q .qfc-w .qfc-l{display:none}.qfc-q .qfc-w .inp{flex-basis:100%;max-width:none}}
+/* phones: the scenes of an act lie side by side, to swipe; quotation cards keep what a pupil uses */
+@media (max-width:640px){
+ .beats.bt{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter);padding-bottom:8px;overscroll-behavior-x:contain}
+ .beats.bt .beat,.beats.bt[data-n="5"] .beat:last-child{scroll-snap-align:start;grid-column:auto;grid-template-columns:minmax(0,1fr)}
+ .quotes .quote .q-meta .th{display:none}
+ .pqr-f{display:none}
+}
+/* the board is dark in every lighting, so its marking pens are the light set (marks only: chips on the board keep their own colours) */
+.board mark,.board .ao-notes{--ao1:#8cc1ff;--ao2:#ff9ac9;--ao3:#a8dd7a;--ao4:#e8c06a}

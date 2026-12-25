@@ -1,5 +1,5 @@
 /* ================= VIEWS: people and ideas ================= */
-const ARC_NOTE={changes:"Is changed by the evening: look for the moment it starts.",unchanged:"Ends where they began, which is part of what the play says about them.",between:"Moves, but not all the way: the question is how far."};
+const ARC_NOTE={changes:"The evening changes this person. Look for the moment it starts.",unchanged:"The same at the end as at the start, and Priestley wants us to notice.",between:"Changes, but not all the way. The question is how far."};
 const photoDone=()=>nb("photo")||{};
 const photoGot=()=>SUSPECTS.filter(id=>PERSON(id)&&photoDone()[id]).length;
 /* one word for each act: PEOPLE[].path */
@@ -84,5 +84,5 @@ function dossierHTML(p,byAct){
   const use=p.plain||sentences(p.summary,2);
   return `<section class="dos" aria-label="${esc(p.name)} at a glance"><div class="dos-main">
     ${use?`<p class="dos-lab">Who ${p.id==="inspector"?"the Inspector":esc(firstName)} is, and why ${DOS_WRITER} put ${p.id==="eva"||p.id==="sheila"||p.id==="sybil"||p.id==="edna"?"her":"him"} in the play</p><div class="dos-use">${spoilGate(`<p>${rich(use)}</p>`,"This may give away what happens later.")}</div>`:""}
-    ${reads.length?`<p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div>`:""}
+    ${reads.length?`<p class="dos-lab">${reads.length>1?"Two ways":"One way"} to read ${p.id==="inspector"?"the Inspector":esc(firstName)}</p><div class="dos-reads">${reads.map((r,i)=>`<div class="dos-r"><span class="dos-rl">Reading ${"AB"[i]}</span><b>${esc(String(r.label||"").replace(/^(One|Another) reading:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</b><p>${rich(r.text||"")}</p></div>`).join("")}</div>`:""}
    </div>${steps?`<aside class="dos-j"><p class="dos-lab">Their journey</p><ol>${steps}</ol></aside>`:""}</section>`}

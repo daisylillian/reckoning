@@ -326,7 +326,159 @@ ao:[
 {span:"One reading is that this is genuine remorse, since nobody is making him say it",ao:"AO1",note:"The first labelled reading, tied to when he speaks."},
 {span:"anger at his parents still shelters him from what he did to Eva",ao:"AO1",note:"A rival reading, with a quotation to support it."},
 {span:"An audience in 1945, hoping for better from the young",ao:"AO3",note:"Context used to explain Priestley’s purpose."}],
-lift:"Already exploratory. If you have time, add one detail of the 1945 context (for example, the generation who had fought and now wanted a say in what came next) so the final sentence has something specific to stand on."}
+lift:"Already exploratory. If you have time, add one detail of the 1945 context (for example, the generation who had fought and now wanted a say in what came next) so the final sentence has something specific to stand on."},
+/* ---------- spec-02: responsibility ---------- */
+{qid:"spec-02",grade:4,
+text:"Priestley shows that responsibility is important in the play. Mr Birling does not think he is responsible for Eva because he says “I can’t accept any responsibility.” This shows he is selfish and only cares about his business. The Inspector is different because he says “We are responsible for each other”, which means we should all help other people. Sheila and Eric feel bad about what they did but their parents do not. Priestley was a socialist so he wanted people to look after each other.",
+ao:[
+{span:"he says “I can’t accept any responsibility.” This shows he is selfish",ao:"AO1",note:"A well-chosen line. The comment names a trait and does not look at the words."},
+{span:"The Inspector is different",ao:"AO1",note:"A comparison starts here. The next step is to say what the difference is."},
+{span:"which means we should all help other people",ao:"AO2",note:"Says what the line means. How it is put is still to come."},
+{span:"Priestley was a socialist so he wanted people to look after each other",ao:"AO3",note:"Right, and linked to the message. It could be linked to a moment as well."}],
+lift:"Put the two lines side by side. Birling says ‘I’ and the Inspector says ‘we’. Say what that difference shows."},
+{qid:"spec-02",grade:6,
+text:"Priestley explores responsibility by setting two people’s words against each other. Birling tells the young men that “a man has to mind his own business and look after himself and his own”. The phrase “has to” makes selfishness sound like a rule that sensible people follow, and “his own” draws a line round the family so that workers like Eva are left outside it. He has hardly finished when the doorbell rings, so Priestley makes the Inspector’s arrival feel like an answer. At the end of his visit the Inspector says “We are responsible for each other”, and the pronoun “We” rubs out the line that Birling drew. An audience in 1945 had just been through a war in which people had to depend on one another, so many of them would see Birling’s idea as out of date and dangerous.",
+ao:[
+{span:"setting two people’s words against each other",ao:"AO1",note:"One clear idea that holds the whole paragraph together."},
+{span:"“has to” makes selfishness sound like a rule that sensible people follow",ao:"AO2",note:"Two small words, and what they do."},
+{span:"Priestley makes the Inspector’s arrival feel like an answer",ao:"AO2",note:"Timing is a method in a play. This says what the timing means."},
+{span:"the pronoun “We” rubs out the line that Birling drew",ao:"AO2",note:"Comes back to the first quotation, so the two are really compared."},
+{span:"had just been through a war in which people had to depend on one another",ao:"AO3",note:"Context that explains how the audience would react."}],
+lift:"Ask who does accept responsibility, and whether it lasts. One sentence on Sheila or Eric after the Inspector has gone would take the argument further."},
+{qid:"spec-02",grade:8,
+text:"Priestley explores responsibility as something people are quick to see in others and slow to see in themselves. Birling’s “I can’t accept any responsibility” uses the verb “accept”, as though responsibility were a parcel he could refuse at the door. Sybil goes further and passes it on. “Go and look for the father of the child. It’s his responsibility” is a perfectly good principle, and Priestley lets her repeat it until the audience can see where it will land. When Eric walks in, the rule she made for a stranger applies to her son. The structure does the arguing here, because both parents are given time to explain why somebody else is to blame. Against this Priestley sets the Inspector’s “chain of events”, an image in which every link holds the next. For people in 1945, choosing what kind of country should follow the war, the question of whose job it was to look after the poor was a practical one, and the play answers that it belongs to everybody on the chain.",
+ao:[
+{span:"something people are quick to see in others and slow to see in themselves",ao:"AO1",note:"A thesis with a pattern in it, which the evidence can then prove."},
+{span:"as though responsibility were a parcel he could refuse at the door",ao:"AO2",note:"Takes one verb seriously and shows what it lets Birling do."},
+{span:"the rule she made for a stranger applies to her son",ao:"AO2",note:"Explains the dramatic irony without needing to name it."},
+{span:"The structure does the arguing here",ao:"AO2",note:"Moves from single words to the shape of the play."},
+{span:"the question of whose job it was to look after the poor was a practical one",ao:"AO3",note:"Context that belongs to this question and to no other."}],
+lift:"Test your own thesis. Eric and Sheila do accept blame. Does that weaken the argument, or does Gerald’s last line show that accepting it once is not enough?"},
+{qid:"spec-02",grade:9,
+text:"Priestley makes responsibility a matter of grammar, because the play turns on who says “I” and who says “we”. Birling’s “I can’t accept any responsibility” keeps him separate, and Sybil’s “I accept no blame for it at all” almost repeats him, so that husband and wife refuse in nearly the same words. The Inspector’s last speech begins its sentences with “We”, and Eric, who has the most to hide, is the one who takes the word up: “we all helped to kill her – and that’s what matters”. One reading is that this is the play’s answer, and that the young have learned to speak for more than themselves. Another is less comfortable. If everybody is responsible, nobody in particular has to pay. Priestley seems aware of the danger, because the Inspector says “each of you” before he says “We”: he tells them that “each of you helped to kill her” and only then widens the lesson to “millions and millions and millions of Eva Smiths and John Smiths”. Shared responsibility in this play is built out of separate confessions. That would have mattered in 1945, when it was possible to vote for a fairer country and still go home feeling that somebody else would see to it.",
+ao:[
+{span:"the play turns on who says “I” and who says “we”",ao:"AO1",note:"A thesis that is also a way of reading the whole play."},
+{span:"husband and wife refuse in nearly the same words",ao:"AO2",note:"Hears an echo between two acts and says what it shows."},
+{span:"the young have learned to speak for more than themselves",ao:"AO1",note:"The first reading, tied to one pronoun."},
+{span:"If everybody is responsible, nobody in particular has to pay",ao:"AO1",note:"A rival reading that really does push against the first."},
+{span:"the Inspector says “each of you” before he says “We”",ao:"AO2",note:"The order of the words settles the argument, so method and idea work together."},
+{span:"it was possible to vote for a fairer country and still go home feeling that somebody else would see to it",ao:"AO3",note:"Context used to say what the play asks of its first audiences."}],
+lift:"Already exploratory. The risk at this level is that ideas outrun evidence, so check that every idea has a moment in the play under it."},
+
+/* ---------- 2023-01: life for women ---------- */
+{qid:"2023-01",grade:4,
+text:"Priestley shows that life was hard for women in 1912. Eva Smith works in a factory for low pay and when she asks for more money she gets sacked. Then Sheila gets her sacked from the shop because she was jealous. Eva has no money left so she has to depend on men like Gerald. Sheila says “these girls aren’t cheap labour – they’re people” which shows that women were treated badly at work. In 1912 women did not have the vote so they did not have much power.",
+ao:[
+{span:"when she asks for more money she gets sacked",ao:"AO1",note:"Accurate, and it fits the question. So far it tells the story."},
+{span:"she has to depend on men like Gerald",ao:"AO1",note:"A real idea about women’s lives, and the best sentence here to build on."},
+{span:"which shows that women were treated badly at work",ao:"AO1",note:"The quotation is a good one. The comment could be written without it."},
+{span:"In 1912 women did not have the vote",ao:"AO3",note:"True of general elections. Which moment in the play does it help to explain?"}],
+lift:"Stay with one moment. Look at ‘cheap labour’ and say what it turns the women into. Then say what choices Eva had left."},
+{qid:"2023-01",grade:6,
+text:"Priestley shows that in 1912 a working woman’s life could depend on what other people decided to do with it. Eva loses her place at the factory because she asks for more, and at Milwards because Sheila is in a bad temper. When Sheila tells her father that “these girls aren’t cheap labour – they’re people”, the word “cheap” shows how he sees them: as a cost, like coal. Priestley never brings Eva on to the stage, so the audience hears about her life from the people who damaged it, and we notice that nobody thought of asking her. A young woman without family or savings had little help from the state in 1912 if she lost her job. That is why each small decision by a Birling matters so much to Eva, and so little to them.",
+ao:[
+{span:"a working woman’s life could depend on what other people decided to do with it",ao:"AO1",note:"Answers ‘what life is like’ with an idea, and the paragraph keeps to it."},
+{span:"the word “cheap” shows how he sees them: as a cost, like coal",ao:"AO2",note:"One word, explained with a picture of its own."},
+{span:"Priestley never brings Eva on to the stage",ao:"AO2",note:"A choice that only a playwright can make, and what it makes us notice."},
+{span:"had little help from the state in 1912 if she lost her job",ao:"AO3",note:"The fact explains why losing a job was so dangerous."},
+{span:"matters so much to Eva, and so little to them",ao:"AO1",note:"Finishes on the question, with a contrast that sums up the paragraph."}],
+lift:"The question says ‘women’, and this is nearly all about Eva. What is life like for Sheila or Mrs Birling, who have money and still have limits?"},
+{qid:"2023-01",grade:8,
+text:"Priestley presents life for women in 1912 as narrow at every level of society, though some pay far more for it than others. Sheila is introduced as “very pleased with life and rather excited”, and what excites her is a ring: marriage is the one future that anyone at the table imagines for her. When she hands the ring back and says “You and I aren’t the same people who sat down to dinner here”, she is turning down the only plan that has been made for her. Eva has no such safety. The men describe her by how she looked or by what she gave them. Eric’s “she was pretty and a good sport” is the worst of these, because the cheerful slang hides the fact that he forced his way into her lodgings, and Gerald’s “intensely grateful” tells us how much power he had. Priestley puts two young women into one play, one who can afford to say no and one who could not. An audience in 1945 had seen women do the jobs that men had left to fight, and would have been less willing to believe that any of this was natural.",
+ao:[
+{span:"narrow at every level of society, though some pay far more for it than others",ao:"AO1",note:"Covers all the women in the play and keeps the difference between them."},
+{span:"marriage is the one future that anyone at the table imagines for her",ao:"AO3",note:"Context read out of the scene, with no separate history lesson."},
+{span:"the cheerful slang hides the fact that he forced his way into her lodgings",ao:"AO2",note:"Says what the tone is covering up."},
+{span:"one who can afford to say no and one who could not",ao:"AO1",note:"The comparison becomes the argument."},
+{span:"had seen women do the jobs that men had left to fight",ao:"AO3",note:"A particular reason why this audience might see it differently."}],
+lift:"Bring in Mrs Birling, who has power over other women and uses it against them. Does she prove your argument, or spoil it?"},
+{qid:"2023-01",grade:9,
+text:"Priestley presents women’s lives in 1912 as something that other people put into words for them. Eva is the clearest case. She is Eva Smith to Birling, “Daisy Renton” to Gerald, and to Sybil she is one of the “Girls of that class –”, so that by the end of Act 2 the audience has met several descriptions and no woman. One reading is that her absence lets her stand for everybody in her position, and the Inspector’s “millions and millions and millions of Eva Smiths and John Smiths” supports this, although it is worth noticing that he adds a man. Another is that Priestley is showing how people are silenced, since all we have of Eva’s own words is “a sort of diary”, and we hear about that from the Inspector. The women who do speak are not free either. Sybil has a voice, and uses it to say about girls like Eva what the men around her already think. Sheila’s parents try to send her out of the room, and it is when she chooses her own words, “It frightens me the way you talk”, that she stops being treated as a child. By 1945 women had had the vote on the same terms as men for seventeen years, and many had worked through two wars. Priestley could expect them to hear how often, in this house, a woman is spoken for.",
+ao:[
+{span:"something that other people put into words for them",ao:"AO1",note:"An unexpected answer to ‘what life is like’, and one that can be proved."},
+{span:"the audience has met several descriptions and no woman",ao:"AO2",note:"Turns a fact about the cast into a point about meaning."},
+{span:"although it is worth noticing that he adds a man",ao:"AO1",note:"Checks the evidence against the claim, and is honest about it."},
+{span:"all we have of Eva’s own words is “a sort of diary”",ao:"AO2",note:"A small detail that carries the second reading."},
+{span:"it is when she chooses her own words",ao:"AO1",note:"Brings the thesis back in a new character."},
+{span:"By 1945 women had had the vote on the same terms as men for seventeen years",ao:"AO3",note:"An exact fact, used to say how this audience would listen."}],
+lift:"Already exploratory. To make it tighter, choose two of the three women and give the time you save to one more word of Sybil’s."},
+
+/* ---------- 2025-01: Gerald and Sheila ---------- */
+{qid:"2025-01",grade:4,
+text:"At the start of the play Gerald and Sheila are happy because they are getting engaged. Sheila is “very pleased with life and rather excited” and Gerald gives her a ring. Then Sheila finds out that he had an affair with Daisy Renton so she gives the ring back to him. This shows that she is upset and does not trust him any more. At the end Gerald asks her to take the ring again but she says “No, not yet. It’s too soon. I must think.” This shows that their relationship has changed. In 1912 men had more power than women in a marriage.",
+ao:[
+{span:"Sheila is “very pleased with life and rather excited” and Gerald gives her a ring",ao:"AO1",note:"A good place to start, with a quotation that shows how things stood."},
+{span:"so she gives the ring back to him",ao:"AO2",note:"The ring is a strong choice. So far it is only part of the story."},
+{span:"This shows that their relationship has changed",ao:"AO1",note:"This repeats the question. Say how it has changed."},
+{span:"In 1912 men had more power than women in a marriage",ao:"AO3",note:"Useful, if it is joined to something that Gerald or Sheila does."}],
+lift:"Write about the ring as something the audience watches. It goes on, it comes off, and it is held out again. What is different each time?"},
+{qid:"2025-01",grade:6,
+text:"Priestley shows the relationship between Gerald and Sheila changing from a match that pleases their parents into something more honest. Even at the start there is a warning. Sheila teases Gerald about last summer, “when you never came near me”, and it sounds light, but the audience remembers it when his affair comes out. In Act 2 she calls him “the wonderful Fairy Prince”, a sarcastic picture from a children’s story, which shows that she can see how much he enjoyed being Daisy’s hero. When she gives back the ring, the prop that stood for the whole engagement becomes a sign that it was built on a lie. For families like these in 1912 a marriage could also join two businesses, so her decision costs her father something as well as Gerald.",
+ao:[
+{span:"from a match that pleases their parents into something more honest",ao:"AO1",note:"Says what the relationship changes from, and what it changes to."},
+{span:"it sounds light, but the audience remembers it when his affair comes out",ao:"AO2",note:"Links two acts and shows how Priestley prepares us."},
+{span:"a sarcastic picture from a children’s story",ao:"AO2",note:"Tone and image explained together."},
+{span:"the prop that stood for the whole engagement becomes a sign that it was built on a lie",ao:"AO2",note:"Reads an object on stage for its meaning."},
+{span:"a marriage could also join two businesses",ao:"AO3",note:"Context that shows what is at stake in giving back a ring."}],
+lift:"Follow them to the end. He holds the ring out again in Act 3. What has she learned by then, and has he learned the same?"},
+{qid:"2025-01",grade:8,
+text:"Priestley presents Gerald and Sheila as a couple who become more honest with each other just as they stop being engaged. Their first conversation is careful. Her “when you never came near me” is a question disguised as a joke, and he answers it with an excuse about work. In Act 2 the Inspector’s questions do what courtship has not done, and Sheila tells him “You and I aren’t the same people who sat down to dinner here.” The phrase “You and I” is generous, since it takes in her own guilt over Milwards as well as his over Daisy, and for a moment they are equals. Priestley then pulls them apart. Once Gerald believes that the Inspector was a fraud he says “Everything’s all right now, Sheila”, where “now” means that the truth can be cleared away like the dinner things. She has changed, and he would like to go back. In 1912 her parents think him an excellent match. An audience in 1945, after years in which many couples had been parted by the war, would know how hard it is to pick up where you left off.",
+ao:[
+{span:"become more honest with each other just as they stop being engaged",ao:"AO1",note:"A thesis with a surprise in it, and the whole paragraph follows from it."},
+{span:"a question disguised as a joke",ao:"AO2",note:"Hears what lies under a light line."},
+{span:"it takes in her own guilt over Milwards as well as his over Daisy",ao:"AO2",note:"Three plain words, read closely."},
+{span:"“now” means that the truth can be cleared away like the dinner things",ao:"AO2",note:"One word shows that he has not changed."},
+{span:"after years in which many couples had been parted by the war",ao:"AO3",note:"Context chosen for this question about a relationship."}],
+lift:"Say what their story does to the end of the play. She does not say no. Why might Priestley leave it there?"},
+{qid:"2025-01",grade:9,
+text:"Priestley uses the engagement to test whether a private promise can survive the truth, and he uses the ring to show us the result. In Act 1 Sheila says that she will never let it out of her sight. In Act 2 she gives it back, and in Act 3 Gerald holds it out as though the evening could be run backwards. The object is the same each time and its meaning has moved. Her reply, “No, not yet. It’s too soon. I must think”, is three sentences of three words each, as even as somebody keeping her voice steady. One reading is that she is wavering, and that “not yet” shows comfort pulling her back, so that Priestley is being realistic about how hard it is to give up a secure life. Another is that the refusal to decide is itself the change: the girl who was “very pleased with life” at dinner now wants to think before she takes what she is offered. Gerald is “the easy well-bred young man-about-town” when we meet him and he is easy again at the end, which is why he cannot see what the difficulty is. Moments later the telephone rings, and the question is left open. In 1945, when many people were looking again at promises made before the war, Priestley lets his audience see that a relationship can be saved too quickly.",
+ao:[
+{span:"to test whether a private promise can survive the truth",ao:"AO1",note:"Gives the relationship a job to do in the play."},
+{span:"The object is the same each time and its meaning has moved",ao:"AO2",note:"Three moments, one prop, one clear point about structure."},
+{span:"three sentences of three words each",ao:"AO2",note:"Notices the rhythm of the line, then says what it sounds like."},
+{span:"One reading is that she is wavering",ao:"AO1",note:"The first reading, resting on two words."},
+{span:"the refusal to decide is itself the change",ao:"AO1",note:"The second reading uses the same line and turns it round."},
+{span:"when many people were looking again at promises made before the war",ao:"AO3",note:"Careful context. It says ‘many people’ and does not claim to know what everyone felt."}],
+lift:"Already exploratory. It could say in so many words which reading it prefers, since the examiner will want your judgement as well as the choices."},
+
+/* ---------- 2023-02: older and younger characters ---------- */
+{qid:"2023-02",grade:4,
+text:"The older characters and the younger characters act differently towards the Inspector. Mr Birling is rude to the Inspector and tells him how important he is. He says “I can’t accept any responsibility.” Mrs Birling also does not think she has done anything wrong. Sheila is different because she is upset and says she is sorry, and Eric admits what he did as well. This shows that younger people were more caring than older people. Priestley thought young people could change things after the war.",
+ao:[
+{span:"Mr Birling is rude to the Inspector and tells him how important he is",ao:"AO1",note:"Right, and it answers ‘respond’. Which moment shows it?"},
+{span:"Mrs Birling also does not think she has done anything wrong",ao:"AO1",note:"True. Her own line about blame would prove it."},
+{span:"This shows that younger people were more caring than older people",ao:"AO1",note:"An overall point, which is good. Is it true of Gerald?"},
+{span:"Priestley thought young people could change things after the war",ao:"AO3",note:"A sense of Priestley’s purpose, ready to be joined to a character."}],
+lift:"Choose one person from each side and compare how they speak. Birling’s ‘can’t’ and Sheila’s ‘never’ would be a good pair."},
+{qid:"2023-02",grade:6,
+text:"Priestley shows the older Birlings treating the Inspector as a nuisance and the younger ones treating him as somebody worth listening to. Sheila answers him in plain words: “I’ll never, never do it again to anybody.” The repeated “never” sounds like a promise, and it is one that he has not asked for. In the next act her mother tells him “I did nothing I’m ashamed of or that won’t bear investigation”, where the formal language sounds like a statement to a committee, as if she were the one in charge. Because Priestley puts Sheila’s response first, the audience has something to measure her mother against. In 1912 children were expected to respect their parents’ judgement, so it is striking that the daughter sees further than the mother. This suggests to a 1945 audience that age and position do not make people wise.",
+ao:[
+{span:"treating the Inspector as a nuisance and the younger ones treating him as somebody worth listening to",ao:"AO1",note:"A clear contrast that uses the word ‘respond’ properly."},
+{span:"The repeated “never” sounds like a promise, and it is one that he has not asked for",ao:"AO2",note:"Repetition, its sound, and what it tells us about her."},
+{span:"the formal language sounds like a statement to a committee",ao:"AO2",note:"Links how Sybil talks to who she is."},
+{span:"Because Priestley puts Sheila’s response first",ao:"AO2",note:"A simple point about order that does real work."},
+{span:"In 1912 children were expected to respect their parents’ judgement",ao:"AO3",note:"Explains why the contrast would have been surprising."}],
+lift:"Where does Gerald belong? He is young, but at the end he sides with the parents. Using him would make the argument less tidy and more true."},
+{qid:"2023-02",grade:8,
+text:"Priestley presents the generations as hearing different questions from the same man. The older Birlings think that the Inspector is asking about facts, and facts can be denied: Arthur’s “I can’t accept any responsibility” and Sybil’s “I accept no blame for it at all” are answers for a court. Sheila thinks that he is asking what kind of person she is. Her warning to Gerald, “I hate to think how much he knows that we don’t know yet”, shows that she has understood his method, and the pronoun “we” already counts her among the guilty. The difference is clearest when he has gone. Birling sneers at “the famous younger generation who know it all”, although his children have just admitted how little they knew. Priestley then complicates the pattern with Gerald, who is young and sides with the old as soon as he can argue that the Inspector was a fraud, so that age turns out to matter less than having something to protect. For an audience in 1945, who had seen one generation fight a war that another had failed to prevent, that is a pointed choice.",
+ao:[
+{span:"hearing different questions from the same man",ao:"AO1",note:"Finds the reason behind the different responses."},
+{span:"are answers for a court",ao:"AO2",note:"Puts a name to the way both parents speak."},
+{span:"the pronoun “we” already counts her among the guilty",ao:"AO2",note:"A tiny word used to show a whole attitude."},
+{span:"although his children have just admitted how little they knew",ao:"AO2",note:"Explains why Birling’s sneer is ironic."},
+{span:"age turns out to matter less than having something to protect",ao:"AO1",note:"Changes the argument when the evidence asks for it."},
+{span:"who had seen one generation fight a war that another had failed to prevent",ao:"AO3",note:"Context about generations, for a question about generations."}],
+lift:"Weigh Eric more carefully. His answer to the Inspector is honest, and what he is being honest about is one of the worst things in the play."},
+{qid:"2023-02",grade:9,
+text:"Priestley sets up a contest between the generations and then makes it harder to judge. At first the sides are clear. The parents answer the Inspector with their position: Birling mentions that he knows the Chief Constable, and Sybil declares “I did nothing I’m ashamed of”, so that rank is offered in place of an answer. The young answer with themselves. Sheila’s “if I could help her now, I would –” is cut off by the Inspector because nothing useful could follow it, and her unfinished sentence is more honest than anything her mother completes. Yet Priestley gives the fairest question about the workers to Eric, “Why shouldn’t they try for higher wages?”, before we learn how badly he has treated one of them. One reading is that the young are better because they can still be ashamed, and shame is where change begins. Another is that they have had less time to practise, and Gerald, who is only about thirty, shows how soon the habit sets. The Inspector says that the young are easier to impress, but he leaves before anybody can see whether the impression will last. In 1945 the audience held people who remembered 1912 and people young enough to have just come home from the war, and the play asks each half to look hard at the other.",
+ao:[
+{span:"sets up a contest between the generations and then makes it harder to judge",ao:"AO1",note:"A thesis that promises a turn, and then keeps the promise."},
+{span:"rank is offered in place of an answer",ao:"AO2",note:"Sums up a way of speaking shared by two characters."},
+{span:"her unfinished sentence is more honest than anything her mother completes",ao:"AO2",note:"Reads a dash as part of the argument."},
+{span:"before we learn how badly he has treated one of them",ao:"AO2",note:"Uses the order of events to trouble a simple view of Eric."},
+{span:"Another is that they have had less time to practise",ao:"AO1",note:"A second reading that is a real challenge to the first."},
+{span:"the audience held people who remembered 1912 and people young enough to have just come home from the war",ao:"AO3",note:"Puts both generations in the theatre as well as on the stage."}],
+lift:"Already exploratory. If time is short, keep Eric and Gerald, since they are what lifts this above a list of who is sorry and who is not."}
 ];
 
 const ESSAY={
@@ -337,7 +489,7 @@ q:"How does Priestley use the Inspector to suggest the need for social change in
 plan:["Thesis: the Inspector argues for change by making responsibility visible, then tests whether anyone has really changed.","Beginning: arrival, light and sound, and the contrast with Birling’s creed.","Method: one person at a time, and the chain of events.","Turn: Sybil and the trap, and what the Inspector refuses to do.","End: the one body speech, the warning, and the telephone.","Stretch: is the Inspector reliable? Does that weaken the case for change?"],
 paras:[
 {kind:"Introduction",text:"Priestley uses the Inspector to suggest that social change is needed by letting us watch one family being asked to change: he arrives, interrupts, interrogates and leaves, and the play tests whether his lesson lasts without him. Written in 1944 to 1945 and set in 1912, the play lets a 1945 audience, thinking about what kind of peace to build, watch a household that thinks it needs no change. In a house where everyone relies on rank, he relies on attention, and that is why his argument for change still holds when the family begins to doubt who he is.",
- ao:[{span:"letting us watch one family being asked to change",ao:"AO1",note:"A thesis about method, not a list of techniques."},{span:"Written in 1944 to 1945 and set in 1912",ao:"AO3",note:"Distinguishes composition from setting, as the exam rewards."}]},
+ ao:[{span:"letting us watch one family being asked to change",ao:"AO1",note:"Says in one phrase how the Inspector is used. The rest of the essay proves it."},{span:"Written in 1944 to 1945 and set in 1912",ao:"AO3",note:"Keeps the date of writing apart from the date of the setting."}]},
 {kind:"Body paragraph 1: the interruption",text:"Priestley begins with the creed the Inspector must answer. Birling’s maxim, “a man has to mind his own business and look after himself and his own”, is built from the modal “has to”, which turns selfishness into duty. At that moment the stage directs a sound, “We hear the sharp ring of a front door bell”, and the light turns “brighter and harder”. The timing makes the point: the outside world arrives just as Birling is saying that it need not matter, so change is shown as something that comes to the door whether or not the family is ready. The Inspector’s entrance, with “an impression of massiveness, solidity and purposefulness”, completes the answer, because his weight owes nothing to the rank that Birling prizes.",
  ao:[{span:"the modal “has to”, which turns selfishness into duty",ao:"AO2",note:"Close reading of grammar."},{span:"The timing makes the point",ao:"AO2",note:"Interprets sound cue and structure as meaning."},{span:"change is shown as something that comes to the door",ao:"AO1",note:"Keeps the paragraph tied to the question."}]},
 {kind:"Body paragraph 2: method as message",text:"The Inspector’s method suggests what a changed society would require. “One person and one line of inquiry at a time” sounds like tidiness, but by questioning separately he breaks the family’s habit of closing ranks; the same man then widens the lens with “A chain of events”, a minor sentence with no verb that carries the weight of a title. The metaphor of a chain makes responsibility structural: pull one link and the rest move. This is Priestley’s case for change in miniature, because a society that is a chain cannot treat its weakest link as someone else’s business. Birling’s reply, “I can’t accept any responsibility”, turns on a modal, ‘can’t’, which makes refusal sound like inability. The Inspector does not argue with him; he moves on to the next link.",
@@ -349,7 +501,7 @@ paras:[
 {kind:"Conclusion",text:"Priestley therefore uses the Inspector to show change being demanded, resisted and half-accepted. The doubt about who he is strengthens the case, because a call for change that does not depend on a police badge cannot be dismissed on a technicality. For a 1945 audience thinking about how to build a peace, finding one culprit would have been easier; the play asks them to look at how a whole society treats the people it employs, serves and turns away.",
  ao:[{span:"a call for change that does not depend on a police badge cannot be dismissed on a technicality",ao:"AO1",note:"Resolves the question’s tension with a judgement."},{span:"For a 1945 audience thinking about how to build a peace",ao:"AO3",note:"Context used for purpose in the final sentence."}]}
 ],
-why:"It never retells the plot; every paragraph begins with a claim about change; each quotation is followed by a comment on a word, a sentence shape or a stage action; context is used to explain purpose; and rival readings appear where the play really supports them, not for show."
+why:"It never retells the plot; every paragraph begins with a claim about change; each quotation is followed by a comment on a word, a sentence shape or a stage action; context is used to explain purpose; and a second reading appears only where the play really supports it."
 };
 
 /* what each past question was about, for the picture on Past questions: people by id, themes by id. A question that names no person has only a theme.
