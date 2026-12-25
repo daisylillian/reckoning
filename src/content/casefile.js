@@ -40,25 +40,25 @@ const KNOWS=[
   ask:"Why might Priestley refuse to explain the Inspector, even at the very end?"}
 ];
 
-/* Echoes: lines that answer each other across the play. a and b are quote ids; what explains the changed words. */
+/* Echoes: lines that answer each other across the play. a and b are quote ids; same is the words that come back, one phrase from each line; what explains the change. */
 const ECHOES=[
- {id:"earth",a:"q24",b:"q25",title:"The earth",what:"Birling uses «the earth» to sneer at workers who want too much. The Inspector picks up the same phrase and turns it round: asking is honest, «take» is what the powerful do.",ask:"Who, in the play, takes the earth?"},
- {id:"knight",a:"q10",b:"q48",title:"The knighthood",what:"Birling’s prize in Act 1 becomes Eric’s accusation in Act 3. The same word now sounds small and selfish beside a death.",ask:"What does «now» do in Eric’s question?"},
- {id:"body",a:"q13",b:"q54",title:"Looking after his own",what:"Birling’s «look after himself and his own» is answered by the Inspector’s «members of one body». One shuts the family door; the other opens it to everyone.",ask:"Which single word in each line carries its argument?"},
- {id:"blame",a:"q27",b:"q44",title:"No blame",what:"Husband and wife say almost the same thing, an act apart. The echo shows how fixed the older generation are: they do not change, they repeat.",ask:"Why might Priestley give the parents such similar words?"},
- {id:"kill",a:"q51",b:"q49",title:"Helped to kill her",what:"The Inspector’s verdict «each of you helped to kill her» comes back in Eric’s mouth as «we all helped to kill her». His «we» shows he has accepted it.",ask:"What changes when «you» becomes «we»?"},
- {id:"ring",a:"q60",b:"q59",title:"All right now?",what:"Gerald offers the ring back as if the evening can be undone. Sheila’s short sentences refuse to return to the dinner party.",ask:"How does the length of Sheila’s sentences show her thinking?"},
- {id:"light",a:"q02",b:"q17",title:"The lighting",what:"The stage directions echo each other: «pink and intimate» before the Inspector, «brighter and harder» once he arrives. The light itself changes sides.",ask:"What could each lighting say about how the family see themselves?"}
+ {id:"earth",a:"q24",b:"q25",title:"The earth",same:["the earth","the earth"],ask:"Who, in the play, takes the earth?",what:"Birling uses «the earth» to laugh at workers who want too much. The Inspector picks up his words and changes the verb. Asking is honest. The people who «take» it are the ones with power."},
+ {id:"knight",a:"q10",b:"q48",title:"The knighthood",same:["knighthood","knighthood"],ask:"What does «now» do in Eric’s question?",what:"In Act 1 the knighthood is what Birling is looking forward to. In Act 3 Eric throws the word back at him. It sounds small now that a girl is dead."},
+ {id:"body",a:"q13",b:"q54",title:"Looking after his own",same:["his own","one body"],ask:"Which single word in each line carries its argument?",what:"Birling’s world stops at the family: «himself and his own». The Inspector’s has no edge to it: we are all «one body»."},
+ {id:"blame",a:"q27",b:"q44",title:"No blame",same:["responsibility","blame"],ask:"Why might Priestley give the parents such similar words?",what:"Husband and wife say almost the same thing, an act apart. Neither has listened to anything that happened in between."},
+ {id:"kill",a:"q51",b:"q49",title:"Helped to kill her",same:["helped to kill her","helped to kill her"],ask:"What changes when «you» becomes «we»?",what:"Eric repeats the Inspector’s words to his parents after the Inspector has gone. He changes «you» to «we», and so he includes himself."},
+ {id:"ring",a:"q60",b:"q59",title:"All right now?",same:["now","not yet"],ask:"How do Sheila’s three short sentences show her thinking?",what:"Gerald says that it is over «now». Sheila says «not yet». He wants to go back to the dinner, and she cannot."},
+ {id:"light",a:"q02",b:"q17",title:"The lighting",same:["intimate","harder"],ask:"What could each kind of light say about the way the family see themselves?",what:"Two stage directions, one before the Inspector and one as he arrives. The soft light flatters the family. The hard light lets us see them."}
 ];
 
 /* Old line, new question: a familiar quotation, an unexpected question, and the words that answer it. pick lists the key words (as they appear). */
 const NEWQ=[
- {qid:"q54",ask:"How could this line be about the Birling family itself, not just society?",pick:["one body","each other"],why:"One reading: a family is the smallest «one body». The Birlings live together but have kept their secrets from each other all evening."},
- {qid:"q25",ask:"What does this line suggest about how the rich get their wealth?",pick:["take"],why:"One reading: «take» hints that profit like Birling’s is taken from people like Eva, not simply earned."},
- {qid:"q26",ask:"How does this line show Sheila changing before her own part is revealed?",pick:["But","people"],why:"One reading: «But» is Sheila contradicting her father for the first time, and «people» puts the girls back into the human race."},
- {qid:"q43",ask:"How is this line really about parents and children?",pick:["father","child","his responsibility"],why:"One reading: Sybil talks about «the father of the child» as a stranger, when the father is her own child. Her words judge her parenting."},
- {qid:"q13",ask:"What does this line suggest about how Birling sees his own family?",pick:["his own"],why:"One reading: «his own» sounds like property. Family, for Birling, is something to look after the way you look after a business."},
- {qid:"q37",ask:"How is this line about time?",pick:["aren’t the same","sat down to dinner"],why:"One reading: Sheila measures the change in a single evening. The past tense of «sat down to dinner» already feels long ago."}
+ {qid:"q54",ask:"How could this line be about the Birlings’ own family?",pick:["one body","each other"],why:"One reading: a family should be «one body», but the Birlings have been keeping secrets from «each other» for months."},
+ {qid:"q25",ask:"What does this line suggest about how the rich get their wealth?",pick:["take"],why:"One reading: Birling thinks that he earned his money. «take» suggests that some of it came out of Eva’s wages."},
+ {qid:"q26",ask:"How does this line show Sheila changing before her own part is revealed?",pick:["But","people"],why:"One reading: she begins with «But», so she is contradicting her father, and «people» is the word he has avoided."},
+ {qid:"q43",ask:"How is this line really about parents and children?",pick:["father","child","his responsibility"],why:"One reading: Mrs Birling thinks that «the father» is a stranger. He is her own «child», and she is the last to know what he has become."},
+ {qid:"q13",ask:"What does this line suggest about how Birling sees his own family?",pick:["his own"],why:"One reading: «his own» could mean his family or his property. Birling does not seem to notice the difference."},
+ {qid:"q37",ask:"How is this line about time?",pick:["aren’t the same","sat down to dinner"],why:"One reading: dinner was an hour or two ago, but Sheila talks about it as if it were another time, when they were different people."}
 ];
 
 /* Case board: anonymised clues, one for each member of the family (who is the answer). */

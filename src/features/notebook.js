@@ -10,10 +10,10 @@ const NB_FROM=[
  ["worked",1,"w","A worked example",()=>"write.worked",nbPQ],["timed",1,"w","Forty-five minutes",()=>"write.timed",nbPQ],["drc",1,"w","A redraft",()=>"write.drc",nbPQ],
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
- ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
+ ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
  ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
- ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",()=>"play"],["knows",1,"n","Who knows what",()=>"play"],["newq",1,"n","A new question",()=>"pastq"]];
+ ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
 const nbText=v=>nestVals(v).filter(x=>typeof x==="string"&&x.trim().length>2).map(x=>x.trim());
 function nbMade(){
   const out=[],put=(kind,t,go,about,v,id,k)=>{const x=nbText(v);if(x.length)out.push({kind,t,go,about:about||"",text:x,id,k})};

@@ -680,6 +680,46 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
+  async "quotes: four tools for working with a line"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "quotes.weigh");
+    const claim = await page.textContent(".fw-claim"), w = C.WEIGH.find(x => x.claim.replace(/[«»]/g, "") === claim.trim().replace(/[“”«»]/g, "")) || C.WEIGH[0];
+    await page.click(`.fw-slip[data-i="${w.against}"]`);
+    ok(await page.locator(".fw-hang.cut").count() === 1 && /Yes\./.test(await page.textContent(".fw-weigh .gfb")), "cutting the line that argues against the claim is right");
+    await page.click('[data-act="weighNext"]');
+    ok(/Claim 2/.test(await page.textContent(".fw-weigh .count")), "and the next claim comes up");
+    await goto(page, "quotes.clinic.c06");
+    await page.locator(".fw-bad .fw-w").nth(3).click();
+    ok(await page.locator(".fw-w.over").count() === 2, "the words that go too far are ringed");
+    await page.click('[data-act="clinicShow"]'); ok(await page.isVisible(".fw-ours"), "one way to rewrite it is shown on request");
+    await page.click('[data-act="clinicGo"][data-d="1"]'); ok(await until(page, () => location.hash === "#quotes.clinic.c07"), "each sentence has its own address");
+    await goto(page, "quotes.echoes.kill");
+    await page.locator(".fw-l1 button.fw-w").nth(5).click();
+    ok((await page.getAttribute(".fw-thread path", "d") || "").startsWith("M") && await page.locator(".fw-l1 .echo").count() === 4, "a thread joins the words that come back");
+    await goto(page, "quotes.newq.q43");
+    ok(await page.isDisabled('[data-act="nqShow"]'), "pick before you compare");
+    await page.locator(".fw-one .fw-w").nth(5).click(); await page.click('[data-act="nqShow"]');
+    ok(await page.locator(".fw-one .fw-w.echo").count() >= 3, "our words are underlined");
+    await page.reload(); await page.waitForSelector(".fw-one"); ok(await page.locator(".fw-one .fw-w.on").count() === 1, "the picked word is kept");
+    for (const r of ["quotes.weigh", "quotes.clinic.c03", "quotes.echoes.light", "quotes.newq.q54"]) { await page.setViewportSize({ width: 390, height: 800 }); await goto(page, r); ok(await noOverflow(page), r + ": no sideways scroll at 390"); }
+    clean(errors); await ctx.close();
+  },
+  async "write: the essay planner, one part at a time"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "write.plan");
+    ok(await page.locator(".es-b").count() === 6 && await page.locator(".es-desk .ta").count() === 1, "six parts, and one of them to write");
+    await page.fill(".es-desk .ta", "Sheila learns. The others do not.");
+    ok(/Sheila learns/.test(await page.textContent(".es-list [aria-current] .es-pre")), "the plan follows the writing");
+    await page.click('.es-desk [data-act="esGo"].pri');
+    ok(/First paragraph/.test(await page.textContent(".es-desk .lh")), "Next opens the next part");
+    const line = page.locator(".es-q").first(); await line.click();
+    ok(/“.+” \(Act \d\)/.test(await page.inputValue(".es-desk .ta")) && /Lines from Act/.test(await page.textContent(".es-acts")), "a tapped line goes into the plan, with its act");
+    await page.locator(".es-q").first().click(); ok(await page.inputValue(".es-desk .ta") === "", "tapping it again takes it out");
+    await page.click('[data-act="esRead"]'); ok(/Sheila learns\./.test(await page.textContent(".es-say")) && !/The others/.test(await page.textContent(".es-say")), "the argument is read through, first sentences only");
+    await page.reload(); await page.waitForSelector(".es"); ok((await page.inputValue(".es-desk .ta")).startsWith("Sheila learns"), "and the plan is kept");
+    for (const s of await page.evaluate(() => [...document.querySelectorAll("#pl-q option")].map(o => o.value))) { await page.selectOption("#pl-q", s); await page.locator(".es-b").nth(1).click(); if (await page.locator(".es-q").count() < 3) ok(false, s + ": too few lines offered"); }
+    clean(errors); await ctx.close();
+  },
   async "The day itself: the times add up"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "day");

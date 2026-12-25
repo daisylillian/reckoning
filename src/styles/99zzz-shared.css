@@ -225,11 +225,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .wx-slip{margin:12px 0 0;padding:10px 0 0;border-top:1px dotted var(--rule-2);line-height:1.5;color:var(--muted)}
 .wx-slip b{color:var(--ink)}
 
-/* the planner on one screen: the stance across the top, three paragraphs side by side, then the rival reading and the last sentence */
-@media (min-width:900px){.plan2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px}.plan2>*{grid-column:1/-1;margin-block:0}
- .plan2>.plan-box[data-box^="p"]{grid-column:span 2}.plan2>.plan-box[data-box="rival"],.plan2>.plan-box[data-box="end"]{grid-column:span 3}
- .plan2>.plan-box{display:flex;flex-direction:column}.plan2>.plan-box .ta{flex:1}.plan2>.plan-box[data-box^="p"] .ta{min-height:176px}}
-.plan2 .qf-f,.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
+.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
 /* WORKED EXAMPLES: your own question first, then the six steps */
 .wx-mine{margin:6px 0 18px}.wx-mine .qf-f{max-width:640px}.wx-mine .pq-focus{margin:10px 0 0}
 /* a switch or a button beside a labelled menu sits level with the menu, not with its label */

@@ -1,5 +1,5 @@
 /* ================= THE CASE FILE =================
-   #knows (Who knows what?) · #quotes.echoes · #quotes.newq (Old line, new question) · the plan check under #write.plan
+   #knows (Who knows what?)
    games.ransom (Anonymous note) · games.board (Case board) · games.blackout · games.poster · games.prints (Fingerprint hunt) · #shelf (Resources)
    The games hub is grouped in three. Content: KNOWS, ECHOES, NEWQ, CASEBOARD, BLACKOUT, POSTER, PRINTS, RESOURCES (src/content/casefile.js).
    Everything kept lives under U.notes (knows, echo, newq, blackout, poster, fp, play.ransom, play.board), so saved work covers it. */
@@ -30,49 +30,6 @@ function knowsHTML(k){
    <details class="fold kn-reveal"><summary>The audience</summary><div class="fold-body"><p>${rich(k.audience)}</p></div></details></div>
    <p class="lh kn-ask">${rich(k.ask)}</p>${ta("notes.knows."+k.id,"Two or three sentences. Use one short quotation.",3,"Your answer")}`}
 
-/* ---------- Echoes ---------- */
-function echoesView(){
-  if(!ECH_L.length)return head("Quotes","Echoes","")+empty("Nothing here yet");
-  return `${head("Quotes","Echoes","Priestley makes lines answer each other across the play. Read the pair, answer the question, then compare with one reading. A pair of echoes makes a strong paragraph, because it covers the whole play.")}
-  ${ECH_L.map(e=>{const A=QUOTE(e.a),B=QUOTE(e.b);if(!A||!B)return "";
-   const locked=!frAllowed(A.act)||!frAllowed(B.act);
-   return panel("ec-"+e.id,e.title,locked?`<p class="note">This pair reaches ${esc(actLabel(Math.max(+A.act||0,+B.act||0)||3))}, under wraps while First reading is on.</p>`:
-    `<div class="echo-pair"><div class="echo-a">${qcard(e.a,{themes:false})}</div><div class="echo-thread" aria-hidden="true"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><path d="M2 20C18 4 42 36 58 20"/></svg></div><div class="echo-b">${qcard(e.b,{themes:false})}</div></div>
-    <p class="lh">${rich(e.ask)}</p>${ta("notes.echo."+e.id,"Your answer, in a sentence or two.",2,"Your answer")}
-    <details class="fold echo-what"><summary>One reading</summary><div class="fold-body"><p>${rich(e.what)}</p></div></details>`,{cls:"echo"})}).join("")}`}
-
-/* ---------- Old line, new question ---------- */
-function nqWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
-function nqSugg(n,words){const t=QUOTE(n.qid).text,R=[];arr(n.pick).forEach(p=>{const s=t.indexOf(p);if(s>=0)R.push([s,s+p.length])});return words.map(w=>R.some(([s,e])=>w.s<e&&w.e>s))}
-function newqView(){
-  const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act));
-  if(!pool.length)return head("Quotes","Old line, new question","")+empty("Nothing here yet");
-  const i=Math.min(+V.nqI||0,pool.length-1),n=pool[i],q=QUOTE(n.qid),words=nqWords(q.text),mine=arr(nb("newq."+n.qid+".w")),shown=!!V.nqShow,sug=nqSugg(n,words);
-  return `${head("Quotes","Old line, new question","You know this line. The exam may ask about it in a way you have not practised. Tap the words that answer the new question, then compare.")}
-  <section class="panel flat nq"><p class="count">Line ${i+1} of ${pool.length}</p><p class="nq-ask">${rich(n.ask)}</p>
-   <figure class="quote nq-q"><blockquote class="q-text"><p>${q.sd?"":"“"}${words.map((w,j)=>`<button type="button" class="nq-w${mine.includes(j)?" on":""}${shown&&sug[j]?" sug":""}" data-act="nqTap" data-j="${j}" aria-pressed="${mine.includes(j)}">${esc(w.w)}</button>`).join(" ")}${q.sd?"":"”"}</p></blockquote>
-   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></figcaption></figure>
-   <p class="note">${mine.length?`You picked ${mine.length} word${mine.length===1?"":"s"}.`:"Pick at least one word first."}</p>
-   <div class="row"><button type="button" class="btn" data-act="nqShow"${mine.length?"":" disabled"}>${shown?"Hide":"Compare with"} one answer</button>${lensBtn(n.qid)}</div>
-   ${shown?`<div class="gfb nq-why" role="status"><p>${rich(n.why)}</p><p class="note">Underlined words are one choice. If you picked others, can you defend them?</p></div>`:""}
-   <label class="lab" for="${fid("notes.newq."+n.qid+".s")}">Now answer the new question in one sentence, quoting only the words you picked.</label>${ta("notes.newq."+n.qid+".s","Priestley’s choice of …",2,"Your sentence")}
-   <div class="row"><button type="button" class="btn" data-act="nqGo" data-d="-1"${i?"":" disabled"}>Previous</button><button type="button" class="btn pri" data-act="nqGo" data-d="1"${i<pool.length-1?"":" disabled"}>Next line</button></div></section>`}
-ACT.nqTap=b=>{const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act)),n=pool[Math.min(+V.nqI||0,pool.length-1)];const k="newq."+n.qid+".w",j=+b.dataset.j,m=arr(nb(k)).slice();
-  const at=m.indexOf(j);if(at<0)m.push(j);else m.splice(at,1);nbSet(k,m);save();rerender()};
-ACT.nqShow=()=>{V.nqShow=!V.nqShow;rerender()};
-ACT.nqGo=b=>{V.nqI=Math.max(0,(+V.nqI||0)+(+b.dataset.d));V.nqShow=false;render(false)};
-{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>a==="echoes"?echoesView():a==="newq"?newqView():_q(a,b)}
-
-/* ---------- Does the plan hold together? (under the essay planner) ---------- */
-{const _p=WRITE_VIEWS.plan;WRITE_VIEWS.plan=()=>{
-  const qid=wqid(),o=nb("plan2."+qid)||{},first=s=>{s=String(s||"").trim();const m=s.match(/^[\s\S]*?[.!?](\s|$)/);return m?m[0].trim():s};
-  const bones=[["stance","Your stance"],["p1","Claim 1"],["p2","Claim 2"],["p3","Claim 3"],["rival","The rival reading"],["end","Where it ends"]].map(([k,h])=>[h,first(o[k])]);
-  const any=bones.some(b=>b[1]);
-  return _p()+panel("bones","Does the plan hold together?",`<p>Read only your stance and the first sentence of each box. If the argument makes sense without the evidence, the essay will too.</p>
-   <div class="row"><button type="button" class="btn" data-act="planBones" aria-pressed="${!!V.planBones}">${V.planBones?"Hide":"Read"} my argument</button></div>
-   ${V.planBones?(any?`<ol class="bones">${bones.map(([h,t])=>`<li${t?"":" class=\"gap\""}><span class="lab">${esc(h)}</span> ${t?esc(t):"<i>Nothing yet</i>"}</li>`).join("")}</ol>
-    <ul class="list bones-ask"><li>Does every claim answer the question, not just retell the play?</li><li>Do the claims move forward, from one part of the play to another?</li><li>Does the last sentence say something the stance did not?</li></ul>`:`<p class="note">Fill in the boxes above first. This reads what you have saved.</p>`):""}`,{cls:"bones-panel"})}}
-ACT.planBones=()=>{V.planBones=!V.planBones;rerender()};
 
 /* ---------- the games hub, grouped ---------- */
 const CF_GAMES=[
@@ -147,23 +104,24 @@ ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photogra
 ACT.cbAgain=()=>{delete GS.board;rerender()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
+function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
 const boWho=()=>{const w=V.boWho||(BO_L[0]&&BO_L[0].who);return BO_L.some(b=>b.who===w)?w:(BO_L[0]&&BO_L[0].who)};
 const boLines=w=>{const B=BO_L.find(x=>x.who===w)||{},sk=arr(B.skip);return QB.filter(q=>q.who===w&&!q.sd&&!sk.includes(q.id)&&frAllowed(q.act))};
 VIEW_GAMES.blackout=()=>{
   if(!BO_L.length)return `${gameHead("Blackout","")}${empty("Nothing here yet")}`;
   const w=boWho(),B=BO_L.find(b=>b.who===w),off=new Set(arr(nb("blackout."+w))),L=boLines(w);
-  const left=[];L.forEach(q=>nqWords(q.text).forEach((x,j)=>{if(!off.has(q.id+":"+j))left.push(x.w)}));
-  const all=L.reduce((n,q)=>n+nqWords(q.text).length,0);
+  const left=[];L.forEach(q=>boWords(q.text).forEach((x,j)=>{if(!off.has(q.id+":"+j))left.push(x.w)}));
+  const all=L.reduce((n,q)=>n+boWords(q.text).length,0);
   return `${gameHead("Blackout","The character really says every word here. Tap words to black them out, until what is left says something new.")}
   <div class="seg bo-who" role="group" aria-label="Whose words">${BO_L.map(b=>`<button type="button" data-act="boWho" data-who="${esc(b.who)}" aria-pressed="${b.who===w}">${esc(whoName(b.who))}</button>`).join("")}</div>
   <section class="panel flat bo" data-print="blackout"><p class="bo-ask">${rich(B.ask)}</p>
-   <div class="bo-two"><div class="bo-page">${L.length?L.map(q=>`<p class="bo-line">${nqWords(q.text).map((x,j)=>{const k=q.id+":"+j,o=off.has(k);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${esc(k)}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p>`).join(""):`<p class="note">These lines are under wraps while First reading is on.</p>`}</div>
+   <div class="bo-two"><div class="bo-page">${L.length?L.map(q=>`<p class="bo-line">${boWords(q.text).map((x,j)=>{const k=q.id+":"+j,o=off.has(k);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${esc(k)}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p>`).join(""):`<p class="note">These lines are under wraps while First reading is on.</p>`}</div>
    <div class="bo-side"><div class="bo-left" data-who="${esc(w)}"><p class="lab">What is left: ${left.length} of ${all} words</p><p class="bo-poem${off.size&&left.length<=14?" few":""}">${off.size?left.length?esc(left.join(" ")):"Silence.":"<i>Nothing is blacked out yet. Start with Black out everything, then bring back only the words you want.</i>"}</p><p class="bo-sig">${esc(whoName(w))}</p></div>
    ${off.size>=Math.max(4,all-14)?`<div class="bo-why no-print"><p class="lh">Why these words?</p>${ta("notes.blackout_why."+w,"My message shows that this character …",2,"Why these words")}</div>`:""}
    <div class="row no-print"><button type="button" class="btn" data-act="boAll">Black out everything</button><button type="button" class="btn" data-act="boClear"${off.size?"":" disabled"}>Clear</button><button type="button" class="btn" data-act="printPage" data-what="blackout">Print</button></div></div></div></section>`};
 ACT.boWho=b=>{V.boWho=b.dataset.who;rerender()};
 ACT.boTap=b=>{const w=boWho(),k="blackout."+w,m=arr(nb(k)).slice(),at=m.indexOf(b.dataset.k);if(at<0)m.push(b.dataset.k);else m.splice(at,1);nbSet(k,m);save();rerender()};
-ACT.boAll=()=>{const w=boWho();nbSet("blackout."+w,boLines(w).flatMap(q=>nqWords(q.text).map((x,j)=>q.id+":"+j)));save();toast("All blacked out. Tap words to bring them back.");rerender()};
+ACT.boAll=()=>{const w=boWho();nbSet("blackout."+w,boLines(w).flatMap(q=>boWords(q.text).map((x,j)=>q.id+":"+j)));save();toast("All blacked out. Tap words to bring them back.");rerender()};
 ACT.boClear=()=>{const w=boWho();V.boUndo=[w,arr(nb("blackout."+w))];nbSet("blackout."+w,[]);save();rerender();toastUndo("Cleared","boUndo")};
 ACT.boUndo=()=>{if(!V.boUndo)return;nbSet("blackout."+V.boUndo[0],V.boUndo[1]);V.boUndo=null;save();$("#toast").hidden=true;rerender()};
 

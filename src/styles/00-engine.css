@@ -108,10 +108,8 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:0;padding:0}
 .th-lab{font-size:.9em}
 .rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.rv-pair{grid-template-columns:1fr}}
-.rv-ev,.weigh-lines,.rel-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
+.rv-ev,.rel-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
 .opt.on{outline:2px solid currentColor}
-.weigh-claim{font-size:1.2em;font-weight:600}
-.clinic-bad{font-size:1.15em}
 /* printing: html[data-printing=X] shows only what is marked data-print=X (the organiser prints on A4 pages) */
 @media print{
  html[data-printing] .mast,html[data-printing] .subnav,html[data-printing] .crumbs,html[data-printing] .colophon,html[data-printing] .nextstep,html[data-printing] .ribbon-mark,html[data-printing] .no-print,html[data-printing] .skip,html[data-printing] .toast,html[data-printing] .pn-all,html[data-printing] .edna-peek,html[data-printing] .phone-ring{display:none!important}

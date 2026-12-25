@@ -185,6 +185,9 @@ if (C.ORDER) { const o = C.ORDER, ids = (o.items || []).map(x => x.id); ["happen
     const ids = (C.QUOTES || []).map(q => q.id); if (ids.indexOf(x.a) >= ids.indexOf(x.b)) bad(`${at}: a must come before b in the play`);
     if ((x.say || []).length !== 3 || !x.say[x.k]) bad(`${at}: needs three statements, and k pointing at one`); [0, 1, 2].filter(k => k !== x.k).forEach(k => str((x.no || {})[k], `${at}.no.${k}`));
     [["wa", x.a], ["wb", x.b]].forEach(([f, q]) => Object.keys(x[f] || {}).forEach(w => { if (!words(q).includes(w)) bad(`${at}.${f}: ${w} is not a word in ${q}`); })); });
+  (C.CLINIC || []).forEach((c, i) => { if (!(c.over || []).length) bad(`CLINIC[${i}]: over needs the words that go too far`); (c.over || []).forEach(w => { if (!String(c.bad).includes(w)) bad(`CLINIC[${i}].over: “${w}” is not in the sentence`); }); });
+  (C.ECHOES || []).forEach((e, i) => ["a", "b"].forEach((k, j) => { if (!(e.same || [])[j] || !String((BY[e[k]] || {}).text).includes(e.same[j])) bad(`ECHOES[${i}] ${e.id}: same[${j}] is not in ${e[k]}`); }));
+  (C.NEWQ || []).forEach((n, i) => (n.pick || []).forEach(w => { if (!String((BY[n.qid] || {}).text).includes(w)) bad(`NEWQ[${i}].pick: “${w}” is not in ${n.qid}`); }));
   Object.entries(C.YEAR_DAYS || {}).forEach(([k, d]) => { if (!BY[d.qid]) bad(`YEAR_DAYS ${k}: ${d.qid} is not in QUOTES`); if (!d.name || !d.when || !d.charm || !d.title || !d.note) bad(`YEAR_DAYS ${k}: needs name, when, charm, title and note`); });
   (C.ACT_NOTES || []).forEach(n => { if (!n.aim || !n.read || !n.care || !n.go || !(n.slips || []).every(s => s.t && s.fix) || (n.ask || []).length < 2) bad(`ACT_NOTES ${n.act}: needs aim, read, care, slips {t, fix}, two questions and go`); });
   ((C.DIRECT || {}).choices || []).forEach(c => { if (!c.wait || !c.short || c.options.some(o => !o.see || !o.effect)) bad(`DIRECT ${c.id}: needs short and wait, and see and effect on every option`); });

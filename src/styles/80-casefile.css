@@ -23,22 +23,10 @@
 .kn-ask{margin-top:16px}
 
 /* Echoes */
-.echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}
-.echo-thread svg{width:100%;height:40px;overflow:visible}
-.echo-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 5}
-@media (max-width:640px){.echo-pair{grid-template-columns:1fr}.echo-thread{height:30px;transform:rotate(90deg);width:30px;margin:0 auto}}
 
 /* Old line, new question */
-.nq-ask{font-family:var(--f-head);font-weight:700;font-size:1.15em;margin:6px 0 10px}
-.nq-q .q-text p{line-height:2.1}
-.nq-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:0 1px;cursor:pointer;border-radius:2px}
-.nq-w:hover{background:color-mix(in oklab,var(--gilt),transparent 75%)}
-.nq-w.on{background:color-mix(in oklab,var(--gilt),transparent 45%)}
-.nq-w.sug{border-bottom-color:var(--red);border-bottom-style:double;border-bottom-width:4px}
 
 /* Does the plan hold together? */
-.bones{margin:12px 0;padding-left:1.4em}.bones li{margin:6px 0}.bones li.gap{color:var(--muted)}
-.bones .lab{display:block;font-size:max(var(--fmin),.8em)}
 
 /* the games hub in three groups */
 .games .game-card[data-game="ransom"],.games .game-card[data-game="board"],.games .game-card[data-game="blackout"],.games .game-card[data-game="poster"],.games .game-card[data-game="prints"]{position:relative}

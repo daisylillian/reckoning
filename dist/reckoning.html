@@ -116,10 +116,8 @@ mark.zw{background:var(--hl,#ffe36b);color:inherit;border-radius:3px;padding:0 .
 .crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:0;padding:0}
 .th-lab{font-size:.9em}
 .rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.rv-pair{grid-template-columns:1fr}}
-.rv-ev,.weigh-lines,.rel-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
+.rv-ev,.rel-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
 .opt.on{outline:2px solid currentColor}
-.weigh-claim{font-size:1.2em;font-weight:600}
-.clinic-bad{font-size:1.15em}
 /* printing: html[data-printing=X] shows only what is marked data-print=X (the organiser prints on A4 pages) */
 @media print{
  html[data-printing] .mast,html[data-printing] .subnav,html[data-printing] .crumbs,html[data-printing] .colophon,html[data-printing] .nextstep,html[data-printing] .ribbon-mark,html[data-printing] .no-print,html[data-printing] .skip,html[data-printing] .toast,html[data-printing] .pn-all,html[data-printing] .edna-peek,html[data-printing] .phone-ring{display:none!important}
@@ -1970,22 +1968,10 @@ html[data-calm] .loi{animation:none}
 .kn-ask{margin-top:16px}
 
 /* Echoes */
-.echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}
-.echo-thread svg{width:100%;height:40px;overflow:visible}
-.echo-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 5}
-@media (max-width:640px){.echo-pair{grid-template-columns:1fr}.echo-thread{height:30px;transform:rotate(90deg);width:30px;margin:0 auto}}
 
 /* Old line, new question */
-.nq-ask{font-family:var(--f-head);font-weight:700;font-size:1.15em;margin:6px 0 10px}
-.nq-q .q-text p{line-height:2.1}
-.nq-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:0 1px;cursor:pointer;border-radius:2px}
-.nq-w:hover{background:color-mix(in oklab,var(--gilt),transparent 75%)}
-.nq-w.on{background:color-mix(in oklab,var(--gilt),transparent 45%)}
-.nq-w.sug{border-bottom-color:var(--red);border-bottom-style:double;border-bottom-width:4px}
 
 /* Does the plan hold together? */
-.bones{margin:12px 0;padding-left:1.4em}.bones li{margin:6px 0}.bones li.gap{color:var(--muted)}
-.bones .lab{display:block;font-size:max(var(--fmin),.8em)}
 
 /* the games hub in three groups */
 .games .game-card[data-game="ransom"],.games .game-card[data-game="board"],.games .game-card[data-game="blackout"],.games .game-card[data-game="poster"],.games .game-card[data-game="prints"]{position:relative}
@@ -3113,11 +3099,7 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .wx-slip{margin:12px 0 0;padding:10px 0 0;border-top:1px dotted var(--rule-2);line-height:1.5;color:var(--muted)}
 .wx-slip b{color:var(--ink)}
 
-/* the planner on one screen: the stance across the top, three paragraphs side by side, then the rival reading and the last sentence */
-@media (min-width:900px){.plan2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px}.plan2>*{grid-column:1/-1;margin-block:0}
- .plan2>.plan-box[data-box^="p"]{grid-column:span 2}.plan2>.plan-box[data-box="rival"],.plan2>.plan-box[data-box="end"]{grid-column:span 3}
- .plan2>.plan-box{display:flex;flex-direction:column}.plan2>.plan-box .ta{flex:1}.plan2>.plan-box[data-box^="p"] .ta{min-height:176px}}
-.plan2 .qf-f,.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
+.thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
 /* WORKED EXAMPLES: your own question first, then the six steps */
 .wx-mine{margin:6px 0 18px}.wx-mine .qf-f{max-width:640px}.wx-mine .pq-focus{margin:10px 0 0}
 /* a switch or a button beside a labelled menu sits level with the menu, not with its label */
@@ -4805,6 +4787,72 @@ button.ba-card .opt-n{font-family:var(--f-head);font-size:clamp(1.15rem,1.5vw,1.
  .cx-list section{display:contents}.cx-list h3{display:none}.cx-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.cx-list ul{display:flex;gap:6px;overflow:visible;padding:0}.cx-list .cx-li{border:1px solid var(--rule);min-height:40px;padding:5px 10px}.cx-list .note{display:none}
  .cx-bar .cx-tabs{width:100%;justify-content:space-between}.cx-bar .cx-q{flex:1 1 150px;margin-left:0}}
 @media (max-width:640px){.cx-bar .cx-tab{font-size:1rem;white-space:nowrap}}
+
+/* Close work with lines: the claim on its ropes, the clinic, echoes, old line new question */
+.fw-two{display:grid;gap:14px 34px;margin-top:16px}@media (min-width:860px){.fw-two{grid-template-columns:1fr 1fr}}
+.fw-two .gfb{margin:0}.fw-see{margin:8px 0}
+.fw-w{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0;min-height:26px;min-width:24px}
+button.fw-w{cursor:pointer;border-bottom:1px dotted var(--red)}button.fw-w:hover{color:var(--red)}span.fw-w{min-width:0}
+/* the claim hangs from three lines */
+.fw-hang{max-width:1080px;margin:6px auto 0}
+.fw-slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fw-slip{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;min-height:92px}
+.fw-slip .opt-n{font-family:var(--f-head);font-size:1.22rem;line-height:1.3}.fw-slip:disabled{opacity:1}.fw-slip small{color:var(--muted);font-size:max(var(--fmin,0px),.88rem)}
+.fw-ropes{display:block;width:100%;height:58px}.fw-ropes path{fill:none;stroke:var(--red);stroke-width:2.4;vector-effect:non-scaling-stroke}
+.fw-claim{margin:0 auto;max-width:78%;padding:16px 26px 18px;background:#29121a;color:#fbf4e6;font-family:var(--f-head);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.3;text-align:center;transform-origin:50% 0;border:1px solid var(--gilt)}
+.fw-hang.cut .fw-claim{transition:none;animation:fw-drop .7s cubic-bezier(.3,1.5,.5,1) both}
+.fw-hang.c0 .fw-claim{--tilt-to:-2.2deg;transform-origin:78% 0}.fw-hang.c1 .fw-claim{--tilt-to:0deg;--fall:5px}.fw-hang.c2 .fw-claim{--tilt-to:2.2deg;transform-origin:22% 0}
+@keyframes fw-drop{from{transform:none}to{transform:translateY(var(--fall,0)) rotate(var(--tilt-to))}}
+.fw-hang.cut+.fw-two{margin-top:34px}
+html[data-calm] .fw-claim{animation:none!important;transform:translateY(var(--fall,0)) rotate(var(--tilt-to,0deg))}
+@media (prefers-reduced-motion:reduce){.fw-hang.cut .fw-claim{animation:none!important;transform:translateY(var(--fall,0)) rotate(var(--tilt-to,0deg))}}
+/* the clinic: a sentence large enough to work on, and a red ring round what goes too far */
+.fw-bad{margin:8px 0 12px;font-family:var(--f-head);font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.45;max-width:26em;word-spacing:.16em}
+.fw-w.over{position:relative;color:var(--red)}.fw-w.over::after{content:"";position:absolute;left:-.2em;right:-.2em;top:.02em;bottom:-.02em;border:2.5px solid var(--red);border-radius:54% 46% 58% 42%/62% 50% 50% 38%;transform:rotate(-2deg);pointer-events:none}
+.fw-w.no{text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:2px;text-underline-offset:.18em}
+.fw-say{max-width:80ch;margin:0;font-size:1.08rem;line-height:1.5}
+.fw-ours{border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 86%);padding:12px 16px 14px}.fw-ours p{margin:0;font-size:1.1rem;line-height:1.5}.fw-ours .lab{margin-bottom:4px}
+/* echoes: two portraits face each other, and a thread joins what comes back */
+.fw-pair{position:relative;display:grid;gap:18px 60px;margin:0;padding:38px 0 34px}
+.fw-line{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center}.fw-line .mount{width:112px}
+.fw-line blockquote{margin:0;padding:0;border:0;background:none}.fw-line blockquote p{margin:0;font-family:var(--f-head);font-size:clamp(1.4rem,2.05vw,2.05rem);line-height:1.4}
+.fw-line figcaption{margin-top:4px;color:var(--muted)}
+.fw-w.echo{color:var(--red)}.fw-one .fw-w.echo{border-bottom:3px solid var(--red)}.fw-w.on{background:color-mix(in oklab,var(--gilt),transparent 58%)}
+.fw-lamp{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:#f0b9b3;color:#29121a}.fw-lamp.hard{background:#fffef4;box-shadow:inset 0 0 0 2px #29121a}.fw-lamp svg{width:74px;height:74px}
+@media (min-width:861px){.fw-pair{grid-template-columns:1fr 1fr;align-items:start}.fw-l1{grid-template-columns:minmax(0,1fr) 112px}.fw-l1>:first-child{order:2}.fw-l1>div{text-align:right}.fw-l1 .mount svg{transform:scaleX(-1)}}
+.fw-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.fw-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:fw-draw 1s ease-out both}
+@keyframes fw-draw{from{stroke-dashoffset:1}}
+html[data-calm] .fw-thread path{animation:none}@media (prefers-reduced-motion:reduce){.fw-thread path{animation:none}}
+.fw-ask{text-align:center;margin:0}
+/* old line, new question */
+.fw-q{margin:4px 0 18px;font-family:var(--f-head);font-weight:600;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.3;color:var(--ink)}
+.fw-one{border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);padding:18px 0}
+@media (max-width:700px){.fw-slips{grid-template-columns:1fr;gap:8px}.fw-ropes{display:none}.fw-slip{min-height:0}.fw-hang{display:flex;flex-direction:column}.fw-claim{order:-1;max-width:none;margin:0 0 12px;animation:none!important;transform:none!important}.fw-line{grid-template-columns:72px minmax(0,1fr);gap:14px}.fw-line .mount,.fw-lamp{width:72px}.fw-lamp{height:72px}.fw-lamp svg{width:48px;height:48px}.fw-pair{padding:14px 0 0;gap:34px}}
+@media print{.fw-w{border:0}}
+
+/* Essay planner: the plan on its thread, and one part at a time to write */
+.es{margin-top:4px}.es-two{display:grid;gap:18px 44px;margin-top:16px}@media (min-width:861px){.es-two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.es-list{list-style:none;margin:0;padding:0;position:relative}
+.es-i{position:relative;margin:0;padding:0 0 0 30px}
+.es-i::before{content:"";position:absolute;left:8px;top:21px;width:11px;height:11px;border-radius:50%;border:2px solid var(--red);background:var(--paper);z-index:1}
+.es-i.done::before{background:var(--red)}
+.es-i:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:-21px;border-left:2px solid var(--rule-2)}.es-i.done:not(:last-child)::after{border-color:var(--red)}
+.es-b{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-bottom-color:var(--rule);padding:9px 14px 10px;min-height:52px;cursor:pointer}
+.es-b b{display:block;font-family:var(--f-head);font-weight:600;font-size:1.12rem;line-height:1.3}.es-pre{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;white-space:pre-line}
+.es-pre:empty{display:none}.es-b:hover b{color:var(--red)}
+.es-b[aria-current]{background:var(--card);border-color:var(--rule-2)}.es-b[aria-current] b{color:var(--red)}
+.es-acts{margin:10px 0 0 44px;color:var(--muted);min-height:1.4em}
+.es-desk .lh{margin:0;font-size:1.45rem}.es-ask{margin:4px 0 10px;font-size:1.1rem;line-height:1.45;max-width:60ch}.es-desk .ta{width:100%}
+.es-lines{margin:12px 0 0}.es-lines .lab{margin:0 0 4px}.es-lines ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.es-q{font:inherit;font-family:var(--f-head);line-height:1.35;color:inherit;text-align:left;background:var(--card);border:1px solid var(--rule-2);padding:6px 11px 7px;min-height:36px;cursor:pointer}
+.es-q>i:first-child{font-family:var(--f-ui);font-style:normal;font-size:max(var(--fmin,0px),.8em);color:var(--muted);margin-right:4px}.es-q small{font-family:var(--f-ui);color:var(--muted)}
+.es-q:hover{border-color:var(--red)}.es-q[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--card)}.es-q[aria-pressed="true"]>i:first-child{color:inherit}
+.es-push{margin:12px 0 0}.es-desk .row{margin-top:14px}.es-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.es-arg{margin-top:20px;border-top:3px double var(--rule-2);padding-top:14px}.es-say{font-family:var(--f-head);font-size:1.35rem;line-height:1.5;max-width:62ch;margin:6px 0}.es-say i{color:var(--muted)}
+@media (max-width:860px){.es-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.es-i{padding:0}.es-i::after,.es-i::before{display:none}.es-b{border-color:var(--rule-2);min-height:44px;padding:8px 10px}.es-b b{font-size:1rem}.es-i.done b::after{content:" ✓";color:var(--red)}.es-pre{display:none}.es-acts{margin-left:0}}
+@media print{.es-two{display:block}.es-list{display:block}.es-i{break-inside:avoid;padding-left:0}.es-i::before,.es-i::after{display:none!important}.es-b{border:0;border-bottom:1px solid #999;background:none!important;min-height:64px}.es-pre{display:block;-webkit-line-clamp:none;overflow:visible;color:#000}.es-b b{color:#000!important}}
+/* the question and the list to change it, on one line */
+@media (min-width:1101px){.q-bar .no-print{max-width:none;flex:0 0 auto}.q-bar .qf-f{display:flex;flex-flow:row nowrap;align-items:center;gap:12px;max-width:none}.q-bar .qf-f .lab{white-space:nowrap;margin:0}.q-bar .qf-f select{width:300px;margin:0}}
 
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
@@ -6862,36 +6910,36 @@ fairer:"The family thinks that it has escaped, and Priestley ends the play at th
 why:"The Inspector takes charge: «One person and one line of inquiry at a time.» Birling talks, and the Inspector decides who speaks next.",
 fairer:"Birling starts the evening in charge, but once the Inspector arrives he can only interrupt."}
 ];
-/* CLINIC: bad (a sentence that says too much), fix (one repair, with a quotation), why (what the repair did) */
+/* CLINIC: bad (a sentence that says too much), over (the words in it that go too far), fix (one repair, with a quotation), why (what the repair did) */
 const CLINIC=[
-{id:"c01",bad:"Priestley clearly hates Mr Birling and wants us to hate him too.",
+{id:"c01",over:["clearly","hates","hate"],bad:"Priestley clearly hates Mr Birling and wants us to hate him too.",
 fix:"Priestley may want us to distrust Birling: his confident «unsinkable, absolutely unsinkable» is proved wrong by history, which undermines his judgement on everything else.",
 why:"We cannot know how Priestley felt. The new version says may, quotes a line, and explains what the line does."},
-{id:"c02",bad:"Sheila always changes after the Inspector arrives.",
+{id:"c02",over:["always"],bad:"Sheila always changes after the Inspector arrives.",
 fix:"Sheila seems to change as the evening goes on: her early «I’ll never, never do it again to anybody» is a promise, and her later «No, not yet. It’s too soon. I must think.» suggests she is still working out what it will cost.",
 why:"‘Always’ cannot be right. Two moments set side by side show the change instead."},
-{id:"c03",bad:"The Inspector is obviously a ghost.",
+{id:"c03",over:["obviously"],bad:"The Inspector is obviously a ghost.",
 fix:"The Inspector may be a ghost, a fraud or a conscience: the play gives us evidence for each, and a name that sounds like ghoul is a hint, not proof.",
 why:"The play never says what he is, so ‘obviously’ has to go. The new version gives three possibilities and one clue."},
-{id:"c04",bad:"Mrs Birling proves that all rich people are heartless.",
+{id:"c04",over:["proves","all"],bad:"Mrs Birling proves that all rich people are heartless.",
 fix:"Mrs Birling’s «Girls of that class –» turns a person into a type, and the play may suggest that this habit blinds her more than her money does.",
 why:"One character cannot prove something about everyone. The new version keeps to her and to her words."},
-{id:"c05",bad:"Eric is weak because he drinks.",
+{id:"c05",over:["weak"],bad:"Eric is weak because he drinks.",
 fix:"Eric’s drinking may show a young man with no one to talk to: «you’re not the kind of father a chap could go to when he’s in trouble» points at the family as much as at him.",
 why:"The first version only judges him. The new one asks why he drinks, and finds a line that may answer."},
-{id:"c06",bad:"Gerald is the only one who really loved Eva.",
+{id:"c06",over:["only","really"],bad:"Gerald is the only one who really loved Eva.",
 fix:"Gerald says Eva was «intensely grateful», which may suggest kindness, but gratitude can also describe a relationship where one person holds all the power.",
 why:"Nobody can prove who ‘really loved’ her. The new version looks at one word, grateful, and sees two sides to it."},
-{id:"c07",bad:"The ending proves the Inspector was right about everything.",
+{id:"c07",over:["proves","right","everything"],bad:"The ending proves the Inspector was right about everything.",
 fix:"The final call, announcing that «a police inspector is on his way here», may suggest that the family has been given one more chance to tell the truth.",
 why:"‘Proves’ and ‘everything’ claim too much. A smaller claim, tied to one line, is stronger."},
-{id:"c08",bad:"Birling is just stupid.",
+{id:"c08",over:["just","stupid"],bad:"Birling is just stupid.",
 fix:"Birling is shown to be short-sighted: he has just said that a man must «mind his own business» when the Inspector arrives and proves that he cannot.",
 why:"‘Stupid’ is an insult and explains nothing. The new version says what is wrong with his thinking, and where we see it."},
-{id:"c09",bad:"The Inspector just wants everyone to feel guilty.",
+{id:"c09",over:["just","everyone"],bad:"The Inspector just wants everyone to feel guilty.",
 fix:"The Inspector’s «each of you helped to kill her» shares the blame out, but the word «each» means that nobody can hide in the crowd.",
 why:"‘Just wants’ is a guess about his motive. The new version explains one word that he uses."},
-{id:"c10",bad:"Sheila is a feminist.",
+{id:"c10",over:["feminist"],bad:"Sheila is a feminist.",
 fix:"Sheila may be presented as a young woman who begins to question the men around her: she tells her father «these girls aren’t cheap labour – they’re people», and nobody has told her to say it.",
 why:"The label is a modern one, and it does not show anything. The new version points to something that she does."}
 ];
@@ -7037,25 +7085,25 @@ const KNOWS=[
   ask:"Why might Priestley refuse to explain the Inspector, even at the very end?"}
 ];
 
-/* Echoes: lines that answer each other across the play. a and b are quote ids; what explains the changed words. */
+/* Echoes: lines that answer each other across the play. a and b are quote ids; same is the words that come back, one phrase from each line; what explains the change. */
 const ECHOES=[
- {id:"earth",a:"q24",b:"q25",title:"The earth",what:"Birling uses «the earth» to sneer at workers who want too much. The Inspector picks up the same phrase and turns it round: asking is honest, «take» is what the powerful do.",ask:"Who, in the play, takes the earth?"},
- {id:"knight",a:"q10",b:"q48",title:"The knighthood",what:"Birling’s prize in Act 1 becomes Eric’s accusation in Act 3. The same word now sounds small and selfish beside a death.",ask:"What does «now» do in Eric’s question?"},
- {id:"body",a:"q13",b:"q54",title:"Looking after his own",what:"Birling’s «look after himself and his own» is answered by the Inspector’s «members of one body». One shuts the family door; the other opens it to everyone.",ask:"Which single word in each line carries its argument?"},
- {id:"blame",a:"q27",b:"q44",title:"No blame",what:"Husband and wife say almost the same thing, an act apart. The echo shows how fixed the older generation are: they do not change, they repeat.",ask:"Why might Priestley give the parents such similar words?"},
- {id:"kill",a:"q51",b:"q49",title:"Helped to kill her",what:"The Inspector’s verdict «each of you helped to kill her» comes back in Eric’s mouth as «we all helped to kill her». His «we» shows he has accepted it.",ask:"What changes when «you» becomes «we»?"},
- {id:"ring",a:"q60",b:"q59",title:"All right now?",what:"Gerald offers the ring back as if the evening can be undone. Sheila’s short sentences refuse to return to the dinner party.",ask:"How does the length of Sheila’s sentences show her thinking?"},
- {id:"light",a:"q02",b:"q17",title:"The lighting",what:"The stage directions echo each other: «pink and intimate» before the Inspector, «brighter and harder» once he arrives. The light itself changes sides.",ask:"What could each lighting say about how the family see themselves?"}
+ {id:"earth",a:"q24",b:"q25",title:"The earth",same:["the earth","the earth"],ask:"Who, in the play, takes the earth?",what:"Birling uses «the earth» to laugh at workers who want too much. The Inspector picks up his words and changes the verb. Asking is honest. The people who «take» it are the ones with power."},
+ {id:"knight",a:"q10",b:"q48",title:"The knighthood",same:["knighthood","knighthood"],ask:"What does «now» do in Eric’s question?",what:"In Act 1 the knighthood is what Birling is looking forward to. In Act 3 Eric throws the word back at him. It sounds small now that a girl is dead."},
+ {id:"body",a:"q13",b:"q54",title:"Looking after his own",same:["his own","one body"],ask:"Which single word in each line carries its argument?",what:"Birling’s world stops at the family: «himself and his own». The Inspector’s has no edge to it: we are all «one body»."},
+ {id:"blame",a:"q27",b:"q44",title:"No blame",same:["responsibility","blame"],ask:"Why might Priestley give the parents such similar words?",what:"Husband and wife say almost the same thing, an act apart. Neither has listened to anything that happened in between."},
+ {id:"kill",a:"q51",b:"q49",title:"Helped to kill her",same:["helped to kill her","helped to kill her"],ask:"What changes when «you» becomes «we»?",what:"Eric repeats the Inspector’s words to his parents after the Inspector has gone. He changes «you» to «we», and so he includes himself."},
+ {id:"ring",a:"q60",b:"q59",title:"All right now?",same:["now","not yet"],ask:"How do Sheila’s three short sentences show her thinking?",what:"Gerald says that it is over «now». Sheila says «not yet». He wants to go back to the dinner, and she cannot."},
+ {id:"light",a:"q02",b:"q17",title:"The lighting",same:["intimate","harder"],ask:"What could each kind of light say about the way the family see themselves?",what:"Two stage directions, one before the Inspector and one as he arrives. The soft light flatters the family. The hard light lets us see them."}
 ];
 
 /* Old line, new question: a familiar quotation, an unexpected question, and the words that answer it. pick lists the key words (as they appear). */
 const NEWQ=[
- {qid:"q54",ask:"How could this line be about the Birling family itself, not just society?",pick:["one body","each other"],why:"One reading: a family is the smallest «one body». The Birlings live together but have kept their secrets from each other all evening."},
- {qid:"q25",ask:"What does this line suggest about how the rich get their wealth?",pick:["take"],why:"One reading: «take» hints that profit like Birling’s is taken from people like Eva, not simply earned."},
- {qid:"q26",ask:"How does this line show Sheila changing before her own part is revealed?",pick:["But","people"],why:"One reading: «But» is Sheila contradicting her father for the first time, and «people» puts the girls back into the human race."},
- {qid:"q43",ask:"How is this line really about parents and children?",pick:["father","child","his responsibility"],why:"One reading: Sybil talks about «the father of the child» as a stranger, when the father is her own child. Her words judge her parenting."},
- {qid:"q13",ask:"What does this line suggest about how Birling sees his own family?",pick:["his own"],why:"One reading: «his own» sounds like property. Family, for Birling, is something to look after the way you look after a business."},
- {qid:"q37",ask:"How is this line about time?",pick:["aren’t the same","sat down to dinner"],why:"One reading: Sheila measures the change in a single evening. The past tense of «sat down to dinner» already feels long ago."}
+ {qid:"q54",ask:"How could this line be about the Birlings’ own family?",pick:["one body","each other"],why:"One reading: a family should be «one body», but the Birlings have been keeping secrets from «each other» for months."},
+ {qid:"q25",ask:"What does this line suggest about how the rich get their wealth?",pick:["take"],why:"One reading: Birling thinks that he earned his money. «take» suggests that some of it came out of Eva’s wages."},
+ {qid:"q26",ask:"How does this line show Sheila changing before her own part is revealed?",pick:["But","people"],why:"One reading: she begins with «But», so she is contradicting her father, and «people» is the word he has avoided."},
+ {qid:"q43",ask:"How is this line really about parents and children?",pick:["father","child","his responsibility"],why:"One reading: Mrs Birling thinks that «the father» is a stranger. He is her own «child», and she is the last to know what he has become."},
+ {qid:"q13",ask:"What does this line suggest about how Birling sees his own family?",pick:["his own"],why:"One reading: «his own» could mean his family or his property. Birling does not seem to notice the difference."},
+ {qid:"q37",ask:"How is this line about time?",pick:["aren’t the same","sat down to dinner"],why:"One reading: dinner was an hour or two ago, but Sheila talks about it as if it were another time, when they were different people."}
 ];
 
 /* Case board: anonymised clues, one for each member of the family (who is the answer). */
@@ -8739,7 +8787,7 @@ const PHRASES={
   "Weigh the evidence":"Check a claim against the play.",
   "Interpretation clinic":"Make a claim fair to the play.",
   "Echoes":"Quotations that link to each other.",
-  "Old line, new question":"Use a quotation you know on a new question.",
+  "Old line, new question":"A new question about a line you know.",
   "Glossary":"Terms for writing about the play.",
   "Write":"How to write the essay.",
   "Thesis builder":"Write a one-sentence answer.",
@@ -14088,9 +14136,9 @@ const hatPeg=()=>inspectorGone()?`<p class="hat-peg" data-egg="hat"><span class=
 AFTER.person=a=>{};
 const MAP_FIRST={birling:"Arthur",sybil:"Sybil",sheila:"Sheila",eric:"Eric",gerald:"Gerald",eva:"Eva",inspector:"Inspector",edna:"Edna"};
 function whoFirst(w){return MAP_FIRST[w]||String(whoName(w)||w).split(" ")[0]}
-/* ================= VIEWS: Trace and the whole-play thread · Arcs and the people map · Rival readings · Weigh the evidence · Interpretation clinic =================
-   #trace[.person.<id> | .idea.<id>] · #arcs · panel “rivals” on #ideas · #quotes.weigh · #quotes.clinic
-   Content: ARCS, ARC_STOPS, RELATIONS (arcs.js), RIVALS, WEIGH, CLINIC (argue.js). Choices are kept in U.notes.rv / U.notes.weigh / U.notes.clinic.
+/* ================= VIEWS: Trace and the whole-play thread · Arcs and the people map · Rival readings =================
+   #trace[.person.<id> | .idea.<id>] · #arcs · panel “rivals” on #ideas
+   Content: ARCS, ARC_STOPS, RELATIONS (arcs.js), RIVALS (argue.js). Choices are kept in U.notes.rv.
    Arcs and the map are readings, never measurements, and say so. */
 
 /* ---------- Trace (Hereafter's model, 7 Dec 2026): the whole play as one line at the top, the traced lines lit and joined; pick a person or an idea; then the thread itself, step by step, each line with what it shows and Look closer; then How it changes and an essay question. A person's thread is their key lines (PEOPLE key, else the lines they speak); an idea's is its curated moments (IDEAS through, else every line tagged with it). ---------- */
@@ -14227,35 +14275,6 @@ ACT.rvPick=b=>{nbSet("rv."+b.dataset.r+"."+b.dataset.q,b.dataset.k);save();reren
 {const _ideas=VIEWS.ideas;VIEWS.ideas=(a,b)=>{const h=_ideas(a,b);if(!RVL.length)return h;const i=h.lastIndexOf('<section class="nextstep">');
   const pn=panel("rivals","Rival readings",`<p class="note">Questions where two readings both have evidence. Sort the lines for each, then compare.</p>${rivalsHTML()}`,{d:2});
   return i<0?h+pn:h.slice(0,i)+pn+h.slice(i)}}
-
-/* ---------- Weigh the evidence: a claim that says too much, three lines, one of which argues against it ---------(lines shown in a shuffled order per claim, so the odd one out is not always in the same place) ---------- */
-const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)));
-function weighView(){
-  const pool=weighPool();if(!pool.length)return `${head("Quotes","Weigh the evidence","")}${empty("No claims yet")}`;
-  const st=gstate("weigh",()=>({i:0,ans:null,score:0}));st.i=Math.min(st.i,pool.length);
-  if(st.i>=pool.length)return `${head("Quotes","Weigh the evidence","")}<section class="panel flat gend"><p class="big">${st.score} of ${pool.length}</p><p>Tentative words and a fairer claim do more work than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`;
-  const w=pool[st.i];if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};const shown=st.ord.o.map(i=>({id:w.lines[i],i}));
-  return `${head("Quotes","Weigh the evidence","Here is a claim that says too much. Three lines might support it, but one of them argues against it. Find the one, then say the claim more fairly.")}
-  <section class="panel flat weigh"><p class="count">Claim ${st.i+1} of ${pool.length}. Score ${st.score}.</p><p class="weigh-claim">${rich(w.claim)}</p>
-   <p class="note">Which line argues against it?</p>
-   <ul class="weigh-lines">${shown.map(({id,i})=>`<li>${qcard(id,{themes:false,extra:`<button type="button" class="btn sm${st.ans===i?(i===w.against?" right":" wrong"):(st.ans!=null&&i===w.against?" right":"")}" data-act="weighPick" data-i="${i}"${st.ans!=null?" disabled":""}>This one argues against it</button>`})}</li>`).join("")}</ul>
-   ${st.ans!=null?`<div class="gfb" role="status"><p><b>${st.ans===w.against?"Yes.":"Not quite."}</b> ${rich(w.why)}</p><p><b>A fairer claim:</b> ${cover(rich(w.fairer))}</p></div><div class="row"><button type="button" class="btn pri" data-act="weighNext">${st.i+1>=pool.length?"See my score":"Next claim"}</button></div>`:""}</section>`}
-ACT.weighPick=b=>{const st=GS.weigh,pool=weighPool(),w=pool[st.i];if(st.ans!=null)return;st.ans=+b.dataset.i;const ok=st.ans===w.against;if(ok)st.score++;bump("weigh");toastQ(ok?"right":"wrong");rerender()};
-ACT.weighNext=()=>{const st=GS.weigh;st.i++;st.ans=null;rerender()};
-
-/* ---------- Interpretation clinic: repair a sentence that says too much ---------- */
-const clinicPool=()=>CLN;
-function clinicView(){
-  const pool=clinicPool();if(!pool.length)return `${head("Quotes","Interpretation clinic","")}${empty("No patients yet")}`;
-  const st=gstate("clinic",()=>({i:0}));st.i=Math.max(0,Math.min(st.i,pool.length-1));const c=pool[st.i],done=nb("clinic."+c.id);
-  return `${head("Quotes","Interpretation clinic","A sentence that says too much needs treatment. Rewrite it so a careful reader would accept it, then compare with one repair.")}
-  <section class="panel flat clinic"><p class="count">Patient ${st.i+1} of ${pool.length}</p><p class="clinic-bad"><span class="badge lab-note">The sentence</span> ${esc(c.bad)}</p>
-   <label class="lab" for="${fid("notes.clinic_text."+c.id)}">Your repair</label>${ta("notes.clinic_text."+c.id,"Add a tentative word, a short quotation, and say what the line does.",4,"Your repair")}
-   <div class="row"><button type="button" class="btn pri" data-act="clinicShow" aria-pressed="${!!done}">${done?"Hide the repair":"Show one repair"}</button>${st.i>0?`<button type="button" class="btn" data-act="clinicGo" data-d="-1">← Previous</button>`:""}${st.i<pool.length-1?`<button type="button" class="btn" data-act="clinicGo" data-d="1">Next →</button>`:""}</div>
-   ${done?`<div class="gfb"><p class="lab">One repair, not the only one</p><p>${rich(c.fix)}</p><p class="note"><b>What changed:</b> ${rich(c.why)}</p></div>`:""}</section>${done&&st.i===pool.length-1?nowUse("clinic"):""}`}
-ACT.clinicShow=()=>{const st=GS.clinic,c=clinicPool()[st.i];const was=nb("clinic."+c.id);nbSet("clinic."+c.id,was?0:1);if(!was){bump("clinic");toastQ("right")}save();rerender()};
-ACT.clinicGo=b=>{GS.clinic.i+=+b.dataset.d;rerender()};
-{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>a==="weigh"?weighView():a==="clinic"?clinicView():_q(a,b)}
 /* ================= VIEW: Write =================
    #write (hub) · write.thesis · write.plan · write.upgrade · write.check · write.drc · write.timed
    Content: THESIS, UPGRADES, REVISE_TASKS, AOCHECK (src/content/write.js). Work saves under U.notes (thesis_text, plan2, up, aocheck, drc, timed).
@@ -14322,16 +14341,7 @@ ACT.thSet=b=>{const s=thState();s[b.dataset.k]=b.dataset.k==="pi"?+b.dataset.v:b
 ACT.thKind=b=>{const s=thState();s.kind=b.dataset.v;s.focus=s.kind==="person"?"sheila":"R";s.pi=0;rerender()};
 CH.thFocus=t=>{const s=thState();s.focus=t.value;s.pi=0;keepFocus(t.id)};CH.thIdea=t=>{const s=thState();s.idea=t.value;s.pi=0;keepFocus(t.id)};CH.thMethod=t=>{thState().method=t.value;keepFocus(t.id)};
 
-/* ---------- Essay planner ---------- */
-const PLAN_BOXES=[["stance","Stance","One sentence that answers the question (your thesis)."],["p1","Paragraph 1: a moment and a line","Which moment, which short quotation, and what idea does it prove?"],["p2","Paragraph 2: a different moment","Choose a moment from a different act, so the essay covers the play."],["p3","Paragraph 3: a third moment or the ending","What changes, or what does not?"],["rival","A rival reading","What would someone who disagreed say, and what do they notice?"],["end","Last sentence","Where your argument ends up. Do not retell the story."]];
-WRITE_VIEWS.plan=()=>{
-  const qid=wqid();
-  return `${labHead("Essay planner","Six boxes for one question: a stance, three moments, a rival reading and a last sentence. It saves as you type.")}
-  <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Three moments from different parts of the play is one good shape. Plan for five minutes, not fifteen.</p>
-  <section class="panel flat plan2" data-print="plan">${qBar("pl-q")}
-   ${PLAN_BOXES.map(([k,h,p])=>`<div class="plan-box" data-box="${k}"><label class="lab" for="${fid("notes.plan2."+qid+"."+k)}">${esc(h)}</label>${ta("notes.plan2."+qid+"."+k,p,3,h)}</div>`).join("")}
-   <div class="row no-print"><button type="button" class="btn" data-act="planCopy">Copy my plan</button><button type="button" class="btn" data-act="printPage" data-what="plan">Print</button>${goBtn("write.thesis","Build a thesis first","sm")}${goBtn("trace","Trace a person for evidence","sm")}</div></section>`};
-ACT.planCopy=()=>{const q=wqid(),o=nb("plan2."+q)||{};const p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+(o[k]||"")).join("\n\n"))};
+/* The essay planner (write.plan) is in src/features/plan.js. */
 
 /* ---------- Worked examples: the six jobs of an essay, worked through, with the example fading (all of it, half of it, mine first) ---------- */
 const WX_FADES=[["full","Worked"],["half","Half covered"],["own","Mine first"]];
@@ -14658,7 +14668,7 @@ ACT.huntPick=b=>{const st=GS.hunt;if(st.ans!=null)return;const q=QUOTE(st.list[s
   const t=nb("play.hunt")||{n:0,right:0};nbSet("play.hunt",{n:(t.n||0)+1,right:(t.right||0)+(st.right?1:0)});toastQ(st.right?"right":"wrong");rerender()};
 ACT.huntNext=()=>{GS.hunt.i++;GS.hunt.ans=null;rerender()};
 /* ================= THE CASE FILE =================
-   #knows (Who knows what?) · #quotes.echoes · #quotes.newq (Old line, new question) · the plan check under #write.plan
+   #knows (Who knows what?)
    games.ransom (Anonymous note) · games.board (Case board) · games.blackout · games.poster · games.prints (Fingerprint hunt) · #shelf (Resources)
    The games hub is grouped in three. Content: KNOWS, ECHOES, NEWQ, CASEBOARD, BLACKOUT, POSTER, PRINTS, RESOURCES (src/content/casefile.js).
    Everything kept lives under U.notes (knows, echo, newq, blackout, poster, fp, play.ransom, play.board), so saved work covers it. */
@@ -14689,49 +14699,6 @@ function knowsHTML(k){
    <details class="fold kn-reveal"><summary>The audience</summary><div class="fold-body"><p>${rich(k.audience)}</p></div></details></div>
    <p class="lh kn-ask">${rich(k.ask)}</p>${ta("notes.knows."+k.id,"Two or three sentences. Use one short quotation.",3,"Your answer")}`}
 
-/* ---------- Echoes ---------- */
-function echoesView(){
-  if(!ECH_L.length)return head("Quotes","Echoes","")+empty("Nothing here yet");
-  return `${head("Quotes","Echoes","Priestley makes lines answer each other across the play. Read the pair, answer the question, then compare with one reading. A pair of echoes makes a strong paragraph, because it covers the whole play.")}
-  ${ECH_L.map(e=>{const A=QUOTE(e.a),B=QUOTE(e.b);if(!A||!B)return "";
-   const locked=!frAllowed(A.act)||!frAllowed(B.act);
-   return panel("ec-"+e.id,e.title,locked?`<p class="note">This pair reaches ${esc(actLabel(Math.max(+A.act||0,+B.act||0)||3))}, under wraps while First reading is on.</p>`:
-    `<div class="echo-pair"><div class="echo-a">${qcard(e.a,{themes:false})}</div><div class="echo-thread" aria-hidden="true"><svg viewBox="0 0 60 40" preserveAspectRatio="none"><path d="M2 20C18 4 42 36 58 20"/></svg></div><div class="echo-b">${qcard(e.b,{themes:false})}</div></div>
-    <p class="lh">${rich(e.ask)}</p>${ta("notes.echo."+e.id,"Your answer, in a sentence or two.",2,"Your answer")}
-    <details class="fold echo-what"><summary>One reading</summary><div class="fold-body"><p>${rich(e.what)}</p></div></details>`,{cls:"echo"})}).join("")}`}
-
-/* ---------- Old line, new question ---------- */
-function nqWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
-function nqSugg(n,words){const t=QUOTE(n.qid).text,R=[];arr(n.pick).forEach(p=>{const s=t.indexOf(p);if(s>=0)R.push([s,s+p.length])});return words.map(w=>R.some(([s,e])=>w.s<e&&w.e>s))}
-function newqView(){
-  const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act));
-  if(!pool.length)return head("Quotes","Old line, new question","")+empty("Nothing here yet");
-  const i=Math.min(+V.nqI||0,pool.length-1),n=pool[i],q=QUOTE(n.qid),words=nqWords(q.text),mine=arr(nb("newq."+n.qid+".w")),shown=!!V.nqShow,sug=nqSugg(n,words);
-  return `${head("Quotes","Old line, new question","You know this line. The exam may ask about it in a way you have not practised. Tap the words that answer the new question, then compare.")}
-  <section class="panel flat nq"><p class="count">Line ${i+1} of ${pool.length}</p><p class="nq-ask">${rich(n.ask)}</p>
-   <figure class="quote nq-q"><blockquote class="q-text"><p>${q.sd?"":"“"}${words.map((w,j)=>`<button type="button" class="nq-w${mine.includes(j)?" on":""}${shown&&sug[j]?" sug":""}" data-act="nqTap" data-j="${j}" aria-pressed="${mine.includes(j)}">${esc(w.w)}</button>`).join(" ")}${q.sd?"":"”"}</p></blockquote>
-   <figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}${q.moment?" · "+esc(q.moment):""}</span></figcaption></figure>
-   <p class="note">${mine.length?`You picked ${mine.length} word${mine.length===1?"":"s"}.`:"Pick at least one word first."}</p>
-   <div class="row"><button type="button" class="btn" data-act="nqShow"${mine.length?"":" disabled"}>${shown?"Hide":"Compare with"} one answer</button>${lensBtn(n.qid)}</div>
-   ${shown?`<div class="gfb nq-why" role="status"><p>${rich(n.why)}</p><p class="note">Underlined words are one choice. If you picked others, can you defend them?</p></div>`:""}
-   <label class="lab" for="${fid("notes.newq."+n.qid+".s")}">Now answer the new question in one sentence, quoting only the words you picked.</label>${ta("notes.newq."+n.qid+".s","Priestley’s choice of …",2,"Your sentence")}
-   <div class="row"><button type="button" class="btn" data-act="nqGo" data-d="-1"${i?"":" disabled"}>Previous</button><button type="button" class="btn pri" data-act="nqGo" data-d="1"${i<pool.length-1?"":" disabled"}>Next line</button></div></section>`}
-ACT.nqTap=b=>{const pool=NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act)),n=pool[Math.min(+V.nqI||0,pool.length-1)];const k="newq."+n.qid+".w",j=+b.dataset.j,m=arr(nb(k)).slice();
-  const at=m.indexOf(j);if(at<0)m.push(j);else m.splice(at,1);nbSet(k,m);save();rerender()};
-ACT.nqShow=()=>{V.nqShow=!V.nqShow;rerender()};
-ACT.nqGo=b=>{V.nqI=Math.max(0,(+V.nqI||0)+(+b.dataset.d));V.nqShow=false;render(false)};
-{const _q=VIEWS.quotes;VIEWS.quotes=(a,b)=>a==="echoes"?echoesView():a==="newq"?newqView():_q(a,b)}
-
-/* ---------- Does the plan hold together? (under the essay planner) ---------- */
-{const _p=WRITE_VIEWS.plan;WRITE_VIEWS.plan=()=>{
-  const qid=wqid(),o=nb("plan2."+qid)||{},first=s=>{s=String(s||"").trim();const m=s.match(/^[\s\S]*?[.!?](\s|$)/);return m?m[0].trim():s};
-  const bones=[["stance","Your stance"],["p1","Claim 1"],["p2","Claim 2"],["p3","Claim 3"],["rival","The rival reading"],["end","Where it ends"]].map(([k,h])=>[h,first(o[k])]);
-  const any=bones.some(b=>b[1]);
-  return _p()+panel("bones","Does the plan hold together?",`<p>Read only your stance and the first sentence of each box. If the argument makes sense without the evidence, the essay will too.</p>
-   <div class="row"><button type="button" class="btn" data-act="planBones" aria-pressed="${!!V.planBones}">${V.planBones?"Hide":"Read"} my argument</button></div>
-   ${V.planBones?(any?`<ol class="bones">${bones.map(([h,t])=>`<li${t?"":" class=\"gap\""}><span class="lab">${esc(h)}</span> ${t?esc(t):"<i>Nothing yet</i>"}</li>`).join("")}</ol>
-    <ul class="list bones-ask"><li>Does every claim answer the question, not just retell the play?</li><li>Do the claims move forward, from one part of the play to another?</li><li>Does the last sentence say something the stance did not?</li></ul>`:`<p class="note">Fill in the boxes above first. This reads what you have saved.</p>`):""}`,{cls:"bones-panel"})}}
-ACT.planBones=()=>{V.planBones=!V.planBones;rerender()};
 
 /* ---------- the games hub, grouped ---------- */
 const CF_GAMES=[
@@ -14806,23 +14773,24 @@ ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photogra
 ACT.cbAgain=()=>{delete GS.board;rerender()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
+function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
 const boWho=()=>{const w=V.boWho||(BO_L[0]&&BO_L[0].who);return BO_L.some(b=>b.who===w)?w:(BO_L[0]&&BO_L[0].who)};
 const boLines=w=>{const B=BO_L.find(x=>x.who===w)||{},sk=arr(B.skip);return QB.filter(q=>q.who===w&&!q.sd&&!sk.includes(q.id)&&frAllowed(q.act))};
 VIEW_GAMES.blackout=()=>{
   if(!BO_L.length)return `${gameHead("Blackout","")}${empty("Nothing here yet")}`;
   const w=boWho(),B=BO_L.find(b=>b.who===w),off=new Set(arr(nb("blackout."+w))),L=boLines(w);
-  const left=[];L.forEach(q=>nqWords(q.text).forEach((x,j)=>{if(!off.has(q.id+":"+j))left.push(x.w)}));
-  const all=L.reduce((n,q)=>n+nqWords(q.text).length,0);
+  const left=[];L.forEach(q=>boWords(q.text).forEach((x,j)=>{if(!off.has(q.id+":"+j))left.push(x.w)}));
+  const all=L.reduce((n,q)=>n+boWords(q.text).length,0);
   return `${gameHead("Blackout","The character really says every word here. Tap words to black them out, until what is left says something new.")}
   <div class="seg bo-who" role="group" aria-label="Whose words">${BO_L.map(b=>`<button type="button" data-act="boWho" data-who="${esc(b.who)}" aria-pressed="${b.who===w}">${esc(whoName(b.who))}</button>`).join("")}</div>
   <section class="panel flat bo" data-print="blackout"><p class="bo-ask">${rich(B.ask)}</p>
-   <div class="bo-two"><div class="bo-page">${L.length?L.map(q=>`<p class="bo-line">${nqWords(q.text).map((x,j)=>{const k=q.id+":"+j,o=off.has(k);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${esc(k)}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p>`).join(""):`<p class="note">These lines are under wraps while First reading is on.</p>`}</div>
+   <div class="bo-two"><div class="bo-page">${L.length?L.map(q=>`<p class="bo-line">${boWords(q.text).map((x,j)=>{const k=q.id+":"+j,o=off.has(k);return `<button type="button" class="bo-w${o?" off":""}" data-act="boTap" data-k="${esc(k)}" aria-pressed="${o}" aria-label="${esc(x.w)}${o?", blacked out":""}">${esc(x.w)}</button>`}).join(" ")}</p>`).join(""):`<p class="note">These lines are under wraps while First reading is on.</p>`}</div>
    <div class="bo-side"><div class="bo-left" data-who="${esc(w)}"><p class="lab">What is left: ${left.length} of ${all} words</p><p class="bo-poem${off.size&&left.length<=14?" few":""}">${off.size?left.length?esc(left.join(" ")):"Silence.":"<i>Nothing is blacked out yet. Start with Black out everything, then bring back only the words you want.</i>"}</p><p class="bo-sig">${esc(whoName(w))}</p></div>
    ${off.size>=Math.max(4,all-14)?`<div class="bo-why no-print"><p class="lh">Why these words?</p>${ta("notes.blackout_why."+w,"My message shows that this character …",2,"Why these words")}</div>`:""}
    <div class="row no-print"><button type="button" class="btn" data-act="boAll">Black out everything</button><button type="button" class="btn" data-act="boClear"${off.size?"":" disabled"}>Clear</button><button type="button" class="btn" data-act="printPage" data-what="blackout">Print</button></div></div></div></section>`};
 ACT.boWho=b=>{V.boWho=b.dataset.who;rerender()};
 ACT.boTap=b=>{const w=boWho(),k="blackout."+w,m=arr(nb(k)).slice(),at=m.indexOf(b.dataset.k);if(at<0)m.push(b.dataset.k);else m.splice(at,1);nbSet(k,m);save();rerender()};
-ACT.boAll=()=>{const w=boWho();nbSet("blackout."+w,boLines(w).flatMap(q=>nqWords(q.text).map((x,j)=>q.id+":"+j)));save();toast("All blacked out. Tap words to bring them back.");rerender()};
+ACT.boAll=()=>{const w=boWho();nbSet("blackout."+w,boLines(w).flatMap(q=>boWords(q.text).map((x,j)=>q.id+":"+j)));save();toast("All blacked out. Tap words to bring them back.");rerender()};
 ACT.boClear=()=>{const w=boWho();V.boUndo=[w,arr(nb("blackout."+w))];nbSet("blackout."+w,[]);save();rerender();toastUndo("Cleared","boUndo")};
 ACT.boUndo=()=>{if(!V.boUndo)return;nbSet("blackout."+V.boUndo[0],V.boUndo[1]);V.boUndo=null;save();$("#toast").hidden=true;rerender()};
 
@@ -14870,6 +14838,151 @@ IN.fpName=t=>{nbSet("fp.name",t.value);saveSoon();const n=$(".wr-name");if(n)n.t
 VIEWS.shelf=()=>`${head("Your notebook","Resources","Videos, podcasts and links your teacher recommends. Each opens in a new tab.")}
   ${RES_L.length?`<ul class="shelf">${RES_L.map(r=>`<li class="shelf-item" data-kind="${esc(r.kind||"link")}"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>${r.note?`<p class="note">${esc(r.note)}</p>`:""}<span class="chip">${esc(r.kind==="video"?"Video":r.kind==="audio"?"Listen":"Link")}</span></li>`).join("")}</ul>`
    :`<section class="panel flat">${empty("The shelf is empty for now","Your teacher will add videos and links here.")}</section>`}`;
+/* ================= CLOSE WORK WITH LINES =================
+   Four tools under Quotes, each one thing to do at a time and each on one screen:
+   #quotes.weigh          a claim that says too much hangs from three lines; cut the one that will not hold it, then say it more fairly (WEIGH)
+   #quotes.clinic.<id>    find the word that goes too far, rewrite the sentence, compare (CLINIC)
+   #quotes.echoes.<id>    two lines that answer each other; tap what comes back, and a thread is drawn between them (ECHOES)
+   #quotes.newq.<quote>   a line you know and a question you do not (NEWQ)
+   Kept in U.notes: weigh (count), weigh_text, clinic, clinic_text, clinic_over, echo, echo_t, newq.<quote>.{w,s}. */
+const fwNav=(label,list,cur,go,done)=>`<nav class="ba-pick" aria-label="${label}">${list.map(([id,t])=>`<button type="button" data-go="${go}.${id}"${id===cur?' aria-current="true"':""}${done(id)?' class="done"':""}>${esc(t)}</button>`).join("")}</nav>`;
+/* words of a line as buttons; the punctuation stays outside them */
+const fwTokens=t=>{const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p)){const m=p.match(/^([^\wÀ-ÿ]*)(.*?)([^\wÀ-ÿ]*)$/)||[p,"",p,""];out.push({pre:m[1],w:m[2],post:m[3],s:i,e:i+p.length})}i+=p.length});return out};
+const fwIn=(t,phrases,tok)=>arr(phrases).some(p=>{const s=t.indexOf(p);return s>=0&&tok.s<s+p.length&&tok.e>s});
+const fwWords=(t,act,cls,off)=>fwTokens(t).map((k,j)=>!k.w?esc(k.pre+k.post):`${esc(k.pre)}${off?`<span class="fw-w ${cls(k,j)}">${esc(k.w)}</span>`:`<button type="button" class="fw-w ${cls(k,j)}" data-act="${act}" data-j="${j}">${esc(k.w)}</button>`}${esc(k.post)}`).join(" ");
+const fwBy=q=>`${esc(whoName(q.who))}, ${esc(actLabel(q.act))}`;
+
+/* ---------- Weigh the evidence ---------- */
+const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QUOTE(id).act)));
+function weighView(){
+  const pool=weighPool(),H=l=>head("Quotes","Weigh the evidence",l);if(!pool.length)return H("")+empty("No claims yet");
+  const st=gstate("weigh",()=>({i:0,ans:null,log:[]}));st.i=Math.min(st.i,pool.length);
+  if(st.i>=pool.length){const n=st.log.filter(Boolean).length;return `${H("")}<section class="panel flat gend"><p class="big">${n} of ${pool.length}</p>${rdThread(pool.length,st.log,pool.length)}<p>A fair claim is easier to prove than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Play again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`}
+  const w=pool[st.i],done=st.ans!=null;if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};
+  const cut=done?st.ord.o.indexOf(w.against):-1,path="notes.weigh_text."+w.id;
+  return `${H("The claim hangs from three lines. Two of them hold it up, and one argues against it. Cut that one.")}
+  <section class="panel flat fw-weigh"><div class="rd-top"><p class="count">Claim ${st.i+1} of ${pool.length}</p>${rdThread(pool.length,st.log,st.i)}</div>
+   <div class="fw-hang${done?" cut c"+cut:""}"><div class="fw-slips">${st.ord.o.map((i,k)=>{const q=QUOTE(w.lines[i]);return `<button type="button" class="opt fw-slip${done?(i===w.against?" right":st.ans===i?" wrong":""):""}" data-act="weighPick" data-i="${i}"${done?" disabled":""}><span class="opt-n">${qtext(q)}</span><small>${fwBy(q)}</small></button>`}).join("")}</div>
+    <svg class="fw-ropes" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true">${[[50,86],[150,150],[250,214]].map(([a,b],k)=>k===cut?`<path class="fw-end" d="M${a} 0q-2 9 1 18"/><path class="fw-end fw-low" d="M${b} 54q3-9-1-16"/>`:`<path d="M${a} 0L${b} 54"/>`).join("")}</svg>
+    <p class="fw-claim">${rich(w.claim)}</p></div>
+   ${done?`<div class="fw-two"><div class="gfb" role="status"><p><b>${st.ans===w.against?"Yes.":"Not that one."}</b> ${rich(w.why)}</p></div>
+    <div><label class="lab" for="${fid(path)}">Say the claim more fairly</label>${ta(path,"Priestley shows that … , but …",2,"Your fairer claim")}<details class="fold fw-see"><summary>Compare with ours</summary><div class="fold-body"><p>${cover(rich(w.fairer))}</p></div></details>
+    <div class="row"><button type="button" class="btn pri" data-act="weighNext">${st.i+1>=pool.length?"See my score":"Next claim"}</button></div></div></div>`:""}</section>`}
+ACT.weighPick=b=>{const st=GS.weigh,w=weighPool()[st.i];if(st.ans!=null)return;st.ans=+b.dataset.i;const ok=st.ans===w.against;st.log.push(ok);bump("weigh");toastQ(ok?"right":"wrong");rerender()};
+ACT.weighNext=()=>{const st=GS.weigh;st.i++;st.ans=null;rerender()};
+
+/* ---------- Interpretation clinic ---------- */
+function clinicView(id){
+  const H=head("Quotes","Interpretation clinic","This sentence says more than anyone could prove. Find the word that goes too far, then write the sentence again.");if(!CLN.length)return H+empty("Nothing here yet");
+  const c=CLN.find(x=>x.id===(id||V.clN))||CLN.find(x=>!nb("clinic."+x.id))||CLN[0];V.clN=c.id;
+  const i=CLN.indexOf(c),got=nb("clinic_over."+c.id),shown=!!nb("clinic."+c.id),found=got!=null,over=arr(c.over),path="notes.clinic_text."+c.id,toks=fwTokens(c.bad),hit=k=>over.includes(k.w.toLowerCase());
+  const cls=(k,j)=>found?(hit(k)?"over":got===j?"no":""):"";
+  return `${H}
+  <section class="panel flat fw-clinic"><p class="count">Sentence ${i+1} of ${CLN.length}</p>
+   <p class="fw-bad">${fwWords(c.bad,"clinicTap",cls,found)}</p>
+   ${found?`<p class="fw-say" role="status">${toks[got]&&hit(toks[got])?"<b>Yes.</b>":"<b>Look again.</b> The ringed words are the ones to change."} ${rich(c.why)}</p>
+   <div class="fw-two"><div><label class="lab" for="${fid(path)}">Write it again, so that a careful reader would agree</label>${ta(path,"Use may or seems. Add a few words from the play. Say what they show.",4,"Your new sentence")}</div>
+    <div>${shown?`<div class="fw-ours"><p class="lab">One way to do it</p><p>${rich(c.fix)}</p></div>`:`<p class="note">Write yours first. There is more than one good answer.</p>`}
+     <div class="row"><button type="button" class="btn${shown?"":" pri"}" data-act="clinicShow">${shown?"Hide ours":"Compare with ours"}</button><button type="button" class="btn${shown?" pri":""}" data-act="clinicGo" data-d="1">${i<CLN.length-1?"Next sentence":"Back to the first"}</button></div></div></div>`
+    :`<p class="note">Tap a word.</p>`}
+   ${i?`<p class="row"><button type="button" class="btn sm" data-act="clinicGo" data-d="-1">Previous sentence</button></p>`:""}</section>${shown&&i===CLN.length-1?nowUse("clinic"):""}`}
+const clnNow=()=>CLN.find(x=>x.id===V.clN)||CLN[0];
+ACT.clinicTap=b=>{const c=clnNow(),j=+b.dataset.j;nbSet("clinic_over."+c.id,j);save();toastQ(arr(c.over).includes(fwTokens(c.bad)[j].w.toLowerCase())?"right":"wrong");rerender()};
+ACT.clinicShow=()=>{const c=clnNow(),was=nb("clinic."+c.id);nbSet("clinic."+c.id,was?0:1);if(!was)bump("clinic");save();rerender()};
+ACT.clinicGo=b=>{const n=CLN.length;go("quotes.clinic."+CLN[(CLN.indexOf(clnNow())+(+b.dataset.d)+n)%n].id)};
+
+/* ---------- Echoes ---------- */
+const echPool=()=>ECH_L.filter(e=>QUOTE(e.a)&&QUOTE(e.b)&&frAllowed(QUOTE(e.a).act)&&frAllowed(QUOTE(e.b).act));
+const echPic=q=>q.who==="sd"?`<span class="fw-lamp ${q.act&&/hard/.test(q.text)?"hard":"soft"}" aria-hidden="true">${typeof ART!=="undefined"&&ART.symbol&&ART.symbol.lamp||""}</span>`:personArt(q.who,"");
+function echoesView(id){
+  const pool=echPool(),H=head("Quotes","Echoes","A line from one act answers a line from another. Use a pair like this and one paragraph can cover the whole play.");if(!pool.length)return H+empty("Nothing here yet");
+  const e=pool.find(x=>x.id===(id||V.ecN))||pool[0];V.ecN=e.id;const A=QUOTE(e.a),B=QUOTE(e.b),got=nb("echo_t."+e.id),open=got!=null,path="notes.echo."+e.id,same=arr(e.same);
+  const line=(q,k)=>`<figure class="fw-line fw-l${k}">${echPic(q)}<div><blockquote><p>${q.sd?"":"“"}${k?fwWords(q.text,"echTap",(t,j)=>open?(fwIn(q.text,[same[1]],t)?"echo":got===j?"no":""):"",open):fwTokens(q.text).map(t=>`${esc(t.pre)}<span class="fw-w${open&&fwIn(q.text,[same[0]],t)?" echo":""}">${esc(t.w)}</span>${esc(t.post)}`).join(" ")}${q.sd?"":"”"}</p></blockquote><figcaption>${fwBy(q)}</figcaption></div></figure>`;
+  return `${H}
+  <section class="panel flat fw-echo">${fwNav("Pairs of lines",pool.map(x=>[x.id,x.title]),e.id,"quotes.echoes",k=>nb("echo_t."+k)!=null)}
+   <div class="fw-pair${open?" open":""}">${line(A,0)}${line(B,1)}<svg class="fw-thread" aria-hidden="true"><path d=""/></svg></div>
+   ${open?`<div class="fw-two"><div><p class="lh">${rich(e.ask)}</p>${ta(path,"In Act 1 … , but later …",3,"Your answer")}</div><div class="gfb"><p class="lab">One reading</p><p>${rich(e.what)}</p><div class="row">${lensBtn(e.a)}${lensBtn(e.b)}</div></div></div>`:`<p class="lh fw-ask">Tap the word in the second line that answers the first.</p>`}</section>`}
+ACT.echTap=b=>{const e=echPool().find(x=>x.id===V.ecN);if(!e)return;const j=+b.dataset.j,t=QUOTE(e.b).text;nbSet("echo_t."+e.id,j);save();toastQ(fwIn(t,[e.same[1]],fwTokens(t)[j])?"right":"wrong");rerender()};
+/* the thread runs from the words in one line to the words in the other, wherever the page has put them */
+function fwThread(){const p=$(".fw-pair.open");if(!p)return;const a=$$(".fw-l0 .echo",p),b=$$(".fw-l1 .echo",p),s=$(".fw-thread",p);if(!a.length||!b.length||!s)return;
+  const o=p.getBoundingClientRect(),wide=innerWidth>860;s.setAttribute("viewBox",`0 0 ${o.width} ${o.height}`);
+  /* leave each line on the side nearer to its words, so that the thread does not cross the quotation */
+  const end=l=>{const f=l[0].getBoundingClientRect(),row=l.filter(x=>Math.abs(x.getBoundingClientRect().top-f.top)<6),g=row[row.length-1].getBoundingClientRect(),q=l[0].closest("blockquote").getBoundingClientRect(),up=f.top-q.top<=q.bottom-f.bottom;
+    return {x:(f.left+g.right)/2-o.left,y:(up?f.top+3:f.bottom+1)-o.top,up}};
+  const A=end(a),B=end(b);if(!wide){const l=b[0].closest(".fw-line").getBoundingClientRect().top-o.top;s.firstElementChild.setAttribute("d",`M${A.x} ${A.up?A.y+30:A.y}C${A.x} ${l} ${B.x} ${l-10} ${B.x} ${b[0].getBoundingClientRect().top-o.top}`)}
+  else{const c=e=>e.up?-12:Math.max(A.y,B.y)+40;s.firstElementChild.setAttribute("d",`M${A.x} ${A.y}C${A.x} ${c(A)} ${B.x} ${c(B)} ${B.x} ${B.y}`)}
+  s.firstElementChild.setAttribute("pathLength","1")}
+AFTER.quotes=(f=>(x,y)=>{if(f)f(x,y);if(x==="echoes")fwThread()})(AFTER.quotes);
+addEventListener("resize",()=>{if(ROUTE&&ROUTE.v==="quotes")fwThread()});
+
+/* ---------- Old line, new question ---------- */
+const nqPool=()=>NQ_L.filter(n=>QUOTE(n.qid)&&frAllowed(QUOTE(n.qid).act));
+function newqView(id){
+  const pool=nqPool(),H=head("Quotes","Old line, new question","The exam will ask something you have not practised. Take a line you know, and find the words in it that answer.");if(!pool.length)return H+empty("Nothing here yet");
+  const n=pool.find(x=>x.qid===(id||V.nqN))||pool.find(x=>!arr(nb("newq."+x.qid+".w")).length)||pool[0];V.nqN=n.qid;
+  const i=pool.indexOf(n),q=QUOTE(n.qid),mine=arr(nb("newq."+n.qid+".w")),shown=V.nqShow===n.qid,path="notes.newq."+n.qid+".s";
+  return `${H}
+  <section class="panel flat fw-new"><p class="count">Line ${i+1} of ${pool.length}</p><h3 class="fw-q">${rich(n.ask)}</h3>
+   <figure class="fw-line fw-one">${echPic(q)}<div><blockquote><p>${q.sd?"":"“"}${fwWords(q.text,"nqTap",(k,j)=>(mine.includes(j)?"on":"")+(shown&&fwIn(q.text,n.pick,k)?" echo":""))}${q.sd?"":"”"}</p></blockquote><figcaption>${fwBy(q)}</figcaption></div></figure>
+   <div class="fw-two"><div><label class="lab" for="${fid(path)}">Answer in one sentence, using only the words you picked</label>${ta(path,"The word … suggests that …",3,"Your sentence")}</div>
+    <div>${shown?`<div class="gfb" role="status"><p>${rich(n.why)}</p><p class="note">Our words are underlined. If you chose others, can you defend them?</p></div>`:`<p class="note">${mine.length?`You have picked ${mine.length} word${mine.length===1?"":"s"}.`:"Tap the words that answer the question."}</p>`}
+     <div class="row"><button type="button" class="btn${shown?"":" pri"}" data-act="nqShow"${mine.length?"":" disabled"}>${shown?"Hide ours":"Compare with ours"}</button>${lensBtn(n.qid)}<button type="button" class="btn${shown?" pri":""}" data-act="nqGo">${i<pool.length-1?"Next line":"Back to the first"}</button></div></div></div></section>`}
+ACT.nqTap=b=>{const k="newq."+V.nqN+".w",j=+b.dataset.j,m=arr(nb(k)).slice(),at=m.indexOf(j);if(at<0)m.push(j);else m.splice(at,1);nbSet(k,m);save();rerender()};
+ACT.nqShow=()=>{V.nqShow=V.nqShow===V.nqN?"":V.nqN;rerender()};
+ACT.nqGo=()=>{const l=nqPool(),i=l.findIndex(x=>x.qid===V.nqN);go("quotes.newq."+l[(i+1)%l.length].qid)};
+{const _q=VIEWS.quotes,Q4={weigh:weighView,clinic:clinicView,echoes:echoesView,newq:newqView};VIEWS.quotes=(a,b)=>Q4[a]?Q4[a](b):_q(a,b)}
+/* ================= ESSAY PLANNER =================
+   write.plan: six parts of a plan down one side, tied together by the thread, and one part at a time to write on the other. The paragraphs
+   offer lines from the play that fit the question (PACK, or the lines of whoever the question names); tapping one puts it in the plan.
+   Kept under U.notes.plan2.<question id>.<part>, as before: the older saved plans open here unchanged. */
+const PLAN_BOXES=[
+ ["stance","Your answer","Answer the question in one sentence. Say what Priestley suggests, as well as what happens.","Priestley presents … as …, to suggest that …","Could anybody disagree with your sentence? If not, make it say more."],
+ ["p1","First paragraph","Choose a moment near the start of the play and a short line from it. What do they show?","At the start of the play, …","What would an audience in 1945 already know at this point?"],
+ ["p2","Second paragraph","Choose a moment from a different act. What has become clearer since the first one?","When the Inspector questions …, …","Name the method Priestley uses here. What does it let the audience see?"],
+ ["p3","Third paragraph","Choose a later moment. What has changed, and what has stayed the same?","By the end of the play, …","Set this line beside the one in your first paragraph. What does the pair show?"],
+ ["rival","Another view","How might someone else read the same evidence?","On the other hand, …","Which of your own lines could be used against you?"],
+ ["end","Last sentence","Finish with something that your first sentence did not say.","In the end, Priestley wants his audience to …","What does the ending of the play leave for the audience to decide?"]];
+const esPath=(q,k)=>"plan2."+q+"."+k,esText=(q,k)=>String(nb(esPath(q,k))||"").trim();
+const esFirst=s=>{s=String(s||"").replace(/\s*“[^”]*” \(Act \d\)/g,"").trim();const m=s.match(/^[\s\S]*?[.!?](?=\s|$)/);return m?m[0]:s};
+/* the lines for a question: the marked ones for a past question; otherwise the lines of whoever it names; otherwise the lines to know first */
+function esLines(p){const at=q=>frAllowed(q.act);
+  if(p&&PC_M[p.id])return PC_M[p.id].map(QUOTE).filter(q=>q&&at(q));
+  const t=p?p.q:"",who=PPL.filter(x=>{const n=x.id==="sybil"?"Mrs Birling":x.id==="birling"?"Mr Birling|Arthur Birling":x.id==="inspector"?"Inspector (?!Calls)":String(x.name||"").split(" ")[0];return n&&new RegExp(n).test(t)}).map(x=>x.id);
+  const own=QB.filter(q=>at(q)&&who.includes(q.who));return (own.length>2?own:QB.filter(q=>at(q)&&q.core)).slice(0,14)}
+const esIn=t=>QB.filter(q=>t.includes(q.text));
+const esCite=q=>`“${q.text}” (${actLabel(q.act)})`;
+const esNow=()=>PLAN_BOXES.some(b=>b[0]===V.esAt)?V.esAt:"stance";
+function esActs(qid){const got=[...new Set(["p1","p2","p3"].flatMap(k=>esIn(esText(qid,k)).map(q=>+q.act)))].sort();
+  if(!got.length)return "";const miss=[1,2,3].filter(n=>!got.includes(n)&&frAllowed(n)),j=a=>a.length>1?"Acts "+a.join(" and "):"Act "+a[0];
+  return miss.length?`Lines from ${j(got)}. Nothing from ${j(miss)} yet.`:"Lines from every act."}
+WRITE_VIEWS.plan=()=>{
+  const qid=wqid(),p=PQ(qid),at=esNow(),n=PLAN_BOXES.findIndex(b=>b[0]===at),[k,h,ask,start,push]=PLAN_BOXES[n],para=/^p\d$/.test(k),text=esText(qid,k);
+  const list=para?esLines(p):[],show=S.show<2&&!V.esAll?list.filter(q=>q.core).concat(list.filter(q=>!q.core)).slice(0,4).sort((a,b)=>QB.indexOf(a)-QB.indexOf(b)):list;
+  const row=([bk,bh],i)=>{const t=esText(qid,bk);return `<li class="es-i${t?" done":""}"><button type="button" class="es-b" data-act="esGo" data-k="${bk}"${bk===at?' aria-current="true"':""}><b>${esc(bh)}</b><span class="es-pre">${esc(t)}</span></button></li>`};
+  return `${labHead("Essay planner","Plan one answer in six short parts. Five minutes is enough in the exam.")}
+  <section class="es" data-print="plan">${qBar("pl-q")}
+   <div class="es-two"><div class="es-l"><ol class="es-list" aria-label="Your plan">${PLAN_BOXES.map(row).join("")}</ol><p class="es-acts" role="status">${esActs(qid)}</p></div>
+   <div class="es-desk no-print"><h3 class="lh">${esc(h)}</h3><p class="es-ask">${esc(ask)}</p>
+    ${ta("notes."+esPath(qid,k),S.show<3?"You could begin: "+start:"Notes will do.",k==="stance"||k==="end"?3:4,h)}
+    ${para&&show.length?`<div class="es-lines"><p class="lab">${PC_M[qid]?"Lines that fit this question":"Lines you could use"}. Tap one to put it in your plan.</p><ul>${show.map(q=>{const on=text.includes(q.text),else_=!on&&PLAN_BOXES.find(b=>b[0]!==k&&esText(qid,b[0]).includes(q.text));return `<li><button type="button" class="es-q" data-act="esLine" data-q="${q.id}" aria-pressed="${on}"${else_?` title="Already in: ${esc(else_[1].toLowerCase())}"`:""}><i>${esc(actLabel(q.act))}</i> ${qtext(q)}${else_?` <small>used</small>`:""}</button></li>`}).join("")}</ul>${list.length>show.length?`<button type="button" class="link" data-act="esAll">Show all ${list.length}</button>`:""}</div>`:""}
+    <p class="es-push" data-d="3"><b>Push further:</b> ${esc(push)}</p>
+    <div class="row">${n?`<button type="button" class="btn" data-act="esGo" data-k="${PLAN_BOXES[n-1][0]}">Back</button>`:""}${n<PLAN_BOXES.length-1?`<button type="button" class="btn pri" data-act="esGo" data-k="${PLAN_BOXES[n+1][0]}">Next: ${esc(PLAN_BOXES[n+1][1].toLowerCase())}</button>`:`<button type="button" class="btn pri" data-act="esRead" aria-pressed="${!!V.esRead}">Read the argument through</button>`}</div></div></div>
+   ${V.esRead?esArgument(qid):""}
+   <div class="row es-foot no-print">${n<PLAN_BOXES.length-1?`<button type="button" class="btn sm" data-act="esRead" aria-pressed="${!!V.esRead}">Read the argument through</button>`:""}<button type="button" class="btn sm" data-act="planCopy">Copy my plan</button><button type="button" class="btn sm" data-act="printPage" data-what="plan">Print</button>${goBtn("write.thesis","Build a first sentence","sm")}</div>
+   <p class="note no-print">This shape is advice, not an AQA rule.</p></section>`};
+/* the first sentence of each part, read as one paragraph */
+function esArgument(qid){const b=PLAN_BOXES.map(([k,h])=>[h,esFirst(esText(qid,k))]),any=b.some(x=>x[1]);
+  return `<div class="es-arg no-print" role="status"><h3 class="lh">Your argument, without the evidence</h3>${any?`<p class="es-say">${b.map(([h,t])=>t?esc(t):`<i>[${esc(h.toLowerCase())}]</i>`).join(" ")}</p>
+   <p class="note">This is the first sentence of each part. Does each one answer the question? Does the argument move forward? If a sentence only retells the story, change it.</p>`:`<p class="note">Write something in the plan first.</p>`}</div>`}
+ACT.esGo=b=>{V.esAt=b.dataset.k;rerender();const t=$(".es-desk .ta");if(t&&!b.closest(".es-list"))t.focus({preventScroll:true})};
+ACT.esAll=()=>{V.esAll=true;rerender()};
+ACT.esRead=()=>{V.esRead=!V.esRead;rerender();if(V.esRead){const a=$(".es-arg");if(a)a.scrollIntoView({block:"nearest",behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}};
+ACT.esLine=b=>{const q=QUOTE(b.dataset.q),at=esPath(wqid(),esNow()),t=String(nb(at)||""),c=esCite(q);
+  nbSet(at,t.includes(c)?t.replace(c,"").replace(/ {2,}/g," ").trim():t.includes(q.text)?t:(t.trimEnd()+" "+c).trim());save();rerender()};
+ACT.planCopy=()=>{const q=wqid(),p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+esText(q,k)).join("\n\n"))};
+/* the plan on the left follows the writing on the right */
+document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".es-desk"))return;const b=$('.es-list [aria-current]');if(!b)return;
+  b.querySelector(".es-pre").textContent=t.value.trim();b.closest("li").classList.toggle("done",!!t.value.trim());const a=$(".es-acts"),s=esActs(wqid());if(a&&a.textContent!==s)a.textContent=s});
 /* ================= EVIDENCE =================
    games.pick[.<past question id>] (Pick the evidence) · games.link (Link it). Both sit under Detective work on the games hub.
    Content: PICKS, LINKS (src/content/evidence.js, shape in docs/CONTENT-SCHEMA.md).
@@ -15646,10 +15759,10 @@ const NB_FROM=[
  ["worked",1,"w","A worked example",()=>"write.worked",nbPQ],["timed",1,"w","Forty-five minutes",()=>"write.timed",nbPQ],["drc",1,"w","A redraft",()=>"write.drc",nbPQ],
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
- ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
+ ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
  ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
- ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",()=>"play"],["knows",1,"n","Who knows what",()=>"play"],["newq",1,"n","A new question",()=>"pastq"]];
+ ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
 const nbText=v=>nestVals(v).filter(x=>typeof x==="string"&&x.trim().length>2).map(x=>x.trim());
 function nbMade(){
   const out=[],put=(kind,t,go,about,v,id,k)=>{const x=nbText(v);if(x.length)out.push({kind,t,go,about:about||"",text:x,id,k})};
