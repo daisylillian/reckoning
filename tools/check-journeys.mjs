@@ -627,6 +627,24 @@ const JOURNEYS = {
     ok(await noOverflow(page), "no sideways scroll at 390");
     clean(errors); await ctx.close();
   },
+  async "games: an easier way through some, and a harder board"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.post.dinner"); const n = await page.locator(".ep-f").count(); await page.click('[data-act="epOut"]');
+    ok(await page.locator(".ep-f").count() === n - 2 && /, |errors found\.$/.test(await page.textContent(".ep-count")) && !/false/.test(await page.textContent(".ep-count")), "two sound facts are ruled out, with no false alarm");
+    await goto(page, "games.seat"); await page.click('[data-act="seatClue"]'); ok(/^Five people are/.test(await page.textContent('.tb-say [role="status"]')), "the seating plan says how many are in the room");
+    await goto(page, "games.prompt"); await page.click('[data-act="pcGive"]'); await page.click('[data-act="pcGive"]'); ok((await page.textContent(".pc-given")).split(" ").length === 2, "the prompter gives two words");
+    await goto(page, "games.board"); ok(await page.locator(".cb-c").count() === 5 && await page.locator(".cb-when").count() === 5, "the board as it was: five clues with dates");
+    await page.click('[data-act="cbHard"]'); ok(await page.locator(".cb-c").count() === 10 && await page.locator(".cb-when").count() === 0, "Harder: ten cards and no dates");
+    await page.click('[data-act="cbSel"][data-who="eric"]'); await page.click('[data-act="cbPin"][data-i="s0"]'); ok(await page.locator(".cb-c.pinned").count() === 0, "a wrong pin does not hold");
+    const who = ["birling", "sheila", "gerald", "eric", "sybil"];
+    for (const i of ["s0", "0", "s1", "1", "s2", "2", "s3", "3", "s4", "4"]) { const w = who[+i.replace("s", "")]; if (await page.getAttribute(`[data-act="cbSel"][data-who="${w}"]`, "aria-pressed") !== "true") await page.click(`[data-act="cbSel"][data-who="${w}"]`); await page.click(`[data-act="cbPin"][data-i="${i}"]`); }
+    ok(await page.locator(".cb-th").count() === 10 && await page.locator(".cb-tab tbody tr").count() === 5, "ten threads, then what they did beside what they say");
+    await page.fill("#notes-board-gap, [data-path='notes.board.gap'], textarea", "He says it is his duty, but he saved half a crown.");
+    ok(await until(page, () => { const u = JSON.parse(localStorage.getItem("rk-u-notes") || "{}"); return u.board && /half a crown/.test(u.board.gap) && u.play.board.hbest === 1; }), "the answer and the score are kept");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    await goto(page, "book"); ok(/Words and deeds/.test(await page.textContent("#main")), "and it is in the notebook");
+    clean(errors); await ctx.close();
+  },
   async "games: the Evening Post, corrected, and the title page knows"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "games.post.dinner");

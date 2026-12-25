@@ -43,13 +43,14 @@ VIEW_GAMES.scales=(a,b)=>{
   const path="notes.scales."+q.id+".line";
   return `${gameHead("The scales","For questions that ask how far. Put each line on the side it helps, choose the one that weighs most, and see which way you lean.")}
   <section class="panel flat sc">
-   <label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
-   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote>
+   <div class="ask-row"><label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
+   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote></div>
+   <div class="sc-bench"><div class="sc-stand">
    <div class="sc-pic">${scSVG(q,st)}<p class="sc-ends" aria-hidden="true"><span>Supports</span><span>Challenges</span></p></div>
-   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p>
+   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p></div><div class="sc-table">
    ${left.length?`<h4 class="lh">${left.length===ls.length?"Six lines to weigh":left.length+" left to weigh"}</h4><ul class="sc-ul sc-wait">${left.map(slip).join("")}</ul>`:""}
    ${left.length<ls.length?`<div class="sc-cols">${col("f","Supports the claim")}${col("a","Challenges it")}</div>`:""}
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}</div></div>
    ${!left.length&&!done?`<div class="row"><button type="button" class="btn pri" data-act="scDone"${st.h?"":" disabled"}>Read the scales</button>${st.h?"":`<span class="note">First choose the line that weighs most.</span>`}</div>`:""}
    ${done?`<div class="sc-end" role="status"><h4 class="lh">Which way you lean</h4><p>${esc(vd.t)}</p><p class="sc-frame">${rich(vd.s)}</p>
      <p data-d="2">${rich(q.judge)}</p><p data-d="3"><b>Push it further.</b> Move your heaviest line to the other pan. Could you still argue for it there? If you could, it is worth a whole paragraph.</p>

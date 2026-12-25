@@ -80,7 +80,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [ ] Every page has one picture of its own; redraw the weakest stamps.
 - [x] (version 57) The banner reacts to the page: the telephone rings on The end, the ring on Sheila.
 - [ ] Page turns, act changes and Look closer: one idea each, once, still under calm.
-- [ ] Print styles for everything worth printing.
+- [x] (60) Print styles for everything worth printing.
 - [ ] All four lightings looked at on every new page.
 
 **Fun**

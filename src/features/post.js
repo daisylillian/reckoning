@@ -24,7 +24,7 @@ VIEW_GAMES.post=(a,b)=>{
     if(hit&&x.fix)return `<span class="ep-bad"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
     if(end&&x.fix)return `<span class="ep-bad missed"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
     if(hit)return `<span class="ep-ok">${esc(x.t)}<span aria-hidden="true">✓</span><span class="sr"> (this is right)</span></span>`;
-    return end?esc(x.t):`<button type="button" class="ep-f" data-act="epTap" data-i="${x.i}">${esc(x.t)}</button>`};
+    return end||arr(epState(p.id).out).includes(x.i)?esc(x.t):`<button type="button" class="ep-f" data-act="epTap" data-i="${x.i}">${esc(x.t)}</button>`};
   const fixes=parts.filter(x=>isObj(x)&&x.fix&&(end||t.includes(x.i)));
   const ads=EP_ADS.length?[0,9,18].map(k=>EP_ADS[(dayIndex()+k)%EP_ADS.length]):[];
   return `${gameHead("The Brumley Evening Post","An invented paper that gets the play wrong on purpose. Four of the underlined facts are errors. Tap the ones you would correct.")}
@@ -34,7 +34,7 @@ VIEW_GAMES.post=(a,b)=>{
    <div class="ep-cols"><div class="ep-main"><h3 class="ep-h">${esc(p.h)}</h3>
      <p class="ep-t">${parts.map(x=>typeof x==="string"?esc(x):fact(x)).join("")}</p>
      <p class="ep-count" role="status">${end?(s.up?`You found ${s.got} of ${s.bad}. The rest are corrected above.`:s.miss?`All ${s.bad} errors found, with ${s.miss} false alarm${s.miss===1?"":"s"}.`:`All ${s.bad} errors found, and no false alarms.`):`${s.got} of ${s.bad} errors found${s.miss?`, ${s.miss} false alarm${s.miss===1?"":"s"}`:""}.`}</p>
-     ${end?"":`<p class="row"><button type="button" class="btn sm" data-act="epUp" data-k="${esc(p.id)}">Show me the rest</button></p>`}</div>
+     ${end?"":`<p class="row"><button type="button" class="btn sm" data-act="epUp" data-k="${esc(p.id)}">Show me the rest</button>${epSound(p).length>1?`<button type="button" class="btn sm quiet" data-act="epOut" data-k="${esc(p.id)}">Rule out two sound facts</button>`:""}</p>`}</div>
     ${ads.length?`<aside class="ep-ads" aria-label="Small ads"><h4>Small ads</h4>${ads.map(x=>`<p>${esc(x)}</p>`).join("")}</aside>`:""}</div>
   </article>
   ${fixes.length?`<section class="panel flat ep-desk"><h4 class="lh">Corrections</h4><ul class="ep-fix">${fixes.map(x=>`<li><b>${esc(upFirst(x.fix))}</b>, not ${esc(x.t)}. ${esc(x.why||"")}</li>`).join("")}</ul>
@@ -46,8 +46,11 @@ const epCur=()=>epOf(ROUTE.b)||epToday();
 ACT.epTap=b=>{const p=epCur(),i=+b.dataset.i;if(!p||epEnd(p))return;const x=epFacts(p)[i],t=arr(epState(p.id).t);if(!x||t.includes(i))return;
   epPut(p.id,{t:t.concat(i)});const e=epEnd(p);toastQ(e?"done":x.fix?"right":"wrong");
   const f=$$(".ep-f"),n=f[Math.min(epFacts(p).filter(y=>y.i<i&&!arr(epState(p.id).t).includes(y.i)).length,f.length-1)];if(n)n.focus({preventScroll:true})};
+/* the easier route: two sound facts lose their underline, and are not counted as false alarms */
+const epSound=p=>{const s=epState(p.id),t=arr(s.t),o=arr(s.out);return epFacts(p).filter(x=>!x.fix&&!t.includes(x.i)&&!o.includes(x.i)).map(x=>x.i)};
+ACT.epOut=b=>{const p=epOf(b.dataset.k);if(p)epPut(p.id,{out:arr(epState(p.id).out).concat(shuffle(epSound(p)).slice(0,2))})};
 ACT.epUp=b=>epPut(b.dataset.k,{up:true});
-ACT.epAgain=b=>epPut(b.dataset.k,{t:[],up:false});
+ACT.epAgain=b=>epPut(b.dataset.k,{t:[],out:[],up:false});
 ACT.epNext=()=>{const l=epOpen(),i=l.indexOf(epCur()),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>!epEnd(x));if(n)go("games.post."+n.id)};
 /* a result that spoils nothing: a filled square for each error found, a hollow one for each missed, a cross for a false alarm */
 ACT.epCopy=b=>{const p=epOf(b.dataset.k);if(!p)return;const s=epScore(p);

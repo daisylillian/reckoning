@@ -74,10 +74,11 @@ VIEW_GAMES.seat=()=>{
   <div class="tb-room"><div class="seat-plan" role="group" aria-label="Who is in the room">${typeof ART!=="undefined"&&ART.laid?ART.laid()+ART.laid(true):""}${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
    return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${st.checked&&bad?(sel?"Not in the room":"Was in the room"):sel?"In the room":w==="inspector"?"By the door?":"Empty chair"}</small></button>`}).join("")}</div>
   <div class="tb-say">${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><p class="note" data-d="2">Who is missing, and what does that let the others say?</p><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
-   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The places are the ones Priestley gives them at the start.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</div></div></section>`};
+   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The places are the ones Priestley gives them at the start.</p>${st.clue?`<p role="status">${["Nobody is","One person is","Two people are","Three people are","Four people are","Five people are","All six are"][right.length]} in the room.</p>`:""}<div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button>${st.clue?"":`<button type="button" class="btn quiet" data-act="seatClue">A clue</button>`}</div>`}</div></div></section>`};
 ACT.seatTog=b=>{const st=GS.seat;st.pick[b.dataset.w]=!st.pick[b.dataset.w];rerender()};
 ACT.seatCheck=()=>{const st=GS.seat,m=SET_L.moments.filter(x=>frAllowed(x.act))[st.i];st.checked=true;const ok=SEAT_WHO.every(w=>!!st.pick[w]===m.present.includes(w));if(ok)st.score++;toastQ(ok?"right":"wrong");rerender()};
-ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
+ACT.seatClue=()=>{GS.seat.clue=true;rerender()};
+ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.clue=false;st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
 
 /* ---------- Direct it ---------- */
 /* one cue at a time beside the model stage (src/art/54-model.js); V.dirAt is the cue being looked at. With all six chosen the page adds
@@ -112,11 +113,11 @@ ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));V.dirAt=0;s
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
 /* what each grade tends to do: a rough guide of ours, not a mark scheme */
 const GRADE_SAY={4:"Tells the story, with a quotation",6:"Explains a word or a method",8:"Argues, and reads closely",9:"Weighs more than one reading"};
-rdDef("grade",{title:"Guess the grade",each:"Paragraph",say:()=>"Read the paragraph as an examiner would. The notes under each grade are a rough guide.",ownStats:true,
+rdDef("grade",{title:"Guess the grade",each:"Paragraph",say:()=>"Read the paragraph as an examiner would. The notes under each grade are a rough guide.",hard:"No notes under the grades: judge by the writing alone.",ownStats:true,
   list:()=>{const p=gradePool();return p.length<4?[]:shuffle(p.map((_,i)=>i)).slice(0,6)},right:i=>String(gradePool()[i].grade),
   q:(i,st)=>{const m=gradePool()[i],A=annotate(m.text,m.ao),pq=PQ(m.qid),done=st.log.length>st.i;
    return `<div class="gr-two"><div>${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model guess"><p class="model-text">${done?A.html:esc(m.text)}</p></article></div>
-   <div class="gr-side"><div class="gr-pick">${choices(GRADES.map(g=>[String(g),"Grade "+g,`<b>${g}</b>`]),st.ans,String(m.grade),"rdAns").replace(/<span class="opt-n">Grade (\d)<\/span>/g,(_,g)=>`<span class="opt-n"><span class="sr">Grade ${g}. </span>${esc(GRADE_SAY[g]||"")}</span>`)}</div>
+   <div class="gr-side"><div class="gr-pick">${choices(GRADES.map(g=>[String(g),"Grade "+g,`<b>${g}</b>`]),st.ans,String(m.grade),"rdAns").replace(/<span class="opt-n">Grade (\d)<\/span>/g,(_,g)=>`<span class="opt-n"><span class="sr">Grade ${g}. </span>${st.hard&&!done?`<span aria-hidden="true">Grade ${g}</span>`:esc(GRADE_SAY[g]||"")}</span>`)}</div>
    ${done?`${rdFb(st,`This is grade ${esc(m.grade)}. ${m.lift?rich(m.lift):""}`)}${A.notes}`:""}</div></div>`},
   miss:i=>{const m=gradePool()[i];return `Grade ${esc(m.grade)}: “${esc(m.text.slice(0,m.text.indexOf(" ",90)))} …”`.replace(/[“”]/g,"")},
   end:()=>"These are teaching illustrations, not marked by AQA. What lifts one grade to the next is a more exact word, a reason, or a second reading.",more:goBtn("models","Model answers"),

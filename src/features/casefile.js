@@ -74,34 +74,45 @@ rdDef("ransom",{title:"Anonymous note",each:"Note",say:()=>"Someone has cut a li
   q:(id,st)=>{const q=QUOTE(ITEMS[id].q);return whoQ(q.id,st).replace(/<figure class="quote game-q">[\s\S]*?<\/figure>/,`<div class="rn-paper">${ransomHTML(q.text,st.seed+st.i)}</div>`)},
   end:(st,all)=>all?"Every sender found.":"The ones you missed will come back in Review today."});
 
-/* ---------- Case board: pin a person to a clue, and the red thread draws itself ---------- */
+/* ---------- Case board: pin a person to a clue, and the red thread draws itself ----------
+   Harder adds a second card for each person: a line they say about it. Card ids are "0" to "4" for what they did and "s0" to "s4" for what they say. */
+const cbCard=i=>{const n=+String(i).replace("s",""),c=CB_L[n];return String(i)[0]==="s"?{n,who:c.who,q:c.say}:Object.assign({n},c)};
+const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=!!nb("hard.board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
+const cbAll=st=>Object.keys(st.pins).length===st.order.length+st.said.length;
 VIEW_GAMES.board=()=>{
   if(CB_L.length<2)return `${gameHead("Case board","")}${empty("Not enough clues yet")}`;
-  const st=gstate("board",()=>({order:shuffle(CB_L.map((c,i)=>i)),pins:{},sel:null,miss:0}));
-  const who=[...new Set(CB_L.map(c=>c.who))],done=Object.keys(st.pins).length===CB_L.length;
-  return `${gameHead("Case board",done?"Case closed.":"Tap a photograph, then the clue it belongs to. Each pin draws a thread.")}
+  const st=gstate("board",cbNew),hard=st.hard,who=[...new Set(CB_L.map(c=>c.who))],done=cbAll(st);
+  const card=i=>{const c=cbCard(i),p=st.pins[i];
+     return `<button type="button" class="cb-c${c.q?" cb-says":""}${p?" pinned":""}" data-act="cbPin" data-i="${i}" data-cb-c="${i}"${p?" disabled":""} style="--tilt:${((cfRnd(c.n+(c.q?5:0),3)-.5)*5).toFixed(1)}deg">${c.q?qtext(QUOTE(c.q)):`${hard&&!p?"":`<span class="cb-when">${esc(c.when||"")}</span>`}${esc(c.clue)}`}${p?`<span class="cb-tag">${esc(whoName(p))}</span>`:""}</button>`};
+  return `${gameHead("Case board",done?"Case closed.":hard?"Each person has two cards: their part in Eva’s story, below, and something they say about it, above. The dates are gone.":"Tap a photograph, then the clue it belongs to. Each pin draws a thread.").replace("</header>",`<div class="rd-top"><button type="button" class="btn sm rd-hard" data-act="cbHard" aria-pressed="${hard}" title="Match what they did, without the dates, and what they say about it.">Harder</button></div></header>`)}
   <section class="panel flat cb"><div class="cb-board" id="cb-board"><svg class="cb-svg" id="cb-svg" aria-hidden="true"></svg>
+   ${hard?`<div class="cb-clues cb-said" role="group" aria-label="What they say about it">${st.said.map(card).join("")}</div>`:""}
    <div class="cb-people" role="group" aria-label="The family">${who.map(w=>{const n=Object.values(st.pins).filter(x=>x===w).length;
      return `<button type="button" class="cb-p${st.sel===w?" on":""}${n?" pinned":""}" data-act="cbSel" data-who="${esc(w)}" data-cb-s="${esc(w)}" aria-pressed="${st.sel===w}">${personArt(w,"cb-mount")}<span>${esc(whoName(w))}</span></button>`}).join("")}</div>
-   <div class="cb-clues" role="group" aria-label="The clues">${st.order.map(i=>{const c=CB_L[i],p=st.pins[i];
-     return `<button type="button" class="cb-c${p?" pinned":""}" data-act="cbPin" data-i="${i}" data-cb-c="${i}"${p?" disabled":""} style="--tilt:${((cfRnd(i,3)-.5)*5).toFixed(1)}deg"><span class="cb-when">${esc(c.when||"")}</span>${esc(c.clue)}${p?`<span class="cb-tag">${esc(whoName(p))}</span>`:""}</button>`}).join("")}</div>
+   <div class="cb-clues" role="group" aria-label="${hard?"Their part in it":"The clues"}">${st.order.map(card).join("")}</div>
    ${done?`<p class="cb-stamp" aria-hidden="true">Case closed</p>`:""}</div>
-   <p class="note" role="status">${done?`Every thread pinned with ${st.miss} wrong pin${st.miss===1?"":"s"}.`:st.sel?`${esc(whoName(st.sel))} picked. Now tap a clue.`:"Pick a photograph."}</p>
-   ${done?`<p>The Inspector’s point is that these are not five separate stories but one «chain of events». Put them in order next, or read the chain.</p>
+   <p class="note" role="status">${done?`Every thread pinned with ${st.miss} wrong pin${st.miss===1?"":"s"}.`:st.sel?`${esc(whoName(st.sel))} picked. Now tap a c${hard?"ard":"lue"}.`:"Pick a photograph."}</p>
+   ${done&&hard?`<h3 class="lh">Their part in it, beside what they say</h3><div class="matrix-wrap"><table class="cb-tab"><thead><tr><th scope="col">Who</th><th scope="col">Their part in it</th><th scope="col">What they say</th><th scope="col">One reading</th></tr></thead><tbody>${CB_L.map(c=>`<tr><th scope="row">${esc(whoName(c.who))}</th><td>${esc(c.clue)}</td><td>${qchip(c.say)}</td><td>${rich(c.beside)}</td></tr>`).join("")}</tbody></table></div>
+   <label class="lab" for="${fid("notes.board.gap")}">Whose words are furthest from what they did?</label>${ta("notes.board.gap","… says … but what they did was …",2,"Whose words are furthest from what they did")}`:done?`<p>The Inspector’s point is that these are not five separate stories but one «chain of events». Put them in order next, or read the chain.</p>
    <div class="row"><button type="button" class="btn pri" data-act="cbAgain">Shuffle the board</button>${goBtn("games.order","Order the chain")}${goBtn("chain","The chain of events")}</div>`:""}</section>${done?nowUse("order"):""}`};
 AFTER.games=a=>{if(a==="board")cbDraw()};
 function cbDraw(){const b=$("#cb-board"),svg=$("#cb-svg"),st=GS.board;if(!b||!svg||!st)return;const R0=b.getBoundingClientRect();
   svg.setAttribute("viewBox",`0 0 ${R0.width} ${R0.height}`);
-  svg.innerHTML=Object.entries(st.pins).map(([i,w])=>{const s=$(`[data-cb-s="${w}"] .mount`,b)||$(`[data-cb-s="${w}"]`,b),c=$(`[data-cb-c="${i}"]`,b);if(!s||!c)return "";
-    const a=s.getBoundingClientRect(),z=c.getBoundingClientRect(),x1=a.left+a.width/2-R0.left,y1=a.top+a.height*.15-R0.top,x2=z.left+z.width/2-R0.left,y2=z.top+10-R0.top;
-    const mx=(x1+x2)/2,my=Math.max(y1,y2)+30;return `<path class="cb-th${st.last===i?" new":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>`}).join("");st.last=null}
+  svg.innerHTML=Object.entries(st.pins).map(([i,w])=>{const s=$(`[data-cb-s="${w}"]`,b),c=$(`[data-cb-c="${i}"]`,b);if(!s||!c)return "";
+    const a=s.getBoundingClientRect(),z=c.getBoundingClientRect(),x1=a.left+a.width/2-R0.left,up=z.top<a.top,y1=(up?a.top+5:a.bottom-5)-R0.top,x2=z.left+z.width/2-R0.left,y2=(up?z.bottom-8:z.top+10)-R0.top;
+    /* on a phone the cards are stacked, so the thread goes down the edge of the board and never over the words */
+    const W=R0.width,k=[...new Set(CB_L.map(c=>c.who))].indexOf(w);
+    if(W<700){const L=k%2===0,ex=L?3+k*1.6:W-3-k*1.6,py=a.top+a.height/2-R0.top,px=(L?a.left+4:a.right-4)-R0.left,cy=z.top+z.height/2-R0.top,cx=(L?z.left+5:z.right-5)-R0.left,s=cy>py?1:-1;
+      return `<path class="cb-th${st.last===i?" new":""}" d="M${px.toFixed(1)} ${py.toFixed(1)}Q${ex.toFixed(1)} ${py.toFixed(1)} ${ex.toFixed(1)} ${(py+s*34).toFixed(1)}V${(cy-s*12).toFixed(1)}Q${ex.toFixed(1)} ${cy.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4"/>`}
+    const mx=(x1+x2)/2,my=(y1+y2)/2+(up?6:14);return `<path class="cb-th${st.last===i?" new":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>`}).join("");st.last=null}
 window.addEventListener("resize",()=>{if(ROUTE.v==="games"&&ROUTE.a==="board")cbDraw()});
 ACT.cbSel=b=>{const st=GS.board;if(!st)return;st.sel=st.sel===b.dataset.who?null:b.dataset.who;rerender()};
-ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photograph first");return}const i=+b.dataset.i,c=CB_L[i];
+ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photograph first");return}const i=b.dataset.i,c=cbCard(i),B=st.hard?"hbest":"best";
   if(c.who===st.sel){st.pins[i]=st.sel;st.last=String(i);st.sel=null;toastQ("right");
-    if(Object.keys(st.pins).length===CB_L.length){const o=nb("play.board")||{};nbSet("play.board",{done:(+o.done||0)+1,best:o.best==null?st.miss:Math.min(o.best,st.miss)});save()}}
-  else{st.miss++;toast("That clue is not theirs. Look at the date.")}rerender()};
+    if(cbAll(st)){const o=nb("play.board")||{};nbSet("play.board",Object.assign({},o,{done:(+o.done||0)+1,[B]:o[B]==null?st.miss:Math.min(o[B],st.miss)}));save()}}
+  else{st.miss++;toast(c.q?"Somebody else says that.":st.hard?"That was not them. Where did they meet Eva?":"That clue is not theirs. Look at the date.")}rerender()};
 ACT.cbAgain=()=>{delete GS.board;rerender()};
+ACT.cbHard=()=>{nbSet("hard.board",nb("hard.board")?0:1);save();ACT.cbAgain()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
 function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}

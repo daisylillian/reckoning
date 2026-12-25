@@ -385,6 +385,9 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **The act pictures move (version 59)**: `src/features/touch.js`, words in `src/content/touch.js`, moving parts are the `pt-` groups in `46-plates.js`, moved by `zz-99c-touch.css` when the figure has `.go`. At rest they look as they always did.
 - **What kind of play is it? (version 59)**: `#kind.<id>`, `src/features/kind.js`, content `src/content/kinds.js` (`KINDS`, `SAID`). The reviews are word for word from their sources; the comment at the top of the file says which. Notes in `U.notes.kind_text`, `said`, `said_text`.
 - **Spot the lie (version 59)**: `games.alibi`, `src/features/alibi.js`, content `src/content/alibi.js`. `U.notes.alibis`, `alibi_text`.
+- **On paper (version 60)**: `zz-99z-print.css` is the last stylesheet and holds what every page does under Ctrl+P; `reach.js` opens closed sections on `beforeprint` and closes them after. Sheets printed by a button (`data-printing`) keep their own rules.
+- **Side by side (version 60)**: `zz-99f-bench.css`. From 1101px, `.sc-bench`, `.hd-two`, `.kase-room` and `.ask-row` put the pressing and the result together.
+- **Case board, Harder (version 60)**: `cbCard`, `cbNew` in `casefile.js`; `say` and `beside` in `CASEBOARD`. Kept under `U.notes.hard.board`, `play.board.hbest`, `board.gap`. Under 700px the thread runs down the edge of the board.
 - **Whose lines you have looked at (version 58)**: `nbFaces()` in `notebook.js`.
 - **Edna’s list (version 57)**: secrets that are a word have a box on the bell’s card (`blTry`), because a phone has no keyboard until there is a box.
 - **Checked 25 Dec 2026**: every past question from 2017 to 2025 against AQA’s papers or school lists of them (the 2026 pair is still only reported), and the examiners’ summaries against the 2023 and 2025 reports.

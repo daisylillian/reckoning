@@ -63,11 +63,11 @@ const NEWQ=[
 
 /* Case board: anonymised clues, one for each member of the family (who is the answer). */
 const CASEBOARD=[
- {who:"birling",when:"September 1910",clue:"Sacked after asking for twenty-five shillings a week instead of twenty-two and six."},
- {who:"sheila",when:"January 1911",clue:"Dismissed from a shop after a customer’s jealous complaint."},
- {who:"gerald",when:"Spring to summer 1911",clue:"Rescued from an alderman in a theatre bar, given rooms, then let go."},
- {who:"eric",when:"November 1911 onwards",clue:"Pregnant, and offered money she would not take because it was stolen."},
- {who:"sybil",when:"Spring 1912",clue:"Refused help by a charity committee when she most needed it."}
+ {who:"birling",when:"September 1910",clue:"Sacked after asking for twenty-five shillings a week instead of twenty-two and six.",say:"q22",beside:"Duty is a moral word. He uses it for saving money."},
+ {who:"sheila",when:"January 1911",clue:"Dismissed from a shop after a customer’s jealous complaint.",say:"q32",beside:"She admits it and makes a promise. The promise comes too late for Eva."},
+ {who:"gerald",when:"Spring to summer 1911",clue:"Rescued from an alderman in a theatre bar, given rooms, then let go.",say:"q35",beside:"He explains why he did it. He says less about who paid for the rooms, and who could end it."},
+ {who:"eric",when:"November 1911 onwards",clue:"Pregnant, and offered money she would not take because it was stolen.",say:"q45",beside:"He does not hide what he did, yet “in that state” lets the drink take some of the blame."},
+ {who:"sybil",when:"Spring 1912",clue:"Refused help by a charity committee when she most needed it.",say:"q42",beside:"She sounds certain. By the end of Act 2 she finds that she has been talking about her own son."}
 ];
 
 /* Blackout: whose lines to black out, and the challenge. The text is drawn from the quotation bank; skip leaves out stage directions that describe the character. */

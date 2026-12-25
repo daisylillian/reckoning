@@ -4804,6 +4804,43 @@ html[data-calm] .al-s{animation:none!important;transition:none}@media (prefers-r
 @media (max-width:640px){.al-sheet{padding:14px 12px}}
 .mi-who .al-fam{width:52px;height:62px;border:1.5px solid var(--gilt);border-radius:50%;box-sizing:border-box;background:#f6eedd}.mi-who .al-fam svg{width:32px}
 
+/* GAMES ON A LAPTOP: what you press and what it changes, side by side, so nobody scrolls between the two. Phones keep one column. */
+.hd-gap h4{margin:10px 0 8px;font-family:var(--f-head);font-size:1.18rem;font-weight:600}
+.sc-bench{border-top:1px solid var(--rule);margin-top:6px}
+@media (min-width:1101px){
+ .tb-room{align-items:start}.tb-say{padding-top:34px}
+ .sc-bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 34px;align-items:start}
+ .sc-stand{position:sticky;top:64px}
+ .sc-table .sc-wait{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sc-table .sc-ul{margin:6px 0 8px;gap:8px}
+ .sc-table .sc-li{padding:8px 12px 9px;gap:3px}
+ .hd-two{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,5fr);gap:18px 24px;align-items:start}
+ .hd-gap{align-self:center}
+ .hd-gap h4{text-align:center}
+ .hd-gap .hd-facts{grid-template-columns:1fr}
+ .kase-room{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:0 34px;align-items:start}
+ .kase-side{position:sticky;top:64px}
+ .kase-room>.panel{margin-top:10px}
+ .kase-room .kase-slip{min-height:92px}
+ .kase-room .kase-pool{grid-template-columns:1fr 1fr}
+ .ask-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:0 28px;align-items:end;margin-bottom:10px}
+ .ask-row>*{margin:0!important}
+ .ask-row .pq-focus{border:0;padding:0}
+ .ask-row .quote{border:0;padding:0 0 4px}
+ .hd-pic svg{max-height:232px}
+ .kase-side+.panel .kase-qs{grid-template-columns:1fr 1fr}
+}
+/* Case board, Harder: what they say above the photographs, what they did below, and a thread each way */
+.cb-says{font-family:var(--f-body);font-size:1rem}
+.cb-said{margin-bottom:24px}
+@media (max-width:699px){.cb-board{padding-inline:20px}.cb-c{padding-left:16px}}
+.pc-more{max-width:900px;margin:8px auto 0}
+.cb-tab{border-collapse:collapse;width:100%;margin:6px 0 16px}.cb-tab :is(th,td){text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--rule);font-family:var(--f-body);font-size:1rem;line-height:1.45}
+.cb-tab thead th{font-family:var(--f-ui);font-size:max(var(--fmin),.88rem);color:var(--muted);font-weight:500}.cb-tab tbody th{font-weight:600;white-space:nowrap}
+@media (max-width:700px){.cb-tab :is(table,tbody,tr,th,td){display:block}.cb-tab thead{display:none}.cb-tab tbody :is(th,td){border:0;padding:2px 0}.cb-tab tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}}
+.pc-given{font-family:var(--f-body);letter-spacing:0;color:var(--red)}
+@media (min-width:1101px) and (max-height:800px){.cb-board{padding-top:14px}.cb-p{width:112px;padding:6px 6px 7px}.cb-p .mount{width:62px}.cb-people{margin-bottom:26px}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -6847,11 +6884,11 @@ const NEWQ=[
 
 /* Case board: anonymised clues, one for each member of the family (who is the answer). */
 const CASEBOARD=[
- {who:"birling",when:"September 1910",clue:"Sacked after asking for twenty-five shillings a week instead of twenty-two and six."},
- {who:"sheila",when:"January 1911",clue:"Dismissed from a shop after a customer’s jealous complaint."},
- {who:"gerald",when:"Spring to summer 1911",clue:"Rescued from an alderman in a theatre bar, given rooms, then let go."},
- {who:"eric",when:"November 1911 onwards",clue:"Pregnant, and offered money she would not take because it was stolen."},
- {who:"sybil",when:"Spring 1912",clue:"Refused help by a charity committee when she most needed it."}
+ {who:"birling",when:"September 1910",clue:"Sacked after asking for twenty-five shillings a week instead of twenty-two and six.",say:"q22",beside:"Duty is a moral word. He uses it for saving money."},
+ {who:"sheila",when:"January 1911",clue:"Dismissed from a shop after a customer’s jealous complaint.",say:"q32",beside:"She admits it and makes a promise. The promise comes too late for Eva."},
+ {who:"gerald",when:"Spring to summer 1911",clue:"Rescued from an alderman in a theatre bar, given rooms, then let go.",say:"q35",beside:"He explains why he did it. He says less about who paid for the rooms, and who could end it."},
+ {who:"eric",when:"November 1911 onwards",clue:"Pregnant, and offered money she would not take because it was stolen.",say:"q45",beside:"He does not hide what he did, yet “in that state” lets the drink take some of the blame."},
+ {who:"sybil",when:"Spring 1912",clue:"Refused help by a charity committee when she most needed it.",say:"q42",beside:"She sounds certain. By the end of Act 2 she finds that she has been talking about her own son."}
 ];
 
 /* Blackout: whose lines to black out, and the challenge. The text is drawn from the quotation bank; skip leaves out stage directions that describe the character. */
@@ -13659,10 +13696,11 @@ VIEW_GAMES.seat=()=>{
   <div class="tb-room"><div class="seat-plan" role="group" aria-label="Who is in the room">${typeof ART!=="undefined"&&ART.laid?ART.laid()+ART.laid(true):""}${SEAT_WHO.map(w=>{const sel=!!on[w],bad=st.checked&&sel!==right.includes(w);
    return `<button type="button" class="seat seat-${w}${sel?" on":""}${st.checked?(bad?" wrong":" right"):""}" data-act="seatTog" data-w="${w}" aria-pressed="${sel}"${st.checked?" disabled":""}>${personArt(w)}<span>${esc(whoName(w))}</span><small>${st.checked&&bad?(sel?"Not in the room":"Was in the room"):sel?"In the room":w==="inspector"?"By the door?":"Empty chair"}</small></button>`}).join("")}</div>
   <div class="tb-say">${st.checked?`<div class="gfb" role="status"><p><b>${ok?"Yes.":"Not quite."}</b> ${rich(m.fact)}</p></div><p class="note" data-d="2">Who is missing, and what does that let the others say?</p><div class="row"><button type="button" class="btn pri" data-act="seatNext">${st.i+1>=ms.length?"See my score":"Next moment"}</button></div>`
-   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The places are the ones Priestley gives them at the start.</p><div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button></div>`}</div></div></section>`};
+   :`<p>Tap everyone who is on stage at this moment.</p><p class="note">Edna comes and goes, so she is not counted. The places are the ones Priestley gives them at the start.</p>${st.clue?`<p role="status">${["Nobody is","One person is","Two people are","Three people are","Four people are","Five people are","All six are"][right.length]} in the room.</p>`:""}<div class="row"><button type="button" class="btn pri" data-act="seatCheck">Check</button>${st.clue?"":`<button type="button" class="btn quiet" data-act="seatClue">A clue</button>`}</div>`}</div></div></section>`};
 ACT.seatTog=b=>{const st=GS.seat;st.pick[b.dataset.w]=!st.pick[b.dataset.w];rerender()};
 ACT.seatCheck=()=>{const st=GS.seat,m=SET_L.moments.filter(x=>frAllowed(x.act))[st.i];st.checked=true;const ok=SEAT_WHO.every(w=>!!st.pick[w]===m.present.includes(w));if(ok)st.score++;toastQ(ok?"right":"wrong");rerender()};
-ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
+ACT.seatClue=()=>{GS.seat.clue=true;rerender()};
+ACT.seatNext=()=>{const st=GS.seat;st.i++;st.pick={};st.clue=false;st.checked=false;if(st.i>=SET_L.moments.filter(x=>frAllowed(x.act)).length){bump("seat");save()}rerender()};
 
 /* ---------- Direct it ---------- */
 /* one cue at a time beside the model stage (src/art/54-model.js); V.dirAt is the cue being looked at. With all six chosen the page adds
@@ -13697,11 +13735,11 @@ ACT.dirReset=()=>{DIR_L.choices.forEach(c=>nbSet("direct."+c.id,""));V.dirAt=0;s
 const gradePool=()=>MOD.filter(m=>!isEssay(m)&&m.text&&GRADES.includes(+m.grade));
 /* what each grade tends to do: a rough guide of ours, not a mark scheme */
 const GRADE_SAY={4:"Tells the story, with a quotation",6:"Explains a word or a method",8:"Argues, and reads closely",9:"Weighs more than one reading"};
-rdDef("grade",{title:"Guess the grade",each:"Paragraph",say:()=>"Read the paragraph as an examiner would. The notes under each grade are a rough guide.",ownStats:true,
+rdDef("grade",{title:"Guess the grade",each:"Paragraph",say:()=>"Read the paragraph as an examiner would. The notes under each grade are a rough guide.",hard:"No notes under the grades: judge by the writing alone.",ownStats:true,
   list:()=>{const p=gradePool();return p.length<4?[]:shuffle(p.map((_,i)=>i)).slice(0,6)},right:i=>String(gradePool()[i].grade),
   q:(i,st)=>{const m=gradePool()[i],A=annotate(m.text,m.ao),pq=PQ(m.qid),done=st.log.length>st.i;
    return `<div class="gr-two"><div>${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model guess"><p class="model-text">${done?A.html:esc(m.text)}</p></article></div>
-   <div class="gr-side"><div class="gr-pick">${choices(GRADES.map(g=>[String(g),"Grade "+g,`<b>${g}</b>`]),st.ans,String(m.grade),"rdAns").replace(/<span class="opt-n">Grade (\d)<\/span>/g,(_,g)=>`<span class="opt-n"><span class="sr">Grade ${g}. </span>${esc(GRADE_SAY[g]||"")}</span>`)}</div>
+   <div class="gr-side"><div class="gr-pick">${choices(GRADES.map(g=>[String(g),"Grade "+g,`<b>${g}</b>`]),st.ans,String(m.grade),"rdAns").replace(/<span class="opt-n">Grade (\d)<\/span>/g,(_,g)=>`<span class="opt-n"><span class="sr">Grade ${g}. </span>${st.hard&&!done?`<span aria-hidden="true">Grade ${g}</span>`:esc(GRADE_SAY[g]||"")}</span>`)}</div>
    ${done?`${rdFb(st,`This is grade ${esc(m.grade)}. ${m.lift?rich(m.lift):""}`)}${A.notes}`:""}</div></div>`},
   miss:i=>{const m=gradePool()[i];return `Grade ${esc(m.grade)}: “${esc(m.text.slice(0,m.text.indexOf(" ",90)))} …”`.replace(/[“”]/g,"")},
   end:()=>"These are teaching illustrations, not marked by AQA. What lifts one grade to the next is a more exact word, a reason, or a second reading.",more:goBtn("models","Model answers"),
@@ -14748,34 +14786,45 @@ rdDef("ransom",{title:"Anonymous note",each:"Note",say:()=>"Someone has cut a li
   q:(id,st)=>{const q=QUOTE(ITEMS[id].q);return whoQ(q.id,st).replace(/<figure class="quote game-q">[\s\S]*?<\/figure>/,`<div class="rn-paper">${ransomHTML(q.text,st.seed+st.i)}</div>`)},
   end:(st,all)=>all?"Every sender found.":"The ones you missed will come back in Review today."});
 
-/* ---------- Case board: pin a person to a clue, and the red thread draws itself ---------- */
+/* ---------- Case board: pin a person to a clue, and the red thread draws itself ----------
+   Harder adds a second card for each person: a line they say about it. Card ids are "0" to "4" for what they did and "s0" to "s4" for what they say. */
+const cbCard=i=>{const n=+String(i).replace("s",""),c=CB_L[n];return String(i)[0]==="s"?{n,who:c.who,q:c.say}:Object.assign({n},c)};
+const cbNew=()=>{const n=CB_L.map((c,i)=>i),hard=!!nb("hard.board")&&n.every(i=>QUOTE(CB_L[i].say));return {order:shuffle(n),said:hard?shuffle(n).map(i=>"s"+i):[],pins:{},sel:null,miss:0,hard}};
+const cbAll=st=>Object.keys(st.pins).length===st.order.length+st.said.length;
 VIEW_GAMES.board=()=>{
   if(CB_L.length<2)return `${gameHead("Case board","")}${empty("Not enough clues yet")}`;
-  const st=gstate("board",()=>({order:shuffle(CB_L.map((c,i)=>i)),pins:{},sel:null,miss:0}));
-  const who=[...new Set(CB_L.map(c=>c.who))],done=Object.keys(st.pins).length===CB_L.length;
-  return `${gameHead("Case board",done?"Case closed.":"Tap a photograph, then the clue it belongs to. Each pin draws a thread.")}
+  const st=gstate("board",cbNew),hard=st.hard,who=[...new Set(CB_L.map(c=>c.who))],done=cbAll(st);
+  const card=i=>{const c=cbCard(i),p=st.pins[i];
+     return `<button type="button" class="cb-c${c.q?" cb-says":""}${p?" pinned":""}" data-act="cbPin" data-i="${i}" data-cb-c="${i}"${p?" disabled":""} style="--tilt:${((cfRnd(c.n+(c.q?5:0),3)-.5)*5).toFixed(1)}deg">${c.q?qtext(QUOTE(c.q)):`${hard&&!p?"":`<span class="cb-when">${esc(c.when||"")}</span>`}${esc(c.clue)}`}${p?`<span class="cb-tag">${esc(whoName(p))}</span>`:""}</button>`};
+  return `${gameHead("Case board",done?"Case closed.":hard?"Each person has two cards: their part in Eva’s story, below, and something they say about it, above. The dates are gone.":"Tap a photograph, then the clue it belongs to. Each pin draws a thread.").replace("</header>",`<div class="rd-top"><button type="button" class="btn sm rd-hard" data-act="cbHard" aria-pressed="${hard}" title="Match what they did, without the dates, and what they say about it.">Harder</button></div></header>`)}
   <section class="panel flat cb"><div class="cb-board" id="cb-board"><svg class="cb-svg" id="cb-svg" aria-hidden="true"></svg>
+   ${hard?`<div class="cb-clues cb-said" role="group" aria-label="What they say about it">${st.said.map(card).join("")}</div>`:""}
    <div class="cb-people" role="group" aria-label="The family">${who.map(w=>{const n=Object.values(st.pins).filter(x=>x===w).length;
      return `<button type="button" class="cb-p${st.sel===w?" on":""}${n?" pinned":""}" data-act="cbSel" data-who="${esc(w)}" data-cb-s="${esc(w)}" aria-pressed="${st.sel===w}">${personArt(w,"cb-mount")}<span>${esc(whoName(w))}</span></button>`}).join("")}</div>
-   <div class="cb-clues" role="group" aria-label="The clues">${st.order.map(i=>{const c=CB_L[i],p=st.pins[i];
-     return `<button type="button" class="cb-c${p?" pinned":""}" data-act="cbPin" data-i="${i}" data-cb-c="${i}"${p?" disabled":""} style="--tilt:${((cfRnd(i,3)-.5)*5).toFixed(1)}deg"><span class="cb-when">${esc(c.when||"")}</span>${esc(c.clue)}${p?`<span class="cb-tag">${esc(whoName(p))}</span>`:""}</button>`}).join("")}</div>
+   <div class="cb-clues" role="group" aria-label="${hard?"Their part in it":"The clues"}">${st.order.map(card).join("")}</div>
    ${done?`<p class="cb-stamp" aria-hidden="true">Case closed</p>`:""}</div>
-   <p class="note" role="status">${done?`Every thread pinned with ${st.miss} wrong pin${st.miss===1?"":"s"}.`:st.sel?`${esc(whoName(st.sel))} picked. Now tap a clue.`:"Pick a photograph."}</p>
-   ${done?`<p>The Inspector’s point is that these are not five separate stories but one «chain of events». Put them in order next, or read the chain.</p>
+   <p class="note" role="status">${done?`Every thread pinned with ${st.miss} wrong pin${st.miss===1?"":"s"}.`:st.sel?`${esc(whoName(st.sel))} picked. Now tap a c${hard?"ard":"lue"}.`:"Pick a photograph."}</p>
+   ${done&&hard?`<h3 class="lh">Their part in it, beside what they say</h3><div class="matrix-wrap"><table class="cb-tab"><thead><tr><th scope="col">Who</th><th scope="col">Their part in it</th><th scope="col">What they say</th><th scope="col">One reading</th></tr></thead><tbody>${CB_L.map(c=>`<tr><th scope="row">${esc(whoName(c.who))}</th><td>${esc(c.clue)}</td><td>${qchip(c.say)}</td><td>${rich(c.beside)}</td></tr>`).join("")}</tbody></table></div>
+   <label class="lab" for="${fid("notes.board.gap")}">Whose words are furthest from what they did?</label>${ta("notes.board.gap","… says … but what they did was …",2,"Whose words are furthest from what they did")}`:done?`<p>The Inspector’s point is that these are not five separate stories but one «chain of events». Put them in order next, or read the chain.</p>
    <div class="row"><button type="button" class="btn pri" data-act="cbAgain">Shuffle the board</button>${goBtn("games.order","Order the chain")}${goBtn("chain","The chain of events")}</div>`:""}</section>${done?nowUse("order"):""}`};
 AFTER.games=a=>{if(a==="board")cbDraw()};
 function cbDraw(){const b=$("#cb-board"),svg=$("#cb-svg"),st=GS.board;if(!b||!svg||!st)return;const R0=b.getBoundingClientRect();
   svg.setAttribute("viewBox",`0 0 ${R0.width} ${R0.height}`);
-  svg.innerHTML=Object.entries(st.pins).map(([i,w])=>{const s=$(`[data-cb-s="${w}"] .mount`,b)||$(`[data-cb-s="${w}"]`,b),c=$(`[data-cb-c="${i}"]`,b);if(!s||!c)return "";
-    const a=s.getBoundingClientRect(),z=c.getBoundingClientRect(),x1=a.left+a.width/2-R0.left,y1=a.top+a.height*.15-R0.top,x2=z.left+z.width/2-R0.left,y2=z.top+10-R0.top;
-    const mx=(x1+x2)/2,my=Math.max(y1,y2)+30;return `<path class="cb-th${st.last===i?" new":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>`}).join("");st.last=null}
+  svg.innerHTML=Object.entries(st.pins).map(([i,w])=>{const s=$(`[data-cb-s="${w}"]`,b),c=$(`[data-cb-c="${i}"]`,b);if(!s||!c)return "";
+    const a=s.getBoundingClientRect(),z=c.getBoundingClientRect(),x1=a.left+a.width/2-R0.left,up=z.top<a.top,y1=(up?a.top+5:a.bottom-5)-R0.top,x2=z.left+z.width/2-R0.left,y2=(up?z.bottom-8:z.top+10)-R0.top;
+    /* on a phone the cards are stacked, so the thread goes down the edge of the board and never over the words */
+    const W=R0.width,k=[...new Set(CB_L.map(c=>c.who))].indexOf(w);
+    if(W<700){const L=k%2===0,ex=L?3+k*1.6:W-3-k*1.6,py=a.top+a.height/2-R0.top,px=(L?a.left+4:a.right-4)-R0.left,cy=z.top+z.height/2-R0.top,cx=(L?z.left+5:z.right-5)-R0.left,s=cy>py?1:-1;
+      return `<path class="cb-th${st.last===i?" new":""}" d="M${px.toFixed(1)} ${py.toFixed(1)}Q${ex.toFixed(1)} ${py.toFixed(1)} ${ex.toFixed(1)} ${(py+s*34).toFixed(1)}V${(cy-s*12).toFixed(1)}Q${ex.toFixed(1)} ${cy.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4"/>`}
+    const mx=(x1+x2)/2,my=(y1+y2)/2+(up?6:14);return `<path class="cb-th${st.last===i?" new":""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" pathLength="1"/><circle class="cb-pin" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><circle class="cb-pin" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>`}).join("");st.last=null}
 window.addEventListener("resize",()=>{if(ROUTE.v==="games"&&ROUTE.a==="board")cbDraw()});
 ACT.cbSel=b=>{const st=GS.board;if(!st)return;st.sel=st.sel===b.dataset.who?null:b.dataset.who;rerender()};
-ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photograph first");return}const i=+b.dataset.i,c=CB_L[i];
+ACT.cbPin=b=>{const st=GS.board;if(!st)return;if(!st.sel){toast("Pick a photograph first");return}const i=b.dataset.i,c=cbCard(i),B=st.hard?"hbest":"best";
   if(c.who===st.sel){st.pins[i]=st.sel;st.last=String(i);st.sel=null;toastQ("right");
-    if(Object.keys(st.pins).length===CB_L.length){const o=nb("play.board")||{};nbSet("play.board",{done:(+o.done||0)+1,best:o.best==null?st.miss:Math.min(o.best,st.miss)});save()}}
-  else{st.miss++;toast("That clue is not theirs. Look at the date.")}rerender()};
+    if(cbAll(st)){const o=nb("play.board")||{};nbSet("play.board",Object.assign({},o,{done:(+o.done||0)+1,[B]:o[B]==null?st.miss:Math.min(o[B],st.miss)}));save()}}
+  else{st.miss++;toast(c.q?"Somebody else says that.":st.hard?"That was not them. Where did they meet Eva?":"That clue is not theirs. Look at the date.")}rerender()};
 ACT.cbAgain=()=>{delete GS.board;rerender()};
+ACT.cbHard=()=>{nbSet("hard.board",nb("hard.board")?0:1);save();ACT.cbAgain()};
 
 /* ---------- Blackout: a character's lines from the bank, words blacked out to leave a message ---------- */
 function boWords(t){const out=[];let i=0;t.split(/(\s+)/).forEach(p=>{if(p&&!/^\s+$/.test(p))out.push({w:p,s:i,e:i+p.length});i+=p.length});return out}
@@ -15118,13 +15167,14 @@ VIEW_GAMES.scales=(a,b)=>{
   const path="notes.scales."+q.id+".line";
   return `${gameHead("The scales","For questions that ask how far. Put each line on the side it helps, choose the one that weighs most, and see which way you lean.")}
   <section class="panel flat sc">
-   <label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
-   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote>
+   <div class="ask-row"><label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
+   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote></div>
+   <div class="sc-bench"><div class="sc-stand">
    <div class="sc-pic">${scSVG(q,st)}<p class="sc-ends" aria-hidden="true"><span>Supports</span><span>Challenges</span></p></div>
-   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p>
+   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p></div><div class="sc-table">
    ${left.length?`<h4 class="lh">${left.length===ls.length?"Six lines to weigh":left.length+" left to weigh"}</h4><ul class="sc-ul sc-wait">${left.map(slip).join("")}</ul>`:""}
    ${left.length<ls.length?`<div class="sc-cols">${col("f","Supports the claim")}${col("a","Challenges it")}</div>`:""}
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}</div></div>
    ${!left.length&&!done?`<div class="row"><button type="button" class="btn pri" data-act="scDone"${st.h?"":" disabled"}>Read the scales</button>${st.h?"":`<span class="note">First choose the line that weighs most.</span>`}</div>`:""}
    ${done?`<div class="sc-end" role="status"><h4 class="lh">Which way you lean</h4><p>${esc(vd.t)}</p><p class="sc-frame">${rich(vd.s)}</p>
      <p data-d="2">${rich(q.judge)}</p><p data-d="3"><b>Push it further.</b> Move your heaviest line to the other pan. Could you still argue for it there? If you could, it is worth a whole paragraph.</p>
@@ -15173,7 +15223,7 @@ VIEW_GAMES.post=(a,b)=>{
     if(hit&&x.fix)return `<span class="ep-bad"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
     if(end&&x.fix)return `<span class="ep-bad missed"><s>${esc(x.t)}</s> <ins>${esc(x.fix)}</ins></span>`;
     if(hit)return `<span class="ep-ok">${esc(x.t)}<span aria-hidden="true">✓</span><span class="sr"> (this is right)</span></span>`;
-    return end?esc(x.t):`<button type="button" class="ep-f" data-act="epTap" data-i="${x.i}">${esc(x.t)}</button>`};
+    return end||arr(epState(p.id).out).includes(x.i)?esc(x.t):`<button type="button" class="ep-f" data-act="epTap" data-i="${x.i}">${esc(x.t)}</button>`};
   const fixes=parts.filter(x=>isObj(x)&&x.fix&&(end||t.includes(x.i)));
   const ads=EP_ADS.length?[0,9,18].map(k=>EP_ADS[(dayIndex()+k)%EP_ADS.length]):[];
   return `${gameHead("The Brumley Evening Post","An invented paper that gets the play wrong on purpose. Four of the underlined facts are errors. Tap the ones you would correct.")}
@@ -15183,7 +15233,7 @@ VIEW_GAMES.post=(a,b)=>{
    <div class="ep-cols"><div class="ep-main"><h3 class="ep-h">${esc(p.h)}</h3>
      <p class="ep-t">${parts.map(x=>typeof x==="string"?esc(x):fact(x)).join("")}</p>
      <p class="ep-count" role="status">${end?(s.up?`You found ${s.got} of ${s.bad}. The rest are corrected above.`:s.miss?`All ${s.bad} errors found, with ${s.miss} false alarm${s.miss===1?"":"s"}.`:`All ${s.bad} errors found, and no false alarms.`):`${s.got} of ${s.bad} errors found${s.miss?`, ${s.miss} false alarm${s.miss===1?"":"s"}`:""}.`}</p>
-     ${end?"":`<p class="row"><button type="button" class="btn sm" data-act="epUp" data-k="${esc(p.id)}">Show me the rest</button></p>`}</div>
+     ${end?"":`<p class="row"><button type="button" class="btn sm" data-act="epUp" data-k="${esc(p.id)}">Show me the rest</button>${epSound(p).length>1?`<button type="button" class="btn sm quiet" data-act="epOut" data-k="${esc(p.id)}">Rule out two sound facts</button>`:""}</p>`}</div>
     ${ads.length?`<aside class="ep-ads" aria-label="Small ads"><h4>Small ads</h4>${ads.map(x=>`<p>${esc(x)}</p>`).join("")}</aside>`:""}</div>
   </article>
   ${fixes.length?`<section class="panel flat ep-desk"><h4 class="lh">Corrections</h4><ul class="ep-fix">${fixes.map(x=>`<li><b>${esc(upFirst(x.fix))}</b>, not ${esc(x.t)}. ${esc(x.why||"")}</li>`).join("")}</ul>
@@ -15195,8 +15245,11 @@ const epCur=()=>epOf(ROUTE.b)||epToday();
 ACT.epTap=b=>{const p=epCur(),i=+b.dataset.i;if(!p||epEnd(p))return;const x=epFacts(p)[i],t=arr(epState(p.id).t);if(!x||t.includes(i))return;
   epPut(p.id,{t:t.concat(i)});const e=epEnd(p);toastQ(e?"done":x.fix?"right":"wrong");
   const f=$$(".ep-f"),n=f[Math.min(epFacts(p).filter(y=>y.i<i&&!arr(epState(p.id).t).includes(y.i)).length,f.length-1)];if(n)n.focus({preventScroll:true})};
+/* the easier route: two sound facts lose their underline, and are not counted as false alarms */
+const epSound=p=>{const s=epState(p.id),t=arr(s.t),o=arr(s.out);return epFacts(p).filter(x=>!x.fix&&!t.includes(x.i)&&!o.includes(x.i)).map(x=>x.i)};
+ACT.epOut=b=>{const p=epOf(b.dataset.k);if(p)epPut(p.id,{out:arr(epState(p.id).out).concat(shuffle(epSound(p)).slice(0,2))})};
 ACT.epUp=b=>epPut(b.dataset.k,{up:true});
-ACT.epAgain=b=>epPut(b.dataset.k,{t:[],up:false});
+ACT.epAgain=b=>epPut(b.dataset.k,{t:[],out:[],up:false});
 ACT.epNext=()=>{const l=epOpen(),i=l.indexOf(epCur()),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>!epEnd(x));if(n)go("games.post."+n.id)};
 /* a result that spoils nothing: a filled square for each error found, a hollow one for each missed, a cross for a false alarm */
 ACT.epCopy=b=>{const p=epOf(b.dataset.k);if(!p)return;const s=epScore(p);
@@ -15223,19 +15276,19 @@ VIEW_GAMES.pack=()=>{
   const slip=(id,i)=>{const q=id&&QUOTE(id);return q?`<li class="kase-slip"><p>${qtext(q)}</p><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span><button type="button" class="kase-out" data-act="pcTog" data-k="${id}" aria-label="Take out: ${esc(q.text)}">Take out</button></li>`:`<li class="kase-slip none"><span>${i+1}</span></li>`};
   const who=V.pcw||"all",ppl=[...new Set(QB.map(q=>q.who))].filter(w=>w!=="sd").concat("sd");
   const pool=QB.filter(q=>frAllowed(q.act)&&!c.includes(q.id)&&(who==="all"?pcUse(q.id):who==="kept"?isKept(q.id):who==="help"?pick&&PC_M[pick.id].includes(q.id):q.who===who)).sort((x,y)=>who==="all"?pcUse(y.id)-pcUse(x.id):0);
-  const cap=who==="all"&&!V.pcAll?8:99;
-  return `${intro}
+  const cap=who==="all"&&!V.pcAll?8:99,full=c.length>=PC_MAX;/* a full case has no lines to offer, so the questions sit beside it */
+  return `${intro}<div class="kase-room"><div class="kase-side">
   <section class="kase" aria-label="Your case"><i class="kase-handle" aria-hidden="true"></i><ol class="kase-in">${[...Array(PC_MAX)].map((_,i)=>slip(c[i],i)).join("")}</ol></section>
   <p class="kase-say" role="status">${pcSay(c)}</p>
-  ${c.length?`<div class="row"><button type="button" class="btn pri" data-act="pcTest"${c.length>=4?"":" disabled"}>Test my case</button><button type="button" class="btn" data-act="pcCopy">Copy the list</button><button type="button" class="btn quiet" data-act="pcEmpty">Empty it</button></div>`:`<div class="row"><button type="button" class="btn" data-act="pcEg">Start from ours</button>${U.saved.some(s=>QUOTE(s.id))?`<button type="button" class="btn" data-act="pcKept">Start from my kept lines</button>`:""}</div>`}
-  <section class="panel flat"><h3 class="lh" id="kase-add">${c.length>=PC_MAX?"Your case is full":"Add a line"}</h3>
-   ${c.length>=PC_MAX?`<p class="note">Take a line out to make room for another.</p>`:`<label class="qf-f" for="pc-w"><span class="lab">Show</span><select id="pc-w" data-ch="pc-w"><option value="all"${who==="all"?" selected":""}>Lines that reach the most questions</option>${pick?`<option value="help"${who==="help"?" selected":""}>Lines for the question I tapped</option>`:""}<option value="kept"${who==="kept"?" selected":""}>Lines I have kept</option>${ppl.map(w=>`<option value="${esc(w)}"${who===w?" selected":""}>${esc(whoName(w))}</option>`).join("")}</select></label>
-   ${pool.length?`<ul class="kase-pool">${pool.slice(0,cap).map(q=>`<li><button type="button" class="opt" data-act="pcTog" data-k="${q.id}"><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}. Reaches ${pcUse(q.id)||"no"} question${pcUse(q.id)===1?"":"s"}</span></button></li>`).join("")}</ul>${pool.length>cap?`<p class="row"><button type="button" class="btn sm" data-act="pcAll">Show all ${pool.length}</button></p>`:""}`:`<p class="note">${who==="kept"?"You have not kept any lines yet. Press Keep under a quotation.":"Nothing more here."}</p>`}`}</section>
-  <section class="panel flat"><h3 class="lh">Which questions does it reach?</h3>
+  ${c.length?`<div class="row"><button type="button" class="btn pri" data-act="pcTest"${c.length>=4?"":" disabled"}>Test my case</button><button type="button" class="btn" data-act="pcCopy">Copy the list</button><button type="button" class="btn quiet" data-act="pcEmpty">Empty it</button></div>`:`<div class="row"><button type="button" class="btn" data-act="pcEg">Start from ours</button>${U.saved.some(s=>QUOTE(s.id))?`<button type="button" class="btn" data-act="pcKept">Start from my kept lines</button>`:""}</div>`}</div>
+  <section class="panel flat"><h3 class="lh" id="kase-add">${full?"Your case is full":"Add a line"}</h3>
+   ${full?`<p class="note">Take a line out to make room for another.</p>`:`<label class="qf-f" for="pc-w"><span class="lab">Show</span><select id="pc-w" data-ch="pc-w"><option value="all"${who==="all"?" selected":""}>Lines that reach the most questions</option>${pick?`<option value="help"${who==="help"?" selected":""}>Lines for the question I tapped</option>`:""}<option value="kept"${who==="kept"?" selected":""}>Lines I have kept</option>${ppl.map(w=>`<option value="${esc(w)}"${who===w?" selected":""}>${esc(whoName(w))}</option>`).join("")}</select></label>
+   ${pool.length?`<ul class="kase-pool">${pool.slice(0,cap).map(q=>`<li><button type="button" class="opt" data-act="pcTog" data-k="${q.id}"><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}. Reaches ${pcUse(q.id)||"no"} question${pcUse(q.id)===1?"":"s"}</span></button></li>`).join("")}</ul>${pool.length>cap?`<p class="row"><button type="button" class="btn sm" data-act="pcAll">Show all ${pool.length}</button></p>`:""}`:`<p class="note">${who==="kept"?"You have not kept any lines yet. Press Keep under a quotation.":"Nothing more here."}</p>`}`}${full?"":"</section></div>"}
+  ${full?"":`<section class="panel flat">`}<h3 class="lh">Which questions does it reach?</h3>
    <p class="note">A filled mark for each line of yours that would earn its place, up to three. This is our judgement, not a list from AQA. Tap a question to look inside.</p>
    <ul class="kase-qs">${qs.map(p=>{const n=pcHit(p,c).length;return `<li><button type="button" class="kase-q n${Math.min(n,3)}" data-act="pcQ" data-k="${esc(p.id)}" aria-expanded="${pick===p}"><span class="kase-y">${esc(p.year)}</span><b>${esc(upFirst(p.focus))}</b><span class="kase-dots" role="img" aria-label="${n} line${n===1?"":"s"}">${[0,1,2].map(i=>`<i${i<n?' class="on"':""}></i>`).join("")}</span></button></li>`}).join("")}</ul>
    ${pick?`<div class="kase-look" id="kase-look">${pqBlock(pick)}${(h=>h.length?`<p><b>In your case:</b> ${h.map(id=>`“${esc(QUOTE(id).text)}”`).join("; ")}.</p>`:`<p><b>Nothing in your case fits this one.</b> You could still answer it from the plot, but a line or two would help.</p>`)(pcHit(pick,c))}
-     <div class="row"><button type="button" class="btn sm" data-act="pcWho" data-k="help">See lines that would help</button>${pkOf(pick.id)?goBtn("games.pick."+pick.id,"Pick evidence for it","sm"):""}</div></div>`:""}</section>
+     <div class="row"><button type="button" class="btn sm" data-act="pcWho" data-k="help">See lines that would help</button>${pkOf(pick.id)?goBtn("games.pick."+pick.id,"Pick evidence for it","sm"):""}</div></div>`:""}</section>${full?"</div>":""}
   ${fold("How to choose",`<ul class="list"><li><b>Pick lines that work twice.</b> “${esc(QUOTE("q41").text)}” is about class, women, hypocrisy, power and Mrs Birling.</li><li><b>Pick short ones.</b> Three words you remember exactly are worth more than ten you nearly do.</li><li data-d="2"><b>Spread them.</b> You want the start of the play and the end, so that you can show what changes.</li><li data-d="3"><b>Then break your own case.</b> Eric, Gerald and the start of Sheila’s story often get left out. Which question would you dread, and which one line would fix it?</li></ul>`)}`};
 function pcTest(c,T){const p=PQ(T.q),done=T.done,h=pcHit(p,c);
   return `<section class="panel flat kase-test"><h3 class="lh">The paper is in front of you</h3>${pqBlock(p)}
@@ -15320,16 +15373,16 @@ VIEW_GAMES.heard=(a,b)=>{
   const order=shuffleStable([0,1,2],pkSeed(h.q));
   return `${gameHead("Heard twice","The play is set in 1912 and was written for people who knew what came next. One line, two listeners.")}
   <section class="panel flat hd">
-   <label class="qf-f" for="hd-pick"><span class="lab">Line ${i+1} of ${list.length}</span><select id="hd-pick" data-ch="hd-pick">${list.map(x=>`<option value="${x.q}"${x===h?" selected":""}>${esc(QUOTE(x.q).text)}${hdState(x.q).k!=null?" (heard)":""}</option>`).join("")}</select></label>
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</figcaption></figure>
+   <div class="ask-row"><label class="qf-f" for="hd-pick"><span class="lab">Line ${i+1} of ${list.length}</span><select id="hd-pick" data-ch="hd-pick">${list.map(x=>`<option value="${x.q}"${x===h?" selected":""}>${esc(QUOTE(x.q).text)}${hdState(x.q).k!=null?" (heard)":""}</option>`).join("")}</select></label>
+   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote><figcaption class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</figcaption></figure></div>
    <div class="hd-two">
     <section class="hd-ear hd-a"><div class="hd-pic">${artOf("ear","1912")||""}</div><h4>A guest at the table, 1912</h4><p>${rich(h.then)}</p></section>
+    <section class="hd-gap"><h4>Which of these changes the line most?</h4>
+   <div class="choices hd-facts" role="group" aria-label="What happened in between">${order.map(k=>`<button type="button" class="opt${done?(k===h.k?" right":k===st.k?" wrong":""):""}" data-act="hdAns" data-k="${k}"${done?" disabled":""}><span class="opt-n">${esc(h.facts[k])}</span></button>`).join("")}</div></section>
     <section class="hd-ear hd-b${done?"":" dark"}"><div class="hd-pic">${artOf("ear","1946")||""}</div><h4>Somebody in the stalls, 1946</h4>${done?`<p role="status">${rich(h.now)}</p>`:`<p class="note">First, choose what has happened in between.</p>`}</section></div>
-   <h4 class="lh">Which of these changes the line most?</h4>
-   <div class="choices hd-facts" role="group" aria-label="What happened in between">${order.map(k=>`<button type="button" class="opt${done?(k===h.k?" right":k===st.k?" wrong":""):""}" data-act="hdAns" data-k="${k}"${done?" disabled":""}><span class="opt-n">${esc(h.facts[k])}</span></button>`).join("")}</div>
    ${done?`<div class="gfb"><p><b>${st.k===h.k?"Yes.":"That is not the one that matters here."}</b> ${st.k!==h.k&&/19(5|7)\d/.test(h.facts[st.k])?"The people in the stalls could not know about that yet.":""}</p>
     <h4 class="lh">Use it in an essay</h4><p class="sc-frame">${rich(h.use)}</p>
-    <p data-d="2">Notice that the history arrives after the word <i>because</i>, <i>so</i> or <i>to an audience</i>. It explains the effect of the line. It is not a fact dropped in for its own sake.</p>
+    <p data-d="2">Notice that the history arrives after the word <i>because</i>, <i>so</i> or <i>to an audience</i>. That way it explains the effect of the line.</p>
     <p data-d="3"><b>Push it further.</b> Is there a third ear? Say what a listener today might hear that neither of these two would.</p>
     <label class="lab" for="${fid(path)}">Your own version</label>${ta(path,"In 1912 this might sound … but to an audience in 1946 …",2,"Your own version")}
     <div class="row">${lensBtn(h.q)}${keepBtn(h.q)}<button type="button" class="btn pri" data-act="hdNext">Another line</button></div></div>`:""}
@@ -15605,15 +15658,16 @@ function pcMatch(line,tryT){const a=pcWords(line),b=pcWords(tryT);if(!b.length)r
 rdDef("prompt",{title:"From the prompt corner",each:"Line",say:()=>"The actor has dried. Say the line aloud from its first letters, or type it, then check.",hard:"Only every other letter is in the book.",
   list:()=>{const p=pcPool();return p.length<4?[]:shuffle(p).slice(0,PC_N).map(id=>ITEMS["who."+id]?"who."+id:id)},right:()=>"1",use:"who",again:"Six more lines",
   q:(id,st)=>{const q=QUOTE((ITEMS[id]||{q:id}).q),m=st.shown?pcMatch(q.text,st.typed):null;let n=0;
-   const hint=st.hard?pcHint(q.text).replace(/<b>(.*?)<\/b>/g,(x,l)=>n++%2?`<b class="off">_</b>`:x):pcHint(q.text);
+   const hint=st.hard?pcHint(q.text).replace(/<b>(.*?)<\/b>/g,(x,l)=>n++%2?`<b class="off">_</b>`:x):pcHint(q.text),ws=q.text.split(/\s+/),given=Math.min(st.given||0,ws.length-1);
    return `<div class="pc-book"><p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</span></p>
-    <p class="pc-hint" aria-label="The first letter of each word">${hint}</p>${st.shown?`<p class="pc-full">${qtext(q)}</p>`:""}</div>
+    <p class="pc-hint" aria-label="The first letter of each word">${given?`<span class="pc-given">${esc(ws.slice(0,given).join(" "))}</span> `+hint.split("</span> ").slice(given).join("</span> "):hint}</p>${st.shown?`<p class="pc-full">${qtext(q)}</p>`:""}</div>
    ${st.shown?`<div class="gfb rd-fb" role="status"><p>${m?`Your try had <b>${m.got} of ${m.of}</b> words in the right order. `:""}Did you have it, word for word?</p><div class="row">${lensBtn(q.id)}<button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button></div></div>`
-    :`<div class="pc-say"><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="rdType" placeholder="Type the line, if you like">${esc(st.typed||"")}</textarea><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>`}`},
+    :`<div class="pc-say"><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="rdType" placeholder="Type the line, if you like">${esc(st.typed||"")}</textarea><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>${given<ws.length-1?`<p class="row pc-more"><button type="button" class="btn sm quiet" data-act="pcGive">Give me ${given?"another":"a"} word</button></p>`:""}`}`},
   miss:id=>{const q=QUOTE((ITEMS[id]||{q:id}).q);return `${qchip(q.id)} ${esc(whoName(q.who))}`},
   end:(st,all)=>all?"Word perfect. You could prompt the whole cast.":"Try the missed ones again now, while you can still hear them."});
 ACT.pcShow=()=>{const st=GS.prompt;if(!st)return;st.shown=true;rerender()};
-ACT.pcMark=(b,e)=>{const st=GS.prompt;if(!st||!st.shown)return;st.ans=b.dataset.k;rdFinish(st.ans==="1");st.shown=false;ACT.rdNext(b,e)};
+ACT.pcGive=()=>{const st=GS.prompt;if(!st)return;st.given=(st.given||0)+1;rerender()};
+ACT.pcMark=(b,e)=>{const st=GS.prompt;if(!st||!st.shown)return;st.ans=b.dataset.k;rdFinish(st.ans==="1");st.shown=false;st.given=0;ACT.rdNext(b,e)};
 gameCards.push(["prompt","From the prompt corner","The prompter’s book gives you the first letter of each word. Can you say the line?",()=>pcPool().length>3,()=>{const b=best("prompt","best");return b?`Best: ${b}`:""}]);
 /* ================= I HAVE A TEST SOON · REVISION PLANNER =================
    soon: SOON {intro, plans[{id,title,tag,run[[minutes,heading,what to do,part]]}], calm[], sixSentences[], doNow[{q,a}], recall[{id,prompt,answer}], five[quote ids], checklist[], panic[]}.
@@ -15942,7 +15996,7 @@ const NB_FROM=[
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
  ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["alibi_text",1,"w","The whole truth",()=>"games.alibi",id=>{const a=AL.find(x=>x.id===id);return a?a.name:""}],["kind_text",1,"w","What kind of play is it?",id=>"kind."+id,id=>{const k=KI.find(x=>x.id===id);return k?k.name:""}],["said_text",1,"w","An answer to a reviewer",()=>"kind",id=>{const s=SAY.find(x=>x.id===id);return s?s.who+": “"+s.words+"”":""}],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
- ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
+ ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
  ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
 const nbText=v=>nestVals(v).filter(x=>typeof x==="string"&&x.trim().length>2).map(x=>x.trim());
