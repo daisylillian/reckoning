@@ -1,6 +1,6 @@
 /* THE LOOM (src/art/50-loom.js, ART.loom): every fill is a class here, mapped to the --cv-* tokens, so it relights with
    the lighting. Then where the act plates sit (src/art/30-pictures.js; their stock is in 66-plates.css). */
-.cov,.era-svg,.poster-svg,.loom-svg{display:block;width:100%;height:auto;overflow:hidden}
+.cov,.loom-svg{display:block;width:100%;height:auto;overflow:hidden}
 :is(.cov,.era-svg,.poster-svg,.loom-svg) [class^="k-"],:is(.cov,.era-svg,.poster-svg,.loom-svg) [class*=" k-"]{fill:var(--c)}
 :is(.cov,.era-svg,.poster-svg,.loom-svg) [fill="none"]{fill:none!important;stroke:var(--c)}
 .k-sky{--c:var(--cv-sky)}.k-sky2{--c:var(--cv-sky-2)}.k-dusk{--c:var(--cv-dusk)}.k-brick{--c:var(--cv-brick)}.k-brick2{--c:var(--cv-brick-2)}

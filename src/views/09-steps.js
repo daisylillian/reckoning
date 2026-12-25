@@ -37,7 +37,6 @@ const sbRefocus=sel=>requestAnimationFrame(()=>{const e=document.querySelector(s
 function sbGaps(text){const t="\u0001";let i=0;const words=[];
   const s=String(text).replace(/\[\[(.+?)\]\]/g,(m,w)=>{words.push(w);return t+(words.length-1)+"\u0002"});
   return rich(s).replace(/\u0001(\d+)\u0002/g,(m,n)=>`<button type="button" class="sbgap" data-act="sbGap" data-w="${esc(words[+n])}" aria-pressed="false" aria-label="Blank. Tap to show the word.">______</button>`)}
-const sbPlainGap=text=>String(text).replace(/\[\[(.+?)\]\]/g,"$1");
 ACT.sbGap=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=on?b.dataset.w:"______";b.classList.toggle("shown",on);b.setAttribute("aria-label",on?"Word shown. Tap to hide it.":"Blank. Tap to show the word.")};
 /* Quick check: a multiple choice kept in memory. */
 function sbMC(key,ask,opts,ans,why){const p=V.sb.mc[key],id="sbmc-"+key.replace(/[^\w-]/g,"-");

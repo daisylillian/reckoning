@@ -8,17 +8,17 @@ const gapPool=()=>GAPS.filter(g=>qOK(g.qid)&&QUOTE(g.qid).text.toLowerCase().inc
 const gapWord=g=>{const t=QUOTE(g.qid).text,i=t.toLowerCase().indexOf(String(g.word).toLowerCase());return t.slice(i,i+g.word.length)};
 const gapOf=qid=>gapPool().find(g=>g.qid===qid)||GAPS.find(g=>g.qid===qid);
 function gapOptions(g,store){const k=g.qid;if(store&&store[k])return store[k];
-  const w=gapWord(g),others=shuffle(GAPS.filter(x=>x.qid!==k&&QUOTE(x.qid)&&x.word.toLowerCase()!==w.toLowerCase()&&QUOTE(x.qid).text.toLowerCase().includes(x.word.toLowerCase())).map(gapWord));
-  const seen=new Set([w.toLowerCase()]),d=[];others.forEach(x=>{const l=x.toLowerCase();if(d.length<3&&!seen.has(l)){seen.add(l);d.push(x)}});
+  /* words that would fit the sentence, so that choosing means weighing them; two of them at Must know, three after that */
+  const w=gapWord(g),d=arr(g.near).slice(0,S.show<2?2:3);
   const o=shuffle([w].concat(d)).map(x=>[x,x]);if(store)store[k]=o;return o}
-/* the missing word is under a bar of ink, which lifts when you answer. Harder: no words to choose from, so type it. */
+/* GAPLINES has a reason for each. The missing word is under a bar of ink, which lifts when you answer. Harder: no words to choose from, so type it. */
 const gapSame=(a,b)=>{const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}]/gu,"");return f(a)===f(b)};
 function gapQ(qid,st){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase()),done=st.log.length>st.i,W=q.ex&&q.ex.w;
   const line=esc(t.slice(0,i))+(done?`<span class="gap-fill ${st.log[st.i]?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" role="img" aria-label="a missing word"></span>`)+esc(t.slice(i+w.length));
   return `<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
   ${st.hard?`<div class="row rd-type"><label class="sr" for="rd-type">The missing word</label><input class="inp" id="rd-type" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="The missing word" data-in="rdType" value="${esc(st.typed||"")}"${done?" disabled":""}><button type="button" class="btn pri" data-act="rdTyped"${done?" disabled":""}>Check</button></div>`:choices(gapOptions(g,st.opts),st.ans,w,"rdAns")}
-  ${done?rdFb(st,`The word is <b>${esc(w)}</b>.${W&&gapSame(W.word,w)?"":" What does it do to the line?"}`,lensBtn(qid)+keepBtn(qid),W&&gapSame(W.word,w)?`<details class="hint gap-why"><summary>What does that one word do?</summary><p>${rich(W.note)}</p></details>`:""):""}`}
+  ${done?rdFb(st,`Priestley’s word is <b>${esc(w)}</b>. ${rich(g.why||"")}`,lensBtn(qid)+keepBtn(qid),W&&gapSame(W.word,w)?`<details class="hint gap-why"><summary>More about this word</summary><p>${rich(W.note)}</p></details>`:""):""}`}
 ACT.rdTyped=(b,e)=>{const k=rdKey(),st=GS[k];if(!st||st.ans!=null)return;if(!String(st.typed||"").trim()){toast("Type the missing word first");return}const w=rdRight(k,st.list[st.i],st);st.ans=gapSame(st.typed,w)?w:st.typed;rdFinish(st.ans===w,true)};
 /* the two lights are two pictures of the model stage: the room just before the doorbell, and just after */
 const pinkPic=s=>typeof ART!=="undefined"&&ART.model?`<span class="pk-light">${s==="pink"?ART.model("bell",{},1):ART.model("light",{light:"snap"},1)}</span>`:"";
@@ -49,7 +49,7 @@ rdDef("review",{title:"Review today",each:"Question",say:st=>st.i>=st.dueN&&!st.
   end:(st,all)=>all?"Every one. Each will wait a little longer before it comes back.":`${st.wrong.length===1?"One":st.wrong.length} will be back tomorrow.`});
 
 /* ---------- Fill the gap ---------- */
-rdDef("gap",{title:"Fill the gap",each:"Line",say:()=>"One word has been inked out. Which was it?",hard:"No words to choose from: type the one that is missing.",
+rdDef("gap",{title:"Fill the gap",each:"Line",say:st=>st.hard?"One word has been inked out. Which was it?":"Each of these words would fit. Which did Priestley choose, and why?",hard:"No words to choose from: type the one that is missing.",
   list:()=>{const p=gapPool();return p.length<4?[]:shuffle(p).slice(0,8).map(g=>"gap."+g.qid)}});
 
 /* ---------- Pink or hard? ---------- */

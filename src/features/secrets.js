@@ -53,31 +53,6 @@ function eggMech(e){
   if(/evening/.test(low))return {mech:"evening"};
   return {mech:"type",words:[String(e.id||"")]}
 }
-/* how a secret is found, in words, for Teachers */
-function eggHowText(e){const n=e.need;
-  switch(e.mech){
-   case "type":return "type “"+arr(e.words).join("” or “")+"” anywhere on the page, or into Search";
-   case "doorbell":return "tap the doorbell "+(n||3)+" times";
-   case "ring":return "take Sheila’s ring on her page and hand it back on Gerald’s page";
-   case "photo":return "take the Inspector’s photograph on the People page and show it to each of the five";
-   case "telephone":return "find every other secret, then answer the telephone";
-   case "corner":return "wait for Edna to come into the drawing room at the top of the page, then tap her";
-   case "hold":return "press and hold Eva’s empty frame on her page";
-   case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
-   case "morning":return "in Settings, switch Morning on, then off again";
-   case "evening":return "open the page after six in the evening";
-   case "konami":return "press up, up, down, down, left, right, left, right, B, A";
-   case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
-   case "perfect-who":return "get all eight right in Who said it?";
-   case "direct-all":return "make all six choices in Direct it";
-   case "learn-line":return "do all five goes at one line in Learn your lines";
-   case "perfect-terms":return "get all eight right in Name the method";
-   case "town-lit":return "look closer at every line in the bank";
-   case "quiz-ins":return "lean every answer towards the Inspector in Which character are you?";
-   case "tap":return e.target==="lamp"?"tap the lamp on the title page":"tap “"+e.target+"”";
-   case "visit":return "open the page “"+e.target+"”";
-   case "look":return "open Look closer on “"+e.target+"”";
-   default:return String(e.how||e.mech||"")}}
 const EGGS=EDL.filter(e=>e&&e.id).map(e=>Object.assign({},e,eggMech(e)));
 const eggDo=(mech,quiet)=>EGGS.filter(e=>e.mech===mech&&!eggFound(e.id)).forEach(e=>eggFind(e,quiet));
 const eggHas=mech=>EGGS.some(e=>e.mech===mech);
@@ -98,7 +73,6 @@ function eggReveal(e,quiet){
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
 ACT.closeE=()=>{const c=$("#eggcard");if(c){c.classList.remove("in");c.hidden=true}clearTimeout(EGGT)};
-ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e)eggReveal(e)};
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();

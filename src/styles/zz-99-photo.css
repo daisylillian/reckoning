@@ -1,0 +1,25 @@
+/* One girl or five?: five portraits, the threads, and one photograph (or five) */
+.vw-nav{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 14px;padding:0;border-bottom:1px solid var(--rule-2)}
+.vw-nav button{font:inherit;font-family:var(--f-ui);color:var(--ink);background:none;border:0;border-bottom:3px solid transparent;padding:6px 2px 8px;min-height:36px;cursor:pointer}.vw-nav button:disabled{color:var(--muted);cursor:default}
+.vw-nav i{font-family:var(--f-head);font-style:normal;color:var(--red);margin-right:4px}.vw-nav [aria-current]{border-color:var(--red);font-weight:600}
+.vw{display:grid;grid-template-columns:minmax(0,1fr);gap:0 46px}.vw-nav{grid-column:1/-1}
+@media (min-width:1000px){.vw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.vw-pic{max-width:620px;width:100%;margin:0 auto}
+.vw-who,.vw-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.vw-who li{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25;opacity:.62;transition:opacity .3s}.vw-who li.now,.vw-who li.got{opacity:1}
+.vw-face{width:min(76px,90%);display:block}.vw-who li.now .vw-face{outline:3px solid var(--red);outline-offset:3px;border-radius:50%}
+.vw-who b{font-family:var(--f-head);font-weight:600;margin-top:6px}.vw-who small{font-family:var(--f-ui);font-size:max(var(--fmin,0px),.8rem);color:var(--muted)}
+.vw-ropes{display:block;width:100%;height:70px;margin-top:4px}.vw-ropes path{fill:none;stroke:var(--red);stroke-width:2.4;vector-effect:non-scaling-stroke;transition:d .8s ease}
+.vw-ropes .w-name{stroke-dasharray:9 6}.vw-ropes .w-told{stroke-dasharray:1 7;stroke-linecap:round;stroke-width:3}
+.vw-cards{display:flex;justify-content:center}.five .vw-cards{display:grid}
+.vw-card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffaf0;color:#29121a;border:1px solid var(--rule-2);padding:9px 9px 6px;width:104px;transform:rotate(-1.5deg);text-align:center}
+.vw-card small{font-family:var(--f-ui);font-size:max(var(--fmin,0px),.78rem);line-height:1.2;min-height:1.2em}.vw-eva{width:64px;display:block}
+.five .vw-card{width:auto;margin:0 5px;padding:7px 4px 6px;transform:rotate(1deg)}.five .vw-card:nth-child(even){transform:rotate(-2deg)}.five .vw-eva{width:min(56px,88%)}.five .vw-card small{min-height:2.4em}
+.vw-body{min-width:0}.vw-ask{margin:0 0 10px;font-size:1.3rem}.vw .choices{display:grid;grid-template-columns:1fr;gap:8px;margin:0}.vw .gfb{margin:0 0 16px}
+.vw-sum{font-family:var(--f-head);font-size:1.3rem;line-height:1.4;margin:0 0 12px}.vw-go{align-items:center;margin-top:14px}.vw-go p{margin:0 10px 0 0;font-family:var(--f-head);font-size:1.15rem}
+.vw-proof{list-style:none;margin:0;padding:0}.vw-proof li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}.vw-proof p{margin:0;line-height:1.4}
+.vw-proof .vw-why{grid-column:1/-1;color:var(--muted)}.vw-proof li.right .vw-why b{color:var(--ok,#1f6b46)}.vw-proof li.wrong .vw-why b{color:var(--red)}
+.vw-seg{margin:0 0 14px}.vw-line{margin:0 0 10px;padding:0;border:0}.vw-line p{margin:0;font-family:var(--f-head);font-size:1.45rem;line-height:1.35}.vw-line footer{color:var(--muted)}.vw-two>div+div{margin-top:16px}
+html:not([data-calm]) .vw-ropes .new{animation:vw-in .7s ease-out}@keyframes vw-in{from{opacity:0;transform:translateY(-14px)}}
+html[data-calm] .vw-ropes path{transition:none}@media (prefers-reduced-motion:reduce){.vw-ropes path{transition:none;animation:none!important}}
+@media (max-width:640px){.vw-nav{gap:4px 14px}.vw-nav button{padding-inline:0}.vw-ropes{height:62px}.vw-who b{font-size:.95rem}.vw-proof li{grid-template-columns:1fr}.vw-pic{margin-bottom:18px}.five .vw-card{margin:0 2px;padding:5px 2px}}

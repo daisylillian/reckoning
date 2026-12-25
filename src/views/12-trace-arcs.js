@@ -81,7 +81,6 @@ function threadHTML(lit){
    <ul class="thread-nodes">${qs.map(q=>`<li><button type="button" class="th-node${L.has(q.id)?" lit":""}" data-act="explode" data-q="${q.id}" data-who="${esc(q.who)}" title="${esc(whoName(q.who)+": "+q.text)}"${frAllowed(q.act)?"":" disabled"}><span class="sr">${esc(whoName(q.who)+": "+q.text)}</span></button></li>`).join("")}</ul></li>`}).join("")}<li class="thread-act end${L.size&&U.studied["act.end"]?" lit":""}" data-act-n="end"><div class="thread-head"><span class="thread-dot" aria-hidden="true"></span><b>The end</b> <span class="note">The telephone rings.</span></div></li></ol>`}
 
 /* ---------- Arcs: how far each person accepts responsibility, at five points in the evening (a reading, not a measurement) ---------- */
-const ARC_COL=["sheila","eric","gerald","birling","sybil"];
 /* drawn to the width of the screen, so the words stay readable on a phone; each line carries its own name at the end */
 function arcChart(on){
   const ph=innerWidth<720,W=ph?360:780,H=ph?300:380,L=26,B=ph?28:52,T=14,Rg=18+Math.max(...ARCS_L.map(a=>a.label.length))*7.6,xs=ARC_ST.length,iw=W-L-Rg,ih=H-T-B;

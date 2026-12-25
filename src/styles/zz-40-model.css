@@ -6,7 +6,6 @@
 .md-dark{fill:#1d1018;opacity:.6}.md-spot{fill:#fff4dc;opacity:.34}.md-gone{opacity:.32}
 .md-front{fill:#4a1626}.md-curt{fill:#8d1a2c}.md-stage .md-gilt{fill:none;stroke:#d9a441}.md-stage .md-fold{fill:none;stroke:#5a0f1e;opacity:.6}
 .md-glow{fill:#ffdf9e;opacity:.42}
-
 .md{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:0 30px;align-items:start;margin:0 0 20px}
 .md-fig{margin:0}.md-fig figcaption{margin:8px 2px 0;font-style:italic;color:var(--muted);font-size:.98rem}
 .md-side-p .count{margin:0 0 2px}.md-side-p .lh{margin:0 0 6px;font-size:1.4rem}
@@ -84,4 +83,3 @@ html[data-calm] .md-fig *{animation:none!important}
 .an-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.an-g .lh{margin:12px 0 2px}.an-g p{margin:0 0 6px}
 .an-slips{margin:0}.an-slips dt{font-weight:600;margin-top:6px}.an-slips dd{margin:0 0 6px}
 @media (max-width:760px){.an-g{grid-template-columns:1fr}.an>summary{display:block}.an-a{margin-right:8px}}
-

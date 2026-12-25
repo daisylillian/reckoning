@@ -5,7 +5,6 @@
 .st .f-sr{fill:none;stroke:var(--lp-red);stroke-width:1.6;stroke-linecap:round}
 .st .st-ghost{opacity:1}.st .st-ghost .ghost{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-dasharray:3 2.6}
 .st .st-ghost.pale .ghost{stroke:var(--lp-paper)}
-
 /* BRUMLEY AT NIGHT (src/art/52-town.js), on the title page: always night, in every lighting */
 :root{--tw-sky:#2b1a26;--tw-hill:#3c2733;--tw-ink:#150a11;--tw-off:#4d3644}
 :root:is([data-theme="hard"],[data-theme="light"]){--tw-sky:#1d2440;--tw-hill:#2c355a;--tw-ink:#0c0d14;--tw-off:#414b74}
@@ -25,7 +24,6 @@ html[data-calm] .town :is(.smk,.tw){animation:none!important}
 .town-t p{margin:0;font-family:var(--f-body);max-width:none;color:var(--muted)}.town-t b{color:var(--ink)}
 @media (max-width:640px){.town-w{display:none}.town-p{display:block}}
 @media print{.town-sec{display:none}}
-
 /* the scene on a person's page and a theme's */
 figure.plate.scene{background:none;box-shadow:none;border-radius:0;overflow:visible}
 figure.plate.scene svg{border-radius:1px;box-shadow:0 0 0 1px color-mix(in oklab,var(--ink),transparent 82%)}

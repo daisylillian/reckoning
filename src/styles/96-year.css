@@ -54,7 +54,6 @@
 @media print{.yr{display:none!important}}
 .mast:has(#menu:not([hidden])) .yr,.mast:has(.menu-btn[aria-expanded="true"]) .yr{display:none}
 .mast:has([aria-expanded="true"]) .yr{display:none}
-
 /* the title page at Christmas (html.yr-xmas, 1 Dec to 6 Jan): holly on the programme, and snow falling past the cover */
 :root.yr-xmas .bk-card::after{content:"";position:absolute;left:-10px;top:-14px;width:60px;height:39px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 26'%3E%3Cpath fill='%233f5a36' d='M3 9C7 7 9 4 9 1C12 4 15 4 18 3C17 6 18 9 21 11C17 11 14 13 13 16C10 13 6 12 3 9Z'/%3E%3Cpath fill='%233f5a36' d='M37 9C33 7 31 4 31 1C28 4 25 4 22 3C23 6 22 9 19 11C23 11 26 13 27 16C30 13 34 12 37 9Z'/%3E%3Cpath fill='none' stroke='%2322351d' stroke-width='.7' d='M5 9C10 9 15 10 19 11M35 9C30 9 25 10 21 11'/%3E%3Ccircle fill='%23c8233a' cx='17' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='23' cy='15' r='3.2'/%3E%3Ccircle fill='%23c8233a' cx='20' cy='20.5' r='3.2'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='16' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='22' cy='14' r='.9'/%3E%3Ccircle fill='%23fff' opacity='.55' cx='19' cy='19.5' r='.9'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:2}
 :root.yr-xmas .bk-cover::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2.2px 2.2px at 18px 24px,rgba(246,240,228,.9) 50%,transparent 60%),radial-gradient(1.6px 1.6px at 70px 80px,rgba(246,240,228,.75) 50%,transparent 60%),radial-gradient(2.6px 2.6px at 110px 40px,rgba(246,240,228,.85) 50%,transparent 60%),radial-gradient(1.4px 1.4px at 40px 150px,rgba(246,240,228,.7) 50%,transparent 60%),radial-gradient(2px 2px at 140px 120px,rgba(246,240,228,.8) 50%,transparent 60%);background-size:120px 120px,180px 180px,180px 180px,120px 120px,180px 180px;animation:yr-snow 36s linear infinite;opacity:.9}
@@ -69,7 +68,6 @@
 /* Step by step hides Your trail without taking it off the page, so its path needs the same room */
 @media (min-width:641px){.mast:has(.yr)~#main>#v-steps{padding-top:44px!important}}
 @media (max-width:640px){.mast:has(.yr)~#main>#v-steps{padding-top:14px!important}}
-
 /* on a phone the string has less room (Daisy, 12 Dec 2026): the ornaments at the hooks step aside so the 24 bulbs have
    space, and the page below clears the bulbs instead of meeting them */
 @media (max-width:640px){

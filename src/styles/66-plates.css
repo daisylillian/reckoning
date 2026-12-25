@@ -11,7 +11,6 @@
 :root:is([data-theme="black"],[data-theme="dark"]) :is(.lp.spr,.lp.emb){--lp-paper:#e2d4ba;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#dca44a;--lp-blue:#3a5678;--lp-rose:#d6a59b;--lp-dusk:#6e3d52}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) :is(.lp.spr,.lp.emb){--lp-paper:#e2d4ba;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#dca44a;--lp-blue:#3a5678;--lp-rose:#d6a59b;--lp-dusk:#6e3d52}}
 :root{--lp-light:#f3e6cf}
-
 svg.lp{display:block;width:100%;height:auto;overflow:hidden}
 svg.lp path{fill-rule:evenodd}
 svg.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -35,7 +34,6 @@ svg.lp-defs{position:absolute;width:0;height:0;overflow:hidden}
 .lp .t-sub{font-family:var(--f-poster);font-style:italic;font-size:15px;fill:var(--lp-light);opacity:.9}
 /* the act cools the prints a little, as it cools the page */
 .lp{filter:saturate(calc(1 - var(--chill,0%) * .9))}
-
 /* the plate: printed on its own stock and tipped in with a hairline and a little lift */
 figure.plate{margin:0 0 16px;padding:0;background:var(--lp-paper);border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 14px 24px -18px rgba(20,8,14,.6);overflow:hidden}
 figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
@@ -45,14 +43,11 @@ figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
 @media (max-width:760px){.person-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}.person-top>div{grid-column:1/-1}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{width:100%;max-width:none}}
 .ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
 @media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
-
 /* act plates and the cover */
 figure.cover-art{position:relative;margin:0 0 20px;max-width:300px;padding:0;background:var(--lp-paper);overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%),0 22px 34px -22px rgba(20,8,14,.7)}
 #v-act figure.cover-art,.view>figure.cover-art{float:right;width:min(34%,240px);margin:0 0 16px 22px}
 @media (max-width:640px){#v-act figure.cover-art,.view>figure.cover-art{float:none;width:auto;max-width:240px;margin:6px auto 22px}}
 .act-card .act-cov{display:block;flex:none;width:64px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 80%)}
-div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklab,var(--lp-ink),transparent 82%)}
-
 /* the five ideas each carry their plate at the head of the card */
 .idea-card:has(.idea-pl){display:flex;flex-direction:column;gap:4px;padding:0 0 16px;overflow:hidden}
 .idea-card:has(.idea-pl)>:not(.idea-pl){margin-left:16px;margin-right:16px}
@@ -61,16 +56,13 @@ div.era-art{max-width:320px;margin:0 0 16px;border-radius:2px;overflow:hidden;bo
 .idea-card:hover .idea-pl{transform:scale(1.03)}
 .idea-card:has(.idea-pl) .idea-sym,.idea-card:has(.idea-pl) .idea-k{display:none}
 .idea-card:has(.idea-pl) b{font-size:1.15rem}
-
 /* a page title's emblem */
 .head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
 .head.has-art>:not(.page-art){grid-column:1}
 .head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;margin:4px 0 0;width:clamp(56px,9vw,84px)}
 @media (max-width:640px){.head.has-art .page-art{width:52px}}
 svg.emb{border-radius:50%}
-
 @media print{figure.plate,.page-art{display:none}}
-
 /* the print itself: every edge hand-cut and a little worn, as ink on rough stock (the filter is in the shared defs);
    the gaslight rim sits a hair behind each figure */
 .stage-svg .lp-ink{filter:url(#lp-rough)}
@@ -79,7 +71,6 @@ svg.emb{border-radius:50%}
 .lp .fr-in{opacity:.32}
 .lp .fl-b{opacity:.18}
 .lp .fig-sh{opacity:.4}
-
 /* LINE AND WASH (the default print): .wash is the colour, laid a hair out of register; .line is the pen drawing over it.
    Inks fill in the wash and outline in the line; cuts (.kc) are paper in a solid print and pen strokes in a drawing. */
 .lp .kc{fill:var(--lp-paper)}
@@ -91,7 +82,6 @@ svg.emb{border-radius:50%}
 .lp .line .sp{stroke:var(--lp-ink);opacity:.45}
 :root{--lp-wk:color-mix(in oklab,var(--lp-blue) 78%,var(--lp-paper));--lp-wd:color-mix(in oklab,var(--lp-dusk),var(--lp-paper) 40%)}
 .lp{--lw:1.35}.lp.emb{--lw:1.5}
-
 /* the screen-prints: crisp, and printed one colour at a time as they arrive (off under Calmer motion) */
 .lp.spr{shape-rendering:geometricPrecision}
 .lp.spr .ly{animation:rk-pass .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * .16s)}

@@ -14,7 +14,7 @@ function buildItems(){
 const best=(k,f)=>{const o=nb("play."+k);return o&&o[f]?o[f]:0};
 const gameCards=[
  ["review","Review today","Questions that are due, then a few new ones. Ten at most.",()=>true,()=>{const n=dueToday();return n?n+" due":"Nothing due"}],
- ["gap","Fill the gap","A line with one word missing. Pick the word.",()=>GAPS.length>3,()=>{const b=best("gap","best");return b?`Best: ${b}`:""}],
+ ["gap","Fill the gap","Four words would fit. Which did Priestley choose, and why?",()=>GAPS.length>3,()=>{const b=best("gap","best");return b?`Best: ${b}`:""}],
  ["pink","Pink or hard?","Which lighting does this moment belong to?",()=>PNK.length>3,()=>{const b=best("pink","best");return b?`Best: ${b}`:""}],
  ["seat","Seating plan","Who is in the room at seven moments of the evening?",()=>!!SET_L,()=>{return ""}],
  ["direct","Direct it","Six choices a director makes, and what each may do.",()=>!!DIR_L,()=>{const n=DIR_L?DIR_L.choices.filter(c=>nb("direct."+c.id)).length:0;return n?n+" of "+DIR_L.choices.length+" made":""}],

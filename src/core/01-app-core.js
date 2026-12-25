@@ -73,7 +73,6 @@ function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-ac
 const ITEMS={};
 function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
-const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].b<=1).map(id=>ITEMS[id]);
 
 /* ---------- settings ---------- */
 const HOST_THEME=R.getAttribute("data-theme");
@@ -151,7 +150,6 @@ const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
-const MENU_EMB=["learn","practise","examroom","notebook"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
 /* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
 const mGroup=(i,name,items)=>`<div class="mg"><button type="button" class="mg-h" id="mg-h-${i}" data-act="mgTog" aria-expanded="false" aria-controls="mg-l-${i}">${name}</button><div class="mg-l" id="mg-l-${i}" role="group" aria-labelledby="mg-h-${i}" hidden>${items.map(mItem).join("")}</div></div>`;

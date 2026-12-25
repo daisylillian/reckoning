@@ -19,7 +19,6 @@ svg.st-mo{--lp-paper:var(--paper);--st-ink:var(--ink)}
 svg.st-plate{overflow:hidden;border-radius:1px}
 :root:is([data-theme="black"],[data-theme="dark"]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) svg.st-plate{--lp-paper:#e9dcc4;--lp-ink:#22121a;--lp-red:#b8303f;--lp-gold:#d9a443}}
-
 /* the thread draws itself once; the light breathes; both stop under calm motion and reduced motion */
 .st .an-th{animation:rk-draw 2.4s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .5s)}
 .st .an-gl{animation:st-breathe 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}

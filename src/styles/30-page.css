@@ -68,35 +68,16 @@ button.card:hover{transform:translateY(-3px) rotate(calc(var(--tilt) * -.4deg))}
 .card[disabled]{opacity:.5}
 /* the three doors on the title page (Learn the play, Practise, The exam): each a programme page with a print across its
    head, the title in the Didone, and its rooms listed with dotted leaders like a running order */
-.doors3 .doors{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
 .door{--door-c:var(--port);padding:0;overflow:hidden;border-radius:4px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--rule),0 18px 30px -24px rgba(40,10,20,.6)}
-.door-art{display:block;line-height:0;border-bottom:1px solid var(--rule)}
-.door-art svg{aspect-ratio:300/120}
 .door[data-door="learn"]{--door-c:var(--red)}.door[data-door="practise"]{--door-c:var(--teal)}.door[data-door="exam"]{--door-c:var(--plum)}
 :root:is([data-theme="hard"],[data-theme="light"]) .door{border-radius:0;box-shadow:0 0 0 2px var(--ink),5px 5px 0 var(--ink)}
-.door-main{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:0;padding:16px 18px 6px;color:var(--ink);font:inherit;cursor:pointer}
-.door-main b{font-family:var(--f-poster);font-weight:600;font-size:1.5rem;line-height:1.1;color:var(--door-c)}
-:root:is([data-theme="black"],[data-theme="dark"]) .door-main b{color:var(--ink)}
-.door-main span{color:var(--muted);font-size:.95rem;line-height:1.45;font-style:italic}
-.door-main:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
-.door-links{list-style:none;margin:0;padding:4px 18px 16px}
-.door-links li{display:flex;align-items:baseline;gap:8px}
-.door-links li::after{content:"›";order:2;color:var(--door-c);font-family:var(--f-ui)}
-.door-links li::before{content:"";flex:1;border-bottom:1px dotted var(--rule-2);order:1;transform:translateY(-.3em)}
-.door-links .link{order:0;min-height:38px;text-align:left;color:var(--ink);text-decoration:none;font-family:var(--f-ui);font-weight:400;font-size:1rem}
-.door-links .link:hover{color:var(--door-c)}
 button.card.door:hover{transform:none}
 /* Where you are: the port glass and a tally */
-.progress-sec .port-level{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center}
-.progress-sec .pl-art{grid-row:1/span 2;width:64px}.progress-sec .pl-art svg{width:64px;height:auto}
 .pl-glass .pl-wine{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(max(.02,var(--lv,0)));transition:transform 1.4s cubic-bezier(.3,0,.2,1)}
-.progress-sec .pl-bar{display:none}
-.progress-sec .pl-t{margin:0}
 .tally{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .tally li{box-shadow:0 0 0 .5px var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .tally b{font-family:var(--f-poster);font-weight:600;font-size:1.35rem;line-height:1.1;color:var(--port)}
 .tally span{font-family:var(--f-ui);font-size:max(var(--fmin),.82rem);color:var(--muted);line-height:1.25}
-
 .home-title{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.3rem,15cqi,6rem);line-height:1.13;margin:4px 0 14px;color:var(--port);letter-spacing:-.005em;font-variation-settings:"opsz" 36;overflow-wrap:normal;word-break:keep-all}
 .home-title::first-letter{color:var(--red)}
 .tp-dot{color:var(--red)}
@@ -115,20 +96,9 @@ button.card.door:hover{transform:none}
 .lamp svg{position:relative;z-index:1;width:100%;height:100%}
 .lamp::after{content:"";position:absolute;left:4px;right:4px;top:12px;height:14px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
 /* the old hero, while any page still uses it */
-.home-hero{position:relative;padding:22px 0 26px;margin-bottom:10px;border-bottom:4px double var(--rule-2)}
-.home-hero .cover-art{float:right;width:min(42%,300px);margin:0 0 12px 18px}
-.greet{font-family:var(--f-hand);font-style:italic;font-size:1.3rem;color:var(--port);margin:0 0 4px}
 .home-sub{font-size:1.25rem;margin:.1em 0 .3em;line-height:1.35}
-.home-meta{color:var(--muted);font-family:var(--f-type);font-size:.95rem}
-.home-start{clear:both;margin-top:14px}
-.home-sec{margin:0 0 30px}
-.home-sec>.h3{margin-bottom:12px}
 /* Did you know?: a cutting from a newspaper, torn top and bottom */
-.dyk-sec,.dyk{position:relative;background:var(--card);padding:18px 18px 16px;margin-top:10px;margin-bottom:34px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.5deg));border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-.dyk-sec::before,.dyk-sec::after{content:"";position:absolute;left:-1px;right:-1px;height:12px;background:var(--card);-webkit-mask:var(--art-torn) 0 0/240px 12px repeat-x;mask:var(--art-torn) 0 0/240px 12px repeat-x}
-.dyk-sec::before{top:-11px}.dyk-sec::after{bottom:-11px;transform:scaleY(-1)}
-.dyk-sec .h3{font-family:var(--f-body);font-weight:800;font-size:1.25rem;color:var(--ink);border-bottom:3px double var(--ink);padding-bottom:6px}
-.dyk-sec p{font-size:1.06rem;column-width:min(22em,100%);column-gap:28px;column-rule:1px solid var(--rule)}
+.dyk{position:relative;background:var(--card);padding:18px 18px 16px;margin-top:10px;margin-bottom:34px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.5deg));border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
 .resume{}
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}
@@ -164,4 +134,3 @@ details.spoil>summary{font-family:var(--f-hand);font-style:italic!important;colo
 .col-name{margin:10px 0 2px;max-width:36em;line-height:1.5}
 .col-note{font-size:max(var(--fmin),.82rem);max-width:36em}
 @media (max-width:640px){.h2{font-size:clamp(1.9rem,9vw,2.4rem)}}
-

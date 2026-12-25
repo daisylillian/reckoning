@@ -1,6 +1,5 @@
 /* IDENTITY: Reckoning is a theatre programme and an investigation. These touches carry that through every page:
    the page emblem stamped into the case file, the kicker torn from a ticket, and each folded section filed under a tab. */
-
 /* the stamp ring round the page emblem */
 .page-art{position:relative}
 .page-art .stamp-ring{position:absolute;left:-26%;top:-26%;width:152%;height:152%;max-width:none;max-height:none;transform:rotate(-12deg);pointer-events:none;overflow:visible}
@@ -8,7 +7,6 @@
 .stamp-ring circle+circle{stroke-dasharray:2 3;opacity:.4}
 .stamp-ring text{font-family:var(--f-type,var(--f-ui));font-size:9.6px;letter-spacing:.06em;fill:var(--red);opacity:.7}
 .head.has-art .page-art{margin-right:14px;margin-top:14px}
-
 /* each folded section is filed under a tab: its numeral sits on a manila tab */
 details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--ticket-2),transparent 30%);border-bottom:2px solid var(--red);opacity:1;line-height:1.1}
 .page-art{line-height:0}

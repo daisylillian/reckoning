@@ -31,7 +31,6 @@
 @media (pointer:coarse){.disp-panel :is(.seg button,.dp-tg .tog,.row .btn){min-height:44px}}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:min(80vh,680px)}}
 @media (max-width:360px){.disp-panel .dp-tg,.disp-panel .dp-g>.row:not(.dp-tg){grid-template-columns:1fr}}
-
 /* ---------- motion that does not repeat itself, as in Hereafter (Daisy, 12 Dec 2026) ----------
    A page fades in once when you arrive; when the same page is redrawn by a click it stays still.
    A fold you open yourself fades in, and only then. */
@@ -41,7 +40,6 @@
 details.panel[open]>:not(summary){animation:none}
 details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .view.still :is(.pg-cast li,.pg-c,.chain-item,.lot-said),.view.still :is(.chain,.through)::before{animation:none!important}
-
 /* ---------- Trace, laid out and moving as in Hereafter (Daisy, 12 Dec 2026) ----------
    The telescope (a point for every moment, the thread's moments lit and joined, act brackets), the picker, then the thread
    as moments with a round act badge, the line, who says it, what it shows, and Open the act / Look closer on the right.
@@ -80,7 +78,6 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 @media (max-width:640px){.tr-step{grid-template-columns:1fr;padding-left:68px;align-items:start}.tr-no{width:52px;height:52px;top:16px;transform:none}.tr-steps::before{left:26px}.tr-go{flex-direction:row;flex-wrap:wrap}.tr-head{flex-wrap:wrap}.tr-count{text-align:left}}
 /* moving within one page (another thread, another person) does not fade the whole page again: only what changed moves */
 .view.within{animation:none}
-
 /* ---------- Context, as Hereafter's (12 Dec 2026): tabs, search and era chips, a list of cards beside one open card ---------- */
 .cx-prog{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:-6px 0 14px;font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);color:var(--muted)}
 .cx-dots{display:flex;flex-wrap:wrap;gap:4px}
@@ -152,7 +149,6 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
  .cx-mode{margin-left:0}
  .cx-tabs{grid-template-columns:repeat(3,1fr)}.cx-tab{padding:8px 8px;font-size:.95rem;line-height:1.15}.cx-tab small{font-size:max(var(--fmin),.58rem);letter-spacing:.06em}
 }
-
 /* ---------- the organiser on screen, as Hereafter's (12 Dec 2026): big question, Revise it strip, numbered folds; the A4 sheets print ---------- */
 @media screen{.org-print{display:none!important}}
 .og-lab{margin:0 0 6px;font-family:var(--f-lab);font-size:0.97rem;color:var(--pri);font-style:italic}
@@ -170,29 +166,24 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .og-box .list li,.og-box .six li{margin:0 0 6px;max-width:72ch}
 .og-print{margin-top:14px}
 @media (max-width:640px){.og-tiles{grid-template-columns:1fr 1fr}}
-
 /* Set C part 2: the core-line mark, Hereafter's ★ and Tidings' ❦ in Reckoning's programme diamond */
 .q-core{color:var(--red);font-size:.9em;margin-right:6px;line-height:1}
-
 /* Set C part 2: the five lenses sit where Hereafter's do (Meaning and Imagery, Feeling and Writer's aims, Link across the foot), each with its AO tags */
 @media (min-width:760px){.ex-dlg .xp,.xp{grid-template-areas:"m q i" "f q a" "l l l" "s s s"}}
 .xp-l .xp-ao{grid-column:3;display:flex;gap:4px}
 .xp-l .xp-ao .ao-tag{font-size:max(var(--fmin),.66rem);padding:0 6px;background:transparent}
 .xp[data-lvl="3"] .xp-ao{display:none}
-
 /* Set C part 2: each game says in one line what it trains, as on Tidings */
 .ghub .gstub .gc-e{grid-row:1/span 2;align-self:center}
 .ghub .gstub b{grid-row:1;align-self:end}
 .ghub .gstub .gc-d{grid-column:2;grid-row:2;font-size:max(var(--fmin),.86rem);line-height:1.35;color:var(--muted);margin:1px 0 0;align-self:start}
 .ghub .gstub .chip{grid-row:1/span 2;align-self:center;max-width:12em;overflow:hidden;text-overflow:ellipsis}
-
 /* WHO SAID IT?: each answer has the speaker's portrait, so the line, the name and the face are learnt together */
 .choices.faces{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:10px}
 .choices.faces .opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;text-align:center;line-height:1.25}
 .opt-f{display:block;width:74px}.opt-f .mount{display:block;width:100%;filter:none}.opt-f svg{display:block;width:100%;height:auto}
 .choices.faces .opt[disabled]{opacity:1}.choices.faces .opt[disabled]:not(.right):not(.wrong){opacity:.5}
 @media (max-width:640px){.choices.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt-f{width:60px}}
-
 /* FLASHCARDS: a card on the deck, the picture above, the question in the middle, the answer under a rule when it turns */
 .fc-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:620px;min-height:290px;margin:6px 0 24px;padding:26px 30px 28px;text-align:center;background:var(--card);border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
 .fc-card::before,.fc-card::after{content:"";position:absolute;z-index:-1;left:7px;right:-7px;top:7px;bottom:-7px;background:var(--card);border:1px solid var(--rule-2);border-radius:3px}
@@ -203,7 +194,6 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .fc-front{margin:0;max-width:26ch;font-family:var(--f-head);font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.3;text-wrap:balance}
 .fc-back{margin:0;max-width:44ch;padding-top:14px;border-top:1px solid var(--rule-2);font-size:1.14rem;line-height:1.5}
 @media (max-width:640px){.fc-card{min-height:240px;margin-right:14px;padding:20px 18px 22px}.fc-pic{width:84px}}
-
 /* WRITE: three groups, plan, write, check; a picture for each tool */
 .wgroup{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--rule-2);padding:20px 0 22px}
 .wg-h h3{margin:0 0 6px;font-family:var(--f-poster);font-weight:500;font-size:1.7rem;line-height:1.1;color:var(--ink)}
@@ -220,11 +210,9 @@ details.panel.opening[open]>:not(summary){animation:rk-arrive .24s ease-out}
 .wc-t small{font-family:var(--f-body);font-size:.9rem;color:var(--red)}
 @media (max-width:1000px){.wgroup{grid-template-columns:minmax(0,1fr);gap:12px}.wg-h p{max-width:60ch}}
 @media (max-width:640px){.wgroup{padding:16px 0 18px}.wcards{grid-template-columns:minmax(0,1fr);gap:8px}.wcard{flex-direction:row;align-items:center;gap:14px;padding:12px}.wc-pic{width:58px;height:58px}}
-
 /* the end of a worked step: the slip to avoid, and the note for teachers */
 .wx-slip{margin:12px 0 0;padding:10px 0 0;border-top:1px dotted var(--rule-2);line-height:1.5;color:var(--muted)}
 .wx-slip b{color:var(--ink)}
-
 .thesis>.row .qf-f[for="th-q"],.drc .qf-f,.timed .qf-f,.wx-mine .qf-f{max-width:760px}
 /* WORKED EXAMPLES: your own question first, then the six steps */
 .wx-mine{margin:6px 0 18px}.wx-mine .qf-f{max-width:640px}.wx-mine .pq-focus{margin:10px 0 0}

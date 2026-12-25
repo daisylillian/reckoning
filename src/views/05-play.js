@@ -1,6 +1,4 @@
 /* ================= VIEWS: the play, acts, the chain ================= */
-const actCard=a=>{const done=U.studied["act."+a.n];
-  return `<button type="button" class="card act-card${done?" done":""}" data-go="act.${a.n}">${artOf("cover",a.n)?`<span class="act-cov" aria-hidden="true">${artOf("cover",a.n)}</span>`:""}<span class="act-no">${a.n==="end"?"End":"Act "+esc(a.n)}</span><b>${esc(a.title||actLabel(a.n))}</b><span>${esc(String(pick(a,"reveals","turning")||"").slice(0,150))}</span>${done?`<span class="chip">Read</span>`:""}</button>`};
 VIEWS.play=(a,b)=>{
   if(a==="games")return VIEWS.games(b,"");
   const stage=ACTL.filter(x=>arr(x.stage).length),irony=ACTL.filter(x=>arr(x.irony).length);

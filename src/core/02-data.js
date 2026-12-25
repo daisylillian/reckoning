@@ -20,7 +20,6 @@ const LDG=typeof LEDGER!=="undefined"?LEDGER:null;
 const INT_L=typeof INTERROGATE!=="undefined"?INTERROGATE:[];
 const TF_L=typeof TRUEFALSE!=="undefined"?TRUEFALSE:[];
 const SOONC=typeof SOON!=="undefined"?SOON:null;
-const TCH=typeof TEACH!=="undefined"?TEACH:null;
 const EDL=typeof EDNA!=="undefined"?EDNA:[];
 const HLP=typeof HELP!=="undefined"?HELP:null;
 const TLN=typeof TIMELINE!=="undefined"?TIMELINE:[];
@@ -29,7 +28,6 @@ const FXS=typeof FIXES!=="undefined"?FIXES:[];
 const LVS=typeof LEVELS!=="undefined"?LEVELS:[];
 const EXR=typeof EXAMINER!=="undefined"?EXAMINER:[];
 const FRM=typeof FRAMES!=="undefined"?FRAMES:[];
-const EXL=typeof EXPLODE!=="undefined"?EXPLODE:[];
 const PRC=typeof PRACTICE!=="undefined"?PRACTICE:null;
 const MODN=typeof MODEL_NOTE!=="undefined"?MODEL_NOTE:"";
 const ESY=typeof ESSAY!=="undefined"?ESSAY:null;
@@ -142,8 +140,6 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 /* ---------- pages and panels ---------- */
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
-/* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const STAMP_RING=`<svg class="stamp-ring" viewBox="0 0 120 120" focusable="false"><defs><path id="stamp-arc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="41"/><text><textPath href="#stamp-arc" textLength="300">Brumley · case file · spring 1912 · Brumley · case file ·</textPath></text></svg>`;
 const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
 /* the stage direction (content/directions.js) stands beside the page name, in its brackets, above a plain heading */
 const SDIR=typeof DIRECTIONS!=="undefined"?DIRECTIONS:{};

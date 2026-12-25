@@ -14,7 +14,6 @@
 .cl-dial{flex:none;width:min(300px,60vw)}.cl-dial svg{display:block;width:100%}
 .cd-c{fill:#5b3a26}.cd-f{fill:#f5ecd9}.cd-r{fill:#c8323c}.cd-k{stroke:#2a1712;stroke-width:3;stroke-linecap:round}.cd-h{fill:#2a1712;stroke:#2a1712;stroke-width:5;stroke-linecap:round}.cd-d{stroke:#dcb45f;stroke-width:5;stroke-linecap:round}
 .cl-time .clockrow{margin:14px 0 10px;align-items:center}.cl-time .clock{font-size:clamp(3.4rem,8vw,6rem);line-height:1}.cl-time .btn{font-size:1.05rem;min-height:42px}
-
 .board{min-height:min(420px,56vh)}
 @media (min-width:861px){.cl{grid-template-columns:176px minmax(0,1fr)}.cl-bs{display:grid;padding-left:22px;border-left:1px solid var(--rule);margin-left:11px}.cl-nav{align-self:start}}
 @media (max-width:860px){.cl-g{padding:0 0 6px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:start}.cl-h{font-size:0;gap:0;margin:8px 0 0}.cl-bs{display:flex;flex-wrap:wrap;gap:6px}.cl-b{border-color:var(--rule);background:var(--card);min-height:40px}.cl-bar .cls-tools{margin-left:0}.cl-f{flex-wrap:wrap}.board{min-height:0}}

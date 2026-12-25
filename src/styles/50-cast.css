@@ -82,7 +82,6 @@
 .beat{counter-increment:beat;position:relative;padding-left:2.4em;margin-bottom:.8em}
 .beat::before{content:counter(beat);position:absolute;left:0;top:.05em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;border:1.5px solid var(--port);color:var(--port)}
 .stage-block,.list.stage{padding-left:1.6em}
-
 .act-card .act-cov{position:absolute;right:12px;top:-12px;width:64px}
 .act-card:hover .act-cov{transform:rotate(calc(var(--tilt) * 2deg)) translateY(-3px)}
 .act-card .act-cov{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}

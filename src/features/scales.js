@@ -4,7 +4,7 @@
    the opening of a judgement. Content: SCALES (src/content/scales.js).
    Kept under U.notes.scales.<id> {p:{quote id: "f"|"a"}, h: heaviest quote id, done, line}, so saved work covers it. */
 const SC_L=typeof SCALES!=="undefined"?SCALES:[];
-const scOf=id=>SC_L.find(x=>x.id===id),scState=id=>nb("scales."+id)||{};
+const scState=id=>nb("scales."+id)||{};
 const scLines=q=>arr(q.lines).filter(l=>QUOTE(l.q)&&frAllowed(QUOTE(l.q).act));
 const scOpen=()=>SC_L.filter(q=>scLines(q).length>=4);
 const scDone=()=>SC_L.filter(q=>scState(q.id).done).length;

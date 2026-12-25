@@ -98,7 +98,7 @@ stretch:"The kindest of the men, or the most dangerous? He is the one who finds 
 foil:{id:"sheila",why:"They have the same evening, and react in opposite ways. Sheila stays with the guilt, and Gerald looks for a way to escape it."}},
 
 {id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
-tag:"He does the most harm to Eva, and he does not hide from it.",
+tag:"He does Eva great harm, and he does not hide from it.",
 role:"The Birlings’ son, who drinks too much. He forced his way into Eva’s room, made her pregnant and stole money from his father’s firm to give her.",
 arc:"changes",path:["resentful","exposed","accusing"],
 prop:"The glass and the decanter: the habit the family minimises",

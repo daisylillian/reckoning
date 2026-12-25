@@ -5,7 +5,6 @@
    - The tabs fit on one row from 1180px (Step by step lives in the tools strip, Planner under Test soon); below that, Menu.
    - The page is as wide as Commonplace's (1280px); running text keeps a comfortable measure.
    - Quotation cards sit three or four to a row; a long list shows its first few, then Show all. */
-
 /* ---------- the stage in the masthead ---------- */
 .mast{--stage-h:72px}
 .bar-in{row-gap:4px}
@@ -20,7 +19,6 @@
  .bar-in .proscenium .stage-svg{left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:1200/170}
 }
 @media (max-width:640px){.bar-in .proscenium{max-height:52px}}
-
 /* ---------- the tabs on one row; Menu below 1180px ---------- */
 @media (min-width:900px) and (max-width:1179px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
 @media (min-width:1180px){
@@ -28,19 +26,16 @@
  .tabs .tg-b{column-gap:clamp(9px,1vw,16px)}
  .tabs .ntab{font-size:1.06rem;white-space:nowrap;min-height:36px;padding:4px 0}
 }
-
 /* ---------- the tools strip on one row from 1180px: the Show note goes first when room is short (fitHint) ---------- */
 @media (min-width:1180px){.tools{flex-wrap:nowrap}.tools .grp{flex-wrap:nowrap}.tools .tog,.tools .seg button{white-space:nowrap}}
 @media (min-width:641px) and (max-width:1240px){.tools .tog kbd{display:none}}
 @media (min-width:1180px) and (max-width:1240px){.tools .lab{display:none}}
 .tools .showhint.hint-off{display:none}
-
 /* ---------- a wider page; running text keeps its measure ---------- */
 main{max-width:var(--page)}
 .subnav,.crumbs{max-width:var(--page)}
 .view .panel :is(p,li,dd):not(.quote *,.cards *,.chain *,.hp-start *),.view>p,.view .lede{max-width:78ch}
 .view .byact.by3 dd{max-width:none}
-
 /* ---------- quotation cards: a grid of compact cards, then Show all ---------- */
 .quotes{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 16px;align-items:start}
 .quotes>.quote{padding:14px 16px 12px;height:100%;display:flex;flex-direction:column}
@@ -55,15 +50,12 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 /* a quotation on its own (How Priestley first presents them, a Look closer pick) keeps a card's width, not the page's */
 .view :is(.panel,.lv,details)>figure.quote{max-width:720px}
 @media print{.quotes.q-few>.q-x{display:flex}.btn.q-more{display:none}}
-
 /* ---------- the glossary: three to a row; how you might use it waits for + Useful ---------- */
 .glossary{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:start}
-
 /* ---------- a person, act by act: three columns side by side ---------- */
 .byact.by3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 24px}
 .byact.by3 .ba{border-top:2px solid var(--rule-2);padding-top:8px;min-width:0}
 .byact.by3 dt{margin:0 0 4px}
-
 /* ---------- How to use: three first moves, numbered, as admission tickets ---------- */
 .hp-start{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .hp-start li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-content:start;margin:0;padding:14px 16px;background:var(--card);
@@ -73,13 +65,11 @@ html[data-tap="large"] .quotes>.quote .q-actions .btn{min-height:44px}
 .hp-start b{font-family:var(--f-head);font-weight:500;font-size:1.12rem;color:var(--red);line-height:1.25}
 .hp-start span:not(.hp-n){font-size:.95rem;line-height:1.45}
 .hp-start .btn{justify-self:start;margin-top:6px}
-
 /* the toolbar in Hereafter's spaced capitals, buttons and small labels (Show, Class, Menu), as in the sister books (Daisy, 2 Dec 2026) */
 .tools .tog,.tools .seg button,.tools .btn,.tools .small-btn{text-transform:uppercase;letter-spacing:.09em;font-size:max(var(--fmin),.74rem)}
 .tools .lab{font-family:var(--f-mono);font-style:normal;font-size:max(var(--fmin),.66rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .menu-btn{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:max(var(--fmin),.72rem)}
 .menu-btn .mb-now{text-transform:none;letter-spacing:0}
-
 /* proportions matched with the sister books (Daisy, 3 Dec 2026): on phones every button is a full tap target, as in Hereafter
    (44px, small buttons and chips 40px, the toolbar 40px); the toolbar lettering above is at Hereafter's size (.74rem here, where the root is 16px) */
 @media (max-width:640px){

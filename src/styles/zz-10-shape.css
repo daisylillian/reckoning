@@ -2,13 +2,11 @@
    Shorter pages and calmer lettering. Four voices only: Bodoni for heads, Bodoni italic for labels (--f-lab), Jost for
    controls and counts, Literata for reading. The typewriter capitals are left to the toolbar at the top of the page. */
 html{font-optical-sizing:none}   /* at its automatic size Bodoni's hairlines vanish, and a 4 or an 11 cannot be read */
-
 /* section heads: a plain red figure, and a word to open it by */
 details.panel>summary .pn-n{background:none;color:var(--red);font-family:var(--f-head);font-size:1.32rem;font-weight:500;letter-spacing:0;min-width:32px;height:auto;padding:0;place-items:center start;font-variant-numeric:lining-nums}
 details.panel>summary::after{box-shadow:none!important;padding:5px 2px 4px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
 details.panel>summary:hover::after{color:var(--red);text-decoration-color:currentColor}
 @media (max-width:640px){details.panel>summary .pn-n{font-size:1.15rem;height:auto;min-width:26px}}
-
 /* one at a time (src/features/oneat.js) */
 .oa{margin:8px 0 6px}
 .oa-bar{display:flex;align-items:flex-end;gap:8px 18px;border-bottom:1px solid var(--ink);margin:0 0 14px}
@@ -33,7 +31,6 @@ html[data-calm] .oa>.oa-i{animation:none!important}
  .oa-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative;order:2}.oa-tabs::-webkit-scrollbar{display:none}
  .oa-t{flex:none}.oa-all{order:1;align-self:flex-end;padding:2px 0}
 }
-
 /* a model paragraph with its notes beside it, so the eye goes across and not down */
 .model{background:none;border:0;border-radius:0;padding:0}
 .model .model-text{border-top:0;padding-top:0;margin-top:0;max-width:none!important}
@@ -45,12 +42,10 @@ html[data-calm] .oa>.oa-i{animation:none!important}
  .model-two>.ao-notes{margin:2px 0 0;border-left:1px solid var(--rule);padding-left:20px}
 }
 .essay-para{margin:0}.essay-para>.lh{margin-top:4px}
-
 /* the question decoder: a step fills the space on its own, so it needs no box or badge */
 .oa .decode-step{background:none;border:0;padding:0;margin:0}
 .oa .decode-step::before{display:none}
 .oa.all .oa-i+.oa-i{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
-
 /* Trace: the act is the button, the line is the button */
 .tr-step{grid-template-columns:minmax(0,1fr);min-height:0;padding:11px 0 11px 78px;gap:0}
 button.tr-no{cursor:pointer;color:var(--string);padding:0}
@@ -63,18 +58,15 @@ button.tr-q:hover{text-decoration:underline;text-underline-offset:4px;text-decor
 @media (min-width:900px){.tr-step .tr-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 34px;align-items:center}
  .tr-body>:not(.tr-says){grid-column:1}.tr-body>.tr-says{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--rule-2);padding-left:18px;font-size:.98rem}}
 @media (max-width:640px){.tr-step{padding-left:60px}.tr-no{width:46px;height:46px;top:14px}.tr-steps::before{left:22px}.tr-says{font-size:.96rem}}
-
 /* a line on its own: Themes, Through the play */
 .line-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;width:100%;background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;color:var(--red);font-family:var(--f-body);font-style:italic;font-size:1.08rem;line-height:1.4;min-height:32px}
 .line-b small{font-family:var(--f-ui);font-style:normal;font-size:max(var(--fmin),.86rem);color:var(--muted)}
 .line-b:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .through-item>div>p{margin:0 0 2px}
-
 /* who is tied to whom, on Arcs: the list sits beside the map, or in columns under it for everyone */
 .pmap .rel-list,.pmap-all .rel-list{list-style:none;padding:0}
 @media (min-width:900px){.pmap:has(>.rel-list){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:start}
  .pmap-all .map-wrap{margin:0 auto 14px}.pmap-all .rel-list{columns:2;column-gap:40px}.pmap-all .rel-item{break-inside:avoid}}
-
 /* Step by step, quotations: two to a row, smaller, on a laptop; no chips on a phone */
 @media (min-width:900px){.sbquotes:not(.sbpicks){grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--rule)}}
 .sbquotes:not(.sbpicks) .sbqc{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:14px 0 12px;display:flex;flex-direction:column}
@@ -82,26 +74,20 @@ button.tr-q:hover{text-decoration:underline;text-underline-offset:4px;text-decor
 .sbquotes:not(.sbpicks) .sbqc .q-text p{font-size:1.14rem;line-height:1.38}
 .sbqc :is(.q-meta,.sbqsay,.sbuse){margin:0 0 6px}
 @media (max-width:640px){.sbquotes:not(.sbpicks){gap:0}.sbquotes:not(.sbpicks) .sbuse{display:none}}
-
 /* the ways in, on a phone: two to a row, the emblem and its name */
 @media (max-width:560px){.cat{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.cat-e{grid-template-columns:34px 1fr;gap:9px;align-items:center;padding:9px 0;min-height:52px}.cat-em{width:34px}.cat-t b{font-size:1.05rem}.cat-t span{display:none}
  .cards.people{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 10px}.album .pc-main :is(.role,.path,.chip){display:none}.album .pc-main .tag{font-size:.9rem;line-height:1.35}}
-
 /* quotation cards: the themes as plain words, and the two small jobs without boxes */
 figure.quote .chip.th{border:0;background:none;padding:0;font-size:max(var(--fmin),.84rem)}
 .quotes>.quote .q-actions .btn:not(.lens){border-color:transparent;background:none;box-shadow:none}
 .quotes>.quote .q-actions .btn:not(.lens):hover{border-color:var(--rule);color:var(--red)}
 .quotes>.quote .q-actions .btn.keep[aria-pressed="true"]{color:var(--red);font-weight:600}
-
 /* past questions: the paper's name keeps to one line */
 .pqy-h h3{font-size:1.8rem;overflow-wrap:normal;hyphens:none}
-
 /* the end of a page sits closer to it */
 .runfoot{margin-top:28px}
-
 /* phones: Menu beside the name, where it had a row of its own */
 @media (max-width:640px){.menu-btn{order:3;flex:0 0 auto;padding:6px 11px;min-height:42px}.menu-btn .mb-now{display:none}}
-
 /* after looking */
 .model{box-shadow:none!important}
 .oa:not(.all) .model:not(.guess)>.model-top,.oa:not(.all) .essay-para>.lh{display:none}

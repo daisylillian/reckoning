@@ -704,6 +704,23 @@ const JOURNEYS = {
     for (const r of ["quotes.weigh", "quotes.clinic.c03", "quotes.echoes.light", "quotes.newq.q54"]) { await page.setViewportSize({ width: 390, height: 800 }); await goto(page, r); ok(await noOverflow(page), r + ": no sideways scroll at 390"); }
     clean(errors); await ctx.close();
   },
+  async "games: One girl or five?"() {
+    const { ctx, page, errors } = await fresh();
+    await goto(page, "games.photo");
+    ok(await page.isDisabled('.vw-nav [data-k="1"]'), "the proof waits until the links are done");
+    for (const l of C.PHOTO.links) await page.click(`.vw .choices [data-k="${l.how}"]`);
+    ok(await page.locator(".vw-ropes path").count() === 5 && /Three photographs/.test(await page.textContent(".vw-sum")), "five threads run to the one photograph");
+    await page.click('.vw-go [data-act="vwPart"]');
+    for (const [i, p] of C.PHOTO.proof.entries()) await page.locator(".vw-proof li").nth(i).locator(`[data-v="${p.sure ? 1 : 0}"]`).click();
+    ok(await page.locator(".vw-proof li.right").count() === C.PHOTO.proof.length, "what they can and cannot be sure of");
+    await page.click('.vw-go [data-act="vwPart"]');
+    ok(await page.locator(".vw-pic.five .vw-card").count() === 5, "Gerald’s way, there are five photographs");
+    await page.click('[data-act="vwView"][data-k="one"]'); ok(await page.locator(".vw-card").count() === 1, "and the other way, one");
+    await page.fill(".vw-two .ta", "It matters less than he thinks."); await page.waitForTimeout(400); await goto(page, "book");
+    ok(/It matters less than he thinks/.test(await page.textContent("#main")), "the answer is in the notebook");
+    await page.setViewportSize({ width: 390, height: 800 }); await goto(page, "games.photo"); ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
   async "write: the essay planner, one part at a time"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "write.plan");

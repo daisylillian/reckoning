@@ -30,7 +30,6 @@
 :root:is([data-theme="black"],[data-theme="dark"]) .ep{--np:#e2dac8}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .ep{--np:#e2dac8}}
 @media (max-width:640px){.ep-ear{display:none}.ep-mast{justify-content:center}.ep-date span:last-child{display:none}.ep-ads p:nth-of-type(3){display:none}}
-
 /* ---------- Pack your case ---------- */
 .kase{position:relative;margin:34px 0 8px;padding:16px;background:#6d3a22;border:3px solid #3a1c12;border-radius:12px;box-shadow:inset 0 0 0 2px #8f5534}
 .kase-handle{position:absolute;left:50%;top:-23px;width:104px;height:21px;margin-left:-52px;border:7px solid #3a1c12;border-bottom:0;border-radius:12px 12px 0 0}
@@ -54,7 +53,6 @@
 .kase-pool{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .kase-pool li{margin:0;display:grid}.kase-pool .opt{text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start;justify-content:center}
 .kase-pool .opt.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-
 /* ---------- Eva's week ---------- */
 .wk{display:grid;gap:18px 30px;margin-bottom:18px}
 @media (min-width:860px){.wk{grid-template-columns:320px minmax(0,1fr);align-items:start}.wk-side{position:sticky;top:12px}}
@@ -82,7 +80,6 @@
 .wk-c{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.wk-c .opt{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
 .wk-days{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:12px 0}.wk-days b{font-family:var(--f-head);font-size:2.2rem;line-height:1;color:var(--red)}.wk-days span{flex:1 1 260px}
 .wk-q{list-style:none;margin:6px 0 14px;padding:0}.wk-q li{margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-family:var(--f-body);font-size:1.05rem}
-
 /* ---------- Heard twice ---------- */
 .hd-two{display:grid;gap:18px 26px;margin:14px 0 18px}
 @media (min-width:700px){.hd-two{grid-template-columns:1fr 1fr}}
@@ -91,10 +88,8 @@
 .hd-b .hd-pic svg{transition:filter .9s ease}.hd-b.dark .hd-pic svg{filter:brightness(.42) saturate(.5)}
 html[data-calm] .hd-pic svg{transition:none}@media (prefers-reduced-motion:reduce){.hd-pic svg{transition:none}}
 .hd-facts{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-
 /* the questions a case reaches: the mark sits at the end of its row */
 .kase-q{font-style:normal}.kase-qs .kase-q b{min-width:0;max-width:none}
-
 /* ---------- Three for today, on the programme card ---------- */
 .three{margin:2px 0 14px;padding-top:4px;border-top:1px solid var(--rule-2);width:100%}
 .three ul{list-style:none;margin:0;padding:0}.three li{margin:0}
@@ -106,7 +101,6 @@ html[data-calm] .hd-pic svg{transition:none}@media (prefers-reduced-motion:reduc
 .three-b:hover b{color:var(--red)}
 .three-b.on b{color:var(--muted);font-weight:500}
 .three-end{margin:6px 0 0;font-family:var(--f-head);font-style:italic;font-size:1.06rem;color:var(--red)}
-
 /* the games hub: four groups side by side on a wide screen */
 @media (min-width:1180px){.ghub{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px}.ghub .gstub .chip{grid-column:2;grid-row:3;justify-self:start;margin-top:4px}}
 @media (min-width:700px) and (max-width:1179px){.ghub{grid-template-columns:1fr 1fr}}

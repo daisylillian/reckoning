@@ -47,7 +47,6 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 :root[data-theme="curtain"] .curtain{width:16%;transform:none;border-radius:0 0 60% 0/0 0 30% 0}
 :root[data-theme="curtain"] .curtain-r{border-radius:0 0 0 60%/0 0 0 30%}
 :root[data-theme="curtain"] .curtain::after,:root[data-theme="curtain"] .curtain::before{display:none}
-
 /* the band: crest, bell, wordmark and Menu on one line; cream on velvet, like the spine of a programme */
 .bar{position:relative;z-index:20}
 .bar-in{position:relative;display:flex;align-items:center;gap:6px 14px;padding:10px var(--gutter);flex-wrap:wrap;max-width:var(--page);margin:0 auto;color:var(--band-ink)}
@@ -111,8 +110,6 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 @media (min-width:1240px){.tabs{display:flex}.menu-btn{display:none!important}}
 /* sixteen pages: a tighter row, so the tabs sit on one line; below 1240px the Menu takes over */
 @media (min-width:1240px){.tabs .ntab{font-size:.92rem;padding:6px 4px}.tabs .ntab::after{left:4px;right:4px}.tgrp{padding:0 7px}}
-
-
 /* the tools strip: a slim light strip under the band, stuck to the top while you scroll. On a phone: Show across the
    top, then four small labelled tools in a row (Step by step, How to use, Search, Settings) */
 .tools{position:relative;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;padding:8px max(var(--gutter),calc(50% - 624px));margin:0;background:color-mix(in oklab,var(--paper-2),var(--card) 30%);color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:none}
@@ -162,4 +159,3 @@ html[data-cord] .stage-svg .st-edna{opacity:1}
 .ov-sw{display:inline-flex;gap:6px;flex-wrap:wrap}.ov-sw button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule-2);background:var(--sw)}.ov-sw button[aria-pressed="true"]{outline:3px solid var(--pri);outline-offset:2px}
 @media (max-width:640px){.disp-panel{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:min(80vh,680px)}}
 @media (max-width:430px){.bar-in{gap:8px}}
-

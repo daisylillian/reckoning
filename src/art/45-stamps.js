@@ -2,9 +2,8 @@
    evidence stamp: one ink, the red thread as the one accent, and gaslight gold only where there is light. The edge is
    hand-printed (a displacement filter, #st-e for emblems and #st-p for plates), with no speckle and no gradient.
    Symbols (S) are drawn in a 64 by 64 box and reused at any size, so the emblems, the plates and the poster motifs
-   are one family. This file replaces the traced screen-prints and overrides the drawn plates of 30-prints.js
-   (ART.cover, era, plate, emblem, page, game, door, motif, headpiece, colophon, ednaCard, poster); the drawing-room
-   banner (ART.stage) and the cast cameos (10-cast.js) stay where they are.
+   are one family. It gives ART.plate (idea.<id>, ctx.<id>), emblem, page, game, symbol and motif. The drawing-room
+   banner is in 30-prints.js, the covers and act plates in 46-plates.js, the cast cameos in 10-cast.js.
    Ink classes (coloured from the lighting's --lp-* tokens in src/styles/67-stamps.css):
    qk ink, qr red, qg gold, qp paper (a knock-out), qgl a soft gold glow; strokes qs ink, qsr red, qsp paper,
    qt the red thread (drawn in once by .an-th). Motion: .an-sw sways, .an-gl breathes; both stop under calm motion. */
@@ -171,7 +170,7 @@
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",word:"ticket",terms:"book"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -194,15 +193,6 @@
   W:sq("cameo",{s:2.3,dc:"qgl",dr:72}),
   Y:sq("hourglass",{s:2.2,dc:"qgl",dr:70}),
   H:sq("mask",{s:2.4,dc:"qgl",dr:66})};
- /* each person in a symbol or two */
- const PERS={birling:sq("hat",{x:84,y:92,s:1.9,over:at(146,128,1.2,S.glass()),dc:"qgl",dr:70}),
-  sybil:sq("gavel",{s:2.1,dc:"qgl",dr:66}),
-  sheila:sq("ring",{s:2.3,dc:"qgl",dr:66,over:TH("M26 172Q60 150 100 160T176 150",2.4,1)}),
-  gerald:sq("coupe",{y:96,s:2.2,dc:"qgl",dr:66}),
-  eric:sq("tumbler",{x:84,s:1.9,over:at(150,140,.9,S.coins()),dc:"qgl",dr:66}),
-  inspector:sq("photo",{x:88,s:2,over:at(146,138,1.1,S.lens(),-10),dc:"qgl",dr:70}),
-  eva:plate(200,200,disc(100,92,58,"qgl")+at(100,98,2.2,S.chair())+`<path class="qs st-ghost" d="M100 34c9 0 14 7 14 15s-4 14-8 16c10 2 20 8 22 22H72c2-14 12-20 22-22-4-2-8-8-8-16s5-15 14-15z" style="stroke-width:1.8;stroke-dasharray:4 4"/>`),
-  edna:sq("tray",{s:2.3,dc:"qgl",dr:66})};
  /* the context tiles: one symbol, centred for the round crop */
  const CX={titanic:"ship",class:"hat",labour:"factory",vote:"ballot",welfare:"roof",charity:"coins",respect:"mask",unmarried:"ring",service:"tray",written:"nib",
   wars:"poppy",beveridge:"charter","women-war":"spanner",warning:"flame",ww1:"helmet",journey:"signpost",postscripts:"mic",commonwealth:"sun",bradford:"factory",
@@ -213,36 +203,7 @@
  ART.kit={NS,P,C,E,R,L,G,TH,S,at,star,figure};
  ART.plate=ART.plate||{};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
- for(const k in PERS)ART.plate["collage."+k]=PERS[k];
  for(const k in CX)ART.plate["ctx.c-"+k]=ctx(k);
- ART.plate.chain=sq("chain",{s:2.4,dc:"qgl",dr:66});
- ART.plate.trace=sq("caseboard",{s:2.3,dc:"qgl",dr:66});
- ART.plate.steps=sq("stairs",{s:2.2,dc:"qgl",dr:66});
-
- /* the acts: programme leaves, 200 by 280 */
- const leaf=(b)=>plate(200,280,b,{cls:"st-act"});
- ART.cover=ART.cover||{};
- ART.cover[1]=leaf(glow(100,112,78)+at(100,100,2.3,S.door())+at(100,214,1.15,S.bell())+TH("M100 232Q60 252 40 236",2.4,1));
- ART.cover[2]=leaf(glow(100,124,80)+at(96,120,2.4,S.photo())+at(140,196,1.3,S.lens(),-12));
- ART.cover[3]=leaf(glow(100,128,82)+at(100,128,2.6,S.flame()));
- ART.cover.end=leaf(glow(100,126,82)+at(100,124,2.6,S.phone())+TH("M48 230Q100 200 152 230",2.4,1));
- /* the eras on Context, 300 by 190 */
- const era=b=>plate(300,190,b,{cls:"st-era"});
- ART.era={1912:era(disc(222,62,26,"qg")+at(140,112,2.6,S.ship())),
-  1945:era(at(150,100,2.6,S.sun())+at(46,128,.9,S.house())+at(254,128,.9,S.house())),
-  priestley:era(glow(110,96,62)+at(110,98,2.1,S.mic())+at(212,108,1.5,S.nib(),18)),
-  form:era(glow(150,96,70)+at(150,96,2.4,S.stage())),
-  after:era(glow(150,98,70)+at(150,96,2.3,S.stilts()))};
-
- /* the title page's cover: the house on the hill, the light at the door, a visitor on the path */
- ART.cover.home=plate(300,420,
-  glow(150,190,120)+C("qg",236,78,22)+C("qp",246,72,19)+
-  P("qk","M14 286Q80 262 150 266T286 282V406H14Z")+
-  at(150,196,2.9,S.house())+
-  P("qg st-path","M141 280H159L214 406H86Z")+
-  figure(150,398,76)+
-  `<g data-egg="moon"><circle cx="236" cy="78" r="26" fill="transparent"/></g>`,{cls:"st-cover"});
-
  /* the 1945 poster motifs: inked by the poster's palette (the poster sets --lp-* on its own element) */
  const mot=(name,b)=>({name,svg:`<svg ${NS} class="st st-motif" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${b}</g></svg>`});
  ART.motif={
@@ -257,18 +218,6 @@
   cross:mot("Health for all",P("qr","M84 20H116V64H160V96H116V140H84V96H40V64H84Z")),
   ticket:mot("A night at the theatre",at(100,84,2.4,S.ticket()))
  };
-
- /* the catalogue's headpiece: a double rule and the red thread, the bell at its heart */
- ART.headpiece=`<svg ${NS} class="st headpiece" viewBox="0 0 600 64" aria-hidden="true" focusable="false"><g filter="url(#st-e)">`+R("qk",40,8,520,1.6)+R("qk",40,12,520,.7)+R("qk",40,52,520,.7)+R("qk",40,55,520,1.6)+
-  TH("M60 32C110 14 150 50 200 32S250 18 266 32M334 32C350 46 400 14 450 32S500 50 540 32",2,0)+C("qr",60,32,2.6)+C("qr",540,32,2.6)+at(300,31,.62,S.bell())+`</g></svg>`;
- /* the colophon: the house, small */
- ART.colophon=plate(240,96,P("qk","M10 90Q80 70 120 72T230 86V96H10Z")+at(120,52,1.3,S.house())+C("qg",196,26,8),{cls:"colo",ratio:"xMidYMid slice",norule:true});
- /* the three doors (title page) */
- const band=b=>plate(300,120,b,{cls:"band",ratio:"xMidYMid slice"});
- ART.door={learn:band(glow(150,60,52)+at(150,60,1.4,S.stage())),practise:band(at(96,60,1.2,S.ticket())+at(204,60,1.2,S.bell())+TH("M40 96Q150 70 260 96",2,1)),exam:band(at(110,60,1.25,S.paper())+at(196,60,1.25,S.clock()))};
- ART.ednaCard=emb(S.tray());
- /* the 1945 era plate already carries the sun: no separate poster */
- delete ART.poster;
 
  /* the filters: one stamped edge for small things, one for plates; injected once */
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");

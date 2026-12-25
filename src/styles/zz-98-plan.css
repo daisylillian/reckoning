@@ -21,3 +21,7 @@
 @media print{.es-two{display:block}.es-list{display:block}.es-i{break-inside:avoid;padding-left:0}.es-i::before,.es-i::after{display:none!important}.es-b{border:0;border-bottom:1px solid #999;background:none!important;min-height:64px}.es-pre{display:block;-webkit-line-clamp:none;overflow:visible;color:#000}.es-b b{color:#000!important}}
 /* the question and the list to change it, on one line */
 @media (min-width:1101px){.q-bar .no-print{max-width:none;flex:0 0 auto}.q-bar .qf-f{display:flex;flex-flow:row nowrap;align-items:center;gap:12px;max-width:none}.q-bar .qf-f .lab{white-space:nowrap;margin:0}.q-bar .qf-f select{width:300px;margin:0}}
+/* room between a writing box and what follows it */
+.ta+.row,.ta+.btn,.ta+h3{margin-top:12px}.drc-step+.drc-step{margin-top:16px}@media (min-width:861px){.drc-two .drc-step+.drc-step{margin-top:0}}
+.pc-say .btn{justify-self:start;align-self:flex-start;width:auto}
+@media (max-width:640px){.fp-card header{flex-wrap:wrap;gap:0 14px}.fp-card header span:nth-child(2){order:3;flex:1 0 100%}}

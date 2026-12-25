@@ -63,5 +63,5 @@
 @media (max-width:460px){.aoc{grid-template-columns:minmax(0,1fr)}.aoc li:nth-child(n){border-left:0}.aoc li+li{border-top:1px solid var(--rule)}}
 html[data-calm] .lvst *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.lvst *{animation:none!important}}
-@media (max-width:640px){.tix{gap:3px}.tix i{width:calc((100% - 34px)/12);max-width:22px}}
+@media (max-width:640px){.tix{gap:3px}.pap-s.on .tix{display:flex;margin-right:0}.tix i{width:calc((100% - 34px)/12);max-width:22px}}
 .pn-all .tog{font-family:var(--f-ui)}

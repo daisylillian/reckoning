@@ -23,7 +23,6 @@
 @keyframes rd-bead{0%{transform:translateY(-9px);opacity:0}70%{transform:translateY(2px);opacity:1}100%{transform:none}}
 .rd-thread .rd-red.new{animation:rd-draw .45s ease-out both}
 .rd-thread i.new{animation:rd-bead .4s ease-out both}
-
 /* the line itself, large enough to be the thing on the page */
 .rd .game-q{margin:0 0 14px;padding:14px 0;max-width:none;border:0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);background:none;text-align:center}
 .rd .game-q .q-text p{font-size:clamp(1.3rem,1.05rem + .95vw,1.8rem);line-height:1.35;max-width:34em;margin:0 auto;text-wrap:balance}
@@ -32,7 +31,6 @@
 .rd .opt.right[disabled]{opacity:1}
 .rd .rd-fb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;margin:14px 0 0}
 .rd .rd-fb p{margin:0;max-width:62ch}.rd .rd-fb>.row{margin:0;justify-content:flex-end}.rd .rd-fb>.hint{grid-column:1/-1;text-align:left;margin:0}
-
 /* Who said it?: portraits hung from a picture rail; the lamp comes on over the right one */
 .rd-wall .choices.faces{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:0 6px;padding-top:22px}
 .rd-wall .choices.faces::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-top:2px solid var(--gilt);border-bottom:1px solid var(--rule-2)}
@@ -49,7 +47,6 @@
 .rd-wall .faces .opt.wrong .opt-n::after{content:" ✗"}.rd-wall .faces .opt.right .opt-n::after{content:" ✓"}
 @keyframes rd-lamp{from{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
 .rd-act{margin:14px 0 0}.rd-act .choices{max-width:560px}.rd-act .lh{margin:0 0 6px}
-
 /* Fill the gap: a bar of ink that lifts */
 .gap-blank{display:inline-block;width:4.6em;min-width:0;height:1.02em;vertical-align:-.16em;border:0;opacity:1;background:var(--ink);border-radius:1px 3px 2px 1px;transform:rotate(-.6deg)}
 .rd .gap-fill{position:relative;font-weight:600;color:var(--ink);border-bottom:2px solid var(--good)}.rd .gap-fill.wrong{border-bottom:2px dashed var(--bad)}
@@ -57,13 +54,11 @@
 @keyframes rd-ink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .rd .gap-q+.choices{max-width:920px;margin:0 auto}.rd .gap-q+.choices .opt{text-align:center;font-size:1.08rem}
 .rd-type{justify-content:center}.rd-type .inp{width:min(100%,280px);font-size:1.1rem;text-align:center}
-
 /* Pink or hard?: the model stage in its two lights */
 .pink-two .choices.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto}
 .pink-two .faces .opt{padding:8px 8px 10px;gap:6px}.pink-two .opt-f{width:100%}.pink-two .pk-light,.pink-two .pk-light svg{display:block;width:100%}
 .pink-two .opt-n{font-family:var(--f-poster);font-size:1.15rem}
 .pink-two .faces .opt[disabled]:not(.right) .opt-f{filter:brightness(.42) saturate(.6);opacity:1}.pink-two .faces .opt[disabled]:not(.right){opacity:1}
-
 /* True or false: a false statement is struck out in red pencil and the correction written under it */
 .tf-card{max-width:860px;margin:0 auto 16px;padding:26px 30px 24px;background:var(--card);border:1px solid var(--rule-2);text-align:center;min-height:7.6em;display:flex;flex-direction:column;justify-content:center}
 .tf-card .tf-s{margin:0;font-size:clamp(1.25rem,1.05rem + .7vw,1.6rem);line-height:1.4}
@@ -72,7 +67,6 @@
 .tf-why{margin:12px auto 0!important;font-size:1.05rem;color:var(--ink)}.tf-card.false .tf-why{font-style:italic;color:var(--string-ink,var(--red))}
 .rd-tf .choices{max-width:520px;margin:0 auto}.rd-tf .choices .opt{text-align:center;font-size:1.08rem}.rd .tf-s .qchip{font-size:inherit}
 .rd-tf .rd-fb textarea{grid-column:1/-1;width:100%}
-
 /* Link it: the pair is tied */
 .lk-tie{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.1fr);align-items:stretch}
 .lk-from{margin:0;padding:22px 24px;background:var(--card);border:1px solid var(--rule-2);align-self:center}
@@ -82,13 +76,11 @@
 .lk-cord{width:100%;height:100%;overflow:visible;position:relative;z-index:1}.lk-cord path{clip-path:inset(-30px 0 -30px 0);fill:none;stroke:var(--string);stroke-width:2.4;vector-effect:non-scaling-stroke;animation:rd-draw .6s ease-out both}
 .lk-ask{margin:0 0 10px}
 .pk-line,.lk-opt{border-left-width:1.5px}
-
 /* Guess the grade: the paragraph beside the four grades */
 .gr-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 34px;align-items:start}
 .gr-pick .choices.faces{grid-template-columns:1fr;gap:8px}.gr-pick .faces .opt{flex-direction:row;text-align:left;padding:8px 14px 8px 10px;gap:14px;min-height:52px}
 .gr-pick .opt-f{width:44px;text-align:center;border-right:1px solid var(--rule);flex:none}.gr-pick .opt-f b{font-family:var(--f-poster);font-size:1.7rem;line-height:1;color:var(--port)}
 .gr-side .rd-fb{grid-template-columns:1fr}
-
 /* the end of a round */
 .rd-end{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 44px;align-items:start}
 .rd-end .rd-res{display:flex;flex-direction:column;align-items:center;gap:6px}.rd-end .rd-res p{margin:0;max-width:52ch}.rd-end .rd-res .big{font-family:var(--f-body);font-weight:600;font-size:2.8rem;line-height:1.1}
@@ -97,7 +89,6 @@
 .rd-miss{text-align:left}.rd-miss .list{margin:0;padding:0;list-style:none}.rd-miss .list li{margin:0;padding:9px 0;border-top:1px solid var(--rule)}
 @media (min-width:900px){.rd-end:has(.rd-miss){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .cw-words.sm{margin:-4px 0 10px;font-size:1.05rem}
-
 @media (max-width:760px){
  .rd-top{flex-wrap:wrap;margin:0 0 6px}.rd-top .rd-thread{order:3;flex:1 0 calc(100% - 16px)}.rd-end .rd-thread{width:calc(100% - 16px)}
  .rd .gap-q+.choices,.rd-tf .choices{grid-template-columns:1fr 1fr}
@@ -110,7 +101,6 @@
 }
 html[data-calm] .rd *,html[data-calm] .rd *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.rd *,.rd *::after{animation:none!important;transition:none!important}}
-
 /* From the prompt corner: a page of the prompter's book */
 .rd-prompt .pc-book{max-width:900px;margin:0 auto 14px;padding:22px 30px 26px 74px;background:var(--card);border:1px solid var(--rule-2);position:relative}
 .rd-prompt .pc-book::before{content:"";position:absolute;left:50px;top:0;bottom:0;border-left:1px solid var(--string);opacity:.6}
@@ -119,12 +109,10 @@ html[data-calm] .rd *,html[data-calm] .rd *::after{animation:none!important;tran
 .pc-full{margin:12px 0 0;font-size:1.35rem;line-height:1.4;animation:md-in .4s ease-out both}
 .pc-say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;max-width:900px;margin:0 auto}
 @media (max-width:640px){.pc-say{grid-template-columns:1fr}.rd-prompt .pc-book{padding:16px 14px 18px 44px}.rd-prompt .pc-book::before{left:32px}.rd-prompt .pc-book::after{left:9px}}
-
 /* Which character are you? */
 .qz-q{font-family:var(--f-poster);font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem);text-align:center;margin:10px auto 16px;max-width:none}
 .qz .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:940px;margin:0 auto}.qz .opt{padding:16px 20px;font-size:1.08rem;text-align:center}
 @media (max-width:640px){.qz .choices{grid-template-columns:1fr}}
-
 /* Order the chain: pegs on one red thread */
 .ord{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 44px;align-items:start}
 .ord .lh{margin-top:0}
@@ -150,7 +138,6 @@ html[data-calm] .rd *,html[data-calm] .rd *::after{animation:none!important;tran
 .ox>svg{animation:ox-down .8s ease-out both}@keyframes ox-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .ord-slot.has .ord-item{animation:md-in .25s ease-out both}
 @media (max-width:860px){.ord{grid-template-columns:1fr}.ord:not(.done) .ord-r{margin-top:18px}}
-
 /* Interrogation */
 .iv{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:0 40px;align-items:start}
 .iv-fig{margin:0;background:#1a1016;border:1px solid var(--rule-2)}.iv-pic{display:block;width:100%;height:auto}
@@ -162,7 +149,6 @@ html[data-calm] .rd *,html[data-calm] .rd *::after{animation:none!important;tran
 .iv-nav button{min-width:34px;min-height:34px;border:1px solid var(--rule-2);border-radius:50%;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:max(var(--fmin),.9rem);cursor:pointer;padding:0}
 .iv-nav button.has{background:color-mix(in oklab,var(--string) 14%,var(--card));border-color:var(--string)}.iv-nav button[aria-current]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 @media (max-width:860px){.iv{grid-template-columns:1fr}.iv-r{margin-top:16px}}
-
 /* Case board, Blackout, Postcards, Pick the evidence: use the width */
 @media (min-width:900px){.cb-people{gap:26px;margin-bottom:40px}.cb-p{width:132px;font-size:1.02rem}.cb-p .mount{width:96px}.cb-clues{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.cb-c{font-size:.98rem}}
 .bo-who{width:fit-content;max-width:100%}
