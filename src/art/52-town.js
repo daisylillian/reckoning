@@ -22,16 +22,19 @@
   const [W,H]=phone?[400,322]:[1200,232];
   let b="";
   if(phone){
-   b=C("tp",168,34,15)+C("ts",175,30,14)+[[60,60],[250,22],[388,60],[130,84]].map(([x,y])=>C("tp",x,y,1)).join("")
-   +P("th","M0 124Q120 106 220 96T400 74V160H0Z")+at(294,84,.84,house)+at(14,130,.84,mill)+at(200,124,.8,hall)
+   b=`<g class="tn-sky">${C("tp",168,34,15)}${C("ts",175,30,14)}</g>`+[[60,60],[250,22],[388,60],[130,84]].map(([x,y])=>C("tp",x,y,1)).join("")
+   +P("th","M0 124Q120 106 220 96T400 74V216H0Z")+at(294,84,.84,house)+at(14,130,.84,mill)+at(200,124,.8,hall)
    +P("tm2","M0 214Q200 190 400 196V330H0Z")+at(8,226,.88,palace)+at(122,222,.86,row(5))+at(306,220,.88,ward)
    +P("tk","M0 304Q200 296 400 304V330H0Z")+at(60,306,1.12,row(6))+lamp(34,304)+lamp(362,304);
   }else{
-   b=C("tp",250,40,18)+C("ts",258,35,17)+[[60,30],[420,24],[560,50],[660,22],[840,34],[930,18],[330,58],[1010,46]].map(([x,y])=>C("tp",x,y,1)).join("")
+   b=`<g class="tn-sky">${C("tp",250,40,18)}${C("ts",258,35,17)}</g>`+[[60,30],[420,24],[560,50],[660,22],[840,34],[930,18],[330,58],[1010,46]].map(([x,y])=>C("tp",x,y,1)).join("")
    +P("th","M0 150Q160 120 330 142T700 128T930 140Q1060 128 1200 96V232H0Z")
    +P("tk","M960 214Q1040 158 1100 154T1200 158V232H960Z")
    +at(20,214,1,mill)+at(216,214,1,row(6))+at(472,214,1,hall)+at(578,214,1,palace)+at(708,214,1,row(5))+at(916,214,1,ward)+at(1078,157,1,house)
    +P("tk","M0 212H1200V232H0Z")+P("tg","M1124 158H1134L1112 232H1066Q1098 196 1124 158Z",' opacity=".35"')+[208,464,700,1030].map(x=>lamp(x,213)).join("");
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="town" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${b}</svg>`};
+  /* every window lit: the sun comes up behind the hill and the people of Brumley come out into the street */
+  const all=lit.length&&lit.every(Boolean),crowd=ART.prints&&ART.prints.crowd,sun=all?`<g class="tn-sun">${phone?C("tg",206,112,30):C("tg",800,150,46)}</g>`:"";
+  if(all&&crowd)b+=(phone?[[110,9],[290,7]]:[[120,9],[388,11],[640,8],[900,9]]).map(([x,n],i)=>`<g class="tn-out" style="--i:${i}">${G(`translate(${x} ${phone?320:231}) scale(${phone?.8:.86})`,crowd(n,"tc"))}</g>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="town${all?" dawn":""}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${sun}${b}</svg>`};
 })();

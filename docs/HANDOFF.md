@@ -390,6 +390,8 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Case board, Harder (version 60)**: `cbCard`, `cbNew` in `casefile.js`; `say` and `beside` in `CASEBOARD`. Kept under `U.notes.hard.board`, `play.board.hbest`, `board.gap`. Under 700px the thread runs down the edge of the board.
 - **Where everyone stands (version 61)**: `src/features/stand.js`, content `src/content/stand.js` (`STAND`), room and figures `src/art/64-stand.js`, look `zz-99g-stand.css`. Figures are buttons that stay in the page between points, so `stnSet` only changes `--x` and `--f` and the walk is a CSS transition. `U.notes.stand` holds the Stretch answer. Where people stand is a reading, labelled as one.
 - **Hear it, Slowly (version 61)**: `sbSayTwo` in `09-steps.js`.
+- **Five questions (version 62)**: `games.stairs.<act>`, `src/features/stairs.js`, content `src/content/stairs.js` (`STAIRS`), look `zz-99h-stairs.css`. `srHTML(act, board)` draws it on the act page, in Games and on the board; `PS.stairs` in `press.js` prints it. Kept under `U.notes.stairs.<act>` {step: 1 had it, 2 not yet} and `stairs_text`.
+- **Morning in Brumley (version 62)**: `ART.town` adds the class `dawn`, a sun and the crowd when every window is lit.
 - **Whose lines you have looked at (version 58)**: `nbFaces()` in `notebook.js`.
 - **Edna’s list (version 57)**: secrets that are a word have a box on the bell’s card (`blTry`), because a phone has no keyboard until there is a box.
 - **Checked 25 Dec 2026**: every past question from 2017 to 2025 against AQA’s papers or school lists of them (the 2026 pair is still only reported), and the examiners’ summaries against the 2023 and 2025 reports.

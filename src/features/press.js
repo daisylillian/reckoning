@@ -1,5 +1,5 @@
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: eight A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: nine A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.
@@ -55,6 +55,10 @@ const PS={
   one:1,who:["birling","sheila","gerald","sybil","eric"],lines:{birling:"q22",sheila:"q32",gerald:"q34",sybil:"q42",eric:"q45"},
   make:o=>[`<div class="ps-board">${PS.board.who.map(w=>{const q=QUOTE(PS.board.lines[w]);return `<section><span class="ps-face">${faceArt(w)}</span><h3>${esc(whoName(w))}</h3><div><p class="ps-lab">${o.h===2?"":"What they did, and when"}</p>${psRule(2)}</div><div><p class="ps-lab">${o.h===2?"":"A line"}</p>${o.h===0&&q?`<p>${psQ(q)}</p>`:psRule(2)}</div><div><p class="ps-lab">${o.h===2?"":"How they are by the end"}</p>${psRule(2)}</div></section>`}).join("")}</div><section class="ps-box"><h3>Who is most responsible, and why?</h3>${psRule(3)}</section>`],
   ans:()=>`<p>The order it happened, with what each person did. The last question has no single right answer.</p><ol class="ps-ol">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol>`},
+ stairs:{t:"Five questions",d:"One part of the play. Each question is harder than the last.",help:["With hints","Questions","More space to write"],
+  part:()=>{const l=SR.filter(s=>upOk({act:s.act}));return l.length?l[V.ps.v%l.length]:null},
+  make:o=>{const s=PS.stairs.part();return s?[`<p class="ps-sub">${esc(actLabel(s.act))}</p><ol class="ps-ol ps-stairs">${s.q.map((x,i)=>`<li><p class="ps-lab">${SR_STEP[i]}</p><p class="ps-big">${rich(x.q,{plain:true})}</p>${o.h===0?`<p class="ps-st">${rich(x.h,{plain:true})}</p>`:""}${psRule((i<2?1:i<4?3:4)+(o.h===2?1:0))}</li>`).join("")}</ol>`]:[empty("Nothing here yet")]},
+  ans:()=>{const s=PS.stairs.part();return s?`<p>${esc(actLabel(s.act))}. From the third question on, this is one good answer among several.</p><ol class="ps-ol">${s.q.map(x=>`<li>${rich(x.a,{plain:true})}</li>`).join("")}</ol>`:""}},
  post:{t:"The Evening Post",d:"A newspaper that gets the play wrong. Pupils find four errors and correct them.",help:["Facts underlined","Told there are four","Told nothing"],
   story:o=>{const l=epOpen().filter(p=>upOk({act:p.a}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const p=PS.post.story(o);if(!p)return [empty("No paper yet")];return [`<article class="ps-news"><p class="ps-mast">Brumley Evening Post</p><p class="ps-dl2"><span>No. ${EP_L.indexOf(p)+1}</span><span>${esc(p.sec)}</span><span>One halfpenny</span></p><h3>${esc(p.h)}</h3><p>${epParts(p).map(x=>typeof x==="string"?esc(x):o.h===0?`<u>${esc(x.t)}</u>`:esc(x.t)).join("")}</p></article>

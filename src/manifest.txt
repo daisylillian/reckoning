@@ -51,6 +51,7 @@ src/features/heard.js
 src/features/touch.js
 src/features/kind.js
 src/features/stand.js
+src/features/stairs.js
 src/features/before.js
 src/features/photo.js
 src/features/minute.js

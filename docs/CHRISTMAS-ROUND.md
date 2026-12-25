@@ -87,7 +87,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [ ] More secrets, tied to the new pages. Edna's asides. Small ads that change daily.
 - [x] (58, Sixty seconds) Which side of the table: argue as a character for sixty seconds.
 - [x] (59) Alibi: spot the lie in a statement.
-- [ ] A reward for the whole of Brumley lit.
+- [x] (62) A reward for the whole of Brumley lit: morning.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

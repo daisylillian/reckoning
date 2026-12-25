@@ -230,6 +230,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `kinds.js`: `KINDS` (four `ex` each, with `keep` and `why`; some kept and some changed) and `SAID` (`words` must be exactly what the reviewer wrote, without quotation marks; `src` shown as `where`).
 - `alibi.js`: `ALIBI`, five sentences each with a note; the note begins with True for every sentence but the `lie`; `half` is true but hides something (`hides`); the first of `proof` is the right one.
 - `stand.js`: `STAND`, six points in the evening. `p` gives each person `x` (3 to 97, across the room), `f` (1 right, -1 left), `t` (one plain sentence) and `q` (a line that shows it, when there is one); `out:1` is out of the room, and a person left out is not in the picture. `look` is who the picture opens on.
+- `stairs.js`: `STAIRS`, one entry for each act (`1`, `2`, `3`, `end`) with five questions in rising order: `q`, a hint `h` and an answer `a`. From the third question on the page calls it one good answer.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
 
 ## Ids and checks

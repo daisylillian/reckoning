@@ -1078,6 +1078,18 @@ const JOURNEYS = {
     await goto(page, "book"); ok(/Time turns back/.test(await page.textContent("#main")), "the sentence is in My notebook");
     clean(errors); await ctx.close();
   },
+  async "five questions: climb an act, keep the answers, and the act page knows"() {
+    const { ctx, page, errors } = await fresh(390); await goto(page, "games.stairs.2");
+    await page.click('[data-act="srHint"]'); ok(await page.isVisible(".sts-h"), "a hint, before the answer");
+    for (let i = 0; i < 5; i++) { if (i === 3) await page.fill(".sts-q textarea", "He lets us work it out before she does."); await page.click('[data-act="srShow"]'); ok(await page.isVisible(".sts-q .gfb"), "answer " + (i + 1)); await page.click(`[data-act="srMark"][data-v="${i === 1 ? 2 : 1}"]`); }
+    ok(/You had 4 of the five/.test(await page.textContent(".sts-q")) && await page.locator(".sts-flight .on").count() === 5, "four of the five, and the carpet is laid to the top");
+    ok(await until(page, () => { const u = JSON.parse(localStorage.getItem("rk-u-notes") || "{}"); return u.stairs && u.stairs["2"]["2"] === 2 && /work it out/.test(u.stairs_text["2"]["4"]); }), "kept under notes");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    await goto(page, "act.2"); await page.click("details.panel:has(#pn-stairs) > summary"); ok(/reached the top/.test(await page.textContent(".sts")), "the act page shows the same stairs");
+    await goto(page, "book"); ok(/work it out before/.test(await page.textContent("#main")), "and the answer is in the notebook");
+    await goto(page, "classroom"); await page.click('#main [data-act="clsPick"][data-k="stairs"]'); await page.click('[data-act="srShow"]'); ok(await page.locator('.sts [data-act="srMark"]').count() === 0, "on the class board nobody is marked");
+    clean(errors); await ctx.close();
+  },
   async "people: where everyone stands, and they walk from one point to the next"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "people");
     const x = who => page.$eval(`.stn-f[data-w="${who}"]`, e => +e.style.getPropertyValue("--x"));

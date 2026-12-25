@@ -18,6 +18,7 @@ const PANEL_NOTES={
 "act.irony":"What the audience knows that the family does not.",
 "act.key":"The lines from this act worth learning.",
 "act.chain":"The part of Eva’s story this act uncovers.",
+"act.stairs":"Start by finding a fact, and finish by arguing a view.",
 "act.stretch":"A harder question about the act.",
 "people.map":"Tap a name to see only that person’s ties.",
 "people.cast":"Everyone in the play, with their role and their words for each act.",

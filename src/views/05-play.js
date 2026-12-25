@@ -30,6 +30,7 @@ VIEWS.act=a=>{
   ${panel("irony","Dramatic irony",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("chain","Eva’s story in this act",CHN.some(c=>String(c.revealed)===String(x.n))?`<p class="note">These parts of the chain are revealed in this act.</p>${chainWrap(x.n)}`:"")}
+  ${panel("stairs","Five questions, each harder than the last",typeof srHTML==="function"?srHTML(String(x.n)):"")}
   ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
   ${nextStep([next?["Read "+actLabel(next.n),"The next act.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`;
   return body};

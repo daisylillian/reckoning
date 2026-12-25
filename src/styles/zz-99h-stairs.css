@@ -1,0 +1,33 @@
+/* FIVE QUESTIONS: a flight of stairs with a red carpet laid as far as the pupil has climbed. --k is the step (0 to 4), --at the one Edna is on. */
+.sts{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:14px 40px;align-items:start;margin:8px 0 6px}
+.sts-flight{--rise:30px;list-style:none;margin:0;padding:92px 0 0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.sts-flight li{margin:0;min-width:0}
+.sts-flight button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:100%;height:calc(74px + var(--k)*var(--rise));padding:16px 4px 0;border:0;background:#4a261b;color:#fbeedd;font-family:var(--f-ui);font-size:max(var(--fmin),.86rem);line-height:1.2;text-align:center;cursor:pointer;box-shadow:inset 1px 0 0 #2f1610}
+.sts-flight button::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:7px;background:#7a4630;transition:background .5s}
+.sts-flight button::after{content:"";position:absolute;left:18%;right:18%;top:0;bottom:0;background:#a3192b;transform:scaleY(0);transform-origin:0 100%;transition:transform .7s ease-out;z-index:0}
+.sts-flight .on button::after{transform:none}.sts-flight .on button::before{background:linear-gradient(90deg,#7a4630 18%,#c32c40 18% 82%,#7a4630 82%)}
+.sts-flight i,.sts-flight button span{position:relative;z-index:1}
+.sts-flight i{font-style:normal;font-family:var(--f-poster);font-size:1.5rem;line-height:1}
+.sts-flight button:hover span{text-decoration:underline;text-underline-offset:3px}
+.sts-flight button[aria-pressed="true"] span{font-weight:600}
+.sts-edna{position:absolute;left:calc(var(--at)*20% + 10%);bottom:calc(74px + var(--at)*var(--rise));height:88px;aspect-ratio:68/110;transform:translateX(-50%);transition:left .9s cubic-bezier(.45,.05,.35,1),bottom .9s cubic-bezier(.45,.05,.35,1);pointer-events:none}
+.sts-edna svg{display:block;width:100%;height:100%}
+.sts-q{padding-top:26px}.sts-q .count{margin:0 0 4px}
+.sts-ask{margin:0 0 12px;font-family:var(--f-head);font-size:1.36rem;font-weight:600;line-height:1.35}
+.sts-h{margin:10px 0;font-family:var(--f-body);font-style:italic}
+.sts-q .row{margin-top:10px}
+.sts-acts{margin-bottom:4px}
+.board .sts-ask{font-size:1.7rem}
+@media (min-width:861px) and (max-height:760px){.sts-flight{--rise:24px}.sts-flight button{height:calc(66px + var(--k)*var(--rise))}.sts-edna{bottom:calc(66px + var(--at)*var(--rise))}.rd-h + .panel .sts-acts{margin-top:-6px}}
+@media (max-width:860px){.sts-q{padding-top:0}.sts{grid-template-columns:1fr}.sts-flight{--rise:20px;padding-top:84px}.sts-flight button{height:calc(46px + var(--k)*var(--rise));padding-top:13px}.sts-flight button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sts-edna{bottom:calc(46px + var(--at)*var(--rise));height:80px}}
+html[data-calm] :is(.sts,.sts *),html[data-calm] :is(.sts *)::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){.sts *,.sts *::before,.sts *::after{transition:none!important}}
+:root:is([data-theme="dark"],[data-theme="black"]) .sts-edna svg{filter:drop-shadow(0 0 .8px #fbeedd) drop-shadow(0 0 .8px #fbeedd)}
+.board .sts-edna svg{filter:drop-shadow(0 0 .8px #fbeedd) drop-shadow(0 0 .8px #fbeedd)}
+/* all of Brumley lit: morning */
+.town.dawn{--tw-sky:#e9a98a;--tw-hill:#7d4a58}.town.dawn .tn-sky{display:none}.town.dawn .tn-sun .tg{fill:#ffd98a}.town .tc{fill:#b06a58;stroke:#2b1018;stroke-width:1.1}.town .tn-out:nth-of-type(even) .tc{fill:#8d5a70}.town.dawn .kc{stroke:none;fill:#7d4a58}
+.view:not(.still) .town.dawn .tn-sun{animation:tn-rise 2.4s .6s ease-out both}.view:not(.still) .town.dawn .tn-out{animation:tn-out 1s calc(1.6s + var(--i)*.35s) ease-out both}
+@keyframes tn-rise{from{transform:translateY(70px)}}@keyframes tn-out{from{opacity:0;transform:translateY(16px)}}
+html[data-calm] .town.dawn :is(.tn-sun,.tn-out){animation:none!important}
+@media (prefers-reduced-motion:reduce){.town.dawn :is(.tn-sun,.tn-out){animation:none!important}}
+@media print{.sts-flight{display:none!important}.sts{grid-template-columns:1fr}}

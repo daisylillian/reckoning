@@ -4886,6 +4886,40 @@ html[data-calm] :is(.stn-stage,.stn-stage *){transition:none!important;animation
 @media print{.stn-nav{display:none!important}.stn-stage{height:70mm}}
 .say2{display:inline-flex;gap:6px;margin:0 0 10px}
 
+/* FIVE QUESTIONS: a flight of stairs with a red carpet laid as far as the pupil has climbed. --k is the step (0 to 4), --at the one Edna is on. */
+.sts{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:14px 40px;align-items:start;margin:8px 0 6px}
+.sts-flight{--rise:30px;list-style:none;margin:0;padding:92px 0 0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+.sts-flight li{margin:0;min-width:0}
+.sts-flight button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:100%;height:calc(74px + var(--k)*var(--rise));padding:16px 4px 0;border:0;background:#4a261b;color:#fbeedd;font-family:var(--f-ui);font-size:max(var(--fmin),.86rem);line-height:1.2;text-align:center;cursor:pointer;box-shadow:inset 1px 0 0 #2f1610}
+.sts-flight button::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:7px;background:#7a4630;transition:background .5s}
+.sts-flight button::after{content:"";position:absolute;left:18%;right:18%;top:0;bottom:0;background:#a3192b;transform:scaleY(0);transform-origin:0 100%;transition:transform .7s ease-out;z-index:0}
+.sts-flight .on button::after{transform:none}.sts-flight .on button::before{background:linear-gradient(90deg,#7a4630 18%,#c32c40 18% 82%,#7a4630 82%)}
+.sts-flight i,.sts-flight button span{position:relative;z-index:1}
+.sts-flight i{font-style:normal;font-family:var(--f-poster);font-size:1.5rem;line-height:1}
+.sts-flight button:hover span{text-decoration:underline;text-underline-offset:3px}
+.sts-flight button[aria-pressed="true"] span{font-weight:600}
+.sts-edna{position:absolute;left:calc(var(--at)*20% + 10%);bottom:calc(74px + var(--at)*var(--rise));height:88px;aspect-ratio:68/110;transform:translateX(-50%);transition:left .9s cubic-bezier(.45,.05,.35,1),bottom .9s cubic-bezier(.45,.05,.35,1);pointer-events:none}
+.sts-edna svg{display:block;width:100%;height:100%}
+.sts-q{padding-top:26px}.sts-q .count{margin:0 0 4px}
+.sts-ask{margin:0 0 12px;font-family:var(--f-head);font-size:1.36rem;font-weight:600;line-height:1.35}
+.sts-h{margin:10px 0;font-family:var(--f-body);font-style:italic}
+.sts-q .row{margin-top:10px}
+.sts-acts{margin-bottom:4px}
+.board .sts-ask{font-size:1.7rem}
+@media (min-width:861px) and (max-height:760px){.sts-flight{--rise:24px}.sts-flight button{height:calc(66px + var(--k)*var(--rise))}.sts-edna{bottom:calc(66px + var(--at)*var(--rise))}.rd-h + .panel .sts-acts{margin-top:-6px}}
+@media (max-width:860px){.sts-q{padding-top:0}.sts{grid-template-columns:1fr}.sts-flight{--rise:20px;padding-top:84px}.sts-flight button{height:calc(46px + var(--k)*var(--rise));padding-top:13px}.sts-flight button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sts-edna{bottom:calc(46px + var(--at)*var(--rise));height:80px}}
+html[data-calm] :is(.sts,.sts *),html[data-calm] :is(.sts *)::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){.sts *,.sts *::before,.sts *::after{transition:none!important}}
+:root:is([data-theme="dark"],[data-theme="black"]) .sts-edna svg{filter:drop-shadow(0 0 .8px #fbeedd) drop-shadow(0 0 .8px #fbeedd)}
+.board .sts-edna svg{filter:drop-shadow(0 0 .8px #fbeedd) drop-shadow(0 0 .8px #fbeedd)}
+/* all of Brumley lit: morning */
+.town.dawn{--tw-sky:#e9a98a;--tw-hill:#7d4a58}.town.dawn .tn-sky{display:none}.town.dawn .tn-sun .tg{fill:#ffd98a}.town .tc{fill:#b06a58;stroke:#2b1018;stroke-width:1.1}.town .tn-out:nth-of-type(even) .tc{fill:#8d5a70}.town.dawn .kc{stroke:none;fill:#7d4a58}
+.view:not(.still) .town.dawn .tn-sun{animation:tn-rise 2.4s .6s ease-out both}.view:not(.still) .town.dawn .tn-out{animation:tn-out 1s calc(1.6s + var(--i)*.35s) ease-out both}
+@keyframes tn-rise{from{transform:translateY(70px)}}@keyframes tn-out{from{opacity:0;transform:translateY(16px)}}
+html[data-calm] .town.dawn :is(.tn-sun,.tn-out){animation:none!important}
+@media (prefers-reduced-motion:reduce){.town.dawn :is(.tn-sun,.tn-out){animation:none!important}}
+@media print{.sts-flight{display:none!important}.sts{grid-template-columns:1fr}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -5605,7 +5639,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
+  seat:"chair",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -6121,18 +6155,21 @@ const ART={
   const [W,H]=phone?[400,322]:[1200,232];
   let b="";
   if(phone){
-   b=C("tp",168,34,15)+C("ts",175,30,14)+[[60,60],[250,22],[388,60],[130,84]].map(([x,y])=>C("tp",x,y,1)).join("")
-   +P("th","M0 124Q120 106 220 96T400 74V160H0Z")+at(294,84,.84,house)+at(14,130,.84,mill)+at(200,124,.8,hall)
+   b=`<g class="tn-sky">${C("tp",168,34,15)}${C("ts",175,30,14)}</g>`+[[60,60],[250,22],[388,60],[130,84]].map(([x,y])=>C("tp",x,y,1)).join("")
+   +P("th","M0 124Q120 106 220 96T400 74V216H0Z")+at(294,84,.84,house)+at(14,130,.84,mill)+at(200,124,.8,hall)
    +P("tm2","M0 214Q200 190 400 196V330H0Z")+at(8,226,.88,palace)+at(122,222,.86,row(5))+at(306,220,.88,ward)
    +P("tk","M0 304Q200 296 400 304V330H0Z")+at(60,306,1.12,row(6))+lamp(34,304)+lamp(362,304);
   }else{
-   b=C("tp",250,40,18)+C("ts",258,35,17)+[[60,30],[420,24],[560,50],[660,22],[840,34],[930,18],[330,58],[1010,46]].map(([x,y])=>C("tp",x,y,1)).join("")
+   b=`<g class="tn-sky">${C("tp",250,40,18)}${C("ts",258,35,17)}</g>`+[[60,30],[420,24],[560,50],[660,22],[840,34],[930,18],[330,58],[1010,46]].map(([x,y])=>C("tp",x,y,1)).join("")
    +P("th","M0 150Q160 120 330 142T700 128T930 140Q1060 128 1200 96V232H0Z")
    +P("tk","M960 214Q1040 158 1100 154T1200 158V232H960Z")
    +at(20,214,1,mill)+at(216,214,1,row(6))+at(472,214,1,hall)+at(578,214,1,palace)+at(708,214,1,row(5))+at(916,214,1,ward)+at(1078,157,1,house)
    +P("tk","M0 212H1200V232H0Z")+P("tg","M1124 158H1134L1112 232H1066Q1098 196 1124 158Z",' opacity=".35"')+[208,464,700,1030].map(x=>lamp(x,213)).join("");
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="town" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${b}</svg>`};
+  /* every window lit: the sun comes up behind the hill and the people of Brumley come out into the street */
+  const all=lit.length&&lit.every(Boolean),crowd=ART.prints&&ART.prints.crowd,sun=all?`<g class="tn-sun">${phone?C("tg",206,112,30):C("tg",800,150,46)}</g>`:"";
+  if(all&&crowd)b+=(phone?[[110,9],[290,7]]:[[120,9],[388,11],[640,8],[900,9]]).map(([x,n],i)=>`<g class="tn-out" style="--i:${i}">${G(`translate(${x} ${phone?320:231}) scale(${phone?.8:.86})`,crowd(n,"tc"))}</g>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="town${all?" dawn":""}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${sun}${b}</svg>`};
 })();
 
 /* For the Christmas-round tools: the two listeners of Heard twice, and the coins and the tea tin of Eva's week.
@@ -6378,6 +6415,7 @@ const ART={
   plan:ln(9,11,28)+bx(8,16,30,8)+[27,38,49].map(y=>bx(8,y,30,9)+`<path class="px-l" d="M23 ${y}v9"/>`).join(""),
   paper:bx(8,8,5,5)+bx(13,8,5,5)+ln(21,11,16)+bx(8,20,5,5)+bx(13,20,5,5)+ln(21,23,16)+bx(8,31,30,27,"r"),
   board:[[8,8],[28,8],[8,44],[28,44],[18,26]].map(([x,y],i)=>bx(x,y,10,13)).join("")+`<path class="px-r" d="M13 14L33 14L23 32L13 50L33 50"/>`,
+  stairs:`${[0,1,2,3,4].map(i=>bx(8+i*6,52-i*9,6,6+i*9,i<3?"r":"")).join("")}${ln(8,11,18)}`,
   post:`<path class="px-m" d="M8 11h30"/>`+ln(8,17,30)+ln(8,24,13)+ln(8,29,13)+ln(8,34,13)+bx(25,23,13,13,"r")+ln(8,43,30)+ln(8,49,30)+ln(8,55,18)
  };
  ART.press=k=>`<svg ${NS} class="px" viewBox="0 0 46 66" aria-hidden="true" focusable="false"><rect class="px-p" x="2" y="2" width="42" height="62"/>${IN[k]||""}</svg>`;
@@ -8259,7 +8297,7 @@ const HELP=[
 {id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",go:"edna",body:[
 "Edna, the maid, has a list of secrets hidden around the guide. Some are words to type. Some are things to tap or hold. Each tells you something true about a line in the play, and each has a hint if you are stuck."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has eight sheets, each with three amounts of help and an answers page."]},
+"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has nine sheets, each with three amounts of help and an answers page."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present makes the text of any page larger for a board. It is in the bar on a computer and in Settings on a phone."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
@@ -11312,6 +11350,7 @@ const PANEL_NOTES={
 "act.irony":"What the audience knows that the family does not.",
 "act.key":"The lines from this act worth learning.",
 "act.chain":"The part of Eva’s story this act uncovers.",
+"act.stairs":"Start by finding a fact, and finish by arguing a view.",
 "act.stretch":"A harder question about the act.",
 "people.map":"Tap a name to see only that person’s ties.",
 "people.cast":"Everyone in the play, with their role and their words for each act.",
@@ -11426,6 +11465,36 @@ panic:[
 "If you cannot recall a quotation exactly, describe the moment accurately and explain it. Do not invent.",
 "Write one paragraph well before writing three badly."]
 };
+
+/* STAIRS: five questions for each act, each harder than the last (games.stairs, the act pages, a Classroom board and a printed sheet).
+   q: five questions in order: find it, explain it, read between the lines, how Priestley does it, what you think. h: a hint. a: an answer
+   to check against; from the third question on it is one good answer, and the page says so. */
+const STAIRS=[
+{act:"1",q:[
+ {q:"What are the Birlings celebrating when the play begins?",h:"Look at what Gerald gives Sheila.",a:"Sheila’s engagement to Gerald Croft."},
+ {q:"Why did Birling sack Eva Smith?",h:"How much did the workers earn, and how much did they ask for?",a:"She helped to lead a strike for 25 shillings a week, up from 22s 6d. The strike failed, and Birling sacked the leaders."},
+ {q:"Birling says “a man has to mind his own business and look after himself and his own”. Who does he leave out?",h:"Who does he mean by “his own”?",a:"He means himself and his family. He leaves out the people who work for him, and Eva was one of them."},
+ {q:"How does Priestley use the doorbell?",h:"What is Birling saying when it rings? What happens to the light soon afterwards?",a:"It rings just as Birling finishes his advice about looking after yourself, so it sounds like an answer to him. When the Inspector comes in, the light turns “brighter and harder”, and the party is over."},
+ {q:"In Act 1, is Birling more foolish or more cruel?",h:"Compare what he says about the Titanic with what he says about Eva.",a:"He is foolish about the Titanic and about war, and there he only makes himself look silly. With Eva it is worse, because somebody else paid for his decision and he still says “I can’t accept any responsibility.”"}]},
+{act:"2",q:[
+ {q:"What name was Eva using when Gerald met her?",h:"The Inspector says it at the end of Act 1.",a:"Daisy Renton."},
+ {q:"Why did Mrs Birling’s committee turn Eva away?",h:"What name did Eva give? What did she say about the money?",a:"Eva called herself Mrs Birling, which made Mrs Birling angry. Mrs Birling did not believe her story about refusing stolen money, and used her influence to make sure that she got nothing."},
+ {q:"Sheila gives back the ring and says “You and I aren’t the same people who sat down to dinner here.” What does she mean?",h:"What has each of them found out about the other?",a:"They have learned things about each other, and about themselves. She respects Gerald for telling the truth, but she cannot carry on as if nothing has happened."},
+ {q:"At the end of the act the audience guesses the truth before Mrs Birling does. How does Priestley manage this?",h:"What are we told about the young man? Who tries to stop her talking?",a:"He gives the clues one at a time: the father was young, he drank, and he stole money. Sheila works it out and begs her mother to stop. Mrs Birling still says “Go and look for the father of the child. It’s his responsibility.” Then we hear the front door."},
+ {q:"Who treats Eva worse, Gerald or Mrs Birling?",h:"Think about what each of them could have done, and what each of them says afterwards.",a:"Mrs Birling. Gerald helped Eva at first, and he admits what he did. Mrs Birling could have helped when Eva had nobody left, and she still says “I did nothing I’m ashamed of”. The other side is that Gerald was kind only for as long as it suited him."}]},
+{act:"3",q:[
+ {q:"Where did Eric get the money that he gave to Eva?",h:"Think about where he works.",a:"He stole it from his father’s firm."},
+ {q:"Why did Eva stop taking money from Eric?",h:"What did she find out?",a:"She found out that it was stolen. She would not take it, although she was expecting a child and had very little."},
+ {q:"The Inspector tells Birling “You’re offering the money at the wrong time, Mr Birling.” When was the right time?",h:"When did Eva ask him for something?",a:"When she asked for a few shillings more a week. A small rise might have kept her in work. Thousands of pounds cannot help her now."},
+ {q:"How does Priestley make the Inspector’s last speech sound different from the rest of the play?",h:"Look at how long the sentences are, and at the word “We”.",a:"He stops asking questions and speaks to everyone at once. He says “We” instead of ‘you’, and uses short, plain sentences such as “We don’t live alone.” He repeats “millions and millions and millions”, so the speech is about far more people than Eva."},
+ {q:"Does it matter whether the Inspector was a real policeman?",h:"Who thinks that it matters? Who says that it does not?",a:"To Birling, Mrs Birling and Gerald it matters a great deal, because it means that they are safe. Sheila and Eric say that what they did is still true: “the girl’s dead and we all helped to kill her – and that’s what matters”. The audience has to decide who is right, and Priestley gives Sheila and Eric the better argument."}]},
+{act:"end",q:[
+ {q:"What does the caller say in the last telephone call?",h:"There are two pieces of news.",a:"A girl has just died on her way to the Infirmary, after swallowing disinfectant. A police inspector is coming to ask some questions."},
+ {q:"Why had Birling, Mrs Birling and Gerald just relaxed?",h:"Who had Gerald telephoned?",a:"Gerald had telephoned the Infirmary and heard that no girl had died there that day. They thought that the whole thing was a trick."},
+ {q:"The play ends “As they stare guiltily and dumbfounded, the curtain falls.” What does ‘guiltily’ tell us that ‘dumbfounded’ does not?",h:"Dumbfounded means too surprised to speak.",a:"Dumbfounded shows that they are shocked. Guiltily shows that they know they have done wrong, even those who were laughing a minute ago."},
+ {q:"How is this ending different from the end of most detective stories?",h:"What do we usually know by the end?",a:"Most detective stories end when the case is solved. This one ends when the questions are about to begin again, and we never find out who the Inspector was."},
+ {q:"Is the ending hopeful?",h:"Who is ready to answer the questions this time?",a:"It is hopeful for Sheila and Eric, who are ready to tell the truth. It is much less hopeful for their parents and Gerald, who have just thrown away the chance they were given."}]}
+];
 
 /* STAND: where everyone stands (the picture at the top of People). Six points in the evening. x is how far across the room a person is
    (0 to 100) and f which way they face (1 right, -1 left): the closer two people are, the more they agree about Eva. It is a reading, and the
@@ -11578,6 +11647,7 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
 who:"Pick one line you got wrong. Write one sentence that uses it as evidence for an idea: responsibility, class, gender, age or hypocrisy.",
 tf:"Take one of the false claims and write the true version as a sentence an examiner would like, with a short quotation.",
 order:"In one sentence, say why Priestley does not tell Eva’s story in the order it happened. Begin with the audience.",
@@ -12859,6 +12929,7 @@ VIEWS.act=a=>{
   ${panel("irony","Dramatic irony",plist(x.irony),{d:2})}
   ${panel("key","The lines to know",kq.length?qcards(kq):"")}
   ${panel("chain","Eva’s story in this act",CHN.some(c=>String(c.revealed)===String(x.n))?`<p class="note">These parts of the chain are revealed in this act.</p>${chainWrap(x.n)}`:"")}
+  ${panel("stairs","Five questions, each harder than the last",typeof srHTML==="function"?srHTML(String(x.n)):"")}
   ${panel("stretch","Stretch",x.stretch?`<p class="xb-q">${rich(x.stretch)}</p>`:"",{d:3})}
   ${nextStep([next?["Read "+actLabel(next.n),"The next act.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`;
   return body};
@@ -14881,7 +14952,7 @@ const CF_GAMES=[
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","road","terms","prompt","tf","pink","ransom"]],
- ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["pack","pick","link","scales","heard","before","grade"]],
+ ["exam","Get ready for the exam","Choose lines, weigh them and link them.",["stairs","pack","pick","link","scales","heard","before","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["alibi","week","photo","board","order","ledger","interrogate","minute","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
@@ -15597,6 +15668,39 @@ ACT.stnPick=b=>{V.stnW=b.dataset.w;V.stnShow=true;stnSet()};
 const stnPanel=()=>STN.length&&stnOpen().length&&ART.standRoom?panel("stand","Where everyone stands",`${stnHTML()}
   <p class="note stn-note"><span>This is one reading. The nearer two people stand, the more they agree about Eva.</span> <button type="button" class="link" data-go="games.seat">Who is really in the room?</button></p>
   <div data-d="3"><label class="lab" for="${fid("notes.stand")}">Move one person at one point in the evening. Where would you put them, and which line makes you think so?</label>${ta("notes.stand","By the end of Act 2 I would move … because …",2,"Move one person")}</div>`):"";
+/* ================= FIVE QUESTIONS, EACH HARDER THAN THE LAST =================
+   games.stairs.<act> and a section on each act page: a staircase with one question on each step. Say or write an answer, look at ours, and
+   say whether you had it; the carpet is laid as far as you have climbed, and Edna goes up with the tray. From the third step the answer is
+   one good answer. Content: STAIRS (src/content/stairs.js). Kept under U.notes.stairs.<act> {1: 1 or 2, …} (1 had it, 2 not yet) and
+   U.notes.stairs_text.<act>.<step>. Also a Classroom board (dip.js) and a sheet to print (press.js). */
+const SR=typeof STAIRS!=="undefined"?STAIRS:[];
+const SR_STEP=["Find it","Explain it","Read between the lines","How Priestley does it","What you think"];
+const srOf=a=>SR.find(s=>s.act===String(a)),srOpen=()=>SR.filter(s=>frAllowed(s.act));
+const srSt=a=>nb("stairs."+a)||{},srDone=a=>Object.keys(srSt(a)).length;
+const srAt=a=>{const k="sr."+a,st=srSt(a);if(V[k]==null){const n=[0,1,2,3,4].find(i=>!st[i+1]);V[k]=n==null?5:n}return V[k]};
+function srHTML(a,board){const s=srOf(a);if(!s)return "";
+  const st=board?{}:srSt(a),i=srAt(a),n=Math.min(i,4),x=s.q[n],open=V.srShow===a+n,end=i>4&&!board;
+  const stairs=`<ol class="sts-flight" style="--at:${n}" aria-label="The five steps">${SR_STEP.map((t,k)=>`<li style="--k:${k}" class="${board?(k<n?"on":""):st[k+1]?"on":""}"><button type="button" data-act="srGo" data-a="${esc(a)}" data-k="${k}" aria-pressed="${k===n&&!end}"><i>${k+1}</i><span>${t}</span></button></li>`).join("")}<li class="sts-edna" aria-hidden="true">${ART.standFig?ART.standFig("edna"):""}</li></ol>`;
+  const got=[1,2,3,4,5].filter(k=>st[k]===1).length;
+  const ask=end?`<div class="sts-q"><h4 class="lh">You have reached the top</h4><p>You had ${got} of the five. ${got<5?"Go back to a step that you were not sure of, or use your last answer in a paragraph.":"Your answer to the last question could be the start of an essay."}</p><p class="row">${goBtn("write.thesis","Turn it into a thesis","pri")}<button type="button" class="btn" data-act="srAgain" data-a="${esc(a)}">Start again</button></p></div>`
+   :`<div class="sts-q"><p class="count">Step ${n+1} of 5. ${SR_STEP[n]}</p><h4 class="sts-ask">${board?rich(x.q,{plain:true}):rich(x.q)}</h4>
+    ${board?"":ta(`notes.stairs_text.${a}.${n+1}`,n<2?"Say it aloud, or write it here":"Write a sentence or two",n<2?1:2,"Your answer to step "+(n+1))}
+    ${open?`<div class="gfb" role="status"><p><b>${n<2?"The answer:":"One good answer:"}</b> ${rich(x.a,board?{plain:true}:undefined)}</p>${board?`<div class="row">${n<4?`<button type="button" class="btn pri" data-act="srGo" data-a="${esc(a)}" data-k="${n+1}">Next step</button>`:""}</div>`:`<div class="row"><button type="button" class="btn pri" data-act="srMark" data-a="${esc(a)}" data-v="1">I had it</button><button type="button" class="btn" data-act="srMark" data-a="${esc(a)}" data-v="2">Not yet</button></div>`}</div>`
+     :`${V.srHint===a+n?`<p class="sts-h" role="status">${rich(x.h,{plain:true})}</p>`:""}<p class="row"><button type="button" class="btn pri" data-act="srShow" data-a="${esc(a)}">Check</button>${V.srHint===a+n?"":`<button type="button" class="btn quiet" data-act="srHint" data-a="${esc(a)}">A hint</button>`}</p>`}</div>`;
+  return `<div class="sts">${stairs}${ask}</div>`}
+const srKey=b=>b.dataset.a+Math.min(srAt(b.dataset.a),4);
+const srFocus=()=>{const h=$("#main .sts-q .btn.pri");if(h)h.focus({preventScroll:true})};
+ACT.srGo=b=>{V["sr."+b.dataset.a]=+b.dataset.k;V.srShow=V.srHint=null;rerender()};
+ACT.srShow=(b,e)=>{V.srShow=srKey(b);rerender();if(e&&e.detail===0)srFocus()};
+ACT.srHint=(b,e)=>{V.srHint=srKey(b);rerender();if(e&&e.detail===0)srFocus()};
+ACT.srMark=(b,e)=>{const a=b.dataset.a,n=srAt(a),was=srDone(a);nbSet("stairs."+a,Object.assign({},srSt(a),{[n+1]:+b.dataset.v}));if(was<5&&srDone(a)===5)bump("stairs");save();V["sr."+a]=n+1;V.srShow=V.srHint=null;rerender();if(e&&e.detail===0)srFocus()};
+ACT.srAgain=b=>{nbSet("stairs."+b.dataset.a,{});save();V["sr."+b.dataset.a]=0;V.srShow=null;rerender()};
+VIEW_GAMES.stairs=(a,b)=>{const l=srOpen(),s=l.find(x=>x.act===b)||l.find(x=>srDone(x.act)<5)||l[0];if(!s)return gameHead("Five questions","")+empty("Nothing here yet");
+  return `${gameHead("Five questions","Each question is harder than the one before. Answer it in your own words, then check.")}
+  <section class="panel flat"><nav class="seg sts-acts" aria-label="Which part of the play">${l.map(x=>`<button type="button" data-go="games.stairs.${x.act}" aria-pressed="${x===s}">${esc(actLabel(x.act))}${srDone(x.act)===5?" ✓":""}</button>`).join("")}</nav>${srHTML(s.act)}</section>${nowUse("stairs")}`};
+gameCards.push(["stairs","Five questions","From finding a fact to arguing a view, one step at a time.",()=>srOpen().length>0,()=>{const n=SR.reduce((t,s)=>t+srDone(s.act),0);return n?`${n} of ${SR.length*5} steps`:""}]);
+let SRB=null;const srBoard=()=>{const l=srOpen(),s=l.find(x=>x.act===SRB)||l[0];return s?`<div class="seg sts-acts" role="group" aria-label="Which part of the play">${l.map(x=>`<button type="button" data-act="srBoard" data-k="${x.act}" aria-pressed="${x===s}">${esc(actLabel(x.act))}</button>`).join("")}</div>${srHTML(s.act,true)}`:empty("Nothing here yet")};
+ACT.srBoard=b=>{SRB=b.dataset.k;V["sr."+SRB]=0;V.srShow=null;rerender()};
 /* ================= BEFORE AND AFTER =================
    games.before[.<id>]: two lines by one person. The pupil says which is spoken first, then what lies between them, then chooses the
    word in each that shows it, and ends with a comparing sentence. Content: BEFORE (src/content/before.js). The picture is ART.turn.
@@ -16104,7 +16208,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -16160,7 +16264,7 @@ const NB_FROM=[
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
  ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["alibi_text",1,"w","The whole truth",()=>"games.alibi",id=>{const a=AL.find(x=>x.id===id);return a?a.name:""}],["kind_text",1,"w","What kind of play is it?",id=>"kind."+id,id=>{const k=KI.find(x=>x.id===id);return k?k.name:""}],["said_text",1,"w","An answer to a reviewer",()=>"kind",id=>{const s=SAY.find(x=>x.id===id);return s?s.who+": “"+s.words+"”":""}],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
- ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["stand",0,"n","Where everyone stands",()=>"people"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
+ ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["stairs_text",1,"w","Five questions",id=>"games.stairs."+id,id=>actLabel(id)],["stand",0,"n","Where everyone stands",()=>"people"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
  ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
 const nbText=v=>nestVals(v).filter(x=>typeof x==="string"&&x.trim().length>2).map(x=>x.trim());
@@ -16298,8 +16402,8 @@ ACT.dpBack=()=>{dpS().out=[];rerender()};
 ACT.dpDeal=()=>{const s=dpS(),l=shuffle(Array.from({length:s.n},(_,i)=>i+1).filter(x=>!s.off.includes(x))),k=+s.mode,m=Math.max(1,k===4?Math.ceil(l.length/4):Math.floor(l.length/k)),g=Array.from({length:m},()=>[]);
   l.forEach((x,i)=>g[i%m].push(x));g.forEach(x=>x.sort((a,b)=>a-b));s.groups=g;V.dpGo=true;rerender()};
 ACT.dpOff=b=>{const s=dpS(),n=+b.dataset.n;s.off=s.off.includes(n)?s.off.filter(x=>x!==n):s.off.concat(n);s.out=s.out.filter(x=>x!==n);s.groups=null;rerender()};
-BOARDS.push(["dip","Lucky dip"],["minute","Sixty seconds"],["kind","What kind of play?"],["stand","Where everyone stands"]);
-{const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():k==="minute"?miHTML():k==="stand"?stnHTML(true):k==="kind"?`<div class="kb">${kiHTML(KIB,true)}</div>`:_bb(k)}
+BOARDS.push(["dip","Lucky dip"],["minute","Sixty seconds"],["kind","What kind of play?"],["stand","Where everyone stands"],["stairs","Five questions"]);
+{const _bb=boardBody;boardBody=k=>k==="dip"?dpBoard():k==="minute"?miHTML():k==="stairs"?srBoard():k==="stand"?stnHTML(true):k==="kind"?`<div class="kb">${kiHTML(KIB,true)}</div>`:_bb(k)}
 /* ================= THE GLOSSARY, AND NAME THE METHOD =================
    #glossary[.<term>]: every word on the left, grouped by what it helps you to notice, and one of them open on a card at the side. On a
    narrow screen the card opens under the group you tapped. Must know shows TERMS_CORE and Useful shows the rest (the filter finds them all).
@@ -16372,7 +16476,7 @@ ACT.tmTyped=()=>{const st=GS.terms,id=st.list[st.i],a=tmNorm(st.typed),w=tmNorm(
   const ok=near(a.replace(/s$/,""),w.replace(/s$/,""))||w.split(" and ").includes(a);st.ans=ok?id:"no";rdFinish(ok,true)};
 if(RD.terms){gameCards.push(["terms","Name the method","Read what a word means, and choose the word.",()=>tmPool().length>7,()=>{const b=best("terms","best");return b?`Best: ${b}`:""}])}
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: eight A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: nine A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.
@@ -16428,6 +16532,10 @@ const PS={
   one:1,who:["birling","sheila","gerald","sybil","eric"],lines:{birling:"q22",sheila:"q32",gerald:"q34",sybil:"q42",eric:"q45"},
   make:o=>[`<div class="ps-board">${PS.board.who.map(w=>{const q=QUOTE(PS.board.lines[w]);return `<section><span class="ps-face">${faceArt(w)}</span><h3>${esc(whoName(w))}</h3><div><p class="ps-lab">${o.h===2?"":"What they did, and when"}</p>${psRule(2)}</div><div><p class="ps-lab">${o.h===2?"":"A line"}</p>${o.h===0&&q?`<p>${psQ(q)}</p>`:psRule(2)}</div><div><p class="ps-lab">${o.h===2?"":"How they are by the end"}</p>${psRule(2)}</div></section>`}).join("")}</div><section class="ps-box"><h3>Who is most responsible, and why?</h3>${psRule(3)}</section>`],
   ans:()=>`<p>The order it happened, with what each person did. The last question has no single right answer.</p><ol class="ps-ol">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol>`},
+ stairs:{t:"Five questions",d:"One part of the play. Each question is harder than the last.",help:["With hints","Questions","More space to write"],
+  part:()=>{const l=SR.filter(s=>upOk({act:s.act}));return l.length?l[V.ps.v%l.length]:null},
+  make:o=>{const s=PS.stairs.part();return s?[`<p class="ps-sub">${esc(actLabel(s.act))}</p><ol class="ps-ol ps-stairs">${s.q.map((x,i)=>`<li><p class="ps-lab">${SR_STEP[i]}</p><p class="ps-big">${rich(x.q,{plain:true})}</p>${o.h===0?`<p class="ps-st">${rich(x.h,{plain:true})}</p>`:""}${psRule((i<2?1:i<4?3:4)+(o.h===2?1:0))}</li>`).join("")}</ol>`]:[empty("Nothing here yet")]},
+  ans:()=>{const s=PS.stairs.part();return s?`<p>${esc(actLabel(s.act))}. From the third question on, this is one good answer among several.</p><ol class="ps-ol">${s.q.map(x=>`<li>${rich(x.a,{plain:true})}</li>`).join("")}</ol>`:""}},
  post:{t:"The Evening Post",d:"A newspaper that gets the play wrong. Pupils find four errors and correct them.",help:["Facts underlined","Told there are four","Told nothing"],
   story:o=>{const l=epOpen().filter(p=>upOk({act:p.a}));return l.length?l[V.ps.v%l.length]:null},
   make:o=>{const p=PS.post.story(o);if(!p)return [empty("No paper yet")];return [`<article class="ps-news"><p class="ps-mast">Brumley Evening Post</p><p class="ps-dl2"><span>No. ${EP_L.indexOf(p)+1}</span><span>${esc(p.sec)}</span><span>One halfpenny</span></p><h3>${esc(p.h)}</h3><p>${epParts(p).map(x=>typeof x==="string"?esc(x):o.h===0?`<u>${esc(x.t)}</u>`:esc(x.t)).join("")}</p></article>
@@ -16541,7 +16649,7 @@ const townLines=()=>QB.filter(q=>q.ex);
 function townHTML(){if(typeof ART==="undefined"||!ART.town)return "";
   const seen=nb("seenEx")||{},ls=townLines(),lit=ls.map(q=>!!seen[q.id]),n=lit.filter(Boolean).length,all=n===ls.length;
   return `<section class="town-sec" aria-label="Brumley at night"><div class="town-pic"><div class="town-w">${ART.town(lit)}</div><div class="town-p">${ART.town(lit,true)}</div></div>
-   <div class="town-t"><p><b>${all?"Every window in Brumley is lit.":n?`${n} of ${ls.length} windows lit.`:"Brumley is dark."}</b> ${all?"You have looked closer at every line in the bank.":"Each window is a line from the play. Look closer at the line and its light comes on."}</p>${all?goBtn("games.gap","Keep them alight","sm"):`<button type="button" class="btn sm" data-act="townNext">${n?"Light another":"Light the first"}</button>`}</div></section>`}
+   <div class="town-t"><p><b>${all?"Every window in Brumley is lit.":n?`${n} of ${ls.length} windows lit.`:"Brumley is dark."}</b> ${all?"You have looked closer at every line in the bank. It is morning, and the people of the town have come out to see.":"Each window is a line from the play. Look closer at the line and its light comes on."}</p>${all?goBtn("games.gap","Keep them alight","sm"):`<button type="button" class="btn sm" data-act="townNext">${n?"Light another":"Light the first"}</button>`}</div></section>`}
 ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&frAllowed(q.act));if(!q){toast("The next windows are in acts you have not read yet.");return}
   openExplode(q.id,b)};
 /* back from Look closer on the title page: the town is drawn again with the new window lit */
