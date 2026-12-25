@@ -1060,6 +1060,14 @@ const JOURNEYS = {
     await goto(page, "book"); ok(/Time turns back/.test(await page.textContent("#main")), "the sentence is in My notebook");
     clean(errors); await ctx.close();
   },
+  async "on paper: closed sections open for the printer, the organiser is two sheets, and nothing changes afterwards"() {
+    const { ctx, page, errors } = await fresh(); const pages = async () => ((await page.pdf({ format: "A4" })).toString("latin1").match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+    await goto(page, "act.1"); const open = () => page.$$eval("#main details.panel[open]", l => l.length), was = await open();
+    await page.evaluate(() => { window.__n = 0; addEventListener("beforeprint", () => { window.__n = document.querySelectorAll("#main details.panel:not([open])").length; }); });
+    ok(await pages() <= 5, "an act is five pages of A4 or fewer"); ok(await page.evaluate(() => window.__n) === 0, "every section is open for the printer"); ok(await until(page, n => document.querySelectorAll("#main details.panel[open]").length === n, was), "and closed again after it");
+    await goto(page, "organiser"); ok(await pages() === 2, "the organiser is two sheets");
+    clean(errors); await ctx.close();
+  },
   async "the act pictures: press the button and they move, and the words come"() {
     const { ctx, page, errors } = await fresh();
     for (const k of ["1", "2", "3", "end"]) { await goto(page, "act." + k); ok(!(await page.textContent("#main .pt-say")).trim(), k + ": nothing given away"); await page.click("#main .pt-btn");

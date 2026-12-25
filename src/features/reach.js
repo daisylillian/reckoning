@@ -33,5 +33,8 @@ function headPin(h){const t=[$("#tabs"),$("#menu-btn")].find(e=>e&&e.getClientRe
 {let was;const on=()=>{if(was!==undefined)return;const c=getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0],t=R.getAttribute("data-theme");
   if(/black|dark|curtain/.test(t||"")||+c[0]+ +c[1]+ +c[2]>380||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){was=t;R.setAttribute("data-theme","hard")}};
  const off=()=>{if(was===undefined)return;if(was===null)R.removeAttribute("data-theme");else R.setAttribute("data-theme",was);was=undefined};
- window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
+ /* closed sections open for the printer and close again after it; a sheet with its own print button prints as it stands */
+ let shut=[];const all=()=>{on();if(R.dataset.printing||shut.length)return;shut=$$("#main details.panel:not([open])");shut.forEach(d=>{d.open=true})};
+ const back=()=>{off();shut.forEach(d=>{d.open=false});shut=[]};
+ window.addEventListener("beforeprint",all);window.addEventListener("afterprint",back);
  const q=matchMedia("print");if(q.addEventListener)q.addEventListener("change",e=>e.matches?on():off())}

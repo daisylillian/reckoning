@@ -4804,6 +4804,40 @@ html[data-calm] .al-s{animation:none!important;transition:none}@media (prefers-r
 @media (max-width:640px){.al-sheet{padding:14px 12px}}
 .mi-who .al-fam{width:52px;height:62px;border:1.5px solid var(--gilt);border-radius:50%;box-sizing:border-box;background:#f6eedd}.mi-who .al-fam svg{width:32px}
 
+/* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
+@media print{
+ html{font-size:10.5pt!important}
+ .panel,details.panel{break-inside:auto!important;border:0!important;border-top:1px solid #999!important;padding:8px 0!important;margin:8px 0 0!important}
+ .panel>summary,h2,h3,h4,.lh{break-after:avoid}
+ .panel :is(li,article,blockquote,figure,tr,.quote,.qc,.ctx-card,p){break-inside:avoid}
+ p,li{orphans:2;widows:2}
+ #main :is(.btn,.pt-btn,select,input):not(.keep-print){display:none!important}
+ .pt{width:52mm!important;margin:0 0 4mm 6mm!important}
+ /* what only a screen needs: slips that pop up, filters, switches, tabs, the row of section buttons, the tags under a line */
+ .eggcard,.phone-ring,.runfoot,.way,.skip,.sw-warn,.otp,.qfc,.qf-count,.chain-toggle,.cx-bar,.cx-list,.tr-pick,.seg,.tl-dots,.tl-pn,.tl-go,.photo-bar,.fp,.sdir,.kb-tabs,.mi-who,.pn-note{display:none!important}
+ .q-meta .chip.th,.bk-faces+.note{display:none!important}
+ .matrix-wrap,.quotes .quote,.pn-n+.ph3{break-inside:avoid}
+ .quotes{gap:0 8mm!important}
+ .quotes .quote{padding:2.2mm 0!important;margin:0!important}
+ .cx-wrap,.cx-body{display:block!important}
+ .cx-open,.cx-card{width:auto!important;max-width:none!important}
+ .bw-line{overflow:visible!important}
+ .bw{zoom:.8}
+ .tr-essay>*,.kb-bill,.cx-card,.warrant{break-inside:avoid}
+ .tr-two{display:block!important}
+ .kb-two{grid-template-columns:62mm 1fr!important}
+ .kb-side{order:0!important}
+ .kb-ex li{padding:5mm 0!important}
+ .tl-fig{width:70mm!important}
+ .loom-art{max-width:120mm!important;margin:0 auto!important}
+ .album{border:0!important;padding:0!important}
+ .album .cards.people{grid-template-columns:repeat(4,1fr)!important}
+ .cards.ideas{grid-template-columns:repeat(3,1fr)!important}
+ .seals{grid-template-columns:repeat(5,1fr)!important}
+ /* the organiser prints its two sheets, whichever way it is sent to the printer */
+ .view:has(>.org-print)>:not(.org-print){display:none!important}
+}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -16436,7 +16470,10 @@ function headPin(h){const t=[$("#tabs"),$("#menu-btn")].find(e=>e&&e.getClientRe
 {let was;const on=()=>{if(was!==undefined)return;const c=getComputedStyle(document.body).color.match(/[\d.]+/g)||[0,0,0],t=R.getAttribute("data-theme");
   if(/black|dark|curtain/.test(t||"")||+c[0]+ +c[1]+ +c[2]>380||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)){was=t;R.setAttribute("data-theme","hard")}};
  const off=()=>{if(was===undefined)return;if(was===null)R.removeAttribute("data-theme");else R.setAttribute("data-theme",was);was=undefined};
- window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
+ /* closed sections open for the printer and close again after it; a sheet with its own print button prints as it stands */
+ let shut=[];const all=()=>{on();if(R.dataset.printing||shut.length)return;shut=$$("#main details.panel:not([open])");shut.forEach(d=>{d.open=true})};
+ const back=()=>{off();shut.forEach(d=>{d.open=false});shut=[]};
+ window.addEventListener("beforeprint",all);window.addEventListener("afterprint",back);
  const q=matchMedia("print");if(q.addEventListener)q.addEventListener("change",e=>e.matches?on():off())}
 /* ================= THE QUOTATION STAYS IN SIGHT =================
    In the Look closer pop-up the five boxes run past the bottom of the screen, so by the third one the quotation has scrolled away.

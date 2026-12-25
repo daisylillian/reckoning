@@ -1,0 +1,33 @@
+/* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
+@media print{
+ html{font-size:10.5pt!important}
+ .panel,details.panel{break-inside:auto!important;border:0!important;border-top:1px solid #999!important;padding:8px 0!important;margin:8px 0 0!important}
+ .panel>summary,h2,h3,h4,.lh{break-after:avoid}
+ .panel :is(li,article,blockquote,figure,tr,.quote,.qc,.ctx-card,p){break-inside:avoid}
+ p,li{orphans:2;widows:2}
+ #main :is(.btn,.pt-btn,select,input):not(.keep-print){display:none!important}
+ .pt{width:52mm!important;margin:0 0 4mm 6mm!important}
+ /* what only a screen needs: slips that pop up, filters, switches, tabs, the row of section buttons, the tags under a line */
+ .eggcard,.phone-ring,.runfoot,.way,.skip,.sw-warn,.otp,.qfc,.qf-count,.chain-toggle,.cx-bar,.cx-list,.tr-pick,.seg,.tl-dots,.tl-pn,.tl-go,.photo-bar,.fp,.sdir,.kb-tabs,.mi-who,.pn-note{display:none!important}
+ .q-meta .chip.th,.bk-faces+.note{display:none!important}
+ .matrix-wrap,.quotes .quote,.pn-n+.ph3{break-inside:avoid}
+ .quotes{gap:0 8mm!important}
+ .quotes .quote{padding:2.2mm 0!important;margin:0!important}
+ .cx-wrap,.cx-body{display:block!important}
+ .cx-open,.cx-card{width:auto!important;max-width:none!important}
+ .bw-line{overflow:visible!important}
+ .bw{zoom:.8}
+ .tr-essay>*,.kb-bill,.cx-card,.warrant{break-inside:avoid}
+ .tr-two{display:block!important}
+ .kb-two{grid-template-columns:62mm 1fr!important}
+ .kb-side{order:0!important}
+ .kb-ex li{padding:5mm 0!important}
+ .tl-fig{width:70mm!important}
+ .loom-art{max-width:120mm!important;margin:0 auto!important}
+ .album{border:0!important;padding:0!important}
+ .album .cards.people{grid-template-columns:repeat(4,1fr)!important}
+ .cards.ideas{grid-template-columns:repeat(3,1fr)!important}
+ .seals{grid-template-columns:repeat(5,1fr)!important}
+ /* the organiser prints its two sheets, whichever way it is sent to the printer */
+ .view:has(>.org-print)>:not(.org-print){display:none!important}
+}
