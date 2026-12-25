@@ -5050,6 +5050,55 @@ html[data-calm] .bt-pic .bts{animation:none!important}
 html[data-calm] .dc-th path{animation:none!important}
 @media (prefers-reduced-motion:reduce){.dc-th path{animation:none!important}}
 
+/* ================= BOARD MODE (features/bigboard.js) ================= */
+.bd-bar{display:none}
+html[data-boardmode]{overflow:hidden}
+html[data-boardmode] .bd-bar{display:flex;gap:6px;position:fixed;top:14px;right:16px;z-index:61}
+html[data-boardmode] .bd-bar .board-exit{position:static}
+html[data-boardmode] .bd-bar .btn{background:#2c3a36;color:#f3ecdc;border-color:#6d7d74}
+html[data-boardmode] #board{position:fixed;inset:0;z-index:60;margin:0;max-width:none;min-height:0;overflow:auto;box-shadow:none;padding:12px 26px 16px;align-content:safe center;border-width:6px}
+html[data-boardmode] #board .cl-t{position:absolute;left:26px;top:10px;margin:0}
+html[data-boardmode] #board::before{content:"";display:block;height:30px}
+@media (max-width:860px){html[data-boardmode] .bd-bar{left:8px;right:8px;top:8px;justify-content:flex-end}html[data-boardmode] #board{padding:10px 14px 16px}html[data-boardmode] #board .cl-t{display:none}html[data-boardmode] #board::before{height:44px}}
+.board .chain-when,.board .mi-ban b,.board .mi-ban{color:#f2978a}
+/* the board does the choosing with its buttons, so the long menus go */
+html[data-boardmode] #board :is([for="cls-q"],[for="cls-p"]){display:none}
+.board .xp-q .ex-q{font-size:2.1rem;line-height:1.3}.board .xb-rv>div>.cover{display:inline-block;margin:0 4px 8px 0}
+@media (min-width:861px){.board .xp.board-xp{grid-template-areas:"m q i" "f l a" "s s s"}}
+/* a line and its speaker */
+.bd-two{display:flex;gap:26px;align-items:center;margin:16px 0}.bd-face{flex:none;width:130px}.bd-face .mount{width:100%;margin:0}
+.bd-quote{margin:0;padding:0;max-width:44ch}.bd-quote blockquote{margin:0}.bd-quote p{margin:0;font:italic 2.1rem/1.28 var(--f-head)}.bd-quote figcaption{margin-top:8px;font-family:var(--f-ui);opacity:.85}
+.board-q .bd-quote{margin:8px 0}.board-q .bd-quote p{font-size:1.7rem}
+.hinge-opts{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:ho}
+.hinge-opt{counter-increment:ho;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1.5px solid color-mix(in oklab,var(--board-ink),transparent 60%);font-size:1.3rem;line-height:1.35}
+.hinge-opt::before{content:counter(ho,upper-alpha);font:700 1.5rem/1 var(--f-poster);color:var(--gold,#e4b75c)}
+@media (max-width:640px){.hinge-opts{grid-template-columns:minmax(0,1fr)}.bd-two{gap:14px}.bd-face{width:84px}.bd-quote p{font-size:1.5rem}}
+/* the debate line */
+.db-line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 10px}
+.db-line::before{content:"";position:absolute;left:10%;right:10%;top:101px;height:3px;background:#c8323c}
+.db-p{position:relative;display:grid;grid-template-rows:92px 20px auto auto;justify-items:center;padding:0 4px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.db-f{align-self:end;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:1px 2px;max-width:150px}.db-f svg{width:17px;height:29px;fill:#efe3cc}.db-f svg:nth-child(3n+2){fill:#d9b98a}.db-f svg:nth-child(3n){fill:#c9d2c4}
+.db-f:has(svg:nth-child(19)) svg{width:11px;height:19px}
+.db-p i{width:16px;height:16px;border-radius:50%;background:#c8323c;border:3px solid var(--board);outline:2px solid #efe3cc;margin-top:2px}.db-p:hover i,.db-p:focus-visible i{background:#efe3cc}
+.db-p b{font-family:var(--f-ui);font-weight:500;font-size:1.1rem;margin-top:6px}.db-p small{font-size:1.05rem}.db-p em{opacity:.75}
+.db-r{align-items:center}.db-r .note{margin:0}.db-ask{font-style:italic;font-size:1.15rem;margin:12px 0}
+.view:not(.still) .db-p:focus .db-f svg:last-child{animation:db-in .35s ease-out}@keyframes db-in{from{transform:translateY(-14px);opacity:0}}
+html[data-calm] .db-f svg{animation:none!important}@media (prefers-reduced-motion:reduce){.db-f svg{animation:none!important}}
+@media (max-width:640px){.db-p b{font-size:.92rem}.db-f svg{width:12px;height:20px}}
+/* bingo */
+.bg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:14px}.bg .lab{font-size:1.1rem;margin:0 0 10px}
+.bg-w{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bg-w li{display:grid;place-items:center;min-height:52px;padding:4px 6px;border:1px solid color-mix(in oklab,var(--board-ink),transparent 62%);text-align:center;line-height:1.2;font-size:1rem}
+.bg-w .hit{background:color-mix(in oklab,var(--board),#fff 14%);text-decoration:line-through;text-decoration-color:#e06a5c;text-decoration-thickness:2px}.bg-w .now{background:#c8323c;color:#fff;text-decoration:none}
+.bg-q{margin:0 0 10px}.bg-q p{margin:0;font:italic 2rem/1.3 var(--f-head)}.bg-a{font-size:1.25rem}.bg-how{font-size:1.35rem;line-height:1.45}
+@media (max-width:760px){.bg{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* the chain, as five steps across the board */
+@media (min-width:1000px){.board .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px;padding-top:4px}.board .chain::before{left:0;right:0;top:18px;bottom:auto;width:auto;height:2px;-webkit-mask:none;mask:none}.board .chain-item{display:block;margin:0}.board .chain-card{padding:10px 0;border:0;font-size:1.02rem}}
+@media (max-width:640px){.bd-two:has(.bd-quote){flex-direction:column;align-items:flex-start}.bg-w li{font-size:.84rem;padding:4px 2px}.bd-bar .bd-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+html[data-boardmode] #board .board-xp~.note{display:none}html[data-boardmode] #board .board-xp{margin:8px 0}
+.hinge-no{display:grid;gap:6px}.hinge-no>span{display:block}
+html[data-boardmode] #board .hinge-opts~.note{display:none}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -7252,47 +7301,100 @@ const PRINTS=[
 /* Resources shelf: videos and links your teacher recommends. Shape: {title, kind:"video"|"link"|"audio", url, note}. Empty until Daisy adds some. */
 const RESOURCES=[];
 
-/* Classroom boards. HINGES: a hinge question (one right answer, three that show a misconception). CLS_DEBATES: statements for the debate line.
+/* Classroom boards. HINGES: a hinge question. Every wrong answer is a mistake that pupils really make, and `no` says what to do about each
+   (in the order of opts, "" for the right one). CLS_DEBATES: statements for the debate line, with lines on both sides.
    who / act tag a board to a person or an act (the focus selector). Quotations in « » must be exact bank fragments. */
 const HINGES=[
-{id:"h1",who:"birling",act:"1",q:"Birling says the Titanic is unsinkable. What does that do for the audience in 1945?",
- opts:["It shows he is a knowledgeable businessman.","It makes the audience trust his predictions.","It is dramatic irony: the audience knows the ship sank, so they trust him less.","It tells us what the weather was like."],right:2,
- why:"The audience knows more than Birling does, so his certainty works against him. The wrong answers all treat him as a reliable source."},
+{id:"h1",who:"birling",act:"1",q:"Birling says that the Titanic is «unsinkable, absolutely unsinkable». How would an audience in 1945 react?",
+ opts:["They respect him, because he knows about business and ships.","They know that it sank, so they doubt the rest of what he says.","They are as surprised as the family will be when it sinks.","They feel sorry for him, because nobody could have known."],right:1,
+ why:"The audience knows more than he does. That gap is dramatic irony, and it makes them doubt everything he is sure of.",
+ no:["This is how Birling sees himself. Ask what the audience knows that he does not.","","This mixes up two audiences. The family has not heard the news yet. The theatre audience has known for over thirty years.","That would be fair for one wrong guess. He is also wrong about war and about strikes, one after another."]},
+{id:"h9",who:"birling",act:"1",q:"Why does Mr Birling sack Eva Smith?",
+ opts:["She was not a good worker.","She helped to lead a strike for higher pay.","A customer complained about her.","The factory could not afford to keep her."],right:1,
+ why:"She was one of the leaders who asked for more money. He says that it was «my duty to keep labour costs down».",
+ no:["Birling himself says that she was a good worker, and that she was going to be promoted.","","That is Sheila, at Milwards. Two different jobs have been run together.","He never says that he is short of money. He says that he would not pay more."]},
 {id:"h2",who:"sheila",act:"3",q:"Which sentence best describes how Sheila changes?",
- opts:["She does not change at all.","She becomes more like her mother.","She learns to question her parents, and keeps it up when they want to forget.","She leaves the house."],right:2,
- why:"Her «It frightens me the way you talk.» shows she sees what the others will not. The answer that makes her like her mother swaps her for Sybil, and the one that says she does not change ignores the play’s shape."},
-{id:"h3",who:"inspector",act:"3",q:"The Inspector says «We are members of one body.» What is the speech mostly for?",
- opts:["To threaten the family.","To speak to the audience about shared responsibility.","To prove he is a policeman.","To end the evening politely."],right:1,
- why:"He widens it from one family to everyone. It is the play’s argument, spoken aloud."},
-{id:"h4",who:"sybil",act:"2",q:"Why is «Girls of that class –» a useful line to quote?",
- opts:["It shows she is polite.","It shows that she judges Eva by her class before she knows her.","It shows she knows Eva well.","It shows her age."],right:1,
- why:"The demonstrative “that” pushes Eva away as a type. The dash is Sheila cutting in to stop her."},
-{id:"h5",who:"gerald",act:"2",q:"Which description of Gerald best fits what the play shows?",
- opts:["A villain and nothing else.","A rescuer and nothing else.","Someone who does real kindness and real harm.","Someone who does not matter to the plot."],right:2,
- why:"He rescues Daisy, then ends the affair and leaves. The play asks us to hold both in mind."},
-{id:"h6",who:"eric",act:"3",q:"What does «you’re not the kind of father a chap could go to when he’s in trouble» show?",
- opts:["That Eric hates drink.","That Eric could not go to his father, and that is a failure of the family as well as of Eric.","That Eric is lying.","That Eric is proud of his father."],right:1,
- why:"The line points at the household as well as at the speaker."},
-{id:"h7",who:"",act:"end",q:"What does the final telephone call do?",
- opts:["It settles everything.","It proves the Inspector was a ghost.","It reverses the family’s relief and leaves the ending open.","It shows the family is innocent."],right:2,
- why:"The play does not prove what the Inspector was. The call is the second signal: «a police inspector is on his way here»."},
-{id:"h8",who:"",act:"1",q:"Why might Priestley set the play in 1912 but write it in 1945?",
- opts:["Because the past was better.","So the audience knows what is coming, and sees the family’s confidence as foolish.","Because he forgot the date.","Because it was cheaper to stage."],right:1,
- why:"An audience in 1945 knows about the war and the Titanic. Birling’s speeches are funny and chilling for that reason."}
+ opts:["She is sorry in Act 1, and goes back to normal when the Inspector leaves.","She accepts her own part, and will not let her parents forget theirs.","She learns that her parents are the ones to blame for Eva.","She changes her mind once the Inspector turns out to be a fraud."],right:1,
+ why:"She says «Between us we drove that girl to commit suicide.» The word ‘us’ keeps herself in it.",
+ no:["That is what Gerald and her parents want to do. Look at «It frightens me the way you talk.»","","She does criticise them, but she never lets herself off.","She is the first to wonder whether he was a real policeman, and she says that it does not much matter."]},
+{id:"h3",who:"inspector",act:"3",q:"«We are members of one body.» Who is the Inspector speaking to?",
+ opts:["Mr Birling, because he was the first to harm Eva.","The family in the room, and the audience behind them.","The police, who will have to decide who is guilty.","Working people, to tell them to go on strike."],right:1,
+ why:"He says ‘we’, which takes in everybody listening. It is the play’s argument, spoken aloud.",
+ no:["The word is ‘we’. If he meant one man, he would say ‘you’.","","He arrests nobody and asks for no trial. He is talking about right and wrong, to people who may never see a court.","Priestley was on the side of working people, but this speech asks everyone to look after each other."]},
+{id:"h4",who:"sybil",act:"2",q:"In «Girls of that class –», which part tells us most about how Mrs Birling thinks?",
+ opts:["‘Girls’, because Eva is a young woman.","‘that’, because it points at Eva from a distance, as one of a type.","‘class’, because class is a theme of the play.","The dash, because it shows that she is lost for words."],right:1,
+ why:"With ‘that’ she keeps Eva at arm’s length. She has judged her before she knows anything about her.",
+ no:["It does make her sound small. But say what the word does, as well as what it means.","","Naming a theme is a start. Now say what the word is doing in this sentence.","She has plenty to say. Sheila cuts in to stop her."]},
+{id:"h5",who:"gerald",act:"2",q:"Which sentence about Gerald could you prove from the play?",
+ opts:["He loved Daisy as much as she loved him.","He helped her when she was in trouble, and ended it when it suited him.","He did more to cause her death than anyone else.","He learns the same lesson as Sheila and Eric."],right:1,
+ why:"Both halves are there. She was «intensely grateful», and he still ended it.",
+ no:["He admits that he did not feel the same about her.","","You could argue it, but you could not prove it. Try it on the debate line.","In Act 3 he offers the ring again and says «Everything’s all right now, Sheila.»"]},
+{id:"h6",who:"eric",act:"3",q:"«you’re not the kind of father a chap could go to when he’s in trouble». What could you use this line to show?",
+ opts:["That Birling would have helped if Eric had asked him.","That the family looks respectable but cannot talk to each other.","That Eric takes none of the blame himself.","That Eric is the hero of the play."],right:1,
+ why:"One line shows a failure in the whole house. Eric drinks and steals, and nobody at home has asked him why.",
+ no:["The line says the opposite. Eric was sure that he would not.","","He is angry with his father, but he does not deny what he did to Eva.","Being honest does not make him a hero. He forced his way into her lodgings, and he stole."]},
+{id:"h7",who:"",act:"end",q:"At the end, the telephone rings and «a police inspector is on his way here». What does this do to the play?",
+ opts:["It proves that Inspector Goole was a ghost.","It ends the family’s relief, and leaves us to decide what Goole was.","It shows that the family was tricked and has nothing to fear.","It solves the mystery, as the end of a detective story should."],right:1,
+ why:"They have just agreed that nothing happened. Now it has happened, and they have learnt nothing from the warning.",
+ no:["It is one reading, and the name Goole helps it. The play never proves it.","","That is what they believed a minute before. The call takes it away.","It opens the case again. Priestley starts like a detective story and refuses to end like one."]},
+{id:"h8",who:"",act:"1",q:"Priestley wrote the play at the end of the Second World War and set it in 1912. Why?",
+ opts:["Life was fairer in 1912, and he missed it.","The audience knows what is coming to these people, and can choose better.","By 1945 there was no poverty left to write about.","He wanted to hide the fact that he was writing about his own time."],right:1,
+ why:"Two wars lie between the family and the audience. Birling’s confidence sounds foolish, and the Inspector’s warning sounds true.",
+ no:["Think of Eva: no pay when she was out of work, and no vote. He is criticising 1912.","","There was plenty. In 1945 people were voting on what to do about it.","He wanted them to notice. The speech about «fire and blood and anguish» is meant for people who had lived through it."]},
+{id:"h10",who:"",act:"1",q:"The lighting goes from «pink and intimate» to «brighter and harder». Which comment would help an essay most?",
+ opts:["It is only a stage direction, so it is not evidence.","The room now looks like a place where things will be found out.","It makes the scene more interesting for the audience.","It shows that the Birlings can afford good lighting."],right:1,
+ why:"It says what the change makes us expect. The method and its effect are in one sentence.",
+ no:["Priestley wrote it, so it counts. In a play, stage directions are some of the best evidence there is.","","It is true of any scene in any play. Say what is different about this one.","They are rich, but this is about the change, and what it does to the mood."]},
+{id:"h11",who:"sybil",act:"2",q:"Which of these is the clearest example of dramatic irony?",
+ opts:["The doorbell rings in the middle of Birling’s advice.","Mrs Birling blames the father of the child before she knows who he is.","The Inspector looks hard at people before he speaks.","Birling calls himself a hard-headed man of business."],right:1,
+ why:"We work out that it is Eric before she does. Dramatic irony needs the audience to know more than a character.",
+ no:["It is very good timing. But the audience does not know who is at the door either.","","It makes us uneasy. It is not a gap in what people know.","It tells us how he sees himself. It turns ironic when he goes on to be wrong about nearly everything."]},
+{id:"h12",who:"",act:"2",q:"Which sentence uses context best?",
+ opts:["In 1912 women could not vote in general elections, and Eva is a woman.","In 1912 there was little help from the state, so when Sybil’s committee says no, Eva has almost nowhere left to go.","J. B. Priestley was born in Bradford in 1894 and fought in the First World War.","In those days all rich people were cruel to the poor."],right:1,
+ why:"The fact explains something that happens in the play. Take the fact away and the point is weaker.",
+ no:["The fact is right, but it is left on its own. What does it explain?","","It is true, and it belongs in a biography. Join it to a moment in the play.","It is too sweeping to be true. Sheila and Eric do not fit it."]},
+{id:"h13",who:"",act:"3",q:"In what order does the audience hear what happened to Eva?",
+ opts:["In the order that it happened.","Almost in order, but Mrs Birling’s part comes out before Eric’s.","Backwards, from her death to her first job.","In order of who was most to blame."],right:1,
+ why:"Mrs Birling was the last to harm her, but we hear about it before Eric’s part. So she condemns the father first, and finds out afterwards.",
+ no:["Nearly. Which two have changed places, and what does that let Priestley do?","","We begin with her death, but after that the story runs forwards.","The play never puts them in order of blame. That is left to us."]},
+{id:"h14",who:"eva",act:"1",q:"Eva Smith never comes on stage. What is the best thing to say about that?",
+ opts:["It shows that she is not important in the play.","We only hear about her from people who harmed her, so we have to judge what they say.","It proves that she never existed.","It makes no difference, because she died before the play began."],right:1,
+ why:"The people with power tell her story. Not letting her speak is part of what Priestley is showing us.",
+ no:["Everything in the play is about her. Count how often she is spoken of.","","Gerald argues that there may have been several girls. The play never settles it.","He could have brought her back in a scene from the past. He chose not to."]},
+{id:"h15",who:"",act:"3",q:"Which is the strongest opening for an essay on responsibility?",
+ opts:["In this essay I am going to write about responsibility in An Inspector Calls.","Priestley shows a family who think that responsibility stops at their own front door, and what that costs Eva.","Responsibility is a key theme in the play and many characters show it.","J. B. Priestley was a socialist, and the play was first staged in 1945."],right:1,
+ why:"It answers the question and gives the essay something to prove.",
+ no:["It tells the examiner what the question already says. Start with your answer.","","It is true, but it could begin anyone’s essay. What does Priestley say about it?","It is context without a point. Save it for the paragraph where it explains something."]},
+{id:"h16",who:"",act:"1",q:"‘Priestley uses a metaphor to make the reader want to read on.’ What is the main problem with this sentence?",
+ opts:["Nothing. It names a method and an effect.","It could be about any line in any book.","It needs a longer quotation.","It should say ‘simile’."],right:1,
+ why:"Name the words, say what they make us think here, and remember that a play has an audience.",
+ no:["It names a method, but the effect is empty. What does this metaphor make us think?","","A longer quotation would not help. Two or three words, looked at closely, would.","We cannot tell, because the sentence never says what the words are."]}
 ];
 const CLS_DEBATES=[
 {id:"d1",s:"Mr Birling is more to blame than anyone else in the family.",who:"birling",act:"1",
- for:["q22","q27"],against:["q44","q42"],push:"Ask: does more power mean more blame, or just more choices?"},
+ for:["q22","q27"],against:["q44","q45"],push:"Does more power mean more blame, or just more choices?"},
+{id:"d11",s:"Mr Birling is too foolish to be dangerous.",who:"birling",act:"1",
+ for:["q11","q12"],against:["q22","q24"],push:"Who pays when a powerful person is wrong?"},
 {id:"d2",s:"Sheila really has changed by the end of the play.",who:"sheila",act:"3",
- for:["q32","q56"],against:["q59"],push:"Ask: what would you need to see to be sure?"},
+ for:["q56","q57"],against:["q32","q59"],push:"What would you need to see her do next week to be sure?"},
 {id:"d3",s:"Gerald did more good than harm.",who:"gerald",act:"2",
- for:["q34"],against:["q35","q36"],push:"Ask: does kindness cancel out what comes after?"},
-{id:"d4",s:"The young are better than the old in this play.",who:"eric",act:"3",
- for:["q56","q49"],against:["q45"],push:"Ask: is willing to learn the same as good?"},
-{id:"d5",s:"The ending is a warning.",who:"",act:"end",
- for:["q61","q60"],against:["q57"],push:"Ask: warning of what, and for whom?"},
-{id:"d6",s:"Priestley wants us to dislike Mrs Birling.",who:"sybil",act:"2",
- for:["q40","q41"],against:["q43"],push:"Ask: how do you tell dislike from criticism?"}
+ for:["q34"],against:["q35","q36"],push:"Does kindness cancel out what comes after it?"},
+{id:"d10",s:"Eric is harder to forgive than his father.",who:"eric",act:"3",
+ for:["q45","q46"],against:["q27","q49"],push:"Does owning up change what somebody did?"},
+{id:"d6",s:"Mrs Birling is cruel. She is not just ignorant.",who:"sybil",act:"2",
+ for:["q40","q44"],against:["q41","q43"],push:"Could she have found out the truth about Eva if she had wanted to?"},
+{id:"d9",s:"The Inspector is too hard on the family.",who:"inspector",act:"3",
+ for:["q20","q51"],against:["q22","q44"],push:"Would they have listened to somebody gentler?"},
+{id:"d8",s:"Eva Smith is a symbol more than a person.",who:"eva",act:"3",
+ for:["q52","q53"],against:["q29","q34"],push:"What do we know about her that has nothing to do with the Birlings?"},
+{id:"d4",s:"The young are better than the old in this play.",who:"",act:"3",
+ for:["q56","q49"],against:["q45","q60"],push:"Where do you put Gerald?"},
+{id:"d7",s:"It does not matter whether the Inspector was real.",who:"inspector",act:"end",
+ for:["q49","q57"],against:["q60","q61"],push:"Who in the play thinks it matters most, and why?"},
+{id:"d5",s:"The family gets what it deserves at the end.",who:"",act:"end",
+ for:["q61","q62"],against:["q58","q60"],push:"Have all of them earned the same ending?"},
+{id:"d12",s:"An audience today would react in the same way as an audience in 1945.",who:"",act:"end",
+ for:["q54","q23"],against:["q11","q55"],push:"What do we know that they did not?"}
 ];
 
 /* CONTEXT: one card for each fact worth knowing (Context page). fact: what was true, in plain words. why: what it does to a line or a moment.
@@ -16415,7 +16517,7 @@ setInterval(()=>{if(T&&T.id==="cls"&&T.running){const d=$("#cl-dial");if(d)d.inn
 function boardBody(k){
   if(k==="donow"){const dn=V.clsDn||(V.clsDn=clsDoNow());return `<ol class="board-q">${dn.map(x=>`<li><p>${rich(x.q)}</p>${x.a?`<p>${hold(rich(x.a))}</p>`:""}</li>`).join("")}</ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="donow">New Do Now</button></p>`}
   if(k==="quote"){const pool=focusQ(true);const id=V.clsQ&&QUOTE(V.clsQ)?V.clsQ:(pool[0]&&pool[0].id);if(!id)return empty("No quotations yet");
-    return `<label class="qf-f" for="cls-q"><span class="lab">Line</span><select id="cls-q" data-ch="clsQ">${pool.map(q=>`<option value="${q.id}"${q.id===id?" selected":""}>${esc((whoName(q.who)+": "+q.text).slice(0,80))}</option>`).join("")}</select></label><figure class="quote board-quote"><blockquote class="q-text"><p>${qtext(QUOTE(id))}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(QUOTE(id).who))}</span><span class="q-where">${esc(actLabel(QUOTE(id).act))}</span></figcaption></figure><p class="row">${lensBtn(id)}<button type="button" class="btn" data-act="clsNew" data-k="quote">A different line</button></p>`}
+    return `<label class="qf-f" for="cls-q"><span class="lab">Line</span><select id="cls-q" data-ch="clsQ">${pool.map(q=>`<option value="${q.id}"${q.id===id?" selected":""}>${esc((whoName(q.who)+": "+q.text).slice(0,80))}</option>`).join("")}</select></label><div class="bd-two">${QUOTE(id).sd||QUOTE(id).who==="sd"?"":`<div class="bd-face" aria-hidden="true">${personArt(QUOTE(id).who,"big")}</div>`}<figure class="bd-quote"><blockquote><p>${qtext(QUOTE(id))}</p></blockquote><figcaption>${esc(whoName(QUOTE(id).who))}, ${esc(actLabel(QUOTE(id).act))}</figcaption></figure></div><p class="row">${lensBtn(id)}<button type="button" class="btn" data-act="clsNew" data-k="quote">A different line</button></p>`}
   if(k==="explode"){const pool=focusQ(true);const id=V.clsE&&QUOTE(V.clsE)&&QUOTE(V.clsE).ex?V.clsE:(pool[0]&&pool[0].id);if(!id)return empty("No quotations yet");
     const q=QUOTE(id),lvl=exLvl(),z=exZoom();
     const lens=LENSES.map(L=>{const m=lensModel(q,L[0]);return `<section class="xp-l" data-lens="${L[0]}" aria-label="${esc(L[1])}"><span class="xp-ic" title="${esc(L[1])}">${lensIcon(L[0])}</span><h4 class="xp-h">${esc(L[1])}</h4><p class="xp-p">${esc(lensAsk(q,L[0]))}</p><p class="xp-core">${esc(L[3])}</p>${m?`<p class="xp-note">${hold(rich(m,{plain:true}))}</p>`:""}</section>`}).join("");
@@ -16423,27 +16525,21 @@ function boardBody(k){
     <div class="xp board-xp" data-lvl="${lvl}" data-zoom="${z}"><div class="xp-q" data-who="${esc(q.who)}"><blockquote class="ex-q board-big"><p>${exQuoteHTML(q,q.ex)}</p></blockquote></div>${lens}<div class="xp-solo"><p class="note">On their own: the quotation alone. Ask for meaning, imagery, feeling, aims and link, in any order.</p></div></div>
     <p class="note">The answers are covered. Tap one to show it. Not every lens is needed every time.</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="explode">A different line</button>${lensBtn(id)}</p>`}
   if(k==="argue"){const pool=focusQ(true).filter(q=>q.ex.st);if(!pool.length)return empty("No questions to argue yet");const q=V.clsA&&QUOTE(V.clsA)&&QUOTE(V.clsA).ex.st?QUOTE(V.clsA):pool[0];
-    return `<p class="board-big">${rich(q.ex.st)}</p><figure class="quote"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure>${arr(q.ex.rv).length?`<div class="xb-rv">${arr(q.ex.rv).map(r=>`<div><p class="mono">${esc(r.label||"One reading")}</p><p>${hold(rich(r.text||""))}</p></div>`).join("")}</div>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="argue">Another question</button></p>`}
+    return `<p class="board-big">${rich(q.ex.st)}</p><figure class="bd-quote"><blockquote><p>${qtext(q)}</p></blockquote></figure>${arr(q.ex.rv).length?`<div class="xb-rv">${arr(q.ex.rv).map(r=>`<div><p class="mono">${esc(r.label||"One reading")}</p><p>${hold(rich(r.text||""))}</p></div>`).join("")}</div>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="argue">Another question</button></p>`}
   if(k==="cold"){const f=clsFocus();const p=f.k==="person"&&PERSON(f.id)?PERSON(f.id):V.clsC&&PERSON(V.clsC)?PERSON(V.clsC):PPL[0];if(!p)return empty("No people yet");
-    return `<p class="board-big">Tell me one thing about <b>${esc(p.name)}</b>.</p><p>${hold(rich(p.tag||p.role||""))}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="cold">Next person</button></p>`}
+    return `<div class="bd-two"><div class="bd-face" aria-hidden="true">${personArt(p.id,"big")}</div><div><p class="board-big">Tell me one thing about <b>${esc(p.name)}</b>.</p><p class="note">Then one line that proves it.</p><p>${hold(rich(p.tag||p.role||""))}</p></div></div><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="cold">Next person</button></p>`}
   if(k==="chain")return `<p class="note">Ask: what comes next, and why does Priestley hold it back?</p>${chainWrap()}`;
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");
-    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${(p.made?[p]:[]).concat(PQL).map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+(x.n?" Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label>${typeof QMAKE!=="undefined"?`<p class="row"><button type="button" class="btn sm" data-act="clsMake">Make a question</button></p>`:""}<blockquote class="pq-focus board-big">${p.made?`<p class="pq-meta">${pqBadge(p)}</p>`:""}<p class="pq-q">${rich(p.q)}</p></blockquote>${fold("Take the question apart",`<ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`)}`}
+    return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${(p.made?[p]:[]).concat(PQL).map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+(x.n?" Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label>${typeof QMAKE!=="undefined"?`<p class="row"><button type="button" class="btn sm" data-act="clsNew" data-k="pastq">Another past question</button><button type="button" class="btn sm" data-act="clsMake">Make a question</button></p>`:""}<blockquote class="pq-focus board-big">${p.made?`<p class="pq-meta">${pqBadge(p)}</p>`:""}<p class="pq-q">${rich(p.q)}</p></blockquote>${fold("Take the question apart",`<ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`)}`}
   if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
-    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt">${esc(h.opts[i])}</li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look at the room before you say anything.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
-  if(k==="debate"){const pool=CDB.filter(tagFocus);const l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0];
-    return `<p class="board-big">${rich(d.s)}</p><div class="debate-line" aria-hidden="true"><span>Strongly agree</span><span>Agree</span><span>Not sure</span><span>Disagree</span><span>Strongly disagree</span></div><p class="note">Stand on the line. Then give one reason, with a line from the play.</p><div class="xb-rv"><div><p class="mono">Lines that support it</p>${arr(d.for).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div><div><p class="mono">Lines that push back</p>${arr(d.against).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div></div><p class="note">${rich(d.push||"")}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="debate">Another statement</button></p>`}
+    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt"><span>${esc(h.opts[i])}</span></li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look round the room first, then tap for the answer, and again for what each wrong answer tells you.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p>${arr(h.no).length?`<p>${hold(`<span class="hinge-no">${ho.map((i,j)=>h.no[i]?`<span><b>If many chose ${"ABCD"[j]}:</b> ${rich(h.no[i])}</span>`:"").join("")}</span>`)}</p>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
   if(k==="exit"){const q=QUOTE(V.clsX)&&inFocus(QUOTE(V.clsX))?QUOTE(V.clsX):shuffle(focusQ(true))[0];if(!q)return empty("No lines yet");V.clsX=q.id;
-    return `<p class="board-big">Exit ticket: ${esc(focusName())}</p><ol class="board-q"><li><p>One thing you now know that you did not know at the start.</p></li><li><p>Say what this line shows, in one sentence with a tentative verb (may, suggests):</p><figure class="quote board-quote"><blockquote class="q-text"><p>${qtext(q)}</p></blockquote></figure></li><li><p>One question you still have.</p></li></ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="exit">A different line</button>${clockHTML("cls-exit",3,"3 minutes")}</p>`}
+    return `${clsFocus().k==="all"?"":`<p class="board-big">${esc(focusName())}</p>`}<ol class="board-q"><li><p>One thing you now know that you did not know at the start.</p></li><li><p>Say what this line shows, in one sentence with a tentative verb (may, suggests):</p><figure class="bd-quote"><blockquote><p>${qtext(q)}</p></blockquote></figure></li><li><p>One question you still have.</p></li></ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="exit">A different line</button>${clockHTML("cls-exit",3,"3 minutes")}</p>`}
   if(k==="model"){const ms=MOD.filter(m=>!isEssay(m)&&m.text);if(!ms.length)return empty("No models yet");const qids=[...new Set(ms.map(m=>m.qid))];const qid=qids.includes(V.clsM)?V.clsM:qids[0];
     const g=+V.clsMg||8,m=ms.find(x=>x.qid===qid&&+x.grade===g)||ms.find(x=>x.qid===qid);const A=annotate(m.text,m.ao),pq=PQ(qid);
     return `<div class="row"><label class="qf-f" for="cls-m"><span class="lab">Question</span><select id="cls-m" data-ch="clsM">${qids.map(i=>`<option value="${esc(i)}"${i===qid?" selected":""}>${esc(PQ(i)?pqLabel(PQ(i)):i)}</option>`).join("")}</select></label><span class="seg" role="group" aria-label="Grade">${GRADES.map(x=>`<button type="button" data-act="clsMg" data-v="${x}" aria-pressed="${+m.grade===x}">Grade ${x}</button>`).join("")}</span></div>${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model" data-grade="${esc(m.grade)}"><p class="model-text">${A.html}</p>${A.notes}</article><p class="note">A teaching illustration, not an AQA-marked script.</p>`}
   if(k==="grade"){const ms=gradePool();if(!ms.length)return empty("No models yet");const m=ms[(+V.clsG||0)%ms.length],pq=PQ(m.qid);
     return `${pq?`<blockquote class="pq-focus"><p class="pq-q">${rich(pq.q)}</p></blockquote>`:""}<article class="model guess"><p class="model-text">${esc(m.text)}</p></article><p class="note">Vote with fingers: 4, 6, 8 or 9. Then reveal.</p><p>${hold(`<b>Grade ${esc(m.grade)}.</b> ${m.lift?rich(m.lift):""}`)}</p><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="grade">Another paragraph</button></p>`}
-  if(k==="bingo"){const terms=termList(),b=V.bingo&&V.bingo.card?V.bingo:(V.bingo={card:shuffle(terms).slice(0,9).map(t=>t.id),on:{},called:null});
-    return `<div class="bingo" role="group" aria-label="Bingo card">${b.card.map(id=>{const t=TERM(id);return `<button type="button" class="bingo-cell${b.on[id]?" on":""}" data-act="bingoTog" data-id="${esc(id)}" aria-pressed="${!!b.on[id]}">${esc((t&&t.term)||id)}</button>`}).join("")}</div>
-    <p class="note">Listen to the line. Mark the method on your card if the line uses it.</p>${b.called&&QUOTE(b.called)?`<figure class="quote board-quote"><blockquote class="q-text"><p>${qtext(QUOTE(b.called))}</p></blockquote></figure><p>${hold(arr(QUOTE(b.called).ex.method).map(m=>esc((TERM(m)||{}).term||m)).join(", "))}</p>`:""}
-    <p class="row"><button type="button" class="btn pri" data-act="bingoCall">Call a line</button><button type="button" class="btn" data-act="bingoNew">New card</button><button type="button" class="btn" data-act="printPage" data-what="bingo">Print this card</button></p>`}
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
@@ -16458,21 +16554,17 @@ VIEWS.classroom=()=>`${head("In the classroom","Classroom","Choose a board. Answ
   <div class="cl">${clsNav()}<div class="cl-r">
   <div class="cl-bar">${clsAbout()}<div class="cl-f cls-up" role="group" aria-label="We have read up to"><span class="lab">We have read up to</span><span class="seg">${segBtns("clsUp",clsUp(),ACTL.filter(a=>actNo(a.n)>0&&a.n!=="end").map(a=>[String(actNo(a.n)),actLabel(a.n)]).concat([["","The end"]]))}</span></div>
   <div class="row cls-tools"><button type="button" class="btn sm pri" data-act="clsBoardMode">Board mode</button><button type="button" class="btn sm" data-act="clsFull">Full screen</button><button type="button" class="btn sm" data-act="clsCopy">Copy text</button><button type="button" class="btn sm" data-act="printPage" data-what="board">Print</button></div></div>
-  <button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button>
+  <div class="bd-bar" role="group" aria-label="Board mode"><button type="button" class="btn sm" data-act="bdStep" data-v="-1">← <span class="bd-w">Board before</span></button><button type="button" class="btn sm" data-act="bdStep" data-v="1"><span class="bd-w">Next board</span> →</button><button type="button" class="btn sm board-exit" data-act="clsBoardMode">Leave board mode</button></div>
   <section class="board" id="board" data-print="bingo" data-board="${esc(V.cls)}" data-focus="${esc(clsFocus().k+(clsFocus().id?"."+clsFocus().id:""))}"${V.cls==="quote"&&V.clsQ&&QUOTE(V.clsQ)?` data-who="${esc(QUOTE(V.clsQ).who)}"`:V.cls==="cold"&&V.clsC?` data-who="${esc(V.clsC)}"`:""}><h3 class="cl-t">${esc((BOARDS.find(x=>x[0]===V.cls)||["",""])[1])}</h3>${boardBody(V.cls)}</section></div></div>`;
 ACT.clsPick=b=>{V.cls=b.dataset.k;rerender();if(!matchMedia("(min-width:861px)").matches){const c=$("#main .cl-r");if(c)c.scrollIntoView({block:"start"})}};
-/* Board mode hides everything but the board (Escape or the button leaves it); Full screen asks the browser, and falls back to Board mode */
-ACT.clsBoardMode=()=>{if(R.dataset.boardmode!==undefined)delete R.dataset.boardmode;else{R.dataset.boardmode="";toast("Press Escape to leave board mode")}};
-ACT.clsFull=()=>{const el=$("#board");const no=()=>toast("Full screen isn’t available here: try Board mode");try{const p=el&&el.requestFullscreen?el.requestFullscreen():null;if(!p)no();else if(p.catch)p.catch(no)}catch(e){no()}};
+/* Board mode hides everything but the board (Escape or the button leaves it). Its size, its keys and Full screen are in features/bigboard.js */
+ACT.clsBoardMode=()=>{if(R.dataset.boardmode!==undefined)delete R.dataset.boardmode;else{R.dataset.boardmode="";toast("The right arrow shows the next answer. Escape leaves.")}};
 ACT.clsCopy=()=>{const b=$("#board");if(b)copyText(b.innerText.replace(/\n{3,}/g,"\n\n").trim())};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&R.dataset.boardmode!==undefined)delete R.dataset.boardmode});
 window.addEventListener("hashchange",()=>{if(R.dataset.boardmode!==undefined&&!/^#classroom/.test(location.hash))delete R.dataset.boardmode});
 ACT.clsUp=b=>{V.clsUp=b.dataset.v;V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsFocusId=t=>{const [k,id]=t.value.split(".");V.clsF={k,id:id||""};V.clsDn=null;V.clsH=V.clsD=V.clsX=V.clsQ=V.clsE=null;rerender()};
 CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerender()};
-ACT.bingoTog=b=>{const o=V.bingo.on;o[b.dataset.id]=!o[b.dataset.id];rerender()};
-ACT.bingoCall=()=>{const l=QB.filter(q=>q.ex&&arr(q.ex.method).length&&frAllowed(q.act));V.bingo.called=l[Math.floor(Math.random()*l.length)].id;rerender()};
-ACT.bingoNew=()=>{V.bingo={card:shuffle(termList()).slice(0,9).map(t=>t.id),on:{},called:null};rerender()};
 /* a practice question put together from parts (qmaker.js), for the board */
 ACT.clsMake=()=>{ACT.qmDeal();V.clsP=qmId(V.qm);rerender()};
 ACT.clsNew=b=>{const k=b.dataset.k;
@@ -16482,6 +16574,7 @@ ACT.clsNew=b=>{const k=b.dataset.k;
   if(k==="hinge"){const l=HNG.filter(tagFocus);const p=(l.length?l:HNG).filter(x=>x.id!==V.clsH);if(p.length)V.clsH=p[Math.floor(Math.random()*p.length)].id}
   if(k==="debate"){const l=CDB.filter(tagFocus);const p=(l.length?l:CDB).filter(x=>x.id!==V.clsD);if(p.length)V.clsD=p[Math.floor(Math.random()*p.length)].id}
   if(k==="exit"){const p=focusQ(true).filter(q=>q.id!==V.clsX);if(p.length)V.clsX=p[Math.floor(Math.random()*p.length)].id}
+  if(k==="pastq"){const p=PQL.filter(x=>x.id!==V.clsP);if(p.length)V.clsP=p[Math.floor(Math.random()*p.length)].id}
   if(k==="grade")V.clsG=(+V.clsG||0)+1;
   if(k==="argue"){const p=QB.filter(q=>q.ex&&q.ex.st&&q.id!==V.clsA);if(p.length)V.clsA=p[Math.floor(Math.random()*p.length)].id}
   if(k==="cold"){const p=PPL.filter(x=>x.id!==V.clsC);if(p.length)V.clsC=p[Math.floor(Math.random()*p.length)].id}
@@ -16722,6 +16815,65 @@ const fzBoard=()=>{const l=fzPool();if(!l.length)return empty("Nothing here yet"
 ACT.fzShow=()=>{V.fzShow=true;rerender()};
 ACT.fzGo=b=>{const l=fzPool(),v=+b.dataset.v;V.fz=v?l[l.indexOf(V.fz)+v]||V.fz:shuffle(l.filter(x=>x!==V.fz))[0];V.fzShow=false;rerender()};
 {const _bb=boardBody;boardBody=k=>k==="freeze"?fzBoard():_bb(k)}
+/* ================= BOARD MODE, AND TWO BOARDS REBUILT =================
+   Board mode fills the screen with the board. bdFit() finds the largest size at which everything on it still fits, so a short question is read
+   from the back of the room and a long one does not need a scroll. It runs again whenever what is on the board changes.
+   The right arrow (or a clicker's forward button) shows the next covered answer, then moves on; the left arrow covers the last one again. */
+const BD_MIN=1,BD_MAX=2.7;
+const bdOn=()=>R.dataset.boardmode!==undefined;
+let bdKey="";
+function bdFit(){const b=$("#board");if(!b)return;if(!bdOn()){b.style.zoom="";bdKey="";return}
+  const fits=z=>{b.style.zoom=z;return b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1&&!$$("#board .row,#board .board-big,#board .xb-rv,#board .stn,#board .bg,#board .chain").some(e=>e.scrollWidth>e.clientWidth+2)};
+  let lo=innerWidth<861?1:BD_MIN,hi=innerWidth<861?1.6:BD_MAX;if(fits(hi))lo=hi;else for(let i=0;i<7;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+  b.style.zoom=lo.toFixed(3);bdKey=V.cls+$$("#board *").length+innerWidth+innerHeight}
+const bdSoon=()=>requestAnimationFrame(()=>{const b=$("#board");if(!b||!bdOn())return;if(b.style.zoom&&bdKey===V.cls+$$("#board *").length+innerWidth+innerHeight)return;bdFit()});
+new MutationObserver(bdSoon).observe($("#main")||document.body,{childList:true,subtree:true});
+addEventListener("resize",bdSoon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bdSoon);
+{const on=ACT.clsBoardMode;ACT.clsBoardMode=b=>{on(b);bdFit();const e=$("#board");if(bdOn()&&e)e.scrollTop=0;if(!bdOn()&&document.fullscreenElement)document.exitFullscreen()}}
+/* Full screen is Board mode with the browser's own bars away. Where the browser will not allow it, Board mode is still on. */
+ACT.clsFull=b=>{if(!bdOn())ACT.clsBoardMode(b);try{const p=R.requestFullscreen&&R.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&bdOn()){delete R.dataset.boardmode;bdFit()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setTimeout(bdFit)});
+const bdOrder=()=>{const k=CLS_GROUPS.flatMap(g=>g[1]).filter(x=>BOARDS.some(b=>b[0]===x));return k.concat(BOARDS.map(b=>b[0]).filter(x=>!k.includes(x)))};
+ACT.bdStep=b=>{const l=bdOrder(),i=l.indexOf(V.cls),n=(i+ +b.dataset.v+l.length)%l.length;V.cls=l[n];rerender();const e=$(`.bd-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})};
+document.addEventListener("keydown",e=>{if(!bdOn()||e.altKey||e.ctrlKey||e.metaKey||e.target.closest&&e.target.closest("input,select,textarea,dialog"))return;
+  const fwd=e.key==="ArrowRight"||e.key==="PageDown",back=e.key==="ArrowLeft"||e.key==="PageUp";if(!fwd&&!back)return;const b=$("#board");if(!b)return;e.preventDefault();e.stopPropagation();
+  const shut=$$("#board .cover:not(.shown)"),open=$$("#board .cover.shown");
+  if(back){if(open.length)open[open.length-1].classList.remove("shown");return}
+  if(shut.length){shut[0].classList.add("shown");return}
+  const go_=$("#board .btn.pri:not([disabled])")||$('#board [data-act="clsNew"]');if(go_)go_.click()},true);
+
+/* ---------- the debate line: tap a place for each person who stands there; vote again after the argument ---------- */
+const DB_AT=["Strongly agree","Agree","Not sure","Disagree","Strongly disagree"];
+const dbS=id=>{const s=V.dbl;return s&&s.id===id?s:(V.dbl={id,now:0,v:[[0,0,0,0,0],[0,0,0,0,0]]})};
+const DB_FIG=`<svg viewBox="0 0 20 34" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="4.6"/><path d="M3 33V18C3 13 6 12 10 12S17 13 17 18V33Z"/></svg>`;
+function dbBoard(){const pool=CDB.filter(tagFocus),l=pool.length?pool:CDB;if(!l.length)return empty("No statements yet");const d=l.find(x=>x.id===V.clsD)||l[0],s=dbS(d.id),v=s.v[s.now],was=s.v[0],n=v.reduce((a,x)=>a+x,0);
+  const lines=(h,ids)=>`<div><p class="lab">${h}</p>${arr(ids).filter(i=>QUOTE(i)).map(i=>hold(qchip(i))).join(" ")}</div>`;
+  return `<p class="board-big">${rich(d.s)}</p>
+  <div class="db-line" role="group" aria-label="Tap a place for each person who stands there">${DB_AT.map((t,i)=>`<button type="button" class="db-p" data-act="dbAdd" data-i="${i}" aria-label="${t}: ${v[i]} standing here. Tap to add one"><span class="db-f">${DB_FIG.repeat(v[i])}</span><i aria-hidden="true"></i><b>${t}</b>${n||s.now?`<small>${v[i]}${s.now&&v[i]!==was[i]?` <em>was ${was[i]}</em>`:""}</small>`:""}</button>`).join("")}</div>
+  <div class="row db-r"><span class="seg" role="group" aria-label="Which vote">${segBtns("dbNow",s.now,[[0,"First vote"],[1,"After the argument"]])}</span><button type="button" class="btn sm" data-act="dbUndo"${n?"":" disabled"}>Take one off</button><span class="note">Stand on the line, or tap a place for each person. Give one reason, with a line from the play.</span></div>
+  <div class="xb-rv">${lines("Lines that support it",d.for)}${lines("Lines that push back",d.against)}</div>${d.push?`<p class="db-ask">${rich(d.push)}</p>`:""}
+  <p class="row"><button type="button" class="btn" data-act="clsNew" data-k="debate">Another statement</button></p>`}
+const dbHere=()=>V.dbl;
+ACT.dbAdd=b=>{const s=dbHere(),v=s.v[s.now],i=+b.dataset.i;if(v.reduce((a,x)=>a+x,0)>=36)return toast("That is thirty-six people.");v[i]++;s.last=(s.last||[]).concat(i);rerender();const e=$(`#board .db-p[data-i="${i}"]`);if(e)e.focus({preventScroll:true})};
+ACT.dbUndo=()=>{const s=dbHere(),v=s.v[s.now],l=arr(s.last);let i=l.pop();if(i==null||!v[i])i=v.findIndex(x=>x>0);if(i>=0)v[i]--;rerender()};
+ACT.dbNow=b=>{const s=dbHere();s.now=+b.dataset.v;s.last=[];rerender()};
+
+/* ---------- bingo: pupils copy nine methods into a grid; the caller reads lines that use them ---------- */
+const BG_SKIP=["dialogue","address","rhetoric","absence","perspective","staging"];
+const bgWords=()=>{const n={};QB.forEach(q=>q.ex&&upOk(q)&&arr(q.ex.method).forEach(m=>{if(TERM(m)&&!BG_SKIP.includes(m))n[m]=(n[m]||0)+1}));return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,18).sort((a,b)=>TERM(a).term.localeCompare(TERM(b).term))};
+const bgNew=()=>({up:clsUp(),words:bgWords(),seen:[],hit:[],q:null,show:false});
+const bgS=()=>V.bg&&V.bg.up===clsUp()?V.bg:(V.bg=bgNew());
+const bgPool=s=>QB.filter(q=>q.ex&&upOk(q)&&!s.seen.includes(q.id)&&arr(q.ex.method).some(m=>s.words.includes(m)));
+function bgBoard(){const s=bgS(),q=s.q&&QUOTE(s.q),used=q?arr(q.ex.method).filter(m=>s.words.includes(m)):[],left=bgPool(s).length;
+  return `<div class="bg"><div><p class="lab">${s.seen.length?"The words":"Draw a grid, three by three. Fill it with nine of these."}</p><ul class="bg-w">${s.words.map(m=>`<li class="${s.hit.includes(m)?"hit":""}${s.show&&used.includes(m)?" now":""}">${esc(TERM(m).term)}</li>`).join("")}</ul></div>
+  <div>${q?`<p class="lab">Line ${s.seen.length}. Which of your words does it use?</p><blockquote class="bg-q"><p>${qtext(q)}</p></blockquote><p class="note">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</p>${s.show?`<p class="bg-a" role="status">Cross off ${used.map(m=>`<b>${esc(lc1(TERM(m).term))}</b>`).join(used.length>2?", ":" and ")}.</p>`:""}`:`<p class="bg-how">Listen to each line from the play. If it uses a method on your grid, say where. Three in a row wins, if you can explain all three.</p>`}
+  <p class="row">${q&&!s.show?`<button type="button" class="btn pri" data-act="bgShow">Show the methods</button>`:`<button type="button" class="btn pri" data-act="bgCall"${left?"":" disabled"}>${q?"Call another line":"Call a line"}</button>`}<button type="button" class="btn" data-act="bgAgain">Start again</button></p></div></div>`}
+const lc1=t=>t.charAt(0).toLowerCase()+t.slice(1);
+ACT.bgCall=()=>{const s=bgS(),l=bgPool(s);if(!l.length)return;const q=l[Math.floor(Math.random()*l.length)];s.q=q.id;s.seen.push(q.id);s.show=false;rerender()};
+ACT.bgShow=()=>{const s=bgS();s.show=true;arr(QUOTE(s.q).ex.method).forEach(m=>{if(s.words.includes(m)&&!s.hit.includes(m))s.hit.push(m)});rerender()};
+ACT.bgAgain=()=>{V.bg=bgNew();rerender()};
+{const _bb=boardBody;boardBody=k=>k==="debate"?dbBoard():k==="bingo"?bgBoard():_bb(k)}
 /* ================= THE GLOSSARY, AND NAME THE METHOD =================
    #glossary[.<term>]: every word on the left, grouped by what it helps you to notice, and one of them open on a card at the side. On a
    narrow screen the card opens under the group you tapped. Must know shows TERMS_CORE and Useful shows the rest (the filter finds them all).

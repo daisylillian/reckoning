@@ -67,6 +67,7 @@ src/features/classword.js
 src/features/decoder.js
 src/features/dip.js
 src/features/freeze.js
+src/features/bigboard.js
 src/features/words.js
 src/features/press.js
 src/features/lessons.js

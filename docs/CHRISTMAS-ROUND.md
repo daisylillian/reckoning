@@ -92,7 +92,8 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (64) Act pages as drawn scenes; Freeze frame (game, board, printed storyboard).
 - [x] (65) Question decoder on the question’s own words; tone notes checked against the stage directions; script order checked.
 - [x] (66) Step by step and Test soon use the drawn scenes; the Planner’s example fortnight.
-- [ ] Next: open every Classroom board in Board mode at 1366 and 1920; the games at Stretch; pages that still need a scroll at 1520×650 (Eva’s week, Postcards, 1945 poster, Direct it).
+- [ ] Next: the games at Stretch; pages that still need a scroll at 1520×650 (Eva’s week, Postcards, 1945 poster, Direct it).
+- [x] (67) Every board opened in Board mode at 1366 and 1920 and put right.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

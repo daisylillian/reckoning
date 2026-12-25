@@ -520,6 +520,20 @@ const JOURNEYS = {
       clean(errors); await ctx.close();
     }
   },
+  async "Board mode: every board fills the screen without a scroll, and the arrows work it"() {
+    const { ctx, page, errors } = await fresh(1366); await page.setViewportSize({ width: 1366, height: 768 }); await goto(page, "classroom");
+    const keys = await page.$$eval('#main [data-act="clsPick"]', l => l.map(x => x.dataset.k)); await page.click('#main [data-act="clsBoardMode"]');
+    const at = () => page.evaluate(() => { const b = document.querySelector("#board"); return { k: b.dataset.board, w: b.getBoundingClientRect().width, z: +b.style.zoom, over: b.scrollHeight - b.clientHeight > 2 || b.scrollWidth - b.clientWidth > 2 }; });
+    const seen = [], bad = []; for (let i = 0; i < keys.length; i++) { await page.waitForTimeout(120); const a = await at(); seen.push(a.k); if (a.over || a.w < 1300 || a.z < 1) bad.push(a.k); await page.click('.bd-bar [data-v="1"]'); }
+    ok(new Set(seen).size === keys.length, "Next board goes through them all"); ok(!bad.length, `each one fills the screen and fits${bad.length ? ": not " + bad : ""}`);
+    await page.keyboard.press("Escape"); await page.click('#main [data-act="clsPick"][data-k="hinge"]'); await page.click('#main [data-act="clsBoardMode"]');
+    await page.keyboard.press("PageDown"); ok(await page.locator("#board .cover.shown").count() === 1, "forward shows the answer"); await page.keyboard.press("ArrowLeft"); ok(await page.locator("#board .cover.shown").count() === 0, "back covers it again");
+    const q = await page.textContent("#board .board-big"); for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight"); ok(await page.locator("#board .cover:not(.shown)").count() === 0 && /If many chose/.test(await page.textContent("#board")), "then what each wrong answer tells you"); await page.keyboard.press("ArrowRight"); ok(await page.textContent("#board .board-big") !== q, "forward again asks another question");
+    await page.keyboard.press("Escape"); await page.click('#main [data-act="clsPick"][data-k="debate"]'); await page.click('.db-p[data-i="0"]'); await page.click('.db-p[data-i="0"]'); await page.click('[data-act="dbNow"][data-v="1"]'); await page.click('.db-p[data-i="4"]');
+    ok(/was 2/.test(await page.textContent(".db-line")), "the second vote is set beside the first");
+    await page.click('#main [data-act="clsPick"][data-k="bingo"]'); await page.click('[data-act="bgCall"]'); await page.click('[data-act="bgShow"]'); ok(await page.locator(".bg-w .now").count() > 0, "a called line always uses a word on the wall");
+    clean(errors); await ctx.close();
+  },
   async "games: Who said it? and the ledger"() {
     const { ctx, page, errors } = await fresh();
     await goto(page, "games.who");
