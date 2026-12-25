@@ -82,9 +82,11 @@ Lines tagged with the idea’s id in `QUOTES[].themes` appear on the idea’s pa
 
 ## `context.js`: `CONTEXT`, `DYK`
 ```js
-const CONTEXT=[{id:"titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
-  title:"The Titanic", fact:"…", why:"Why it matters in the play (AO3).", src:"notes"}];
-const DYK=[{id:"d01", sym:"stage", title:"A short title", text:"The fact.", label:"documented"}];   // sym: the stamp drawn beside it (a key of ART.symbol, src/art/45-stamps.js); label: how well documented, for Daisy only (not shown); strings also work. Facts appear on the title page, Context, and one per page as a slip at the foot of most pages
+const CONTEXT=[{id:"c-titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
+ core:1,                 // shows at Must know
+ title:"The Titanic", fact:"What was true.", why:"What it does in the play.",
+ care:"A common overstatement to avoid (Useful).", use:"One sentence with the fact worked in, quoting a bank line."}];
+const BETWEEN=[{y:1926.3, t:"General Strike", c:"c-labour"}];   // the line of years; w:1 and to: for a war, dn:1 to write it below the line
 const DEBATES=[{id:"b1", q:"Was there one Eva Smith?", known:"What the evidence supports.", unknown:"What it does not settle, or what complicates it.", best:"A line you can defend."}];   // Ideas page, one fold each
 const FIXES=[{wrong:"A common mix-up.", right:"The better version (covered in Recall)."}];   // Context page, Common mix-ups
 ```
@@ -219,6 +221,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ## The Christmas-round tools
 - `post.js`: `POST` (`id`, `a` the latest act it needs, `sec`, `h`, `t`, `left`). In `t`, `[right as printed]` and `[wrong>right|where the play says so]`; exactly four errors and at least three sound facts. No quotation marks in the copy, because none of it is from the play. `ADS`: small ads, three a day.
 - `heard.js`: `HEARD` (`q` bank id, `then`, `facts` three, `k` the one that matters, `now`, `use`).
+- `before.js`: `BEFORE` (`a` and `b` bank ids in play order, three `say` with `k` the best and `no` for the others, `wa` and `wb` words worth choosing, `cmp`, `push`, `turn`).
 - `pack.js`: `PACK`, past question id to every bank line that would earn its place. Add a line here when a past question is added. A judgement, never described as AQA's.
 - `actnotes.js`: `ACT_NOTES`, the teacher’s page for each act (`aim`, `read`, `care`, `slips` of `t` and `fix`, `ask`, `go` and `gl`, `light`, `far`). A slip is a pupil’s wrong idea in plain words, without quotation marks.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.

@@ -4761,6 +4761,51 @@ button.ba-card .opt-n{font-family:var(--f-head);font-size:clamp(1.15rem,1.5vw,1.
 @media print{.dy-print{display:block;font:600 20pt/1.2 Georgia,serif;margin:0 0 5mm}.dy-run{grid-template-columns:repeat(4,1fr)!important;gap:5mm}.dy-run li{grid-template-columns:none!important;break-inside:avoid}.dy-dial{width:34mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dy-two{grid-template-columns:1fr 1fr!important;gap:9mm}.dy-line{color:#000}.dy-sheet :is(p,li,span){font-size:10.5pt!important;line-height:1.35!important}.dy-sheet .dy-to b,.dy-steps b{font-size:15pt}.dy-dial{width:30mm}.dy-steps li{padding:1.6mm 0}.dy-two{margin-top:4mm}}
 @media screen and (min-width:1101px){.dy-run li{grid-template-columns:112px 1fr;grid-template-rows:auto;gap:14px;align-items:start}}
 
+/* Context: the line of years, the grouped list and the open card */
+.bw{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:10px;align-items:center;margin:2px 0 14px}
+.bw-end{text-align:center;font-size:max(var(--fmin,0px),.88rem);line-height:1.3;color:var(--muted)}.bw-end p{margin:0}.bw-end b{display:block;font-family:var(--f-head);font-size:1.7rem;line-height:1.1;color:var(--ink)}
+.bw-end span{display:block;height:44px}.bw-end svg{height:44px;width:auto;display:inline-block}
+.bw-in{position:relative;height:128px}
+.bw-cord{position:absolute;left:0;right:0;top:63px;border-top:2px solid var(--red)}
+.bw-line button{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ink);cursor:pointer;position:absolute}
+.bw-line b{font-family:var(--f-head);font-size:1.12rem;font-weight:600;display:block;line-height:1.15}.bw-line span{font-size:max(var(--fmin,0px),.86rem);line-height:1.2;color:var(--muted);display:block}
+.bw-line .bw-p{left:var(--x);transform:translateX(-50%);width:112px;height:58px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1}
+.bw-p.up{top:0;justify-content:flex-end;padding-bottom:9px}.bw-p.dn{top:69px;padding-top:9px}
+.bw-p::after{content:"";position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--paper,var(--bg))}
+.bw-p.up::after{bottom:-10.5px}.bw-p.dn::after{top:-10px}
+.bw-line .bw-war{left:var(--x);width:var(--w);top:0;height:76px;text-align:center;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:26px}
+.bw-war::after{content:"";position:absolute;left:0;right:0;top:57px;height:14px;background:var(--ink)}
+.bw-war span{white-space:nowrap}
+.bw-line button:hover :is(b,span),.bw-line button[aria-current] b{color:var(--red)}
+.bw-p[aria-current]::after{transform:scale(1.5)}.bw-war[aria-current]::after{background:var(--red)}
+/* the bar: three words, a search and the two ways to see the cards, on one line */
+.cx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-top:1px solid var(--rule-2);padding:10px 0 0;margin:0 0 14px}
+.cx-bar .cx-tabs{display:flex;gap:4px 22px;border:0;margin:0}.cx-bar .cx-tab{padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;font-family:var(--f-head);font-size:1.12rem;min-height:34px}
+.cx-bar .cx-tab+.cx-tab{border-left:0}.cx-bar .cx-tab[aria-selected="true"]{background:none;border-color:var(--red);color:var(--ink)}
+.cx-bar .cx-prog{margin:0 0 0 auto;font-family:var(--f-body)}.cx-bar .cx-q{flex:0 1 210px;min-height:36px;margin-left:auto}.cx-bar .cx-prog:not([hidden])+.sr+.cx-q{margin-left:0}.cx-bar .cx-mode{margin-left:0}
+/* the list */
+.cx-list h3{margin:12px 0 4px;font-family:var(--f-head);font-size:1.02rem;font-weight:600;color:var(--ink);line-height:1.25}.cx-list section:first-child h3{margin-top:0}
+.cx-list ul{border:0}
+.cx-list .cx-li{border:0;border-bottom:1px solid var(--rule);background:none;min-height:34px;padding:3px 4px;grid-template-columns:28px minmax(0,1fr) 10px;gap:9px;font-size:max(var(--fmin,0px),.97rem)}
+.cx-list .cx-li[aria-current="true"]{background:var(--card);box-shadow:none;border-color:var(--red);color:var(--red)}
+.cx-list .cx-li-e{width:26px;height:26px}.cx-list .cx-li-m{position:static;width:9px;height:9px;opacity:0}.cx-list .cx-li-m:is(.cx-m1,.cx-m2,.cx-m3){opacity:1}
+/* the card */
+.cx-card{gap:12px}.cx-top .cx-plate{width:64px;height:64px}
+.cx-two{display:grid;gap:14px 30px}.cx-l,.cx-r{display:grid;gap:12px;align-content:start}
+.cx-sum{font-family:var(--f-body);font-size:1.12rem;line-height:1.5}
+.cx-so{background:none;border:0;padding:0}.cx-so p:last-child{line-height:1.5}.cx-lab,.cx-so .cx-lab{color:var(--red);margin:0 0 2px;font-size:1rem;display:block}
+.cx-care{margin:0;line-height:1.45;border-top:1px solid var(--rule-2);padding-top:10px}
+.cx-eg{border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 86%);padding:12px 16px 14px}.cx-eg p:last-child{margin:0;font-family:var(--f-head);font-size:1.18rem;line-height:1.42}
+.cx-dyk{border:0;border-top:1px solid var(--rule-2);background:none;padding:12px 0 0}
+.cx-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border-top:1px solid var(--rule-2);padding-top:10px}
+.cx-foot .cx-use{border:0;padding:0}.cx-foot .cx-use .cx-lab{color:var(--muted)}.cx-foot .cx-nb{margin-left:auto;font-size:1.05rem}
+.ctx-card{transform:none!important;box-shadow:none}.ctx-card .cx-l{margin-bottom:12px}.cx-gh{margin:20px 0 10px}
+@media (min-width:1000px){.cx-wrap{grid-template-columns:286px minmax(0,1fr);gap:30px}.cx-list ul{display:block}.cx-list .cx-li{height:auto}.cx-two{grid-template-columns:1fr 1fr}.cx-open{position:sticky;top:60px}}
+@media (max-width:860px){.bw{grid-template-columns:1fr 1fr}.bw-line{grid-column:1/-1;grid-row:2;overflow-x:auto;padding-bottom:4px}.bw-in{width:900px;margin:0 40px}.bw-end span{display:none}.bw-end b{font-size:1.35rem}
+ .cx-list section{display:contents}.cx-list h3{display:none}.cx-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.cx-list ul{display:flex;gap:6px;overflow:visible;padding:0}.cx-list .cx-li{border:1px solid var(--rule);min-height:40px;padding:5px 10px}.cx-list .note{display:none}
+ .cx-bar .cx-tabs{width:100%;justify-content:space-between}.cx-bar .cx-q{flex:1 1 150px;margin-left:0}}
+@media (max-width:640px){.cx-bar .cx-tab{font-size:1rem;white-space:nowrap}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -6793,17 +6838,17 @@ const RELATIONS=[
 /* WEIGH: a claim that says too much; three lines (qids), two that fit it and one that argues against it (lines[against]); why; a fairer claim */
 const WEIGH=[
 {id:"w01",claim:"Mr Birling is only a comic figure: the play never takes him seriously.",lines:["q11","q12","q22"],against:2,
-why:"The comedy is real, but «my duty to keep labour costs down» is the line that cost Eva her job. Birling’s confidence is funny because the play shows what it costs.",
-fairer:"Birling is comic when he predicts, but Priestley makes the comedy a way of showing that his power is real and his refusal dangerous."},
+why:"He is funny when he talks about the future. But «my duty to keep labour costs down» is what cost Eva her job, and nobody laughs at that.",
+fairer:"Birling’s predictions are comic, but his power over Eva is real, and Priestley makes sure that the audience sees both."},
 {id:"w02",claim:"Sheila’s change is complete by the end of Act 1.",lines:["q32","q30","q59"],against:2,
-why:"In Act 3 she is still thinking: «No, not yet. It’s too soon. I must think.» A promise made in the moment is only the start of a change.",
+why:"In Act 3 she is still thinking: «No, not yet. It’s too soon. I must think.» A promise is where a change starts, and she still has to keep it.",
 fairer:"Sheila begins to change in Act 1, and the rest of the play tests whether she will keep it up."},
 {id:"w03",claim:"Gerald is simply a villain.",lines:["q35","q60","q34"],against:2,
 why:"He rescued her first, and she was «intensely grateful». The harm comes after that, from the power he held and the way he left. The play shows both.",
-fairer:"Gerald does real kindness and then real harm, and the play asks us to hold both in mind."},
+fairer:"Gerald helps Daisy and then hurts her, and an honest answer about him has to include both."},
 {id:"w04",claim:"Mrs Birling is the most responsible person in the play.",lines:["q41","q44","q51"],against:2,
-why:"Her coldness is plain, but the Inspector refuses to rank them: «each of you helped to kill her.» The chain only works because every link matters.",
-fairer:"Mrs Birling’s refusal is the hardest to forgive, but the play is built so that no one is allowed to stand in her shadow."},
+why:"Her coldness is plain, but the Inspector refuses to rank them: «each of you helped to kill her.» Take away any one of them and Eva’s story might have ended differently.",
+fairer:"Mrs Birling’s refusal may be the hardest to forgive, but the Inspector will not let the others hide behind her."},
 {id:"w05",claim:"The Inspector only blames: he gives the family no way forward.",lines:["q51","q31","q54"],against:2,
 why:"«We are members of one body» looks forward. It tells them what to do next, and not only what they did.",
 fairer:"The Inspector blames first, then points to a future in which people look after each other."},
@@ -6812,86 +6857,86 @@ why:"Eric admits he was in a state when «a chap easily turns nasty». The young
 fairer:"The young are more willing to learn, and the play shows them doing harm as well."},
 {id:"w07",claim:"By the end of the play the family is safe.",lines:["q60","q58","q61"],against:2,
 why:"The last call says «a police inspector is on his way here». Just as they relax, the play takes the relief away.",
-fairer:"The family escapes for a moment, and the ending leaves them facing what they cannot escape."},
+fairer:"The family thinks that it has escaped, and Priestley ends the play at the moment when it finds out that it has not."},
 {id:"w08",claim:"Mr Birling controls what happens in the room.",lines:["q13","q10","q21"],against:2,
 why:"The Inspector takes charge: «One person and one line of inquiry at a time.» Birling talks, and the Inspector decides who speaks next.",
-fairer:"Birling starts the evening in charge, and the Inspector takes the control of the room away from him."}
+fairer:"Birling starts the evening in charge, but once the Inspector arrives he can only interrupt."}
 ];
 /* CLINIC: bad (a sentence that says too much), fix (one repair, with a quotation), why (what the repair did) */
 const CLINIC=[
 {id:"c01",bad:"Priestley clearly hates Mr Birling and wants us to hate him too.",
 fix:"Priestley may want us to distrust Birling: his confident «unsinkable, absolutely unsinkable» is proved wrong by history, which undermines his judgement on everything else.",
-why:"The repair drops a claim about Priestley’s feelings, adds a tentative word (may), quotes the line, and says what the line does."},
+why:"We cannot know how Priestley felt. The new version says may, quotes a line, and explains what the line does."},
 {id:"c02",bad:"Sheila always changes after the Inspector arrives.",
 fix:"Sheila seems to change as the evening goes on: her early «I’ll never, never do it again to anybody» is a promise, and her later «No, not yet. It’s too soon. I must think.» suggests she is still working out what it will cost.",
-why:"‘Always’ is replaced by evidence from two moments, and the sentence says what the contrast suggests."},
+why:"‘Always’ cannot be right. Two moments set side by side show the change instead."},
 {id:"c03",bad:"The Inspector is obviously a ghost.",
 fix:"The Inspector may be a ghost, a fraud or a conscience: the play gives us evidence for each, and a name that sounds like ghoul is a hint, not proof.",
-why:"‘Obviously’ is gone. The repair offers the rival readings and treats the evidence as evidence."},
+why:"The play never says what he is, so ‘obviously’ has to go. The new version gives three possibilities and one clue."},
 {id:"c04",bad:"Mrs Birling proves that all rich people are heartless.",
-fix:"Mrs Birling’s «Girls of that class –» shows a person reduced to a category; the play may be suggesting that this habit, more than wealth itself, is what blinds her.",
-why:"One character cannot prove something about everyone. The repair stays with the line and says what it does."},
+fix:"Mrs Birling’s «Girls of that class –» turns a person into a type, and the play may suggest that this habit blinds her more than her money does.",
+why:"One character cannot prove something about everyone. The new version keeps to her and to her words."},
 {id:"c05",bad:"Eric is weak because he drinks.",
 fix:"Eric’s drinking may show a young man with no one to talk to: «you’re not the kind of father a chap could go to when he’s in trouble» points at the family as much as at him.",
-why:"The repair turns a judgement into a reading and brings in the line that explains it."},
+why:"The first version only judges him. The new one asks why he drinks, and finds a line that may answer."},
 {id:"c06",bad:"Gerald is the only one who really loved Eva.",
 fix:"Gerald says Eva was «intensely grateful», which may suggest kindness, but gratitude can also describe a relationship where one person holds all the power.",
-why:"‘Really loved’ is a claim nobody can prove. The repair works from one word and gives two possibilities."},
+why:"Nobody can prove who ‘really loved’ her. The new version looks at one word, grateful, and sees two sides to it."},
 {id:"c07",bad:"The ending proves the Inspector was right about everything.",
-fix:"The final call, announcing that «a police inspector is on his way here», may suggest that the play is not finished with the family: the consequences they escaped are coming back.",
-why:"‘Proves’ and ‘everything’ are too big. The repair makes a smaller claim and ties it to the last line."},
+fix:"The final call, announcing that «a police inspector is on his way here», may suggest that the family has been given one more chance to tell the truth.",
+why:"‘Proves’ and ‘everything’ claim too much. A smaller claim, tied to one line, is stronger."},
 {id:"c08",bad:"Birling is just stupid.",
-fix:"Birling is presented as short-sighted: his claim that a man must «mind his own business» is contradicted by the arrival of the Inspector, so the play makes his philosophy look unworkable, and not only him.",
-why:"‘Stupid’ is a judgement. The repair says what is wrong with his thinking and where the play shows it."},
+fix:"Birling is shown to be short-sighted: he has just said that a man must «mind his own business» when the Inspector arrives and proves that he cannot.",
+why:"‘Stupid’ is an insult and explains nothing. The new version says what is wrong with his thinking, and where we see it."},
 {id:"c09",bad:"The Inspector just wants everyone to feel guilty.",
-fix:"The Inspector’s «each of you helped to kill her» may be designed to make guilt shared and specific, so that nobody can hide in the crowd.",
-why:"‘Just wants’ guesses at a motive. The repair says what the line does to the family and the audience."},
+fix:"The Inspector’s «each of you helped to kill her» shares the blame out, but the word «each» means that nobody can hide in the crowd.",
+why:"‘Just wants’ is a guess about his motive. The new version explains one word that he uses."},
 {id:"c10",bad:"Sheila is a feminist.",
 fix:"Sheila may be presented as a young woman who begins to question the men around her: she tells her father «these girls aren’t cheap labour – they’re people», and nobody has told her to say it.",
-why:"A label is replaced by an action in the text. The word may keeps the reading honest."}
+why:"The label is a modern one, and it does not show anything. The new version points to something that she does."}
 ];
 /* RIVALS: a question, two readings (a and b), and evidence lines each tagged a, b or both with a note */
 const RIVALS=[
 {id:"rv1",q:"Who is the Inspector?",
-a:{label:"One reading: a moral force",text:"He is closer to a conscience than a man: he arrives at the moment the family’s comfort is greatest, knows too much, and speaks for everyone who has no power."},
+a:{label:"One reading: a moral force",text:"He is more like a conscience than a man. He comes when the family is happiest, he knows too much, and he speaks for people who have no power."},
 b:{label:"Another reading: a real police officer",text:"He works like a detective: one person at a time, one line of inquiry, a photograph, a diary. The play may be showing that real officers can be moral too."},
-ev:[{qid:"q18",side:"a",note:"An ‘impression’ of size and purpose describes how he feels to others, not what he is."},
+ev:[{qid:"q18",side:"a",note:"He gives an ‘impression’ of size. The stage direction is about how he seems, and leaves open what he is."},
 {qid:"q21",side:"b",note:"A procedural rule: he sounds like someone who has done this before."},
-{qid:"q51",side:"a",note:"A moral sentence, not a police one: it judges the family and asks them to remember."},
+{qid:"q51",side:"a",note:"No policeman talks like this. He is judging them, and asking them to remember."},
 {qid:"q54",side:"a",note:"Speaks to the audience as much as the family, about a whole society."},
-{qid:"q61",side:"both",note:"A real inspector is on his way, which makes the first one look like a fraud or something else, and the family’s relief look foolish."}]},
-{id:"rv2",q:"Is there one Eva Smith, or several women?",
+{qid:"q61",side:"both",note:"A real inspector is coming. So the first was a fraud, or else he was something much stranger."}]},
+{id:"rv2",q:"How many Eva Smiths were there?",
 a:{label:"One reading: one woman",text:"Eva Smith and Daisy Renton are the same person, whose story is told from five angles. The play makes each link in her chain personal."},
 b:{label:"Another reading: many women",text:"The family may have met different women. The Inspector’s point may be that it does not matter, because there are many women like her."},
 ev:[{qid:"q33",side:"a",note:"A changed name suggests one woman starting again, with the family’s earlier actions still behind her."},
 {qid:"q29",side:"a",note:"A single record of one life, which the family can only hear about."},
-{qid:"q52",side:"b",note:"She becomes a type: ‘millions’ turns one case into a whole class of people."},
-{qid:"q53",side:"b",note:"Moves from this woman to everyone: the audience is asked to think in plurals."},
+{qid:"q52",side:"b",note:"With ‘millions’, one girl becomes a whole class of people."},
+{qid:"q53",side:"b",note:"He has stopped talking about one woman. Every word is ‘their’."},
 {qid:"q31",side:"both",note:"Her death is fixed whichever reading you prefer: it cannot be undone."}]},
 {id:"rv3",q:"Does Sheila really change?",
 a:{label:"One reading: a real change",text:"She acts as well as speaks: she questions her father, returns the ring and stays firm when her parents want to forget."},
-b:{label:"Another reading: a change we cannot count on",text:"Some critics argue that a vow made in a crisis is easy to make. The play leaves open whether she will keep it."},
+b:{label:"Another reading: a change we cannot count on",text:"A promise is easy to make when you are upset. The play ends before we can see whether she keeps it."},
 ev:[{qid:"q26",side:"a",note:"She speaks up for the workers before she knows her own part."},
-{qid:"q37",side:"a",note:"Returning the ring is an action, and it costs her something."},
+{qid:"q37",side:"a",note:"She says this as she returns the ring. It is something she does, and it costs her a good marriage."},
 {qid:"q32",side:"both",note:"A strong promise, which can be read as sincere or as the heat of the moment."},
 {qid:"q59",side:"b",note:"‘Not yet’ is a refusal, and also a sign that she is still working out what to do."},
 {qid:"q56",side:"a",note:"She says this to her parents after the Inspector has gone, so the lesson has outlasted him."}]},
-{id:"rv4",q:"Is Mr Birling a figure of fun, or a real threat?",
+{id:"rv4",q:"How seriously should we take Mr Birling?",
 a:{label:"One reading: a figure of fun",text:"Priestley makes his predictions comically wrong so that the audience stops trusting his opinions."},
-b:{label:"Another reading: a real threat",text:"He has power over wages and over his family, and he uses it to refuse. The comedy covers something serious."},
+b:{label:"Another reading: a real threat",text:"He has power over wages and over his family, and he uses it to refuse. We laugh, and then we see what he can do."},
 ev:[{qid:"q11",side:"a",note:"The ship sank within a fortnight of the play’s evening: the audience laughs at him."},
 {qid:"q12",side:"a",note:"A comic exclamation that shows how he dismisses every warning."},
 {qid:"q22",side:"b",note:"A word like ‘duty’ makes cruelty sound respectable."},
 {qid:"q27",side:"b",note:"A flat refusal with real consequences."},
 {qid:"q10",side:"a",note:"His vanity: the knighthood matters to him more than almost anything."}]},
 {id:"rv5",q:"Is the ending a warning or a promise?",
-a:{label:"One reading: a warning",text:"The family relaxes too soon, and the telephone shows that the lesson may have to be learned again. The cycle could repeat."},
+a:{label:"One reading: a warning",text:"The family relaxes too soon, and the telephone shows that the lesson may have to be learned again. The evening could happen again."},
 b:{label:"Another reading: a promise",text:"Sheila and Eric have learned something that cannot be taken back, and the Inspector’s words stay with the audience."},
-ev:[{qid:"q61",side:"a",note:"The last call may reverse the family’s relief, which suggests the story is not over."},
-{qid:"q60",side:"a",note:"The older people and Gerald are ready to say it is all right: the danger is that they forget."},
-{qid:"q51",side:"b",note:"‘Never forget it’ turns the play into an instruction that outlasts the evening."},
+ev:[{qid:"q61",side:"a",note:"The last call ends the family’s relief. The story is not over."},
+{qid:"q60",side:"a",note:"Gerald and the parents are ready to forget. That is the danger."},
+{qid:"q51",side:"b",note:"‘Never forget it’ is said to the family, but the audience takes it home."},
 {qid:"q57",side:"b",note:"A young woman accepts a share of the blame in plain words."},
-{qid:"q62",side:"both",note:"The curtain falls on guilt and shock, which could be an ending or the start of something."}]}
+{qid:"q62",side:"both",note:"They look guilty at last. It could be the end of something, or the start."}]}
 ];
 
 /* Before and after (games.before): two lines by one person, compared. Engine: src/features/before.js.
@@ -7099,161 +7144,199 @@ const CLS_DEBATES=[
  for:["q40","q41"],against:["q43"],push:"Ask: how do you tell dislike from criticism?"}
 ];
 
+/* CONTEXT: one card for each fact worth knowing (Context page). fact: what was true, in plain words. why: what it does to a line or a moment.
+   care: a common overstatement to avoid (from Useful). use: one sentence with the fact worked in, for pupils to copy the shape of.
+   core: 1 shows at Must know; the rest appear from Useful. Eras: 1912, 1945, priestley, form, after. */
 const CONTEXT=[
 /* 1912: the world of the play */
-{id:"c-titanic",era:"1912",title:"The Titanic",
-fact:"The Titanic sailed on 10 April 1912 and sank on 15 April, in the same spring as the play’s evening.",
-why:"Birling’s claim that the ship is “unsinkable, absolutely unsinkable” is dramatic irony. The boast belongs to Arthur as a character; the play does not claim everyone believed it.",
-src:"notes"},
-{id:"c-class",era:"1912",title:"A rigid class system",
-fact:"Britain in 1912 was sharply divided by class, with domestic service common and wealth and rank shaping almost every opportunity. The Birlings are prosperous business people, not aristocrats, and the Crofts are a wealthier, older business family.",
-why:"Eva’s options are narrow while the Birlings’ are wide. Be careful not to treat the rich as one uniform class: Sybil’s higher background and Birling’s new money pull in different directions.",
-src:"notes"},
-{id:"c-labour",era:"1912",title:"Workers and bosses",
-fact:"Employers had strong leverage over wages, jobs and reputation. Workers could organise and strike, and there were pre-war strikes over pay.",
-why:"Eva’s dismissal for a wage demand dramatises that imbalance. It does not mean unions or labour law did not exist.",
-src:"notes"},
-{id:"c-vote",era:"1912",title:"No vote for women",
-fact:"Women had no vote in UK parliamentary elections in 1912. Women over 30 who met a qualification gained it in 1918, and equal terms with men came in 1928. Many men were also excluded before 1918.",
-why:"Eva has no say in the system that lets her be sacked. But do not paint women as passive: they worked, organised, campaigned and held unequal kinds of consumer and charitable power.",
-src:"notes"},
-{id:"c-welfare",era:"1912",title:"Welfare: something, not enough",
-fact:"Help in 1912 was patchy: old-age pensions, a limited National Insurance scheme (1911), and local and voluntary relief.",
-why:"Do not say there was no help at all. The play’s point is that help depended on judgement, reputation and who counted as deserving, as Sybil’s committee shows.",
-src:"notes"},
+{id:"c-titanic",era:"1912",core:1,title:"The Titanic",
+fact:"The Titanic sailed on 10 April 1912 and sank on 15 April. More than 1,500 people died. The play is set that spring, a few days before the ship sails.",
+why:"Birling calls it “unsinkable, absolutely unsinkable”. The audience knows better, so the first thing it learns about him is that he can be certain and wrong.",
+care:"Many people in 1912 trusted the ship. Birling’s mistake is to be so sure, and to build a speech on it.",
+use:"Birling calls the ship “unsinkable, absolutely unsinkable”, and because the audience knows it sank within two weeks, it starts to doubt his other opinions too."},
+{id:"c-class",era:"1912",core:1,title:"Rich and poor",
+fact:"In 1912 the class you were born into decided most things: your school, your work, whom you married and how long you were likely to live. The Birlings are rich from business. Gerald’s parents are richer still, and have a title.",
+why:"Eva’s choices are few and the Birlings’ are many. That is why one complaint from Sheila can cost Eva her job.",
+care:"The rich were not all alike. Sybil was born higher than her husband, and Birling is nervous about what Gerald’s parents think of the match.",
+use:"Mrs Birling’s phrase “Girls of that class” suggests that she judges Eva by birth, as many comfortable people did in 1912, before she knows anything about her."},
+{id:"c-labour",era:"1912",core:1,title:"Workers and bosses",
+fact:"Factory owners set wages and could dismiss people easily. Workers did join unions and go on strike: the years just before the First World War saw some very large strikes.",
+why:"Eva asks for a little more money and loses her job for it. Birling thinks that he has done nothing unusual, and for 1910 he may be right. That is Priestley’s point.",
+care:"Do not write that workers had no rights or no unions. They had some, and an employer could still win, as Birling does.",
+use:"Birling calls it “my duty to keep labour costs down”, which would have sounded normal to many employers in 1912 and shows how easily unfairness could pass for good sense."},
+{id:"c-vote",era:"1912",core:1,title:"No vote for women",
+fact:"No woman could vote for Parliament in 1912. Some women over 30 could from 1918, and all women over 21 from 1928. Many poorer men could not vote before 1918 either.",
+why:"Eva has no say in the laws that let her be sacked. Sheila has money, but she is expected to marry well and leave business to the men.",
+care:"Women were not helpless. They worked, joined strikes and campaigned for the vote, and Eva leads a strike herself.",
+use:"When Sheila tells her father “these girls aren’t cheap labour – they’re people”, she speaks up on business in 1912, when women had no vote and were expected to leave such things to men."},
+{id:"c-welfare",era:"1912",core:1,title:"Before the welfare state",
+fact:"There was a little help from the state: small pensions for people over 70, and from 1911 some insurance for some workers. For most people out of work there was charity, or the workhouse.",
+why:"Eva cannot claim money when she loses her job. She has to ask, and Mrs Birling is able to say no.",
+care:"Do not write that there was no help at all. There was some, but it missed people like Eva.",
+use:"Eva has to beg a committee for help because there was no welfare state in 1912, so when Mrs Birling says “I accept no blame for it at all”, she is refusing the last person Eva could ask."},
 {id:"c-charity",era:"1912",title:"Charity and the deserving poor",
-fact:"Relief often depended on committees deciding who deserved help, and on respectable manners, class assumptions and reputation.",
-why:"Sybil’s committee shows charity as discretion, not entitlement. “Girls of that class” is the sound of that discretion going wrong.",
-src:"notes"},
-{id:"c-respect",era:"1912",title:"Respectability",
-fact:"Reputation was a form of capital. Honours, offices and a spotless name mattered to people like the Birlings, and scandal could cost them.",
-why:"Birling’s hope for a knighthood and Sybil’s pride in her committee both explain why the family fears exposure more than guilt.",
-src:"notes"},
-{id:"c-unmarried",era:"1912",title:"Pregnancy and the double standard",
-fact:"An unmarried pregnancy carried material and reputational costs far heavier for the woman than for the man.",
-why:"Eva’s need for help is urgent; Eric’s exposure is mostly social. Sybil’s demand that the father be blamed is also a demand from inside a system that rarely did.",
-src:"notes"},
-{id:"c-service",era:"1912",title:"Domestic service",
-fact:"Service was a major source of work, and servants addressed employers in set polite forms.",
-why:"Edna’s “Please, sir” shows a hierarchy in two words. Her relative silence is an index of class-based invisibility, not proof of what she thinks.",
-src:"notes"},
+fact:"Charities were often run by committees of well-off volunteers. They decided who deserved help. Good manners and a good name could matter as much as need.",
+why:"Mrs Birling turns Eva away because she dislikes her manner and does not believe her story. She calls that doing her job properly.",
+care:"Many charity workers were kind, and many people depended on them. The play attacks the power to refuse.",
+use:"Priestley shows charity as a kind of judgement: Mrs Birling cannot believe that “a girl of that sort would ever refuse money”, so Eva’s honesty counts against her."},
+{id:"c-respect",era:"1912",title:"A good name",
+fact:"People like the Birlings lived by their reputation. An honour such as a knighthood raised a family, and a scandal could finish its hopes.",
+why:"Birling expects “Just a knighthood” at the start, and by Act 3 he seems more upset about losing it than about Eva.",
+care:"It was not only vanity. A lost name could mean lost business, which is why the family fears the newspapers.",
+use:"Eric asks “What does it matter now whether they give you a knighthood or not?”, and the question shows how far his father cares about his name in a society that ran on reputation."},
+{id:"c-unmarried",era:"1912",core:1,title:"A child outside marriage",
+fact:"An unmarried woman who was expecting a child could lose her work, her room and her good name. The father often lost nothing.",
+why:"It explains why Eva is desperate by the spring of 1912, and why everyone in the room is so slow to say plainly what has happened.",
+care:"Mrs Birling does say that the father should be made to pay. She stops saying it when she learns who he is.",
+use:"Mrs Birling says “Go and look for the father of the child”, yet in 1912 it was nearly always the woman who paid, as Eva does."},
+{id:"c-service",era:"1912",title:"Servants",
+fact:"Domestic service was one of the commonest jobs for women. Servants lived in the house, worked long hours and called their employers Sir and Ma’am.",
+why:"Edna clears the table while the family celebrates, and nobody asks what she thinks. She is a young working woman, in the house where Eva’s story is being told.",
+care:"We are never told Edna’s opinion. Say that the play leaves her silent, and do not guess at her thoughts as if they were facts.",
+use:"Edna’s “Please, sir, an inspector’s called” is one of the few things she says, and her polite silence reminds the audience how many people the Birlings do not notice."},
 
 /* 1945: the world of the audience */
-{id:"c-written",era:"1945",title:"When it was written and first staged",
-fact:"The Priestley Society dates the writing to 1944 (accounts differ between autumn 1944 and winter 1944 to 1945). It was first staged in the Soviet Union in 1945 and in London at the New Theatre in October 1946.",
-why:"Distinguish setting (1912), composition (1944 to 1945) and first performance (1945 to 1946). Some sources give 1945 as the writing date: treat that as the first-production year.",
-src:"notes"},
-{id:"c-wars",era:"1945",title:"Thirty-three years and two world wars",
-fact:"Between the play’s setting and its first audiences came the First World War (1914 to 1918) and the Second (1939 to 1945).",
-why:"Birling’s “fiddlesticks!” about war and his talk of a peaceful 1940 are exposed twice over. The audience sees the irony and feels the cost.",
-src:"notes"},
-{id:"c-beveridge",era:"1945",title:"Beveridge and the welfare state",
-fact:"The Beveridge Report appeared in 1942, and a coalition White Paper on health followed in 1944. Labour won the 1945 general election by a landslide. The NHS began on 5 July 1948, after the play’s first London staging.",
-why:"The play belongs to a moment of debate about rebuilding. Never describe the NHS as an established 1945 institution.",
-src:"notes"},
-{id:"c-women-war",era:"1945",title:"Women and the war",
-fact:"By 1945 many women had done war work and served in the forces.",
-why:"Sheila’s growing independence would land differently for an audience that had seen women take on new roles. This supports a reading; it does not prove the play is only about gender.",
-src:"notes"},
-{id:"c-warning",era:"1945",title:"A warning for the peace",
-fact:"The play looks back to 1912 from 1945, and was written while people were debating what kind of country should follow the war.",
-why:"The Inspector’s warning of “fire and blood and anguish” can be heard as a warning against repeating the pre-war mistakes. Treat this as an interpretation, since a warning to avoid a third war is one reading among compatible others.",
-src:"notes"},
+{id:"c-written",era:"1945",core:1,title:"Written in 1945, set in 1912",
+fact:"Priestley wrote the play in the winter of 1944 to 1945, as the Second World War was ending. It was first acted in the Soviet Union in 1945, and in London in October 1946.",
+why:"There are two dates to use: the year the family lives in, and the year the audience lives in. Most of the play’s irony comes from the gap between them.",
+care:"Some books say 1944 and some say 1945. Either is safe if you say that it was written at the end of the war.",
+use:"Priestley sets the play in 1912 but writes it in 1945, so the Inspector’s “We are members of one body” is really aimed at people deciding what to do after a war."},
+{id:"c-wars",era:"1945",core:1,title:"Two world wars",
+fact:"The First World War lasted from 1914 to 1918 and the Second from 1939 to 1945. Both fell between the evening in the play and the first performance.",
+why:"Birling says “fiddlesticks” to the idea of war, and imagines a peaceful 1940. Many of the people watching had lost someone.",
+care:"In 1912 plenty of sensible people hoped that there would be no war. The audience minds how lightly he says it.",
+use:"Birling’s “fiddlesticks!” would have angered an audience in 1946, because they had lived through the two wars he laughs at."},
+{id:"c-beveridge",era:"1945",core:1,title:"Voting for a new country",
+fact:"In 1942 the Beveridge Report planned a welfare state to look after people from birth to death. In July 1945 the Labour Party won a huge election victory by promising to build it. The NHS opened in 1948.",
+why:"The play asks the question that the country had just voted on: do we look after each other, or only ourselves?",
+care:"The NHS did not exist when the play was written. Write that people were hoping for it.",
+use:"“We are responsible for each other” would have sounded like the choice that voters had just made in 1945, when they elected a government that promised a welfare state."},
+{id:"c-women-war",era:"1945",title:"Women after the war",
+fact:"By 1945 millions of women had worked in factories, on farms and in the armed forces.",
+why:"An audience that had seen women do these jobs might be quicker to side with Sheila when she argues with her father and hands back the ring.",
+care:"This is a reading of how people may have felt. Use may or might.",
+use:"Sheila’s “No, not yet. It’s too soon. I must think.” may have pleased women in 1946 who had spent the war making decisions for themselves."},
+{id:"c-warning",era:"1945",title:"A warning about the peace",
+fact:"After the First World War people were promised a better country, and many got unemployment and then another war. In 1945 they were afraid that it would happen again.",
+why:"The Inspector says that people who will not learn will be taught in “fire and blood and anguish”. In 1912 that is a prophecy. In 1945 it is a memory.",
+care:"Some people hear the two world wars in this line, and some hear a warning about a third. Both are readings.",
+use:"The Inspector’s “fire and blood and anguish” sounds like a prophecy to the Birlings and a memory to the audience, who had been through it twice."},
 
 /* Priestley */
-{id:"c-ww1",era:"priestley",title:"A soldier and a survivor",
-fact:"Priestley served in the First World War, was wounded in 1916 and gassed in 1917.",
-why:"His experience gives weight to his concern for shared suffering, though it does not explain every choice in the play.",
-src:"notes"},
+{id:"c-ww1",era:"priestley",title:"A soldier",
+fact:"Priestley joined the army in 1914, a month after the war began. He was badly wounded in 1916, and he lost many of his friends.",
+why:"He had seen what happens when comfortable men are wrong about war. Birling is one of those men.",
+care:"His life helps to explain the play, but it does not prove what a line means. Start from the line.",
+use:"Priestley had fought in the First World War, which may be why he makes Birling dismiss the idea with a silly word like “fiddlesticks!”."},
 {id:"c-journey",era:"priestley",title:"English Journey",
-fact:"English Journey (1934) documented social contrasts and deprivation across England.",
-why:"Useful background for the play’s picture of comfortable people insulated from other people’s lives.",
-src:"notes"},
-{id:"c-postscripts",era:"priestley",title:"The Postscripts",
-fact:"In 1940 Priestley’s BBC Postscripts combined wartime encouragement with arguments for social change.",
-why:"The Inspector’s moral address shares interests with Priestley’s broadcasting. Do not claim every word the Inspector says is Priestley speaking directly.",
-src:"notes"},
-{id:"c-commonwealth",era:"priestley",title:"Common Wealth",
-fact:"Common Wealth was formed in July 1942, and Priestley was its first chairman. The Priestley Society says he was not a member of the Labour Party.",
-why:"His socialism was wider than a Labour label. Say the Inspector’s ethic resonates with social democracy or socialism, without claiming the play is a party manifesto.",
-src:"notes"},
+fact:"In 1933 Priestley travelled round England and wrote a book about it, English Journey (1934). He described towns where the work had gone and people had been left with nothing.",
+why:"The Inspector’s “millions and millions and millions of Eva Smiths and John Smiths” sounds like a man who has met some of them.",
+use:"When the Inspector speaks of “millions and millions and millions of Eva Smiths”, Priestley may be remembering the poor towns that he described in English Journey."},
+{id:"c-postscripts",era:"priestley",title:"A voice on the radio",
+fact:"In 1940 Priestley gave short talks on BBC radio after the Sunday news. Millions listened. He cheered people up, and he also said that the country must be fairer after the war.",
+why:"The Inspector’s last speech is close to a radio talk: short sentences, plain words, and “we” in place of “you”.",
+care:"The Inspector is a character. Say that he shares Priestley’s ideas, not that he is Priestley.",
+use:"The Inspector’s short, plain sentences, such as “We don’t live alone”, sound like the radio talks in which Priestley asked wartime listeners to think about each other."},
+{id:"c-commonwealth",era:"priestley",title:"Priestley’s politics",
+fact:"Priestley was a socialist: he believed that a country should share its wealth and look after everyone. In 1942 he helped to start a new party called Common Wealth.",
+why:"Birling laughs at “community and all that nonsense”. Priestley gives the views he disliked to the character who is always wrong.",
+care:"He was not writing for the Labour Party. Call his ideas socialist, and avoid saying that the play is propaganda.",
+use:"Priestley was a socialist, so it is no accident that the man who sneers at “community and all that nonsense” is also the man who is wrong about everything else."},
 {id:"c-bradford",era:"priestley",title:"Brumley and Bradford",
-fact:"Brumley is fictional, and Bradford’s industrial life helped shape Priestley’s imagination. He began work as a clerk in the wool trade.",
-why:"The setting gives Birling’s factory a realistic place to be in, and shows an author who knew what a mill town was like.",
-src:"notes"},
+fact:"Brumley is an invented town. Priestley grew up in Bradford, a real mill town in the north of England, and his first job was as a clerk in a wool firm.",
+why:"He knew men like Birling, and he knew who worked for them. The factory never appears on stage, but it pays for everything on it.",
+use:"Priestley grew up in a mill town, so he understood the men who talked of “lower costs and higher prices” and the people whose wages were the costs."},
 
 /* Form */
 {id:"c-morality",era:"form",title:"Morality play",
-fact:"A form in which a visitor exposes wrongdoing, characters embody ideas and the audience is taught how to live.",
-why:"The Inspector brings judgement to a household and the play ends with a warning. The characters stay individual, and the Inspector stays uncertain, so use the label as one lens, not the whole explanation.",
-src:"notes"},
+fact:"In the Middle Ages, morality plays taught people how to live. A character was tempted, did wrong, and was given a chance to be sorry.",
+why:"Each of the family is shown a wrong and offered that chance. Sheila and Eric take it. Their parents do not.",
+care:"The Birlings are more than examples of sins. Say that the play borrows from morality plays.",
+use:"Like a character in a morality play, Sheila is offered the chance to be sorry and takes it: “I’ll never, never do it again to anybody.”"},
 {id:"c-wellmade",era:"form",title:"Well-made play",
-fact:"A nineteenth-century model of tight plotting: secrets, timed entrances, reversals and an apparent solution.",
-why:"Priestley uses its pleasures and then unsettles its tidy ending. The doorbell, the photograph and the telephone are all well-made-play machinery turned to a moral purpose.",
-src:"notes"},
-{id:"c-thriller",era:"form",title:"Detective thriller",
-fact:"The play has an investigator, clues, suspects and a twist.",
-why:"The twist changes the question from ‘Who did it?’ to ‘What have they done, and does guilt need a court?’",
-src:"notes"},
-{id:"c-time",era:"form",title:"A time play, perhaps",
-fact:"Priestley wrote other plays about time, and the ending has a circular effect.",
-why:"Recurrence, prophecy and a second chance are all possible readings. Do not call it a confirmed time loop.",
-src:"notes"},
-{id:"c-domestic",era:"form",title:"Domestic realism with an uncanny edge",
-fact:"A recognisable evening, real objects and social rituals, interrupted by knowledge no visitor should have.",
-why:"The play is neither plainly supernatural nor plainly realist. That mix is why people argue about the Inspector.",
-src:"notes"},
+fact:"In the nineteenth century, popular plays followed a pattern: a comfortable room, a secret, well-timed entrances, and an ending that tied everything up.",
+why:"Priestley uses the pattern, with a doorbell, a photograph and a telephone. Then he refuses to tie up the ending.",
+use:"The doorbell interrupts Birling just after he says that “a man has to mind his own business”, which is the kind of perfectly timed entrance that well-made plays are known for."},
+{id:"c-thriller",era:"form",core:1,title:"Detective story",
+fact:"An inspector arrives, asks questions, and gets each suspect to confess. Audiences in the 1940s loved detective stories and knew how they worked.",
+why:"In most detective stories one person did it. Here everybody did, and nothing they did was a crime that the police could charge them with, apart from what Eric did.",
+use:"Priestley uses a detective story but changes the answer: the Inspector tells the family that “each of you helped to kill her”, so there is no single culprit to blame."},
+{id:"c-time",era:"form",title:"Plays about time",
+fact:"Priestley was fascinated by time, and wrote several plays that bend it. In one of them the evening starts again at the end, and goes differently.",
+why:"The last telephone call sends the evening back to its beginning. The Birlings may have to go through it again, and could behave differently.",
+care:"The play never says that time has looped. Offer it as a possible reading.",
+use:"One reading of the last call, that “a police inspector is on his way here”, is that time has given the family a second chance and they have already wasted it."},
+{id:"c-domestic",era:"form",title:"An ordinary room, a strange visitor",
+fact:"The set is realistic: a dining table, port glasses, a fire. The Inspector is not. He knows things that no policeman could, and nobody can find out where he came from.",
+why:"Because the room is so solid, he seems stranger. It keeps the audience asking who he is.",
+use:"The solid furniture makes the Inspector’s “disconcerting habit of looking hard” more unsettling, because everything else in the room is so ordinary."},
 {id:"c-three-times",era:"form",title:"Three kinds of time",
-fact:"Stage present: one evening in one room. Earlier events: reconstructed through reports, with no acted flashbacks. Historical hindsight: an audience that knows what 1912 did not.",
-why:"Keep order of events separate from order of revelation. We learn Birling, Sheila, Gerald, Sybil, Eric, which is not the order they happened, and not in order of blame.",
-src:"notes"},
-{id:"c-daldry",era:"after",title:"Daldry’s 1992 production",
-fact:"Stephen Daldry’s National Theatre revival used Ian MacNeil’s exposed house set against a larger landscape and community.",
-why:"That is a later director’s interpretation, not a stage direction from Priestley. When you write about stagecraft, separate what the script asks for from what a production adds.",
-src:"notes"},
+fact:"One evening passes on stage. The family talks about the last two years. The audience knows the next thirty-three.",
+why:"We never see Eva’s story. We hear it in pieces, and in a different order from the one in which it happened: Eric met her before she went to Mrs Birling, but we hear his part last.",
+use:"The Inspector takes “One person and one line of inquiry at a time”, so the audience puts two years of Eva’s life together during a single evening."},
+{id:"c-daldry",era:"after",title:"The 1992 production",
+fact:"In 1992 the director Stephen Daldry put the Birlings in a tiny house on stilts above a dark, rainy street. Poor people stood outside and watched. At the end the house fell apart.",
+why:"It turned an idea in the play into a picture: the family is up above everyone else, and not as safe as it looks.",
+care:"That was Daldry’s idea. If you write about staging, make it clear whether it comes from Priestley’s script or from a production.",
+use:"In Stephen Daldry’s production the house collapses, which makes a picture of what Priestley’s last stage direction does in words: “As they stare guiltily and dumbfounded, the curtain falls.”"},
 {id:"c-1946",era:"after",title:"London, 1946",
-fact:"The British premiere was at the New Theatre, London, in October 1946, after Labour’s election victory and before the NHS began.",
-why:"A British audience could hear the play as live politics. The 1946 production reportedly kept lighting more naturalistic than the script’s pink-to-harder shift.",
-src:"notes"}
+fact:"The first London performance was in October 1946. The war had been over for a year. Food was still rationed, and streets still had gaps where the bombs had fallen.",
+why:"The audience walked in from that and saw a family with port, dessert and a full table.",
+use:"In 1946, when food was still rationed, a room described as “substantial and heavily comfortable” may have made the audience envious before it made them critical."}
+];
+
+/* BETWEEN: the years that the audience knows and the family does not (the line across the top of Context).
+   {y: year as a number, from which its place on the line is worked out; t: what happened; c: the card it opens; w: a war, with its last year; dn: written below the line} */
+const BETWEEN=[
+{y:1912.3,t:"The Titanic sinks",c:"c-titanic"},
+{y:1914.6,to:1918.9,t:"First World War",c:"c-wars",w:1},
+{y:1918.1,t:"Some women get the vote",c:"c-vote",dn:1},
+{y:1926.3,t:"General Strike",c:"c-labour"},
+{y:1928.5,t:"All women over 21 can vote",c:"c-vote",dn:1},
+{y:1933.7,t:"Millions out of work",c:"c-journey"},
+{y:1939.7,to:1945.6,t:"Second World War",c:"c-wars",w:1},
+{y:1945.6,t:"A vote for a welfare state",c:"c-beveridge",dn:1}
 ];
 
 /* ctx: the context card a fact also sits on, as Hereafter's cards each carry a Did you know (12 Dec 2026) */
 const DYK=[
-{id:"d01",ctx:"c-written",sym:"signpost",title:"Premiered in Moscow",text:"This very British play first reached audiences in the Soviet Union, in Moscow and Leningrad in 1945, before its London opening in October 1946. Priestley had not been able to find a suitable London theatre.",label:"documented"},
+{id:"d01",ctx:"c-written",sym:"signpost",title:"Premiered in Moscow",text:"The first audiences were in the Soviet Union, in Moscow and Leningrad in 1945. Priestley could not find a free theatre in London, so it opened there more than a year later.",label:"documented"},
 {id:"d02",ctx:"c-1946",sym:"hood",title:"Obi-Wan on the Birlings",text:"Alec Guinness played Eric in the 1946 London production, with Ralph Richardson as the Inspector.",label:"documented"},
-{id:"d03",ctx:"c-thriller",sym:"scarf",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. In a later interview he recalled devoted fans coming repeatedly, then going out for cigarettes whenever he left the stage, to the irritation of the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
-{id:"d04",ctx:"c-bradford",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so even the author’s familiar name has a backstory.",label:"documented"},
-{id:"d05",ctx:"c-respect",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. It is a good contrast with a status-hungry businessman, but not proof that Birling is a disguised self-portrait.",label:"documented"},
+{id:"d03",ctx:"c-thriller",sym:"scarf",title:"The Doctor investigates",text:"Tom Baker played Inspector Goole in 1987. He later said that his Doctor Who fans came night after night, and went out for a cigarette whenever he left the stage, which annoyed the rest of the cast.",label:"The casting is documented; the audience behaviour is Baker’s own entertaining recollection."},
+{id:"d04",ctx:"c-bradford",sym:"nib",title:"The B in J. B.",text:"He was born John Priestley and added Boynton later, so half of the famous initials was his own idea.",label:"documented"},
+{id:"d05",ctx:"c-respect",sym:"hat",title:"He turned down what Birling craves",text:"Priestley declined a knighthood and a peerage, though he accepted the Order of Merit in 1977. Compare him with Birling, who can hardly wait for his.",label:"documented"},
 {id:"d06",ctx:"c-postscripts",sym:"mic",title:"The steaming pie",text:"In his BBC broadcast of 29 September 1940, Priestley described a Bradford pie shop that survived an air raid. Its permanently steaming display pie became an image of ordinary life carrying on. He found out the secret of the steam and never told his listeners.",label:"documented"},
 {id:"d07",ctx:"c-wellmade",sym:"stage",title:"He saved a show by acting in it",text:"In 1938 Priestley stepped into his own comedy When We Are Married when Frank Pettingell was hurt in a car accident. He played Ormonroyd, a drunken photographer, and Bradford’s archive keeps the slip announcing the change.",label:"documented"},
-{id:"d08",ctx:"c-time",sym:"book",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971, a reminder that he wrote far beyond earnest family interrogations.",label:"documented"},
+{id:"d08",ctx:"c-time",sym:"book",title:"Snoggle",text:"His bibliography includes a children’s science-fiction book called Snoggle, published in 1971. It is about children who find a creature from another planet.",label:"documented"},
 {id:"d09",ctx:"c-journey",sym:"books",title:"A library he opened himself",text:"Bradford’s J. B. Priestley Library was opened by its namesake in 1975. The archive keeps scripts, letters, photographs and some of his distinctive pipes.",label:"documented"},
-{id:"d10",ctx:"c-daldry",sym:"lamp",title:"York had it first",text:"The famous 1992 revival had a less famous predecessor: lighting designer Rick Fisher records that Daldry, MacNeil and he worked on a 1989 Theatre Royal York production first, in which the raised house already appeared.",label:"documented"},
-{id:"d11",ctx:"c-domestic",sym:"rain",title:"The rain that got phone calls",text:"Designers and production managers from around the world contacted the team to ask how the onstage rain worked. That belongs to Daldry’s production, not to Priestley’s script.",label:"documented (producer’s recollection)"},
-{id:"d12",sym:"stilts",title:"The same house in 2018",text:"A 2018 report says the touring production was still using the house built in 1992, extensively refurbished, with its hydraulics replaced several times. It is a dated report, not a claim about today.",label:"documented (dated report)"},
-{id:"d13",sym:"music",title:"Piano and cello",text:"The original National Theatre music budget stretched to two instruments: Stephen Warbeck chose piano and cello for the Lyttelton run, and a trumpet player and percussionist were added in the larger Olivier Theatre.",label:"documented"},
+{id:"d10",ctx:"c-daldry",sym:"lamp",title:"York had it first",text:"The famous 1992 production had a smaller first try. The lighting designer Rick Fisher remembers that the same team staged the play at the Theatre Royal, York, in 1989, and the raised house was already there.",label:"documented"},
+{id:"d11",ctx:"c-domestic",sym:"rain",title:"The rain that got phone calls",text:"It rains on stage in Stephen Daldry’s production, and theatres all over the world rang up to ask how it was done. There is no rain in Priestley’s script.",label:"documented (producer’s recollection)"},
+{id:"d12",sym:"stilts",title:"The same house in 2018",text:"In 2018 the touring production was still using the house built in 1992, repaired many times. The machinery that makes it fall had been replaced more than once.",label:"documented (dated report)"},
+{id:"d13",sym:"music",title:"Piano and cello",text:"At first the National Theatre’s 1992 production could afford two musicians. The composer, Stephen Warbeck, chose a piano and a cello. A trumpet and drums joined when it moved to a bigger stage.",label:"documented"},
 {id:"d14",sym:"rosette",title:"Awards on both sides of the Atlantic",text:"The revival won the 1993 Olivier Award for Best Revival and the 1994 Tony Award for Best Revival of a Play.",label:"documented"}
 ];
 
+/* DEBATES: questions the play leaves open. known: what the play shows; unknown: what it does not settle; best: a view you could defend. */
 const DEBATES=[
-{id:"b1",q:"Was there one Eva Smith?",known:"Each person admits specific conduct towards a young woman, but the Inspector controls the photograph, and Gerald and Eric are not shown one. The family later suggests there were several women.",unknown:"Whether there were several women, or whether every episode involved the same one.",best:"Responsibility can survive uncertainty about whether the investigation describes one life or several."},
-{id:"b2",q:"Is the Inspector a ghost, a fraud, a police officer, a conscience or a time traveller?",known:"He says he is an inspector. Official enquiries cast doubt on this. He seems to know extraordinary details, and the final call eerily repeats his warning of an inquiry.",unknown:"Any single literal explanation.",best:"His job is to expose the weakness of legalistic and reputational ideas of guilt, and the unresolved question keeps the challenge alive."},
-{id:"b3",q:"Is Priestley simply attacking capitalism?",known:"Evidence for: the employer’s profit sums, disposable labour, class-insulated wealth and the failures of private charity.",unknown:"Gerald’s kindness is genuine though compromised, privileged Sheila and Eric can learn, and the Inspector argues for interdependence, not a detailed programme.",best:"The drama criticises a possessive, status-centred individualism and argues for obligations that no market and no family can contain."},
-{id:"b4",q:"Are the young automatically virtuous?",known:"Sheila and Eric each harm Eva gravely.",unknown:"Whether age alone explains who learns.",best:"No. What separates them is their capacity to face responsibility after disclosure. The old and young contrast is a dramatic pattern, not a law."},
-{id:"b5",q:"Is Mrs Birling crueller than Arthur or Eric?",known:"They harm in different domains: employment, welfare, sexuality, family.",unknown:"Which harm is ‘worst’.",best:"Rankings replace analysis with judgement. Ask who had which power, what harm was foreseeable and how each person reacts."},
-{id:"b6",q:"Does the ending make the Inspector irrelevant, or prove he was supernatural?",known:"The hospital check invalidates a claimed earlier death, not the admitted conduct. The final call reports a new death and a new inquiry.",unknown:"Whether the same woman lived and died twice, or whether Goole existed outside time.",best:"Neither follows. The call can be read as warning, uncanny recursion or judgement, and the audience cannot see what anyone will do next."}
+{id:"b1",q:"Was there one Eva Smith?",known:"Each of the family admits to harming a young woman. But the Inspector shows the photograph to one person at a time, and never to Gerald or Eric. Later the family wonders whether there were several women.",unknown:"Whether all five knew the same one.",best:"It makes little difference to their guilt. Five women treated like this would be worse than one, not better."},
+{id:"b2",q:"Is the Inspector a ghost, a fraud, a policeman or a conscience?",known:"He says that he is a police inspector, and the police say that he is not. He knows things that nobody has told him. He warns the family, and then the telephone rings with the same news.",unknown:"Who he was. No explanation fits everything.",best:"What he does matters more than who he is. He makes people look at what they did, and that still works after they stop believing in him."},
+{id:"b3",q:"Is Priestley simply attacking the rich?",known:"The employer thinks about costs, a shop sacks a girl to please a customer, and a charity turns her away. The rich come out of it badly.",unknown:"How far he would go. Gerald is sometimes kind, and Sheila and Eric are rich and can learn. The Inspector gives them an idea to live by, and no political plan.",best:"He attacks a way of thinking, in which people look after themselves and call it good sense. The rich can afford to think like that."},
+{id:"b4",q:"Are the young better than the old?",known:"Sheila and Eric are sorry, and their parents are not. But Sheila had Eva sacked, and Eric did her the worst harm of all.",unknown:"Whether being young is the reason. Gerald is young too, and he goes back to the way he was.",best:"They are not better people, but they are better at being told. That gives Priestley his hope."},
+{id:"b5",q:"Who is most to blame?",known:"Each of them had a different kind of power over Eva: wages, a customer’s complaint, money and a home, a man’s strength, a charity’s help.",unknown:"Whether harms so different can be put in order. Most people try.",best:"Choose your own test, such as who had the most power, who could have guessed the result, or who is sorry. Then say who comes off worst by it."},
+{id:"b6",q:"What does the last telephone call mean?",known:"No girl had died when Gerald rang the hospital. Then a girl dies, and a real inspector is sent. The family’s actions were never in doubt.",unknown:"Whether time has gone back, or this is chance, or a judgement.",best:"It takes away the family’s excuse. They were relieved for the wrong reason, and now they will be asked again."}
 ];
 
+/* FIXES: things pupils often get wrong, with a better version */
 const FIXES=[
-{wrong:"Eva definitely dies before the action starts.",right:"The Inspector says she has died; the infirmary denies a recent matching death; the last call reports another death."},
-{wrong:"The Inspector shows everyone the same photograph.",right:"Photos are shown selectively. Gerald and Eric are not shown one, and whether different photographs exist is conjecture."},
-{wrong:"Gerald only exploits Daisy.",right:"He protects and supports her while controlling resources and ending the affair, inside an unequal relationship."},
-{wrong:"Eric’s encounter is fully described, or proved consensual.",right:"The text describes drunken intimidation and unclear memory. Coercion is evident; the further details are not."},
-{wrong:"All the young are good and all the old are bad.",right:"Sheila and Eric are guilty but responsive. Arthur and Sybil mostly protect appearances. Gerald complicates the pattern."},
-{wrong:"There was no welfare at all in 1912.",right:"Help existed (pensions, early national insurance, charity) but coverage and access were incomplete."},
-{wrong:"The play was written after the NHS was founded.",right:"It was first staged in 1945. The NHS opened in 1948."},
-{wrong:"The last call solves the mystery.",right:"It renews the investigation and leaves identity, cause and future conduct open."},
-{wrong:"The Titanic prediction proves Birling is wrong about everything.",right:"It exposes the danger of turning experience into certainty. His moral ideas have to be argued against, not dismissed by one factual error."}
+{wrong:"Eva dies before the play starts.",right:"The Inspector says that she has. Later the hospital says that no girl has died there that day, and then a call reports a death. We cannot be sure."},
+{wrong:"The Inspector shows everyone the photograph.",right:"He shows it to Birling, Sheila and Mrs Birling, one at a time. He does not show it to Gerald or Eric."},
+{wrong:"Gerald only used Daisy.",right:"He did help her, and he was fond of her. He also held all the power, and he ended it when it suited him."},
+{wrong:"Eric and Eva had a love affair.",right:"He was drunk and forced his way into her room. He says himself that he hardly remembers it. Be plain about this."},
+{wrong:"All the young are good and all the old are bad.",right:"Sheila and Eric did great harm, and then learned from it. Gerald is young and does not."},
+{wrong:"There was no help for the poor in 1912.",right:"There were small pensions, some new insurance and a lot of charity. It did not reach everyone."},
+{wrong:"The play was written after the NHS began.",right:"It was written in 1945. The NHS opened in 1948."},
+{wrong:"The last call solves the mystery.",right:"It opens the whole question again. We never find out who the Inspector was."},
+{wrong:"Birling is wrong about the Titanic, so he is wrong about everything.",right:"It makes us doubt him. You still have to show why his ideas about people are wrong."}
 ];
 
 /* A stage direction beside each page's name: the page as it would be written in a script. Keyed by the page name, as PHRASES is.
@@ -12717,52 +12800,54 @@ function dykSlip(r){
   const ns=$(".nextstep",m);if(ns)ns.insertAdjacentHTML("beforebegin",html);else m.insertAdjacentHTML("beforeend",html)}
 /* common mix-ups: {wrong, right} */
 const fixHTML=f=>`<li class="fix"><p class="fix-wrong"><span class="badge lab-note">Mix-up</span> ${rich(f.wrong||"")}</p><p class="fix-right"><b>Better:</b> ${cover(rich(f.right||""))}</p></li>`;
-const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)} <span class="ao-tag">AO3</span></h4><p class="fact">${rich(c.fact||"")}</p>${c.why?`<p class="why"><b>Why it matters in the play:</b> ${rich(c.why)}</p>`:""}</article>`;
-/* ---------- Context, as Hereafter's (Daisy, 12 Dec 2026): tabs (Cards, Common mix-ups, Did you know?), a search and one-tap
-   era filters, then a list of cards beside one open card (or All cards). Each card: its plate, the facts, “So what? How it
-   changes the reading”, the lines it touches, a sentence to weave it in yourself, and Could you use it in an essay?
-   Kept in U.notes: ctx.<id> (1 not yet, 2 shaky, 3 got it), ctxseen.<id>, ctxw.<id> (your woven sentence). ---------- */
-V.cx=V.cx||{tab:"cards",cur:"",era:"",mode:"one",q:""};
+/* ---------- Context: across the top, the years between the evening in the play and the first audience (BETWEEN); below it a list of
+   cards by kind beside one open card (or All cards). A card gives the fact, what it does in the play, a trap to avoid and a sentence with
+   the fact worked in, then asks for one. Must know lists the core cards; a search or Useful shows them all.
+   Kept in U.notes: ctx.<id> (1 not yet, 2 shaky, 3 got it), ctxseen.<id>, ctxw.<id> (your sentence). ---------- */
+V.cx=V.cx||{tab:"cards",cur:"",mode:"one",q:""};
 const cxEraLab=k=>{const e=ERAS.find(([x])=>x===k);return e?String(e[1]).split(":")[0]:"More"};
-const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase();return CTX.filter(c=>(!V.cx.era||c.era===V.cx.era)&&(!s||(c.title+" "+c.fact+" "+(c.why||"")).toLowerCase().includes(s)))};
-/* the bank lines a card quotes, in its facts or its So what */
-const cxLines=c=>{const out=[],t=(c.fact||"")+" "+(c.why||"");(t.match(/[“«]([^”»]{3,})[”»]/g)||[]).forEach(m=>{const s=m.slice(1,-1).trim();const q=QB.find(q=>q.text.includes(s)||s.includes(q.text));if(q&&!out.includes(q.id))out.push(q.id)});return out};
+const cxText=c=>[c.title,c.fact,c.why,c.care,c.use].join(" ").toLowerCase();
+const cxList=()=>{const s=(V.cx.q||"").trim().toLowerCase(),few=!s&&+S.show===1&&CTX.some(c=>c.core);return CTX.filter(c=>s?cxText(c).includes(s):!few||c.core||c.id===V.cx.cur)};
 const cxMark=id=>+nb("ctx."+id)||0;
-const cxCard=(c,i,n)=>{const m=cxMark(c.id),ls=cxLines(c),nx=cxList()[i+1];
+const cxTwo=c=>`<div class="cx-l"><p class="cx-sum">${rich(c.fact||"")}</p>${c.why?`<div class="cx-so"><p class="cx-lab">What it does in the play</p><p>${rich(c.why)}</p></div>`:""}${c.care?`<p class="cx-care" data-d="2"><b>Be careful.</b> ${rich(c.care)}</p>`:""}</div>`;
+const cxUse=c=>c.use?`<div class="cx-eg"><p class="cx-lab">Worked into a sentence</p><p>${rich(c.use)}</p></div>`:"";
+const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)}</h4>${cxTwo(c)}${cxUse(c)}</article>`;
+const cxCard=(c,i,n)=>{const m=cxMark(c.id),nx=cxList()[i+1],d=DYKS.find(x=>x&&x.ctx===c.id),it=d&&dykItem(d);
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
-   <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))} · ${i+1} of ${n} <span class="ao-tag">AO3</span></p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
-   ${(()=>{const t=String(c.fact||""),i=t.search(/(?<=[.!?])\s+(?=[A-Z“‘])/);return i>0?`<p class="cx-sum">${rich(t.slice(0,i))}</p><details class="cx-facts" open><summary>The facts</summary><p>${rich(t.slice(i).trim())}</p></details>`:`<p class="cx-sum">${rich(t)}</p>`})()}
-   ${c.why?`<div class="cx-so"><p class="cx-lab">So what? How it changes the reading</p><p>${rich(c.why)}</p></div>`:""}
-   <details class="cx-weave"><summary><span class="cx-lab">Have a go</span> Weave it into a sentence about a line</summary>${ta("notes.ctxw."+c.id,"Name the line, say what it shows, then let this context explain why.",3,"Your sentence weaving in "+c.title)}</details>
-   ${(()=>{const d=DYKS.find(x=>x&&x.ctx===c.id);if(!d)return "";const it=dykItem(d);return `<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`})()}
-   ${ls.length?`<div class="cx-see"><p class="cx-lab">See it in the play</p><div class="row">${ls.map(qchip).join("")}</div></div>`:""}
-   <div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
-   ${nx?`<p class="cx-next"><button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button></p>`:""}
+   <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))}</p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
+   <div class="cx-two">${cxTwo(c)}<div class="cx-r">${cxUse(c)}<label class="cx-lab" for="${fid("notes.ctxw."+c.id)}">Now one of your own, about a different line</label>${ta("notes.ctxw."+c.id,"Name a line. Say what it shows. Then let this fact explain why.",3,"Your sentence using "+c.title)}</div></div>
+   ${it?`<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`:""}
+   <div class="cx-foot"><div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
+   ${nx?`<button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button>`:""}</div>
   </article>`};
-VIEWS.context=()=>{
-  const dyk=DYKS.filter(x=>dykText(x)),eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k));
-  if(V.cx.tab==="cards"&&V.cx.mode!=="all"){const L0=cxList(),c0=L0.find(c=>c.id===V.cx.cur)||L0[0];if(c0&&!nb("ctxseen."+c0.id))nbSet("ctxseen."+c0.id,1)}
-  const seen=CTX.filter(c=>nb("ctxseen."+c.id)).length,got=CTX.filter(c=>cxMark(c.id)===3).length;
-  const tab=(k,l,sub)=>`<button type="button" class="cx-tab" role="tab" data-act="cxTab" data-k="${k}" aria-selected="${V.cx.tab===k}">${l}<small>${sub}</small></button>`;
+/* the line of years: the dinner table at one end, the stalls at the other, and what happened in between */
+const BTW=typeof BETWEEN!=="undefined"?BETWEEN:[];
+const cxYears=cur=>{if(!BTW.length)return "";const at=y=>((y-1911.6)/(1947-1911.6)*100).toFixed(2),sym=k=>typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k]||"",pts=BTW.filter(b=>!b.w);
+  return `<div class="bw" role="group" aria-label="The years between the play and its audience"><div class="bw-end bw-a"><span aria-hidden="true">${sym("glass")}</span><p><b>1912</b>The family’s evening. They know none of this.</p></div>
+  <div class="bw-line"><div class="bw-in"><i class="bw-cord" aria-hidden="true"></i>${BTW.filter(b=>b.w).map(b=>`<button type="button" class="bw-war" data-act="cxOpen" data-k="${b.c}" style="--x:${at(b.y)}%;--w:${(at(b.to)-at(b.y)).toFixed(2)}%"${b.c===cur?' aria-current="true"':""}><b>${Math.floor(b.y)} to ${Math.floor(b.to)}</b><span>${esc(b.t)}</span></button>`).join("")}${pts.map(b=>`<button type="button" class="bw-p ${b.dn?"dn":"up"}" data-act="cxOpen" data-k="${b.c}" style="--x:${at(b.y)}%"${b.c===cur?' aria-current="true"':""}><b>${Math.floor(b.y)}</b><span>${esc(b.t)}</span></button>`).join("")}</div></div>
+  <div class="bw-end bw-b"><span aria-hidden="true">${sym("stage")}</span><p><b>1946</b>The London audience. They have lived through it.</p></div></div>`};
+VIEWS.context=a=>{
+  if(a&&CTX.some(c=>c.id===a)&&V.cxA!==a){V.cxA=a;V.cx.cur=a;V.cx.tab="cards";V.cx.mode="one"}
+  const dyk=DYKS.filter(x=>dykText(x)),eras=ERAS.filter(([k])=>CTX.some(c=>c.era===k)),L=cxList(),cur=L.find(c=>c.id===V.cx.cur)||L[0],cards=V.cx.tab==="cards";
+  if(cards&&V.cx.mode!=="all"&&cur&&!nb("ctxseen."+cur.id))nbSet("ctxseen."+cur.id,1);
+  const got=CTX.filter(c=>cxMark(c.id)===3).length;
+  const tab=(k,l)=>`<button type="button" class="cx-tab" role="tab" data-act="cxTab" data-k="${k}" aria-selected="${V.cx.tab===k}">${l}</button>`;
   let body="";
-  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">Things pupils often get wrong about the play, each with a better version. Say the better version before you tap to check it.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
+  if(V.cx.tab==="fixes")body=FXS.length?`<p class="note">Things people often get wrong about the play. Say a better version before you tap to check.</p><ul class="list fixes">${FXS.map(fixHTML).join("")}</ul>`:empty("No mix-ups written yet");
   else if(V.cx.tab==="dyk")body=dyk.length?`<ul class="list dyk">${dyk.map(dykHTML).join("")}</ul>`:empty("Nothing here yet");
-  else{const L=cxList();let cur=L.find(c=>c.id===V.cx.cur)||L[0];
-    const chips=`<div class="cx-filt"><label class="sr" for="cx-q">Search the context cards</label><input class="inp cx-q" id="cx-q" type="search" data-in="cxQ" value="${esc(V.cx.q||"")}" placeholder="Search the cards"><span class="cx-chips" role="group" aria-label="Which context">${[["","All"]].concat(eras.map(([k])=>[k,cxEraLab(k)])).map(([k,l])=>`<button type="button" class="qchipf" data-act="cxEra" data-k="${esc(k)}" aria-pressed="${V.cx.era===k}">${esc(l)}</button>`).join("")}</span>
-     <span class="seg cx-mode" role="group" aria-label="How many cards"><button type="button" data-act="cxMode" data-k="one" aria-pressed="${V.cx.mode!=="all"}">One card</button><button type="button" data-act="cxMode" data-k="all" aria-pressed="${V.cx.mode==="all"}">All cards</button></span></div>`;
-    if(!L.length)body=chips+empty("No card matches","Try another word or All.");
-    else if(V.cx.mode==="all")body=chips+`<div class="ctx-list">${L.map(ctxCard).join("")}</div>`;
-    else body=chips+`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards"><p class="cx-lab">${L.length} card${L.length===1?"":"s"}</p><ul>${L.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}<small>${esc(cxEraLab(c.era))}</small></span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></nav>
-      <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`}
-  return `${head("An Inspector Calls","Context","Context earns marks (AO3) only when it changes how you read a line. Every card gives a fact, what it changes, and how to weave it into a sentence.")}
-  <div class="cx-prog" aria-label="${seen} of ${CTX.length} explored, ${got} got it"><span class="cx-dots" aria-hidden="true">${CTX.map(c=>`<i class="cx-m${cxMark(c.id)}${nb("ctxseen."+c.id)?" seen":""}"></i>`).join("")}</span><span>${seen} of ${CTX.length} explored · ${got} got it</span></div>
-  <div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards",CTX.length+" cards")}${FXS.length?tab("fixes","Common mix-ups",FXS.length+" to fix"):""}${dyk.length?tab("dyk","Did you know?",dyk.length+" facts"):""}</div>
+  else if(!L.length)body=empty("No card matches","Try another word.");
+  else if(V.cx.mode==="all")body=eras.filter(([k])=>L.some(c=>c.era===k)).map(([k,l])=>`<h3 class="lh cx-gh">${esc(l)}</h3><div class="ctx-list">${L.filter(c=>c.era===k).map(ctxCard).join("")}</div>`).join("");
+  else body=`<div class="cx-wrap"><nav class="cx-list" aria-label="Context cards">${eras.map(([k,l])=>{const g=L.filter(c=>c.era===k);return g.length?`<section><h3>${esc(l)}</h3><ul>${g.map(c=>`<li><button type="button" class="cx-li" data-act="cxOpen" data-k="${esc(c.id)}" aria-current="${c===cur}"><span class="cx-li-e" aria-hidden="true">${artOf("plate","ctx."+c.id)||""}</span><span class="cx-li-t">${esc(c.title)}</span><i class="cx-li-m cx-m${cxMark(c.id)}" aria-hidden="true"></i></button></li>`).join("")}</ul></section>`:""}).join("")}${L.length<CTX.length&&!V.cx.q?`<p class="note">These are the core cards. Useful shows all ${CTX.length}.</p>`:""}</nav>
+      <div class="cx-open" id="cx-open">${cxCard(cur,L.indexOf(cur),L.length)}</div></div>`;
+  return `${head("An Inspector Calls","Context","A fact earns marks (AO3) only when it helps to explain a line. Choose a card, see the fact at work in a sentence, then write your own.")}
+  ${cards?cxYears(V.cx.mode==="all"?"":cur&&cur.id):""}
+  <div class="cx-bar"><div class="cx-tabs" role="tablist" aria-label="Context">${tab("cards","Cards")}${FXS.length?tab("fixes","Common mix-ups"):""}${dyk.length?tab("dyk","Did you know?"):""}</div>
+   <p class="cx-prog"${got?"":" hidden"}>${got} got it</p>${cards?`<label class="sr" for="cx-q">Search the context cards</label><input class="inp cx-q" id="cx-q" type="search" data-in="cxQ" value="${esc(V.cx.q||"")}" placeholder="Search"><span class="seg cx-mode" role="group" aria-label="How many cards"><button type="button" data-act="cxMode" data-k="one" aria-pressed="${V.cx.mode!=="all"}">One card</button><button type="button" data-act="cxMode" data-k="all" aria-pressed="${V.cx.mode==="all"}">All cards</button></span>`:""}</div>
   <div class="cx-body" role="tabpanel">${body}</div>
-  ${nextStep([["Explode a line with its context","Context belongs in the Look closer box too.",`data-go="quotes"`],["Past questions","See which ones ask for context.",`data-go="pastq"`]])}`};
+  ${nextStep([["Heard twice","One line, as it sounded in 1912 and in 1946.",`data-go="games.heard"`],["Quotes","Look closer at a line, and find its context there.",`data-go="quotes"`]])}`};
 ACT.cxTab=b=>{V.cx.tab=b.dataset.k;rerender()};
-ACT.cxEra=b=>{V.cx.era=b.dataset.k;rerender()};
 ACT.cxMode=b=>{V.cx.mode=b.dataset.k;rerender()};
-ACT.cxOpen=b=>{V.cx.cur=b.dataset.k;V.cx.mode="one";rerender();const li=$('.cx-li[aria-current="true"]');if(li&&li.parentElement.parentElement.scrollWidth>li.parentElement.parentElement.clientWidth){const ul=li.closest("ul");ul.scrollLeft=li.offsetLeft-ul.offsetLeft-8}const o=$("#cx-open");if(o){const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)o.scrollIntoView({block:"start"});const h=$(".cx-title",o);if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}};
+ACT.cxOpen=b=>{V.cx.cur=b.dataset.k;V.cx.mode="one";if(!cxList().some(c=>c.id===V.cx.cur))V.cx.q="";rerender();const li=$('.cx-li[aria-current="true"]');if(li&&li.parentElement.parentElement.scrollWidth>li.parentElement.parentElement.clientWidth){const ul=li.closest("ul");ul.scrollLeft=li.offsetLeft-ul.offsetLeft-8}const o=$("#cx-open");if(o){const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)o.scrollIntoView({block:"start"});const h=$(".cx-title",o);if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}};
 ACT.cxMark=b=>{const id=b.dataset.k,v=+b.dataset.v;nbSet("ctx."+id,cxMark(id)===v?0:v);saveSoon();rerender()};
 IN.cxQ=t=>{V.cx.q=t.value;clearTimeout(IN.cxQ.t);IN.cxQ.t=setTimeout(()=>{const pos=t.selectionStart;rerender();const n=$("#cx-q");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)};
 

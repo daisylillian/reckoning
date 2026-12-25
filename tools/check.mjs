@@ -107,6 +107,8 @@ Object.entries(C.HEARS || {}).forEach(([id, h]) => { if (!BY[id]) bad(`HEARS: ${
 /* the other content: shapes the views read */
 const str = (v, at) => { if (typeof v !== "string" || !v.trim()) bad(`${at}: needs text`); };
 (C.TIMELINE || []).forEach((t, i) => ["when", "what", "why"].forEach(k => str(t[k], `TIMELINE[${i}].${k}`)));
+(C.CONTEXT || []).forEach(c => ["title", "fact", "why", "use"].forEach(k => str(c[k], `CONTEXT ${c.id}.${k}`)));
+(C.BETWEEN || []).forEach((b, i) => { if (!(C.CONTEXT || []).some(c => c.id === b.c)) bad(`BETWEEN[${i}]: ${b.c} is not a context card`); });
 (C.DEBATES || []).forEach((d, i) => ["q", "known", "unknown", "best"].forEach(k => str(d[k], `DEBATES[${i}].${k}`)));
 (C.FIXES || []).forEach((d, i) => ["wrong", "right"].forEach(k => str(d[k], `FIXES[${i}].${k}`)));
 (C.LEVELS || []).forEach((d, i) => ["lvl", "marks", "desc"].forEach(k => d[k] == null && bad(`LEVELS[${i}].${k} is missing`)));

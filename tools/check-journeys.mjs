@@ -440,8 +440,10 @@ const JOURNEYS = {
     await page.locator("#main details.debate-fold summary").first().click();
     ok(await page.locator("#main details.debate-fold[open] dd").count() === 3, "a debate opens to what is known, unknown and a line to defend");
     await goto(page, "context"); await page.evaluate(() => document.querySelectorAll("#main details.panel").forEach(d => d.open = true));
-    ok(await count("#main .cx-card") === 1 && await count("#main .cx-li") === C.CONTEXT.length, "Context lists every card beside one open card");
-    await page.locator('#main [data-act="cxOpen"]').nth(1).click();
+    ok(await count("#main .cx-card") === 1 && await count("#main .cx-li") === C.CONTEXT.filter(c => c.core).length, "Context lists the core cards at Must know, beside one open card");
+    await page.locator('#main .bw-p').last().click();
+    ok(/Voting/.test(await page.textContent("#main .cx-title")), "a year on the line opens its card");
+    await page.locator('#main .cx-li').nth(1).click();
     ok((await page.locator("#main .cx-title").textContent()).trim() === C.CONTEXT[1].title, "a card in the list opens");
     await page.locator('#main [data-act="cxMark"][data-v="3"]').click();
     ok(await page.evaluate(() => /1 got it/.test(document.querySelector("#main .cx-prog").textContent)), "Could you use it marks the card");

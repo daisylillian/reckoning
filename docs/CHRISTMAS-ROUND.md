@@ -61,7 +61,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] Learn a line by losing a word at a time, with a spaced return (Learn your lines, version 52).
 - [x] Cue cards to print and cut, by person, act and theme (version 52).
 - [ ] Sort the lines: drag to a person, a theme, an act.
-- [ ] Before and after: two lines by one person, what moved?
+- [x] Before and after: two lines by one person, compared (version 54).
 - [ ] Mind the gap: which acts and people have you never opened?
 
 **For pupils who need it calmer or plainer**

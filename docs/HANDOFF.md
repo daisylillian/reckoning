@@ -337,6 +337,12 @@ Every page of the four sites looked at again on a laptop and a phone, light and 
 - **Keyboard place**: `focusWas` and `focusBack` in `01-app-core.js` put the focus back after every redraw. A handler that moves the focus itself still wins.
 - **Paper**: the listeners at the end of `reach.js` borrow the bright lighting while a page is printing. `zz-88-safe.css` marks right and wrong with a tick and a cross, and covers Windows high contrast.
 
+### Version 54: context, Before and after, The day itself
+- **Context**: cards are `fact`, `why`, `care` (from Useful) and `use`; `core:1` shows at Must know. `BETWEEN` is the line of years (`cxYears`; class prefix `bw-`, because `yr-` belongs to the seasonal trim). A click on a year opens a card. `zz-96-years.css`.
+- **Before and after**: `src/features/before.js`, content `before.js`, picture `ART.turn` in `62-before.js` (one room under two lights; the later figure turns if the person has changed). `tools/check.mjs` checks that every word it explains is in its line.
+- **The day itself**: `src/features/day.js`, route `#day`, under Exam room. Minutes are advice (45, 45, 30, 15) and scale with extra time.
+- **Games that make something**: `zz-92-making.css` puts each beside its controls. On a wide screen both sides of a postcard lie on the table and the button covers the line.
+
 ## The desktop scale (25 Dec 2026)
 - `src/styles/zz-90-desk.css`, from 1101px up. One root size (14.12px) scales everything, because the styles are in rem. `--page` (1320 to 1520px, 84vw) is the one page width: header, tabs, trail, page and footer all use it. Phones and tablets are untouched.
 - `--fmin` (12.5px there, 0 elsewhere) is the smallest letter: small text is written `font-size:max(var(--fmin),.78rem)`. Do the same for any new size under .9rem.
