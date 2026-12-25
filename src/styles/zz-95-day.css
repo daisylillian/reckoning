@@ -1,0 +1,18 @@
+/* The day itself: four clocks */
+.dy{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:4px 0 16px}.dy-f{display:grid;gap:4px;justify-items:start}.dy-f .inp{width:auto;min-width:130px}
+.dy-print{display:none}
+.dy-run{list-style:none;margin:0;padding:0;display:grid;gap:18px 26px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dy-run li{display:grid;grid-template-rows:auto 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--rule-2)}.dy-run li.on{border-top:3px solid var(--red);padding-top:10px}
+.dy-dial{width:min(168px,100%);height:auto;display:block}
+.dy-rim{fill:#3b1019}.dy-face{fill:#fbf4e6}.dy-arc{fill:#e3b04b;opacity:.75}.on .dy-arc{fill:#a3192b;opacity:.9}.dy-tick{stroke:#29121a;stroke-width:1.5;fill:none}
+.dy-h,.dy-m{stroke:#29121a;stroke-linecap:round;fill:none}.dy-h{stroke-width:4}.dy-m{stroke-width:2.4}.dy-pin{fill:#29121a}
+.dy-run h4{margin:0;font-family:var(--f-head);font-size:1.18rem;line-height:1.2;font-weight:600}.dy-run p{margin:0}
+.dy-s{color:var(--muted);font-size:max(var(--fmin,0px),.9rem)}.dy-to{margin-top:4px!important}.dy-to b{font-family:var(--f-head);font-size:1.75rem;color:var(--red);margin-left:.15em;white-space:nowrap}
+.dy-line{margin:16px 0 0;max-width:86ch;color:var(--muted)}
+.dy-two{display:grid;gap:10px 44px;margin-top:20px}@media (min-width:860px){.dy-two{grid-template-columns:1fr 1fr}}
+.dy-steps{list-style:none;margin:0;padding:0}.dy-steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule-2)}.dy-steps b{font-family:var(--f-head);font-size:1.25rem;color:var(--red)}
+.dy-two .lh+.list{margin-top:6px}
+@media (max-width:1000px){.dy-run{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dy-run{grid-template-columns:1fr;gap:0}.dy-run li{grid-template-columns:104px 1fr;grid-template-rows:auto;gap:16px;padding:14px 0}.dy .seg{flex-wrap:wrap}}
+@media print{.dy-print{display:block;font:600 20pt/1.2 Georgia,serif;margin:0 0 5mm}.dy-run{grid-template-columns:repeat(4,1fr)!important;gap:5mm}.dy-run li{grid-template-columns:none!important;break-inside:avoid}.dy-dial{width:34mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dy-two{grid-template-columns:1fr 1fr!important;gap:9mm}.dy-line{color:#000}.dy-sheet :is(p,li,span){font-size:10.5pt!important;line-height:1.35!important}.dy-sheet .dy-to b,.dy-steps b{font-size:15pt}.dy-dial{width:30mm}.dy-steps li{padding:1.6mm 0}.dy-two{margin-top:4mm}}
+@media screen and (min-width:1101px){.dy-run li{grid-template-columns:112px 1fr;grid-template-rows:auto;gap:14px;align-items:start}}

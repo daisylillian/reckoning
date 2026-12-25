@@ -1,0 +1,25 @@
+/* Before and after: one room under two lights */
+.ba-stage{line-height:0;margin:6px 0 10px}.tn{display:block}.tn svg{width:100%;height:auto;max-height:max(150px,min(212px,24vh));display:block}
+.tn-fig{transform-box:fill-box;transform-origin:50% 100%}
+.tn.is-turned .tn-fig{transform:scaleX(-1);animation:ba-turn .9s ease-in-out both}
+.tn.is-back .tn-fig{animation:ba-back 2.2s ease-in-out both}
+@keyframes ba-turn{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(-1)}}
+@keyframes ba-back{0%,100%{transform:scaleX(1)}30%,62%{transform:scaleX(-1)}15%,80%{transform:scaleX(.08)}}
+html[data-calm] .tn-fig{animation:none!important}@media (prefers-reduced-motion:reduce){.tn-fig{animation:none!important}}
+.ba-pick{display:flex;flex-wrap:wrap;gap:2px 22px}
+.ba-pick button{background:none;border:0;border-bottom:2px solid transparent;padding:5px 0;font:inherit;font-size:max(var(--fmin,0px),.95rem);color:var(--muted);cursor:pointer;min-height:30px}
+.ba-pick button[aria-current]{color:var(--ink);border-color:var(--red)}.ba-pick button:hover{color:var(--red)}
+.ba-pick .done::after{content:" ✓";color:var(--red)}
+.ba-ask{margin:0 0 8px}
+.ba-two{display:grid;gap:10px 26px}@media (min-width:700px){.ba-two{grid-template-columns:1fr 1fr}.ba-say{grid-template-columns:repeat(3,1fr)}}
+.ba-say{display:grid;gap:10px}
+.ba-card{margin:0;text-align:center}.ba-card blockquote{margin:0;padding:0;border:0;background:none}
+.ba-card p{margin:0}.ba-card blockquote p{font-family:var(--f-head);font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.35}
+button.ba-card .opt-n{font-family:var(--f-head);font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.35}
+.ba-card figcaption{color:var(--muted);font-size:max(var(--fmin,0px),.92rem);margin-top:2px}
+.ba-w{background:none;border:0;border-bottom:1px dotted var(--red);padding:1px 0;margin:0;font:inherit;color:inherit;cursor:pointer;min-height:26px;min-width:24px}
+.ba-w:hover{color:var(--red)}.ba-w.on{color:var(--red);border-bottom:3px solid var(--red)}
+.ba-card .ba-why{margin-top:8px;font-size:1.02rem}.ba-why b{color:var(--red);font-family:var(--f-head);font-size:1.15em;margin-right:.3em}
+.ba-fb{margin-top:12px}
+.ba-end{display:grid;gap:10px 34px;margin-top:14px}@media (min-width:860px){.ba-end{grid-template-columns:1.15fr 1fr}}
+@media (max-width:640px){.tn svg{max-height:none}.ba-pick{flex-wrap:nowrap;overflow-x:auto}.ba-pick button{flex:none;min-height:40px}}

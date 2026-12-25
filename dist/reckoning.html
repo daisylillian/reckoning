@@ -4716,6 +4716,51 @@ html[data-calm] .secret.rung .bl-b{animation:none}
 .fp-card .fp-list li.got .fp-ic{color:#7d1424;border-style:solid;border-color:transparent}.fp-card .fp-ic svg{stroke-width:1.5}
 @media (max-width:860px){.fp-card .fp-list{grid-template-columns:1fr 1fr}.fp-card .fp-list li{border-bottom:1px solid #1d1424}}
 
+/* Before and after: one room under two lights */
+.ba-stage{line-height:0;margin:6px 0 10px}.tn{display:block}.tn svg{width:100%;height:auto;max-height:max(150px,min(212px,24vh));display:block}
+.tn-fig{transform-box:fill-box;transform-origin:50% 100%}
+.tn.is-turned .tn-fig{transform:scaleX(-1);animation:ba-turn .9s ease-in-out both}
+.tn.is-back .tn-fig{animation:ba-back 2.2s ease-in-out both}
+@keyframes ba-turn{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(-1)}}
+@keyframes ba-back{0%,100%{transform:scaleX(1)}30%,62%{transform:scaleX(-1)}15%,80%{transform:scaleX(.08)}}
+html[data-calm] .tn-fig{animation:none!important}@media (prefers-reduced-motion:reduce){.tn-fig{animation:none!important}}
+.ba-pick{display:flex;flex-wrap:wrap;gap:2px 22px}
+.ba-pick button{background:none;border:0;border-bottom:2px solid transparent;padding:5px 0;font:inherit;font-size:max(var(--fmin,0px),.95rem);color:var(--muted);cursor:pointer;min-height:30px}
+.ba-pick button[aria-current]{color:var(--ink);border-color:var(--red)}.ba-pick button:hover{color:var(--red)}
+.ba-pick .done::after{content:" ✓";color:var(--red)}
+.ba-ask{margin:0 0 8px}
+.ba-two{display:grid;gap:10px 26px}@media (min-width:700px){.ba-two{grid-template-columns:1fr 1fr}.ba-say{grid-template-columns:repeat(3,1fr)}}
+.ba-say{display:grid;gap:10px}
+.ba-card{margin:0;text-align:center}.ba-card blockquote{margin:0;padding:0;border:0;background:none}
+.ba-card p{margin:0}.ba-card blockquote p{font-family:var(--f-head);font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.35}
+button.ba-card .opt-n{font-family:var(--f-head);font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.35}
+.ba-card figcaption{color:var(--muted);font-size:max(var(--fmin,0px),.92rem);margin-top:2px}
+.ba-w{background:none;border:0;border-bottom:1px dotted var(--red);padding:1px 0;margin:0;font:inherit;color:inherit;cursor:pointer;min-height:26px;min-width:24px}
+.ba-w:hover{color:var(--red)}.ba-w.on{color:var(--red);border-bottom:3px solid var(--red)}
+.ba-card .ba-why{margin-top:8px;font-size:1.02rem}.ba-why b{color:var(--red);font-family:var(--f-head);font-size:1.15em;margin-right:.3em}
+.ba-fb{margin-top:12px}
+.ba-end{display:grid;gap:10px 34px;margin-top:14px}@media (min-width:860px){.ba-end{grid-template-columns:1.15fr 1fr}}
+@media (max-width:640px){.tn svg{max-height:none}.ba-pick{flex-wrap:nowrap;overflow-x:auto}.ba-pick button{flex:none;min-height:40px}}
+
+/* The day itself: four clocks */
+.dy{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:4px 0 16px}.dy-f{display:grid;gap:4px;justify-items:start}.dy-f .inp{width:auto;min-width:130px}
+.dy-print{display:none}
+.dy-run{list-style:none;margin:0;padding:0;display:grid;gap:18px 26px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dy-run li{display:grid;grid-template-rows:auto 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--rule-2)}.dy-run li.on{border-top:3px solid var(--red);padding-top:10px}
+.dy-dial{width:min(168px,100%);height:auto;display:block}
+.dy-rim{fill:#3b1019}.dy-face{fill:#fbf4e6}.dy-arc{fill:#e3b04b;opacity:.75}.on .dy-arc{fill:#a3192b;opacity:.9}.dy-tick{stroke:#29121a;stroke-width:1.5;fill:none}
+.dy-h,.dy-m{stroke:#29121a;stroke-linecap:round;fill:none}.dy-h{stroke-width:4}.dy-m{stroke-width:2.4}.dy-pin{fill:#29121a}
+.dy-run h4{margin:0;font-family:var(--f-head);font-size:1.18rem;line-height:1.2;font-weight:600}.dy-run p{margin:0}
+.dy-s{color:var(--muted);font-size:max(var(--fmin,0px),.9rem)}.dy-to{margin-top:4px!important}.dy-to b{font-family:var(--f-head);font-size:1.75rem;color:var(--red);margin-left:.15em;white-space:nowrap}
+.dy-line{margin:16px 0 0;max-width:86ch;color:var(--muted)}
+.dy-two{display:grid;gap:10px 44px;margin-top:20px}@media (min-width:860px){.dy-two{grid-template-columns:1fr 1fr}}
+.dy-steps{list-style:none;margin:0;padding:0}.dy-steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule-2)}.dy-steps b{font-family:var(--f-head);font-size:1.25rem;color:var(--red)}
+.dy-two .lh+.list{margin-top:6px}
+@media (max-width:1000px){.dy-run{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dy-run{grid-template-columns:1fr;gap:0}.dy-run li{grid-template-columns:104px 1fr;grid-template-rows:auto;gap:16px;padding:14px 0}.dy .seg{flex-wrap:wrap}}
+@media print{.dy-print{display:block;font:600 20pt/1.2 Georgia,serif;margin:0 0 5mm}.dy-run{grid-template-columns:repeat(4,1fr)!important;gap:5mm}.dy-run li{grid-template-columns:none!important;break-inside:avoid}.dy-dial{width:34mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dy-two{grid-template-columns:1fr 1fr!important;gap:9mm}.dy-line{color:#000}.dy-sheet :is(p,li,span){font-size:10.5pt!important;line-height:1.35!important}.dy-sheet .dy-to b,.dy-steps b{font-size:15pt}.dy-dial{width:30mm}.dy-steps li{padding:1.6mm 0}.dy-two{margin-top:4mm}}
+@media screen and (min-width:1101px){.dy-run li{grid-template-columns:112px 1fr;grid-template-rows:auto;gap:14px;align-items:start}}
+
 </style>
 <a class="skip" href="#main" data-skip>Skip to the page</a>
 <header class="mast" id="mast">
@@ -5663,7 +5708,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",word:"ticket",terms:"book"};
+  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -6491,6 +6536,30 @@ const ART={
  ART.press=k=>`<svg ${NS} class="px" viewBox="0 0 46 66" aria-hidden="true" focusable="false"><rect class="px-p" x="2" y="2" width="42" height="62"/>${IN[k]||""}</svg>`;
 })();
 
+/* Before and after (games.before): one room under two lights, and the same person in each. The first act's light is the pink shade;
+   by the end it is the hard light of the Inspector's visit. ART.turn(who, turn): turn is "" until the pupil has worked it out, then
+   "turned" (the later figure has turned round), "same" (it has not moved) or "back" (it looks away, then back). Moved by zz-94-before.css. */
+(()=>{
+ if(typeof ART==="undefined"||!ART.lit||!ART.prints)return;
+ const {P,R,C,E,L,G,plate,lampAt}=ART.lit,A=ART.prints,W=1100,H=190,F=158;
+ const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"').replace(/class="sr"/g,'class="f-sr"');
+ const WHO={sheila:()=>A.lady({young:1}),sybil:()=>A.lady({train:1}),birling:()=>A.gent({w:1.2,bald:1,arm:"glass"}),gerald:()=>A.gent({}),eric:()=>A.gent({arm:"glass"}),inspector:()=>A.inspector({})};
+ const chair=(x,s)=>G(`translate(${x} ${F}) scale(${s})`,P("qk","M-22-104H22V-97H18V-58H24V-49H17V0H11V-40H-11V0H-17V-49H-24V-58H-18V-97H-22Z")+P("qp","M-11-96H-5V-60H-11ZM-2.4-96H2.4V-60H-2.4ZM5-96H11V-60H5Z"));
+ const M=W/2,XE=300,XL=790;
+ const room=x=>R("qk",x+12,F,M-12,20)+R("qk",x+12,F-20,M-12,2.4)+[...Array(11)].map((_,i)=>L("qa1",`M${x+44+i*48} 14V${F-22}`,.8)).join("");
+ const table=x=>P("qk",`M${x} ${F-46}h124v7h-10v39h-7v-39h-90v39h-7v-39h-10Z`);
+ const door=(x,open)=>R("qk",x-4,34,62,F-34)+(open?P("qg",`M${x+2} 40H${x+52}V${F}H${x+2}Z`)+P("qk",`M${x+52} 40L${x+36} 48V${F+5}L${x+52} ${F}Z`):P("qr",`M${x+2} 40H${x+52}V${F}H${x+2}Z`)+C("qg",x+46,100,2.4));
+ const pic=(x,y)=>R("qk",x,y,40,50)+R("qp",x+5,y+5,30,40)+P("qk",`M${x+20} ${y+11}c5 0 6 6 4 9c5 2 6 8 6 14h-20c0-6 1-12 6-14c-2-3-1-9 4-9Z`);
+ ART.turn=(who,turn)=>{const f=()=>ink((WHO[who]||WHO.sheila)()),s=1.2;
+  const early=P("qr",`M12 12H${M}V${F}H12Z`,' opacity=".3"')+C("qgl an-gl",XE-24,70,96)+`<g class="lt" style="--i:0">${P("qg",`M${XE-38} 42H${XE-10}L${XE+110} ${F}H${XE-158}Z`,' opacity=".55"')}</g>`+room(0)
+   +lampAt(XE-24,40,1.05)+pic(130,36)+door(446,0)+table(84)+[108,146,184].map(x=>P("qr",`M${x-5} ${F-66}H${x+5}Q${x+5} ${F-56} ${x} ${F-55}Q${x-5} ${F-56} ${x-5} ${F-66}Z`)+R("qk",x-.7,F-56,1.4,8)+R("qk",x-5,F-48.4,10,2.4)).join("")+chair(392,.78)
+   +G(`translate(${XE} ${F+5}) scale(${s})`,f());
+  const late=`<path d="M${M} 12H${W-12}V${F}H${M}Z" fill="#c9c6bd"/><path d="M${XL-18} 12H${XL+18}L${XL+150} ${F}H${XL-150}Z" fill="#fffef8"/>`+room(M-12)+R("qk",XL-3,8,6,14)+P("qk",`M${XL-22} 30L${XL-12} 20H${XL+12}L${XL+22} 30Z`)+C("qg",XL,32,5)
+   +pic(690,36)+door(996,1)+table(596)+P("qr",`M628 ${F-52}h10q1 5 6 4l8-1v3l-10 1q-8 1-10-1t-4-6ZM676 ${F-50}h12v3h-12Z`)+chair(934,.78)
+   +G(`translate(${XL} ${F+5}) scale(${s})`,`<g class="tn-fig">${f()}</g>`);
+  return `<span class="tn${turn?" is-"+turn:""}">${plate(W,H,"st-scene st-turn",early,late+R("qk",M-3,8,6,H-16)+L("qs",`M${XE} ${F+10}C${XE+130} ${F+22} ${XL-130} ${F+22} ${XL} ${F+10}`,2.4))}</span>`};
+})();
+
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
    material, slips pupils make (t) with a way to answer them (fix), two questions worth the time, a job on this site (go, gl), and a
    lighter and a further version. Facts of the play are plain; interpretation is worded as interpretation. */
@@ -6823,6 +6892,62 @@ ev:[{qid:"q61",side:"a",note:"The last call may reverse the family’s relief, w
 {qid:"q51",side:"b",note:"‘Never forget it’ turns the play into an instruction that outlasts the evening."},
 {qid:"q57",side:"b",note:"A young woman accepts a share of the blame in plain words."},
 {qid:"q62",side:"both",note:"The curtain falls on guilt and shock, which could be an ending or the start of something."}]}
+];
+
+/* Before and after (games.before): two lines by one person, compared. Engine: src/features/before.js.
+   BEFORE {id, who, a, b: the earlier and later quote ids, name: a short label, turn: "turned" (the person has changed), "same" (has not) or
+   "back" (seemed to, then went back), say: three statements about what lies between the lines, k: the best one, no: why the other two are weaker (keyed by index),
+   wa, wb: the words worth choosing in each line, with what each shows, cmp: a comparing sentence for an essay, push: a Stretch question}. */
+const BEFORE=[
+{id:"sheila",who:"sheila",a:"q32",b:"q57",name:"Sheila",turn:"turned",
+ say:["She stops talking only about herself and speaks for the whole family.","She has begun to blame the others and let herself off.","She has stopped feeling sorry about Milwards."],k:0,
+ no:{1:"“Between us” still has Sheila in it. She shares the blame out, but she keeps her own part.",2:"She never takes back what she admitted. She has seen that it was one part of something larger."},
+ wa:{"I’ll":"It is a promise about herself and what she will do next time.","never":"She says it twice. She means it, and she sounds young and shaken.","again":"She is thinking about next time. For Eva there is no next time.","it":"She cannot quite name what she did."},
+ wb:{"us":"One small word puts the whole family in the sentence, her parents included.","drove":"A forceful verb. It says that the family did something to Eva.","girl":"She keeps Eva in view when the others have begun to talk about themselves.","we":"She counts herself in."},
+ cmp:"At first Sheila makes a promise about herself, with “I’ll” and “never, never”, but by Act 3 she speaks for everyone, because “Between us” makes the guilt shared.",
+ push:"Some people find Sheila’s change too quick to believe. Which of these two lines would you use to answer them?"},
+{id:"ring",who:"sheila",a:"q09",b:"q59",name:"Sheila and Gerald",turn:"turned",
+ say:["She has stopped caring about Gerald.","She used to hint at what troubled her. Now she says no and gives a reason.","She was angry at dinner and is calmer at the end."],k:1,
+ no:{0:"She does not say that. She says that it is too soon, and that she needs to think.",2:"The first line is said half playfully, at a happy dinner. She drops the subject when Gerald gives his excuse."},
+ wa:{"never":"A strong word in a light remark. She has noticed that something was wrong.","near":"It is a complaint, but a gentle one. She leaves him to explain."},
+ wb:{"No":"The plainest word there is, and it comes first.","I":"She decides this by herself.","must":"Thinking has become a duty to her.","think":"At dinner she accepted his answer. Now she will work it out.","yet":"She has not closed the door, so the ending stays open."},
+ cmp:"At dinner Sheila only teases Gerald about the summer, whereas at the end three short sentences beginning with “No, not yet” show that she now makes up her own mind.",
+ push:"What might an audience in 1945 have made of a young woman who tells a suitable husband to wait?"},
+{id:"eric",who:"eric",a:"q23",b:"q49",name:"Eric",turn:"turned",
+ say:["He has gone over to his father’s side.","He has learned to argue politely.","He has moved from asking about workers in general to facing what he did to one of them."],k:2,
+ no:{0:"He says this against his parents, who would like to forget the evening.",1:"He is blunter than he was. He has stopped asking questions."},
+ wa:{"Why":"He asks a question, which is as far as he dares to go with his father.","they":"The workers are other people, some way off.","We":"Here “We” means the owners. He counts himself among them."},
+ wb:{"dead":"No soft word for it. He makes his parents hear the fact.","we":"The same word as before, but now it means the guilty.","all":"He lets nobody out, himself included.","kill":"He does not say that she died. He says that they did it.","matters":"He tells his parents what to care about. At dinner it was the other way round."},
+ cmp:"In Act 1 Eric can only ask his father a question, but in Act 3 he makes a statement, and his “we” has changed from the owners who set the prices to the people who “all helped to kill her”.",
+ push:"Eric understood the workers’ side from the start and still harmed Eva. What does that suggest about good opinions?"},
+{id:"birling",who:"birling",a:"q14",b:"q58",name:"Mr Birling",turn:"same",
+ say:["He has learned to respect his children’s views.","Nothing has changed. He is still laughing at people who disagree with him.","He has lost his confidence."],k:1,
+ no:{0:"He calls them “famous”, but he is jeering. He thinks that he has won.",2:"He lost it for a while. Once he believes the Inspector was a fraud, it comes straight back."},
+ wa:{"nonsense":"He throws out a whole idea with one scornful word, and gives no argument.","all":"A sweeping word. He has not looked at the idea closely.","community":"The word that the Inspector’s last speech will defend."},
+ wb:{"famous":"He means the opposite. They are famous only for being wrong, he thinks.","younger":"He blames their age, which saves him from answering them.","all":"He made fun of “all that nonsense” at dinner. Here is the same habit.","know":"He is the one who was sure about the Titanic and the war."},
+ cmp:"Birling mocks “community” before the Inspector comes and mocks “the famous younger generation” after he has gone, so the evening has taught him nothing.",
+ push:"Priestley could have let Birling learn. What would the play lose if he had?"},
+{id:"sybil",who:"sybil",a:"q40",b:"q41",name:"Mrs Birling",turn:"same",
+ say:["She has not moved. She is still judging Eva by her class.","She has started to see Eva as a person.","She has forgotten who they are talking about."],k:0,
+ no:{1:"She uses no name, and no detail about this one girl. Eva is still a type.",2:"She remembers the interview well. She is explaining why she did not believe Eva."},
+ wa:{"class":"She says it openly. For her, class explains behaviour.","Girls":"More than one. She is not thinking about this girl at all.","that":"It holds them at arm’s length."},
+ wb:{"sort":"The same idea as “class”, in a rougher word.","that":"The same word again, and the same distance.","ever":"She is certain. She allows no exception.","refuse":"Eva did refuse it. The one proof of her honesty is what Mrs Birling cannot believe.","girl":"One girl now, but still with no name."},
+ cmp:"Mrs Birling moves only from “Girls of that class” to “a girl of that sort”, and the repeated “that” keeps Eva at a distance, although the two of them have sat in the same room.",
+ push:"Priestley gives Mrs Birling almost the same phrase twice. Why might a repeated phrase show more than a new one?"},
+{id:"gerald",who:"gerald",a:"q35",b:"q60",name:"Gerald",turn:"back",
+ say:["He has understood what he did and changed for good.","He was never upset about Daisy Renton.","He was honest for a while, and then he took the first way out."],k:2,
+ no:{0:"By the last act he wants everything to be as it was, ring and all.",1:"He was, in Act 2. The stage directions and Sheila’s respect for him both say so."},
+ wa:{"install":"You install a machine or a fitting. The word gives away how much power he had.","didn’t":"He is defending himself before anyone has finished asking.","there":"A friend’s empty rooms. She could stay only for as long as he arranged it.","I":"The story is about what he meant, and less about what she lost."},
+ wb:{"Everything’s":"A huge word. It covers a dead girl.","right":"He means safe. Sheila hears the other meaning.","now":"As if the evening had been a mistake that is over.","Sheila":"He turns to the ring and his own future."},
+ cmp:"In Act 2 Gerald at least explains himself, but in Act 3 “Everything’s all right now” shows that he would sooner have his old life back than remember what he felt.",
+ push:"Is Gerald better or worse than Birling, who never pretended to be sorry?"},
+{id:"inspector",who:"inspector",a:"q21",b:"q54",name:"The Inspector",turn:"turned",
+ say:["He has lost his patience and his method.","He began by keeping them apart. He ends by joining them together.","He has found out who is guilty and leaves the others out."],k:1,
+ no:{0:"The order was his plan. He needed each story by itself before he could add them up.",2:"He says “We” three times. He leaves nobody out, and that includes the audience."},
+ wa:{"One":"He says it twice, so each of them has to stand alone.","person":"Nobody may hide behind the family.","muddle":"A homely word. He sounds like a tidy policeman, and he gives nothing away yet."},
+ wb:{"We":"Each of the three sentences starts with it. By now it means everybody in the theatre.","body":"If one part is hurt, the rest cannot be well.","alone":"This answers Birling’s advice that a man should look after himself.","members":"You belong to a body whether you like it or not.","responsible":"The word that the whole evening has been about.","other":"He finishes on other people."},
+ cmp:"The Inspector starts with “One person” at a time and finishes with “We are members of one body”, so the shape of the evening proves his point: separate acts make one death.",
+ push:"The word “one” is in both lines. How has its meaning changed?"}
 ];
 
 /* The case file: content for Who knows what?, Echoes, Old line new question, the Case board, Blackout, the 1945 poster,
@@ -7158,6 +7283,7 @@ const DIRECTIONS={
 "AO check":"A second reader looks over the page.",
 "Draft, revise, compare":"From the top, please.",
 "45-minute practice":"The clock in the hall is set going.",
+"The day itself":"A knock at the dressing-room door.",
 "Exam room":"A desk, a chair, and one question of two.",
 "Past questions":"An envelope is opened.",
 "Question decoder":"The question is held up to the lamp.",
@@ -11218,6 +11344,7 @@ review:"Pick one thing you got wrong today and write it out correctly in your ow
 ledger:"Write a sentence that argues the other side from the one you slid towards. Begin with the word However.",
 interrogate:"Take your answer to one of the Inspector’s questions and shorten it to a single sentence that could open a paragraph.",
 quiz:"Choose the character you got and write one sentence explaining what Priestley uses them to show.",
+before:"Choose another person from the play. Find a line from early on and a line from late on, and compare them in one sentence.",
 cards:"Choose a card you have just used. Write one sentence about it that could go straight into an essay.",
 weigh:"Choose one claim you weighed and write it again so that it is fair to both sides.",
 clinic:"Take one repaired sentence and add a short quotation to it."
@@ -11627,7 +11754,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
-const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",day:"exam",planner:"soon"};
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -11672,14 +11799,14 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",day:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser",classroom:"Classroom"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
  quotes:()=>[["quotes","The bank"],["quotes.weigh","Weigh the evidence"],["quotes.clinic","Interpretation clinic"]],
  /* write: set in src/views/13-write.js, from its own groups */
- exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["day","The day itself"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
  games:()=>[["games","All games"],["games.review","Review today"],["games.word","Class word"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.terms","Name the method"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
@@ -11687,7 +11814,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
@@ -14531,7 +14658,7 @@ const CF_GAMES=[
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","terms","prompt","tf","pink","ransom"]],
- ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
+ ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","before","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
@@ -15008,6 +15135,81 @@ ACT.hdAns=b=>{const h=HD_L.find(x=>x.q===V.hd),k=+b.dataset.k;if(!h||hdState(h.q
 ACT.hdNext=()=>{const l=hdOpen(),i=l.findIndex(x=>x.q===V.hd),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>hdState(x.q).k==null)||l[(i+1)%l.length];go("games.heard."+n.q)};
 CH["hd-pick"]=t=>go("games.heard."+t.value);
 gameCards.push(["heard","Heard twice","One line, a 1912 ear and a 1946 ear. What changed in between?",()=>hdOpen().length>0,()=>{const n=hdDone();return n?n+" of "+HD_L.length+" heard":""}]);
+/* ================= BEFORE AND AFTER =================
+   games.before[.<id>]: two lines by one person. The pupil says which is spoken first, then what lies between them, then chooses the
+   word in each that shows it, and ends with a comparing sentence. Content: BEFORE (src/content/before.js). The picture is ART.turn.
+   Kept under U.notes.ba.<id> {o: first answer right or not, k, wa, wb, line}. */
+const BA_L=typeof BEFORE!=="undefined"?BEFORE:[];
+const baOpen=()=>BA_L.filter(x=>QUOTE(x.a)&&QUOTE(x.b)&&frAllowed(QUOTE(x.b).act)&&frAllowed(QUOTE(x.a).act));
+const baState=id=>nb("ba."+id)||{};
+const baOver=x=>{const s=baState(x.id);return s.wa!=null&&s.wb!=null};
+const baSet=(x,o)=>{nbSet("ba."+x.id,Object.assign({},baState(x.id),o));save()};
+const baHere=()=>BA_L.find(x=>x.id===V.ba);
+/* a line as words to press; the punctuation stays outside the button */
+const baWords=(x,side,st)=>{const q=QUOTE(x[side]),got=st["w"+side],open=st.k!=null;
+  return `“${q.text.split(/\s+/).map(w=>{const m=w.match(/^([^\wÀ-ÿ]*)(.*?)([^\wÀ-ÿ]*)$/);if(!m||!m[2]||!open)return esc(w);
+    return `${esc(m[1])}<button type="button" class="ba-w${got===m[2]?" on":""}" data-act="baWord" data-s="${side}" data-w="${esc(m[2])}" aria-pressed="${got===m[2]}">${esc(m[2])}</button>${esc(m[3])}`}).join(" ")}”`};
+const baSaid=(x,side,st)=>{const w=st["w"+side];if(w==null)return "";const why=(side==="a"?x.wa:x.wb)[w];
+  return `<p class="ba-why" role="status"><b>${esc(w)}</b> ${why?rich(why):"You may have a good reason for this one. Say it aloud, then try a stronger word if you can’t."}</p>`};
+VIEW_GAMES.before=(a,b)=>{
+  const list=baOpen();if(!list.length)return gameHead("Before and after","")+empty("Nothing here yet","These lines open when you have read to the end of the play.");
+  const x=list.find(y=>y.id===(b||V.ba))||list.find(y=>!baOver(y))||list[0];V.ba=x.id;
+  const st=baState(x.id),i=list.indexOf(x),seed=pkSeed(x.id),told=st.o!=null,said=st.k!=null,all=baOver(x),path="notes.ba."+x.id+".line";
+  const sides=told?["a","b"]:seed%2?["b","a"]:["a","b"],qa_=QUOTE(x.a),qb=QUOTE(x.b);
+  const card=s=>{const q=QUOTE(x[s]);return told?`<figure class="ba-card ba-${s}"><blockquote><p>${baWords(x,s,st)}</p></blockquote><figcaption>${esc(actLabel(q.act))}. ${esc(q.moment||"")}</figcaption>${baSaid(x,s,st)}</figure>`
+    :`<button type="button" class="opt ba-card" data-act="baFirst" data-s="${s}"><span class="opt-n">${qtext(q)}</span></button>`};
+  const step=!told?"Which of these is said first?":!said?"What lies between the two lines?":!all?"Now choose one word in each line that shows it.":"";
+  return `${gameHead("Before and after","Two lines by the same person. Has anything changed between them?")}
+  <section class="panel flat ba">
+   <nav class="ba-pick" aria-label="People">${list.map(y=>`<button type="button" data-go="games.before.${y.id}"${y===x?' aria-current="true"':""}${baOver(y)?' class="done"':""}>${esc(y.name)}</button>`).join("")}</nav>
+   <div class="ba-stage">${ART.turn?ART.turn(x.who,said?x.turn:""):""}</div>
+   ${step?`<h3 class="lh ba-ask">${step}</h3>`:""}
+   <div class="ba-two${told?"":" choices"}">${sides.map(card).join("")}</div>
+   ${told&&!said?`<p class="note" role="status">${st.o?"Yes.":"It is the other way round."} ${esc(actLabel(qa_.act))}${qa_.act===qb.act?", and later in the same act.":", then "+esc(actLabel(qb.act))+"."}</p>
+   <div class="choices ba-say">${shuffleStable([0,1,2],seed).map(k=>`<button type="button" class="opt" data-act="baSay" data-k="${k}"><span class="opt-n">${rich(x.say[k],{plain:true})}</span></button>`).join("")}</div>`:""}
+   ${said?`<div class="gfb ba-fb"><p>${st.k===x.k?`<b>Yes.</b> ${esc(x.say[x.k])}`:`<b>Not quite.</b> ${rich(x.no[st.k]||"")} ${esc(x.say[x.k])}`}</p></div>`:""}
+   ${all?`<div class="ba-end"><div><h4 class="lh">A sentence that compares them</h4><p class="sc-frame">${rich(x.cmp)}</p><p class="note" data-d="2">Look at the joining word. A comparison needs one: <i>but</i>, <i>whereas</i>, <i>only</i>, <i>so</i>.</p><p data-d="3"><b>Push it further.</b> ${rich(x.push)}</p></div>
+    <div><label class="lab" for="${fid(path)}">Your own</label>${ta(path,x.turn==="same"?"Both times, … uses the word … , which shows that nothing has …":"At first … , with the word … , but later … , because …",3,"Your own comparing sentence")}
+    <div class="row"><button type="button" class="btn" data-act="baAgain">Start this pair again</button><button type="button" class="btn pri" data-act="baNext">Another pair</button></div></div></div>`:""}
+  </section>`};
+ACT.baFirst=b=>{const x=baHere();if(!x)return;const o=b.dataset.s==="a"?1:0;baSet(x,{o});toastQ(o?"right":"wrong");rerender()};
+ACT.baSay=b=>{const x=baHere();if(!x)return;const k=+b.dataset.k;baSet(x,{k});toastQ(k===x.k?"right":"wrong");V.baMove=true;rerender();V.baMove=false};
+ACT.baWord=b=>{const x=baHere();if(!x)return;baSet(x,{["w"+b.dataset.s]:b.dataset.w});rerender()};
+ACT.baAgain=()=>{const x=baHere();if(!x)return;nbSet("ba."+x.id,{line:baState(x.id).line||""});save();rerender()};
+ACT.baNext=()=>{const l=baOpen(),i=l.findIndex(x=>x.id===V.ba),n=l.slice(i+1).concat(l.slice(0,i+1)).find(x=>!baOver(x))||l[(i+1)%l.length];go("games.before."+n.id)};
+gameCards.push(["before","Before and after","Two lines by one person. Work out what has changed.",()=>baOpen().length>0,()=>{const n=BA_L.filter(baOver).length;return n?n+" of "+BA_L.length+" compared":""}]);
+/* ================= THE DAY ITSELF =================
+   #day: when to leave each question. The pupil gives the start time, any extra time and the order they mean to answer in; four clock
+   faces show the minutes for each question and the time to move on. Minutes are advice (45 for this play, as on the Exam room page):
+   the marks and the length of the paper are facts. Kept in U.notes.day {t, x, o}. Prints on one page. */
+const DAY_Q={a:["Section A","An Inspector Calls",34,45],b:["Section B","Two anthology poems",30,45],c:["Section C, first question","An unseen poem",24,30],d:["Section C, second question","Comparing two unseen poems",8,15]};
+const DAY_ORDERS={a:["In the order of the paper","abcd"],b:["Unseen poems first","cdab"],c:["Anthology poems first","bacd"]};
+const DAY_X=[["0","None"],["25","25%"],["50","50%"]];
+const dayNow=()=>{const d=nb("day")||{};return {t:/^\d\d:\d\d$/.test(d.t)?d.t:"09:00",x:DAY_X.some(k=>k[0]===String(d.x))?String(d.x):"0",o:DAY_ORDERS[d.o]?d.o:"a"}};
+const dayAt=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+"."+String(m%60).padStart(2,"0")};
+/* one clock: the minutes for this question shaded round the dial, the hands at the time to move on */
+function dayDial(from,to){const p=(m,r)=>{const a=m/60*2*Math.PI;return (50+r*Math.sin(a)).toFixed(1)+" "+(50-r*Math.cos(a)).toFixed(1)},len=to-from,h=(to%720)/12;
+  const arc=len>=60?`<circle cx="50" cy="50" r="36"/>`:`<path d="M50 50L${p(from,36)}A36 36 0 ${len>30?1:0} 1 ${p(to,36)}Z"/>`;
+  return `<svg class="dy-dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="dy-rim" cx="50" cy="50" r="47"/><circle class="dy-face" cx="50" cy="50" r="42.5"/><g class="dy-arc">${arc}</g><path class="dy-tick" d="${[...Array(12)].map((_,i)=>`M${p(i*5,i%3?39:36.5)}L${p(i*5,42)}`).join("")}"/><path class="dy-h" d="M50 50L${p(h,20)}"/><path class="dy-m" d="M50 50L${p(to,33)}"/><circle class="dy-pin" cx="50" cy="50" r="2.8"/></svg>`}
+function dayPlan(){const s=dayNow(),k=1+(+s.x)/100,start=+s.t.slice(0,2)*60+ +s.t.slice(3);let run=0;
+  const rows=[...DAY_ORDERS[s.o][1]].map(id=>{const q=DAY_Q[id],from=start+Math.round(run*k);run+=q[3];return {id,q,from,to:start+Math.round(run*k)}});
+  return {s,k,rows,start,end:start+Math.round(135*k)}}
+VIEWS.day=()=>{const {s,k,rows,start,end}=dayPlan(),me=rows.find(r=>r.id==="a"),w1=me.from+Math.round(5*k),w2=me.to-Math.round(5*k),len=end-start;
+  return `${head("Exam room","The day itself","Put in when your paper starts, and see when to move on from each question.")}
+  <div class="dy no-print"><label class="dy-f" for="dy-t"><span class="lab">The paper starts at</span><input class="inp" type="time" id="dy-t" data-ch="dayT" value="${s.t}"></label>
+   <div class="dy-f"><span class="lab" id="dy-xl">Extra time</span><span class="seg" role="group" aria-labelledby="dy-xl">${segBtns("dayX",s.x,DAY_X)}</span></div>
+   <div class="dy-f"><span class="lab" id="dy-ol">Your order</span><span class="seg" role="group" aria-labelledby="dy-ol">${segBtns("dayO",s.o,Object.entries(DAY_ORDERS).map(([i,v])=>[i,v[0]]))}</span></div>
+   <button type="button" class="btn" data-act="printPage" data-what="day">Print this page</button></div>
+  <section class="dy-sheet" data-print="day"><h3 class="dy-print">Paper 2: when to move on</h3>
+   <ol class="dy-run">${rows.map(r=>`<li class="${r.id==="a"?"on":""}">${dayDial(r.from,r.to)}<div><p class="dy-s">${esc(r.q[0])}</p><h4>${esc(r.q[1])}</h4><p class="dy-to">${r.to===end?"Finish at":"Move on at"} <b>${dayAt(r.to)}</b></p><p class="note">Start at ${dayAt(r.from)}. ${r.to-r.from} minutes for ${r.q[2]} marks.</p></div></li>`).join("")}</ol>
+   <p class="dy-line">The paper runs from ${dayAt(start)} to ${dayAt(end)}: ${Math.floor(len/60)} hours${len%60?` ${len%60} minutes`:""}. The marks and the length are fixed. How you split the minutes is advice, so change it if your teacher suggests another way.</p>
+   <div class="dy-two"><section><h3 class="lh">Your ${me.to-me.from} minutes on An Inspector Calls</h3><ol class="dy-steps"><li><b>${dayAt(me.from)}</b><span>Read both questions. Choose the one you have more to say about. Write a short plan.</span></li><li><b>${dayAt(w1)}</b><span>Start writing. The question’s own words go in your first sentence.</span></li><li><b>${dayAt(w2)}</b><span>Finish your sentence and read it through. Four of the marks are for spelling, punctuation and grammar.</span></li><li><b>${dayAt(me.to)}</b><span>Move on, even in the middle of a point. Leave a gap in case you can come back.</span></li></ol></section>
+   <section><h3 class="lh">If it goes wrong</h3><ul class="list"><li><b>You forget a quotation.</b> Write what happens at that moment instead. A detail from the play counts as evidence too.</li><li><b>You run over.</b> Stop at the time anyway. The first few marks on a new question are easier to win than the last few on this one.</li><li><b>Your mind goes blank.</b> Write down one moment from each act. Your paragraphs are usually there.</li></ul>
+    <h3 class="lh">Before you go in</h3><ul class="list"><li>Two black pens that work.</li><li>No notes and no copy of the play: this is a closed-book exam.</li><li>Ask your school what you may take into the room.</li></ul></section></div></section>
+  ${nextStep([["Time yourself","Write one answer against the clock.",`data-go="write.timed"`],["Test soon","Short plans for ten minutes, thirty minutes or the night before.",`data-go="soon"`]])}`};
+ACT.dayX=b=>daySet({x:b.dataset.v});ACT.dayO=b=>daySet({o:b.dataset.v});
+const daySet=o=>{nbSet("day",Object.assign({},dayNow(),o));save();rerender()};
+CH.dayT=t=>{if(/^\d\d:\d\d/.test(t.value))daySet({t:t.value.slice(0,5)})};
 /* ================= FROM THE PROMPT CORNER =================
    games.prompt: the prompter's book shows who speaks, when, and the first letter of each word. Say or type the line, then see it.
    Lines come from the bank only (spoken lines of sixteen words or fewer). A line you miss is marked wrong in the review queue
@@ -15696,7 +15898,7 @@ const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
  return [
  ["learn","Learn the play","Three acts, eight people, five themes and the world that made them.",[["play","The play"],["people","People"],["ideas","Themes"],["context","Context"],["quotes","Quotes"],["trace","Trace"]]],
  ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
- ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
+ ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["day","The day itself"],["organiser","Organiser"]]]]};
 const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
@@ -15707,7 +15909,7 @@ const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},n
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to a 1945 poster":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
  ["exam","exam","Exam room","Paper 2, Section A: what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and what comes up most"],
- ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
+ ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],["day","day","The day itself","Your start time, and when to leave each question"],
  ["organiser","organiser","Organiser","The whole play on one page"],["planner","planner","Planner","A calendar from today to the test"],
  ["book","book","My notebook","Everything you keep and write, pinned up"],["classroom","classroom","Classroom","Boards for the front of the room"]]};
 /* Brumley at night: a window for every line in the bank, lit once you have looked closer at it (notes.seenEx, kept by Look closer) */

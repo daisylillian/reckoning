@@ -25,6 +25,7 @@ const DIRECTIONS={
 "AO check":"A second reader looks over the page.",
 "Draft, revise, compare":"From the top, please.",
 "45-minute practice":"The clock in the hall is set going.",
+"The day itself":"A knock at the dressing-room door.",
 "Exam room":"A desk, a chair, and one question of two.",
 "Past questions":"An envelope is opened.",
 "Question decoder":"The question is held up to the lamp.",

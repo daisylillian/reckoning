@@ -664,6 +664,33 @@ const JOURNEYS = {
     ok(await page.locator(".hd-b.dark").count() === 0 && await page.isVisible(".gfb .sc-frame"), "the lights come up, with a sentence to use");
     clean(errors); await ctx.close();
   },
+  async "games: Before and after compares two lines"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "games.before.eric");
+    await page.click('[data-act="baFirst"][data-s="b"]');
+    ok(/other way round/.test(await page.textContent(".ba")), "the wrong order is put right");
+    await page.click('[data-act="baSay"][data-k="2"]');
+    ok(await page.locator(".tn.is-turned").count() === 1, "the later figure turns when the change is found");
+    await page.click('.ba-a [data-w="they"]'); await page.click('.ba-b [data-w="all"]');
+    ok(await page.isVisible(".ba-end .sc-frame") && await page.locator(".ba-why").count() === 2, "two words, a reason for each, and a sentence to compare them");
+    await page.reload(); await page.waitForSelector(".ba-end");
+    ok(await page.locator(".ba-w.on").count() === 2, "the words are kept");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
+  async "The day itself: the times add up"() {
+    const { ctx, page, errors } = await fresh(390);
+    await goto(page, "day");
+    const times = () => page.locator(".dy-to b").allTextContents();
+    ok((await times()).join() === "9.45,10.30,11.00,11.15", "a nine o'clock start finishes at 11.15");
+    await page.fill("#dy-t", "13:30"); await page.dispatchEvent("#dy-t", "change");
+    await page.click('[data-act="dayX"][data-v="25"]');
+    ok((await times()).pop() === "4.19", "with 25% extra from 1.30 it finishes at 4.19");
+    await page.click('[data-act="dayO"][data-v="b"]');
+    ok(/unseen poem/i.test(await page.textContent(".dy-run li")) && (await times()).pop() === "4.19", "a different order ends at the same time");
+    ok(await noOverflow(page), "no sideways scroll at 390");
+    clean(errors); await ctx.close();
+  },
   async "games: Eva's week adds up"() {
     const { ctx, page, errors } = await fresh(390);
     await goto(page, "games.week");

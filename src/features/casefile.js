@@ -84,7 +84,7 @@ const CF_GAMES=[
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
  ["remember","Remember it","Quick recall: the lines, the facts, the order.",["review","word","post","who","gap","terms","prompt","tf","pink","ransom"]],
- ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","grade"]],
+ ["exam","Get ready for the exam","Choose lines, weigh them up and join them together.",["pack","pick","link","scales","heard","before","grade"]],
  ["detect","Detective work","Follow the evidence and share out the blame.",["week","board","order","ledger","interrogate","seat","prints"]],
  ["make","Make something","Stage it, design it, black it out, post it.",["direct","poster","blackout","cards","quiz"]]];
 /* The hub, Hereafter's way: every game on one screen, in its four groups, as small ticket stubs with the best score. */
