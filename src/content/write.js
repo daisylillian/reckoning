@@ -1,4 +1,4 @@
-/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
+/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words: short words are matched whole; those in context and method may be the start of a longer word).
    Quotations in « » must be exact bank fragments. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
@@ -58,7 +58,8 @@ const REVISE_TASKS=[
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
- effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1912","1945","Priestley","audience","Edwardian","Titanic","welfare","capitalis","socialis","suffrage","generation","war","class","Victorian","society"],
+ method:["the word","the phrase","the verb","adjective","adverb","noun","modal","pronoun","simile","metaphor","symbol","stage direction","staging","lighting","doorbell","dash","full stop","short sentence","repeats","repetition","repeated","list of three","tone","contrast","irony","structure"],
+ effect:["suggests","suggesting","shows","showing","implies","conveys","creates","emphasises","reveals","means","reminds","hints","exposes","undercuts"],
+ context:["1912","1914","1918","1939","1945","1946","Edwardian","Victorian","Titanic","world war","two wars","welfare","National Health","Labour government","Labour Party","capitalis","socialis","suffrage","the vote","trade union","class system","social class","upper class","upper-class","middle class","middle-class","working class","working-class","at the time","in those days"],
  link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes"]
 };

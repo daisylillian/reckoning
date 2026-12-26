@@ -5461,12 +5461,12 @@ html[data-calm] :is(.rh-ok,.rh-foot i){animation:none!important;transition:none}
 .ro p{margin:0}.ro-h{font:600 1.1rem/1.3 var(--f-head);margin-right:10px}
 .ro-0{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;border-style:dashed}
 .ro-0 p{max-width:62ch}.ro .row{margin:0;gap:8px 14px;align-items:center}
-.ro-top{display:flex;align-items:baseline;gap:4px 10px}.ro-top small{color:var(--ink-2)}.ro-top .link{margin-left:auto}
+.ro-top{display:flex;align-items:baseline;gap:4px 10px}.ro-top small{color:var(--muted)}.ro-top .link{margin-left:auto}
 .ro-l{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:8px 0 10px;padding:0}
 .ro-l li{flex:1 1 112px;margin:0;border-top:3px solid var(--ink)}
 .ro-l button{display:grid;justify-items:center;width:100%;min-height:68px;padding:0 6px 6px;border:0;background:none;color:inherit;font:inherit;line-height:1.25;text-align:center;cursor:pointer}
 .ro-l i{width:20px;height:20px;margin:-1px 0 6px;border:2px solid var(--ink);border-top-width:5px;border-radius:0 0 11px 11px;background:var(--card);transition:background .25s}
-.ro-l b{font:500 .95rem/1.25 var(--f-ui)}.ro-l small{color:var(--ink-2);font-size:.85rem}
+.ro-l b{font:500 .95rem/1.25 var(--f-ui)}.ro-l small{color:var(--muted);font-size:.85rem}
 .ro-l .now i{background:#f3b53a;box-shadow:0 0 0 4px rgba(243,181,58,.28)}.ro-l .next i{background:var(--red)}.ro-l .done i{background:var(--rule)}
 .ro-l .now b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
 .ro-l button:hover b{color:var(--red)}
@@ -5517,7 +5517,7 @@ html[data-calm] .rl-pic svg{animation:none!important}@media (prefers-reduced-mot
 html[data-calm] :is(.am-g,.am-b){animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){:is(.am-g,.am-b){animation:none!important;transition:none!important}}
 .am-how{margin-bottom:14px}
 .am-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 18px}
-.am-set{display:block;padding:14px 18px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);cursor:pointer}.am-set b{display:block;font:600 1.2rem/1.3 var(--f-head)}.am-set span{color:var(--ink-2)}
+.am-set{display:block;padding:14px 18px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);cursor:pointer}.am-set b{display:block;font:600 1.2rem/1.3 var(--f-head)}.am-set span{color:var(--muted)}
 .am-set.mix{background:var(--red);border-color:var(--red);color:#fff}.am-set.mix span{color:#fff}.am-set:hover{outline:2px solid var(--red);outline-offset:2px}
 .am-pic .note{margin:10px 0 0}
 .am-h{margin:0 0 6px;font:500 .98rem/1.3 var(--f-ui);color:var(--red)}
@@ -5529,6 +5529,17 @@ html[data-calm] :is(.am-g,.am-b){animation:none!important;transition:none!import
 @media (max-width:640px){.am-ask{font-size:1.35rem}.am-pic{display:grid;grid-template-columns:1fr}}
 .ps-box:has(+.ps-am){margin-bottom:6px;padding-block:6px}.ps-am{margin-top:4px}.ps-am .ps-st{line-height:1.3;margin:2px 0 0}.ps-am>li{margin-bottom:5px;break-inside:avoid}.ps-am ul{list-style:none;margin:3px 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px}.ps-am ul li{display:flex;gap:6px;align-items:center;margin:0}.ps-am ul i{flex:none;width:11px;height:11px;border:1px solid currentColor}
 .am-two .fold+.note,.am-two details+.note{margin-top:14px}
+
+/* ================= THE AO CHECK (src/features/aocheck.js): the pens of Mark a paragraph, used as underlines ================= */
+.aos-bar{margin:0 0 14px}.aos-two{display:grid;gap:18px 44px}@media (min-width:900px){.aos-two{grid-template-columns:minmax(0,7fr) minmax(0,6fr);align-items:start}}
+.aos-q{margin:0 0 10px}.aos-p{margin-top:16px;padding:14px 18px;background:var(--card);border:1px solid var(--rule-2)}.aos-t{margin:0;line-height:2;font-size:1.06rem}
+.aos-m{--c:var(--muted);background:none;color:inherit;border:0;border-bottom:3px solid var(--c);padding:0 1px}.aos-m.AO1{--c:var(--ao1)}.aos-m.AO2{--c:var(--ao2)}.aos-m.AO3{--c:var(--ao3)}.aos-m.more{border-bottom-style:dotted}
+.aos-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--rule-2);font:500 .95rem/1.5 var(--f-ui)}
+.aos-next{margin:0 0 16px;padding:12px 18px 14px;border:1.5px solid var(--red);background:var(--card)}.aos-next p{margin:0}.aos-next>p:first-child{font:500 .95rem/1.3 var(--f-ui);color:var(--red)}.aos-next h3{margin:2px 0 4px;font:600 1.4rem/1.3 var(--f-head)}
+.aos-n{margin:0 0 12px}.aos-l{list-style:none;margin:0 0 12px;padding:0}.aos-r{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;margin:0;padding:9px 0;border-top:1px solid var(--rule-2)}
+.aos-r i{--c:var(--muted);width:26px;height:26px;border:2px solid var(--c);display:grid;place-items:center;font:600 1rem/1 var(--f-ui)}.aos-r i.AO1{--c:var(--ao1)}.aos-r i.AO2{--c:var(--ao2)}.aos-r i.AO3{--c:var(--ao3)}.aos-r i.AO4{--c:var(--ao4)}.aos-r.on i{background:var(--c);color:var(--card)}
+.aos-r b{display:block;font:600 1rem/1.35 var(--f-ui)}.aos-r span{color:var(--muted)}
+@media (max-width:640px){.aos-bar .seg{display:flex;flex-wrap:wrap}}
 
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
@@ -13088,7 +13099,7 @@ q:["q24","q25","q22"],
 use:"The rise Eva asks for is only half a crown a week, so when Birling says that the workers would soon be asking for the earth, Priestley lets us measure his words against the sum.",
 push:"Plenty of women earned less than 22s 6d in 1912, and Birling says that he paid the usual rate. Does that help his case? Or does it make Priestley’s point about a whole system, and not one mean employer?"};
 
-/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
+/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words: short words are matched whole; those in context and method may be the start of a longer word).
    Quotations in « » must be exact bank fragments. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
@@ -13148,8 +13159,9 @@ const REVISE_TASKS=[
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
- effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1912","1945","Priestley","audience","Edwardian","Titanic","welfare","capitalis","socialis","suffrage","generation","war","class","Victorian","society"],
+ method:["the word","the phrase","the verb","adjective","adverb","noun","modal","pronoun","simile","metaphor","symbol","stage direction","staging","lighting","doorbell","dash","full stop","short sentence","repeats","repetition","repeated","list of three","tone","contrast","irony","structure"],
+ effect:["suggests","suggesting","shows","showing","implies","conveys","creates","emphasises","reveals","means","reminds","hints","exposes","undercuts"],
+ context:["1912","1914","1918","1939","1945","1946","Edwardian","Victorian","Titanic","world war","two wars","welfare","National Health","Labour government","Labour Party","capitalis","socialis","suffrage","the vote","trade union","class system","social class","upper class","upper-class","middle class","middle-class","working class","working-class","at the time","in those days"],
  link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes"]
 };
 
@@ -16116,29 +16128,7 @@ const flame=n=>`<span class="up-f f${n}" aria-hidden="true">${ART.symbol&&ART.sy
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
-/* ---------- AO check: a scan for evidence of each objective, not a mark ---------- */
-function aoScan(text){
-  const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
-  const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
-  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low)).filter((w,i,a)=>!a.some((o,j)=>j!==i&&w.startsWith(o)&&(o.length<w.length||j<i)));
-  const terms=termList().map(x=>x.term).filter(x=>x&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
-  return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
-WRITE_VIEWS.check=()=>{
-  if(!AOC)return `${labHead("AO check","")}${empty("The AO check is not written yet")}`;
-  const text=nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
-  const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
-  return `${labHead("AO check","Paste a paragraph and press Scan. It can see your words, but it cannot judge your ideas, so it gives no mark.")}
-  <section class="panel flat aocheck"><div><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}
-   <div class="row"><button type="button" class="btn pri" data-act="aoScan">Scan it</button>${goBtn("write.mark","Mark it yourself","sm")}</div></div>
-   <div>${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb" role="status"><p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
-    ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the quotation bank)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
-    ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
-    ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did an audience in 1945 know that Birling does not?")}
-    ${row("Link","A link to the whole play",r.link.length>0,`a linking word (${esc(r.link.slice(0,3).join(", "))}).`,"No link to an earlier or later moment found.")}
-    ${row("AO4","Accurate writing",r.long===0&&r.lower===0,"no very long sentences and every sentence starts with a capital.",`${r.long?r.long+" sentence"+(r.long===1?"":"s")+" over 40 words. ":""}${r.lower?r.lower+" sentence"+(r.lower===1?"":"s")+" starting with a small letter.":""}`)}</ul>
-    ${r.quotes.length&&r.quotes.length>r.inBank?`<p class="note">${r.quotes.length-r.inBank} quotation${r.quotes.length-r.inBank===1?"":"s"} not found in the bank. Check them against your copy of the play.</p>`:""}</div>`):`<div class="ao-look"><h3 class="lh">What it looks for</h3><ul class="list"><li><b>AO1</b> a short quotation, and a careful word such as may or suggests</li><li><b>AO2</b> the name of a method, and a verb that says what it does</li><li><b>AO3</b> something about 1912, 1945 or the audience</li><li><b>AO4</b> capitals, and sentences that are not too long</li></ul></div>`}</div></section>${r&&r.words>=8?nowUse("check"):""}`};
-ACT.aoScan=()=>{V.aoScan=true;rerender()};
+/* The AO check (write.check, aoScan) is in src/features/aocheck.js. */
 
 /* ---------- Draft, revise, compare ---------- */
 WRITE_VIEWS.drc=()=>{
@@ -16749,6 +16739,54 @@ ACT.planCopy=()=>{const q=wqid(),p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.m
 /* the plan on the left follows the writing on the right */
 document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".es-desk"))return;const b=$('.es-list [aria-current]');if(!b)return;
   b.querySelector(".es-pre").textContent=t.value.trim();b.closest("li").classList.toggle("done",!!t.value.trim());const a=$(".es-acts"),s=esActs(wqid());if(a&&a.textContent!==s)a.textContent=s});
+/* ================= THE AO CHECK =================
+   write.check: a paragraph comes back with the words that do each job marked in the pens Mark a paragraph uses, then one thing to do next. It finds
+   words and cannot judge ideas, so it never gives a mark. The writer's own paragraph (U.notes.aocheck.text) or one of the models at each grade.
+   aoScan is also used by Draft, revise, compare. Content: AOCHECK (src/content/write.js), and the glossary's names for methods. */
+const AO_OPEN={ctx:1,method:1};
+const aoRe=(w,open)=>new RegExp("(?<![a-z])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(open?"[a-z]*":"(?![a-z])"),"gi");
+const aoTerms=()=>termList().filter(t=>!/^(Ideas|Precise words)$/.test(t.g||"")).map(t=>t.term).filter(Boolean);
+function aoScan(text){
+  const t=String(text||""),sents=t.split(/(?<=[.!?][”"’]?)\s+/).map(x=>x.trim()).filter(Boolean),marks=[],C_=AOC||{};
+  const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>{marks.push([m.index,m.index+m[0].length,"quote"]);return m[1].trim()});
+  const inQ=i=>marks.some(m=>m[2]==="quote"&&i>=m[0]&&i<m[1]),free=(a,b)=>!marks.some(m=>a<m[1]&&b>m[0]);
+  const find=(k,l)=>{const out=[];arr(l).slice().sort((a,b)=>b.length-a.length).forEach(w=>{for(const m of t.matchAll(aoRe(w,AO_OPEN[k])))if(!inQ(m.index)&&free(m.index,m.index+m[0].length)){marks.push([m.index,m.index+m[0].length,k]);const x=m[0].toLowerCase();if(!out.some(o=>o.toLowerCase()===x))out.push(m[0])}});return out};
+  const terms=find("method",aoTerms().concat(arr(C_.method))),ctx=find("ctx",C_.context),link=find("link",C_.link),effect=find("effect",C_.effect),hedge=find("hedge",C_.hedge).concat(effect.filter(x=>arr(C_.hedge).includes(x.toLowerCase())));
+  return {words:wcount(t),sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)).length,hedge,effect,ctx,link,terms,marks:marks.sort((a,b)=>a[0]-b[0]),
+   aud:/\baudience/i.test(t),long:sents.filter(x=>wcount(x)>40).length,lower:sents.filter(x=>/^[a-z]/.test(x)).length}}
+const AO_PEN={quote:"AO1",method:"AO2",effect:"AO2",ctx:"AO3",hedge:"more",link:"more"};
+const aoMarked=(t,ms)=>{let at=0,o="";ms.forEach(([a,b,k])=>{o+=esc(t.slice(at,a))+`<mark class="aos-m ${AO_PEN[k]}">${esc(t.slice(a,b))}</mark>`;at=b});return o+esc(t.slice(at))};
+/* one thing to do next: the first gap in the order a paragraph is built */
+const aoNext=r=>!r.quotes.length?["Add a short quotation","Put it inside your own sentence, in quotation marks. If you cannot remember one, name the exact moment."]
+ :!r.effect.length?["Say what your evidence does","After the quotation, write: This suggests … Then finish the sentence."]
+ :!r.terms.length?["Look at how it is written","Choose one word from the quotation, or something on the stage, and say why Priestley chose it."]
+ :!r.ctx.length?[r.aud?"Say what the audience knew":"Bring in 1912 or 1945",r.aud?"You mention the audience. Add one thing that people in 1945 knew and the Birlings do not.":"What would somebody watching in 1945 know that the Birlings do not? Add it to a point you have made."]
+ :!r.link.length?["Reach across the play","Set this moment beside an earlier or a later one. Begin: By the end of the play, …"]
+ :!r.hedge.length?["Leave room for another reading","Change one certain word to a careful one, such as may or suggests."]
+ :r.long||r.lower?["Read it aloud for full stops","Check each sentence begins with a capital, and split any that goes on too long."]
+ :["Read it once more for the idea","Every job has some words doing it. Now ask what this check cannot: is the point worth making?"];
+/* our paragraphs all answer the same question, so that only the grade changes */
+const aoSet=()=>{const by={};gradePool().forEach(m=>{(by[m.qid]=by[m.qid]||[]).push(m)});return Object.values(by).sort((a,b)=>b.length-a.length)[0]||[]};
+const aoOurs=()=>V.aoG?aoSet().find(m=>+m.grade===+V.aoG)||null:null;
+WRITE_VIEWS.check=()=>{
+  if(!AOC)return `${labHead("AO check","")}${empty("The AO check is not written yet")}`;
+  const ours=aoOurs(),text=ours?ours.text:nb("aocheck.text")||"",r=ours||V.aoScan?aoScan(text):null,ok=r&&r.words>=8,l=x=>x.slice(0,4).map(w=>`‘${esc(w)}’`).join(", "),lt=x=>l(x.map(w=>w.toLowerCase()));
+  const row=(ao,label,on,say,no)=>`<li class="aos-r${on?" on":""}"><i class="${ao}" aria-hidden="true">${on?"✓":""}</i><div><b>${label}</b><span>${on?say:no}</span></div></li>`;
+  const nx=ok&&aoNext(r),pq=ours&&PQ(ours.qid);
+  return `${labHead("AO check","Paste a paragraph and see which words do each job. It can find words, but it cannot judge ideas, so it gives no mark.")}
+  <section class="panel flat aos"><div class="aos-bar"><span class="seg" role="group" aria-label="Whose paragraph"><button type="button" data-act="aoWho" data-v="" aria-pressed="${!ours}">Yours</button>${[...new Set(aoSet().map(m=>+m.grade))].sort((a,b)=>a-b).map(g=>`<button type="button" data-act="aoWho" data-v="${g}" aria-pressed="${!!ours&&+ours.grade===g}">Ours, grade ${g}</button>`).join("")}</span></div>
+  <div class="aos-two"><div>${ours?`<p class="aos-q"><b>${pq?esc(pq.q):"One of the models"}</b></p>`:`<label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",ok?6:9,"Your paragraph")}
+    <div class="row"><button type="button" class="btn pri" data-act="aoScan">${r?"Check it again":"Check it"}</button>${goBtn("write.mark","Mark it yourself","sm")}</div>`}
+    ${ok?`<div class="aos-p"><p class="aos-key" aria-hidden="true"><span class="aos-m AO1">evidence</span><span class="aos-m AO2">how it is written</span><span class="aos-m AO3">1912 and 1945</span><span class="aos-m more">careful and linking words</span></p><p class="aos-t">${aoMarked(text,r.marks)}</p></div>`:r?`<p class="note" role="status">Write at least eight words first.</p>`:""}</div>
+   <div role="status">${ok?`${ours?`<p class="aos-n"><b>${r.words} words.</b> Try another grade and watch which colours fill up.</p>`:`<div class="aos-next"><p>Do this next</p><h3>${nx[0]}</h3><p>${nx[1]}</p></div>`}`:""}
+    <ul class="aos-l">${row("AO1","AO1: your answer, with evidence",ok&&r.quotes.length,ok?`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}.${r.quotes.length>r.inBank?` ${r.quotes.length-r.inBank===1?"One is":r.quotes.length-r.inBank+" are"} not among the lines in this guide, so check the wording.`:""}`:"","A short quotation, or an exact moment")}
+     ${row("AO2","AO2: how it is written",ok&&r.terms.length&&r.effect.length,ok?`You name ${lt(r.terms)} and say what it does (${l(r.effect)}).`:"",ok&&r.terms.length?`You name ${lt(r.terms)}. Now say what it does.`:ok&&r.effect.length?`You say what something does (${l(r.effect)}). Now say which word or method does it.`:"A word or a method, and what it does")}
+     ${row("AO3","AO3: 1912, 1945 and the audience",ok&&r.ctx.length,ok?`${l(r.ctx)}. Does it change how we hear the line?`:"",ok&&r.aud?"You mention the audience, but not what they knew.":"Something people knew or believed at the time")}
+     ${row("AO4","AO4: accurate writing",ok&&!r.long&&!r.lower,"Capitals are in place, and no sentence is too long.",ok?`${r.long?`${r.long===1?"One sentence has":r.long+" sentences have"} more than 40 words. `:""}${r.lower?`${r.lower===1?"One sentence starts":r.lower+" sentences start"} with a small letter.`:""}`:"Capitals, and sentences that are not too long")}
+     ${row("more","Reaching further",ok&&r.link.length&&r.hedge.length,ok?`Careful words (${l(r.hedge)}), and a link across the play (${l(r.link)}).`:"",ok&&r.link.length?`A link across the play (${l(r.link)}). A careful word, such as may, leaves room for another reading.`:ok&&r.hedge.length?`Careful words (${l(r.hedge)}). A link to an earlier or later moment would help.`:"A careful word such as may, and a link to another moment")}</ul>
+    <p class="note">An examiner gives marks for ideas and for how well they are explained. Having a word in every colour is not enough by itself.</p></div></div></section>${ok&&!ours?nowUse("check"):""}`};
+ACT.aoScan=()=>{V.aoScan=true;V.aoG="";rerender();const e=$(".aos-next");if(e&&innerWidth<900)e.scrollIntoView({block:"center"})};
+ACT.aoWho=b=>{V.aoG=b.dataset.v;rerender();const e=$(`.aos-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})};
 /* ================= EVIDENCE =================
    games.pick[.<past question id>] (Pick the evidence) · games.link (Link it). Both sit under Detective work on the games hub.
    Content: PICKS, LINKS (src/content/evidence.js, shape in docs/CONTENT-SCHEMA.md).

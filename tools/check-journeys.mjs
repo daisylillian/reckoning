@@ -1250,6 +1250,14 @@ const JOURNEYS = {
     for (const x of C.ASKME.cards) { await goto(page, x.go); ok(!(await page.$(".view .head h2")) || (await page.evaluate(() => location.hash.slice(1))) === x.go, `${x.id} leads to a page`); }
     await goto(page, "classroom.print.askme"); ok((await page.$$(".ps-am > li")).length === 5, "the sheet has five questions"); let low = 0; for (let v = 0; v < 26; v++) { low = Math.max(low, await page.evaluate(() => { const p = document.querySelector(".ps-page"); return p.querySelector(".ps-am").getBoundingClientRect().bottom - p.querySelector(".ps-foot").getBoundingClientRect().top; })); await page.click('[data-act="psNew"]'); } ok(low <= 0, "every version of it stops above the foot of the page (" + Math.round(low) + ")"); clean(errors); await ctx.close();
   },
+  async "the AO check: marks the words, does not take the writer's name for context, and gives one next step"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "write.check"); const run = async t => { await page.fill("#main .aos textarea", t); await page.click('[data-act="aoScan"]'); return { next: await page.textContent(".aos-next h3"), on: await page.$$eval(".aos-r", l => l.map(x => x.classList.contains("on"))) }; };
+    let r = await run("Priestley presents Mr Birling, who was the Lord Mayor, as a selfish man in this play."); ok(/quotation/.test(r.next) && !r.on[2] && !r.on[4], "a name is not context, and a Mayor is not a careful word");
+    r = await run("Priestley presents Birling as selfish. The audience hears “community and all that nonsense”. The word “nonsense” suggests that he does not care."); ok(r.on[0] && r.on[1] && !r.on[2] && /audience knew/.test(r.next), "evidence and method found; the audience is asked for what it knew");
+    ok(await page.$$eval(".aos-t .aos-m.AO1", l => l.length) === 2 && (await page.textContent(".aos-t")).startsWith("Priestley presents"), "the paragraph comes back whole, with its quotations marked");
+    r = await run("Birling says “community and all that nonsense”. The word “nonsense” suggests contempt. In 1945, after two wars, this may sound foolish. By the end of the play he has not changed."); ok(r.on.every(Boolean), "a full paragraph has something in every row");
+    await page.click('[data-act="aoWho"][data-v="9"]'); ok(!(await page.$(".aos textarea")) && await page.$(".aos-t .aos-m"), "a model can be looked at the same way"); await page.click('[data-act="aoWho"][data-v=""]'); ok((await page.inputValue(".aos textarea")).startsWith("Birling says"), "and the pupil's own paragraph is still there"); clean(errors); await ctx.close();
+  },
   async "New Year resolutions: whose card, then whether they will keep it"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
     for (let i = 0; i < C.RESOLVE.length; i++) {

@@ -103,29 +103,7 @@ const flame=n=>`<span class="up-f f${n}" aria-hidden="true">${ART.symbol&&ART.sy
 ACT.upShow=b=>{const u=UPG[GS.upg.i],cur=+nb("up."+u.id)||0,s=+b.dataset.s;nbSet("up."+u.id,cur>=s?s-1:s);save();rerender()};
 ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 
-/* ---------- AO check: a scan for evidence of each objective, not a mark ---------- */
-function aoScan(text){
-  const t=String(text||""),low=t.toLowerCase(),words=wcount(t),sents=t.split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
-  const quotes=[...t.matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].map(m=>m[1]);
-  const has=l=>arr(l).filter(w=>new RegExp("(^|[^a-z])"+w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low)).filter((w,i,a)=>!a.some((o,j)=>j!==i&&w.startsWith(o)&&(o.length<w.length||j<i)));
-  const terms=termList().map(x=>x.term).filter(x=>x&&new RegExp("(^|[^a-z])"+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(low));
-  const long=sents.filter(x=>wcount(x)>40).length,lower=sents.filter(x=>/^[a-z]/.test(x)).length;
-  return {words,sents:sents.length,quotes,inBank:quotes.filter(q=>!!bankFind(q)).length,hedge:has(AOC.hedge),effect:has(AOC.effect),ctx:has(AOC.context),link:has(AOC.link),terms,long,lower}}
-WRITE_VIEWS.check=()=>{
-  if(!AOC)return `${labHead("AO check","")}${empty("The AO check is not written yet")}`;
-  const text=nb("aocheck.text")||"",r=V.aoScan?aoScan(text):null;
-  const row=(ao,label,ok,say,fix)=>`<li class="ao-row ${ok?"yes":"not-yet"}"><span class="ao-tag">${ao}</span> <b>${esc(label)}</b>: ${ok?say:fix}</li>`;
-  return `${labHead("AO check","Paste a paragraph and press Scan. It can see your words, but it cannot judge your ideas, so it gives no mark.")}
-  <section class="panel flat aocheck"><div><label class="lab" for="${fid("notes.aocheck.text")}">Your paragraph</label>${ta("notes.aocheck.text","Type or paste a paragraph from your own writing.",8,"Your paragraph")}
-   <div class="row"><button type="button" class="btn pri" data-act="aoScan">Scan it</button>${goBtn("write.mark","Mark it yourself","sm")}</div></div>
-   <div>${r?(r.words<8?`<p class="note">That is a little short to scan.</p>`:`<div class="gfb" role="status"><p><b>${r.words} words in ${r.sents} sentence${r.sents===1?"":"s"}.</b> A scan for evidence of each objective, not a mark.</p><ul class="ao-list">
-    ${row("AO1","An argument and evidence",r.quotes.length>0&&r.hedge.length>0,`${r.quotes.length} quotation${r.quotes.length===1?"":"s"}${r.inBank?` (${r.inBank} found in the quotation bank)`:""} and a tentative word (${esc(r.hedge.slice(0,3).join(", "))}).`,`${r.quotes.length?"":"No short quotation found in quotation marks. "}${r.hedge.length?"":"No tentative word found (may, suggests, perhaps). "}Both help an examiner see your own argument.`)}
-    ${row("AO2","What the language does",r.effect.length>0&&r.terms.length>0,`${esc(r.effect.slice(0,3).join(", "))} and a named method (${esc(r.terms.slice(0,3).join(", "))}).`,`${r.effect.length?"":"No verb that says what the writing does (suggests, exposes, undercuts). "}${r.terms.length?"":"No method named. A term helps only when it explains an effect."}`)}
-    ${row("AO3","Context that changes the reading",r.ctx.length>0,`context words found (${esc(r.ctx.slice(0,3).join(", "))}). Check each one changes how a line reads.`,"No context found. Ask: what did an audience in 1945 know that Birling does not?")}
-    ${row("Link","A link to the whole play",r.link.length>0,`a linking word (${esc(r.link.slice(0,3).join(", "))}).`,"No link to an earlier or later moment found.")}
-    ${row("AO4","Accurate writing",r.long===0&&r.lower===0,"no very long sentences and every sentence starts with a capital.",`${r.long?r.long+" sentence"+(r.long===1?"":"s")+" over 40 words. ":""}${r.lower?r.lower+" sentence"+(r.lower===1?"":"s")+" starting with a small letter.":""}`)}</ul>
-    ${r.quotes.length&&r.quotes.length>r.inBank?`<p class="note">${r.quotes.length-r.inBank} quotation${r.quotes.length-r.inBank===1?"":"s"} not found in the bank. Check them against your copy of the play.</p>`:""}</div>`):`<div class="ao-look"><h3 class="lh">What it looks for</h3><ul class="list"><li><b>AO1</b> a short quotation, and a careful word such as may or suggests</li><li><b>AO2</b> the name of a method, and a verb that says what it does</li><li><b>AO3</b> something about 1912, 1945 or the audience</li><li><b>AO4</b> capitals, and sentences that are not too long</li></ul></div>`}</div></section>${r&&r.words>=8?nowUse("check"):""}`};
-ACT.aoScan=()=>{V.aoScan=true;rerender()};
+/* The AO check (write.check, aoScan) is in src/features/aocheck.js. */
 
 /* ---------- Draft, revise, compare ---------- */
 WRITE_VIEWS.drc=()=>{

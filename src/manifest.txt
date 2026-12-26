@@ -44,6 +44,7 @@ src/views/14-organiser.js
 src/features/casefile.js
 src/features/fairwork.js
 src/features/plan.js
+src/features/aocheck.js
 src/features/evidence.js
 src/features/scales.js
 src/features/post.js
