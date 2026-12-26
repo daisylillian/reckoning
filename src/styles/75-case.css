@@ -29,7 +29,7 @@
 .kept-card::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--string);opacity:.9}
 :root[data-theme="black"] .kept-card,:root:not([data-theme]) .kept-card{background-image:linear-gradient(90deg,var(--rule-2) 0 50%,transparent 50%),repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--index-rule) calc(1.75em - 1px) 1.75em);background-size:10px 2px,auto;background-repeat:repeat-x,repeat;background-position:0 16px,0 24px}
 /* ---------- games and writing tools as theatre tickets: colour by row, notched sides, a perforated stub ---------- */
-.cards.games .game-card{--tk:var(--ticket-1);background:var(--tk);border:0;border-left:2px dashed color-mix(in oklab,var(--ink),transparent 55%);border-radius:3px;padding:14px 18px 14px 22px;box-shadow:none;
+.cards.games .game-card{background:var(--tk);border-left:2px dashed color-mix(in oklab,var(--ink),transparent 55%);border-radius:3px;padding:14px 18px 14px 22px;box-shadow:none;
  -webkit-mask:radial-gradient(circle at 0 50%,#0000 8px,#000 8.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 8px,#000 8.5px) right/51% 100% no-repeat;
  mask:radial-gradient(circle at 0 50%,#0000 8px,#000 8.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 8px,#000 8.5px) right/51% 100% no-repeat;transition:transform .2s}
 .cards.games .game-card:nth-child(3n+2){--tk:var(--ticket-2)}.cards.games .game-card:nth-child(3n){--tk:var(--ticket-3)}
@@ -46,15 +46,15 @@
 /* ---------- the Interrogation: the Inspector's words on dark paper; quotations inside stay readable ---------- */
 .interrogate .ta{font-family:var(--f-type);font-size:.98rem}
 /* ---------- postcards: a picture postcard of 1912, its stamp perforated; the back ruled for the message ---------- */
-.pc-face{border:0;border-radius:3px;background:var(--photo);color:var(--ink);box-shadow:0 0 0 1px var(--rule),var(--lift);padding:22px 24px}
-.pc-front{background:var(--photo-in);box-shadow:inset 0 0 0 10px var(--photo),inset 0 0 0 11px var(--rule),0 0 0 1px var(--rule),var(--lift);padding:30px 32px;justify-content:center}
-.pc-q{font-family:var(--f-body);font-style:italic;font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.45;margin:0;max-width:30ch}
-.pc-by{font-family:var(--f-type);font-size:max(var(--fmin),.85rem);color:var(--muted);margin:0}
+.pc-face{border:0;border-radius:3px;}
+.pc-front{background:var(--photo-in);justify-content:center}
+.pc-q{font-style:italic;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:0;}
+.pc-by{font-size:max(var(--fmin),.85rem);margin:0}
 .pc-stamp{position:absolute;right:22px;top:20px;align-self:auto;border:0;border-radius:0;opacity:1;font-size:max(var(--fmin),.78rem);font-family:var(--f-type);background:var(--ticket-1);color:var(--ink);padding:9px 10px;transform:rotate(4deg);outline:4px dotted var(--photo-in);outline-offset:-2px}
 .pc-stamp i{font-style:normal;display:block;border:1px solid currentColor;padding:4px 7px}
-.pc-back{background-image:linear-gradient(90deg,transparent calc(100% - 4px),var(--rule-2) calc(100% - 4px));position:relative}
+.pc-back{position:relative}
 .pc-dear,.pc-sig{font-family:var(--f-hand);font-style:italic;font-size:1.1rem;margin:0}
-.pc-sig{text-align:right;color:var(--muted)}
+
 :root:is([data-theme="hard"],[data-theme="light"]) .pc-stamp{outline:0;border:2px solid var(--ink)}
 /* ---------- the organiser as a 1940s form: a ruled sheet, numbered boxes, utility type ---------- */
 .org{display:grid;gap:26px}
@@ -83,21 +83,21 @@ details.fold>summary{padding:8px 12px}
 .th-node.lit{background:var(--who-c,var(--string));border-color:color-mix(in oklab,var(--who-c,var(--string)),#000 25%);transform:scale(1.2)}
 .th-node[disabled]{opacity:.3}
 /* Trace (Hereafter's model): the whole play on one line, the picker, then the thread step by step */
-.tr-scope{margin:4px 0 18px;padding:12px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.tr-scope-h{margin:0 0 2px;font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
+.tr-scope{margin:4px 0 18px;padding:12px 0 6px;border-bottom:1px solid var(--rule)}
+
 .tr-scope-h b{color:var(--ink);font-weight:500}
 .tr-scope-svg{display:block;width:100%;height:auto;overflow:visible}
 .tr-base{stroke:var(--rule-2);stroke-width:1.5}
 .tr-sep{stroke:var(--rule-2);stroke-width:1.5}
 .tr-tick{stroke:var(--rule-2);stroke-width:1}
-.tr-al{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:15px;fill:var(--ink)}
-.tr-at{font-family:var(--f-body);font-style:italic;font-size:13px;fill:var(--muted)}
+.tr-al{font-family:var(--f-poster);font-weight:var(--w-poster);fill:var(--ink)}
+.tr-at{font-family:var(--f-body);font-style:italic;fill:var(--muted)}
 .tr-band.locked{opacity:.35}
 .tr-ph{display:none}
 .tr-ph .tr-al{font-size:14px}
 @media (max-width:640px){.tr-wide{display:none}.tr-ph{display:block}}
-.tr-arc{fill:none;stroke:var(--string);stroke-width:2}
-.tr-dot{fill:var(--string);stroke:var(--card);stroke-width:2}
+.tr-arc{fill:none;stroke:var(--string);}
+.tr-dot{fill:var(--string);stroke:var(--card);}
 .tr-pick{display:grid;gap:10px;margin:0 0 6px}
 .tr-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start}
 .tr-lab{margin:6px 0 0;font-family:var(--f-ui);font-weight:500;color:var(--ink)}
@@ -106,20 +106,20 @@ details.fold>summary{padding:8px 12px}
 .tr-empty{margin-top:14px}
 .tr-trail{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
 .tr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:8px}
-.tr-kind{margin:0;font-family:var(--f-body);font-style:italic;color:var(--port)}
-.tr-name{margin:2px 0 4px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;color:var(--ink)}
+.tr-kind{margin:0;}
+.tr-name{margin:2px 0 4px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2rem,5vw,3.2rem);color:var(--ink)}
 .tr-thesis{margin:0;max-width:62ch;font-size:1.05rem}
 .tr-count{margin:0;text-align:right;font-family:var(--f-ui);font-size:max(var(--fmin),.85rem);color:var(--muted);flex:none}
-.tr-count b{display:block;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:2.2rem;line-height:1;color:var(--string)}
+.tr-count b{display:block;line-height:1;color:var(--string)}
 .tr-steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
-.tr-steps::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:0;border-left:2px dotted var(--string)}
+.tr-steps::before{position:absolute;width:0;border-left:2px dotted var(--string)}
 .tr-act{position:relative;padding:14px 0 4px 58px}
 .tr-act .locked{margin:0}
 .tr-act-h{margin:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.25rem;color:var(--port)}
 .tr-act-h span{font-family:var(--f-body);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
 .tr-act-p{margin:4px 0 0;max-width:70ch;color:var(--muted)}
-.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start;padding:14px 0 14px 58px;border-bottom:1px solid var(--rule)}
-.tr-no{position:absolute;left:0;top:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--string);background:var(--card);display:grid;place-items:center;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--string)}
+.tr-step{position:relative;display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--rule)}
+.tr-no{position:absolute;left:0;border-radius:50%;border:2px solid var(--string);background:var(--card);display:grid;place-items:center;font-family:var(--f-poster);font-weight:var(--w-poster);color:var(--string)}
 .tr-body h5{margin:0 0 4px;font-family:var(--f-ui);font-weight:500;font-size:1.02rem;color:var(--ink)}
 .tr-body blockquote{margin:0 0 4px;padding:0;font-family:var(--f-body);font-size:1.08rem;color:var(--port)}
 .tr-body cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:max(var(--fmin),.8rem);color:var(--muted)}
@@ -128,7 +128,7 @@ details.fold>summary{padding:8px 12px}
 .tr-essay>div:not(.row){border:1px solid var(--ink);padding:14px 16px;background:var(--card)}
 .tr-essay h4{margin:2px 0 6px;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.2rem}
 .tr-essay p{margin:0 0 6px}
-@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-step{grid-template-columns:1fr;padding-left:52px}.tr-act{padding-left:52px}.tr-no{width:38px;height:38px;font-size:1rem}.tr-steps::before{left:18px}.tr-essay{grid-template-columns:1fr}.tr-head{align-items:flex-start}}
+@media (max-width:640px){.tr-row{grid-template-columns:1fr}.tr-lab{margin:0}.tr-act{padding-left:52px}.tr-no{font-size:1rem}.tr-essay{grid-template-columns:1fr}}
 @media print{.tr-scope{display:none}}
 /* an act's cover is floated beside the opening; panels make room for it rather than sliding underneath */
 :is(#v-act,.view):has(>figure.cover-art) .panel{display:flow-root}

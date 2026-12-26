@@ -53,7 +53,7 @@ stage:[
 key:["q40","q35","q34","q36","q37","q39","q42","q43","q41","q44"],
 irony:[
 "Dramatic irony: Sheila and the audience work out who the father is before Mrs Birling does.",
-"Sybil says “As if a girl of that sort would ever refuse money!” while the audience is about to learn that Eva refused Eric’s stolen money.",
+"Sybil says “As if a girl of that sort would ever refuse money!” The audience is about to find out that Eva did refuse it, and that the money was Eric’s.",
 "Sybil claims she did nothing “I’m ashamed of or that won’t bear investigation”, in front of an Inspector who is investigating her.",
 "Gerald tells his own story, so he can make himself sound like a rescuer. Sheila’s sarcasm reminds us to be careful."],
 stretch:"Which word fits Mrs Birling’s scene best: a chain, a trap or a trial? Argue for one of them, and say what the other two leave out."},

@@ -77,9 +77,15 @@ const NEXT_DEFAULT={
  "write.proof":[["Mark a paragraph","Three pens: what is each sentence doing?",go_("write.mark")],["Draft, revise, compare","Write one of your own and improve it.",go_("write.drc")]],
  "write.mark":[["Guess the grade","Six paragraphs. Which grade is each?",go_("games.grade")],["Model answers","The same question answered at four grades.",go_("models")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
+/* after a game: an easier way in and a harder one (NEXTUP, src/content/nextup.js) */
+function nextGame(m,k){const u=typeof NEXTUP!=="undefined"&&NEXTUP[k];if(!u)return false;
+  const pic=g=>{const a=/^games\./.test(g)&&artOf("game",g.slice(6));return a?`<span class="nu-pic" aria-hidden="true">${a}</span>`:""};
+  m.insertAdjacentHTML("beforeend",`<section class="nextstep nu"><p class="ns-h">Where next?</p><div class="ns-row">${u.n.map(([t,d,g],i)=>`<button type="button" class="ns-go${i?" ns-2":""}" ${go_(g)}>${pic(g)}${u.plain?"":`<i class="nu-if">${i?"If that was easy":"If that was hard"}</i>`}<b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div></section>`);
+  return true}
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */
   const key=r.v+(r.a&&SUBROUTES.includes(r.v)?"."+r.a:"");
+  if(r.v==="games"&&r.a&&nextGame(m,r.a))return;
   const o=NEXT_DEFAULT[key]||NEXT_DEFAULT[r.v];if(!o)return;
   m.insertAdjacentHTML("beforeend",nextStep(o))}
 

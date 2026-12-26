@@ -76,7 +76,7 @@ html[data-calm] .md-fig *{animation:none!important}
 .yr-pipe{width:42px;margin-left:-21px}.yr-pen,.yr-bottle{width:24px;margin-left:-12px}
 /* Class word: the three words, large, and the notes for each act under the board */
 .cw-words{font-family:var(--f-poster);font-weight:600;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:1.1;text-align:center;margin:26px 0 18px}
-.cw-words i{font-style:normal;color:var(--gilt);font-weight:400}.cw-words.sm{font-size:1.5rem;text-align:left;margin:0 0 6px}
+.cw-words i{font-style:normal;color:var(--gilt);font-weight:400}.cw-words.sm{text-align:left;}
 .cw-words~.board-big,.cw-words~.note{text-align:center;max-width:none}.cw-words~.row{justify-content:center}
 .cw-f{font-size:1.25rem;min-width:min(100%,17em);flex:1 1 17em;max-width:26em}.cw-now{margin:-6px 0 10px}.cw-miss{list-style:none;padding:0;text-align:center}.cw-miss li{margin:6px 0}
 .an-sec{margin:22px 0}.an>summary{display:flex;gap:14px;align-items:baseline}.an-a{font-family:var(--f-poster);font-weight:600;font-size:1.15rem;flex:none}.an-aim{color:var(--muted);font-style:italic}

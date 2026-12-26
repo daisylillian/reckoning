@@ -23,12 +23,12 @@ html[data-dim] .proscenium{filter:brightness(.7);transition:filter 1s ease}
 html[data-clock="strike"] .clock{animation:rk-strike 2.2s ease-in-out;display:inline-block}
 @keyframes rk-strike{0%,50%,100%{transform:rotate(0)}12%,62%{transform:rotate(-4deg)}25%,75%{transform:rotate(3deg)}}
 /* each page arrives like a turned programme leaf */
-.view{animation:rk-leaf .38s ease-out both}
+
 @keyframes rk-leaf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* the red thread draws itself, then the cards are pinned along it */
 .chain::before,.through::before{animation:rk-thread 1.8s cubic-bezier(.4,0,.2,1) .1s both}
 @keyframes rk-thread{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.chain-item{animation:rk-pin .5s cubic-bezier(.3,1.4,.5,1) both}
+
 .chain-item:nth-child(2){animation-delay:.25s}.chain-item:nth-child(3){animation-delay:.5s}.chain-item:nth-child(4){animation-delay:.75s}.chain-item:nth-child(5){animation-delay:1s}.chain-item:nth-child(6){animation-delay:1.25s}.chain-item:nth-child(n+7){animation-delay:1.5s}
 @keyframes rk-pin{from{opacity:0;transform:translateX(-10px) rotate(-2deg)}to{opacity:1;transform:none}}
 /* the photograph turns over: there is only pencil on the back */
@@ -74,7 +74,7 @@ html[data-clock="strike"] .clock{animation:rk-strike 2.2s ease-in-out;display:in
 @keyframes rk-bob{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-4deg)}}
 .lamp::after{animation:rk-flame 3.2s ease-in-out infinite alternate}
 @keyframes rk-flame{0%{opacity:.6;transform:scale(.95)}50%{opacity:1}100%{opacity:.75;transform:scale(1.05)}}
-details.panel[open]>:not(summary){animation:rk-unfold .3s ease-out}
+
 @keyframes rk-unfold{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* the programme opens: on a first visit the leaf unfolds from the cover's edge, once */
 @media (min-width:900px){.prog:not(.seen) .prog-leaf{animation:rk-unfold 1.05s cubic-bezier(.2,.75,.25,1) .25s both}}

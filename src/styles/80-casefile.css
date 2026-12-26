@@ -60,7 +60,7 @@
 .bo-w:hover{background:rgba(0,0,0,.08)}
 .bo-w.off{background:#141014;color:transparent;box-shadow:0 0 0 1px #141014;border-radius:1px 3px 2px 3px}
 .bo-w.off:hover{color:#6d6470}
-.bo-left{margin:12px 0}
+
 .bo-left .lab{display:block}
 /* the 1945 poster */
 .pst-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;max-width:100%}
@@ -117,7 +117,7 @@ html[data-printing] .pst,html[data-printing] .warrant,html[data-printing] .bo-pa
 /* each ticket carries its emblem, which turns a little when you reach for it */
 .cards.games .game-card:has(.gc-e){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-content:start}
 .cards.games .game-card:has(.gc-e)>:not(.gc-e){grid-column:2}
-.game-card .gc-e{grid-column:1;grid-row:1/span 3;width:48px;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.game-card .gc-e{grid-column:1;grid-row:1/span 3;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .game-card:is(:hover,:focus-visible):not([disabled]) .gc-e{transform:rotate(-12deg) scale(1.06)}
 .games .game-card[data-game="prints"]:has(.gc-e)::after{display:none}
 /* long note labels wrap inside their card instead of pushing the page sideways */

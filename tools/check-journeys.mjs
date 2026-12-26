@@ -1263,6 +1263,13 @@ const JOURNEYS = {
     await page.click('[data-act="drCmp"]'); const seen = k => page.$$eval(".dr-t " + k, l => l.map(x => x.textContent).join(" ")); ok((await seen("del")) === "selfish." && (await seen("ins")) === "proud. In 1945 this may sound foolish.", "what came out and what went in"); ok(/1912 and 1945: ‘1945’/.test(await page.textContent(".dr-cmp")), "and what is new");
     await goto(page, "write.plan"); await page.click('.es-b[data-k="p1"]'); ok(!(await page.$(".es-th svg")), "the frame waits"); await page.click(".es-q"); ok((await page.$$('.es-b[data-k="p1"] .es-th svg')).length === 1, "a line brings its scene"); clean(errors); await ctx.close();
   },
+  async "after a game: an easier place and a harder one, and every one of them opens"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "games.tf");
+    ok((await page.$$eval(".nu-if", l => l.map(x => x.textContent).join("|"))) === "If that was hard|If that was easy", "two ways on");
+    const { C } = await (await import("./content.mjs")).loadContent(), to = [...new Set(Object.values(C.NEXTUP).flatMap(u => u.n.map(x => x[2])))];
+    for (const r of to) { await goto(page, r); ok((await page.evaluate(() => location.hash.slice(1))) === r && (await page.$("#v-" + r.split(".")[0])), r + " opens") }
+    await goto(page, "games.tf"); await page.click(".ns-2"); ok(/games\.alibi/.test(page.url()), "and the button goes there"); clean(errors); await ctx.close();
+  },
   async "New Year resolutions: whose card, then whether they will keep it"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
     for (let i = 0; i < C.RESOLVE.length; i++) {

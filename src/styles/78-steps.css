@@ -142,7 +142,7 @@ html[data-calm] .loi{animation:none}
 .sbtab:not(.th){color:var(--ink);border-color:var(--rule-2)}
 .sbtab[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 .sbit{display:flex;gap:14px;align-items:center;margin:0 0 10px}.sbit .h3{margin:0}
-.sbone{font-size:1.3rem;line-height:1.5;margin:0 0 8px}
+.sbone{font-size:1.3rem;line-height:1.5;}
 .sbask{background:var(--index);border:1px solid var(--rule-2);padding:10px 16px;border-radius:var(--radius)}
 .sbsee{padding-left:1.2em}
 /* the quotations */

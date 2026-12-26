@@ -1,0 +1,5 @@
+/* Where next?, after a game: src/features/shell.js nextGame */
+.nu-if{font-family:var(--f-ui);font-style:normal;font-weight:600;font-size:.82rem;color:var(--red)}
+.ns-go .nu-pic{position:absolute;left:14px;top:50%;width:44px;height:44px;margin-top:-22px}
+.ns-go .nu-pic svg{display:block;width:100%;height:100%}
+.nu .ns-go:has(.nu-pic){padding-left:72px}

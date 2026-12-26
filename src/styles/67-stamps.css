@@ -10,7 +10,7 @@ svg.st path{fill-rule:evenodd}
 .st .qsp{fill:none;stroke:var(--lp-paper);stroke-linecap:round;stroke-linejoin:round}
 .st .qt{fill:none;stroke:var(--lp-red);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .st .st-rule{opacity:.75}
-.st .st-ghost{opacity:.7}
+
 /* emblems sit on the page itself: their paper is the page's card, their ink the page's ink */
 svg.st-emb{--lp-paper:var(--card,#fbf6ee);--st-ink:var(--ink)}
 svg.st-mo{--lp-paper:var(--paper);--st-ink:var(--ink)}

@@ -1,17 +1,17 @@
 /* PAGES: poster heads, programme pages (the folding sections), cards, the title page (now a programme: 32-programme.css), the colophon.
    The family shape (Commonplace, Hereafter): a small italic kicker, a big title with a red first letter, a lede; folding
    sections; a ribbon bookmark hanging from the top of the page; Next step at the foot. */
-main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56px}
+main{display:block;margin:0 auto;padding:18px var(--gutter) 56px}
 .view{counter-reset:prog;position:relative}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:var(--radius);font-family:var(--f-ui);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 /* breadcrumbs: a typed line at the top of the programme page */
-.crumbs{max-width:1040px;margin:0 auto;padding:14px var(--gutter) 0}
-.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0;font-family:var(--f-body);font-style:italic;font-size:.92rem;color:var(--muted)}
+
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 0;font-family:var(--f-body);color:var(--muted)}
 .crumbs li{display:inline-flex;align-items:center}
-.crumbs li+li::before{content:"";width:5px;height:5px;margin:0 9px;background:var(--gilt);transform:rotate(45deg);opacity:.8}
-.crumbs .link{color:var(--muted);text-decoration-color:color-mix(in oklab,var(--muted),transparent 50%);min-height:32px}
-.crumbs .crumb-here{color:var(--ink)}
+
+.crumbs .link{text-decoration-color:color-mix(in oklab,var(--muted),transparent 50%);}
+
 /* the ribbon bookmark, hanging from the top edge of each page */
 .ribbon-mark{position:absolute;right:0;top:-18px;z-index:5;width:30px;height:66px;padding:0;border:0;background:none;color:var(--red);cursor:pointer;filter:drop-shadow(1px 2px 1px var(--shadow));transform-origin:50% 0;transition:height .3s cubic-bezier(.3,1.4,.5,1)}
 .ribbon-mark::before{content:"";position:absolute;inset:0;background:color-mix(in oklab,var(--red),transparent 70%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
@@ -21,12 +21,12 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 .ribbon-mark svg{display:none}
 @media (max-width:640px){.ribbon-mark{right:-4px;width:26px;height:54px}.ribbon-mark:hover,.ribbon-mark.on{height:64px}}
 /* the head of a page: kicker, a poster title with a red first letter, a lede */
-.head{margin:10px 46px 22px 0;position:relative}
+.head{position:relative}
 .kick{font-family:var(--f-poster);font-style:italic;color:var(--red);margin:0 0 4px;font-size:1.05rem}
-.h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;letter-spacing:.003em;color:var(--ink);text-wrap:balance}
+.h2{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:clamp(2.1rem,6.4vw,3.4rem);line-height:1.04;margin:0 0 .25em;color:var(--ink);text-wrap:balance}
 .head .h2::first-letter{color:var(--red)}
 .h2{font-variation-settings:"opsz" 16;letter-spacing:-.012em}
-.head .h2::after{content:"";display:block;width:64px;height:7px;margin-top:14px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
+.head .h2::after{content:"";display:block;height:7px;border-top:3px solid var(--red);border-bottom:1px solid var(--red);opacity:.85}
 :root:is([data-theme="hard"],[data-theme="light"]) .head .h2::after{width:72px;height:6px;background:var(--red);-webkit-mask:none;mask:none}
 .h2s{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.45rem;line-height:1.1;margin:0}
 .h3{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.4rem;color:var(--ink)}
@@ -43,21 +43,21 @@ main{display:block;max-width:1040px;margin:0 auto;padding:18px var(--gutter) 56p
 /* panels are pages of a theatre programme; closed, they read like its contents list, numbered in italic; open, the page
    lies flat with a hairline under its title */
 .panel{position:relative;background:var(--card);border:0;border-radius:4px;padding:16px 20px;margin:0 0 12px;box-shadow:0 0 0 1px var(--rule)}
-details.panel{counter-increment:prog;padding:0 20px}
-details.panel>summary{display:flex;align-items:center;gap:12px;margin:0 -20px;padding:12px 20px;min-height:56px;border-radius:4px;transition:background-color .2s}
-details.panel>summary:hover{background:color-mix(in oklab,var(--card),var(--blush) 26%)}
-details.panel>summary::before{content:counter(prog,lower-roman) ".";order:0;flex:none;min-width:1.6em;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:1rem;opacity:.85}
+details.panel{counter-increment:prog;}
+details.panel>summary{gap:12px;transition:background-color .2s}
+
+details.panel>summary::before{content:counter(prog,lower-roman) ".";order:0;flex:none;font-family:var(--f-poster);font-style:italic;color:var(--red);}
 details.panel>summary .ph3{order:1;flex:1 1 auto}
-details.panel>summary::after{content:"";order:2;flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule-2);background:linear-gradient(currentColor 0 0) center/10px 1.6px no-repeat,linear-gradient(currentColor 0 0) center/1.6px 10px no-repeat;color:var(--port);transition:transform .3s,background-size .3s}
+details.panel>summary::after{order:2;flex:none;transition:transform .3s,background-size .3s}
 details.panel[open]>summary::after{background-size:10px 1.6px,1.6px 0}
 details.panel>summary .ph3::after{display:none}
-details.panel[open]{padding-bottom:20px}
-details.panel[open]>summary{margin-bottom:14px;border-bottom:1px solid var(--rule);border-radius:4px 4px 0 0}
+
+details.panel[open]>summary{border-bottom:1px solid var(--rule);border-radius:4px 4px 0 0}
 .ph3{font-family:var(--f-head);font-weight:600;font-size:1.22rem;margin:0;color:var(--ink);line-height:1.25}
 .ph3 .lvl{margin-left:6px}
 :root:is([data-theme="hard"],[data-theme="light"]) .panel:not(.flat){border-radius:0;box-shadow:0 0 0 2px var(--ink)}
 .panel.flat{border:0;background:none;padding:0;box-shadow:none}
-.pn-all{margin:0 0 12px}
+
 .pn-all .btn{border-color:transparent;background:none;color:var(--port);padding-left:4px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:14px}
@@ -98,8 +98,8 @@ button.card.door:hover{transform:none}
 /* the old hero, while any page still uses it */
 .home-sub{font-size:1.25rem;margin:.1em 0 .3em;line-height:1.35}
 /* Did you know?: a cutting from a newspaper, torn top and bottom */
-.dyk{position:relative;background:var(--card);padding:18px 18px 16px;margin-top:10px;margin-bottom:34px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.5deg));border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-.resume{}
+.dyk{position:relative;background:var(--card);margin-top:10px;margin-bottom:34px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.5deg));border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+
 /* next step: a pair of tickets */
 .nextstep{margin:30px 0 8px;padding-top:16px;border-top:3px double var(--rule-2)}.ns-h{font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;margin:0 0 10px;color:var(--port)}
 .ns-row{display:grid;gap:10px}@media (min-width:640px){.ns-row{grid-template-columns:1fr 1fr}}

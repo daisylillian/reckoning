@@ -8,7 +8,7 @@
  .mast,.tools,.subnav,.crumbs,.colophon,.nextstep,.ribbon-mark,.toast,.overlay,.ruler,.edna-peek,.recall-ban,.pn-all,.q-actions,.dlg-foot{display:none!important}
  main,.view{max-width:none!important;padding:0!important;margin:0!important}
  .head h1,.head .h2{font-size:22pt}
- .panel,details.panel{box-shadow:none!important;border:1px solid #999!important;break-inside:avoid-page;margin-top:8px}
+ .panel,details.panel{box-shadow:none!important;margin-top:8px}
  details.panel::before,details.panel[open]::after,.panel::after{display:none!important}
  a{color:#000;text-decoration:none}
  .act-bar,.row.act-bar,.pn-bar,.folds-bar,.gl-top,.cls-tools,.cl-nav,.cl-bar,.ro,.org-cue,.no-print,.reach,.dyk-slip{display:none!important}

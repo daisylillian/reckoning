@@ -4,8 +4,8 @@
    (Exhibit A, B, C…), a 1945 stamp, and the Stretch area as the Inspector's own notebook, inverted, in pencil.
    THE FIVE LENSES (the department's quote explosion): Meaning, Imagery, Feeling, Writer's aims, Link, each its own
    colour, arranged round the line; the scaffold fades from guided (1) to icons and labels (2), icons only (3), on your own (4). */
-.quotes{display:grid;gap:18px}
-.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:20px 60px 14px 20px;box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
+.quotes{display:grid;}
+.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:2px;}
 .quotes>.quote:nth-child(3n+2){--qt:.35deg}.quotes>.quote:nth-child(3n){--qt:-.1deg}
 /* the sticky tab, in the speaker's colour */
 .quote::before{content:"";position:absolute;right:58px;top:-9px;width:30px;height:18px;background:var(--who-c,var(--muted));opacity:.88;border-radius:2px 2px 0 0;box-shadow:0 -1px 2px var(--shadow)}
@@ -47,7 +47,7 @@ dialog.ex-dlg::before{content:"Case file · Brumley" / "";position:absolute;left
 dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;height:120px;background:linear-gradient(var(--l-m) 0 18%,transparent 18% 20%,var(--l-i) 20% 38%,transparent 38% 40%,var(--l-f) 40% 58%,transparent 58% 60%,var(--l-a) 60% 78%,transparent 78% 80%,var(--l-l) 80%);opacity:.85;border-radius:2px 0 0 2px}
 :root:is([data-theme="hard"],[data-theme="light"]) dialog.ex-dlg{box-shadow:8px 8px 0 var(--ink);border:2px solid var(--ink)}
 :root:is([data-theme="hard"],[data-theme="light"]) dialog.ex-dlg::before{color:#fff;background:var(--ink)}
-.ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);margin:0 0 4px}
+.ex-dlg .dlg-top .mono{font-size:.92rem;color:var(--muted);}
 .ex-dlg .h2s{font-size:clamp(1.4rem,4.8vw,1.9rem)}
 .ex-lvl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .ex-q{position:relative;margin:4px 0 10px;padding:18px 18px 16px 30px;font-size:1.42rem;line-height:1.42;background:var(--index);border:1px solid var(--rule);box-shadow:var(--lift);transform:rotate(calc(var(--tilt) * -.6deg))}
@@ -59,12 +59,12 @@ dialog.ex-dlg::after{content:"";position:absolute;right:0;top:70px;width:9px;hei
 .ex-box{counter-increment:ex;position:relative;border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:12px 14px 12px;background:var(--index);line-height:1.6;box-shadow:var(--lift)}
 .ex-box:nth-child(odd){transform:rotate(calc(var(--tilt) * .25deg))}.ex-box:nth-child(even){transform:rotate(calc(var(--tilt) * -.25deg))}
 .ex-h{font-family:var(--f-type);font-weight:400;font-size:1.06rem;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--index-rule);line-height:1.4;color:var(--ink)}
-.ex-h::before{content:"Exhibit " counter(ex,upper-alpha) ": " / "";color:var(--red)}
+.ex-h::before{color:var(--red)}
 .ex-box p,.ex-box li{line-height:1.6}
 .xb-terms{list-style:none;padding:0}.xb-terms li{margin:0 0 .5em}.xb-terms b{font-family:var(--f-head);font-stretch:88%;color:var(--port)}
 .xb-claim{font-weight:600}
 .xb-chain{display:grid;gap:10px}@media (min-width:640px){.xb-chain{grid-template-columns:1fr 1.4fr}}
-.xb-here{}
+
 .xb-lk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule-2);border-radius:2px;padding:7px 11px;margin:5px 0;line-height:1.4;transition:transform .2s}
 .xb-lk:hover{transform:translateX(3px);border-color:var(--ink)}
 .xb-lk small{display:block;color:var(--muted);font-family:var(--f-type)}

@@ -56,7 +56,7 @@ button.tr-q{display:block;width:100%;background:none;text-align:left;cursor:poin
 button.tr-q:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tr-count b{font-style:normal;font-variant-numeric:lining-nums}
 @media (min-width:900px){.tr-step .tr-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 34px;align-items:center}
- .tr-body>:not(.tr-says){grid-column:1}.tr-body>.tr-says{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--rule-2);padding-left:18px;font-size:.98rem}}
+ .tr-body>:not(.tr-says){grid-column:1}.tr-body>.tr-says{grid-column:2;border-left:1px solid var(--rule-2);padding-left:18px;font-size:.98rem}}
 @media (max-width:640px){.tr-step{padding-left:60px}.tr-no{width:46px;height:46px;top:14px}.tr-steps::before{left:22px}.tr-says{font-size:.96rem}}
 /* a line on its own: Themes, Through the play */
 .line-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;width:100%;background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;color:var(--red);font-family:var(--f-body);font-style:italic;font-size:1.08rem;line-height:1.4;min-height:32px}

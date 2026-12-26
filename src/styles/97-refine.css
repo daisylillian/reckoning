@@ -39,9 +39,9 @@ html[data-calm] .stage-svg>.lp-ink{filter:none}
 .head.has-art .page-art{width:clamp(56px,8vw,76px)}
 .page-art .stamp-ring circle{opacity:.5}
 /* ---------- On this page, with Open all and Close all ---------- */
-.otp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.otp{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .otp-l{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);letter-spacing:.02em;color:var(--muted);flex:none}
-.otp .link{font-family:var(--f-head);font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;min-height:32px}
+.otp .link{font-family:var(--f-head);color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;}
 .otp .link:hover{color:var(--red);border-bottom-color:currentColor}
 .otp>.link{font-size:1rem}
 .pn-all{display:inline-flex;gap:6px;margin:0 0 0 auto;flex:none}
@@ -72,9 +72,9 @@ details.panel>summary::before{min-width:1.8em;padding:0;background:none!importan
 figure.cover-art::before{display:none}
 .ctx-card .lh{font-weight:600}
 /* ---------- Edna's card: a slip in the corner, never over the page ---------- */
-.eggcard{left:auto;right:max(12px,env(safe-area-inset-right));width:min(300px,calc(100vw - 24px));grid-template-columns:36px 1fr auto;gap:10px;padding:10px 6px 10px 10px;font-size:max(var(--fmin),.88rem)}
-.eggcard .ec-art svg{width:36px}
-.eggcard .ec-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 8px}
+.eggcard{left:auto;width:min(300px,calc(100vw - 24px));grid-template-columns:36px 1fr auto;}
+
+.eggcard .ec-t{-webkit-line-clamp:3;-webkit-box-orient:vertical;}
 /* ---------- the cameos: the same hand-printed edge, a single gilt line, no lift ---------- */
 .mount .cut{filter:url(#st-e)}
 html[data-calm] .mount .cut{filter:none}

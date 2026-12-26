@@ -18,7 +18,7 @@
  .bar-in .proscenium{order:6;flex:1 1 100%;width:100%;height:auto;aspect-ratio:1200/170;max-height:64px;margin:2px 0 4px;outline-offset:2px}
  .bar-in .proscenium .stage-svg{left:50%;top:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:1200/170}
 }
-@media (max-width:640px){.bar-in .proscenium{max-height:52px}}
+
 /* ---------- the tabs on one row; Menu below 1180px ---------- */
 @media (min-width:900px) and (max-width:1179px){.tabs{display:none!important}.menu-btn{display:inline-flex!important}}
 @media (min-width:1180px){

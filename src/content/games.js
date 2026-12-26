@@ -67,33 +67,33 @@ const LEDGER=[
 {id:"birling",who:"Arthur Birling",did:"Sacked Eva for leading a strike over pay.",power:"Employer: wages, jobs, references.",
 prompts:["Could he have said yes to the pay demand? What would it have cost him?","Was the harm foreseeable?","How does he respond afterwards: guilt, defence, or fear of scandal?"],
 rv:[
-{label:"One reading: a straightforward exploiter",text:"He used economic power to punish a worker for asking, and called it duty."},
-{label:"Another reading: a man of his time",text:"Employers often acted like this, which makes his guilt systemic as well as personal. That does not make him innocent."}],
-share:"A decision about money for him, about survival for her."},
+{label:"One reading: a straightforward exploiter",text:"He had the power to take away her wages, and he used it to punish her for asking. He called that his duty."},
+{label:"Another reading: a man of his time",text:"Employers often acted like this, so the whole system shares the blame with him. He is still guilty of what he chose to do."}],
+share:"To him it was a few shillings. To her it was food and rent."},
 {id:"sheila",who:"Sheila Birling",did:"Had Eva dismissed from Milwards after a jealous complaint.",power:"Customer: a shop’s goodwill rested on people like her.",
 prompts:["Was it a moment of temper or a pattern?","Did she understand what her complaint would cost?","What does she do next?"],
 rv:[
-{label:"One reading: petty cruelty with a heavy price",text:"A small, spiteful act cost Eva her living, and the play wants us to see how far apart those are."},
-{label:"Another reading: guilt that she is willing to feel",text:"What separates her is her response. She admits, and keeps admitting after the Inspector has gone."}],
-share:"A harm of insecurity and status, not of calculation."},
+{label:"One reading: a small act with a terrible result",text:"She was jealous for a few minutes, and Eva lost her living. Priestley wants us to see how far apart those are."},
+{label:"Another reading: guilt that she is willing to feel",text:"She admits what she did, and she still admits it when the Inspector has gone and nobody is making her."}],
+share:"Harm done in a bad temper, by somebody the shop could not afford to upset."},
 {id:"gerald",who:"Gerald Croft",did:"Rescued Daisy Renton from Meggarty, then kept her as his mistress and ended it when it suited him.",power:"Money, rooms, discretion, and the ability to leave.",
 prompts:["Which of his acts were help and which were exploitation?","Could she say no to him freely?","How does he talk about it, and who is the hero of his story?"],
 rv:[
-{label:"One reading: kindness that cannot be separated from power",text:"His generosity was real and so was the dependence it created."},
-{label:"Another reading: a rescuer who needs the story",text:"He tells it as a rescue, which protects his picture of himself, and Sheila’s sarcasm exposes it."}],
-share:"Care and use together, in an unequal relationship."},
+{label:"One reading: kindness mixed with power",text:"He really was generous. It also meant that she depended on him for her food and her room."},
+{label:"Another reading: he likes his own story",text:"He tells it as a rescue, because that makes him the hero. Sheila’s sarcasm shows that she has noticed."}],
+share:"He helped her and used her, and he was the one who could leave."},
 {id:"eric",who:"Eric Birling",did:"Forced his way into Eva’s lodgings while drunk, made her pregnant and stole from the firm to support her.",power:"A man’s power over a woman alone; the family firm’s money.",
-prompts:["What does his euphemism hide?","What does it mean that Eva refused his stolen money?","Is his remorse about her or about his parents?"],
+prompts:["What do his softer words, such as “nasty”, hide?","What does it mean that Eva refused his stolen money?","Is his remorse about her or about his parents?"],
 rv:[
-{label:"One reading: genuine remorse after grave harm",text:"He holds to the lesson when the Inspector is gone. That matters, and does not undo what he did."},
-{label:"Another reading: remorse mixed with blame",text:"His anger at his parents may shelter him from himself. Both can be true."}],
-share:"Intimate and coercive. Not equivalent to Sheila’s harm."},
+{label:"One reading: he is truly sorry",text:"He still blames himself when the Inspector has gone. That matters, but it does not undo what he did."},
+{label:"Another reading: sorry, and blaming others",text:"While he is angry with his parents he does not have to look at himself. Both can be true."}],
+share:"He used force against her in her own room. This is a different kind of harm from Sheila’s, and a worse one."},
 {id:"sybil",who:"Sybil Birling",did:"Used her committee’s influence to refuse help to a pregnant applicant who had used the name Mrs Birling.",power:"Charity chair: whether an applicant gets help.",
 prompts:["What was she judging: need, or manners?","What does she say about the father, and why does it matter?","Could she have chosen differently, and what stopped her?"],
 rv:[
-{label:"One reading: prejudice with a procedure",text:"She let class contempt shape a decision about someone in desperate need."},
-{label:"Another reading: authority in a narrow space",text:"A woman of her rank was given only this kind of power, and she guards it. That is context, not excuse."}],
-share:"Deciding, on behalf of an institution, who deserves help."}
+{label:"One reading: prejudice with a committee behind it",text:"She looked down on Eva’s class, and she let that decide whether a desperate woman got help."},
+{label:"Another reading: her only power",text:"A charity committee was almost the only place where a woman like her could be in charge, so she guards it. That helps to explain what she did, and does not excuse it."}],
+share:"She had the power to say yes, and said no."}
 ];
 
 /* model: an answer in the character’s voice, if they were honest (it is made up, and the page says so); shows: what the line itself shows, for an essay */

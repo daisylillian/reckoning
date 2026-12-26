@@ -40,7 +40,7 @@ figure.plate.side{float:right;width:min(40%,240px);margin:4px 0 14px 22px}
 @media (max-width:640px){figure.plate.side{float:none;width:min(72%,260px);margin:4px auto 18px}}
 .person-top figure.plate.collage{order:3;flex:0 0 auto;width:min(230px,100%);margin:0 0 0 auto}
 .person-top{position:relative}
-@media (max-width:760px){.person-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}.person-top>div{grid-column:1/-1}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{width:100%;max-width:none}}
+@media (max-width:760px){.person-top{grid-template-columns:1fr 1fr;}.person-top figure.plate.collage{order:0;margin:0;width:100%}.person-top .mount.big{max-width:none}}
 .ctx-card figure.ctx-plate{float:right;width:96px;margin:2px 0 8px 14px;border-radius:50%}
 @media (max-width:640px){.ctx-card figure.ctx-plate{width:76px}}
 /* act plates and the cover */
@@ -59,8 +59,8 @@ figure.cover-art{position:relative;margin:0 0 20px;max-width:300px;padding:0;bac
 /* a page title's emblem */
 .head.has-art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
 .head.has-art>:not(.page-art){grid-column:1}
-.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;margin:4px 0 0;width:clamp(56px,9vw,84px)}
-@media (max-width:640px){.head.has-art .page-art{width:52px}}
+.head.has-art .page-art{grid-column:2;grid-row:1/span 3;align-self:start;width:clamp(56px,9vw,84px)}
+
 svg.emb{border-radius:50%}
 @media print{figure.plate,.page-art{display:none}}
 /* the print itself: every edge hand-cut and a little worn, as ink on rough stock (the filter is in the shared defs);

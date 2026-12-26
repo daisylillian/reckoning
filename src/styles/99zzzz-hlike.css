@@ -23,13 +23,12 @@ details.panel>summary{display:grid!important;grid-template-columns:auto 1fr auto
 details.panel>summary:hover{background:none!important}
 details.panel>summary:hover .ph3{color:var(--red)}
 details.panel>summary::before{display:none!important}
-details.panel>summary .pn-n{grid-column:1;grid-row:1;align-self:center;display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 4px;
-  background:var(--red);color:var(--paper);font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+details.panel>summary .pn-n{grid-column:1;grid-row:1;align-self:center;display:inline-grid;}
 details.panel>summary .ph3{grid-column:2;grid-row:1;margin:0;font-family:var(--hl-title);font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.15;font-weight:500;letter-spacing:0;color:var(--ink);text-transform:none}
 details.panel>summary .pn-note{grid-column:2;grid-row:2;margin-top:3px;font-family:var(--f-body);font-style:italic;font-size:.95rem;line-height:1.4;color:var(--muted)}
 details.panel>summary::after{grid-column:3;grid-row:1;align-self:center;content:"Open"!important;width:auto!important;height:auto!important;
-  background:none!important;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:0!important;padding:5px 9px 4px;
-  font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);color:var(--ink);transform:none!important}
+  background:none!important;border-radius:0!important;
+  font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);transform:none!important}
 details.panel[open]>summary::after{content:"Close"!important}
 details.panel>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 details.panel[open]{padding-bottom:22px!important}
@@ -38,7 +37,7 @@ details.panel>summary .lvl,details.panel>summary .lvl-chip{vertical-align:middle
 @media (max-width:640px){
  details.panel{padding-left:0!important}
  details.panel>summary{margin-left:0!important;grid-template-columns:auto 1fr auto;column-gap:10px}
- details.panel>summary .pn-n{min-width:28px;height:24px}
+
  details.panel>summary .ph3{font-size:1.25rem}
  details.panel>summary .pn-note{grid-column:1/span 2;font-size:.9rem}
 }

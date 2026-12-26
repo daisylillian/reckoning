@@ -34,7 +34,7 @@ html[data-calm] :is(.hr-f,.hr-cone,.hr-pool){animation:none!important}
  .ex-dlg .xp-q{position:static;padding-top:6px}
  .ex-dlg .xp{margin-top:0}
 }
-@media (max-width:759px){.ex-dlg .dlg-foot{position:static}.ex-tabs{width:100%}.ex-tabs button{flex:1 1 auto;padding:6px 8px}}
+@media (max-width:759px){.ex-dlg .dlg-foot{position:static}.ex-tabs{width:100%}}
 .ex-col{display:grid;gap:14px;align-content:start;min-width:0}.ex-dlg .explode{margin:0}
 .ex-when{margin:0}.ex-when>div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 12px;padding:6px 0}.ex-when>div+div{border-top:1px solid var(--rule)}
 .ex-when dt{font-family:var(--f-poster);font-size:1.25rem;line-height:1.35;color:var(--red)}.ex-when dd{margin:0;line-height:1.55}.ex-when dd:only-child{grid-column:1/-1}

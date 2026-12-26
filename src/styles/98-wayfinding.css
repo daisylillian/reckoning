@@ -14,17 +14,17 @@
 .crumbs .tr-x{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);padding:3px 9px;min-height:28px;background:none;border:1px solid color-mix(in oklab,var(--ink),transparent 60%);border-radius:2px;color:var(--muted);margin-left:auto}
 .crumbs .tr-x:hover{color:var(--ink);border-color:var(--ink)}
 /* ---------- section views as chips, the way Hereafter's Quotes hub shows its modes ---------- */
-.subnav{gap:6px;padding:12px var(--gutter) 0}
-.subnav button{min-height:36px;padding:5px 12px;border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.95rem;font-weight:400;line-height:1.2}
-.subnav button:hover{border-color:var(--ink);color:var(--ink)}
-.subnav button[aria-current="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}
+.subnav{padding:12px var(--gutter) 0}
+.subnav button{font-size:.95rem;line-height:1.2}
+.subnav button:hover{border-color:var(--ink);}
+.subnav button[aria-current="true"]{background:var(--port);border-color:var(--port);}
 @media (max-width:640px){.subnav{gap:5px}.subnav button{min-height:34px;padding:4px 10px;font-size:.9rem}}
-html[data-tap="large"] .subnav button{min-height:44px}
+
 /* ---------- the page head: title and stamp on one line, a short lede ---------- */
 .head{margin:6px 40px 16px 0}
 .head .h2::after{margin-top:10px;width:48px}
 .head.has-art .page-art{width:clamp(44px,5vw,56px);margin:10px 10px 0 0}
-.head .lede{margin-top:10px;max-width:62ch}
+.head .lede{margin-top:10px;}
 @media (max-width:640px){
  .head{margin:2px 30px 12px 0}
  .head.has-art .page-art{width:40px;margin:8px 8px 0 0}
@@ -55,13 +55,13 @@ html[data-tap="large"] .subnav button{min-height:44px}
 .qfc-r{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:baseline;gap:6px 12px}
 .qfc-l{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);letter-spacing:.02em;color:var(--muted);padding-top:9px}
 .qfc-o{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.qchipf{min-height:36px;padding:5px 11px;border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);font-size:.93rem;line-height:1.2;cursor:pointer}
+.qchipf{border:1px solid color-mix(in oklab,var(--ink),transparent 62%);border-radius:2px;background:var(--card);color:var(--ink);font-family:var(--f-body);line-height:1.2;cursor:pointer}
 .qchipf:hover{border-color:var(--ink)}
 .qchipf[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--paper)}
 .qfc-w .inp{flex:1 1 200px;max-width:320px;min-height:38px}
 .qfc-w .link{margin-left:4px}
 .qf-count{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);letter-spacing:.02em;color:var(--muted);margin:4px 0 12px}
-@media (max-width:640px){.qfc-r{grid-template-columns:1fr;gap:4px}.qfc-l{padding-top:0}.qchipf{min-height:36px;padding:4px 10px;font-size:.9rem}}
+@media (max-width:640px){.qfc-r{grid-template-columns:1fr;gap:4px}.qfc-l{padding-top:0}.qchipf{padding:4px 10px;font-size:.9rem}}
 html[data-tap="large"] .qchipf{min-height:44px}
 /* ---------- person pages: the cameo is the one picture, beside the name and the facts ---------- */
 .person-top .mount.big{width:min(150px,32vw);flex:none}

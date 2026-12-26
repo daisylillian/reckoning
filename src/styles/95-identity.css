@@ -8,7 +8,7 @@
 .stamp-ring text{font-family:var(--f-type,var(--f-ui));font-size:9.6px;letter-spacing:.06em;fill:var(--red);opacity:.7}
 .head.has-art .page-art{margin-right:14px;margin-top:14px}
 /* each folded section is filed under a tab: its numeral sits on a manila tab */
-details.panel>summary::before{min-width:2.2em;padding:3px 6px 2px;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in oklab,var(--ticket-2),transparent 30%);border-bottom:2px solid var(--red);opacity:1;line-height:1.1}
+details.panel>summary::before{text-align:center;border-bottom:2px solid var(--red);line-height:1.1}
 .page-art{line-height:0}
 .page-art>svg:not(.stamp-ring){display:block;width:100%;height:auto}
 @media (max-width:640px){.head.has-art>.lede{grid-column:1/-1}.head.has-art .page-art{grid-row:1/span 2}}
