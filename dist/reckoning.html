@@ -5362,6 +5362,100 @@ html[data-boardmode] :is(.wl,.wl-go),html[data-printing] :is(.wl,.wl-go),:root[d
 html[data-calm] .yr{transition:none}
 @media (prefers-reduced-motion:reduce){.yr{transition:none}}
 
+/* ================= DRESS REHEARSAL (src/features/rehearse.js): a small stage with curtains and a row of footlights ================= */
+.rh-two{display:grid;gap:18px 40px}
+/* on a laptop the footlights stay in sight, so the stage is as wide as the height of the window allows */
+@media (min-width:900px){.rh-two{grid-template-columns:min(57%,max(420px,calc((100vh - 330px)*1.62))) minmax(0,1fr);align-items:start}.rh-side{max-width:620px}}
+/* paper stays paper when the page goes dark, or the calendar cannot be read */
+.bts{--lp-paper:#f4ead6}
+.rh-side .qchip{margin-bottom:10px}
+.rh-stage{position:relative;padding:5% 7% 0;background:#14101a;border-radius:3px 3px 0 0;overflow:hidden}
+/* the curtains, drawn back, and the pelmet above them */
+.rh-stage::before,.rh-stage::after{content:"";position:absolute;top:0;bottom:0;width:8.4%;z-index:2;background:repeating-linear-gradient(90deg,#8e1224 0 9%,#b81a30 9% 22%,#d02a40 22% 30%,#a3162a 30% 42%);pointer-events:none}
+.rh-stage::before{left:0;border-right:2px solid #6b0d1a}
+.rh-stage::after{right:0;border-left:2px solid #6b0d1a}
+.rh-pic{position:relative}
+.rh-pic::before{content:"";position:absolute;left:-9%;right:-9%;top:-9%;height:11%;z-index:3;background:radial-gradient(ellipse 5% 90% at 50% 0,#c4203a 0 78%,transparent 80%) 0 0/10% 100%,linear-gradient(#a3162a 0 40%,transparent 40%);border-top:3px solid #d8a63a;pointer-events:none}
+.rh-pic>svg{display:block;width:100%;height:auto}
+.rh-pic>svg.rh-hit{position:absolute;inset:0;height:100%}
+.rh-hit rect{fill:transparent;cursor:pointer}
+@media (hover:hover){.rh-hit rect:hover{fill:#ffd76a;fill-opacity:.22}}
+.view .rh-ok{animation:rh-in .8s ease-out 1}
+@keyframes rh-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.rh-foot{display:flex;justify-content:space-between;background:#14101a;padding:4px 2.5% 6px;border-top:3px solid #5b3226;border-radius:0 0 3px 3px}
+.rh-foot button{display:grid;place-items:center;flex:1;min-width:24px;min-height:36px;margin:0;padding:0;background:none;border:0;cursor:pointer}
+.rh-foot i{width:18px;height:12px;border-radius:9px 9px 2px 2px;background:#4a3b46;border:1px solid #7a6874;transition:background .4s,box-shadow .4s}
+.rh-foot .lit i{background:#ffd76a;border-color:#ffe9a8;box-shadow:0 -5px 12px 2px rgba(255,215,106,.55)}
+.rh-foot [aria-current="true"] i{outline:2px solid #fff;outline-offset:3px}
+.rh-n{margin:8px 0 0;font:400 .95rem/1.4 var(--f-ui);color:var(--muted)}
+.rh-t{margin:0 0 6px;font:italic 600 1.2rem/1.3 var(--f-head);color:var(--red)}
+.rh-task{margin:0 0 12px;font-size:1.16rem;line-height:1.4;font-weight:600}
+.rh-say{margin:0 0 12px;line-height:1.45}
+.rh-list,.rh-proofs{display:grid;gap:9px}
+.rh-list .opt{margin:0}
+.rh-list .rh-seen{opacity:.6;text-decoration:line-through}
+.rh-fix{font-size:1.12rem;margin:0 0 12px}
+.rh-q{display:block;margin:14px 0 6px;line-height:1.45}
+.rh .row{margin-top:16px}
+.rh-end{margin:12px 0 0;font-style:italic}
+html[data-calm] :is(.rh-ok,.rh-foot i){animation:none!important;transition:none}
+@media (prefers-reduced-motion:reduce){.rh-ok,.rh-foot i{animation:none!important;transition:none}}
+@media (max-width:640px){.rh-foot button{min-height:40px}.rh-foot i{width:14px;height:10px}}
+
+/* ================= TRACE BY SCENE (src/views/12-trace-arcs.js): the thread runs down through a picture of each scene, with its lines beside it ================= */
+.tr-steps{margin-top:16px}
+.tr-steps::before{content:none}
+.tr-scene:not(:last-child)::before{content:"";position:absolute;left:91px;top:20px;bottom:-24px;border-left:2px solid var(--string)}
+.tr-scene{position:relative;display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 26px;align-items:start;margin:0 0 20px}
+.tr-sp{position:relative;display:block;width:100%;margin:0;padding:0 0 6px;background:var(--paper,var(--paper-0));border:0;color:var(--ink);text-align:left;cursor:pointer}
+.tr-pic{display:block;line-height:0;border:1.5px solid var(--ink)}
+.tr-pic svg{display:block;width:100%;height:auto}
+.tr-sp:hover .tr-pic{border-color:var(--red)}
+.tr-st{display:block;margin:6px 0 0;font:600 1.04rem/1.22 var(--f-head)}
+.tr-st small{display:block;font:italic 400 .9rem/1.3 var(--f-body);color:var(--red)}
+.tr-lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tr-scene .tr-step{display:block;padding:10px 0;min-height:0;border-bottom:1px solid var(--rule-2)}
+.tr-scene .tr-step:last-child{border-bottom:0}
+.tr-scene .tr-who{margin:2px 0 0;font:400 .93rem/1.35 var(--f-ui);color:var(--muted)}
+.tr-scene .tr-who b{font-weight:600;color:var(--ink);margin-right:4px}
+@media (min-width:900px){.tr-scene .tr-body{align-items:start}.tr-body>.tr-says{grid-row:1/span 2}}
+@media (max-width:640px){
+ .tr-scene:not(:last-child)::before{content:none}
+ .tr-scene{grid-template-columns:minmax(0,1fr);margin:0 0 12px}
+ .tr-sp{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:0 0 8px}
+ .tr-st{margin:0}
+ .tr-lines{border-top-width:1px}
+}
+/* ================= THE ORGANISER WITH ITS PICTURES (src/views/14-organiser.js, on the screen only) ================= */
+.og-six{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0}
+.og-six li:has(.sn-scn){display:block;padding:0 0 4px;background:none;border:0}
+.og-six .sn-scn{margin-bottom:8px}
+.og-six li:has(.sn-scn) i{left:6px;top:6px}
+.og-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px 34px}
+.og-l li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;margin:0;max-width:none}
+.og-l b{display:block;font:600 1.1rem/1.25 var(--f-head)}
+.og-l p{margin:3px 0 0;line-height:1.42}
+.og-l small{display:block;margin-top:4px;font:italic 400 .95rem/1.3 var(--f-body);color:var(--red)}
+.og-pic{display:block;line-height:0}
+.og-pic .mount{display:block;width:100%!important;max-width:none;margin:0;filter:none}
+.og-pic svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.og-six{grid-template-columns:minmax(0,1fr)!important}.og-six li:has(.sn-scn){display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;padding:0}.og-six .sn-scn{margin:0;align-self:start}.og-l li{grid-template-columns:64px minmax(0,1fr)}}
+
+/* ================= NEW YEAR RESOLUTIONS (src/features/resolve.js): a card with a deckle edge and a sprig of the masthead's holly ================= */
+.rz-card{position:relative;max-width:620px;margin:4px auto 20px;padding:22px 34px 16px;background:#f8f0de;color:#24121a;border:1px solid #cdbb98;outline:1px solid #b0182c;outline-offset:-8px;transform:rotate(-.6deg)}
+.rz-d{margin:0 0 8px;text-align:right;font:italic 400 1rem/1.3 var(--f-body);color:#7a5a44}
+.rz-t{margin:0;font:400 1.62rem/1.36 var(--f-hand)}
+.rz-s{margin:10px 0 0;text-align:right;font:400 1.5rem/1.2 var(--f-hand);color:#9c1326}
+.rz-who{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.rz-who .opt{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:10px 6px;text-align:center;line-height:1.2}
+.rz-who .opt-f{width:58px}
+.rz-keep{margin:12px 0;padding:12px 0 2px;border-top:1px solid var(--rule-2)}
+.rd-resolve .rd-fb{display:block}
+.rd-resolve .rd-fb p{max-width:78ch}
+.rz-ask{margin:0 0 8px;font:600 1.2rem/1.3 var(--f-head)}
+@media (max-width:900px){.rz-who{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.rz-card{padding:20px 20px 14px}.rz-t{font-size:1.4rem}.rz-who{gap:8px}.rz-who .opt{padding:8px 3px;font-size:.9rem}.rz-who .opt-f{width:46px}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -6083,7 +6177,7 @@ const ART={
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
  const GM={review:"review",who:"masks",gap:"nib",gas:"gasjet",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",freeze:"mask",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
+  seat:"chair",freeze:"mask",rehearse:"spanner",resolve:"envelope",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -6964,6 +7058,7 @@ const ART={
  const ph=(x,y,s,ring)=>at(x,y,s,S.phone())+(ring?L("qsr",`M${x-34*s} ${y-22*s}Q${x-44*s} ${y-4*s} ${x-34*s} ${y+12*s}M${x+34*s} ${y-22*s}Q${x+44*s} ${y-4*s} ${x+34*s} ${y+12*s}`,2.6):"");
  const crowd=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,ART.prints.crowd(17).replace(/class="[^"]*"/g,'class="bts-far"'));
  const sil=(id,x,y,s,f)=>F(id,x,y,s,f);
+ ART.beatKit={sc,beam,lamp,table,glass,door,leaf,frame,chair,card,ph,crowd};   /* for 68-rehearse.js */
  ART.beat={
   /* Act 1 */
   "1.1":sc("pink",beam(150,46,150)+lamp(150,46)+frame(26,34,40,30,P("qr","M30 60L42 44L50 52L56 46L62 60Z")),
@@ -7050,6 +7145,36 @@ const ART={
   <circle class="wl-knob" cx="36" cy="102" r="5.4"/><circle class="wl-knob" cx="80" cy="102" r="5.4"/><path class="wl-mark" d="M36 98.4V101M80 98.4V101"/>
   <path class="wl-foot" d="M6 114H110V120H6Z"/></svg>`;
  ART.wave=`<svg viewBox="0 0 24 24" class="wl-ic" aria-hidden="true" focusable="false"><path d="M4 20V11C4 6 7.500 3 12 3S20 6 20 11V20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15H16M8 17.500H16" stroke="currentColor" stroke-width="1.600"/><path d="M9 11V8M12 11.500V6.500M15 11V8" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>`;
+})();
+
+/* DRESS REHEARSAL (games.rehearse): the twelve stages with one thing wrong on each. ART.rehearse[id](true) is the stage with the mistake,
+   (false) the stage put right; the rest of the picture is the same in both. Same size and pieces as ART.beat (65-beats.js). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.beatKit)return;
+ const {C,E,R,L,P,G,S,at}=ART.kit,F=ART.figIn,{sc,beam,lamp,table,glass,door,leaf,frame,chair,card,ph,crowd}=ART.beatKit;
+ const x=(w,a,b)=>`<g class="${w?"rh-bad":"rh-ok"}">${w?a:b}</g>`;
+ const word=(t,X,Y,s,k)=>`<text class="${k||"qk"}" x="${X}" y="${Y}" font-size="${s}" text-anchor="middle" style="font-family:var(--f-type,monospace);font-weight:700">${t}</text>`;
+ const calendar=(X,Y,t)=>R("qk",X-2,Y-2,54,52)+R("qp",X,Y,50,48)+R("qr",X,Y,50,13)+C("qk",X+13,Y,2)+C("qk",X+37,Y,2)+word(t,X+25,Y+36,18);
+ const cat=(X,Y)=>G(`translate(${X} ${Y})`,E("qr",0,2,40,9)+E("qp",0,0,37,6)+P("qk","M-28 -2C-28 -18 -10 -24 6 -21C24 -18 30 -8 27 -2Z")+C("qk",-21,-11,9)+P("qk","M-29 -14L-28 -25L-20 -18ZM-20 -18L-13 -25L-12 -13Z")+L("qs","M26 -3C40 -6 40 -18 30 -20",4.4)+L("f-sp","M-26 -10H-22M-19 -10H-15",1.2));
+ const sideTable=(X,Y,w)=>P("stn-wood",`M${X} ${Y}H${X+w}V${Y+46}H${X}Z`)+R("qk",X-4,Y-4,w+8,5);
+ const cake=(X,Y)=>[[34,20],[24,18],[14,16]].map(([r,h],i)=>{const y=Y-[20,38,54][i];return R("qk",X-r-1.4,y-1.4,r*2+2.8,h+1.4)+R("qp",X-r,y,r*2,h-1)+L("qsr",`M${X-r+2} ${y+4}${[...Array(Math.floor((r-2)/4))].map(()=>"q4 6 8 0").join("")}`,1.6)}).join("")+P("qr",`M${X} ${Y-58}C${X-10} ${Y-67} ${X-5} ${Y-74} ${X} ${Y-68}C${X+5} ${Y-74} ${X+10} ${Y-67} ${X} ${Y-58}Z`);
+ const teapot=(X,Y)=>G(`translate(${X} ${Y})`,E("qk",0,-13,17,13)+E("qr",0,-13,14,10)+R("qk",-8,-29,16,4,2)+C("qk",0,-31,2.6)+L("qs","M15 -16C24 -16 22 -26 30 -27",4.6)+L("qs","M-15 -20C-28 -24 -28 -4 -14 -6",3.6)+R("qk",-10,-2,20,2.4))+G(`translate(${X+35} ${Y})`,P("qp","M-8 -10H8Q7 -1 0 -1Q-7 -1 -8 -10Z")+L("qs","M-8 -10H8Q7 -1 0 -1Q-7 -1 -8 -10ZM8 -8Q14 -7 7 -3",1.6)+R("qk",-10,-1,20,1.8));
+ const cuffs=(X,Y)=>G(`translate(${X} ${Y})`,L("qsp","M-13 0a10 10 0 1 0 .1 0ZM13 0a10 10 0 1 0 .1 0Z",7)+L("qs","M-13 0a10 10 0 1 0 .1 0ZM13 0a10 10 0 1 0 .1 0Z",3.6)+L("qs","M-4 9H4",3.4));
+ const capOn=(X,Y,s)=>G(`translate(${X} ${Y}) scale(${s})`,P("qr","M-15 3C-17 -5 -10 -9 0 -10C11 -11 18 -7 17 -1C22 0 26 2 27 5Q18 6 13 4Z")+L("qs","M-15 3C-17 -5 -10 -9 0 -10C11 -11 18 -7 17 -1C22 0 26 2 27 5Q18 6 13 4ZM-14 0Q2 -3 17 -1",1.5));
+ ART.rehearse={
+  light:w=>sc(w?"hard":"pink",beam(150,46,150)+lamp(150,46)+frame(26,34,40,30,P("qr","M30 60L42 44L50 52L56 46L62 60Z")),
+    F("birling",42,164,1.12)+F("eric",92,160,1.02)+F("sybil",258,162,1.08,1)+F("gerald",162,160,1.06)+F("sheila",206,160,1.04,1)+table(150,136,132)+[62,104,138,176,214,246].map(X=>glass(X,137)).join("")),
+  year:w=>sc("pink",frame(174,18,100,62,at(224,47,.86,S.ship()))+x(w,calendar(106,20,"1945"),calendar(106,20,"1912")),F("birling",60,176,1.42)+F("eric",196,170,1.02,1)+F("gerald",250,172,1.08,1)),
+  room:w=>sc("pink",beam(150,40,100)+lamp(150,40)+frame(222,30,46,34,P("qr","M226 60L238 44L248 54L256 46L264 60Z")),F("birling",48,176,1.26)+F("sybil",246,176,1.2,1)+x(w,cat(146,168),sideTable(108,132,76)+at(128,109,.5,S.tumbler())+glass(150,128)+glass(166,128))),
+  enter:w=>sc("turn",door(196,1)+x(w,F("inspector",246,130,.5,1),F("inspector",226,130,.84,1))+leaf(258,24),F("edna",176,170,1.08,1)+F("gerald",24,166,1.04)+F("birling",74,176,1.24)+at(122,40,.86,S.bell())+L("qsr","M90 26Q82 40 90 56M154 26Q162 40 154 56",2.6)),
+  works:w=>sc("hard",frame(24,20,104,72,at(76,57,1,S.factory())),F("birling",164,176,1.32)+x(w,capOn(168,57,1),"")+chair(222,146,.8)+F("inspector",266,176,1.28,1)),
+  ring:w=>sc("hard",door(224),F("sheila",82,176,1.26)+x(w,sideTable(112,136,76)+cake(150,132),at(148,92,.86,S.ring()))+F("gerald",212,176,1.3,1)),
+  notice:w=>sc("hard",frame(104,16,86,56,R("qk",114,25,66,3)+R("qk",114,33,66,3)+x(w,word("HELPED",147,57,17)+"",word("REFUSED",147,57,17,"qr"))),F("sybil",222,166,1.2,1)+P("stn-wood","M150 136H290V178H150Z")+R("qk",146,132,148,5)+at(170,118,.5,S.gavel())+F("inspector",46,176,1.32)+chair(108,146,.78)),
+  father:w=>sc("hard",beam(108,38,74)+lamp(108,38),F("sybil",108,176,1.32)+F("sheila",56,176,1.14)+F("birling",18,170,1.1)+F("inspector",190,176,1.32,1)+x(w,F("eric",256,176,1.2,1),"")),
+  drink:w=>sc("hard",beam(110,40,60)+lamp(110,40),F("eric",110,176,1.3)+P("stn-wood","M150 130H232V176H150Z")+R("qk",146,126,90,5)+x(w,teapot(163,126),at(168,113,.42,S.tumbler())+at(188,113,.42,S.tumbler()))+at(222,114,.42,S.coins())+F("inspector",272,174,1.14,1)+F("birling",34,172,1.1)),
+  speech:w=>sc("speech",G("",crowd(150,130,1.22)),beam(150,-30,96)+F("inspector",150,180,1.52)+x(w,cuffs(192,96),"")+F("birling",26,180,.92)+F("sybil",62,180,.9)+F("eric",240,180,.92,1)+F("sheila",276,180,.9,1)),
+  toast:w=>sc("pink",beam(186,46,120)+lamp(186,46),P("stn-wood","M46 118H108V176H46Z")+R("qk",42,114,70,5)+ph(78,98,.62)+F("birling",142,176,1.26)+glass(168,112)+F("gerald",192,176,1.28,1)+F("sybil",278,176,1.14,1)+x(w,F("sheila",240,178,1.12,1)+glass(219,104),F("sheila",20,176,1.12,1))),
+  call:w=>sc("hard",F("sybil",30,152,.86)+F("sheila",74,152,.86)+F("eric",226,152,.88,1)+F("gerald",268,152,.9,1),P("stn-wood","M66 158H234V190H66Z")+R("qk",58,152,184,7)+x(w,at(150,117,1.15,S.bell())+L("qsr","M108 92Q97 112 108 134M192 92Q203 112 192 134",2.8),ph(150,112,1.4,1)))};
 })();
 
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
@@ -11613,6 +11738,129 @@ a:"Priestley stops the play at the moment when somebody ought to speak. The sile
 l:"They were frozen once before, in the comfortable picture of the opening. This is the same family, in the same room, with the glow gone."}}
 ];
 
+/* REHEARSE (games.rehearse, "Dress rehearsal"): one thing on each stage is wrong. Engine: src/features/rehearse.js; pictures: ART.rehearse in
+   src/art/68-rehearse.js. things: four things to look at, each [name, x, y, width, height of the place to tap (300 by 190), and a line on why it is
+   right, "" for the wrong one]; wrong: which one is the mistake (0-based); proof: three bank ids, the first settles it; fix: what it should be;
+   why: why the detail matters; what if: at Stretch, a director does it on purpose. */
+const REHEARSE=[
+{id:"light",act:"1",t:"The engagement dinner",wrong:0,things:[
+  ["The light",112,8,76,44,""],
+  ["The port on the table",20,122,260,18,"They are drinking port to the engagement, so the glasses belong here."],
+  ["The family round the table",28,52,250,68,"All five of them are there, and Gerald is their guest."],
+  ["The picture on the wall",18,26,56,46,"A rich family would have pictures. Nothing in the play is against it."]],
+ proof:["q02","q17","q01"],fix:"Until the Inspector comes, the light is soft and rosy.",
+ why:"The family see themselves in a flattering light. If it is hard and white already, nothing changes when the Inspector walks in, and the audience misses the warning.",
+ whatif:"A director lights the dinner coldly from the start. What would the audience think of the family then?"},
+{id:"year",act:"1",t:"Birling’s speeches",wrong:1,things:[
+  ["The picture of the ship",168,12,112,74,"He talks proudly about the Titanic, so a picture of the ship fits."],
+  ["The calendar",102,14,58,58,""],
+  ["Mr Birling",30,40,62,138,"He is on his feet and doing the talking. That is right for these speeches."],
+  ["The two young men",178,64,92,112,"He is giving Gerald and Eric his advice."]],
+ proof:["q11","q10","q08"],fix:"It is spring 1912. The play was written in 1945, but it is not set then.",
+ why:"The Titanic sank in April 1912, so he can only say this before it sailed. The audience of 1945 knows what he does not, and that is dramatic irony.",
+ whatif:"A director sets the whole play in 1945. What would Birling’s speeches lose?"},
+{id:"room",act:"1",t:"The dining-room",wrong:2,things:[
+  ["The lamp",112,4,76,42,"There is nothing wrong with the lamp. The Birlings can pay for good lighting."],
+  ["Mrs Birling",224,52,48,124,"She stands apart and says little at first. That suits her."],
+  ["The cat in its basket",102,138,90,42,""],
+  ["The picture on the wall",216,24,60,46,"Pictures cost money, and the Birlings like people to see that they have it."]],
+ proof:["q01","q05","q04"],fix:"Good heavy furniture and a decanter of port, and nothing soft.",
+ why:"The room shows what the Birlings can afford. It does not show people who are easy and warm with each other, and we notice that before anybody quarrels.",
+ whatif:"A director makes the room cosy after all. Would we be sorrier for the family, or angrier with them?"},
+{id:"enter",act:"1",t:"The doorbell",wrong:0,things:[
+  ["The man at the door",196,34,64,96,""],
+  ["The doorbell",84,14,78,52,"The bell rings while Birling is still giving his advice. That is right."],
+  ["The maid",148,72,46,100,"Edna answers the door and tells them who it is."],
+  ["Mr Birling",48,54,52,122,"He is in the middle of a speech when he is interrupted."]],
+ proof:["q18","q15","q16"],fix:"He may not be tall, but he should seem solid, and sure of why he has come.",
+ why:"Priestley says that he need not be a big man. What matters is that he takes over the room, although the Birlings are richer and it is their house.",
+ whatif:"A director casts somebody small and very quiet. How could they still take over the room?"},
+{id:"works",act:"1",t:"Birling and Eva Smith",wrong:3,things:[
+  ["The factory in the picture",18,14,116,84,"He owns the works where Eva had her first job in the story."],
+  ["The empty chair",200,112,44,66,"Eva is never seen, so an empty chair can stand for her."],
+  ["The Inspector",240,42,54,134,"He asks the questions, one person at a time."],
+  ["What Mr Birling is wearing",136,30,60,146,""]],
+ proof:["q22","q28","q14"],fix:"He is in evening dress, as he was at dinner. He has no working man’s cap.",
+ why:"He is the owner, and he decides what the workers are paid. His clothes show that before he says a word, and so does the clean, comfortable room.",
+ whatif:"A director lets him keep one thing from his early days in business. What could it be, and what would it tell us?"},
+{id:"ring",act:"2",t:"Sheila and Gerald",wrong:1,things:[
+  ["Sheila",56,66,46,110,"She has heard the whole of Gerald’s story, and she stays to talk to him."],
+  ["The wedding cake",108,56,84,124,""],
+  ["Gerald",190,50,44,126,"He has told the truth at last, and he is about to go out for a walk."],
+  ["The closed door",236,30,60,100,"He has not gone yet, so the door can be shut."]],
+ proof:["q37","q60","q36"],fix:"Sheila hands him back the engagement ring.",
+ why:"Nobody is planning a wedding now. She is not cruel to him. She says that they would have to get to know each other again from the beginning.",
+ whatif:"A director leaves the ring on the table where everybody can see it for the rest of the play. What would it remind us of?"},
+{id:"notice",act:"2",t:"The committee",wrong:0,things:[
+  ["The notice on the wall",98,10,98,68,""],
+  ["The empty chair",88,112,42,66,"It is for the young woman who came to ask for help."],
+  ["Mrs Birling behind the table",148,60,144,118,"She led the committee, and she speaks as if she were judging a case."],
+  ["The Inspector",20,42,56,134,"He goes on asking until she tells him what she did."]],
+ proof:["q41","q04","q39"],fix:"The committee refused to help her.",
+ why:"Mrs Birling did not believe her, and persuaded the others to say no. The charity was there for women in trouble, and it was the last place that Eva could try.",
+ whatif:"A director hangs the names of the committee on the wall for the whole scene. What would we keep noticing?"},
+{id:"father",act:"2",t:"Mrs Birling blames the father",wrong:3,things:[
+  ["Mrs Birling under the lamp",82,38,54,138,"She is the one who is being questioned, so the light belongs on her."],
+  ["Sheila",36,72,42,104,"She is there, and she begs her mother to stop."],
+  ["The Inspector",164,42,56,134,"He lets Mrs Birling go on talking."],
+  ["Eric",232,60,50,116,""]],
+ proof:["q43","q42","q44"],fix:"Eric has gone out, and nobody in the room knows where he is.",
+ why:"She can only say this while he is away. The audience guesses before she does, and waits for him to come through the door.",
+ whatif:"A director lets us see Eric listening outside the door. What would change for the audience?"},
+{id:"drink",act:"3",t:"Eric tells the truth",wrong:1,things:[
+  ["The coins",206,102,30,26,"He stole money from his father’s office, so coins belong in this scene."],
+  ["What there is to drink",144,86,62,42,""],
+  ["Eric under the lamp",84,50,50,126,"It is his turn to be questioned."],
+  ["Mr Birling",14,66,48,106,"He is there, and he is angrier about the money than about anything else."]],
+ proof:["q45","q46","q48"],fix:"Whisky. He asks for a drink before he can begin.",
+ why:"He was drunk on the night when he met her. It helps to explain what he did to her, and it does not excuse it.",
+ whatif:"A director shows Eric filling his glass in every act. What would that tell us about his parents?"},
+{id:"speech",act:"3",t:"The Inspector’s last speech",wrong:2,things:[
+  ["The crowd behind him",4,62,292,44,"He talks about millions of people like Eva, so a director could show a crowd."],
+  ["The family at his feet",8,100,86,80,"They are all there to hear it, except Gerald, who has not come back yet."],
+  ["What he is holding",166,70,54,44,""],
+  ["The light on him",122,2,58,44,"He has the stage to himself, so the light is his."]],
+ proof:["q54","q20","q33"],fix:"His hands are empty. He has not come to arrest anybody.",
+ why:"The law cannot touch most of what they did. He leaves them with a warning about how we should all live, and it is meant for the audience as well.",
+ whatif:"A director turns up the lights on the audience for this speech. What would it feel like to sit there?"},
+{id:"toast",act:"3",t:"It was all a trick",wrong:0,things:[
+  ["Sheila",208,62,46,114,""],
+  ["The telephone",44,78,66,46,"Birling has just used it to check whether there is an Inspector Goole."],
+  ["Mr Birling",118,46,50,130,"He is delighted. He thinks that there will be no scandal now."],
+  ["The pink light",150,6,72,42,"The family feel safe again, so a director could bring the rosy light back."]],
+ proof:["q56","q58","q05"],fix:"Sheila stands apart, and she is not drinking to anything.",
+ why:"Her parents and Gerald think that it is over because nobody can prove it. She remembers what each of them did. Where she stands shows the split in the family.",
+ whatif:"A director puts Sheila and Eric on one side of the stage and the others on the other side. What would we see at once?"},
+{id:"call",act:"3",t:"The last moment",wrong:3,things:[
+  ["The hard light",4,4,60,60,"The easy feeling is over, so the light can be hard again."],
+  ["The table",58,150,184,38,"There is nothing wrong with the table. They have been round it all evening."],
+  ["The family, staring",206,66,86,86,"They are all there, and none of them can speak."],
+  ["What is ringing",96,66,108,84,""]],
+ proof:["q61","q15","q62"],fix:"It is the telephone that rings.",
+ why:"A doorbell brought the Inspector in Act 1. Now a telephone call says that another one is coming. It is all about to begin again, and this time they know what they did.",
+ whatif:"A director lets the telephone ring for a long time before anybody moves. What would the audience be thinking?"}
+];
+
+/* RESOLVE (games.resolve, "New Year resolutions"): made-up cards for 1 January 1913, nine months after the play. Engine: src/features/resolve.js.
+   who: whose card it is; t: the resolution; clue: what gives them away; keep: "yes", "no" or "maybe", our reading of whether they will keep it;
+   qid: the line to argue from; why: the reading. No quotations inside the cards, because they are invented. Eva has no card. */
+const RESOLVE=[
+{id:"birling",who:"birling",t:"I shall see that callers prove who they are before anybody lets them in. I shall keep wages where they are.",
+ clue:"He has learnt to check a caller’s papers, and nothing about wages.",keep:"yes",qid:"q22",why:"He thinks of low wages as a duty, so nothing has to change. He goes back to being pleased with himself as soon as he feels safe."},
+{id:"sybil",who:"sybil",t:"I shall be more careful about the young women who come before my committee. They will have to show that they are respectable.",
+ clue:"The committee is hers, and so is the word respectable.",keep:"yes",qid:"q44",why:"She thinks that she did nothing wrong, so she will only do more of it. It is the easiest promise in the pile to keep, and the worst."},
+{id:"sheila",who:"sheila",t:"I shall never again complain about a shop girl because I am in a bad temper.",
+ clue:"She was in a temper with a girl at Milwards.",keep:"yes",qid:"q32",why:"She makes this promise in Act 1, and she still means it when her parents start to laugh the evening off. You could argue that one evening is too short to be sure."},
+{id:"eric",who:"eric",t:"I shall pay back every pound, and I shall not touch another drink.",
+ clue:"He owes his father’s firm about fifty pounds.",keep:"maybe",qid:"q49",why:"He sees that what they did matters more than being found out. But he has been drinking for a long time, and he still lives in a house where nobody talks about it."},
+{id:"gerald",who:"gerald",t:"I shall wait until spring, and then I shall offer her the ring again. By that time everybody will have forgotten.",
+ clue:"There is only one person with a ring to offer.",keep:"maybe",qid:"q59",why:"He will probably ask. Whether she says yes depends on him. She has said that it is too soon, and he is hoping that she will forget, when she wants him to think."},
+{id:"edna",who:"edna",t:"I shall ask for one more evening off each month. I shall choose a day when they are in a good mood.",
+ clue:"She works for the family, and has to pick her moment.",keep:"maybe",qid:"q16",why:"We cannot know, because nobody in the play asks Edna what she wants. One reading: Priestley keeps her on the stage so that we notice the working woman who is still there."},
+{id:"inspector",who:"inspector",t:"I have more doors to knock on.",
+ clue:"Knocking on doors is his work, and one house was never the end of it.",keep:"yes",qid:"q52",why:"He says that there are millions of people like Eva, so there must be many families like the Birlings. The telephone rings at the end because the asking has not stopped."}
+];
+
 /* ================= STEP BY STEP (content) =================
    The calmer, chunked route: short sentences, plain words, one thing at a time. Read by src/views/09-steps.js.
    Plain consts, one scope with the engine (no import/export). Every quotation in « » or “ ” must be an exact piece of a QUOTES text
@@ -12545,6 +12793,8 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+rehearse:"Choose one stage and write a sentence: what the audience should see, and what it makes them think.",
+resolve:"Choose one person. Write one sentence on whether they have changed by the end of the play, and use a line to prove it.",
 freeze:"Choose one scene and write two sentences: what the audience can see, and what Priestley wants them to think.",
 gas:"Choose the scene you left dark for longest. Write two sentences about it: what happens, and why Priestley needs it.",
 stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
@@ -15370,6 +15620,28 @@ ACT.yrDoor=b=>{const T=yrToday(),max=T&&T.k==="advent"?T.door:24;const n=Math.ma
  return _e(a,b)+`<section class="yr-sec"><h3 class="ph3">Through the year</h3><p class="note">On certain days something hangs from the top of the page. Come back then and tap it. ${yrDays(f)} of ${YR_ORDER.length} days found.</p><ul class="yr-ul">`+
   YR_ORDER.map(k=>k==="advent"?row(n>0,"Advent: "+n+" of 24 doors opened","1 to 24 December: a light for each day, and a line to place"):YD[k]?row(f.has(k),esc(YD[k].name)+(f.has(k)?": "+esc(YD[k].title):""),f.has(k)?"Found":"Come back "+esc(YD[k].when)):"").join("")+`</ul></section>`}}
 yrTrim();
+/* ================= NEW YEAR RESOLUTIONS =================
+   games.resolve: seven made-up cards for 1 January 1913. Whose card is it, and will they keep it? The second question is the one that essays ask
+   (who changes?), so it has a line to argue from and a reading, never a right answer. It is on the Games page from Boxing Day to the end of January,
+   and in Edna's list all year. Content: RESOLVE. */
+const RZ=typeof RESOLVE!=="undefined"?RESOLVE:[],rzOf=id=>RZ.find(x=>x.id===id);
+const rzSeason=()=>{const t=new Date(),n=(t.getMonth()+1)*100+t.getDate();return n>=1226||n<=131};
+const RZ_KEEP=[["yes","Yes"],["maybe","It could go either way"],["no","No"]];
+if(RZ.length){
+ rdDef("resolve",{title:"New Year resolutions",each:"Card",say:()=>"Made-up cards, written about nine months after the play. Whose is this one?",
+  list:()=>shuffle(RZ.map(x=>x.id)),right:id=>rzOf(id).who,
+  q:(id,st)=>{const x=rzOf(id),done=st.log.length>st.i,said=(st.keep||{})[id],o=st.opts[id]||(st.opts[id]=shuffle(RZ.map(y=>y.who)));
+   return `<div class="rz-card"><p class="rz-d">1 January 1913</p><p class="rz-t">${esc(x.t)}</p><p class="rz-s">${done?esc(whoName(x.who)):"&nbsp;"}</p></div>
+    ${done?"":`<div class="rz-who" role="group" aria-label="Who wrote it?">${o.map(w=>`<button type="button" class="opt" data-act="rdAns" data-k="${w}"><span class="opt-f" aria-hidden="true">${faceArt(w)}</span><span>${esc(whoName(w))}</span></button>`).join("")}</div>`}
+    ${done?rdFb(st,`${esc(whoName(x.who))}. ${esc(x.clue)}`,"",`<div class="rz-keep"><p class="rz-ask">Will ${x.who==="inspector"?"he":esc(whoFirst(x.who))} keep it?</p>${said?`<p><b>You said: ${esc(RZ_KEEP.find(k=>k[0]===said)[1].toLowerCase())}.</b> ${said===x.keep?"This guide thinks so too.":`This guide would say: ${esc(RZ_KEEP.find(k=>k[0]===x.keep)[1].toLowerCase())}.`} ${esc(x.why)}</p><p>A line to argue from: ${qchip(x.qid)}</p>`:`<div class="row">${RZ_KEEP.map(([k,t])=>`<button type="button" class="btn" data-act="rzKeep" data-k="${k}">${t}</button>`).join("")}</div>`}</div>`):""}`},
+  miss:id=>{const x=rzOf(id);return `${esc(x.t)} <b>${esc(whoName(x.who))}.</b>`},
+  end:()=>"There is no card from Eva Smith. She did not live to see the new year.",more:goBtn("people","Who changes?")});
+ ACT.rzKeep=b=>{const st=GS.resolve;if(!st)return;(st.keep=st.keep||{})[st.list[st.i]]=b.dataset.k;rerender();const n=$("#main .rd [data-act='rdNext']");if(n)n.focus({preventScroll:true})};
+ if(rzSeason())gameCards.push(["resolve","New Year resolutions","Whose card is it, and will they keep it?",()=>true,()=>{const p=nb("play.resolve");return p&&p.best?`Best: ${p.best}`:""}]);
+ /* the way in from the charm that hangs at New Year, and from Edna's list all year round */
+ const _yc=ACT.yrDay;ACT.yrDay=b=>{_yc(b);if(/^(christmas|newyear)$/.test(b.dataset.k)&&rzSeason()){const r=$("#eggcard .ec-row");if(r)r.insertAdjacentHTML("afterbegin",`<button type="button" class="btn sm" data-go="games.resolve">The family’s resolutions</button>`)}};
+ const _ye=VIEWS.edna;VIEWS.edna=(a,b)=>_ye(a,b)+`<p class="row rz-in">${goBtn("games.resolve","The family’s New Year resolutions","sm")}</p>`;
+}
 /* ================= PROGRESS: counters, seals, the port level, Curtain call =================
    Counters live in U.notes.n.<name> (bump("review") adds one), so saved work already covers them. Seals are worked out from the counters and the rest of
    the saved work, never stored as separate keys; the ones already shown are remembered in U.notes.seals so each toast comes once. */
@@ -15496,8 +15768,13 @@ VIEWS.trace=(kind,id)=>{
   if(ok){
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
     const line=p?(p.tag||p.role||""):i?(i.line||""):"";
-    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
-      return `<li class="tr-step" data-who="${esc(q.who)}">${end?`<span class="tr-no" aria-hidden="true"><b>End</b></span>`:`<button type="button" class="tr-no" data-go="act.${n}" aria-label="Open Act ${n}"><b>Act ${n}</b></button>`}<div class="tr-body"><h5>${esc(st.moment)}</h5><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`}).join("");
+    /* the lines gathered under a picture of the scene they come from; a person's own thread does not name them on every line */
+    const at=st=>st.act==="end"?"end.1":QSC&&Object.keys(QSC).find(x=>QSC[x].includes(st.q))||QUOTE(st.q).act+".",groups=[];
+    open.forEach(st=>{const g=at(st),last=groups[groups.length-1];if(last&&last.g===g)last.l.push(st);else groups.push({g,l:[st]})});
+    const step=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,who=q.sd?(/^stage direction/i.test(st.moment)?"":"Stage direction"):k==="person"&&q.who===tid?"":whoName(q.who);
+      return `<li class="tr-step" data-who="${esc(q.who)}"><div class="tr-body"><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${who?`<b>${esc(who)}</b> `:""}${esc(st.moment)}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`};
+    const items=groups.map(({g,l})=>{const [n,b]=g.split("."),end=n==="end",t=end?"The telephone rings":(arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(m=>m.beat===b-1)||{}).t||"";
+      return `<li class="tr-scene"><button type="button" class="tr-sp" data-go="act.${n}" aria-label="Open ${esc(actLabel(n))}${t?": "+esc(t):""}">${ART.beat&&ART.beat[g]?`<span class="tr-pic" aria-hidden="true">${ART.beat[g]}</span>`:""}<span class="tr-st"><small>${esc(actLabel(n))}</small> ${esc(t)}</span></button><ul class="tr-lines">${l.map(step).join("")}</ul></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;
@@ -15913,11 +16190,18 @@ const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
 const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+/* on the screen the first four sections have their pictures beside them; the printed sheets stay words only, to fit two sides */
+const orgRow=(pic,html)=>`<li><span class="og-pic" aria-hidden="true">${pic||""}</span><div>${html}</div></li>`;
+const ORG_PICS={
+ 1:()=>{const six=arr(SOONC&&SOONC.sixSentences);return `<ol class="sn-six og-six">${six.map((t,i)=>`<li>${ART.beat&&ART.beat[SOON_SCENE[i]]?`<span class="sn-scn" aria-hidden="true">${ART.beat[SOON_SCENE[i]]}</span>`:""}<i aria-hidden="true">${i+1}</i><p>${rich(t)}</p></li>`).join("")}</ol>`},
+ 2:()=>`<ul class="og-l">${IDL.map(i=>orgRow(artOf("idea",i.id),`<b>${esc(i.name)}</b><p>${orgCv(rich(i.line||""))}</p>`)).join("")}</ul>`,
+ 3:()=>`<ul class="og-l og-who">${PPL.map(p=>orgRow(faceArt(p.id),`<b>${esc(p.name)}</b><p>${orgCv(rich(p.tag||p.role||"",{plain:true}))}</p>${arr(p.path).length?`<small>${esc(arr(p.path).join(" → "))}</small>`:""}`)).join("")}</ul>`,
+ 4:()=>`<ol class="og-l og-who">${chainSorted("happened").map(c=>orgRow(faceArt(c.who),`<b>${esc(c.when||"")}: ${esc(whoName(c.who))}</b><p>${rich(c.what||"",{plain:true})}</p>`)).join("")}</ol>`};
 const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
   const bq=SOONC&&SOONC.bigQ;
-  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${ORG_PICS[x.n]&&typeof ART!=="undefined"?ORG_PICS[x.n]():x.body}</div>`)).join("");
   return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
   ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
   <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>
@@ -16012,7 +16296,7 @@ const CF_GAMES=[
  ["prints","Fingerprint hunt","Seven prints are hidden around the guide. Find them all for a warrant card.",()=>FP_L.length>0,()=>{const n=fpFound();return n?n+" of "+FP_L.length+" found":""}]];
 CF_GAMES.forEach(g=>gameCards.push(g));
 const GAME_GROUPS=[
- ["story","Know the story","What happens, in what order, and where.",["gas","freeze","order","post","alibi","tf","pink","seat"]],
+ ["story","Know the story","What happens, in what order, and where.",["gas","freeze","rehearse","order","post","alibi","tf","pink","seat"]],
  ["lines","Know the lines","Who says what, and what it answers.",["who","gap","prompt","ransom","road","before","link","heard"]],
  ["argue","Argue about it","Weigh the evidence and share out the blame.",["stairs","ledger","scales","interrogate","minute","board","photo","week"]],
  ["exam","Get ready for the exam","Choose evidence and judge an answer.",["pick","pack","grade","terms"]],
@@ -17280,7 +17564,7 @@ function boardBody(k){
   if(k==="timer"){const m=V.clsTm||5;return `<div class="cl-time"><div class="cl-dial" id="cl-dial">${clsDial()}</div><div><div class="seg" role="group" aria-label="Minutes">${segBtns("clsTime",m,[1,2,3,5,10,15].map(x=>[x,x+" min"]))}</div>${clockHTML("cls",m,"")}<p class="note">The red shows how much time is left. The clock strikes at the end if Sound is on in Settings.</p></div></div>`}
   return ""}
 /* the boards down the side, in the order a lesson uses them. A board added elsewhere (Class word) joins the group its key names here. */
-const CLS_GROUPS=[["Start",["donow","gas","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
+const CLS_GROUPS=[["Start",["donow","gas","word","dip","cold","hinge"],"bell"],["Look at a line",["quote","explode","argue"],"lens"],["Talk",["freeze","rehearse","debate","stairs","minute","stand","kind","chain","bingo"],"masks"],["Write",["pastq","model","grade"],"nib"],["Finish",["exit","timer"],"clock"]];
 const clsSym=k=>{const s=typeof ART!=="undefined"&&ART.symbol&&ART.symbol[k];return s?`<span class="cl-sym" aria-hidden="true">${s}</span>`:""};
 const clsNav=()=>{const at=k=>BOARDS.find(x=>x[0]===k),known=CLS_GROUPS.flatMap(g=>g[1]),rest=BOARDS.filter(x=>!known.includes(x[0]));
   const btn=([k,l])=>`<button type="button" class="cl-b" data-act="clsPick" data-k="${k}" aria-pressed="${V.cls===k}">${l}</button>`;
@@ -17333,7 +17617,7 @@ const NB_FROM=[
  ["worked",1,"w","A worked example",()=>"write.worked",nbPQ],["timed",1,"w","Forty-five minutes",()=>"write.timed",nbPQ],["drc",1,"w","A redraft",()=>"write.drc",nbPQ],
  ["aocheck.text",0,"w","A paragraph, checked",()=>"write.check"],["up_text",1,"w","A better sentence",()=>"write.upgrade"],["lab.slips",1,"w","Your own paragraph",()=>"write.slips"],
  ["lab.ends",1,"w","An opening or an ending",()=>"write.ends"],["lab.mark.own",0,"w","A paragraph, marked",()=>"write.mark"],["sbs.q",1,"w","Step by step",id=>"steps.essay",id=>nbPQ(id)||nbWho(id)],
- ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["alibi_text",1,"w","The whole truth",()=>"games.alibi",id=>{const a=AL.find(x=>x.id===id);return a?a.name:""}],["kind_text",1,"w","What kind of play is it?",id=>"kind."+id,id=>{const k=KI.find(x=>x.id===id);return k?k.name:""}],["said_text",1,"w","An answer to a reviewer",()=>"kind",id=>{const s=SAY.find(x=>x.id===id);return s?s.who+": “"+s.words+"”":""}],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
+ ["interrogate",1,"w","An answer to the Inspector",()=>"games.interrogate",nbWho],["pick",1,"w","Evidence, picked",()=>"games.pick",nbPQ],["alibi_text",1,"w","The whole truth",()=>"games.alibi",id=>{const a=AL.find(x=>x.id===id);return a?a.name:""}],["rehearse_text",1,"w","Dress rehearsal",()=>"games.rehearse",id=>{const a=RH.find(x=>x.id===id);return a?a.t:""}],["kind_text",1,"w","What kind of play is it?",id=>"kind."+id,id=>{const k=KI.find(x=>x.id===id);return k?k.name:""}],["said_text",1,"w","An answer to a reviewer",()=>"kind",id=>{const s=SAY.find(x=>x.id===id);return s?s.who+": “"+s.words+"”":""}],["minute_text",1,"w","Sixty seconds",()=>"games.minute",id=>{const m=MIN.find(x=>x.id===id);return m?miFirst(m.who)+": "+m.charge:""}],["road_text",1,"w","First to last",()=>"games.road",id=>whoName(id)],["photo_text",0,"w","One girl or five?",()=>"games.photo"],["weigh_text",1,"w","A fairer claim",()=>"quotes.weigh"],["clinic_text",1,"w","A sentence, repaired",()=>"quotes.clinic"],
  ["poster.why",0,"n","Your 1945 poster",()=>"games.poster"],["stairs_text",1,"w","Five questions",id=>"games.stairs."+id,id=>actLabel(id)],["gas_text",1,"n","An act from memory",id=>"games.gas."+id,id=>actLabel(id)],["gas_why",1,"n","Why the scenes come in that order",id=>"games.gas."+id,id=>actLabel(id)],["way_text",1,"n","A harder question, argued",id=>id.replace("-","."),id=>{const [v,a]=id.split("-");return v==="act"?actLabel(a):((v==="person"?PERSON(a):IDEA(a))||{}).name||""}],["stand",0,"n","Where everyone stands",()=>"people"],["board.gap",0,"n","Words and deeds",()=>"games.board"],["cards",1,"n","A postcard",()=>"games.cards",nbWho],["ctxw",1,"n","Context, in a sentence",id=>"context."+id],["decode",1,"n","A question, decoded",()=>"decode",nbPQ],
  ["direct.note",0,"n","Notes for your production",()=>"games.direct"],["seat.note",0,"n","The seating plan",()=>"games.seat"],["week.line",0,"n","Eva’s week",()=>"games.week"],["blackout_why",1,"n","A blackout poem",()=>"games.blackout"],
  ["lens",1,"n","Looking closer",id=>"",nbWho],["echo",1,"n","An echo",id=>"quotes.echoes."+id],["knows",1,"n","Who knows what",()=>"play.knows"],["newq",1,"n","A new question",id=>"quotes.newq."+id]];
@@ -17553,6 +17837,44 @@ const fzBoard=()=>{const l=fzPool();if(!l.length)return empty("Nothing here yet"
 ACT.fzShow=()=>{V.fzShow=true;rerender()};
 ACT.fzGo=b=>{const l=fzPool(),v=+b.dataset.v;V.fz=v?l[l.indexOf(V.fz)+v]||V.fz:shuffle(l.filter(x=>x!==V.fz))[0];V.fzShow=false;rerender()};
 {const _bb=boardBody;boardBody=k=>k==="freeze"?fzBoard():_bb(k)}
+/* ================= DRESS REHEARSAL =================
+   games.rehearse: twelve stages, each with one thing wrong. Tap it in the picture or choose it from the list, choose the line that proves it, and
+   the stage is put right, with why it matters. Every right thing says why it is right. A footlight comes on for each stage put right
+   (U.notes.rehearsed). At Stretch a director makes the mistake on purpose, and the answer is kept in U.notes.rehearse_text.<id>. Also a Classroom
+   board. Content: REHEARSE; pictures: ART.rehearse. */
+const RH=typeof REHEARSE!=="undefined"&&typeof ART!=="undefined"&&ART.rehearse?REHEARSE.filter(x=>ART.rehearse[x.id]):[];
+const rhPool=()=>RH.filter(x=>frAllowed(x.act)),rhGot=()=>isObj(nb("rehearsed"))?nb("rehearsed"):{};
+const rhNew=id=>{const x=RH.find(x=>x.id===id)||rhPool().find(x=>!rhGot()[x.id])||rhPool()[0];return GS.rehearse={id:x.id,step:0,seen:[],bad:[],proofs:shuffle(x.proof),say:""}};
+const rhPic=(x,bad,tap)=>`<div class="rh-stage"><div class="rh-pic">${ART.rehearse[x.id](bad)}${tap?`<svg class="rh-hit" viewBox="0 0 300 190" aria-hidden="true">${x.things.map((t,i)=>`<rect data-act="rhTap" data-i="${i}" x="${t[1]}" y="${t[2]}" width="${t[3]}" height="${t[4]}"/>`).join("")}</svg>`:""}</div></div>`;
+VIEW_GAMES.rehearse=()=>{
+  const pool=rhPool(),st=GS.rehearse&&pool.some(x=>x.id===GS.rehearse.id)?GS.rehearse:rhNew(),x=RH.find(y=>y.id===st.id),got=rhGot(),i=pool.indexOf(x),next=pool.slice(i+1).concat(pool.slice(0,i)).find(y=>!got[y.id])||pool[(i+1)%pool.length],n=pool.filter(y=>got[y.id]).length,done=st.step===2;
+  return `${gameHead("Dress rehearsal","The curtain goes up tomorrow, and one thing on each stage is wrong. Find it, prove it from the play, and put it right.")}
+  <section class="panel flat rh"><div class="rh-two"><div class="rh-l">${rhPic(x,!done,st.step===0)}
+   <div class="rh-foot" role="group" aria-label="The scenes">${pool.map((y,k)=>`<button type="button" class="${got[y.id]?"lit":""}" data-act="rhGo" data-k="${y.id}" aria-current="${y===x}" aria-label="Scene ${k+1}: ${esc(y.t)}${got[y.id]?", put right":""}"><i aria-hidden="true"></i></button>`).join("")}</div>
+   <p class="rh-n">${n?`${n} of ${pool.length} put right.`:"A light comes on for each stage that you put right."}</p></div>
+  <div class="rh-side"><p class="rh-t">${esc(actLabel(x.act))}: ${esc(x.t)}</p><div role="status">
+   ${st.step===0?`<p class="rh-task">What is wrong on this stage? Tap it in the picture, or choose it here.</p>`:st.step===1?`<p class="rh-task">Yes: ${esc(x.things[x.wrong][0].replace(/^(The|What)\b/,m=>m.toLowerCase()))}. Which line proves it?</p>`:""}${st.say?`<p class="rh-say">${esc(st.say)}</p>`:""}</div>
+   ${st.step===0?`<div class="rh-list">${x.things.map((t,k)=>`<button type="button" class="opt${st.seen.includes(k)?" rh-seen":""}" data-act="rhTap" data-i="${k}"${st.seen.includes(k)?" disabled":""}>${esc(t[0])}</button>`).join("")}</div>`:""}
+   ${st.step===1?`<div class="rh-proofs">${st.proofs.map(q=>`<button type="button" class="rl-card${st.bad.includes(q)?" no":""}" data-act="rhProof" data-q="${q}"${st.bad.includes(q)?" disabled":""}><small>${esc(whoName(QUOTE(q).who)||"Stage direction")}</small><span>${qtext(QUOTE(q))}</span></button>`).join("")}</div>`:""}
+   ${done?`<p class="rh-fix"><b>Put right.</b> ${esc(x.fix)}</p>${qchip(x.proof[0])}<p>${esc(x.why)}</p>${S.show>=3?`<label class="rh-q" for="${fid("notes.rehearse_text."+x.id)}"><b>And if it were on purpose?</b> ${esc(x.whatif)}</label>${ta("notes.rehearse_text."+x.id,"It would make the audience …",3,"If it were on purpose")}`:""}
+    <div class="row"><button type="button" class="btn pri" data-act="rhGo" data-k="${next.id}">${n>=pool.length?"Look at another":"Next stage"}</button>${goBtn("act."+x.act,"Open "+actLabel(x.act),"btn")}</div>${n>=pool.length?`<p class="rh-end">Every stage is right. The curtain can go up.</p>`:""}`:""}</div></div></section>`};
+/* the way on is the next thing in reach: the lines when it is found, then Next stage */
+const rhTo=q=>{const e=$("#main .rh "+q);if(e)e.focus({preventScroll:true})};
+ACT.rhGo=b=>{rhNew(b.dataset.k);rerender()};
+ACT.rhTap=b=>{const st=GS.rehearse,x=RH.find(y=>y.id===st.id),i=+b.dataset.i;if(st.step)return;
+  if(i===x.wrong){st.step=1;st.say="";rerender();return rhTo(".rh-proofs button")}
+ else{if(!st.seen.includes(i))st.seen.push(i);st.say=x.things[i][0]+": "+x.things[i][5]}rerender()};
+ACT.rhProof=b=>{const st=GS.rehearse,x=RH.find(y=>y.id===st.id),q=b.dataset.q;
+  if(q===x.proof[0]){st.step=2;st.say="";toastQ("right");bump("rehearse");nbSet("rehearsed",Object.assign({},rhGot(),{[x.id]:1}));rerender();return rhTo(".row .btn.pri")}
+  else{st.bad.push(q);st.say="That line is in the play, but it does not settle this. Which one would you read out to the director?"}rerender()};
+/* the class board: talk first, then the stage put right */
+const rhBoard=()=>{const l=rhPool();if(!l.length)return empty("Nothing here yet");const x=l.find(y=>y.id===V.rh)||l[0];V.rh=x.id;const on=V.rhShow===x.id;
+  return `<div class="fz fz-b"><span class="fz-pic" role="img" aria-label="${esc(x.t)}, with ${on?"the mistake put right":"one thing wrong: "+esc(x.things.map(t=>t[0]).join("; "))}">${ART.rehearse[x.id](!on)}</span><div class="fz-side"><h4 class="fz-t">${esc(x.t)}</h4>${on?`<p><b>${esc(x.things[x.wrong][0])}.</b> ${esc(x.fix)}</p><p>${qtext(QUOTE(x.proof[0]))}</p><p class="fz-why">${esc(x.why)}</p>`:`<ol class="fz-q"><li>One thing on this stage is wrong. What is it?</li><li>Which line from the play proves it?</li><li>Why does it matter?</li></ol>`}
+   <div class="row">${on?"":`<button type="button" class="btn pri" data-act="rhShow">Put it right</button>`}<button type="button" class="btn" data-act="rhMove">Next stage →</button></div></div></div>`};
+ACT.rhShow=()=>{V.rhShow=V.rh;rerender()};
+ACT.rhMove=()=>{const l=rhPool();V.rh=l[(l.findIndex(x=>x.id===V.rh)+1)%l.length].id;V.rhShow=null;rerender()};
+if(RH.length){gameCards.push(["rehearse","Dress rehearsal","One thing on each stage is wrong. Find it, and prove it from the play.",()=>rhPool().length>0,()=>{const n=Object.keys(rhGot()).length;return n?`${n} of ${RH.length} put right`:""}]);
+ BOARDS.push(["rehearse","Dress rehearsal"]);const _bb=boardBody;boardBody=k=>k==="rehearse"?rhBoard():_bb(k)}
 /* ================= TURN UP THE GAS =================
    games.gas, and a Classroom board. Free recall: the scenes of an act are drawn in the dark, and as you write what happened the lamp over
    each scene you mention comes on. Then a question for each lamp still out, then the rest. Which words light which scene: GAS

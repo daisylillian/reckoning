@@ -1,0 +1,14 @@
+/* ================= NEW YEAR RESOLUTIONS (src/features/resolve.js): a card with a deckle edge and a sprig of the masthead's holly ================= */
+.rz-card{position:relative;max-width:620px;margin:4px auto 20px;padding:22px 34px 16px;background:#f8f0de;color:#24121a;border:1px solid #cdbb98;outline:1px solid #b0182c;outline-offset:-8px;transform:rotate(-.6deg)}
+.rz-d{margin:0 0 8px;text-align:right;font:italic 400 1rem/1.3 var(--f-body);color:#7a5a44}
+.rz-t{margin:0;font:400 1.62rem/1.36 var(--f-hand)}
+.rz-s{margin:10px 0 0;text-align:right;font:400 1.5rem/1.2 var(--f-hand);color:#9c1326}
+.rz-who{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.rz-who .opt{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:10px 6px;text-align:center;line-height:1.2}
+.rz-who .opt-f{width:58px}
+.rz-keep{margin:12px 0;padding:12px 0 2px;border-top:1px solid var(--rule-2)}
+.rd-resolve .rd-fb{display:block}
+.rd-resolve .rd-fb p{max-width:78ch}
+.rz-ask{margin:0 0 8px;font:600 1.2rem/1.3 var(--f-head)}
+@media (max-width:900px){.rz-who{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.rz-card{padding:20px 20px 14px}.rz-t{font-size:1.4rem}.rz-who{gap:8px}.rz-who .opt{padding:8px 3px;font-size:.9rem}.rz-who .opt-f{width:46px}}

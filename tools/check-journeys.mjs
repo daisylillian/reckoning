@@ -983,7 +983,7 @@ const JOURNEYS = {
     ok(await page.isVisible("#dlg"), "Look closer opens from a step");
     await page.keyboard.press("Escape");
     await goto(page, "trace.idea.R");
-    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too");
+    ok(await page.$$eval("#main .tr-step", s => s.length) >= 3, "an idea has its thread too"); ok(await page.$$eval("#main .tr-scene", s => s.length && s.every(x => x.querySelector(".tr-pic svg") && x.querySelector(".tr-st").textContent.trim().length > 6)), "each scene on the thread has its picture and its name");
     ok(/Trace: Responsibility/.test(await page.textContent("#crumbs")), "the trail names what was traced");
     clean(errors); await ctx.close();
   },
@@ -1211,6 +1211,28 @@ const JOURNEYS = {
     ok(await page.$$eval("#main button.cxn-b", l => l.length) === 3, "three lines to choose from"); await page.click(`#main .cxn-b[data-q="${x.no[0]}"]`);
     ok(/Not that one/.test(await page.textContent("#main .cxn-say")) && await page.$$eval("#main button.cxn-b:not([disabled])", l => l.length) === 2, "a wrong one is crossed out and you choose again");
     await page.click(`#main .cxn-b[data-q="${x.q}"]`); ok((await page.textContent("#main .cxn-say")).startsWith(x.why.slice(0, 20)), "the right one says why"); clean(errors); await ctx.close();
+  },
+  async "dress rehearsal: every stage can be put right, from the picture or the list"() {
+    const { ctx, page, errors } = await fresh(); await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("rk-set") || "{}"); localStorage.setItem("rk-set", JSON.stringify({ ...s, show: 3 })); }); await page.reload(); await goto(page, "games.rehearse");
+    for (const [i, r] of C.REHEARSE.entries()) {
+      await page.click(`.rh-foot [data-k="${r.id}"]`); const w = (r.wrong + 1) % 4;
+      if (!i) { await page.click(`.rh-list [data-i="${w}"]`); ok((await page.textContent(".rh-say")).includes(r.things[w][5]), "a right thing says why it is right"); }
+      const hit = await page.evaluate(k => { const b = document.querySelector(`.rh-hit [data-i="${k}"]`).getBoundingClientRect(), l = []; for (let y = .15; y < 1; y += .1) for (let x = .15; x < 1; x += .1) { const e = document.elementFromPoint(b.x + b.width * x, b.y + b.height * y); if (e && e.dataset && e.dataset.act === "rhTap" && e.dataset.i === String(k)) l.push([b.x + b.width * x, b.y + b.height * y]); } return l; }, r.wrong);
+      if (hit.length < 12) { ok(false, `${r.id}: the mistake is hard to tap (${hit.length} of 81 points)`); continue; }
+      await page.mouse.click(...hit[Math.floor(hit.length / 2)]); await page.click(`.rh-proofs [data-q="${r.proof[1]}"]`); if (!i) ok(/does not settle/.test(await page.textContent(".rh-say")), "a line that proves nothing says so");
+      await page.click(`.rh-proofs [data-q="${r.proof[0]}"]`); if (!await page.locator(".rh-pic .rh-ok, .rh-pic .bts.pink").count()) ok(false, r.id + ": the picture is not put right");
+    }
+    ok(await page.locator(".rh-foot .lit").count() === C.REHEARSE.length && /curtain can go up/.test(await page.textContent("#main")), "every footlight is lit");
+    await page.fill("#main .rh textarea", "It would make the audience wait for the bell."); await page.waitForTimeout(500); await page.reload(); await goto(page, "book"); ok(/wait for the bell/.test(await page.textContent("#main")), "the answer is in My notebook");
+    clean(errors); await ctx.close();
+  },
+  async "New Year resolutions: whose card, then whether they will keep it"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
+    for (let i = 0; i < C.RESOLVE.length; i++) {
+      const t = await page.textContent(".rz-t"), x = C.RESOLVE.find(r => r.t === t); await page.click(`.rz-who [data-k="${x.who}"]`); await page.click(`[data-act="rzKeep"][data-k="${i ? x.keep : x.keep === "yes" ? "no" : "yes"}"]`);
+      if (i < 2) ok((await page.textContent(".rz-keep")).includes(i ? "This guide thinks so too" : "This guide would say"), "the reading answers the choice"); await page.click('[data-act="rdNext"]');
+    }
+    ok(/7 of 7/.test(await page.textContent("#main")) && /no card from Eva/.test(await page.textContent("#main")), "seven cards, and none from Eva"); clean(errors); await ctx.close();
   },
   async "the wireless reads a page aloud, skips what is hidden, and stops when you leave"() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });

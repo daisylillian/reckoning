@@ -35,6 +35,7 @@ src/features/room.js
 src/features/secrets.js
 src/features/bells.js
 src/features/year.js
+src/features/resolve.js
 src/features/progress.js
 src/views/12-trace-arcs.js
 src/views/13-write.js
@@ -68,6 +69,7 @@ src/features/classword.js
 src/features/decoder.js
 src/features/dip.js
 src/features/freeze.js
+src/features/rehearse.js
 src/features/gas.js
 src/features/bigboard.js
 src/features/words.js

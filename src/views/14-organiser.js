@@ -29,11 +29,18 @@ const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
 const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+/* on the screen the first four sections have their pictures beside them; the printed sheets stay words only, to fit two sides */
+const orgRow=(pic,html)=>`<li><span class="og-pic" aria-hidden="true">${pic||""}</span><div>${html}</div></li>`;
+const ORG_PICS={
+ 1:()=>{const six=arr(SOONC&&SOONC.sixSentences);return `<ol class="sn-six og-six">${six.map((t,i)=>`<li>${ART.beat&&ART.beat[SOON_SCENE[i]]?`<span class="sn-scn" aria-hidden="true">${ART.beat[SOON_SCENE[i]]}</span>`:""}<i aria-hidden="true">${i+1}</i><p>${rich(t)}</p></li>`).join("")}</ol>`},
+ 2:()=>`<ul class="og-l">${IDL.map(i=>orgRow(artOf("idea",i.id),`<b>${esc(i.name)}</b><p>${orgCv(rich(i.line||""))}</p>`)).join("")}</ul>`,
+ 3:()=>`<ul class="og-l og-who">${PPL.map(p=>orgRow(faceArt(p.id),`<b>${esc(p.name)}</b><p>${orgCv(rich(p.tag||p.role||"",{plain:true}))}</p>${arr(p.path).length?`<small>${esc(arr(p.path).join(" → "))}</small>`:""}`)).join("")}</ul>`,
+ 4:()=>`<ol class="og-l og-who">${chainSorted("happened").map(c=>orgRow(faceArt(c.who),`<b>${esc(c.when||"")}: ${esc(whoName(c.who))}</b><p>${rich(c.what||"",{plain:true})}</p>`)).join("")}</ol>`};
 const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
   const bq=SOONC&&SOONC.bigQ;
-  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${ORG_PICS[x.n]&&typeof ART!=="undefined"?ORG_PICS[x.n]():x.body}</div>`)).join("");
   return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
   ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
   <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>

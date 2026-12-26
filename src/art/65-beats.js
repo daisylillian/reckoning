@@ -20,6 +20,7 @@
  const ph=(x,y,s,ring)=>at(x,y,s,S.phone())+(ring?L("qsr",`M${x-34*s} ${y-22*s}Q${x-44*s} ${y-4*s} ${x-34*s} ${y+12*s}M${x+34*s} ${y-22*s}Q${x+44*s} ${y-4*s} ${x+34*s} ${y+12*s}`,2.6):"");
  const crowd=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,ART.prints.crowd(17).replace(/class="[^"]*"/g,'class="bts-far"'));
  const sil=(id,x,y,s,f)=>F(id,x,y,s,f);
+ ART.beatKit={sc,beam,lamp,table,glass,door,leaf,frame,chair,card,ph,crowd};   /* for 68-rehearse.js */
  ART.beat={
   /* Act 1 */
   "1.1":sc("pink",beam(150,46,150)+lamp(150,46)+frame(26,34,40,30,P("qr","M30 60L42 44L50 52L56 46L62 60Z")),

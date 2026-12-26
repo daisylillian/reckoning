@@ -56,8 +56,13 @@ VIEWS.trace=(kind,id)=>{
   if(ok){
     const p=k==="person"?PERSON(tid):null,i=k==="idea"?IDEA(tid):null;
     const line=p?(p.tag||p.role||""):i?(i.line||""):"";
-    const items=open.map(st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,end=st.act==="end",n=end?"":+q.act;
-      return `<li class="tr-step" data-who="${esc(q.who)}">${end?`<span class="tr-no" aria-hidden="true"><b>End</b></span>`:`<button type="button" class="tr-no" data-go="act.${n}" aria-label="Open Act ${n}"><b>Act ${n}</b></button>`}<div class="tr-body"><h5>${esc(st.moment)}</h5><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${esc(q.sd?"Stage direction":whoName(q.who))}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`}).join("");
+    /* the lines gathered under a picture of the scene they come from; a person's own thread does not name them on every line */
+    const at=st=>st.act==="end"?"end.1":QSC&&Object.keys(QSC).find(x=>QSC[x].includes(st.q))||QUOTE(st.q).act+".",groups=[];
+    open.forEach(st=>{const g=at(st),last=groups[groups.length-1];if(last&&last.g===g)last.l.push(st);else groups.push({g,l:[st]})});
+    const step=st=>{const q=QUOTE(st.q),says=q.ex&&q.ex.says,who=q.sd?(/^stage direction/i.test(st.moment)?"":"Stage direction"):k==="person"&&q.who===tid?"":whoName(q.who);
+      return `<li class="tr-step" data-who="${esc(q.who)}"><div class="tr-body"><button type="button" class="tr-q" data-act="explode" data-q="${st.q}" title="Look closer">${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</button><p class="tr-who">${who?`<b>${esc(who)}</b> `:""}${esc(st.moment)}</p>${says?`<p class="tr-says">${cover(esc(says))}</p>`:""}</div></li>`};
+    const items=groups.map(({g,l})=>{const [n,b]=g.split("."),end=n==="end",t=end?"The telephone rings":(arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(m=>m.beat===b-1)||{}).t||"";
+      return `<li class="tr-scene"><button type="button" class="tr-sp" data-go="act.${n}" aria-label="Open ${esc(actLabel(n))}${t?": "+esc(t):""}">${ART.beat&&ART.beat[g]?`<span class="tr-pic" aria-hidden="true">${ART.beat[g]}</span>`:""}<span class="tr-st"><small>${esc(actLabel(n))}</small> ${esc(t)}</span></button><ul class="tr-lines">${l.map(step).join("")}</ul></li>`}).join("");
     const f=open[0]&&QUOTE(open[0].q),l=open.length>1&&QUOTE(open[open.length-1].q);
     const short=q=>{const t=q.text.split(/(?<=[.!?])\s/)[0];return t.length>80?t.slice(0,78)+"…":t};
     const qn=k==="person"?`How does Priestley present ${name} in An Inspector Calls?`:`How does Priestley explore ${name.toLowerCase()} in An Inspector Calls?`;

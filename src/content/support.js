@@ -14,6 +14,8 @@ grade:["A sharp marker.","The examiner makes a small tick."],
 seal:["A new seal for your notebook.","You have earned a seal."]
 };
 const NOWUSE={
+rehearse:"Choose one stage and write a sentence: what the audience should see, and what it makes them think.",
+resolve:"Choose one person. Write one sentence on whether they have changed by the end of the play, and use a line to prove it.",
 freeze:"Choose one scene and write two sentences: what the audience can see, and what Priestley wants them to think.",
 gas:"Choose the scene you left dark for longest. Write two sentences about it: what happens, and why Priestley needs it.",
 stairs:"Take your answer to the fourth or fifth question. Add a short quotation, and say why Priestley wanted his audience to notice it.",
