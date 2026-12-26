@@ -1,0 +1,16 @@
+/* ================= WHO CHANGES? (People): a row for each kind of answer, and the first word to the last for each person ================= */
+.chg{border-top:1px solid var(--rule-2);margin-top:14px}
+.chg-g{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 30px;padding:14px 0;border-bottom:1px solid var(--rule-2)}
+.chg-g .lh{margin:0 0 3px}
+.chg-g .note{margin:0}
+.chg-g ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.chg-g li{margin:0;padding:0}
+.chg-p{display:grid;grid-template-columns:46px auto;gap:12px;align-items:center;min-height:62px;min-width:212px;padding:6px 16px 6px 8px;text-align:left;background:var(--card);border:1px solid var(--ink);border-radius:3px;color:var(--ink);cursor:pointer}
+.chg-p:hover{background:var(--ink);color:var(--card)}
+.chg-p svg{display:block;width:46px;height:auto}
+.chg-p b{display:block;font:600 1.08rem/1.25 var(--f-head)}
+.chg-p small{display:block;font:italic 400 .98rem/1.35 var(--f-body)}
+.chg-p i{font-style:normal;color:var(--red)}
+.chg-p:hover i{color:inherit}
+@media (min-width:861px){.chg-g{grid-template-columns:minmax(0,270px) minmax(0,1fr);align-items:center}}
+@media (max-width:480px){.chg-g li,.chg-p{width:100%}}

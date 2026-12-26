@@ -25,7 +25,7 @@ html[data-calm] :is(.sc-beam,.sc-pan){transition:none!important}
 .sc-frame{font-family:var(--f-body);font-size:1.12rem;line-height:1.55;padding:12px 16px;border:1px solid var(--rule);background:var(--card)}
 /* the stage direction beside a page's name, and the running foot */
 .kick .sdir{color:var(--muted);margin-left:.3em}
-.runfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;max-width:calc(1280px - 2 * var(--gutter));margin:44px auto 0;padding:9px 0 0;border-top:3px double var(--rule);font-family:var(--f-poster);font-size:.95rem;color:var(--muted)}
+.runfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;max-width:calc(var(--page) - 2 * var(--gutter));margin:44px auto 0;padding:9px 0 0;border-top:3px double var(--rule);font-family:var(--f-poster);font-size:.95rem;color:var(--muted)}
 .runfoot[hidden]{display:none}
 @media (max-width:1280px){.runfoot{margin-left:var(--gutter);margin-right:var(--gutter)}}
 @media (max-width:520px){.runfoot i{display:none}}

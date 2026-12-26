@@ -9,13 +9,13 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"";width:.45em;height:.45em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex:none}
 details.fold[open]>summary::before{transform:rotate(45deg)}
 .fold-body{padding:4px 0 6px}
-.badge.lab-note{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:.85rem;background:var(--hl);color:var(--ink);border:0;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
-.badge.pend{border-style:dashed;color:var(--red);border-color:var(--red)}
+.badge.lab-note{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:max(var(--fmin),.85rem);background:var(--hl);color:var(--ink);border:0;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
+.badge.pend{white-space:normal;max-width:100%;box-sizing:border-box;border-style:dashed;color:var(--red);border-color:var(--red)}
 /* person pages: nicknames, their path through the evening, foils */
 .nick{font-family:var(--f-hand);font-style:italic;color:var(--port)}
 .path,.path-row{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;list-style:none;padding:0;margin:6px 0}
 .pw{display:inline-flex;flex-direction:column;align-items:center;background:var(--index);border:1px solid var(--rule);border-radius:2px;padding:4px 10px;font-family:var(--f-head);font-weight:700;font-stretch:88%}
-.pw small{font-family:var(--f-type);font-weight:400;color:var(--muted);font-size:.72rem}
+.pw small{font-family:var(--f-type);font-weight:400;color:var(--muted);font-size:max(var(--fmin),.72rem)}
 .path.big .pw{font-size:1.1rem;padding:6px 14px}
 .pw+.pw::before{content:"";display:none}
 .foil-item{padding:4px 0;margin-bottom:8px}
@@ -42,18 +42,12 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 .dyk-item{background:var(--card);border:1px solid var(--rule);padding:10px 13px;margin-bottom:10px;border-radius:2px;transform:rotate(calc(var(--tilt) * var(--qt,-.3deg)))}
 .dyk-item:nth-child(even){--qt:.3deg}
 /* the glossary: a prompter's index */
-.glossary{display:grid;gap:12px}@media (min-width:760px){.glossary{grid-template-columns:1fr 1fr}}
-.gl-item{background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--index-top);border-radius:2px;padding:10px 14px;box-shadow:var(--lift)}
-.gl-item>:first-child{font-family:var(--f-head);font-stretch:88%;font-weight:750;color:var(--port)}
-.gl-eg{margin:6px 0}
-.gl-use{font-family:var(--f-hand);font-style:italic;font-size:1.04rem;margin:0}
 /* games, the soon page, teachers */
 .ord-label{font-family:var(--f-type);color:var(--muted)}.ord-clue{font-style:italic}.ord-right{color:var(--good)}.ord-ans{font-family:var(--f-hand);font-style:italic}
 .ord-grid{display:grid;gap:10px}@media (min-width:760px){.ord-grid{grid-template-columns:1fr 1fr}}
 .led-reading{font-size:.96rem}
 .six{counter-reset:six;list-style:none;padding:0}.six li{counter-increment:six;position:relative;padding-left:2.4em;margin-bottom:.7em}
 .six li::before{content:counter(six);position:absolute;left:0;top:0;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;background:var(--pri);color:var(--pri-ink)}
-.plan-steps{padding-left:1.3em}.plan-steps li::marker{font-family:var(--f-poster);color:var(--port)}
 .soon-ck{list-style:none;padding:0}.soon-ck li{margin-bottom:6px}
 .about{font-size:1.04rem}.teach-items{padding-left:1.2em}
 .steps-ov{display:grid;gap:8px}

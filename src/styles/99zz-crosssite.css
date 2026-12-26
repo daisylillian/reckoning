@@ -3,7 +3,7 @@
 .head.has-ph .h2{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08}
 @media (max-width:640px){.head.has-ph .h2{font-size:clamp(1.7rem,7.4vw,2.1rem)}}
 /* Start here buttons: spaced capitals in the label face, as on Hereafter (cross-site set B). */
-.bk-btn b{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
+.bk-btn b{font-family:var(--f-lab);font-weight:500;font-size:1.10rem;line-height:1.3;font-style:italic}
 /* Phone header nearer the sisters' height (cross-site set B): a slimmer drawing-room banner. */
 @media (max-width:640px){.bar-in .proscenium{max-height:34px}}
 /* 40px touch targets on phones for the quotation filter chips (cross-site set B). */

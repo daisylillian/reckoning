@@ -4,7 +4,7 @@
    the opening of a judgement. Content: SCALES (src/content/scales.js).
    Kept under U.notes.scales.<id> {p:{quote id: "f"|"a"}, h: heaviest quote id, done, line}, so saved work covers it. */
 const SC_L=typeof SCALES!=="undefined"?SCALES:[];
-const scOf=id=>SC_L.find(x=>x.id===id),scState=id=>nb("scales."+id)||{};
+const scState=id=>nb("scales."+id)||{};
 const scLines=q=>arr(q.lines).filter(l=>QUOTE(l.q)&&frAllowed(QUOTE(l.q).act));
 const scOpen=()=>SC_L.filter(q=>scLines(q).length>=4);
 const scDone=()=>SC_L.filter(q=>scState(q.id).done).length;
@@ -43,13 +43,14 @@ VIEW_GAMES.scales=(a,b)=>{
   const path="notes.scales."+q.id+".line";
   return `${gameHead("The scales","For questions that ask how far. Put each line on the side it helps, choose the one that weighs most, and see which way you lean.")}
   <section class="panel flat sc">
-   <label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
-   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote>
+   <div class="ask-row"><label class="qf-f" for="sc-pick"><span class="lab">Question</span><select id="sc-pick" data-ch="sc-pick">${list.map(x=>`<option value="${x.id}"${x===q?" selected":""}>${esc(x.t)}${scState(x.id).done?" (weighed)":""}</option>`).join("")}</select></label>
+   <blockquote class="pq-focus"><p class="pq-q">${esc(scQuestion(q))}</p><p class="note">A practice question, in the style of the paper.</p></blockquote></div>
+   <div class="sc-bench"><div class="sc-stand">
    <div class="sc-pic">${scSVG(q,st)}<p class="sc-ends" aria-hidden="true"><span>Supports</span><span>Challenges</span></p></div>
-   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p>
+   <p class="sr" aria-live="polite">${left.length===ls.length?"The scales are empty.":esc(vd.t)}</p></div><div class="sc-table">
    ${left.length?`<h4 class="lh">${left.length===ls.length?"Six lines to weigh":left.length+" left to weigh"}</h4><ul class="sc-ul sc-wait">${left.map(slip).join("")}</ul>`:""}
    ${left.length<ls.length?`<div class="sc-cols">${col("f","Supports the claim")}${col("a","Challenges it")}</div>`:""}
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}</div></div>
    ${!left.length&&!done?`<div class="row"><button type="button" class="btn pri" data-act="scDone"${st.h?"":" disabled"}>Read the scales</button>${st.h?"":`<span class="note">First choose the line that weighs most.</span>`}</div>`:""}
    ${done?`<div class="sc-end" role="status"><h4 class="lh">Which way you lean</h4><p>${esc(vd.t)}</p><p class="sc-frame">${rich(vd.s)}</p>
      <p data-d="2">${rich(q.judge)}</p><p data-d="3"><b>Push it further.</b> Move your heaviest line to the other pan. Could you still argue for it there? If you could, it is worth a whole paragraph.</p>
@@ -72,4 +73,3 @@ AFTER.games=(a=>(x,y)=>{if(a)a(x,y);if(x!=="scales")return;const beam=$(".sc-bea
   const pans=$$(".sc-pan"),now=[beam,...pans].map(e=>e.style.transform),was=SC_WAS.id===V.sc?SC_WAS.t:null;SC_WAS={id:V.sc,t:now};
   if(!was)return;[beam,...pans].forEach((e,i)=>{e.style.transition="none";e.style.transform=was[i];void e.getBoundingClientRect();e.style.transition="";e.style.transform=now[i]})})(AFTER.games);
 gameCards.push(["scales","The scales","Weigh six lines for a question that asks how far, then write your judgement.",()=>scOpen().length>0,()=>{const n=scDone();return n?n+" of "+SC_L.length+" weighed":""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("scales")}

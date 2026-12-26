@@ -22,7 +22,6 @@ const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; k
   ex:{                  // Look closer. Every field below is required when ex is present
     says:"Plain meaning.",                         // Must know. Covered in Recall
     method:["rhetoric","imperative"],              // TERMS ids; each is shown with its definition (Must know)
-    how:"How the method works here (AO2).",        // Must know
     context:"Context that changes the reading (AO3).",   // Useful
     arg:"A claim a pupil could use as a topic sentence.",   // the box is headed “It helps prove” (AO1), so do not repeat those words. Must know
     earlier:["q02"], later:["q09"],                // quote ids; Useful. May be empty lists
@@ -34,6 +33,8 @@ const QUOTES=[{id:"q01", text:"We are members of one body.",   // exact words; k
 ```
 Aim for 50–70 quotations, every character and act covered. A quotation without `ex` appears everywhere but has no Look closer button. Ids are `q` plus digits.
 
+**Plain first.** `ACTS[].onstage` is the Must know version (short sentences, what happens and nothing else) and `ACTS[].detail`, line for line beside it, is what Useful adds. `IDEAS[].plain` and `PEOPLE[].plain` do the same for `summary`. Write the plain one for somebody who has seen the play once.
+
 ## `people.js`: `PEOPLE`
 ```js
 const PEOPLE=[{id:"sheila",           // inspector, birling, sybil, sheila, gerald, eric, eva, edna
@@ -41,7 +42,7 @@ const PEOPLE=[{id:"sheila",           // inspector, birling, sybil, sheila, gera
   nick:"A short epithet",                // card and page
   tag:"One witty line.",                 // shown on the card
   role:"What she is in the play.",
-  arc:"changes",                         // changes | unchanged | between
+  arc:"changes",                         // changes | unchanged | between | unseen (Eva)
   path:["spoilt","ashamed","independent"],   // one word for each act
   prop:"the ring",                       // an object really in the play (a tap target: data-egg="prop.<id>")
   first:"q03",                           // quote id: how Priestley first presents them
@@ -81,9 +82,11 @@ Lines tagged with the idea’s id in `QUOTES[].themes` appear on the idea’s pa
 
 ## `context.js`: `CONTEXT`, `DYK`
 ```js
-const CONTEXT=[{id:"titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
-  title:"The Titanic", fact:"…", why:"Why it matters in the play (AO3).", src:"notes"}];
-const DYK=[{id:"d01", sym:"stage", title:"A short title", text:"The fact.", label:"documented"}];   // sym: the stamp drawn beside it (a key of ART.symbol, src/art/45-stamps.js); label: how well documented, for Daisy only (not shown); strings also work. Facts appear on the title page, Context, and one per page as a slip at the foot of most pages
+const CONTEXT=[{id:"c-titanic", era:"1912",   // 1912 | 1945 | priestley | form | after
+ core:1,                 // shows at Must know
+ title:"The Titanic", fact:"What was true.", why:"What it does in the play.",
+ care:"A common overstatement to avoid (Useful).", use:"One sentence with the fact worked in, quoting a bank line."}];
+const BETWEEN=[{y:1926.3, t:"General Strike", c:"c-labour"}];   // the line of years; w:1 and to: for a war, dn:1 to write it below the line
 const DEBATES=[{id:"b1", q:"Was there one Eva Smith?", known:"What the evidence supports.", unknown:"What it does not settle, or what complicates it.", best:"A line you can defend."}];   // Ideas page, one fold each
 const FIXES=[{wrong:"A common mix-up.", right:"The better version (covered in Recall)."}];   // Context page, Common mix-ups
 ```
@@ -99,7 +102,7 @@ const LEVELS=[{lvl:4, marks:"16–20", desc:"Plain-English summary.", key:"Clear
 const PASTQ=[{id:"2024-01", year:2024 /* or "Specimen" */, series:"June 2024", paper:"8702/2 Section A", n:"01", q:"The question.", focus:"…", verified:true, note:"Optional."}];
    // verified:false shows “Reported, not checked against the paper”; years sort newest first, Specimen last
 const DECODE=[{n:1, part:"How does Priestley use…", means:"What it means.", ask:"A question to answer (a box follows).", slip:"A common slip (covered)."}];
-const EXAMINER=[{year:"2025", says:"A summary of the report, in our words.", use:"How to use it."}];   // labelled as a summary, not a quotation
+const EXAMINER=[{year:"2025", asked:"The two questions, in a few words", worked:["What stronger answers did, in our words"], slipped:["What lost marks"], use:"How to use it."}];   // labelled as a summary, not a quotation
 const FRAMES=[{label:"For a theme question", text:"Frames with [slots]."}];   // [slots] are marked
 const EXPLODE=[{lens:"meaning", ask:"…"}];          // the five lenses: Exam room, Step 4 links, and the foot of Look closer
 const PRACTICE={note:"Not AQA past questions.", items:[{g:"Characters", q:"…", bullets:["…"]}]};   // ids pr-01, pr-02 … in order; grouped by g
@@ -124,7 +127,7 @@ const STEPS=[{n:1, id:"read", title:"Read the question", tag:"A one-line motto (
 Step ids drive the “More help for this step” links (`read`, `stance`, `moments`, `closer`, `write`, `stretch`).
 
 ## `glossary.js`: `TERMS`
-`const TERMS={"dramatic-irony":{term:"Dramatic irony", g:"Language", def:"…", eg:"q07", use:"A sentence using it about that line."}, …}`. The Glossary page (`#glossary`) groups by `g`. Ids are what `ex.method` uses. Cover dramatic irony, stage direction, entrance and exit, cliffhanger, mouthpiece, morality play, well-made play, cyclical structure, foil, euphemism, imperative, rhetoric, hyperbole and so on.
+`const TERMS={"dramatic-irony":{term:"Dramatic irony", g:"Language", def:"…", eg:"q07", use:"A sentence using it about that line."}, …}`. The Glossary page (`#glossary[.<term>]`) groups by `g`; a picture for each group is in `GL_SYM` (`src/features/words.js`). `TERMS_CORE` lists the ids shown at Must know; the rest appear from Useful. The meaning is also the question in Name the method, with the word itself blanked, so do not give the answer away in other words. Ids are what `ex.method` uses. Cover dramatic irony, stage direction, entrance and exit, cliffhanger, mouthpiece, morality play, well-made play, cyclical structure, foil, euphemism, imperative, rhetoric, hyperbole and so on.
 
 ## `games.js`
 ```js
@@ -133,13 +136,13 @@ const WHOSAID_HINTS={q08:"A hint, shown before answering."};
 const ORDER={note:"Caption for the both-orders grid.", happened:["birling",…], revealed:["birling",…],
   items:[{id:"birling", label:"Birling sacks Eva", clue:"…", when:"…", act:1, qid:"q22"}], why:"Why Priestley reveals it in this order."};
 const LEDGER=[{id:"birling", who:"Arthur Birling", did:"…", power:"…", prompts:["…"], rv:[{label,text},{label,text}], share:"The kind of harm."}];
-const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks about the line.", model:"A model answer to reveal."}];
-const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
+const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks. It opens with the person’s name (Mr Birling, … / Inspector, …), which decides who sits in the chair.", model:"An honest answer in their voice (made up, and the page says so).", shows:"What the line shows, for an essay."}];
+const TRUEFALSE=[{s:"A claim.", a:false, why:"Why.", pic:"2.2"}];   // pic: a moment (act.number) or a context card id
 ```
 Without ORDER the chain game is made from CHAIN; without LEDGER the five the Inspector questions are used.
 
 ## `soon.js`: `SOON`
-`const SOON={intro, plans:[{id:"ten"|"thirty"|…, title, tag, steps[]}], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. Every part is optional. `ten` and `thirty` plans get a timer.
+`const SOON={intro, plans:[{id:"ten"|"thirty"|"night"|"morning", title, tag, run:[[minutes, heading, what to do, part]]}], calm[], sixSentences[], doNow:[{q,a}], recall:[{id,prompt,answer}], five:[quote ids], checklist[], panic[]}`. `part` is a key of `SOON_PART` in `soon-planner.js` (`six`, `donow.N`, `five`, `lines`, `chain`, `words`, `who`, `plan.N`, `draft`, `calm`, `sleep`); a step of 0 minutes has no timer.
 
 ## `teachers.js`: `TEACH`
 `const TEACH=[{k:"starters", h:"Lesson starters", note:"…", items:[{t:"Title", how:"How."}]}, …]`. Practical adaptations for SEND and EAL pupils go here and nowhere else.
@@ -179,11 +182,11 @@ Older forms still work (used by the test fixture): `type:word`, `tap:<target>`, 
 ## Newer content files (engine overhaul)
 Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with a guarded alias in `src/core/02-data.js`; a missing file means the feature hides itself. `npm run check` tests their shape, and every quotation inside them must be a bank substring (use ‘ ’ for non-bank phrases).
 - `support.js`: `QUIPS` (toast lines by moment: seal, keep, read, strike …), `NOWUSE` (a task offered after each game), `CNOTES` (content notes, shown only when the pupil turns them on).
-- `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
+- `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `over`: the words in it that go too far, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
-- `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
-- `playgames.js`: `GAPLINES` (`qid`, `word`), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices and what each may do), `WHOAMI` (questions, characters, `ins` the joke result).
-- `classroom.js`: `HINGES` (one right answer and misconceptions; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
+- `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark: `ctx` dates, laws and conditions only, `method` real terms only, no words of ideas).
+- `playgames.js`: `GAPLINES` (`qid`, `word`, three `near` words that would fit, `why` Priestley’s does more), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices with `short`, `wait` (the stage before a choice) and options `k`, `label`, `see` (the stage after it), `effect`), `WHOAMI` (questions, characters, `ins` the joke result).
+- `classroom.js`: `HINGES` (one right answer and three mistakes pupils really make, with `no[]` saying what to do about each and `again {go,see,q,a}`, a place to go back to and a second question; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
 ## `evidence.js`: `PICKS`, `LINKS`
@@ -193,7 +196,7 @@ const PICKS=[{pq:"2024-01",                       // a PASTQ id; one entry per p
   alt:[{id:"q43",why:"…"}],                        // optional: lines that also serve well (count as strong)
   trap:{id:"q44",why:"…"},                         // one line that looks right and does less, and why
   other:["q14","q23","q56"]}];                     // the rest: eight different lines in all
-const LINKS=[{a:"q11",b:"q55",kind:"A contrast",how:"…"}];   // a before b in the bank; none should repeat an ECHOES pair
+const LINKS=[{a:"q11",b:"q55",kind:"A contrast",how:"…"}];   // a before b in the bank; none should repeat an ECHOES pair (ECHOES also has `same`: the words that come back, one phrase from each line)
 ```
 Used by Pick the evidence (`games.pick[.<past question id>]`, and a Pick evidence button on each past question) and Link it (`games.link`). `npm run check:views` checks the ids, the eight lines and the order of each pair.
 
@@ -215,6 +218,41 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 ## `scales.js`: `SCALES`; `directions.js`: `DIRECTIONS`
 `SCALES`: eight practice questions (`id`, `claim`, and `yes` and `no`, the two judgements) with six bank lines each and the side each one helps (`f` for, `a` against, `e` either). `tools/check.mjs` checks the ids and sides. `DIRECTIONS`: page name to a stage direction in this guide's own words; no quotations.
 
+## The Christmas-round tools
+- `post.js`: `POST` (`id`, `a` the latest act it needs, `sec`, `h`, `t`, `left`). In `t`, `[right as printed]` and `[wrong>right|where the play says so]`; exactly four errors and at least three sound facts. No quotation marks in the copy, because none of it is from the play. `ADS`: small ads, three a day.
+- `heard.js`: `HEARD` (`q` bank id, `then`, `facts` three, `k` the one that matters, `now`, `use`).
+- `before.js`: `BEFORE` (`a` and `b` bank ids in play order, three `say` with `k` the best and `no` for the others, `wa` and `wb` words worth choosing, `cmp`, `push`, `turn`).
+- `pack.js`: `PACK`, past question id to every bank line that would earn its place. Add a line here when a past question is added. A judgement, never described as AQA's.
+- `actnotes.js`: `ACT_NOTES`, the teacher’s page for each act (`aim`, `read`, `care`, `slips` of `t` and `fix`, `ask`, `go` and `gl`, `light`, `far`). A slip is a pupil’s wrong idea in plain words, without quotation marks.
+- `qmaker.js`: `QMAKE`, the parts of Make a question (`people` with `use` and `far`, `ideas`, `alone`, `kinds`). A question’s id is its keys (`mk-far-sheila-strong`) and plans are saved under it, so never rename a key.
+- `minute.js`: `MINUTE`, the charges in Sixty seconds (`who`, `by`, `charge`, `get` three things to get in, `use` bank ids, `ban` a word they may not say, `start`, `back` the second question, `after`). The charges are made up from what happens in the play and the page says so. Nobody speaks for Eva.
+- `touch.js`: `TOUCH`, one entry for each act (`1`, `2`, `3`, `end`): `btn`, `happen`, `q`, `see`, `far`.
+- `kinds.js`: `KINDS` (four `ex` each, with `keep` and `why`; some kept and some changed) and `SAID` (`words` must be exactly what the reviewer wrote, without quotation marks; `src` shown as `where`).
+- `alibi.js`: `ALIBI`, five sentences each with a note; the note begins with True for every sentence but the `lie`; `half` is true but hides something (`hides`); the first of `proof` is the right one.
+- `stand.js`: `STAND`, six points in the evening. `p` gives each person `x` (3 to 97, across the room), `f` (1 right, -1 left), `t` (one plain sentence) and `q` (a line that shows it, when there is one); `out:1` is out of the room, and a person left out is not in the picture. `look` is who the picture opens on.
+- `stairs.js`: `STAIRS`, one entry for each act (`1`, `2`, `3`, `end`) with five questions in rising order: `q`, a hint `h` and an answer `a`. From the third question on the page calls it one good answer.
+- `tableaux.js`: `TABLEAUX`, keyed by act and place in `ACTS[n].onstage` (`"2.3"`): `see` puts the drawn scene into words, `why` says what to notice in it. Each key needs a scene in `src/art/65-beats.js` and a title in `MOMENTS`.
+- `gas.js`: `GAS`, keyed like `TABLEAUX` for Acts 1 to 3. `w` lists what a pupil might write about the scene: each entry is a few word beginnings that must appear near each other in one sentence (`=ring` is that exact word). `ask` is the question shown if the scene stays dark.
+- `tableaux.js` also holds `SCENE_LINES {scene:[quote ids]}`: every line of the bank under one scene of its own act. Add a new line here as well as in `quotes.js`.
+- `ways.js`: `WAYS {page:{on,ev,m}}`, for the `stretch` question of each act, person and theme. `on` is the two or three answers; `ev` has, for each answer, a list of `[quote id, how the line supports it]`; `m` is one good answer of about sixty words, which uses the words of the play and answers the other side.
+- `ctxlines.js`: `CTX_LINES {context id:{q,no,why}}`. `q` is another line that the fact helps to explain, `no` two that it does not, and `why` what the fact adds to the line.
+- `rehearse.js`: `REHEARSE [{id, act, t, things[4 of [name, x, y, width, height, why it is right]], wrong, proof[3 bank ids, the first settles it], fix, why, whatif}]`; the wrong thing has an empty last field.
+- `resolve.js`: `RESOLVE [{id, who, t, clue, keep: yes|no|maybe, qid, why}]`. Invented cards, so no quotations in `t`. Eva has none.
+- `askme.js`: `ASKME {story[5], sets[{id, t, d}], cards[{id, set, act, q, qid?, hear[3 to 5], more {q, a}, go}]}`. Things to listen for are ideas, never exact words.
+- `nextup.js`: `NEXTUP {game:{n:[[title,line,route],[title,line,route]],plain?}}`, the two ways on after a game: easier first, then harder.
+- `stuck.js`: `STUCK [{id,t,g:[[game,why]]}]`, the buttons at the top of Games. `t` is what a pupil might say; `g` is up to three games, best first.
+- `asks.js`: `ASKS`, one entry for each past question id: `plain` (the question in plain words, ours), and `who` and `idea`, copied exactly from the question, where the decoder could not find them itself. A new past question needs an entry.
+- `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
+
 ## Ids and checks
 - Idea ids: `R`, `C`, `W`, `Y`, `H`. Person ids: inspector, birling, sybil, sheila, gerald, eric, eva, edna.
 - `tools/check.mjs` enforces: unique quote ids; `who`, `act`, `src` valid; `ex` complete (with `w.word` inside the quotation and every `method` in `TERMS`, `earlier`/`later` existing); every reference exists; every quoted string is in the bank; every `MODELS[].qid` exists in `PASTQ` and every `ao[].span` is inside its text; every secret’s `how` is one the engine implements (typed ones need `arg`, only one `phone-last`); and the shapes of TIMELINE, DEBATES, FIXES, LEVELS, EXAMINER, FRAMES, EXPLODE, DECODE, PRACTICE, ESSAY (spans inside paragraphs), STEPS examples (`pq` in PASTQ), ORDER (happened and revealed list every item), LEDGER (person ids), WHOSAID_HINTS, TEACH and HELP.
+
+## Exam practice (`writing.js`)
+`SLIPS` `{id, pq, d, t, slips:[[job, sentence]], stray?:[sentence, why], next}`: a paragraph in the right order. Each sentence needs a word that points back (this, that, she, yet), so that only one order works. `ENDS` `{id, pq, k:"open"|"end", o:[{t, ok?, why}] (three, one right), start}`. `PROOF` `{id, d, t, p}` with six `{wrong|right|why}`. `CHOICE` one line for each past question on what its wording asks for. `check:quotes` checks all four.
+
+## Added in version 52
+- `LESSONS` (`lessons.js`): six lessons, `{id, t, act, scene, aim, start:[[q, a]×3], words:[[word, meaning]], read:{what, parts[], jobs[3]}, line (a QUOTES id), write:{q, frame, more}, exit:{q, a}, notes[6]}`. A job is written `Topic: what to listen for`.
+- `PLAIN` (`plainwords.js`): `["form form form", "plain meaning"]`. One meaning per entry, in words easier than the word itself.
+- `QUOTES` is in the order of the play, checked against the script. Keep it so: `MOMENTS`, `IDEAS[].through`, `ACTS[].key` and `PEOPLE[].key` must follow the same order (`check:quotes` fails otherwise).
+

@@ -1,51 +1,28 @@
 /* THE CASE FILE: Who knows what?, Echoes, Old line new question, the plan check, the grouped games hub, Anonymous note,
    Case board, Blackout, the 1945 poster, the fingerprint hunt and its warrant card, the Resources shelf (src/features/casefile.js).
    Also: the drawing-room stage on phones, and a quieter focus on page titles. */
-
 /* page titles take focus after a page change (for screen readers); no box round them */
 #main :is(.h2,.home-title)[tabindex="-1"]:focus,#main :is(.h2,.home-title)[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
-
-
-
 /* Who knows what? */
 .kn-set{font-style:italic;color:var(--muted)}
 .kn-rows{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .kn-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:12px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
-.kn-row[data-who="birling"]{border-left-color:var(--w-birling)}.kn-row[data-who="sybil"]{border-left-color:var(--w-sybil)}.kn-row[data-who="sheila"]{border-left-color:var(--w-sheila)}
-.kn-row[data-who="gerald"]{border-left-color:var(--w-gerald)}.kn-row[data-who="eric"]{border-left-color:var(--w-eric)}.kn-row[data-who="inspector"]{border-left-color:var(--w-inspector)}
 .kn-row .mount{width:64px;height:auto}
 .kn-who{font-family:var(--f-head);font-weight:800;margin:0 0 4px}
 .kn-k{margin:4px 0;font-size:.95em}
-.kn-tag{display:inline-block;font-family:var(--f-type);font-size:.78em;padding:1px 6px;border-radius:2px;margin-right:4px}
+.kn-tag{display:inline-block;font-family:var(--f-type);font-size:max(var(--fmin),.78em);padding:1px 6px;border-radius:2px;margin-right:4px}
 .kn-tag.yes{background:color-mix(in oklab,var(--w-eva),transparent 82%);color:var(--ink)}
 .kn-tag.no{background:color-mix(in oklab,var(--red),transparent 85%);color:var(--ink)}
 .kn-aud{margin:14px 0;padding:12px 14px;border:1px dashed var(--rule-2);border-radius:var(--radius);background:color-mix(in oklab,var(--card),var(--gilt) 6%)}
 .kn-ask{margin-top:16px}
-
 /* Echoes */
-.echo-pair{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px;margin:8px 0 14px}
-.echo-thread svg{width:100%;height:40px;overflow:visible}
-.echo-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 5}
-@media (max-width:640px){.echo-pair{grid-template-columns:1fr}.echo-thread{height:30px;transform:rotate(90deg);width:30px;margin:0 auto}}
-
 /* Old line, new question */
-.nq-ask{font-family:var(--f-head);font-weight:700;font-size:1.15em;margin:6px 0 10px}
-.nq-q .q-text p{line-height:2.1}
-.nq-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:0 1px;cursor:pointer;border-radius:2px}
-.nq-w:hover{background:color-mix(in oklab,var(--gilt),transparent 75%)}
-.nq-w.on{background:color-mix(in oklab,var(--gilt),transparent 45%)}
-.nq-w.sug{border-bottom-color:var(--red);border-bottom-style:double;border-bottom-width:4px}
-
 /* Does the plan hold together? */
-.bones{margin:12px 0;padding-left:1.4em}.bones li{margin:6px 0}.bones li.gap{color:var(--muted)}
-.bones .lab{display:block;font-size:.8em}
-
 /* the games hub in three groups */
 .games .game-card[data-game="ransom"],.games .game-card[data-game="board"],.games .game-card[data-game="blackout"],.games .game-card[data-game="poster"],.games .game-card[data-game="prints"]{position:relative}
 .games .game-card[data-game="prints"]::after{content:"";position:absolute;right:10px;bottom:10px;width:22px;height:28px;opacity:.35;background:currentColor;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4C9 4 4 10 4 18v6M28 24v-6C28 11 23 4 16 4M8 30v-11c0-5 3.6-9 8-9s8 4 8 9v9M12 34V20c0-2.4 1.8-4 4-4s4 1.6 4 4v12M16 36V21'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4C9 4 4 10 4 18v6M28 24v-6C28 11 23 4 16 4M8 30v-11c0-5 3.6-9 8-9s8 4 8 9v9M12 34V20c0-2.4 1.8-4 4-4s4 1.6 4 4v12M16 36V21'/%3E%3C/svg%3E") center/contain no-repeat}
-
 /* Anonymous note: letters cut from newspapers */
 .rn-paper{background:var(--cv-paper);background-image:var(--grain);padding:22px 18px;border-radius:2px;box-shadow:var(--lift);transform:rotate(-.6deg);margin:6px auto 16px;max-width:640px}
 .rn{margin:0;line-height:2;text-align:center;font-size:clamp(1.3rem,4.4vw,2.1rem);color:#1d1424}
@@ -55,7 +32,6 @@
 .rn-f3{font-family:var(--f-type)}.rn-f4{font-family:var(--f-head);font-weight:400;font-stretch:125%}
 .rn-b0{background:#f6efe0}.rn-b1{background:#e7dcc4}.rn-b2{background:#1d1424;color:#f6efe0}.rn-b3{background:#c8233a;color:#fff}.rn-b4{background:#d9d4c7}
 :root[data-read="clear"] .rn-l{font-family:var(--f-body);font-style:normal;font-weight:700;text-transform:none;transform:none}
-
 /* Case board: cork, photographs, index cards and red thread */
 .cb-board{position:relative;padding:18px 14px 26px;border-radius:4px;background:#b98a5a;background-image:radial-gradient(rgba(60,30,10,.35) 1px,transparent 1.4px),radial-gradient(rgba(255,240,210,.25) 1px,transparent 1.4px),var(--grain);
  background-size:7px 7px,11px 11px,auto;box-shadow:inset 0 0 0 8px #6b4426,inset 0 0 0 10px #3e2614;overflow:hidden}
@@ -75,7 +51,6 @@
 .cb-when{display:block;font-family:var(--f-hand);font-style:italic;color:#8a1c2b;margin-bottom:4px}
 .cb-tag{display:block;margin-top:8px;font-family:var(--f-hand);font-style:italic;color:#8a1c2b}
 .cb-stamp{position:absolute;right:16px;bottom:10px;z-index:3;margin:0;font-family:var(--f-poster);font-size:1.4rem;color:#b3121f;border:3px solid #b3121f;padding:2px 10px;transform:rotate(-8deg);opacity:.85;mix-blend-mode:multiply;background:transparent}
-
 /* Blackout */
 .bo-who{display:flex;flex-wrap:wrap;margin:0 0 12px}
 .bo-ask{font-family:var(--f-head);font-weight:700}
@@ -85,15 +60,14 @@
 .bo-w:hover{background:rgba(0,0,0,.08)}
 .bo-w.off{background:#141014;color:transparent;box-shadow:0 0 0 1px #141014;border-radius:1px 3px 2px 3px}
 .bo-w.off:hover{color:#6d6470}
-.bo-left{margin:12px 0}
-.bo-left .lab{display:block}
 
+.bo-left .lab{display:block}
 /* the 1945 poster */
 .pst-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start;min-width:0}.pst-ctl .seg{flex-wrap:wrap;max-width:100%}
-.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;justify-self:stretch;min-width:0}@media (max-width:520px){.pst-mots{grid-template-columns:repeat(3,minmax(0,1fr))}.pst-mot small{font-size:.7rem}}
+.pst-mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;justify-self:stretch;min-width:0}@media (max-width:520px){.pst-mots{grid-template-columns:repeat(3,minmax(0,1fr))}.pst-mot small{font-size:max(var(--fmin),.7rem)}}
 .pst-mot{min-width:0;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--card);cursor:pointer;font-family:var(--f-ui);color:var(--ink)}
 .pst-mot span{display:block;width:100%;--lp-paper:#efe1c3;--lp-ink:#1d1424;--lp-red:#c8233a;--lp-gold:#e8b23e;--lp-dusk:#4a3b4a;background:#efe1c3;border-radius:3px;height:84px;overflow:hidden;display:flex;align-items:center;justify-content:center}.pst-mot span>svg{display:block;width:100%;height:100%;max-height:84px}.pst-mot span .mount{display:block;width:56px;height:auto;max-height:76px;margin:0 auto}
-.pst-mot small{font-size:.74rem;line-height:1.2;text-align:center}
+.pst-mot small{font-size:max(var(--fmin),.74rem);line-height:1.2;text-align:center}
 .pst-mot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pri);border-color:var(--pri)}
 .pst{--lp-paper:var(--p-bg);--lp-ink:var(--p-ink);--lp-red:var(--p-hi);--lp-gold:#e8b23e;--lp-dusk:color-mix(in oklab,var(--p-ink),var(--p-bg) 45%);--lp-rose:color-mix(in oklab,var(--p-hi),var(--p-bg) 70%)}
 .pst-fig.is-mot{background:none;position:relative;min-height:120px;overflow:hidden}.pst-fig.is-mot>svg{position:absolute;inset:6px 22px;width:calc(100% - 44px);height:calc(100% - 12px)}.pst-ctl .inp{justify-self:stretch}.pst-ctl .lab{margin-top:8px}
@@ -102,13 +76,12 @@
  background:var(--p-bg);background-image:var(--grain);color:var(--p-ink);box-shadow:var(--lift);border:6px solid var(--p-bg);outline:2px solid var(--p-ink);outline-offset:-12px}
 .pst[data-pal="green"]{--p-bg:#e9e3cc;--p-ink:#1f3d2f;--p-hi:#4c7a4e}
 .pst[data-pal="blue"]{--p-bg:#f2d24b;--p-ink:#1c2a4f;--p-hi:#2f4f9a}
-.pst-top{margin:6px 0 0;font-family:var(--f-type);font-size:.85em;letter-spacing:.04em}
+.pst-top{margin:6px 0 0;font-family:var(--f-type);font-size:max(var(--fmin),.85em);letter-spacing:.04em}
 .pst-h{margin:0;font-family:var(--f-poster);font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.02;color:var(--p-hi);overflow-wrap:anywhere}
 .pst-fig{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0;margin:0 -22px;background:repeating-conic-gradient(from 0deg at 50% 55%,color-mix(in oklab,var(--p-hi),transparent 78%) 0 7deg,transparent 7deg 14deg)}
 .pst-fig .mount{width:clamp(90px,28vw,150px);height:auto;filter:drop-shadow(3px 3px 0 var(--p-hi))}
 .pst-q{margin:0;font-family:var(--f-head);font-weight:800;font-size:1.05em;line-height:1.25}
 .pst-by{font-family:var(--f-hand);font-style:italic;font-size:.95em}
-
 /* the fingerprint hunt */
 .fp{display:inline-flex;vertical-align:middle;width:22px;height:28px;padding:0;margin-left:4px;border:0;background:none;color:var(--muted);opacity:.32;cursor:pointer;border-radius:3px}
 .fp svg,.fp-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -123,12 +96,10 @@
 .wr-body{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.wr-body .mount{width:90px;height:auto}
 .wr-name{font-family:var(--f-hand);font-style:italic;font-size:1.4rem;margin:0;border-bottom:1px solid #23365e}
 .wr-sig{font-family:var(--f-hand);font-style:italic;text-align:right;margin:8px 0 0}
-
 /* Resources shelf */
 .shelf{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .shelf-item{padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
 .shelf-item a{font-family:var(--f-head);font-weight:800;color:var(--ink)}
-
 /* motion, off under Calmer motion and reduced motion */
 @media (prefers-reduced-motion:no-preference){
  :root:not([data-calm]) .cb-th.new{stroke-dasharray:1;stroke-dashoffset:1;animation:cf-draw .9s ease-out forwards}
@@ -139,7 +110,6 @@
 @keyframes cf-draw{to{stroke-dashoffset:0}}
 @keyframes cf-dust{0%{transform:scale(1)}40%{transform:scale(1.4);opacity:.9}100%{transform:scale(1)}}
 @keyframes cf-stamp{from{transform:rotate(-8deg) scale(1.8);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.85}}
-
 /* printing */
 html[data-printing="poster"] .pst{box-shadow:none;max-width:none;width:170mm}
 html[data-printing="blackout"] .bo-w.off{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -147,13 +117,11 @@ html[data-printing] .pst,html[data-printing] .warrant,html[data-printing] .bo-pa
 /* each ticket carries its emblem, which turns a little when you reach for it */
 .cards.games .game-card:has(.gc-e){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-content:start}
 .cards.games .game-card:has(.gc-e)>:not(.gc-e){grid-column:2}
-.game-card .gc-e{grid-column:1;grid-row:1/span 3;width:48px;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.game-card .gc-e{grid-column:1;grid-row:1/span 3;align-self:start;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .game-card:is(:hover,:focus-visible):not([disabled]) .gc-e{transform:rotate(-12deg) scale(1.06)}
 .games .game-card[data-game="prints"]:has(.gc-e)::after{display:none}
-
 /* long note labels wrap inside their card instead of pushing the page sideways */
 .badge.lab-note{white-space:normal;max-width:100%;text-align:left}
 /* the era picture at the head of each Context panel: modest and centred */
-div.era-art{max-width:min(260px,70%);margin:4px auto 18px}
 /* buttons that share a row share a height */
 .row>.btn.sm{min-height:40px;padding:6px 14px}

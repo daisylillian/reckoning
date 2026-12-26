@@ -1,0 +1,63 @@
+/* THE DESKTOP SCALE (Daisy, 25 Dec 2026: at 100% the page looked zoomed in). The four sites share these numbers: section 9 of the
+   shared patterns note. From 1101px up the lettering is smaller and the page is wider, never narrower. --page is the width of the
+   page, the header and the tabs; --fmin is the smallest letter allowed (0 elsewhere, so phones keep their own sizes). Everything in
+   the styles is in rem, so one root size does the work. Present and the class boards keep their old sizes. */
+@media (min-width:1101px){
+ :root{--page:clamp(1320px,84vw,1520px);--fmin:12.5px}
+ html{font-size:14.12px}
+ html[data-size="s"]{font-size:12.7px}html[data-size="l"]{font-size:16px}html[data-size="xl"]{font-size:18.35px}
+ html[data-present]{font-size:20px;--fmin:0px}html[data-present][data-size="l"]{font-size:21.6px}
+ /* reading at length stays about 16px */
+ .model-text,.q-text,.sbv p,.kn-text{font-size:1.08em}
+ /* the header: name, drawing room, tabs and tools in under 150px */
+ .mast{--stage-h:56px}
+ .bar-in{padding-top:7px;padding-bottom:4px;gap:2px 14px}
+ .brand{min-height:40px}
+ .tabs button{min-height:32px;padding-block:2px}
+ .tools{padding:5px max(var(--gutter),calc(50% - var(--page) / 2 + var(--gutter)));gap:6px 7px}
+ .tools .tog,.tools .seg button{letter-spacing:.035em;padding-inline:8px;min-height:30px}
+ .tools .seg button{min-height:28px}
+ .tools .lab{letter-spacing:.04em}
+ /* the section's views on the left and Your trail on the right, on one line */
+ .way:has(>:not([hidden])){display:flex;align-items:flex-end;gap:0 26px;max-width:var(--page);margin:0 auto;padding:0 var(--gutter);position:relative}
+ .way>.subnav{order:1;flex:none;max-width:none;margin:0;padding:8px 0 0;border:0}
+ .way>.subnav button{min-height:32px}
+ .way>.crumbs{order:2;flex:0 1 auto;min-width:0;margin:0;padding:8px 0 3px;flex-wrap:nowrap}
+ .way>.crumbs:not([hidden])~.subnav:not([hidden]){margin-right:auto}
+ .way>.crumbs ol{flex-wrap:nowrap;overflow:hidden;justify-content:flex-end}
+ .way>.crumbs li,.way>.crumbs .tr-h,.way>.crumbs .tr-x{flex:none;white-space:nowrap}
+ .way>.crumbs:has(~.subnav:not([hidden])) li:nth-last-child(n+4){display:none}
+ .way>.crumbs:has(~.subnav:not([hidden])) li:nth-last-child(3)::before{content:none}
+ .way>.crumbs li:nth-last-child(n+8){display:none}
+ .way:has(>.subnav:not([hidden]))::after{content:"";position:absolute;inset:auto var(--gutter) 0;border-bottom:1px solid var(--rule-2)}
+ .mast:has(.yr)+.way>.crumbs:not([hidden]),.mast:has(.yr)+.way>.subnav:not([hidden]){margin-top:24px}
+ /* the page's name, and what it is for beside it */
+ .head{margin:12px 46px 16px 0}
+ .head .h2,.head.has-ph .h2{font-size:2.9rem}
+ .head:has(>.lede){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:34px;align-items:center}
+ .head:has(>.lede)>.kick{grid-column:1/-1;grid-row:1}
+ .head:has(>.lede)>.h2{grid-column:1;grid-row:2;max-width:min(58vw,780px)}
+ .head:has(>.lede)>.lede{grid-column:2;grid-row:2;margin:0 0 4px;padding:0;max-width:66ch;font-size:1.04rem;line-height:1.5}
+ .head.has-art:has(>.lede)>.page-art{grid-column:3;grid-row:1/span 2;align-self:center;margin:0 14px 0 0}
+ .head .h2::after{margin-top:8px}
+ /* closed sections two to a row; an open one takes the whole row */
+ .folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+ .folds>details[open]{grid-column:1/-1}
+ /* the title page fills the page, with the play's name on one line */
+ #v-home .book{width:min(calc(var(--page) - 2 * var(--gutter)),calc(100vw - 2 * var(--gutter)))}
+ #v-home .home-title{font-size:clamp(3.3rem,10.4cqi,5.6rem);white-space:nowrap}
+ /* the class boards are read from the back of the room, so they stay the size they were */
+ #board{zoom:1.133}
+}
+@media (min-width:1101px) and (max-width:1199px){.tools .lab{display:none}}
+@media (min-width:1101px){main .advice-label.advice-label{max-width:none}}
+/* a pressed Present or Recall in the toolbar is filled, so its name can be read */
+.tools .tog[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.tools .tog[aria-pressed="true"]:hover{background:color-mix(in oklab,var(--pri),#000 14%)}
+.tools .tog[aria-pressed="true"] .dot{box-shadow:none}
+@media (min-width:1101px){
+ /* Present: the tabs keep one line and sit in line with the page */
+ html[data-present] .tabs button{font-size:.86rem}
+ html[data-present] .tools :is(.tog,.seg button,.lab,kbd){font-size:12.5px}
+ html[data-present] main{max-width:var(--page);padding-inline:var(--gutter)}
+}

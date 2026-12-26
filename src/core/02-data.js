@@ -20,7 +20,6 @@ const LDG=typeof LEDGER!=="undefined"?LEDGER:null;
 const INT_L=typeof INTERROGATE!=="undefined"?INTERROGATE:[];
 const TF_L=typeof TRUEFALSE!=="undefined"?TRUEFALSE:[];
 const SOONC=typeof SOON!=="undefined"?SOON:null;
-const TCH=typeof TEACH!=="undefined"?TEACH:null;
 const EDL=typeof EDNA!=="undefined"?EDNA:[];
 const HLP=typeof HELP!=="undefined"?HELP:null;
 const TLN=typeof TIMELINE!=="undefined"?TIMELINE:[];
@@ -29,7 +28,6 @@ const FXS=typeof FIXES!=="undefined"?FIXES:[];
 const LVS=typeof LEVELS!=="undefined"?LEVELS:[];
 const EXR=typeof EXAMINER!=="undefined"?EXAMINER:[];
 const FRM=typeof FRAMES!=="undefined"?FRAMES:[];
-const EXL=typeof EXPLODE!=="undefined"?EXPLODE:[];
 const PRC=typeof PRACTICE!=="undefined"?PRACTICE:null;
 const MODN=typeof MODEL_NOTE!=="undefined"?MODEL_NOTE:"";
 const ESY=typeof ESSAY!=="undefined"?ESSAY:null;
@@ -66,7 +64,7 @@ const ACTN=n=>ACTL.find(a=>String(a.n)===String(n));
 const IDEA=id=>IDL.find(i=>i.id===id);
 /* practice questions (PRACTICE.items) are made to look like past questions so Step by step, the decoder and the planner can take them: ids pr-01, pr-02 … */
 const PRL=PRC?arr(PRC.items).filter(x=>x&&x.q).map((x,i)=>({id:"pr-"+String(i+1).padStart(2,"0"),year:"Practice",series:"Practice question "+(i+1),paper:"",n:"",q:x.q,focus:x.g||"",g:x.g||"",bullets:arr(x.bullets),practice:true,verified:true})):[];
-const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id);
+const PQ=id=>PQL.find(p=>p.id===id)||PRL.find(p=>p.id===id)||(/^mk-/.test(id)?qmQuestion(id):undefined);   /* mk-…: a question made from parts (src/features/qmaker.js) */
 const TERM=id=>{const t=TRM[id];return t?(typeof t==="string"?{term:id,def:t}:t):null};
 /* who speaks: the people file gives names; this covers the rest */
 const WHO_FALLBACK={birling:"Arthur Birling",sybil:"Sybil Birling",sheila:"Sheila Birling",gerald:"Gerald Croft",eric:"Eric Birling",inspector:"Inspector Goole",eva:"Eva Smith",edna:"Edna",sd:"Stage direction"};
@@ -83,6 +81,8 @@ const artOf=(k,sub)=>{const A=typeof ART!=="undefined"&&ART[k];const v=sub==null
 const coverArt=k=>{const s=artOf("cover",k);return s?`<figure class="cover-art" data-cover="${esc(k)}" aria-hidden="true">${s}</figure>`:""};
 /* a plate the look may have for this key (collage.<person>, person.<person>, idea.<id>, ctx.<id>, …); nothing when it has none */
 const plateArt=(key,cls)=>{const s=artOf("plate",key);return s?`<figure class="plate${cls?" "+cls:""}" data-plate="${esc(key)}" aria-hidden="true">${s}</figure>`:""};
+/* a lit scene and the line under it: a person’s id, or a theme’s letter (src/art/46-scenes.js, src/content/scenes.js) */
+const sceneArt=(id,cls)=>{const s=artOf("scene",id),t=typeof SCENES!=="undefined"&&SCENES[id],a=typeof SCENE_ACT!=="undefined"&&SCENE_ACT[id];return s&&(!a||frAllowed(a))?`<figure class="plate scene${cls?" "+cls:""}" data-plate="scene.${esc(id)}">${s}${t?`<figcaption>${esc(t)}</figcaption>`:""}</figure>`:""};
 const loomArt=who=>{const s=artOf("loom");return s?`<figure class="loom-art"${who?` data-hl="${esc(who)}"`:""} aria-hidden="true">${s}</figure>`:""};
 /* ---------- rich text: quotations in « » or “ ” are marked, and tap through to Look closer when they are in the bank ---------- */
 const NORMQ=s=>String(s).replace(/\s+/g," ").replace(/^[«“]+|[»”]+$/g,"").replace(/[.,;:!?…]+$/,"").trim();
@@ -140,8 +140,6 @@ const qMoreBtn=n=>`<button type="button" class="btn sm q-more" data-act="qMore">
 /* ---------- pages and panels ---------- */
 /* a page's title; the look may set a small spot picture beside it (ART.page, by route key, or by view on a view's own page) */
 const pageArt=()=>{const r=typeof ROUTE!=="undefined"&&ROUTE;if(!r)return "";const s=artOf("page",r.key)||(!r.a?artOf("page",r.v):"");return s?`<figure class="page-art" aria-hidden="true">${s}</figure>`:""};
-/* the ring of words that once went round the emblem at the head of a page (not drawn since 6 Dec 2026: the emblem stands alone, as on the other sites) */
-const STAMP_RING=`<svg class="stamp-ring" viewBox="0 0 120 120" focusable="false"><defs><path id="stamp-arc" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="41"/><text><textPath href="#stamp-arc" textLength="300">Brumley · case file · spring 1912 · Brumley · case file ·</textPath></text></svg>`;
 const PHR=typeof PHRASES!=="undefined"?PHRASES:{};
 /* the stage direction (content/directions.js) stands beside the page name, in its brackets, above a plain heading */
 const SDIR=typeof DIRECTIONS!=="undefined"?DIRECTIONS:{};
@@ -150,7 +148,7 @@ const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:"
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
 const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));const hold=id==='eva'&&/\bbig\b/.test(cls||"")&&typeof eggHas==="function"&&eggHas("hold");return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}"${hold?` data-hold="1500" tabindex="0" role="button" aria-label="${esc(name)}: an empty frame"`:""}>${s}</span>`};
-const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between"};
+const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between",unseen:"We never see her"};
 /* a generic renderer for text whose shape the content may vary (Teachers, How to use): strings, lists of strings, {h,items}, {key:[…]} */
 const HEADKEYS=["h","title","name","head","heading","label","q"];
 const niceKey=k=>{k=String(k).replace(/[_-]+/g," ");return k.charAt(0).toUpperCase()+k.slice(1)};

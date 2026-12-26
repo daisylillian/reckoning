@@ -3,7 +3,7 @@
    Once it has, a slim copy sits along the top edge of the pop-up; tapping it goes back up. Nothing is stored. */
 {const d=$("#dlg");
  if(d){let pin=null,tick=0;
-  const words=()=>{const q=d.querySelector(".ex-q");return q&&(q.matches("blockquote")?q:q.querySelector("blockquote")||q)};
+  const words=()=>{const q=[...d.querySelectorAll(".ex-q,.ex-line")].find(x=>x.getClientRects().length);return q&&(q.matches("blockquote")?q:q.querySelector("blockquote")||q)};
   const place=()=>{tick=0;if(!pin||!pin.isConnected)return;const q=words();if(!q||!d.open){pin.hidden=true;return}
    const R=d.getBoundingClientRect(),vv=window.visualViewport,edge=R.top+d.clientTop,top=Math.max(edge,vv?vv.offsetTop:0),show=q.getBoundingClientRect().bottom<top+30;
    if(show){pin.style.top=top+"px";pin.style.left=R.left+d.clientLeft+"px";pin.style.width=d.clientWidth+"px"}

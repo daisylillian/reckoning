@@ -1,0 +1,31 @@
+/* CTX_LINES: for each context card, one more line that the fact helps to explain, for "Which other line does it explain?" on the card.
+   q: the line (never the one in the card's own `use`). why: what the fact adds to it. no: two lines it does not help with. */
+const CTX_LINES={
+"c-titanic":{q:"q13",no:["q34","q09"],why:"He gives this advice on the same evening, and he sounds just as sure of himself. An audience that knows what happened to the ship has a reason to doubt this too."},
+"c-class":{q:"q04",no:["q31","q55"],why:"Priestley tells the actors that she was born into a higher class than her husband. In 1912 everybody in the room would have known it, and it explains why she corrects his manners."},
+"c-labour":{q:"q24",no:["q36","q18"],why:"Strikes were spreading in these years. Birling is afraid that if one group of workers wins a little more, the rest will ask for it as well."},
+"c-vote":{q:"q05",no:["q11","q29"],why:"Marriage was one of the few choices about her future that a young woman like Sheila was expected to make. No wonder she is so excited about it."},
+"c-welfare":{q:"q13",no:["q02","q06"],why:"This is easy to say if your family has money. With so little help from the state, Eva had nobody of ‘her own’ to look after her when she lost her work."},
+"c-charity":{q:"q42",no:["q12","q07"],why:"She was trusted to decide who deserved help, and she thinks that she decided properly. The fact shows how a cruel choice could look respectable."},
+"c-respect":{q:"q61",no:["q23","q53"],why:"This call frightens the family because the story will now come out. There will be questions in public, and nobody is knighted after a scandal."},
+"c-unmarried":{q:"q50",no:["q11","q19"],why:"She needed help when she was expecting a child, with no work and nobody to turn to. By Act 3 the money can only make Birling feel better."},
+"c-service":{q:"q26",no:["q55","q33"],why:"Sheila is talking about girls in her father’s factory. It is just as true of the maid who has been serving the dinner, and nobody mentions her."},
+"c-written":{q:"q14",no:["q34","q46"],why:"In 1912 this is one man’s opinion. In 1945 people had just come through a war by depending on each other, so it sounds foolish as well as selfish."},
+"c-wars":{q:"q55",no:["q22","q06"],why:"The Inspector warns the family about something that the audience has already lived through. The words are a threat on the stage and a memory in the seats."},
+"c-beveridge":{q:"q39",no:["q46","q05"],why:"In 1945 the country had just chosen leaders who promised to look after people. The Inspector says that anyone with power should already have been doing it."},
+"c-women-war":{q:"q26",no:["q11","q10"],why:"Many women in the audience had worked in factories during the war. They did not need to be told that factory girls were people."},
+"c-warning":{q:"q56",no:["q15","q35"],why:"Sheila is frightened because the family is going back to the way it was. People in 1945 were afraid that the whole country would do the same."},
+"c-ww1":{q:"q55",no:["q41","q08"],why:"Priestley had seen all three of these for himself. That may be why the Inspector’s warning is so short and so physical."},
+"c-journey":{q:"q53",no:["q12","q36"],why:"On that journey Priestley met people whom others knew only as numbers. Here the Inspector insists that each of them has hopes and fears."},
+"c-postscripts":{q:"q51",no:["q03","q06"],why:"Short sentences and plain orders are easy to take in when you hear them once. It is how you speak to people through a radio."},
+"c-commonwealth":{q:"q54",no:["q09","q20"],why:"This is Priestley’s own belief in a few plain words: a country is one body, and every part of it matters to the rest."},
+"c-bradford":{q:"q03",no:["q55","q32"],why:"Priestley had worked in an office in a town like this. He may well have met men who looked and talked like Birling."},
+"c-morality":{q:"q44",no:["q02","q33"],why:"This is the moment when a character in a morality play would be sorry. Mrs Birling is offered the chance and turns it down."},
+"c-wellmade":{q:"q62",no:["q23","q46"],why:"A well-made play would end with everything explained. This one stops just as it is about to begin again."},
+"c-thriller":{q:"q21",no:["q05","q08"],why:"It is what the audience expects a detective to say. It also lets Priestley show us one kind of guilt at a time."},
+"c-time":{q:"q60",no:["q22","q41"],why:"Gerald thinks that the evening can be put back as it was. In a play about time that is exactly what happens, and it is a punishment."},
+"c-domestic":{q:"q38",no:["q08","q24"],why:"Sheila is the first to feel that he does not belong in this ordinary room. She does not know how he knows so much, and neither do we."},
+"c-three-times":{q:"q11",no:["q47","q40"],why:"Only the third kind of time makes this line funny. Birling is talking about next week, and the audience already knows how it ends."},
+"c-daldry":{q:"q01",no:["q12","q21"],why:"Priestley’s stage direction says that the room is rich and has no warmth. Daldry let the audience see it from the street, as the poor people outside did."},
+"c-1946":{q:"q60",no:["q07","q29"],why:"With the war over, a London audience might have been glad to believe this. The play warns them not to say it too soon."}
+};

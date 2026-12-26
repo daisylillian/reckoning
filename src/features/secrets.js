@@ -18,11 +18,17 @@
      perfect-who     get every line right in Who said it?
      direct-all      make every choice in Direct it
      quiz-ins        in Which character are you?, lean towards the Inspector
+     learn-line      write a line from memory in Learn your lines
+     perfect-terms   get every word right in Name the method
+     gas-all         light every lamp of an act in Turn up the gas before any help
+     alibi-all       prove every statement in Spot the lie
+     candle          let the candle burn to the end in Sixty seconds
+     town-lit        look closer at every line, so that every window in Brumley is lit
      konami          the Konami code on the keyboard (up up down down left right left right B A): the company take a bow
    Older forms still work: type:<words>, tap:<target>, visit:<route>, look:<quote id>, evening, and an entry with word/words/target.
    Tap targets: brand, footer, lamp, bell, prop.<person>, mount.<person>, q.<quote id>, title.<route>. Found ids are kept in U.eggs. */
 const EGG_HINTS={type:"A word. You can type it anywhere on the page, or into Search and press Enter.",doorbell:"Something at the top of the page wants ringing, more than once.",ring:"A ring belongs to one person and should go back to another.",photo:"The Inspector has something to show everyone he questions.",telephone:"Not yet. Find everything else first, then listen.",hold:"Some things on a page only answer if you stay with them.",props:"Objects on the pages of the people. Not all of them are needed.",corner:"Wander about the pages for a while. Somebody may look in.",tap:"Something on a page can be tapped: a name, a prop, a line, a mount.",visit:"There is a page you have not opened yet.",look:"One line is worth looking closer at.",morning:"It depends on when you open the page.",evening:"It depends on when you open the page.","ledger-equal":"Share the blame out fairly, then read it two ways.","perfect-who":"A game of names, played perfectly.","direct-all":"A director has a lot of decisions to make. Make all of them.","quiz-ins":"One character is never on offer. Lean towards him anyway.",dim:"The lamp on the title page is there to be touched."};
-const EGG_IDS={"konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
+const EGG_IDS={"gas-all":"gas-all","alibi-all":"alibi-all","candle":"candle","learn-line":"learn-line","perfect-terms":"perfect-terms","town-lit":"town-lit","konami":"konami","ledger-equal":"ledger-equal","perfect-who":"perfect-who","direct-all":"direct-all","quiz-ins":"quiz-ins","bell3":"doorbell","ring-return":"ring","photo-each":"photo","phone-last":"telephone","edna-corner":"corner","morning":"morning","hold-eva":"hold","props-all":"props"};
 function eggMech(e){
   const how=String(e.how||"").trim(),low=how.toLowerCase();let m;
   const words=arr(e.words||e.word).map(String);
@@ -50,28 +56,6 @@ function eggMech(e){
   if(/evening/.test(low))return {mech:"evening"};
   return {mech:"type",words:[String(e.id||"")]}
 }
-/* how a secret is found, in words, for Teachers */
-function eggHowText(e){const n=e.need;
-  switch(e.mech){
-   case "type":return "type “"+arr(e.words).join("” or “")+"” anywhere on the page, or into Search";
-   case "doorbell":return "tap the doorbell "+(n||3)+" times";
-   case "ring":return "take Sheila’s ring on her page and hand it back on Gerald’s page";
-   case "photo":return "take the Inspector’s photograph on the People page and show it to each of the five";
-   case "telephone":return "find every other secret, then answer the telephone";
-   case "corner":return "wait for Edna to come into the drawing room at the top of the page, then tap her";
-   case "hold":return "press and hold Eva’s empty frame on her page";
-   case "props":return "tap the prop line on "+(n||"each")+" different people’s pages";
-   case "morning":return "in Settings, switch Morning on, then off again";
-   case "evening":return "open the page after six in the evening";
-   case "konami":return "press up, up, down, down, left, right, left, right, B, A";
-   case "ledger-equal":return "give everyone the same share in the Responsibility ledger, then press Read it two ways";
-   case "perfect-who":return "get all eight right in Who said it?";
-   case "direct-all":return "make all six choices in Direct it";
-   case "quiz-ins":return "lean every answer towards the Inspector in Which character are you?";
-   case "tap":return e.target==="lamp"?"tap the lamp on the title page":"tap “"+e.target+"”";
-   case "visit":return "open the page “"+e.target+"”";
-   case "look":return "open Look closer on “"+e.target+"”";
-   default:return String(e.how||e.mech||"")}}
 const EGGS=EDL.filter(e=>e&&e.id).map(e=>Object.assign({},e,eggMech(e)));
 const eggDo=(mech,quiet)=>EGGS.filter(e=>e.mech===mech&&!eggFound(e.id)).forEach(e=>eggFind(e,quiet));
 const eggHas=mech=>EGGS.some(e=>e.mech===mech);
@@ -92,7 +76,6 @@ function eggReveal(e,quiet){
   c.onmouseenter=()=>clearTimeout(EGGT);c.onmouseleave=go;c.onfocusin=()=>clearTimeout(EGGT)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=$("#eggcard");if(c&&!c.hidden)ACT.closeE()}});
 ACT.closeE=()=>{const c=$("#eggcard");if(c){c.classList.remove("in");c.hidden=true}clearTimeout(EGGT)};
-ACT.eggShow=b=>{const e=EGGS.find(x=>x.id===b.dataset.id);$("#toast").hidden=true;if(e)eggReveal(e)};
 function eggFind(e,quiet){
   if(eggFound(e.id)){toast("You have found that one already");return false}
   U.eggs.push(e.id);save();playChime();
@@ -182,13 +165,5 @@ const playBell=()=>{tone(659,0,.7,.16);tone(523,.38,1.1,.16)};
 const playChime=()=>{tone(784,0,.25,.08);tone(1047,.14,.45,.08)};
 const playStrike=()=>{for(let i=0;i<3;i++)tone(196,i*1.1,1.4,.14,"triangle")};
 function playPhone(){for(let i=0;i<4;i++){tone(440,i*.9,.18,.1,"square");tone(480,i*.9,.18,.1,"square");tone(440,i*.9+.22,.18,.1,"square");tone(480,i*.9+.22,.18,.1,"square")}}
-/* ---------- Edna’s list ---------- */
+/* Edna’s list, the page, is in src/features/bells.js */
 const eggHint=e=>e.hint||EGG_HINTS[e.mech]||"";
-VIEWS.edna=()=>{
-  const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length,tot=EGGS.length;
-  const found=EGGS.filter(e=>eggFound(e.id)),left=EGGS.filter(e=>!eggFound(e.id));
-  return `${head("Below stairs","Edna’s list",`Edna brings in the port, clears the glasses and notices everything. She has left a list of small things about the play, each one real. Solve the riddle, and what it points to is yours to keep.`)}
-  <div class="meter" role="img" aria-label="${n} of ${tot} found"><span class="meter-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span><span class="mono">${n} of ${tot} found</span></div>
-  ${!tot?empty("Edna has not written her list yet"):""}
-  ${panel("found","Found",found.length?`<ul class="secrets">${found.map(e=>`<li class="secret found"><p class="riddle">${rich(e.riddle||"")}</p><p class="reveal">${rich(e.reveal||"")}</p>${e.qid&&QUOTE(e.qid)?`<div class="row">${qchip(e.qid)}</div>`:""}</li>`).join("")}</ul>`:(tot?`<p class="note">Nothing yet. Read the riddles below.</p>`:""))}
-  ${panel("left","Still to find",left.length?`<ul class="secrets">${left.map(e=>`<li class="secret"><p class="riddle">${rich(e.riddle||"")}</p><details class="hint"><summary>A hint</summary><p>${rich(eggHint(e))}</p></details></li>`).join("")}</ul>`:(tot?`<p class="note">That is the whole list. Edna would like a word, but she is far too polite.</p>`:""))}`};

@@ -1,5 +1,5 @@
 /* THE CAST on oval mounts in a silhouette album; THE LOOM; THE CHAIN as a red thread; THE ACTS as ticket stubs with their covers */
-.mount{display:block;width:104px;color:var(--cut);filter:drop-shadow(0 4px 5px var(--shadow));transform-origin:50% 2%}
+.mount{display:block;width:104px;color:var(--cut);transform-origin:50% 2%}
 .mount.big{width:min(168px,40vw)}
 .mount svg{width:100%;height:auto;display:block;overflow:visible}
 .sil{color:var(--cut)}
@@ -19,6 +19,8 @@
 .sil .eva-q{stroke:var(--gilt)}
 .sil-empty ellipse{stroke:currentColor}
 :root[data-theme="hard"] .sil .acc,:root[data-theme="light"] .sil .acc{fill:var(--red)}
+/* in the black and white light the gilt is ink, so the photograph, the rings and the whisky take the gaslight: otherwise the face in the photograph cannot be seen */
+:root[data-theme="hard"] .sil .gold,:root[data-theme="light"] .sil .gold{fill:#d9a02b}
 .people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .person-card{padding:0;overflow:visible}
 .pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}
@@ -32,8 +34,6 @@
 .arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
 .chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
-.arcs{display:grid;gap:12px}@media (min-width:700px){.arcs{grid-template-columns:repeat(3,1fr)}}
-.arc-col{border-top:3px solid var(--red);padding-top:8px}
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
 .prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
@@ -42,7 +42,7 @@
 .byact dt{font-family:var(--f-poster);color:var(--port);white-space:nowrap}
 .byact dd{margin:0}
 @media (max-width:520px){.byact{grid-template-columns:1fr}.byact dd{margin-bottom:8px}}
-.foils{}
+
 .ring-tok .art-ring,.photo-bar .art-photo,.photo-show .art-photo{width:26px;height:26px;color:var(--gilt-ink)}
 .ring-tok[aria-pressed="true"] .art-ring{color:var(--pri-ink)}
 .photo-bar .btn[aria-pressed="true"] .art-photo{color:var(--pri-ink)}
@@ -50,19 +50,18 @@
 /* the chain of events: a red thread pinned through each card */
 .chain-wrap{margin-top:6px}
 .chain-toggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.chain-toggle .lab{font-family:var(--f-hand);font-style:italic;font-size:1.02rem}
+
 .chain{list-style:none;padding:0;margin:0;position:relative}
-.chain::before{content:"";position:absolute;left:calc(1.2em - 12px);top:10px;bottom:10px;width:24px;background:var(--red);-webkit-mask:var(--art-thread) 0 0/24px 96px repeat-y;mask:var(--art-thread) 0 0/24px 96px repeat-y;pointer-events:none}
+.chain::before{content:"";position:absolute;top:10px;bottom:10px;-webkit-mask:var(--art-thread) 0 0/24px 96px repeat-y;pointer-events:none}
 .chain.revealed::before{-webkit-mask-image:var(--art-tangle);mask-image:var(--art-tangle)}
-.chain-item{position:relative;display:flex;gap:12px;margin:0 0 14px}
-.chain-no{position:relative;z-index:1;flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.95rem;color:#fff;background:var(--red);box-shadow:0 0 0 2px var(--paper),0 0 0 3px color-mix(in oklab,var(--red),transparent 40%)}
-.chain-card{position:relative;flex:1;border:1px solid var(--rule);border-top:3px solid var(--who-c,var(--index-top));border-radius:2px;padding:10px 58px 10px 14px;background:var(--index);box-shadow:var(--lift);line-height:1.55}
+.chain-item{position:relative;display:flex;}
+.chain-no{position:relative;z-index:1;flex:none;display:grid;place-items:center;font-size:.95rem;}
+.chain-card{position:relative;flex:1;border-top:3px solid var(--who-c,var(--index-top));line-height:1.55}
 .chain-when{border-bottom:1.5px solid var(--index-rule);padding-bottom:3px}
 .chain-item:nth-child(odd) .chain-card{transform:rotate(calc(var(--tilt) * -.3deg))}.chain-item:nth-child(even) .chain-card{transform:rotate(calc(var(--tilt) * .3deg))}
 .chain-card::after{content:"";position:absolute;right:10px;top:10px;width:38px;height:46px;background:var(--who-c,var(--muted));opacity:.5;-webkit-mask:var(--who-art,none) center/contain no-repeat;mask:var(--who-art,none) center/contain no-repeat}
 .chain-card p{margin:0 0 4px}
-.chain-when{font-family:var(--f-type);font-size:.95rem;color:var(--red)}
-.chain-who{font-family:var(--f-head);font-weight:750;font-stretch:88%}
+
 .chain-who .link{color:var(--ink)}
 .when{font-family:var(--f-hand);font-style:italic;font-size:.95rem;color:var(--muted)}
 /* acts as ticket stubs: punched notches, a perforated line, a stub with the act */
@@ -82,8 +81,7 @@
 .beat{counter-increment:beat;position:relative;padding-left:2.4em;margin-bottom:.8em}
 .beat::before{content:counter(beat);position:absolute;left:0;top:.05em;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-poster);font-size:.9rem;border:1.5px solid var(--port);color:var(--port)}
 .stage-block,.list.stage{padding-left:1.6em}
-
-.act-card .act-cov{position:absolute;right:12px;top:-12px;width:64px}
+.act-card .act-cov{position:absolute;right:12px;top:-12px;}
 .act-card:hover .act-cov{transform:rotate(calc(var(--tilt) * 2deg)) translateY(-3px)}
 .act-card .act-cov{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 /* the silhouette album (Daisy's references: rows of Edwardian profiles in oval mounts on an aged album page, names in ink) */
@@ -94,7 +92,7 @@
 .album .person-card{background:none;border:0;box-shadow:none;counter-increment:sil;color:var(--album-ink)}
 .album .person-card .pc-main{padding:10px 8px 8px}
 .album .pc-main b{font-family:var(--f-hand);font-style:italic;font-weight:700;font-size:1.32rem;color:var(--album-ink);margin-top:4px}
-.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:.72rem;color:color-mix(in oklab,var(--album-ink),transparent 35%);display:block}
+.album .pc-main b::before{content:"No. " counter(sil) "  ";font-family:var(--f-type);font-weight:400;font-size:max(var(--fmin),.72rem);}
 .album .pc-main span{color:color-mix(in oklab,var(--album-ink),transparent 15%)}
 .album .pc-main .path{justify-content:center}
 .album .pc-main .tag{color:var(--who-c,var(--port))}
@@ -103,12 +101,12 @@
 .person-card .mount .m-fr{stroke:var(--gilt)}
 /* THE LOOM: a thread from each person to the beam, and the red weft of the chain woven through them */
 figure.loom-art{margin:4px 0 18px;padding:0;background:none;border:0;box-shadow:none}
-.loom-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px var(--shadow))}
-.loom-svg .lm-cork{fill:var(--cork)}
+.loom-svg{display:block;width:100%;height:auto;}
+
 .loom-svg .lm-speck{fill:var(--cork-2)}
-.loom-svg .lm-frame{fill:none;stroke:var(--cv-sepia-2);stroke-width:12}
-.loom-svg .lm-card{fill:var(--photo);stroke:var(--rule);stroke-width:1}
-.loom-svg .lm-p{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.28))}
+.loom-svg .lm-frame{fill:none;stroke-width:12}
+.loom-svg .lm-card{fill:var(--photo);stroke-width:1}
+
 .loom-svg .lm-in{fill:var(--photo-in)}
 .loom-svg .lm-sil{fill:var(--cut,var(--ink))}.loom-svg .lm-sil .gold,.loom-svg .lm-sil .acc{fill:var(--gilt)}
 .loom-svg .lm-eva .lm-sil{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}

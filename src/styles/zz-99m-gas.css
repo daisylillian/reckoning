@@ -1,0 +1,42 @@
+/* ================= TURN UP THE GAS (games.gas and a board): src/features/gas.js =================
+   The writing on the left, the scenes in the dark on the right. A lamp over each; .on when the writing has mentioned it, .late when the guide lit it. */
+.gas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:20px 30px;align-items:start}
+.gas-w{display:grid;gap:10px}.gas-w>*{margin:0}.gas-w .row{margin:0}
+.gas-h{font:600 1.35rem/1.25 var(--f-head);color:var(--ink)}
+.gas .ta{width:100%;min-height:190px;margin:0;font-size:1.06rem;line-height:1.55;resize:vertical}
+.gas .ta[readonly]{min-height:0;background:transparent;border-style:dashed}
+.gas-n{font:600 1rem/1.3 var(--f-ui);color:var(--ink)}
+.gas-f>*{margin:0 0 10px}.gas-f .row{align-items:center;gap:10px}.gas-res{font-size:1.08rem;line-height:1.5}
+.gas-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 16px}
+.gas-c{grid-column:span 2;margin:0;padding:0;text-align:center;position:relative}
+.gas[data-of="5"] .gas-c:nth-child(4){grid-column:2/span 2}
+.gas-lamp{display:block;width:40px;height:34px;margin:0 auto -9px;position:relative;z-index:1}
+.gas-arm{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gas-glass{fill:var(--card);stroke:var(--ink);stroke-width:1.8;transition:fill .5s ease}
+.gas-fl{fill:#e0a52e;transform-origin:20px 23px;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.gas-p{position:relative;overflow:hidden;border:2px solid var(--ink);background:#140d14;line-height:0}
+.gas-p .st{display:block;width:100%;height:auto;filter:brightness(.16) saturate(.3);transition:filter .7s ease}
+.gas-p::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(255,206,110,.42),transparent 70%);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.gas-t{margin:7px 0 0;font:600 .98rem/1.3 var(--f-head);color:var(--ink);text-wrap:balance}
+.gas-no{font:400 .86rem/1.3 var(--f-ui);color:var(--ink-3,var(--muted))}.gas-ask{font:italic 400 .98rem/1.32 var(--f-body)}
+.gas-say{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:var(--muted)}
+.gas-c.on .gas-p .st{filter:none}.gas-c.on .gas-p::after{opacity:1}.gas-c.on .gas-glass{fill:#ffe6a6}.gas-c.on .gas-fl{transform:none}
+.gas-c.late .gas-p .st{filter:brightness(.62) saturate(.6)}.gas-c.late .gas-p{border-style:dashed}.gas-c.late .gas-t{font-weight:500}
+.gas-l:not(:has(.gas-c:not(.on))) .gas-fl{animation:gas-up 1.1s ease-out both}
+@keyframes gas-up{0%{transform:none}40%{transform:scale(1.35)}100%{transform:none}}
+@media (max-width:860px){.gas{grid-template-columns:minmax(0,1fr)}.gas-l{order:-1}}
+@media (max-width:860px){.gas[data-step="2"] .gas-l{order:0}}
+@media (max-width:640px){
+ .gas[data-step="1"] .gas-c.had{display:none}
+ .gas:not([data-step="2"]) .gas-l{gap:4px 8px}.gas:not([data-step="2"]) .gas-lamp{width:28px;height:24px;margin-bottom:-6px}
+ .gas[data-step="0"] .gas-t{font-size:.78rem}.gas[data-step="0"] .gas-no{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .gas[data-step="1"] .gas-l,.gas[data-step="2"] .gas-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gas[data-step="1"] .gas-c,.gas[data-step="2"] .gas-c,.gas[data-of="5"][data-step] .gas-c:nth-child(4):not(.x){grid-column:auto}
+ .gas[data-step="0"][data-of="5"] .gas-c:nth-child(4){grid-column:2/span 2}.gas[data-step="0"] .gas-c{grid-column:span 2}
+}
+/* on the class board */
+.board .gas-arm,.board .gas-glass{stroke:var(--board-ink,#f3ead8)}.board .gas-glass{fill:transparent}.board .gas-c.on .gas-glass{fill:#ffe6a6}
+.board .gas-p{border-color:#0d1512}.board .gas-t,.board .gas-n,.board .gas-h{color:inherit}.board .gas-no,.board .gas-say{color:inherit;opacity:.85}
+.board .gas .ta{font-size:1.15rem;min-height:150px}
+.gas-f [data-d="3"]{padding-top:6px}
+@media screen and (min-width:1101px) and (max-height:780px){.gas{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px 28px}.gas-p{aspect-ratio:300/158}.gas-p .st{margin-top:-6%}.gas-l{gap:2px 14px}.gas-t{margin-top:5px}.gas-lamp{height:30px;margin-bottom:-10px}}

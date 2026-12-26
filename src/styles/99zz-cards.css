@@ -11,7 +11,7 @@
 .eggcard .ec-q{margin:0 0 8px;padding:0;font-family:var(--f-body);font-style:italic;font-size:1.06rem;line-height:1.4;color:var(--band-ink)}
 .eggcard .ec-t{display:block!important;-webkit-line-clamp:unset!important;max-height:40vh!important;overflow:auto!important;margin:0 0 10px!important;font-size:.98rem!important;line-height:1.45;color:var(--band-ink)}
 .eggcard .yr-which summary{font-family:var(--f-body);font-style:italic;font-size:.98rem;color:var(--band-acc);margin:0 0 8px}
-.eggcard .yr-who{font-family:var(--f-ui);font-size:.86rem;color:var(--band-muted)}
+.eggcard .yr-who{font-family:var(--f-ui);font-size:max(var(--fmin),.86rem);color:var(--band-muted)}
 .eggcard .ec-row{gap:8px}
 .eggcard .btn{background:transparent!important;color:var(--band-ink)!important;border:1px solid color-mix(in oklab,var(--band-ink),transparent 25%)!important;box-shadow:none!important}
 .eggcard .btn:hover{border-color:var(--band-acc)!important;color:var(--band-acc)!important}

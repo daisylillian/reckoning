@@ -1,4 +1,4 @@
-/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words).
+/* Writing tools: THESIS (thesis builder parts), UPGRADES (sentence upgrade), REVISE_TASKS (Draft, revise, compare), AOCHECK (the scan words: short words are matched whole; those in context and method may be the start of a longer word).
    Quotations in « » must be exact bank fragments. Shapes and timings are advice, not AQA rules. */
 const THESIS={
  frames:[
@@ -27,7 +27,7 @@ const UPGRADES=[
  best:{t:"The Inspector’s plural «each of you» refuses the family any place to hide, and the audience may feel it aimed at them as well.",moves:["Zoom in on a word","Say what it does","Widen to the audience"],ao:["AO1","AO2"]}},
 {id:"u04",weak:"Mrs Birling is horrible to Eva.",
  better:{t:"Mrs Birling is cold about Eva, saying «Girls of that class –».",moves:["Add a quotation"]},
- best:{t:"The demonstrative «that» in «Girls of that class –» pushes Eva away as a category, and the unfinished dash suggests Mrs Birling assumes everyone agrees with her.",moves:["Zoom in on a word","Notice the punctuation","Say what it does"],ao:["AO2"]}},
+ best:{t:"The demonstrative «that» in «Girls of that class –» pushes Eva away as a category, and the dash marks the moment Sheila cuts in, so the audience hears the prejudice and the objection together.",moves:["Zoom in on a word","Notice the punctuation","Say what it does"],ao:["AO2"]}},
 {id:"u05",weak:"The doorbell is important.",
  better:{t:"The doorbell rings just as Birling finishes his speech about looking after himself.",moves:["Say when it happens"]},
  best:{t:"Priestley times the doorbell, «the sharp ring of a front door bell», to cut across Birling’s advice about minding «his own business», so that the world answers him before any character does.",moves:["Quote the stage direction","Link two moments","Say what it does"],ao:["AO1","AO2"]}},
@@ -58,7 +58,8 @@ const REVISE_TASKS=[
 /* the scan words (AO check): a scan for evidence of each objective, not a mark */
 const AOCHECK={
  hedge:["may","might","could","suggests","suggest","perhaps","possibly","seems","one reading","arguably","implies","appears"],
- effect:["suggests","shows","makes","implies","conveys","creates","emphasises","presents","reveals","hints","exposes","undercuts"],
- context:["1912","1945","Priestley","audience","Edwardian","Titanic","welfare","capitalis","socialis","suffrage","generation","war","class","Victorian","society"],
+ method:["the word","the phrase","the verb","adjective","adverb","noun","modal","pronoun","simile","metaphor","symbol","stage direction","staging","lighting","doorbell","dash","full stop","short sentence","repeats","repetition","repeated","list of three","tone","contrast","irony","structure"],
+ effect:["suggests","suggesting","shows","showing","implies","conveys","creates","emphasises","reveals","means","reminds","hints","exposes","undercuts"],
+ context:["1912","1914","1918","1939","1945","1946","Edwardian","Victorian","Titanic","world war","two wars","welfare","National Health","Labour government","Labour Party","capitalis","socialis","suffrage","the vote","trade union","class system","social class","upper class","upper-class","middle class","middle-class","working class","working-class","at the time","in those days"],
  link:["later","earlier","whereas","similarly","in contrast","however","by the end","at the start","compare","echoes"]
 };

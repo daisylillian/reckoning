@@ -47,7 +47,7 @@ const SBS_SPINE=[
  {id:"milwards",act:1,t:"Sheila and the shop",people:["sheila","eva"],
   ev:"Eva later worked in a dress shop. Sheila was jealous and got her sacked. Now Sheila feels very ashamed.",
   who:"Sheila is upset, and she starts to change.",idea:["R","W","Y"],qid:"q32",quote:"I’ll never, never do it again to anybody."},
- {id:"gerald",act:1,t:"Gerald and Daisy Renton",people:["gerald","eva"],
+ {id:"gerald",act:1,acts:"Acts 1 and 2",t:"Gerald and Daisy Renton",people:["gerald","eva"],
   ev:"Eva then used another name, Daisy Renton. Gerald helped her, and they had an affair. He ended it, and he kept it secret from Sheila.",
   who:"Gerald is charming, but he hid the truth.",idea:["W","H"],qid:"q33",quote:"Daisy Renton"},
  {id:"sybil",act:2,t:"Mrs Birling and the charity",people:["sybil","eva"],
@@ -61,9 +61,9 @@ const SBS_SPINE=[
   who:"The Inspector speaks for everyone with no power.",idea:["R","C"],qid:"q54",quote:"We are members of one body."},
  {id:"hoax",act:3,t:"Was it a trick?",people:["birling","gerald","sheila","eric"],
   ev:"After he leaves, the family finds out that the Inspector may not be a real police officer. Birling and Gerald are relieved and want to forget it. Sheila and Eric do not.",
-  who:"The older ones go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
+  who:"Mr and Mrs Birling and Gerald go back to normal. Sheila and Eric cannot.",idea:["Y","H"],qid:"q60",quote:"Everything’s all right now"},
  {id:"phone",act:"end",t:"The telephone",people:["birling","sybil","sheila","gerald","eric"],
-  ev:"The telephone rings. A girl has just died, and a real police inspector is coming to ask questions. The curtain falls.",
+  ev:"The telephone rings. A girl has just died, and a police inspector is coming to ask questions. The curtain falls.",
   who:"The family is stunned and guilty.",idea:["R"],qid:"q61",quote:"a police inspector is on his way here"}
 ];
 
@@ -72,8 +72,8 @@ const SBS_PEOPLE=[
  {id:"birling",who:"Mr Birling is rich and proud. He owns a factory and hopes to get a knighthood.",
   wants:"To get richer, and to be respected.",end:"He learns nothing. He worries about the scandal, not about Eva.",change:"no",
   how:"At the end he is as sure of himself as at the start."},
- {id:"sybil",who:"Mrs Birling is Arthur’s wife and the head of a charity. She thinks she is better than other people.",
-  wants:"To keep her family’s good name.",end:"She blames everyone else. She does not see that she turned away Eva, or that the father is her own son.",change:"no",
+ {id:"sybil",who:"Mrs Birling is Arthur’s wife and an important member of a charity. She thinks she is better than other people.",
+  wants:"To keep her family’s good name.",end:"She blames everyone else. She learns that the father is her own son, but she never says that she did wrong.",change:"no",
   how:"She is shaken for a moment, then sure again."},
  {id:"sheila",who:"Sheila is the Birlings’ daughter. She is young and has just got engaged to Gerald.",
   wants:"At first, to be happy and have nice things. Later, to do what is right.",end:"She learns from what she did, and she does not forget it.",change:"yes",
@@ -88,7 +88,7 @@ const SBS_PEOPLE=[
   wants:"To make each person see what they did. He also wants to teach them.",end:"He leaves after his speech. The telephone call suggests he was right.",change:"no",
   how:"He does not change. He makes other people change."},
  {id:"eva",who:"Eva Smith (also called Daisy Renton) is a young working woman. We never see her. We only hear about her.",
-  wants:"A job, a safe home, and to be treated fairly.",end:"She dies before the play begins. Her story is told through everybody else.",change:"little",
+  wants:"A job, a safe home, and to be treated fairly.",end:"We never meet her. Her story is told through everybody else.",change:"little",
   how:"We only see her through the people who hurt her."}
 ];
 
@@ -159,7 +159,7 @@ const SBS_Q=[
    l:["Who else sees it?","Eric agrees with her. Their parents do not."]},
   w:"Priestley shows Sheila as someone who is already learning. She tells her father that the girls “aren’t cheap labour – they’re people”, which shows that she sees workers as human beings. This contrasts with Birling, who sees them as costs.",
   gap:"Priestley shows Sheila as someone who is already [[learning]]. She says the girls “aren’t cheap labour – they’re people”, which shows that she sees workers as [[human beings]]. This contrasts with Birling, who sees them as [[costs]].",
-  use:[["C","Workers are people, not costs."],["W","A young woman speaks up."],["Y","The young see it first."],["R","Sheila begins to feel responsible."]],
+  use:[["C","Workers are people."],["W","A young woman speaks up."],["Y","The young see it first."],["R","Sheila begins to feel responsible."]],
   up:"The dash is a turning point in the sentence: before it is her father’s language, after it is her own. That matters because Sheila is starting to find her own voice."},
  {qid:"q44",tier:"m",quote:"I accept no blame for it at all.",learn:"I accept no blame for it at all",
   say:"Mrs Birling says, very firmly, that none of this is her fault.",
@@ -177,7 +177,7 @@ const SBS_Q=[
   say:"Eric says that the only important fact is that a girl is dead, and that all of them helped to cause it.",
   k:[["helped to kill","played a part in her death"],["matters","is important"]],
   L:{m:["What does Eric think is important?","That a girl is dead, and that all of them played a part. Nothing else matters."],
-   i:["What picture does “kill” give?","A violent act, not a sad accident. Eric wants his family to face how serious it is."],
+   i:["What picture does “kill” give?","A violent act. Eric wants his family to face how serious it is."],
    f:["How does Eric feel?","Ashamed and angry. He cannot understand why his parents are moving on."],
    a:["Why does Priestley give this to Eric, after the Inspector has gone?","To show that Eric has really changed. He still cares when nobody is making him."],
    l:["Who else holds on to this idea?","Sheila: “Between us we drove that girl to commit suicide.”"]},
@@ -234,7 +234,7 @@ const SBS_Q=[
   use:[["Y","Not everyone young learns."],["H","Keeping up appearances."],["R","Responsibility is not only about being caught."]],
   up:"The word “now” suggests the problem was only the danger of being found out, not the harm to Eva. That matters because it shows what Gerald cares about."},
  {qid:"q41",tier:"u",quote:"As if a girl of that sort would ever refuse money!",learn:"a girl of that sort",
-  say:"Mrs Birling laughs at the idea that a poor girl would refuse money.",
+  say:"Mrs Birling will not believe that a poor girl would refuse money.",
   k:[["of that sort","of that kind or class"],["refuse","say no to"]],
   L:{m:["What does Mrs Birling think of Eva?","That poor girls are greedy. She does not believe Eva said no to money."],
    i:["What picture does “a girl of that sort” give?","A label on a box. She puts people into groups and does not see each person."],
@@ -282,7 +282,7 @@ const SBS_Q=[
   use:[["H","Secrets come into the light."],["R","The Inspector makes them face it."]],
   up:"One reading: light that is “harder” has an edge, so being found out feels physical, like bumping into something. This matters because the family cannot look away."},
  {qid:"q61",tier:"x",quote:"a police inspector is on his way here",learn:"a police inspector is on his way",
-  say:"Birling repeats the telephone message: a real police inspector is coming.",
+  say:"Birling repeats the telephone message: a police inspector is coming.",
   k:[["on his way","coming, about to arrive"],["inspector","a police officer who investigates"]],
   L:{m:["What does the call say?","A girl has just died, and a police inspector is coming to ask questions."],
    i:["What do you picture?","Someone walking up the path to the door, with the bell about to ring again."],
@@ -316,7 +316,7 @@ const SBS_ESSAY={
   ["I do not know what to say.","Ask the five questions: meaning, picture, feeling, aim, link. Pick the one with most to say."],
   ["I have gone off the question.","Write the question word and the topic again, then carry on from there."],
   ["I have too many ideas.","Pick the one with the best evidence. Leave the rest."]],
- context:"The play is set in 1912 but was written in 1945, so the audience knows what the Birlings do not."
+ context:"The play is set in 1912 but was written in 1944 and 1945, so the audience knows what the Birlings do not."
 };
 
 /* teacher notes: behind the Teachers switch. Practical, short. */

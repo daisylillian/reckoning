@@ -1,0 +1,27 @@
+/* THE QUESTION DECODER: the question on its paper, each part underlined, and a thread from the part you choose to what it means */
+.dc-bar{justify-content:space-between;align-items:end;margin:0 0 12px}.row.dc-bar .qf-f{margin:0;display:flex;flex-flow:row wrap;align-items:center;gap:4px 12px;max-width:none;flex:0 1 auto}.dc-bar .qf-f .lab{margin:0;width:auto;flex:none}.dc-bar select{width:auto;max-width:min(100%,30rem)}
+.dc{position:relative;display:grid;gap:18px}
+.dc-p{background:var(--card);border:1.5px solid var(--ink);padding:18px 22px}
+.dc-p .pq-meta{margin:0 0 6px}
+.dc-q{font-family:var(--f-body);font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.95;margin:0 0 10px}
+.dc-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid var(--red);padding:0;margin:0;cursor:pointer;display:inline;text-align:left;border-radius:0}
+.dc-q .dc-w{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:3px 0 1px}
+.dc-q .dc-w:focus-visible{outline-offset:1px}.dc-w:hover{background:color-mix(in oklab,var(--card),var(--hl) 55%)}
+.dc-w[aria-pressed=true]{background:var(--red);color:var(--card)}
+.dc-left{margin:0 0 12px;line-height:2.1}.dc-left span{color:var(--muted)}.dc-left .dc-w{min-height:28px;margin-right:12px;padding:2px 3px}
+.dc-plain{border-top:1px solid var(--rule-2);padding-top:12px;font-size:1.05em;line-height:1.5}
+.dc-e{min-width:0}.dc-i{margin:0 0 14px}
+.dc-h{font-family:var(--f-head);font-weight:500;font-size:1.45rem;line-height:1.25;margin:0 0 8px}.dc-h span{color:var(--red)}
+.dc-i p{max-width:62ch}.dc-nav{align-items:center;gap:14px}
+.dc.all .dc-e{display:grid;gap:14px 34px}.dc.all .dc-i{border-top:1px solid var(--rule-2);padding-top:12px;margin:0}
+.dc-th{display:none}
+@media screen and (min-width:1101px){
+ .dc:not(.all){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 62px;align-items:start}
+ .dc.all .dc-e{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dc:not(.all) .dc-e{padding-top:14px}
+ .dc-th{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+ .dc-th path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:dc-run .8s cubic-bezier(.4,0,.2,1) both}
+}
+@keyframes dc-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html[data-calm] .dc-th path{animation:none!important}
+@media (prefers-reduced-motion:reduce){.dc-th path{animation:none!important}}

@@ -16,6 +16,7 @@ function crumbs(r){
   const at=TRAIL.findIndex(x=>x.key===r.key);
   if(r.v==="home")TRAIL.length=0;
   else if(at>=0)TRAIL.length=at+1;
+  else if(cur&&cur.t===routeTitle(r))cur.key=r.key; /* another step of the same page */
   else{TRAIL.push({key:r.key,t:routeTitle(r),y:0});if(TRAIL.length>6)TRAIL.shift()}
   if(TRAIL.length<2){n.hidden=true;n.innerHTML="";return}
   n.hidden=false;
@@ -47,7 +48,7 @@ ACT.ribbon=()=>{const b=bookmark(),r=ROUTE;
 /* ---------- Next step: every page ends with one (pages that make their own keep theirs) ---------- */
 const go_=(v)=>`data-go="${v}"`;
 const NEXT_DEFAULT={
- quotes:[["Test yourself on them","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
+ quotes:[["Learn your lines","Five short goes at one line, until you can type it.",go_("quotes.learn")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
  chain:[["Trace a person through the play","See who carries the weight, act by act.",go_("trace")],["Order the chain","Put Eva’s story in order, both ways.",go_("games.order")]],
  trace:[["Plan an essay on it","Turn what you traced into a plan.",go_("write.plan")],["Weigh the evidence","Test a claim against the lines.",go_("quotes.weigh")]],
  arcs:[["Trace one person","Follow them line by line.",go_("trace")],["Responsibility ledger","Share out the blame, then argue the other side.",go_("games.ledger")]],
@@ -61,6 +62,7 @@ const NEXT_DEFAULT={
  edna:[["Back to the play","Some secrets are tied to particular pages.",go_("play")],["Games","Some secrets hide in the games.",go_("games")]],
  soon:[["Review today","A few questions, then done.",go_("games.review")],["Make a plan","More than a week to go?",go_("planner")]],
  "games.review":[["Fill the gap","Finish the line from memory.",go_("games.gap")],["Write a sentence","Use one of the lines in your own words.",go_("write.upgrade")]],
+ "quotes.learn":[["From the prompt corner","Six lines, from their first letters.",go_("games.prompt")],["Write a sentence","Use the line you have just learned.",go_("write.upgrade")]],
  "quotes.weigh":[["Interpretation clinic","Repair a sentence that says too much.",go_("quotes.clinic")],["Rival readings","Two readings, and the lines for each.",go_("ideas..rivals")]],
  "quotes.clinic":[["Sentence upgrade","Turn a weak sentence into a strong one.",go_("write.upgrade")],["AO check","Check your own paragraph.",go_("write.check")]],
  "write.worked":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Step by step","The calmer route, one small step at a time.",go_("steps")]],
@@ -69,10 +71,21 @@ const NEXT_DEFAULT={
  "write.upgrade":[["AO check","Check a paragraph of your own.",go_("write.check")],["Draft, revise, compare","One paragraph, three goes.",go_("write.drc")]],
  "write.check":[["Draft, revise, compare","Improve what is missing.",go_("write.drc")],["Model answers","See the same moves in a model.",go_("models")]],
  "write.drc":[["AO check","Count what your paragraph does.",go_("write.check")],["45-minute practice","Try the whole thing against the clock.",go_("write.timed")]],
+ "write.choose":[["Plan the essay","Three paragraphs, a quotation each.",go_("write.plan")],["Question decoder","Take a question apart first.",go_("decode")]],
+ "write.slips":[["Openings and endings","Choose the one worth keeping, then write yours.",go_("write.ends")],["Sentence upgrade","Turn a weak sentence into a strong one.",go_("write.upgrade")]],
+ "write.ends":[["Thesis builder","The sentence that an opening needs.",go_("write.thesis")],["Put it in order","See how the paragraph in between is made.",go_("write.slips")]],
+ "write.proof":[["Mark a paragraph","Three pens: what is each sentence doing?",go_("write.mark")],["Draft, revise, compare","Write one of your own and improve it.",go_("write.drc")]],
+ "write.mark":[["Guess the grade","Six paragraphs. Which grade is each?",go_("games.grade")],["Model answers","The same question answered at four grades.",go_("models")]],
  "write.timed":[["AO check","Check the paragraph you wrote.",go_("write.check")],["Model answers","Compare with a model.",go_("models")]]};
+/* after a game: an easier way in and a harder one (NEXTUP, src/content/nextup.js) */
+function nextGame(m,k){const u=typeof NEXTUP!=="undefined"&&NEXTUP[k];if(!u)return false;
+  const pic=g=>{const a=/^games\./.test(g)&&artOf("game",g.slice(6));return a?`<span class="nu-pic" aria-hidden="true">${a}</span>`:""};
+  m.insertAdjacentHTML("beforeend",`<section class="nextstep nu"><p class="ns-h">Where next?</p><div class="ns-row">${u.n.map(([t,d,g],i)=>`<button type="button" class="ns-go${i?" ns-2":""}" ${go_(g)}>${pic(g)}${u.plain?"":`<i class="nu-if">${i?"If that was easy":"If that was hard"}</i>`}<b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div></section>`);
+  return true}
 function autoNext(r){
   const m=$("#main .view");if(!m||r.v==="home"||$(".nextstep",m)||(r.v==="steps"&&r.a))return;   /* inside Step by step the next step is the one the step itself gives */
   const key=r.v+(r.a&&SUBROUTES.includes(r.v)?"."+r.a:"");
+  if(r.v==="games"&&r.a&&nextGame(m,r.a))return;
   const o=NEXT_DEFAULT[key]||NEXT_DEFAULT[r.v];if(!o)return;
   m.insertAdjacentHTML("beforeend",nextStep(o))}
 

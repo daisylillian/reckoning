@@ -1,0 +1,6 @@
+/* WORD HELP (src/features/wordhelp.js): a fine dotted line under a hard word, and a small slip with its meaning */
+.wh{cursor:help;text-decoration:underline dotted color-mix(in oklab,var(--muted),transparent 25%);text-decoration-thickness:1.5px;text-underline-offset:.22em}.wh:hover,.wh[aria-expanded="true"]{text-decoration-color:var(--red);color:var(--red)}
+.whp{position:fixed;z-index:90;box-sizing:border-box;width:min(320px,calc(100vw - 20px));padding:12px 16px;background:var(--card);color:var(--ink);border:1.5px solid var(--red);border-radius:2px;font:400 1.02rem/1.45 var(--f-body);text-align:left}
+.whp p{margin:0 0 9px}.whp p:last-child{margin:0}.whp b{display:block;font-size:1.2rem;color:var(--red)}.whp .row{gap:7px}
+[data-present] .wh{text-decoration-thickness:2px}
+@media print{.wh{text-decoration:none!important}.whp{display:none!important}}

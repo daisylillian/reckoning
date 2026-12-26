@@ -1,0 +1,12 @@
+/* ================= A PICTURE FOR EACH QUESTION: src/art/66-asks.js ================= */
+.pq-pic{display:block;line-height:0;border:1.5px solid var(--ink);overflow:hidden;background:#b99a7a}
+.pq-pic svg{display:block;width:100%;height:auto}
+.pqr>div:first-child:has(.pq-pic){display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;grid-template-rows:auto 1fr}
+.pqr .pq-pic{grid-row:1/span 2;align-self:start}
+.pq-focus.has-pic{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:20px;align-content:center}
+.pq-focus.has-pic>*{grid-column:2}
+.pq-focus.has-pic>.pq-pic{grid-column:1;grid-row:1/span 9;align-self:start}
+@media (max-width:640px){
+ .pqr>div:first-child:has(.pq-pic){grid-template-columns:84px minmax(0,1fr);gap:0 12px}
+ .pq-focus.has-pic{grid-template-columns:84px minmax(0,1fr);column-gap:12px}
+}

@@ -7,7 +7,7 @@ function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
-   <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The play in six moments</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The five themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
@@ -19,7 +19,7 @@ function organiserSheets(){
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
-  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
+  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six moments");six.forEach((t,i)=>L.push((i+1)+". "+t));
   L.push("","The five themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
   L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who)+", "+actLabel(q.act)+")")});
@@ -29,11 +29,18 @@ const ORG_SUB=()=>[["organiser","Organiser"],["organiser.cards","Flashcards"],["
 /* the organiser on screen, as Hereafter's (Daisy, 12 Dec 2026): the big question, a Revise it strip of the tools that test
    it, then each box of the sheets as a numbered fold. The two A4 sheets are still what prints (Print the organiser). */
 const orgSecs=()=>organiserSheets().split('<section class="org-box">').slice(1).map((s,i)=>{const m=s.match(/^\s*<h4 class="lh">([\s\S]*?)<\/h4>([\s\S]*?)<\/section>/);return m?{n:i+1,t:m[1],body:m[2]}:null}).filter(Boolean);
+/* on the screen the first four sections have their pictures beside them; the printed sheets stay words only, to fit two sides */
+const orgRow=(pic,html)=>`<li><span class="og-pic" aria-hidden="true">${pic||""}</span><div>${html}</div></li>`;
+const ORG_PICS={
+ 1:()=>{const six=arr(SOONC&&SOONC.sixSentences);return `<ol class="sn-six og-six">${six.map((t,i)=>`<li>${ART.beat&&ART.beat[SOON_SCENE[i]]?`<span class="sn-scn" aria-hidden="true">${ART.beat[SOON_SCENE[i]]}</span>`:""}<i aria-hidden="true">${i+1}</i><p>${rich(t)}</p></li>`).join("")}</ol>`},
+ 2:()=>`<ul class="og-l">${IDL.map(i=>orgRow(artOf("idea",i.id),`<b>${esc(i.name)}</b><p>${orgCv(rich(i.line||""))}</p>`)).join("")}</ul>`,
+ 3:()=>`<ul class="og-l og-who">${PPL.map(p=>orgRow(faceArt(p.id),`<b>${esc(p.name)}</b><p>${orgCv(rich(p.tag||p.role||"",{plain:true}))}</p>${arr(p.path).length?`<small>${esc(arr(p.path).join(" → "))}</small>`:""}`)).join("")}</ul>`,
+ 4:()=>`<ol class="og-l og-who">${chainSorted("happened").map(c=>orgRow(faceArt(c.who),`<b>${esc(c.when||"")}: ${esc(whoName(c.who))}</b><p>${rich(c.what||"",{plain:true})}</p>`)).join("")}</ol>`};
 const orgTile=(go,act,t,sub)=>`<button type="button" class="og-tile"${go?` data-go="${go}"`:""}${act?` data-act="${act}"`:""}><b>${t}</b><small>${sub}</small></button>`;
 VIEWS.organiser=a=>{
   if(a==="cards")return cardsView();if(a==="hunt")return huntView();
   const bq=SOONC&&SOONC.bigQ;
-  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${x.body}</div>`)).join("");
+  const secs=orgSecs().map(x=>panel("org-"+x.n,x.t.replace(/<[^>]+>/g,""),`<div class="og-box">${ORG_PICS[x.n]&&typeof ART!=="undefined"?ORG_PICS[x.n]():x.body}</div>`)).join("");
   return `${head("Revise from one page","Knowledge organiser","Everything on one page. Open a section, cover the answers to test yourself, or print the two A4 sheets.")}
   ${bq?`<div class="og-bq"><p class="og-lab">The big question</p><p class="og-q">${rich(bq)}</p></div>`:""}
   <section class="og-rev no-print" aria-labelledby="og-rev-h"><div class="og-rev-top"><p class="og-lab" id="og-rev-h">Revise it · say it first, then check</p><span class="row"><button type="button" class="tog" data-act="orgCover" aria-pressed="${!!V.orgCover}">Cover the answers</button></span></div>
@@ -76,7 +83,7 @@ const huntPool=()=>QB.filter(q=>q.ex&&q.ex.w&&q.ex.w.word&&q.text.toLowerCase().
 function huntView(){
   const pool=huntPool();if(pool.length<3)return `${head("Revise from cards","Word hunt","")}${empty("Not enough lines yet")}`;
   const st=gstate("hunt",()=>({list:shuffle(pool).slice(0,8).map(q=>q.id),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></section>${nowUse("gap")}`}
+  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat rd-end gend"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","gap")}</span><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></div></section>${nowUse("gap")}`}
   const q=QUOTE(st.list[st.i]),w=q.ex.w.word;
   const parts=q.text.split(/(\s+)/);
   return `${head("Revise from cards","Word hunt",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Tap the word you would zoom in on.`)}

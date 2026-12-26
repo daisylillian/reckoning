@@ -15,7 +15,7 @@ const PHRASES={
   "Weigh the evidence":"Check a claim against the play.",
   "Interpretation clinic":"Make a claim fair to the play.",
   "Echoes":"Quotations that link to each other.",
-  "Old line, new question":"Use a quotation you know on a new question.",
+  "Old line, new question":"A new question about a line you know.",
   "Glossary":"Terms for writing about the play.",
   "Write":"How to write the essay.",
   "Thesis builder":"Write a one-sentence answer.",
@@ -37,6 +37,6 @@ const PHRASES={
   "Word hunt":"Find the key word in a quotation.",
   "My notebook":"Everything you have kept.",
   "Classroom":"Tools for the front of the room.",
-  "Edna’s list":"The secrets you have found.",
+  "Edna’s list":"Secrets to find.",
   "Resources":"Videos, readings and audio."
 };

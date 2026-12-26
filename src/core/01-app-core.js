@@ -20,7 +20,7 @@ function load(){
   Object.keys(U_FIELDS).forEach(f=>{const v=lsJSON("rk-u-"+f);if(v!==undefined&&Array.isArray(v)===Array.isArray(U_FIELDS[f]))o.U[f]=v});
   return o}
 const STORED=load();
-const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
+const S_DEFAULTS={show:1,size:"m",ov:"off",ovA:45,clear:false,ruler:false,calm:false,theme:"auto",chosen:false,present:false,recall:false,sound:false,words:true,morning:false,rung:false,lastAct:"1",rate:0.95,year:"11",timed:"auto",first:false,cnotes:false,big:false,spacing:"normal",contrast:false,curtainCall:false,exl:1};
 const S=Object.assign({},S_DEFAULTS,STORED.S||{});
 /* settings are only ever short words, numbers or true/false: anything else (say, from an edited file) falls back to its default */
 Object.keys(S).forEach(k=>{const v=S[k];if(v!=null&&typeof v==="object"||typeof v==="string"&&!/^[\w.:-]{0,40}$/.test(v))S[k]=k in S_DEFAULTS?S_DEFAULTS[k]:null});
@@ -30,7 +30,14 @@ const SAVED_AS={};   /* what each key last held, so only changed keys are writte
 function save(){
   const w=(k,v)=>{const s=JSON.stringify(v);if(SAVED_AS[k]!==s){if(lsSet(k,s))SAVED_AS[k]=s}};
   w("rk-set",S);Object.keys(U_FIELDS).forEach(f=>w("rk-u-"+f,U[f]))}
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(save,300)}
+/* typing is saved 0.3 seconds after the last key, and at once if the page is closed or hidden first. svOff: work has just been brought in or undone,
+   and this page's old copy must never be written over it (swReload, src/features/savedwork.js) */
+let svT=0,svOff=false;
+function saveSoon(){if(svOff)return;clearTimeout(svT);svT=setTimeout(saveWaiting,300)}
+function saveStop(){clearTimeout(svT);svT=0}
+function saveWaiting(){if(!svT||svOff)return;saveStop();save()}
+addEventListener("pagehide",saveWaiting);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveWaiting()});
 function getPath(path){return path.split(".").reduce((o,k)=>o==null?o:o[k],U)}
 function setPath(path,val){const ks=path.split(".");let o=U;for(let i=0;i<ks.length-1;i++){if(!o[ks[i]]||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=val;saveSoon()}
 const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
@@ -40,7 +47,7 @@ const nb=p=>getPath("notes."+p);
 const nbSet=(p,v)=>setPath("notes."+p,v);
 
 /* view state kept in memory */
-const V={disp:false,qf:{ch:"",act:"",th:"",kept:false,core:false,q:""},fold:{},chain:"happened",cls:"donow",game:{},exLvl:null,ring:false,photo:false,steps:{},era:"",pq:"",mg:"",mq:"",gs:{},crumbs:null};
+const V={disp:false,qf:{ch:"",act:"",th:"",kept:false,core:null,q:""},fold:{},chain:"happened",cls:"donow",game:{},exLvl:null,ring:false,photo:false,steps:{},era:"",pq:"",mg:"",mq:"",gs:{},crumbs:null};
 
 /* ---------- art and icons (the look layer supplies ART, see src/art) ---------- */
 const art=k=>(typeof ART!=="undefined"&&ART[k])||"";
@@ -69,11 +76,12 @@ setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).
 const RECALL_BAN=`<p class="recall-ban"><b>Recall is on.</b> Key words are hidden and answers are covered: say it first, then tap to check. <button type="button" data-act="setRecall">Turn it off</button></p>`;
 function cover(html,label){return S.recall?`<span class="cover" role="button" tabindex="0" data-act="uncover" aria-label="${esc(label||"Tap to show the answer")}"><span class="cover-in">${html}</span></span>`:html}
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
-/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
+/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries}. An item is due from the start of a day,
+   so five o'clock on Monday is ready by breakfast on Tuesday. It moves up a box only when it was due: getting it right six times in one
+   evening is not the same as remembering it on six different days. */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};const early=ok&&r.n>0&&r.d>Date.now();r.n++;if(!early){if(ok)r.b=Math.min(r.b+1,4);else{r.b=0;r.w++}r.d=new Date().setHours(0,0,0,0)+[1,1,3,7,14][r.b]*DAY}U.rc[id]=r;saveSoon()}
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
-const notYet=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].w>0&&U.rc[id].b<=1).map(id=>ITEMS[id]);
 
 /* ---------- settings ---------- */
 const HOST_THEME=R.getAttribute("data-theme");
@@ -132,7 +140,8 @@ function drawToolsNow(){
 }
 /* the hint after Show shows only while the whole strip fits on one row without spilling, as in the sister books */
 function fitHint(){const t=$("#tools"),h=t&&$(".showhint",t);if(!h)return;h.classList.remove("hint-off");if(!h.offsetWidth)return;
-  const tops=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect().top);if(Math.max(...tops)-Math.min(...tops)>16||t.scrollWidth>t.clientWidth+1)h.classList.add("hint-off")}
+  const rs=[...t.children].filter(e=>e.offsetWidth&&e.offsetHeight>4).map(e=>e.getBoundingClientRect()),tops=rs.map(r=>r.top),end=t.getBoundingClientRect().right-parseFloat(getComputedStyle(t).paddingRight);
+  if(Math.max(...tops)-Math.min(...tops)>16||Math.max(...rs.map(r=>r.right))>end+1)h.classList.add("hint-off")}
 /* the Settings panel hangs from the right of its button; when the toolbar wraps and the button sits near the left edge, it lines up with the button's left instead of running off the page, and it is never taller than the space below it */
 function fitPanel(){const p=$("#disp-panel");if(!p)return;p.style.left=p.style.right=p.style.maxHeight="";if(getComputedStyle(p).position==="fixed")return;
   const r=p.getBoundingClientRect(),w=document.documentElement.clientWidth;
@@ -146,11 +155,10 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
-const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",planner:"soon"};
+const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",day:"exam",planner:"soon",askme:"soon"};
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
-const MENU_EMB=["learn","practise","examroom","notebook"];
 const mItem=([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}">${artOf("emblem",v)?`<span class="nt-e" aria-hidden="true">${artOf("emblem",v)}</span>`:""}<span>${l}<small>${t}</small></span></button>`;
 /* the Menu (Hereafter's): Title page, then one folding group per tab group; each time it opens, the group holding the current page is open and the rest are shut */
 const mGroup=(i,name,items)=>`<div class="mg"><button type="button" class="mg-h" id="mg-h-${i}" data-act="mgTog" aria-expanded="false" aria-controls="mg-l-${i}">${name}</button><div class="mg-l" id="mg-l-${i}" role="group" aria-labelledby="mg-h-${i}" hidden>${items.map(mItem).join("")}</div></div>`;
@@ -179,7 +187,7 @@ function dispPanel(){
    <div class="dp-tg">
      ${tgBtn("tglS","present","Present",S.present,"Larger text for the board")}${tgBtn("tglS","big","Bigger buttons",S.big,"Larger tap targets")}${tgBtn("tglS","contrast","High contrast",S.contrast,"Black and white, stronger colours, no paper texture")}
      ${tgBtn("tglS","clear","Clear reading",S.clear,"Plainer font, larger text")}${tgBtn("tglS","ruler","Reading ruler",S.ruler,"A band that follows your pointer")}
-     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
+     ${tgBtn("tglS","calm","Calmer motion",S.calm,"Turn off animation")}${tgBtn("tglS","words","Word help",S.words!==false,"A dotted line under hard words. Press one for its meaning")}${tgBtn("tglS","sound","Sound",S.sound,"The doorbell, the telephone and the clock make a sound")}
      ${tgBtn("tglS","morning","Morning",S.morning,"Morning light, for a page that is not an evening")}</div>
    </div>
    <div class="dp-g"><span class="dp-h">Your work</span><div class="row"><button type="button" class="btn sm" data-sw-open>Save or move my work</button></div><p class="note">Your work stays in this browser. Save it to a file to take it to another computer.</p></div>
@@ -191,37 +199,50 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"",edna:"",help:""};
-const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser"};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",day:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",askme:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
+const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser",classroom:"Classroom"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
  play:()=>[["play","The play"]].concat((typeof ACTS!=="undefined"?ACTS:[]).map(a=>["act."+a.n,a.n==="end"?"The end":"Act "+a.n])).concat([["chain","Chain of events"]]),
  quotes:()=>[["quotes","The bank"],["quotes.weigh","Weigh the evidence"],["quotes.clinic","Interpretation clinic"]],
- write:()=>[["write","Write"],["write.thesis","Thesis builder"],["write.plan","Essay planner"],["write.worked","Worked examples"],["write.upgrade","Sentence upgrade"],["write.check","AO check"],["write.drc","Draft, revise, compare"],["write.timed","45-minute practice"]],
- exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"]],
+ /* write: set in src/views/13-write.js, from its own groups */
+ exam:()=>[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["day","The day itself"]],
  soon:()=>[["soon","Test soon"],["planner","Planner"]],
  organiser:()=>ORG_SUB(),
- games:()=>[["games","All games"],["games.review","Review today"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
+ games:()=>[["games","All games"],["games.review","Review today"],["games.word","Class word"],["games.who","Who said it?"],["games.gap","Fill the gap"],["games.pink","Pink or hard?"],["games.order","Order the chain"],["games.ledger","Responsibility ledger"],["games.interrogate","Interrogation"],["games.tf","True or false"],["games.terms","Name the method"],["games.seat","Seating plan"],["games.direct","Direct it"],["games.grade","Guess the grade"],["games.quiz","Which character are you?"],["games.cards","Postcards"]]
 };
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",askme:"Ask me about it",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
-  if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
+  if(r.v==="act")return actLabel(r.a);
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
   if(r.v==="trace"&&r.b){const t=r.a==="person"?whoName(r.b):r.a==="idea"&&IDEA(r.b)?IDEA(r.b).name:"";if(t)return "Trace: "+t}
   const sec=SECTION[r.v];
-  if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g}
+  if(r.a&&sec&&SUB[sec]&&SUBROUTES.includes(r.v)){const g=(SUB[sec]().find(x=>x[0]===r.v+"."+r.a)||[])[1];if(g)return g.replace(/ \(\d+\)$/,"")}
   return PAGE_TITLES[r.v]||r.v}
 /* Your trail: the last 30 pages opened (key, title, time), newest first, kept in U.notes.trail */
 function trailAdd(r){if(r.v==="home"||r.v==="book")return;const t=U.notes.trail=Array.isArray(U.notes.trail)?U.notes.trail:[];const key=r.key;if(t[0]&&t[0].split("\t")[0]===key)return;
-  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>x.split("\t")[0]!==key)).slice(0,30);saveSoon()}
+  U.notes.trail=[key+"\t"+routeTitle(r)+"\t"+new Date().toISOString()].concat(t.filter(x=>{const [k,n]=x.split("\t");return k!==key&&n!==routeTitle(r)})).slice(0,30);saveSoon()}
 /* the running foot, as at the bottom of a programme's pages: the play, the part of the guide, the page */
 function runFoot(r){const f=$("#runfoot");if(!f)return;f.hidden=r.v==="home";const tab=TABOF[r.v]||r.v,g=TABS.findIndex(x=>x.some(t=>t[0]===tab)),t=routeTitle(r),part=g>=0?GROUP_NAMES[g]:"";
   f.innerHTML=`<i>An Inspector Calls</i>${part?`<span>${esc(part)}</span>`:""}${t&&t!==part&&t.toLowerCase()!==part.toLowerCase()?`<span>${esc(t)}</span>`:""}`}
+/* A redraw replaces the page, so somebody using the keyboard would be sent back to the top. focusWas notes which control had the focus
+   (its data attributes, and which of several alike) and focusBack finds it again; if it has gone, the control now nearest to its place. */
+const FOCUSABLE="button,summary,input,textarea,select,a[href],[tabindex='0']";
+const focusSig=el=>el.tagName+(el.id?"#"+el.id:"")+[...el.attributes].filter(x=>x.name.startsWith("data-")).map(x=>x.name+"="+x.value).join(" ");
+function focusWas(){const m=$("#main"),el=document.activeElement;if(!el||el===m||!m.contains(el))return null;
+  if(!el.matches(FOCUSABLE))return {head:true};
+  const all=$$(FOCUSABLE,m),name=focusSig(el),typed=el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&["text","search"].includes(el.type));
+  return {name,at:all.indexOf(el),nth:all.filter(x=>focusSig(x)===name).indexOf(el),sel:typed?[el.selectionStart,el.selectionEnd]:null}}
+function focusBack(w){if(!w)return;const m=$("#main"),cur=document.activeElement;if(cur&&cur!==document.body&&m.contains(cur))return;
+  if(w.head){const h=$(".h2",m)||$(".home-title",m);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}return}
+  const all=$$(FOCUSABLE,m),ok=x=>x&&!x.disabled&&x.offsetParent!==null,same=all.filter(x=>focusSig(x)===w.name);
+  const el=[same[w.nth],same[0]].find(ok)||all.slice(Math.max(0,w.at)).find(ok)||all.filter(ok).pop();if(!el)return;
+  try{el.focus({preventScroll:true});if(w.sel&&el.setSelectionRange)el.setSelectionRange(w.sel[0],w.sel[1])}catch(e){}}
 let RENDERS=0;
 function render(keep){
   if(location.hash==="#help"){try{history.replaceState(null,"","#"+(LASTKEY||"home"))}catch(e){}setTimeout(openHelp,0);if(LASTKEY)return}
@@ -233,9 +254,11 @@ function render(keep){
   try{html=cnoteInto(r,html)}catch(e){console.error(e)}
   if(S.recall&&!["classroom","help"].includes(r.v))html=RECALL_BAN+html;
   let rib="";try{rib=ribbonHTML(r)}catch(e){console.error(e)}
+  const was=keep||same?focusWas():null;
   $("#main").innerHTML=`<div class="view${keep||same?" still":within?" within":""}" id="v-${r.v}" data-view="${esc(r.v)}"${r.a?` data-sub="${esc(r.a)}"`:""}>${rib}${html}</div>`;
   if(r.v==="act"&&r.a&&S.lastAct!==String(r.a)){S.lastAct=String(r.a);saveSoon()}
   R.dataset.act=r.v==="act"&&r.a?String(r.a):r.v==="play"&&V.tl?String(V.tl.n):(S.lastAct||"1");   /* the banner is lit for the act in front of you */
+  try{roomSet(r)}catch(e){console.error(e)}
   subnav(r);syncTabs(r);closeMenu();
   try{crumbs(r)}catch(e){console.error(e)}
   try{foldPanels(r)}catch(e){console.error(e)}
@@ -243,6 +266,7 @@ function render(keep){
   try{autoNext(r)}catch(e){console.error(e)}
   try{runFoot(r)}catch(e){console.error(e)}
   try{dykSlip(r)}catch(e){console.error(e)}
+  try{whClose();wordHelp($("#main"))}catch(e){console.error(e)}
   try{eggTag()}catch(e){console.error(e)}
   try{cameoPlay()}catch(e){console.error(e)}
   if(!same){RENDERS++;try{if(Date.now()-EGGAT>1200)ACT.closeE();trailAdd(r);eggVisit(r)}catch(e){console.error(e)}}
@@ -254,6 +278,7 @@ function render(keep){
   else window.scrollTo(0,0);
   if(TRAIL_Y!==null&&!keep&&!same){const ty=TRAIL_Y;requestAnimationFrame(()=>window.scrollTo(0,ty))}TRAIL_Y=null;
   if(!keep&&!same){try{arrive(r)}catch(e){console.error(e)}}
+  else focusBack(was);
 }
 const rerender=()=>render(true);
 function subnav(r){
@@ -317,7 +342,7 @@ ACT.setSpacing=b=>{S.spacing=b.dataset.v;applySettings();setStick()};
 ACT.setOv=b=>{S.ov=b.dataset.v;applySettings()};
 IN.ovStr=t=>{S.ovA=+t.value;const o=$("#overlay");o.style.setProperty("--ov-a",String(S.ovA/100));t.nextElementSibling.textContent=S.ovA+"%";saveSoon()};
 ACT.setTheme=b=>{S.theme=b.dataset.v;applySettings();if(S.theme==="curtain")try{curtainRise()}catch(e){}};
-ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
+ACT.tglS=b=>{S[b.dataset.k]=!S[b.dataset.k];applySettings();setStick();if(["recall","first","cnotes","big","words"].includes(b.dataset.k))rerender();if(b.dataset.k==="morning")try{eggMorning(S.morning)}catch(e){console.error(e)}};
 ACT.tglTimed=()=>{S.timed=timedOn()?"off":"on";applySettings();rerender()};
 ACT.setYear=b=>{S.year=b.dataset.v;S.timed="auto";S.chosen=true;applySettings();rerender()};
 ACT.stepsBtn=()=>{if(ROUTE.v==="steps")go(V.fullKey&&V.fullKey!=="steps"?V.fullKey:"home");else go("steps")};

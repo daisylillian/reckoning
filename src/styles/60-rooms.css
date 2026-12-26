@@ -17,15 +17,9 @@
 .readings{display:grid;gap:12px}@media (min-width:700px){.readings{grid-template-columns:1fr 1fr}}
 .reading{background:var(--card);border:1px dashed var(--rule-2);padding:10px 13px;border-radius:2px}
 /* context: each era opens with a collage (ART.era); 1912 is a newspaper cutting; 1945 a poster; Priestley a wireless talk; the form a playbill */
-.era-art{position:relative;max-width:470px;margin:2px auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * -.6deg))}
-.era-art::after{content:"";position:absolute;right:18px;top:-9px;width:70px;height:18px;background:color-mix(in oklab,var(--hl),transparent 25%);transform:rotate(5deg)}
-:root:is([data-theme="hard"],[data-theme="light"]) .era-art{box-shadow:6px 6px 0 var(--ink);border:2px solid var(--ink)}
-:root:is([data-theme="hard"],[data-theme="light"]) .era-art::after{display:none}
-figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18px rgba(30,10,20,.6),0 0 0 1px var(--rule-2);transform:rotate(calc(var(--tilt) * 1.2deg))}
-@media (min-width:760px){figure.poster-art{float:right;width:230px;margin:0 0 14px 20px}}
 .ctx-list{display:grid;gap:16px}@media (min-width:760px){.ctx-list{grid-template-columns:1fr 1fr}}
-.ctx-card{position:relative;background:var(--card);border:1px solid var(--rule);padding:14px 16px;box-shadow:var(--lift);border-radius:2px}
-.ctx-card .lh{margin-top:0;font-family:var(--f-poster);font-weight:var(--w-poster);font-size:1.15rem;color:var(--ink)}
+.ctx-card{position:relative;background:var(--card);border:1px solid var(--rule);padding:14px 16px;border-radius:2px}
+.ctx-card .lh{margin-top:0;font-family:var(--f-poster);font-size:1.15rem;color:var(--ink)}
 .ctx-card .fact{margin-bottom:.6em}
 .ctx-card .why{font-size:.96rem;border-top:1px dashed var(--rule-2);padding-top:8px;margin:0}
 .ctx-card .why b{font-family:var(--f-hand);font-style:italic;font-weight:700;color:var(--port)}
@@ -35,17 +29,17 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .ctx-card[data-era="1945"] .lh{font-family:var(--f-bill);font-weight:400;font-size:1.4rem;line-height:1.08;color:var(--poster-blue);letter-spacing:.01em}
 .ctx-card[data-era="priestley"]{border-radius:18px 18px 4px 4px;background:repeating-linear-gradient(90deg,transparent 0 6px,color-mix(in oklab,var(--rule),transparent 70%) 6px 7px) 0 0/100% 10px no-repeat,var(--card);padding-top:20px}
 .ctx-card[data-era="form"]{border:3px double var(--port);text-align:left}
-.ctx-card[data-era="after"]{}
+
 .dyk{list-style:none;padding:18px}
 /* exam room */
 .aos th,.aos td{font-size:.95rem}
 .aos tr.ao-AO1 td:first-child{border-left:5px solid var(--ao1)}.aos tr.ao-AO2 td:first-child{border-left:5px solid var(--ao2)}.aos tr.ao-AO3 td:first-child{border-left:5px solid var(--ao3)}.aos tr.ao-AO4 td:first-child{border-left:5px solid var(--ao4)}
-.advice-label{display:inline-block;font-family:var(--f-hand);font-style:italic;font-size:1rem;background:var(--hl);padding:0 8px;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
-.advice{}
+.advice-label{font-style:italic;}
+
 .pqy{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 30px;border-top:1px solid var(--rule-2);padding:18px 0 16px}
 .pqyl .pqy:last-child{border-bottom:1px solid var(--rule-2)}
-.pqy-h h3{font-family:var(--f-poster);font-weight:500;font-size:2.15rem;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
-.pqy-h p{margin:8px 0 0;font-family:var(--f-mono);font-size:.74rem;line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
+.pqy-h h3{font-family:var(--f-poster);font-weight:500;line-height:.95;margin:0;color:var(--ink);font-variant-numeric:lining-nums}
+.pqy-h p{margin:8px 0 0;font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);line-height:1.5;color:var(--muted)}.pqy-h span{display:block}
 .pqy-l{list-style:none;margin:0;padding:0}
 .pqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:start}
 .pqr+.pqr{border-top:1px dotted var(--rule-2);margin-top:14px;padding-top:14px}
@@ -56,26 +50,26 @@ figure.poster-art{max-width:260px;margin:0 auto 18px;box-shadow:0 18px 30px -18p
 .pqr .row .btn{white-space:nowrap}
 .btn.sm.pq-lk{border-color:transparent;background:none;box-shadow:none;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:.24em;padding-inline:7px}
 .btn.sm.pq-lk:hover{text-decoration-color:currentColor;background:var(--hl)}
-.pqy-n{margin:12px 0 0;max-width:66ch;font-size:.88rem;font-style:italic;line-height:1.5;color:var(--muted)}
+.pqy-n{margin:12px 0 0;max-width:66ch;font-size:max(var(--fmin),.88rem);font-style:italic;line-height:1.5;color:var(--muted)}
 @media (max-width:1100px){.pqr{grid-template-columns:minmax(0,1fr)}.pqr .row{display:flex;flex-wrap:wrap}}
 @media (max-width:640px){.pqy{grid-template-columns:minmax(0,1fr);gap:10px}.pqy-h{display:flex;align-items:baseline;gap:14px}.pqy-h p{margin:0}.pqy-h span{display:inline}.pqy-h span+span::before{content:"· "}}
 .pastqs{list-style:none;padding:0;display:grid;gap:12px}
 .pastq{background:var(--index);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:12px 14px;border-radius:2px;box-shadow:var(--lift)}
-.pq-meta{font-family:var(--f-type);font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.pq-meta{font-family:var(--f-type);font-size:max(var(--fmin),.88rem);color:var(--muted);margin:0 0 6px}
 .pq-q{font-size:1.12rem;margin:0 0 8px;font-weight:500}
 .pq-focus{margin:0 0 14px;padding:10px 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .decode{list-style:none;padding:0;counter-reset:dec}
 .decode-step{counter-increment:dec;position:relative;padding:10px 12px 10px 52px;margin-bottom:10px;background:var(--card);border:1px solid var(--rule);border-radius:2px}
 .decode-step::before{content:counter(dec);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--pri-ink);font-family:var(--f-poster);font-size:.9rem}
 /* models: written on ruled exam paper, the marks in coloured pencil */
-.model{position:relative;border:1px solid var(--rule);border-radius:2px;padding:14px 16px;margin:0 0 14px;background-color:var(--index);box-shadow:var(--lift)}
+.model{position:relative;margin:0 0 14px;background-color:var(--index);}
 .model-text{line-height:1.9;font-size:1.04rem;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.9em - 1px),var(--index-rule) calc(1.9em - 1px) 1.9em)}
 mark.ao{background:transparent;color:inherit;border-bottom:3px solid var(--gilt);padding-bottom:1px}
 mark.ao-AO1{border-color:var(--ao1)}mark.ao-AO2{border-color:var(--ao2)}mark.ao-AO3{border-color:var(--ao3)}mark.ao-AO4{border-color:var(--ao4)}
-mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
+mark.ao sup{font-family:var(--f-type);font-size:max(var(--fmin),.66em);margin-right:2px}
 .ao-notes{list-style:none;padding:0;font-size:.95rem}.ao-notes>li{display:grid;grid-template-columns:auto 1.1em minmax(0,1fr);gap:0 8px;align-items:baseline;padding:3px 0}.ao-notes>li>b{text-align:right;color:var(--muted);font-weight:600}
 .note.aokey{display:flex;gap:4px 20px;flex-wrap:wrap;max-width:none}.aokey>span:not(.ao-tag){white-space:nowrap}
-.lift{font-family:var(--f-hand);font-style:italic;font-size:1.06rem}
+
 .guess-row{display:flex;gap:6px;flex-wrap:wrap}.guess-out{font-family:var(--f-hand);font-style:italic;font-size:1.1rem}
 .model.essay .model-text{font-size:1.06rem}
 .stepnav{display:flex;gap:7px;margin:0 0 14px;flex-wrap:wrap}
@@ -83,7 +77,6 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .stepdot.cur{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.stepdot.done{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
 .step-ex{background:var(--index);border:1px solid var(--rule);padding:10px 14px;margin:10px 0}
 .step-nav-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.recap{font-family:var(--f-hand);font-style:italic;font-size:1.06rem}
 /* games */
 .game-card{padding-left:16px}
 .game-q{font-size:1.2rem;margin:0 0 10px}
@@ -98,30 +91,15 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .ord-seq,.ord-pool{list-style:none;padding:0;display:grid;gap:7px}
 .ord-item{display:flex;gap:8px;width:100%;text-align:left;border:1.5px solid var(--rule-2);background:var(--index);border-radius:2px;padding:9px 11px;min-height:44px;color:var(--ink)}
 .ord-slot.right .ord-item{border-color:var(--good)}.ord-slot.wrong .ord-item{border-color:var(--bad)}
-.ledger .slider-row{margin:0 0 16px}.slider-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-head);font-weight:700}
-.shares{list-style:none;padding:0}.shares li{display:grid;grid-template-columns:7em 1fr 3em;gap:8px;align-items:center;margin:5px 0}
-.share-bar{display:block;height:12px;background:var(--blush);border-radius:2px;overflow:hidden}.share-bar i{display:block;height:100%;background:var(--red)}
-.share-n{font-family:var(--f-type)}
-.interrogate .inspector-asks,.inspector-asks{position:relative;padding:14px 16px 14px 78px;min-height:84px;background:var(--note-bg);color:var(--note-ink);border-radius:2px;margin-bottom:12px}
-.inspector-asks::before{content:"";position:absolute;left:10px;bottom:0;width:58px;height:74px;background:var(--note-ink);opacity:.9;-webkit-mask:var(--sil-inspector) center bottom/contain no-repeat;mask:var(--sil-inspector) center bottom/contain no-repeat}
 .ask{font-family:var(--f-hand);font-style:italic;font-size:1.15rem}
 .tf-s{font-size:1.15rem}
 /* Edna's list: below stairs, written in pencil */
 .meter{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--f-type)}
 .meter-bar{flex:1;height:12px;background:var(--blush);border-radius:2px;overflow:hidden;border:1px solid var(--rule)}.meter-bar i{display:block;height:100%;background:var(--red)}
 /* Edna's list: a below-stairs notepad, ruled, each entry numbered in her hand */
-.secrets{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;counter-reset:edna}
-.secret{position:relative;counter-increment:edna;padding:12px 4px 12px 40px;border-bottom:1px solid color-mix(in oklab,var(--port),transparent 78%)}
-.secret::before{content:counter(edna) ".";position:absolute;left:4px;top:11px;font-family:var(--f-poster);font-style:italic;font-size:1.15rem;color:var(--red)}
-.secret.found{padding-right:70px;grid-column:1/-1}
-.secret.found .riddle{text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--red),transparent 40%);text-decoration-thickness:1.5px}
-.secret.found::after{content:"Found" / "";position:absolute;right:4px;top:12px;font-family:var(--f-ui);font-weight:500;font-size:.78rem;letter-spacing:.04em;color:var(--red);border:1.5px solid var(--red);border-radius:3px;padding:1px 7px;transform:rotate(-8deg);opacity:.85}
-.riddle{font-family:var(--f-poster);font-style:italic;font-size:1.06rem;margin:0 0 4px}
-.reveal{border-left:2px solid var(--red);padding-left:10px;margin:6px 0}
-.secret .hint{margin:0}
 .hint summary{font-family:var(--f-type);cursor:pointer;color:var(--muted);min-height:32px}
 /* my notebook: kept lines on notebook paper, with a pin */
-.kept-card{background-color:var(--index);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--index-rule) calc(1.75em - 1px) 1.75em);background-position:0 12px;line-height:1.75em}
+.kept-card{background-color:var(--index);line-height:1.75em}
 .kept-card .ta{background-color:transparent}
 .words{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
 .words li,.words>*{font-family:var(--f-hand);font-style:italic}
@@ -132,35 +110,29 @@ mark.ao sup{font-family:var(--f-type);font-size:.66em;margin-right:2px}
 .soon-q{padding-left:1.4em}.soon-q li{margin-bottom:.8em}.soon-q li::marker{font-family:var(--f-poster);color:var(--port)}
 .cover{transition:background-color .2s}
 .kw{border-radius:2px}
-.plan{display:grid;gap:10px}
-.plan-day{background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:10px 13px;box-shadow:var(--lift)}
-.plan-day.today{border:2px solid var(--red);background:color-mix(in oklab,var(--card),var(--red) 5%)}
 .tasks{padding-left:1.2em;margin:4px 0 0}
 .clock{font-family:var(--f-type);font-size:1.6rem;letter-spacing:.04em}.clock.low{color:var(--bad)}
 .clockrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .board{padding:18px;background:var(--board);color:var(--board-ink);border-radius:2px;border:10px solid color-mix(in oklab,var(--board),#6b4a2a 55%);box-shadow:var(--lift);--ink:var(--board-ink);--card:color-mix(in oklab,var(--board),#fff 8%);--muted:color-mix(in oklab,var(--board-ink),var(--board) 25%);--rule:color-mix(in oklab,var(--board-ink),var(--board) 55%);--rule-2:color-mix(in oklab,var(--board-ink),var(--board) 40%);--port:var(--board-ink);--index:color-mix(in oklab,var(--board),#fff 8%)}
 .board-big{font-size:1.8rem;line-height:1.3;font-family:var(--f-hand);font-style:italic}.board-q li{font-size:1.4rem;margin-bottom:.8em}
 .board .quote{transform:none}
-.board-timers{display:flex;gap:14px;flex-wrap:wrap}
-.cls-pick{margin-bottom:12px}
-.cls-tools{margin:0 0 12px}
 .board-exit{display:none!important}
 html[data-boardmode] .board-exit{display:inline-flex!important;position:fixed;top:12px;right:12px;z-index:60}
-html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom>:is(.head,.cls-focus,.cls-pick,.cls-tools){display:none!important}
+html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,.recall-ban),html[data-boardmode] #v-classroom :is(.head,.cl-nav,.cl-bar,.an-sec){display:none!important}html[data-boardmode] .cl{display:block}
 #hdlg{max-width:min(860px,calc(100vw - 24px))}#hdlg .lede{margin:0 0 14px}
 /* How to use, laid out like Hereafter's: folding groups with a count, numbered lines */
 .hp-search{margin:6px 0 10px;max-width:560px}.hp-search .inp{width:100%}.hp-none{margin:0 0 10px}
 .hp-g{border-top:1px solid var(--rule);max-width:80ch}.hp-g:last-of-type{border-bottom:1px solid var(--rule)}
 .hp-g>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;font-family:var(--f-head);font-size:1.22rem;line-height:1.25}
 .hp-g>summary::-webkit-details-marker{display:none}
-.hp-g>summary::before{content:"+";font-family:var(--f-mono);color:var(--red);width:1em;flex:none}.hp-g[open]>summary::before{content:"−"}
-.hp-c{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.hp-g>summary::before{content:"+";font-family:var(--f-ui);color:var(--red);width:1em;flex:none}.hp-g[open]>summary::before{content:"−"}
+.hp-c{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);color:var(--muted)}
 .hp-items{margin:0 0 16px;padding:0 0 0 2.6em;display:grid;gap:10px}
-.hp-items>li{padding-left:.2em;line-height:1.55}.hp-items>li::marker{font-family:var(--f-mono);font-size:.8em;color:var(--red)}
+.hp-items>li{padding-left:.2em;line-height:1.55}.hp-items>li::marker{font-family:var(--f-ui);font-size:max(var(--fmin),.8em);color:var(--red)}
 .hp-items>li p{margin:0 0 6px}.hp-items>li p:last-child{margin:0}
 .hp-items b{font-family:var(--f-head);font-weight:500;color:var(--red)}
 .hp-one{padding:0 0 14px 1.6em}.hp-one p{margin:0 0 6px}
-.hp-go{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:transparent;color:inherit;min-height:28px;padding:2px 9px;margin-left:6px;vertical-align:.05em;cursor:pointer}
+.hp-go{font-family:var(--f-ui);font-size:max(var(--fmin),0.84rem);border:1px solid var(--rule);background:transparent;color:inherit;min-height:28px;padding:2px 9px;margin-left:6px;vertical-align:.05em;cursor:pointer}
 .hp-go:hover{border-color:currentColor}
 #hdlg .dlg-top .note{margin:4px 0 0}
 /* My work dialog and the storage warning */
@@ -169,7 +141,7 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .sw-dlg textarea{width:100%}.sw-cats{list-style:none;padding:0}.sw-cat{border-top:1px solid var(--rule);padding:6px 0}
 .sw-warn{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:2px solid var(--bad);border-radius:var(--radius);padding:11px;z-index:100;box-shadow:var(--lift)}
 /* toast: a ticket handed over */
-.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600;border-left:6px solid var(--red)}
+.toast{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:11px 16px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5);font-family:var(--f-ui);font-weight:600}
 .t-undo{background:none;border:1.5px solid currentColor;color:inherit;border-radius:var(--round);margin-left:8px;padding:3px 10px;min-height:32px}
 /* Edna, in from the hall with the tray: she stands in the drawing room in the masthead, never over the page */
 .edna-peek{position:absolute;z-index:2;right:13%;bottom:0;height:88%;min-width:24px;aspect-ratio:66/106;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;
@@ -184,11 +156,11 @@ html[data-boardmode] :is(.mast,.crumbs,.subnav,.colophon,.nextstep,.ribbon-mark,
 .phone-ring{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:110;background:var(--ink);color:var(--paper);border:0;border-radius:var(--round);padding:12px 20px 12px 54px;min-height:48px;font-family:var(--f-ui);font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.55);max-width:calc(100vw - 32px)}
 .phone-ring::after{content:"";position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;background:var(--red);-webkit-mask:var(--art-icon-phone) center/contain no-repeat;mask:var(--art-icon-phone) center/contain no-repeat}
 /* Edna's calling card: a found secret slides in at the foot of the page, small, and goes by itself (src/features/secrets.js) */
-.eggcard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 24px));padding:12px 10px 12px 12px;background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 0 0 1px var(--rule-2),0 20px 40px -14px rgba(20,6,10,.55);transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
+.eggcard{position:fixed;bottom:calc(14px + var(--dock-h,0px));z-index:120;display:grid;align-items:start;width:min(380px,calc(100vw - 24px));transform:translateY(calc(100% + 30px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.05),opacity .4s}
 .eggcard.in{transform:none;opacity:1}
 .eggcard[hidden]{display:none}
 .ec-art svg{width:52px;height:auto;border-radius:3px}
-.ec-top{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:.95rem}.ec-top b{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted);margin-left:6px}
+.ec-top{margin:0 0 2px;font-family:var(--f-poster);font-style:italic;color:var(--red);font-size:.95rem}.ec-top b{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:max(var(--fmin),.8rem);color:var(--muted);margin-left:6px}
 .ec-t{margin:0 0 8px;font-size:.92rem;line-height:1.45;max-height:7.4em;overflow:auto}
 .ec-row{display:flex;gap:6px;flex-wrap:wrap;margin:0}
 .ec-x{border:0!important;background:none!important;min-height:30px!important;padding:2px 8px!important;font-size:1.2rem!important;color:var(--muted)!important}

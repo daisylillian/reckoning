@@ -1,0 +1,102 @@
+/* REHEARSE (games.rehearse, "Dress rehearsal"): one thing on each stage is wrong. Engine: src/features/rehearse.js; pictures: ART.rehearse in
+   src/art/68-rehearse.js. things: four things to look at, each [name, x, y, width, height of the place to tap (300 by 190), and a line on why it is
+   right, "" for the wrong one]; wrong: which one is the mistake (0-based); proof: three bank ids, the first settles it; fix: what it should be;
+   why: why the detail matters; what if: at Stretch, a director does it on purpose. */
+const REHEARSE=[
+{id:"light",act:"1",t:"The engagement dinner",wrong:0,things:[
+  ["The light",112,8,76,44,""],
+  ["The port on the table",20,122,260,18,"They are drinking port to the engagement, so the glasses belong here."],
+  ["The family round the table",28,52,250,68,"All five of them are there, and Gerald is their guest."],
+  ["The picture on the wall",18,26,56,46,"A rich family would have pictures. Nothing in the play is against it."]],
+ proof:["q02","q17","q01"],fix:"Until the Inspector comes, the light is soft and rosy.",
+ why:"The family see themselves in a flattering light. If it is hard and white already, nothing changes when the Inspector walks in, and the audience misses the warning.",
+ whatif:"A director lights the dinner coldly from the start. What would the audience think of the family then?"},
+{id:"year",act:"1",t:"Birling’s speeches",wrong:1,things:[
+  ["The picture of the ship",168,12,112,74,"He talks proudly about the Titanic, so a picture of the ship fits."],
+  ["The calendar",102,14,58,58,""],
+  ["Mr Birling",30,40,62,138,"He is on his feet and doing the talking. That is right for these speeches."],
+  ["The two young men",178,64,92,112,"He is giving Gerald and Eric his advice."]],
+ proof:["q11","q10","q08"],fix:"It is spring 1912. The play was written in 1945, but it is not set then.",
+ why:"The Titanic sank in April 1912, so he can only say this before it sailed. The audience of 1945 knows what he does not, and that is dramatic irony.",
+ whatif:"A director sets the whole play in 1945. What would Birling’s speeches lose?"},
+{id:"room",act:"1",t:"The dining-room",wrong:2,things:[
+  ["The lamp",112,4,76,42,"There is nothing wrong with the lamp. The Birlings can pay for good lighting."],
+  ["Mrs Birling",224,52,48,124,"She stands apart and says little at first. That suits her."],
+  ["The cat in its basket",102,138,90,42,""],
+  ["The picture on the wall",216,24,60,46,"Pictures cost money, and the Birlings like people to see that they have it."]],
+ proof:["q01","q05","q04"],fix:"Good heavy furniture and a decanter of port, and nothing soft.",
+ why:"The room shows what the Birlings can afford. It does not show people who are easy and warm with each other, and we notice that before anybody quarrels.",
+ whatif:"A director makes the room cosy after all. Would we be sorrier for the family, or angrier with them?"},
+{id:"enter",act:"1",t:"The doorbell",wrong:0,things:[
+  ["The man at the door",196,34,64,96,""],
+  ["The doorbell",84,14,78,52,"The bell rings while Birling is still giving his advice. That is right."],
+  ["The maid",148,72,46,100,"Edna answers the door and tells them who it is."],
+  ["Mr Birling",48,54,52,122,"He is in the middle of a speech when he is interrupted."]],
+ proof:["q18","q15","q16"],fix:"He may not be tall, but he should seem solid, and sure of why he has come.",
+ why:"Priestley says that he need not be a big man. What matters is that he takes over the room, although the Birlings are richer and it is their house.",
+ whatif:"A director casts somebody small and very quiet. How could they still take over the room?"},
+{id:"works",act:"1",t:"Birling and Eva Smith",wrong:3,things:[
+  ["The factory in the picture",18,14,116,84,"He owns the works where Eva had her first job in the story."],
+  ["The empty chair",200,112,44,66,"Eva is never seen, so an empty chair can stand for her."],
+  ["The Inspector",240,42,54,134,"He asks the questions, one person at a time."],
+  ["What Mr Birling is wearing",136,30,60,146,""]],
+ proof:["q22","q28","q14"],fix:"He is in evening dress, as he was at dinner. He has no working man’s cap.",
+ why:"He is the owner, and he decides what the workers are paid. His clothes show that before he says a word, and so does the clean, comfortable room.",
+ whatif:"A director lets him keep one thing from his early days in business. What could it be, and what would it tell us?"},
+{id:"ring",act:"2",t:"Sheila and Gerald",wrong:1,things:[
+  ["Sheila",56,66,46,110,"She has heard the whole of Gerald’s story, and she stays to talk to him."],
+  ["The wedding cake",108,56,84,124,""],
+  ["Gerald",190,50,44,126,"He has told the truth at last, and he is about to go out for a walk."],
+  ["The closed door",236,30,60,100,"He has not gone yet, so the door can be shut."]],
+ proof:["q37","q60","q36"],fix:"Sheila hands him back the engagement ring.",
+ why:"Nobody is planning a wedding now. She is not cruel to him. She says that they would have to get to know each other again from the beginning.",
+ whatif:"A director leaves the ring on the table where everybody can see it for the rest of the play. What would it remind us of?"},
+{id:"notice",act:"2",t:"The committee",wrong:0,things:[
+  ["The notice on the wall",98,10,98,68,""],
+  ["The empty chair",88,112,42,66,"It is for the young woman who came to ask for help."],
+  ["Mrs Birling behind the table",148,60,144,118,"She led the committee, and she speaks as if she were judging a case."],
+  ["The Inspector",20,42,56,134,"He goes on asking until she tells him what she did."]],
+ proof:["q41","q04","q39"],fix:"The committee refused to help her.",
+ why:"Mrs Birling did not believe her, and persuaded the others to say no. The charity was there for women in trouble, and it was the last place that Eva could try.",
+ whatif:"A director hangs the names of the committee on the wall for the whole scene. What would we keep noticing?"},
+{id:"father",act:"2",t:"Mrs Birling blames the father",wrong:3,things:[
+  ["Mrs Birling under the lamp",82,38,54,138,"She is the one who is being questioned, so the light belongs on her."],
+  ["Sheila",36,72,42,104,"She is there, and she begs her mother to stop."],
+  ["The Inspector",164,42,56,134,"He lets Mrs Birling go on talking."],
+  ["Eric",232,60,50,116,""]],
+ proof:["q43","q42","q44"],fix:"Eric has gone out, and nobody in the room knows where he is.",
+ why:"She can only say this while he is away. The audience guesses before she does, and waits for him to come through the door.",
+ whatif:"A director lets us see Eric listening outside the door. What would change for the audience?"},
+{id:"drink",act:"3",t:"Eric tells the truth",wrong:1,things:[
+  ["The coins",206,102,30,26,"He stole money from his father’s office, so coins belong in this scene."],
+  ["What there is to drink",144,86,62,42,""],
+  ["Eric under the lamp",84,50,50,126,"It is his turn to be questioned."],
+  ["Mr Birling",14,66,48,106,"He is there, and he is angrier about the money than about anything else."]],
+ proof:["q45","q46","q48"],fix:"Whisky. He asks for a drink before he can begin.",
+ why:"He was drunk on the night when he met her. It helps to explain what he did to her, and it does not excuse it.",
+ whatif:"A director shows Eric filling his glass in every act. What would that tell us about his parents?"},
+{id:"speech",act:"3",t:"The Inspector’s last speech",wrong:2,things:[
+  ["The crowd behind him",4,62,292,44,"He talks about millions of people like Eva, so a director could show a crowd."],
+  ["The family at his feet",8,100,86,80,"They are all there to hear it, except Gerald, who has not come back yet."],
+  ["What he is holding",166,70,54,44,""],
+  ["The light on him",122,2,58,44,"He has the stage to himself, so the light is his."]],
+ proof:["q54","q20","q33"],fix:"His hands are empty. He has not come to arrest anybody.",
+ why:"The law cannot touch most of what they did. He leaves them with a warning about how we should all live, and it is meant for the audience as well.",
+ whatif:"A director turns up the lights on the audience for this speech. What would it feel like to sit there?"},
+{id:"toast",act:"3",t:"It was all a trick",wrong:0,things:[
+  ["Sheila",208,62,46,114,""],
+  ["The telephone",44,78,66,46,"Birling has just used it to check whether there is an Inspector Goole."],
+  ["Mr Birling",118,46,50,130,"He is delighted. He thinks that there will be no scandal now."],
+  ["The pink light",150,6,72,42,"The family feel safe again, so a director could bring the rosy light back."]],
+ proof:["q56","q58","q05"],fix:"Sheila stands apart, and she is not drinking to anything.",
+ why:"Her parents and Gerald think that it is over because nobody can prove it. She remembers what each of them did. Where she stands shows the split in the family.",
+ whatif:"A director puts Sheila and Eric on one side of the stage and the others on the other side. What would we see at once?"},
+{id:"call",act:"3",t:"The last moment",wrong:3,things:[
+  ["The hard light",4,4,60,60,"The easy feeling is over, so the light can be hard again."],
+  ["The table",58,150,184,38,"There is nothing wrong with the table. They have been round it all evening."],
+  ["The family, staring",206,66,86,86,"They are all there, and none of them can speak."],
+  ["What is ringing",96,66,108,84,""]],
+ proof:["q61","q15","q62"],fix:"It is the telephone that rings.",
+ why:"A doorbell brought the Inspector in Act 1. Now a telephone call says that another one is coming. It is all about to begin again, and this time they know what they did.",
+ whatif:"A director lets the telephone ring for a long time before anybody moves. What would the audience be thinking?"}
+];

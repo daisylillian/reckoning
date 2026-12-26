@@ -1,38 +1,44 @@
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-/* the three doors: Learn the play, Practise, The exam */
-const DOORS3=()=>{const due={due:typeof dueToday==="function"?dueToday():0};
- return [
- ["learn","Learn the play","Three acts, eight people, five themes and the world that made them.",[["play","The play"],["people","People"],["ideas","Themes"],["context","Context"],["quotes","Quotes"],["trace","Trace"]]],
- ["practise","Practise","Little and often, so the play is still with you in the exam.",[["games.review","Review today"+(due.due?" ("+due.due+" due)":"")],["games","Games"],["steps","Step by step"],["write","Write"],["soon","Test soon"],["planner","Planner"]]],
- ["exam","The exam","What the marks are for, and how a grade is built.",[["exam","Exam room"],["pastq","Past questions"],["decode","Question decoder"],["models","Model answers"],["organiser","Organiser"]]]]};
-const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
+const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows().find(x=>!/^games(\.review)?$/.test(x[0]));return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
- return [["play","play","Begin the play","Act by act: what happens onstage, the staging and the lines to know"],["people","people","Meet the people","Eight people, one evening, and who changes"],
+ return [["Learn the play",[["play","play","Begin the play","What happens in each act, and how it is staged"],["people","people","Meet the people","Eight people, one evening, and who changes"],
  ["ideas","ideas","The five themes","Responsibility, class, women, young and old, hypocrisy"],["context","context","Context","1912, 1945 and the man who wrote it"],
  ["quotes","quotes","Quotation bank",QB.length+" short lines, each one to look closer at"],["trace","trace","Follow a thread","One person or theme, all the way through"],
- ["glossary","glossary","Glossary","The words for the method"],["steps","steps","Step by step","A calmer route, one small step at a time"],
+ ["glossary","glossary","Glossary","The terms, each with a sentence to borrow"]]],
+ ["Practise",[["steps","steps","Step by step","A calmer route, one small step at a time"],
  ["games.review","review","Review today",due.due?due.due+" due today, then something new":"What you are about to forget, brought back"],["games","games","Games",ng?ng+" ways to practise, from Who said it? to a 1945 poster":"Ways to practise"],
  ["write","write","Write","A thesis, a plan, a paragraph, then make it better"],["soon","soon","I have a test soon","Ten minutes, thirty, or the night before"],
- ["exam","exam","Exam room","Paper 2, Section A: what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and practice ones"],
- ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],
- ["organiser","organiser","Organiser","The whole play on one page"],["planner","planner","Planner","Your weeks between now and the exam"],
- ["book","book","My notebook","Kept lines, notes, seals and your trail"],["classroom","classroom","Classroom","Boards for the front of the room"],
- ["edna","edna","Edna’s list",(EGGS.length||0)+" small secrets hidden in the guide"],["help","help","How to use","Every tool, in a few lines"]]};
+ ["planner","planner","Planner","A calendar from today to the test"],["book","book","My notebook","Everything you keep and write, pinned up"]]],
+ ["Get ready for the exam",[["exam","exam","Exam room","Paper 2, Section A: what each mark is for"],["pastq","pastq","Past questions","Every question since 2017, and what comes up most"],
+ ["decode","decode","Question decoder","Take a question apart before you answer it"],["models","models","Model answers","Paragraphs at different grades, explained"],["day","day","The day itself","Your start time, and when to leave each question"],
+ ["organiser","organiser","Organiser","The whole play on one page"],["classroom","classroom","Classroom","Boards, lessons and sheets for teachers"]]]]};
+/* Brumley at night: a window for every line in the bank, lit once you have looked closer at it (notes.seenEx, kept by Look closer) */
+const townLines=()=>QB.filter(q=>q.ex);
+function townHTML(){if(typeof ART==="undefined"||!ART.town)return "";
+  const seen=nb("seenEx")||{},ls=townLines(),lit=ls.map(q=>!!seen[q.id]),n=lit.filter(Boolean).length,all=n===ls.length;
+  return `<section class="town-sec" aria-label="Brumley at night"><div class="town-pic"><div class="town-w">${ART.town(lit)}</div><div class="town-p">${ART.town(lit,true)}</div></div>
+   <div class="town-t"><p><b>${all?"Every window in Brumley is lit.":n?`${n} of ${ls.length} windows lit.`:"Brumley is dark."}</b> ${all?"You have looked closer at every line in the bank. It is morning, and the people of the town have come out to see.":"Each window is a line from the play. Look closer at the line and its light comes on."}</p>${all?goBtn("games.gap","Keep them alight","sm"):`<button type="button" class="btn sm" data-act="townNext">${n?"Light another":"Light the first"}</button>`}</div></section>`}
+ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&frAllowed(q.act));if(!q){toast("The next windows are in acts you have not read yet.");return}
+  openExplode(q.id,b)};
+/* back from Look closer on the title page: the town is drawn again with the new window lit */
+{const d=$("#dlg");if(d)d.addEventListener("close",()=>{const s=$("#main .town-sec");if(!s)return;const had=document.activeElement&&s.contains(document.activeElement);s.outerHTML=townHTML();const b=$("#main .town-t .btn");if(had&&b)b.focus({preventScroll:true})})}
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
+  let res=resumeTarget();
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["birling","gerald","sheila","sybil","edna","eric","inspector","eva"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the play","play","Three acts, and the chain of events behind them",!res],
+  const nextA=actsRead()?ACTL.find(x=>!U.studied["act."+x.n]):null,nextK=nextA?"act."+nextA.n:"play";   /* once an act is marked as read, the way in is the next one */
+  if(res&&!res.ribbon&&nextA&&/^act\./.test(res.key)&&U.studied[res.key])res=null;   /* finished with, so the next act is the place to go */
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,res&&res.key===nextK?null:nextA?["Go on with the play",nextK,esc(actLabel(nextA.n))+(frAllowed(nextA.n)&&nextA.title?": "+esc(nextA.title):""),!res]:[actsRead()?"Go back over the play":"Begin the play","play","Three acts, and the chain of events behind them",!res],
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
-  const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find"]];
+  const stats=[[nActs,"acts, one evening"],[(CAST.length||PPL.length),"people"],[QB.length,"lines to look closer at"],[EGGS.length,"secrets to find","edna"]];
   return `<section class="book${V.progSeen?" seen":""}" aria-label="Title page">
  <div class="bk-cover">
   <p class="bk-spine" aria-hidden="true"><span>Reckoning</span><i>◆</i><span>An Inspector Calls</span></p>
@@ -42,10 +48,11 @@ VIEWS.home=()=>{
    <p class="bk-sh">Start here</p>
    <div class="bk-run">${run.map(([t,go,d,pri])=>`<button type="button" class="bk-btn exl-btn${pri?" pri":""}" data-go="${go}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
    <ol class="bk-acts" aria-label="The acts">${ACTL.filter(x=>/^\d$/.test(String(x.n))).map(x=>`<li><button type="button" data-go="act.${x.n}"><b>Act ${x.n}</b><i aria-hidden="true"></i><span>${esc(frAllowed(x.n)?x.title||"":"")}</span></button></li>`).join("")}</ol>
+${threeHTML(lot)}
    <p class="bk-sh2" id="exl-who">Who’s reading?</p><span class="seg" role="group" aria-labelledby="exl-who">${segBtns("setYear",S.year,[["10","Year 10"],["11","Year 11"]])}</span>
    <p class="bk-sh2">How much to show</p><span class="seg" role="group" aria-label="How much to show">${showBtns()}</span>
    <p class="note exl-note">${SHOWTIP[S.show]}.</p>
-   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play and looked closer at ${P.looked} of ${QB.filter(q=>q.ex).length} lines</p>`:""}
+   ${P?`<p class="bk-prog">You have opened ${P.acts} of ${P.tot} parts of the play</p>`:""}
    <button type="button" class="btn sm" data-sw-open>Save or move my work</button>
   </div>
  </div>
@@ -55,17 +62,31 @@ VIEWS.home=()=>{
   <h1 class="home-title" data-egg="title">An Inspector Calls</h1>
   <p class="pg-play">A play in three acts, first staged in 1945. This is the English Department’s guide to it.</p>
   <figure class="bk-hero">${coverArt("home")}<figcaption>An evening in spring, 1912, seen from 1945. <span>A house on the hill in Brumley, a lamp in the street, and a visitor on his way.</span></figcaption></figure>
-  <ul class="bk-stats">${stats.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
+  <ul class="bk-stats">${stats.map(([v,l,go])=>go?`<li><button type="button" data-go="${go}"><b>${v}</b><span>${l}</span></button></li>`:`<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul>
   <p class="tp-meta">AQA GCSE English Literature · Paper 2, Section A</p>
   <button type="button" class="lamp" data-egg="lamp" aria-label="A lamp on the sideboard" tabindex="-1">${art("lamp")}</button>
  </div>
 </section>
+${townHTML()}
 <section class="cat-sec" aria-labelledby="cat-h">
- <div class="cat-head">${art("headpiece")}<h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Every door into the play, the exam and your own work.</p></div>
- <ul class="cat">${CATALOGUE().map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul>
+ <div class="cat-head"><h2 class="cat-h" id="cat-h">The ways in</h2><p class="cat-sub">Choose where to start.</p></div>
+ <div class="cat-three">${CATALOGUE().map(([h,l])=>`<section class="cat-g"><h3 class="cat-gh">${h}</h3><ul class="cat">${l.map(([go,e,t,d])=>`<li><button type="button" class="cat-e" data-go="${go}">${artOf("emblem",e)?`<span class="cat-em" aria-hidden="true">${artOf("emblem",e)}</span>`:""}<span class="cat-t"><b>${t}</b><span>${d}</span></span></button></li>`).join("")}</ul></section>`).join("")}</div>
 </section>
   ${lot?panel("lot","Line of the day",`<div class="tp-lot" data-who="${esc(lot.who)}"><div class="tk-body"><p class="lot-strips">${lot.text.split(/\s+/).map(w=>`<span class="lot-w">${esc(w)}</span>`).join(" ")}</p><div class="lot-who" id="lot-who">${lotWhoHTML(lot)}</div><p class="row">${lensBtn(lot.id).replace('class="btn lens"','class="btn sm lens"')}${keepBtn(lot.id).replace('class="btn keep"','class="btn sm keep"')}<button type="button" class="btn sm" data-act="lotNext">Another line</button></p></div></div>`):""}
   ${panel("cast","The cast, in order of appearance",`<ul class="pg-cast">${cast}</ul>`)}`};
+/* ---------- Three for today, on the programme ----------
+   The day's paper, the day's line and one short exam job, the same for everybody. A line is ticked when you open it (the paper when it is
+   corrected). Kept under U.notes.three {d: day, k: [opened], n: evenings finished}. */
+const THREE_JOBS=[["games.heard","Hear one line twice, in 1912 and 1946"],["games.pick","Pick three lines for a past question"],["decode","Take a question apart"],["games.grade","Say what grade a paragraph is"],["games.scales","Weigh up a “how far” question"],["games.pack","Pack eight lines for the exam"],["games.link","Join two lines from different acts"],["games.interrogate","Answer the Inspector"]];
+const threeState=()=>{const t=nb("three")||{};return t.d===dayIndex()?t:{d:dayIndex(),k:[],n:t.n||0}};
+function threeTick(k){const t=threeState();if(t.k.includes(k))return;const x=t.k.concat(k);nbSet("three",{d:t.d,k:x,n:(t.n||0)+(x.length===3?1:0)});save()}
+function threeHTML(lot){const p=epToday(),job=THREE_JOBS[dayIndex()%THREE_JOBS.length];if(p&&epEnd(p))threeTick("paper");
+  const t=threeState(),rows=[p&&["paper","Correct the evening paper",p.h],lnAllDue().length?["line","Say a line from memory",lnAllDue().length+" due today"]:lot&&["line","Look closer at one line","From "+actLabel(lot.act)+". Can you say who speaks it?"],["job","Five minutes for the exam",job[1]]].filter(Boolean);
+  return `<div class="three"><p class="bk-sh2">Three for today</p><ul>${rows.map(([k,h,d])=>{const on=t.k.includes(k);return `<li><button type="button" class="three-b${on?" on":""}" data-act="threeGo" data-k="${k}"><i aria-hidden="true">${on?"✓":""}</i><span><b>${esc(h)}</b><span>${esc(d)}${on?`<span class="sr"> (done today)</span>`:""}</span></span></button></li>`}).join("")}</ul>${t.k.length>=3?`<p class="three-end">That is today done. ${t.n>1?`You have finished ${t.n} evenings.`:"Come back tomorrow for three more."}</p>`:""}</div>`}
+ACT.threeGo=b=>{const k=b.dataset.k,pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));if(k==="paper")return go("games.post");threeTick(k);
+  if(k==="line"&&lnAllDue().length)return go("quotes.learn");
+  if(k==="job")return go(THREE_JOBS[dayIndex()%THREE_JOBS.length][0]);
+  const lot=pool[dayIndex()%pool.length];rerender();if(lot)ACT.explode({dataset:{q:lot.id}})};
 ACT.jump=b=>{const h=document.getElementById(b.dataset.k);if(!h)return;const d=h.closest("details");if(d)d.open=true;(d||h).scrollIntoView({behavior:R.dataset.calm!=null||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 ACT.lotNext=()=>{V.lotN=(V.lotN||0)+1;rerender()};
 /* Whose line is it? The line of the day keeps its speaker back until you name one; the answer is written in on the ticket */

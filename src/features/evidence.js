@@ -28,18 +28,19 @@ VIEW_GAMES.pick=(a,b)=>{
       <span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>
       ${v&&(v.tag||on)?`<div class="pk-v">${v.tag?`<span class="pk-tag pk-${v.k}">${esc(v.tag)}</span> `:""}${v.why?rich(v.why):on?"It could support a point, but it does less for this question than the lines marked above.":""}</div>`:""}</li>`};
   const good=done?chosen.filter(id=>{const k=pkKind(cur,id).k;return k==="best"||k==="alt"}).length:0;
-  const sel=`<label class="qf-f" for="pk-q"><span class="lab">Question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
-  return `${gameHead("Pick the evidence","Eight lines from the guide. Choose the three that would carry an answer to this question, then compare with ours.")}
-  <section class="panel flat pk">
-   <div class="row">${sel}</div>
+  const sel=`<label class="qf-f" for="pk-q"><span class="lab">Try another question</span><select id="pk-q" data-ch="pk-q">${list.map(x=>pqOpt(PQ(x.pq),cur.pq)).join("")}</select></label>`;
+  const tray=[0,1,2].map(i=>{const q=chosen[i]&&QUOTE(chosen[i]);return `<li class="${q?"has":""}">${q?`<span>${qtext(q)}</span><small>${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</small>`:`<small>${["Early in the play","A turning point","Near the end"][i]}?</small>`}</li>`}).join("");
+  return `${gameHead("Pick the evidence","Choose the three lines that you would use to answer the question. Then compare them with ours.")}
+  <section class="panel flat pk"><div class="pk-two"><div class="pk-side">
    ${pqBlock(p)}
+   <ol class="pk-tray" aria-label="Your three lines">${tray}</ol>
    ${done?`<p class="pk-sum" role="status"><b>${good===3?"All three are strong choices.":good?good+" of your three are among the strongest.":"None of your three are among the strongest this time."}</b> ${good<3?"Read why the marked lines work, then try another question.":"Now say how they fit together."}</p>`
          :`<p class="pk-count" aria-live="polite">${chosen.length} of 3 chosen</p>
    <details class="hint"><summary>A hint</summary><p>Look for one line near the start of the play, one at a turning point and one near the end. If the question names more than one person, try a line for each.</p></details>`}
-   <ul class="pk-lines">${shown.map(line).join("")}</ul>
-   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}
    <div class="row">${done?`<button type="button" class="btn" data-act="pkAgain">Choose again</button>`:`<button type="button" class="btn pri" data-act="pkCheck"${chosen.length===3?"":" disabled"}>Compare with ours</button>`}</div>
    ${done?`<h4 class="lh">One sentence that links your three lines to the question</h4>${ta("notes.pick."+cur.pq+".line","Priestley presents … from … to …, so that …",2,"Your sentence")}`:""}
+   ${sel}</div><div><ul class="pk-lines">${shown.map(line).join("")}</ul>
+   ${hidden?`<p class="note">${hidden} more line${hidden===1?" is":"s are"} under wraps while First reading is on.</p>`:""}</div></div>
   </section>
   ${done?nextStep([["Plan this question","Take your three lines into Step by step.",`data-go="steps.essay.${cur.pq}"`],["Another question","Eight new lines to choose from.",`data-act="pkNext"`]]):""}`};
 ACT.pkTog=b=>{const id=V.pkq,st=pkState(id);if(st.done)return;let c=arr(st.c).slice();const k=b.dataset.k;
@@ -64,24 +65,21 @@ function lkRound(L,dir){
   return {L,dir,shown,want,opts:shuffle([want,...fill])}}
 function lkList(){const ok=LK_L.filter(L=>QUOTE(L.a)&&QUOTE(L.b)&&frAllowed(QUOTE(L.a).act)&&frAllowed(QUOTE(L.b).act));
   return shuffle(ok).slice(0,6).map((L,i)=>lkRound(L,i%2?"earlier":"later"))}
-VIEW_GAMES.link=()=>{
-  const st=gstate("link",()=>({list:lkList(),i:0,score:0,ans:null}));
-  if(!st.list.length)return gameHead("Link it","")+empty("Nothing here yet");
-  if(st.i>=st.list.length)return `${gameHead("Link it","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>${st.score===st.list.length?"Every link found. Two linked lines make a strong paragraph, because they cover the play.":"Each pair is worth a paragraph. Play again for different pairs."}</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="link">Play again</button>${goBtn("quotes.echoes","Echoes")}${goBtn("games","All games")}</div></section>`;
-  const r=st.list[st.i],s=QUOTE(r.shown),ans=st.ans;
-  const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${ans!=null?(id===r.want?" right":id===ans?" wrong":""):""}" data-act="lkAns" data-k="${esc(id)}"${ans!=null?" disabled":""}><span class="pk-q">${qtext(q)}</span><span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span></button>`};
-  return `${gameHead("Link it",`Pair ${st.i+1} of ${st.list.length}. Score ${st.score}.`)}<section class="panel flat lk">
-   <figure class="quote game-q"><blockquote class="q-text"><p>${qtext(s)}</p></blockquote><figcaption class="pk-who">${esc(whoName(s.who))}, ${esc(actLabel(s.act))}</figcaption></figure>
-   <p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
-   <div class="choices" role="group">${r.opts.map(opt).join("")}</div>
-   ${ans!=null?`<div class="gfb" role="status"><p><b>${ans===r.want?"Yes.":"Not quite."}</b> <span class="pk-tag pk-best">${esc(r.L.kind||"A link")}</span> ${rich(r.L.how||"")}</p><div class="row">${lensBtn(r.shown)}${lensBtn(r.want)}</div></div>
-   <div class="row"><button type="button" class="btn pri" data-act="lkNext">${st.i+1>=st.list.length?"See my score":"Next pair"}</button></div>`:""}
-  </section>`};
-ACT.lkAns=b=>{const st=GS.link;if(!st||st.ans!=null)return;const r=st.list[st.i];st.ans=b.dataset.k;if(st.ans===r.want)st.score++;rerender()};
-ACT.lkNext=()=>{const st=GS.link;st.i++;st.ans=null;if(st.i>=st.list.length){const p=nb("play.link")||{};nbSet("play.link",{best:Math.max(p.best||0,st.score),plays:(p.plays||0)+1});save()}rerender()};
+/* the two lines are tied together with red thread once you have answered */
+rdDef("link",{title:"Link it",each:"Pair",say:()=>"Priestley plants a line and lets another answer it. Find its partner.",hard:"The three lines have no names or acts to help you.",
+  list:()=>lkList(),right:r=>r.want,
+  q:(r,st)=>{const s=QUOTE(r.shown),done=st.log.length>st.i,at=r.opts.indexOf(r.want),y=(at+.5)/r.opts.length*100;
+   const by=q=>`<span class="pk-who">${esc(whoName(q.who))}, ${esc(actLabel(q.act))}</span>`;
+   const opt=id=>{const q=QUOTE(id);return `<button type="button" class="opt lk-opt${done?(id===r.want?" right":id===st.ans?" wrong":""):""}" data-act="rdAns" data-k="${esc(id)}"${done?" disabled":""}><span class="pk-q">${qtext(q)}</span>${st.hard&&!done?"":by(q)}</button>`};
+   return `<p class="lh lk-ask">${r.dir==="later"?"Which later line does this one set up?":"Which earlier line does this one answer?"}</p>
+   <div class="lk-tie"><figure class="lk-from"><blockquote><p>${qtext(s)}</p></blockquote><figcaption>${by(s)}</figcaption></figure>
+    <svg class="lk-cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${done?`<path d="M0 50C46 ${(50+14)} 52 ${(y+16).toFixed(1)} 100 ${y.toFixed(1)}"/>`:""}</svg>
+    <div class="choices" role="group" aria-label="Three lines">${r.opts.map(opt).join("")}</div></div>
+   ${done?rdFb(st,`<b>${esc(r.L.kind||"A link")}.</b> ${rich(r.L.how||"")}`,lensBtn(r.shown).replace("Look closer","The first line")+lensBtn(r.want).replace("Look closer","Its partner")):""}`},
+  miss:r=>`${qchip(r.shown)} and ${qchip(r.want)}`,more:goBtn("quotes.echoes","Echoes"),
+  end:(st,all)=>`${all?"Every pair tied. ":""}Two linked lines make a strong paragraph, because they cover more than one part of the play.`});
 
 /* ---------- on the hub, under Detective work ---------- */
 gameCards.push(
  ["pick","Pick the evidence","A past question and eight lines. Choose the three that answer it best.",()=>PK_L.length>0,()=>{const n=pkDone();return n?n+" of "+PK_L.length+" done":""}],
  ["link","Link it","Find the earlier or later line that a quotation connects to.",()=>LK_L.length>2,()=>{const b=best("link","best");return b?`Best: ${b}`:""}]);
-{const g=GAME_GROUPS.find(x=>x[0]==="detect");if(g)g[3].unshift("pick","link")}

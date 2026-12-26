@@ -1,0 +1,41 @@
+/* The glossary: every word on the left, one of them open on a card (src/features/words.js) */
+.gl{display:grid;gap:22px 34px;margin-top:6px}
+.gl-top{align-items:center;margin:0 0 6px}.gl-top .inp{flex:0 1 320px;min-width:0}
+.gl-s{margin:0;padding:12px 0 14px;border-top:1px solid var(--rule)}
+.gl-s[hidden],.gl-item[hidden]{display:none}
+.gl-sh{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-family:var(--f-head);font-size:1.16rem;font-weight:500;color:var(--ink)}
+.gl-sym{display:inline-block;flex:none;width:26px;height:26px}.gl-sym svg{display:block;width:100%;height:100%}
+.gl-ws{display:flex;flex-wrap:wrap;gap:7px}
+.gl-item{font:inherit;font-family:var(--f-body);font-size:1rem;line-height:1.25;padding:7px 11px;min-height:34px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.gl-item[data-d="2"]{color:color-mix(in oklab,var(--ink),transparent 28%);background:none}
+.gl-item:hover{border-color:var(--port);color:var(--port)}
+.gl-item[aria-pressed="true"]{background:var(--port);border-color:var(--port);color:var(--card)}
+html .gl.finding .gl-item[data-d="2"]:not([hidden]){display:inline-block!important}
+html .gl.finding .gl-s[data-d="2"]:not([hidden]){display:block!important}
+.gl-rest{margin:4px 0 0}
+.gl-card{position:relative;align-self:start;background:var(--card);border:1px solid var(--ink);padding:20px 22px 16px;outline:1px solid var(--rule);outline-offset:-6px}
+.gl-card.in>*{animation:gl-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gl-in{from{opacity:0;transform:translateY(6px)}}
+html[data-calm] .gl-card.in>*{animation:none}
+@media (prefers-reduced-motion:reduce){.gl-card.in>*{animation:none}}
+.gl-h{display:flex;align-items:center;gap:14px;border-bottom:3px double var(--red);padding-bottom:12px;margin-bottom:12px}
+.gl-h .gl-sym{width:58px;height:58px}
+.gl-g{margin:0;font-family:var(--f-head);font-style:italic;color:var(--red);font-size:.98rem}
+.gl-w{margin:0;font-family:var(--f-head);font-weight:500;font-size:clamp(1.7rem,2.5vw,2.2rem);line-height:1.05;color:var(--ink);overflow-wrap:anywhere;outline:none}
+.gl-def{margin:0 0 12px;font-size:1.06rem;line-height:1.5}
+.gl-l{margin:0 0 4px;font-family:var(--f-lab);font-size:max(var(--fmin,0px),.84rem);font-weight:500;color:var(--muted)}
+.gl-q{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 0;margin:0 0 12px;color:var(--ink);cursor:pointer}
+.gl-qt{display:block;font-family:var(--f-head);font-size:1.18rem;line-height:1.35}.gl-q:hover .gl-qt{color:var(--red)}
+.gl-q small{display:block;color:var(--muted);font-size:max(var(--fmin,0px),.84rem);margin-top:3px}
+.gl-use{margin:0 0 12px;font-size:1rem;line-height:1.5}
+.gl-more{margin:0 0 12px}.gl-more>summary{cursor:pointer;color:var(--muted);font-size:.95rem;min-height:26px}
+.gl-b{margin:0;align-items:center}.gl-pn{margin-left:auto;display:flex;gap:6px}
+@media (min-width:861px){.gl{grid-template-columns:minmax(0,1fr) clamp(320px,33vw,430px)}.gl>.gl-card{position:sticky;top:62px}}
+@media (max-width:860px){.gl-s .gl-card{margin-top:14px}.gl-item{min-height:42px}}
+/* Name the method */
+.tmq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;margin:4px 0 16px}
+.tmq .gl-sym{width:84px;height:84px}
+.tmq-g{margin:0;font-family:var(--f-head);font-style:italic;color:var(--red)}
+.tmq-d{margin:2px 0 8px;font-family:var(--f-head);font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.35;max-width:46ch}
+.tmq-e{margin:0;color:color-mix(in oklab,var(--ink),transparent 14%)}
+@media (max-width:560px){.tmq{grid-template-columns:minmax(0,1fr)}.tmq .gl-sym{width:52px;height:52px}}

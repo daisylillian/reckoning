@@ -1,0 +1,38 @@
+/* ================= TRACE BY SCENE (src/views/12-trace-arcs.js): the thread runs down through a picture of each scene, with its lines beside it ================= */
+.tr-steps{margin-top:16px}
+.tr-steps::before{content:none}
+.tr-scene:not(:last-child)::before{content:"";position:absolute;left:91px;top:20px;bottom:-24px;border-left:2px solid var(--string)}
+.tr-scene{position:relative;display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 26px;align-items:start;margin:0 0 20px}
+.tr-sp{position:relative;display:block;width:100%;margin:0;padding:0 0 6px;background:var(--paper,var(--paper-0));border:0;color:var(--ink);text-align:left;cursor:pointer}
+.tr-pic{display:block;line-height:0;border:1.5px solid var(--ink)}
+.tr-pic svg{display:block;width:100%;height:auto}
+.tr-sp:hover .tr-pic{border-color:var(--red)}
+.tr-st{display:block;margin:6px 0 0;font:600 1.04rem/1.22 var(--f-head)}
+.tr-st small{display:block;font:italic 400 .9rem/1.3 var(--f-body);color:var(--red)}
+.tr-lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tr-scene .tr-step{display:block;padding:10px 0;min-height:0;border-bottom:1px solid var(--rule-2)}
+.tr-scene .tr-step:last-child{border-bottom:0}
+.tr-scene .tr-who{margin:2px 0 0;font:400 .93rem/1.35 var(--f-ui);color:var(--muted)}
+.tr-scene .tr-who b{font-weight:600;color:var(--ink);margin-right:4px}
+@media (min-width:900px){.tr-scene .tr-body{align-items:start}.tr-body>.tr-says{grid-row:1/span 2}}
+@media (max-width:640px){
+ .tr-scene:not(:last-child)::before{content:none}
+ .tr-scene{grid-template-columns:minmax(0,1fr);margin:0 0 12px}
+ .tr-sp{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:0 0 8px}
+ .tr-st{margin:0}
+ .tr-lines{border-top-width:1px}
+}
+/* ================= THE ORGANISER WITH ITS PICTURES (src/views/14-organiser.js, on the screen only) ================= */
+.og-six{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0}
+.og-six li:has(.sn-scn){display:block;padding:0 0 4px;background:none;border:0}
+.og-six .sn-scn{margin-bottom:8px}
+.og-six li:has(.sn-scn) i{left:6px;top:6px}
+.og-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px 34px}
+.og-l li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;margin:0;max-width:none}
+.og-l b{display:block;font:600 1.1rem/1.25 var(--f-head)}
+.og-l p{margin:3px 0 0;line-height:1.42}
+.og-l small{display:block;margin-top:4px;font:italic 400 .95rem/1.3 var(--f-body);color:var(--red)}
+.og-pic{display:block;line-height:0}
+.og-pic .mount{display:block;width:100%!important;max-width:none;margin:0;filter:none}
+.og-pic svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.og-six{grid-template-columns:minmax(0,1fr)!important}.og-six li:has(.sn-scn){display:grid;grid-template-columns:122px minmax(0,1fr);gap:12px;padding:0}.og-six .sn-scn{margin:0;align-self:start}.og-l li{grid-template-columns:64px minmax(0,1fr)}}

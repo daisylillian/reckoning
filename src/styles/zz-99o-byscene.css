@@ -1,0 +1,25 @@
+/* ================= QUOTES, BY SCENE (qsBody in src/views/07-context-quotes.js) ================= */
+.qs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}.qs-bar .qf-count{margin:0 auto 0 0}
+.qs{columns:2;column-gap:36px}
+.qs-s{break-inside:avoid;display:grid;grid-template-columns:158px minmax(0,1fr);gap:0 18px;align-items:start;margin:0 0 16px;padding:12px 0 0;border-top:2px solid var(--ink)}
+.qs-p svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.qs-p h3{margin:6px 0 0;font:600 1.04rem/1.22 var(--f-head);color:var(--ink)}.qs-p small{display:block;font:italic 400 .9rem/1.3 var(--f-body);color:var(--red)}
+.qs-p button{position:relative;width:100%;min-height:64px;padding:0 26px 0 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.qs-p button::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}.qs-p button[aria-expanded="true"]::after{transform:translateY(-20%) rotate(225deg)}
+.qs-l{display:grid}.qs-l[hidden]{display:none}
+.qs .qs-l figure.quote.qs-r{position:relative;display:block;margin:0;padding:6px 74px 6px 0!important;min-height:36px;background:none;box-shadow:none;transform:none;line-height:1.36}
+/* the older look sets a rule above every quotation with !important, so the first row takes its own away the same way */
+.qs .qs-l figure.quote.qs-r:first-child{border-top:0!important;padding-top:0!important;min-height:32px}.qs-hid{border-top:1px solid var(--rule-2)}
+.qs .quote.qs-r::before,.qs .quote.qs-r::after{content:none}
+.qs-r .q-text,.qs-r .q-text p{display:inline;margin:0;padding:0;border:0;background:none;font-size:1.06rem;line-height:1.36;text-align:left}.qs .quote.qs-r:not(.sd) .q-text{text-decoration:none}
+.qs-r .q-meta{display:inline-flex;gap:3px;margin:0 0 0 8px;padding:0;border:0;font-size:max(var(--fmin),.84rem);line-height:1.3;white-space:nowrap}.qs-r .q-where{display:none}
+.qs-r .q-actions{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-wrap:nowrap;gap:2px;margin:0;padding:0;border:0}
+.qs-r .q-actions .btn{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;justify-content:center;font-size:0;gap:0;border-color:transparent;background:none}
+.qs-r .q-actions .btn:hover{border-color:var(--ink)}.qs-r .q-actions .btn svg{width:18px;height:18px;margin:0}.qs-r .q-actions [data-act="copyQ"]{display:none}
+.qs .quote.qs-hid{padding-right:0!important}.qs-h{min-height:26px;padding:0;border:0;background:none;color:var(--ink);font:400 1.06rem/1.5 var(--f-type);text-align:left;cursor:pointer}.qs-h:hover{color:var(--red)}
+@media (max-width:1000px){.qs{columns:1}}
+@media (max-width:640px){
+ .qs-s{grid-template-columns:minmax(0,1fr);gap:4px;margin:0;padding:9px 0;border-top-width:1px}
+ .qs-p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}.qs-p h3{margin:0}
+ .qs .qs-l figure.quote.qs-r{padding:9px 90px 9px 0!important;min-height:44px}.qs-r .q-actions .btn{width:40px;min-width:40px;height:40px}
+}

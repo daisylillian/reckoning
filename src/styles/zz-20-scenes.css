@@ -1,0 +1,37 @@
+/* SCENES (src/art/46-scenes.js): the printed figures standing in the lit plates */
+.st .f-sp{fill:none;stroke:var(--lp-paper);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.st .f-sk{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.st .f-sg{fill:none;stroke:var(--lp-gold);stroke-width:2.2;stroke-linecap:round}
+.st .f-sr{fill:none;stroke:var(--lp-red);stroke-width:1.6;stroke-linecap:round}
+.st .st-ghost{opacity:1}.st .st-ghost .ghost{fill:none;stroke:var(--lp-ink);stroke-width:1.1;stroke-dasharray:3 2.6}
+.st .st-ghost.pale .ghost{stroke:var(--lp-paper)}
+/* BRUMLEY AT NIGHT (src/art/52-town.js), on the title page: always night, in every lighting */
+:root{--tw-sky:#2b1a26;--tw-hill:#3c2733;--tw-ink:#150a11;--tw-off:#4d3644}
+:root:is([data-theme="hard"],[data-theme="light"]){--tw-sky:#1d2440;--tw-hill:#2c355a;--tw-ink:#0c0d14;--tw-off:#414b74}
+:root:is([data-theme="black"],[data-theme="dark"]){--tw-sky:#1a1c30;--tw-hill:#272a45;--tw-ink:#08080f;--tw-off:#3b3f60}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--tw-sky:#1a1c30;--tw-hill:#272a45;--tw-ink:#08080f;--tw-off:#3b3f60}}
+svg.town{display:block;width:100%;height:auto}
+.town .ts{fill:var(--tw-sky)}.town .th{fill:var(--tw-hill)}.town .tk{fill:var(--tw-ink)}.town .tu{fill:var(--tw-off)}
+.town .tm2{fill:color-mix(in oklab,var(--tw-hill),var(--tw-off) 45%)}.town .tp{fill:#f3e6cf}.town .tg{fill:#f0b94e}.town .tr{fill:#b8303f}.town .td{fill:var(--tw-hill)}.town .tm{fill:#f3e6cf;opacity:.14}.town .tl{fill:none;stroke:var(--tw-ink);stroke-linecap:round}
+.town .smk{animation:lt-smoke 13s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.view:not(.still) .town .tw.on{animation:lt-on .6s ease-out both;animation-delay:calc(.3s + var(--i,0)*.09s)}
+html[data-calm] .town :is(.smk,.tw){animation:none!important}
+@media (prefers-reduced-motion:reduce){.town :is(.smk,.tw){animation:none!important}}
+.town-sec{margin:18px 0 26px}
+.town-pic{border:1px solid var(--rule);line-height:0}
+.town-p{display:none}
+.town-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:9px 2px 0}
+.town-t p{margin:0;font-family:var(--f-body);max-width:none;color:var(--muted)}.town-t b{color:var(--ink)}
+@media (max-width:640px){.town-w{display:none}.town-p{display:block}}
+@media print{.town-sec{display:none}}
+/* the scene on a person's page and a theme's */
+figure.plate.scene{background:none;box-shadow:none;border-radius:0;overflow:visible}
+figure.plate.scene svg{border-radius:1px;box-shadow:0 0 0 1px color-mix(in oklab,var(--ink),transparent 82%)}
+figure.plate.scene figcaption{font-family:var(--f-body);font-size:.92rem;line-height:1.45;color:var(--muted);padding:8px 2px 0;max-width:52ch}
+figure.plate.scene:hover{transform:none}
+figure.plate.scene.side{width:min(46%,430px);margin:2px 0 14px 30px}
+.person-top figure.plate.scene{flex:0 1 420px;margin:0}
+@media (min-width:900px){.person-top{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,400px);gap:20px 26px;align-items:start}.person-top .mount.big{width:140px}}
+@media (max-width:899px){.person-top figure.plate.scene{grid-column:1/-1;flex-basis:100%}}
+@media (max-width:640px){figure.plate.scene.side{float:none;width:100%;margin:0 0 16px}}
+.idea-card .idea-pl svg.st-scene,.cards.ideas .idea-card .idea-pl svg.st-scene{height:auto;width:100%}

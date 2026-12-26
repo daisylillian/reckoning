@@ -1,0 +1,67 @@
+/* THE EXAM ROOM: the paper as tickets, the levels as a staircase, past questions two to a row, and what has come up on one thread */
+.tix{--t:var(--ink);display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.tix i{width:22px;height:14px;background:var(--t);-webkit-mask:radial-gradient(circle 3px at 0 50%,#0000 98%,#000),radial-gradient(circle 3px at 100% 50%,#0000 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 3px at 0 50%,#0000 98%,#000) intersect,radial-gradient(circle 3px at 100% 50%,#0000 98%,#000)}
+.tix.ao-AO1{--t:var(--ao1)}.tix.ao-AO2{--t:var(--ao2)}.tix.ao-AO3{--t:var(--ao3)}.tix.ao-AO4{--t:var(--ao4)}
+.pap{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0;background:var(--card);border:1px solid var(--rule-2)}
+.pap-s{position:relative;padding:14px 22px 14px}
+.pap-s+.pap-s{border-left:2px dotted var(--rule-2)}
+.pap-n{margin:0;color:var(--red);font-family:var(--f-poster);font-style:italic}
+.pap-s h4{margin:0 0 10px;font-family:var(--f-poster);font-weight:500;font-size:1.5rem;line-height:1.15}
+.pap-s p:last-child{margin:8px 0 0;line-height:1.45}.pap-s p b{display:block;font-family:var(--f-body)}
+.pap-s:not(.on) .tix{--t:color-mix(in oklab,var(--ink),transparent 62%)}
+.pap-s.on .tix{display:inline-flex;margin-right:10px}
+.pap-f{display:flex;flex-wrap:wrap;gap:4px 34px;margin:12px 0 0;max-width:none!important}
+.aoc{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule-2);background:var(--card)}
+.aoc li{margin:0;padding:14px 18px 12px}.aoc li+li{border-left:1px solid var(--rule)}
+.aoc .tix{max-width:152px;min-height:32px;align-content:flex-start}.aoc p{margin:0;line-height:1.45}
+.aoc .aoc-h{display:flex;align-items:baseline;gap:9px;margin:6px 0 4px}.aoc-h b{font-family:var(--f-poster);font-weight:500;font-size:1.45rem;line-height:1.1}.aoc-h span:last-child{margin-left:auto;color:var(--muted);font-size:max(var(--fmin),.92rem);white-space:nowrap}
+/* six stairs */
+.lvst{list-style:none;margin:6px 0 10px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+.lvst li{margin:0;display:flex;flex-direction:column}
+.lvst li>div{padding:0 12px 10px 4px}.lvst p{margin:0;line-height:1.38;font-size:max(var(--fmin),.95rem)}
+.lvst .lvst-k{font-family:var(--f-poster);font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--red)}.lvst-k .kw{font-weight:inherit;color:inherit;background:none}
+.lvst .lvst-m{color:var(--muted);margin:0 0 4px}
+.lvst li>b{display:grid;place-items:start center;height:calc(34px + var(--h) * 25px);padding-top:4px;background:var(--ink);border-top:6px solid var(--string);color:var(--card);font:600 1.15rem/1.2 var(--f-body)}
+.panel.opening .lvst li>b{animation:lv-up .5s calc(var(--h) * .07s) ease-out both}
+@keyframes lv-up{from{transform:scaleY(.2);transform-origin:bottom}}
+/* past questions: the two on one paper stand side by side, as they do in the exam */
+@media (min-width:1000px){
+ .pqy{grid-template-columns:112px minmax(0,1fr);padding:12px 0 10px}
+ .pqy-l{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+ .pqy-l .pqr{display:flex;flex-direction:column;gap:6px;margin:0;padding:0}.pqy-l .pqr+.pqr{border-top:0;border-left:1px dotted var(--rule-2);padding-left:34px;margin:0;padding-top:0}
+ .pqy-l .pqr .row{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:auto}.pqy .pqr .pq-q{font-size:1.06rem}
+ .pqy-l .pqr:only-child{grid-column:1/-1}
+}
+/* what has come up */
+.pg-w{overflow-x:auto;margin:4px 0 10px}
+.pg{width:100%;border-collapse:collapse;table-layout:fixed;min-width:760px}
+.pg th,.pg td{padding:0;text-align:center;border:0;background:none}
+.pg thead th{vertical-align:bottom;padding:0 4px 8px;font-family:var(--f-body);font-weight:500;font-size:max(var(--fmin),.86rem);line-height:1.2}
+.pg thead th:first-child{width:92px}
+.pg-f{display:block;width:44px;height:50px;margin:0 auto 5px}.pg-f .mount{display:block;width:44px;filter:none}.pg-f svg{display:block;width:100%;height:100%}.pg-f:has(>svg){width:46px;height:46px;border-radius:50%;overflow:hidden}
+.pg tbody tr{border-top:1px solid var(--rule)}.pg tbody th{height:30px;text-align:left;font:600 1.02rem/1 var(--f-body)}
+.pg td{position:relative;height:30px}
+.pg td.l::before,.pg td.r::after{content:"";position:absolute;top:50%;width:50%;border-top:2px solid var(--string)}.pg td.l::before{left:0}.pg td.r::after{right:0}
+.pg-d{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:28px;margin:auto;padding:0;border:0;background:none;cursor:pointer}
+.pg-d::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--string);transition:transform .15s}
+.pg-d:hover::after{transform:scale(1.3)}.pg-d[aria-pressed="true"]::after{background:var(--paper);box-shadow:0 0 0 4px var(--string)}
+.pg tfoot tr{border-top:2px solid var(--ink)}.pg tfoot td,.pg tfoot th{height:30px;font-family:var(--f-body)}.pg tfoot th{text-align:left;font-weight:400;color:var(--muted)}
+.pg-say{min-height:88px;padding:12px 18px;background:var(--card);border:1px solid var(--rule-2)}.pg-say p{margin:0 0 6px}.pg-say .row{margin:4px 0 0}.pg-say .pq-q{font-size:1.15rem}
+/* context: the cards as a cabinet of small pictures beside the one that is open */
+@media (min-width:1000px){
+ .cx-wrap{grid-template-columns:minmax(0,440px) minmax(0,1fr);}
+ .cx-list ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0}.cx-list li{margin:0}
+ .cx-list .cx-li{min-height:54px;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:5px 7px;border:1px solid var(--rule);background:var(--card);position:relative}
+ .cx-li-t{font-size:max(var(--fmin),.9rem);line-height:1.2}.cx-li small{display:none}.cx-li-m{position:absolute;right:4px;top:4px;width:8px;height:8px}
+ .cx-list .cx-li[aria-current="true"]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+}
+@media (max-width:860px){
+ .pap{grid-template-columns:minmax(0,1fr)}.pap-s+.pap-s{border-left:0;border-top:2px dotted var(--rule-2)}.pap-f{gap:4px 20px}
+ .aoc{grid-template-columns:1fr 1fr}.aoc li+li{border-left:0}.aoc li:nth-child(even){border-left:1px solid var(--rule)}.aoc li:nth-child(n+3){border-top:1px solid var(--rule)}
+ .lvst{grid-template-columns:minmax(0,1fr);gap:10px}.lvst li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start}.lvst li>b{order:-1;height:auto;min-height:44px;place-items:center;padding:0}.lvst li>div{padding:0}
+}
+@media (max-width:460px){.aoc{grid-template-columns:minmax(0,1fr)}.aoc li:nth-child(n){border-left:0}.aoc li+li{border-top:1px solid var(--rule)}}
+html[data-calm] .lvst *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.lvst *{animation:none!important}}
+@media (max-width:640px){.tix{gap:3px}.pap-s.on .tix{display:flex;margin-right:0}.tix i{width:calc((100% - 34px)/12);max-width:22px}}
+.pn-all .tog{font-family:var(--f-ui)}

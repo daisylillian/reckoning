@@ -173,6 +173,23 @@ console.log("6. Wording, entry points and the storage warning");
   await b.page.click('#sw-warn [data-sw="hide"]'); ok(!(await b.page.isVisible("#sw-warn")), "the warning can be hidden");
   await done(b, "blocked storage"); }
 
+console.log("Closing: what was just typed is kept, and nothing old is written back");
+{ const t = await fresh(); const ty = (page, k, v) => page.evaluate(([k, v]) => { let a = document.querySelector("#zz-ta"); if (!a) { a = document.createElement("textarea"); a.id = "zz-ta"; document.querySelector("#main").append(a); } a.dataset.store = "notes." + k; a.value = v; a.dispatchEvent(new Event("input", { bubbles: true })); }, [k, v]);
+  await ty(t.page, "zz1", "typed, then reloaded"); await t.page.reload(); await t.page.waitForTimeout(500);
+  ok((await get(t.page, "rk-u-notes")).zz1 === "typed, then reloaded", "typed and reloaded at once: kept");
+  await ty(t.page, "zz2", "typed, then left"); await t.page.goto("about:blank"); await t.page.goto(URL_); await t.page.waitForTimeout(500);
+  ok((await get(t.page, "rk-u-notes")).zz2 === "typed, then left", "typed and left at once: kept");
+  await ty(t.page, "zz3", "typed, then hidden"); const now = await t.page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); delete document.visibilityState; return localStorage.getItem("rk-u-notes"); });
+  ok(J_(now).zz3 === "typed, then hidden", "hidden (a phone putting the tab away): saved in the same moment");
+  const p2 = await t.ctx.newPage(); await p2.goto(URL_); await p2.waitForTimeout(500); await t.page.waitForTimeout(400); await ty(p2, "zz4", "from the other tab"); await p2.waitForTimeout(500);
+  await t.page.goto("about:blank"); ok((await get(p2, "rk-u-notes")).zz4 === "from the other tab", "a tab with nothing waiting closes without writing over another tab's work");
+  await p2.close(); await t.page.goto(URL_); await t.page.waitForTimeout(500);
+  await openSW(t.page); await pasteImport(t.page, doc(FIL));
+  const was = await t.page.evaluate(() => { document.querySelector('[data-sw="apply"]').click(); const n = localStorage.getItem("rk-u-notes"); let a = document.createElement("textarea"); a.dataset.store = "notes.zz5"; a.value = "too late"; document.querySelector("#main").append(a); a.dispatchEvent(new Event("input", { bubbles: true })); return n; });
+  await t.page.waitForEvent("load").catch(() => {}); await t.page.waitForTimeout(900);
+  const n5 = await get(t.page, "rk-u-notes"); ok(J(n5) === was && n5.lp.z === "extra" && !n5.zz5, "typing in the moment after an import cannot put the old copy back over it");
+  await done(t, "closing"); }
+
 await browser.close();
 console.log(failures ? "\n" + failures + " check(s) FAILED" : "\nAll saved-work checks passed");
 process.exit(failures ? 1 : 0);

@@ -1,0 +1,41 @@
+/* Close work with lines: the claim on its ropes, the clinic, echoes, old line new question */
+.fw-two{display:grid;gap:14px 34px;margin-top:16px}@media (min-width:860px){.fw-two{grid-template-columns:1fr 1fr}}
+.fw-two .gfb{margin:0}.fw-see{margin:8px 0}
+.fw-w{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0;min-height:26px;min-width:24px}
+button.fw-w{cursor:pointer;border-bottom:1px dotted var(--red)}button.fw-w:hover{color:var(--red)}span.fw-w{min-width:0}
+/* the claim hangs from three lines */
+.fw-hang{max-width:1080px;margin:6px auto 0}
+.fw-slips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fw-slip{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;min-height:92px}
+.fw-slip .opt-n{font-family:var(--f-head);font-size:1.22rem;line-height:1.3}.fw-slip:disabled{opacity:1}.fw-slip small{color:var(--muted);font-size:max(var(--fmin,0px),.88rem)}
+.fw-ropes{display:block;width:100%;height:58px}.fw-ropes path{fill:none;stroke:var(--red);stroke-width:2.4;vector-effect:non-scaling-stroke}
+.fw-claim{margin:0 auto;max-width:78%;padding:16px 26px 18px;background:#29121a;color:#fbf4e6;font-family:var(--f-head);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.3;text-align:center;transform-origin:50% 0;border:1px solid var(--gilt)}
+.fw-hang.cut .fw-claim{transition:none;animation:fw-drop .7s cubic-bezier(.3,1.5,.5,1) both}
+.fw-hang.c0 .fw-claim{--tilt-to:-2.2deg;transform-origin:78% 0}.fw-hang.c1 .fw-claim{--tilt-to:0deg;--fall:5px}.fw-hang.c2 .fw-claim{--tilt-to:2.2deg;transform-origin:22% 0}
+@keyframes fw-drop{from{transform:none}to{transform:translateY(var(--fall,0)) rotate(var(--tilt-to))}}
+.fw-hang.cut+.fw-two{margin-top:34px}
+html[data-calm] .fw-claim{animation:none!important;transform:translateY(var(--fall,0)) rotate(var(--tilt-to,0deg))}
+@media (prefers-reduced-motion:reduce){.fw-hang.cut .fw-claim{animation:none!important;transform:translateY(var(--fall,0)) rotate(var(--tilt-to,0deg))}}
+/* the clinic: a sentence large enough to work on, and a red ring round what goes too far */
+.fw-bad{margin:8px 0 12px;font-family:var(--f-head);font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.45;max-width:26em;word-spacing:.16em}
+.fw-w.over{position:relative;color:var(--red)}.fw-w.over::after{content:"";position:absolute;left:-.2em;right:-.2em;top:.02em;bottom:-.02em;border:2.5px solid var(--red);border-radius:54% 46% 58% 42%/62% 50% 50% 38%;transform:rotate(-2deg);pointer-events:none}
+.fw-w.no{text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:2px;text-underline-offset:.18em}
+.fw-say{max-width:80ch;margin:0;font-size:1.08rem;line-height:1.5}
+.fw-ours{border:1px solid var(--rule-2);background:color-mix(in oklab,var(--gilt),transparent 86%);padding:12px 16px 14px}.fw-ours p{margin:0;font-size:1.1rem;line-height:1.5}.fw-ours .lab{margin-bottom:4px}
+/* echoes: two portraits face each other, and a thread joins what comes back */
+.fw-pair{position:relative;display:grid;gap:18px 60px;margin:0;padding:38px 0 34px}
+.fw-line{margin:0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:center}.fw-line .mount{width:112px}
+.fw-line blockquote{margin:0;padding:0;border:0;background:none}.fw-line blockquote p{margin:0;font-family:var(--f-head);font-size:clamp(1.4rem,2.05vw,2.05rem);line-height:1.4}
+.fw-line figcaption{margin-top:4px;color:var(--muted)}
+.fw-w.echo{color:var(--red)}.fw-one .fw-w.echo{border-bottom:3px solid var(--red)}.fw-w.on{background:color-mix(in oklab,var(--gilt),transparent 58%)}
+.fw-lamp{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:#f0b9b3;color:#29121a}.fw-lamp.hard{background:#fffef4;box-shadow:inset 0 0 0 2px #29121a}.fw-lamp svg{width:74px;height:74px}
+@media (min-width:861px){.fw-pair{grid-template-columns:1fr 1fr;align-items:start}.fw-l1{grid-template-columns:minmax(0,1fr) 112px}.fw-l1>:first-child{order:2}.fw-l1>div{text-align:right}.fw-l1 .mount svg{transform:scaleX(-1)}}
+.fw-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.fw-thread path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:fw-draw 1s ease-out both}
+@keyframes fw-draw{from{stroke-dashoffset:1}}
+html[data-calm] .fw-thread path{animation:none}@media (prefers-reduced-motion:reduce){.fw-thread path{animation:none}}
+.fw-ask{text-align:center;margin:0}
+/* old line, new question */
+.fw-q{margin:4px 0 18px;font-family:var(--f-head);font-weight:600;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.3;color:var(--ink)}
+.fw-one{border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);padding:18px 0}
+@media (max-width:700px){.fw-slips{grid-template-columns:1fr;gap:8px}.fw-ropes{display:none}.fw-slip{min-height:0}.fw-hang{display:flex;flex-direction:column}.fw-claim{order:-1;max-width:none;margin:0 0 12px;animation:none!important;transform:none!important}.fw-line{grid-template-columns:72px minmax(0,1fr);gap:14px}.fw-line .mount,.fw-lamp{width:72px}.fw-lamp{height:72px}.fw-lamp svg{width:48px;height:48px}.fw-pair{padding:14px 0 0;gap:34px}}
+@media print{.fw-w{border:0}}

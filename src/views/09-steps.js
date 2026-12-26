@@ -31,13 +31,14 @@ const sbIdeaChip=k=>`<span class="chip th th-${pcls(k)} sb-idea"><span class="sb
 const sbMount=id=>personArt(id,"sb-mount");
 const sbBy=id=>SBQ.find(q=>q.qid===id);
 const sbSay=t=>("speechSynthesis" in window)?`<button type="button" class="btn sm sbhear" data-act="sbSay" data-t="${esc(t)}" aria-label="Hear it read aloud">Hear it</button>`:"";
-ACT.sbSay=b=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(b.dataset.t||"").replace(/___/g,"blank"));u.lang="en-GB";u.rate=+S.rate||.95;speechSynthesis.speak(u)}catch(e){}};
+/* a line at two speeds, for Look closer and Learn your lines */
+const sbSayTwo=t=>{const h=sbSay(t);return h?`<span class="say2">${h}${h.replace("data-act",`data-r=".6" data-act`).replace("Hear it read aloud","Hear it slowly").replace(">Hear it<",">Slowly<")}</span>`:""};
+ACT.sbSay=b=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(b.dataset.t||"").replace(/___/g,"blank"));u.lang="en-GB";u.rate=b.dataset.r?+b.dataset.r:.95;speechSynthesis.speak(u)}catch(e){}};
 const sbRefocus=sel=>requestAnimationFrame(()=>{const e=document.querySelector(sel);if(e&&!e.disabled)try{e.focus({preventScroll:true})}catch(x){}});
 /* a sentence with [[gaps]]: each gap is a button that shows its word when tapped */
 function sbGaps(text){const t="\u0001";let i=0;const words=[];
   const s=String(text).replace(/\[\[(.+?)\]\]/g,(m,w)=>{words.push(w);return t+(words.length-1)+"\u0002"});
   return rich(s).replace(/\u0001(\d+)\u0002/g,(m,n)=>`<button type="button" class="sbgap" data-act="sbGap" data-w="${esc(words[+n])}" aria-pressed="false" aria-label="Blank. Tap to show the word.">______</button>`)}
-const sbPlainGap=text=>String(text).replace(/\[\[(.+?)\]\]/g,"$1");
 ACT.sbGap=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=on?b.dataset.w:"______";b.classList.toggle("shown",on);b.setAttribute("aria-label",on?"Word shown. Tap to hide it.":"Blank. Tap to show the word.")};
 /* Quick check: a multiple choice kept in memory. */
 function sbMC(key,ask,opts,ans,why){const p=V.sb.mc[key],id="sbmc-"+key.replace(/[^\w-]/g,"-");
@@ -48,8 +49,9 @@ ACT.sbRetry=b=>{delete V.sb.mc[b.dataset.k];rerender()};
 function sbBar(cur){const on=sbTeachOn();
   return `<nav class="sbbar" aria-label="Step by step"><ol class="sbdots"><li><button type="button" data-go="steps" class="sbdot sbhome${cur==="start"?" cur":""}" aria-current="${cur==="start"?"page":"false"}" title="The start"><span class="n" aria-hidden="true">⌂</span><span class="t">Start</span></button></li>${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" data-go="steps.${s.id}" class="sbdot${d===3?" done":d?" part":""}${cur===s.id?" cur":""}" aria-current="${cur===s.id?"page":"false"}" title="Step ${s.n}: ${esc(s.t)}${d===3?" (kept)":""}">${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<span class="n" aria-hidden="true">${d===3?"✓":s.n}</span><span class="t">${esc(s.t)}</span></button></li>`}).join("")}</ol><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${on}">Teachers</button></nav>`}
 ACT.sbTeach=()=>{sbPut("teach",!sbTeachOn());save();rerender();sbRefocus(".sbteach");toast(sbTeachOn()?"Teacher notes are on":"Teacher notes are off")};
-function sbHead(st){return `<header class="sbhead head">${artOf("sbs",st.id)?`<span class="sbhead-ic" aria-hidden="true">${artOf("sbs",st.id)}</span>`:`<div class="sbnum" aria-hidden="true">${st.n}</div>`}<div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
-  <div class="sbshort"><p class="lab">In short</p><p class="sbsl">${st.short.map(s=>`<span>${esc(s)}</span>`).join(" ")}</p>${sbSay(st.short.join(" "))}</div>`}
+/* deep: past the first page of a step, so the heading is small and the introduction is not said again */
+function sbHead(st,deep){return `<header class="sbhead head${deep?" sbdeep":""}">${artOf("sbs",st.id)?`<span class="sbhead-ic" aria-hidden="true">${artOf("sbs",st.id)}</span>`:`<div class="sbnum" aria-hidden="true">${st.n}</div>`}<div class="sbht"><p class="sbkick">Step ${st.n} of ${SBST.length}</p><h2 class="h2" id="sb-h" tabindex="-1">${esc(st.h)}</h2><p class="lede">${esc(st.goal)}</p></div></header>
+  ${deep?"":`<div class="sbshort"><p class="lab">In short</p><p class="sbsl">${st.short.map(s=>`<span>${esc(s)}</span>`).join(" ")}</p>${sbSay(st.short.join(" "))}</div>`}`}
 function sbWords(st,extra){const w=arr(st.words).concat(arr(extra));return w.length?fold("Words to know",`<dl class="sbwords">${w.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`,{cls:"sbfold"}):""}
 function sbFoot(st){const c=sbCk(st.id),i=SBST.indexOf(st),prev=SBST[i-1],next=SBST[i+1],all=sbDone(st.id)===3;
   const tick=(j,s)=>`<button type="button" class="sbtick" data-act="sbChk" data-k="${st.id}:${j}" aria-pressed="${!!c[j]}"><i aria-hidden="true"></i><span>${esc(s)}</span></button>`;
@@ -65,42 +67,40 @@ const sbPage=(body,cur)=>`<div class="sbv" data-sb="${esc(cur)}">${sbBar(cur)}${
 /* ---------- start ---------- */
 /* Laid out like Hereafter's start (title with a line from the play and a drawing, In short, five tickets in a row, the grade,
    the examiner and the levels side by side, teacher notes), drawn in this site's own stamps and type. */
-const SB_LEVELS=[["m","The core. Everyone learns this first."],["u","Learn this next. It helps you move up."],["x","For pupils working towards a 5."]];
 function sbStart(){const last=sbN("last"),lastOK=last&&/^steps\.[a-z]/.test(last)&&last!=="steps"&&last!=="steps.teachers";
   const nextStep=SBST.find(s=>sbDone(s.id)<3);
-  const aim=[[1,"4","Working towards a 4","Get the core of every step secure.","Shows: Must know. Add Useful when you are ready."],[3,"5","Working towards a 5","More quotations, and a sentence to push each one.","Shows: everything, including Stretch."]];
+  const aim=[[1,"4","Working towards a 4","The core of every step. Learn this first.","Shows Must know. Add Useful when you are ready."],[3,"5","Working towards a 5","The core, more quotations, and a question that pushes each one.","Shows everything, up to Stretch."]];
   const ao=arr(EXM.aos),ep=QUOTE("q21");
   return `<header class="sbhero head"><div class="sbhero-t"><p class="sbkick">For grades 3 to 5</p><h2 class="h2" id="sb-h" tabindex="-1">Step by step</h2>
    ${ep?`<blockquote class="sbepi"><p>“${esc(ep.text)}”</p><cite>${esc(whoName(ep.who))}, Act ${ep.act}</cite></blockquote>`:""}
-   <p class="lede">The Inspector takes one person at a time. So can you: the play, the people, the ideas and the quotations in small pieces, then one paragraph of your own.</p></div>
+   <p class="lede">The Inspector takes one person at a time. You can do the same. There are five short steps: the story, the people, the themes, the quotations, and a paragraph of your own.</p>${sbSay("There are five short steps: the story, the people, the themes, the quotations, and a paragraph of your own. Do them in order. Tick the boxes at the end of each step.")}</div>
    ${artOf("sbhero")?`<figure class="sbhero-art${SBST.filter(s=>sbDone(s.id)===3).map(s=>" k-"+s.id).join("")}" aria-hidden="true">${artOf("sbhero")}</figure>`:""}</header>
-  <div class="sbshort sbthree"><p class="lab">In short</p><p class="sbsl"><span>This is a calmer way through An Inspector Calls.</span> <span>There are five steps.</span> <span>Each step has a few things to learn, and three ticks to keep it.</span></p>${sbSay("This is a calmer way through An Inspector Calls. There are five steps. Each step has a few things to learn, and three ticks to keep it.")}</div>
   <section class="sbsec" aria-labelledby="sb-path"><h3 class="ph3" id="sb-path">Your five steps</h3><p class="note">Do them in order. Tick the boxes at the end of each step.</p>
    <ol class="sbpath">${SBST.map(s=>{const d=sbDone(s.id);return `<li><button type="button" class="sbstep${d===3?" done":d?" part":""}" data-go="steps.${s.id}"><span class="n" aria-hidden="true">${s.n}</span>${artOf("sbs",s.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbs",s.id)}</span>`:""}<b>${esc(s.h)}</b><span class="sbgoal">${esc(s.goal)}</span><span class="sbst">${d===3?"Kept":d?d+" of 3 ticked":"Not started"}</span></button></li>`}).join("")}</ol>
    <div class="row sbgo">${nextStep?`<button type="button" class="btn pri big" data-go="steps.${nextStep.id}">${sbDone(nextStep.id)||nextStep.n>1?"Carry on with":"Start with"} Step ${nextStep.n}: ${esc(nextStep.t)} →</button>`:`<button type="button" class="btn pri big" data-go="write.worked">All five kept. Practise a full essay →</button>`}${lastOK?`<button type="button" class="btn" data-go="${esc(last)}">Back to where you were</button>`:""}</div></section>
   <section class="sbsec sbaim" aria-labelledby="sb-aim"><h3 class="ph3" id="sb-aim">Which grade are you working towards?</h3>
    <div class="row" role="group" aria-labelledby="sb-aim">${aim.map(([v,g,t,d,s])=>`<button type="button" class="sbaimc${S.show===v?" on":""}" data-act="setShow" data-v="${v}" aria-pressed="${S.show===v}"><span class="sbg" aria-hidden="true">${g}</span><b>${t}</b><span>${d}</span><small>${s}</small></button>`).join("")}</div>
    <p class="note">This sets Show at the top of the page. You can change it any time.</p></section>
-  <div class="sbtwo">
-   <section class="sbbox sbao" aria-labelledby="sb-ao"><p class="lab">What the examiner wants</p><h3 class="h3" id="sb-ao">Four things</h3>
+  <div class="sbone">
+   <section class="sbbox sbao" aria-labelledby="sb-ao"><h3 class="h3" id="sb-ao">What the examiner wants</h3>
     <ul class="sbaol">${ao.map(a=>{const m=String(a.means||"").split(":");const t=m.length>1?m.slice(1).join(":").trim():String(a.means||"");return `<li><span class="ao-tag">${esc(a.ao)}</span> <span><b>${esc(m.length>1?m[0]:"")}.</b> ${esc(t.charAt(0).toUpperCase()+t.slice(1))} <span class="sbaom">${esc(a.marks)} marks</span></span></li>`}).join("")}</ul>
     <p class="row">${goBtn("exam","What each one looks like →","sm")}</p></section>
-   <section class="sbbox sblev" aria-labelledby="sb-lev"><p class="lab">How Show works</p><h3 class="h3" id="sb-lev">What to learn first</h3>
-    <ul class="sblevs">${SB_LEVELS.map(([t,d])=>`<li>${sbTierBadge(t)}<span>${d}</span></li>`).join("")}</ul>
-    <p class="note">Use Show at the top of the page to choose how much you see.</p></section>
   </div>
   <section class="sbbox sbtcta"><span class="sbtc-em" aria-hidden="true">${artOf("emblem","classroom")}</span><div><h3 class="ph3">Teacher notes</h3><p>A note for each step, a quick diagnosis table and a plan for six sessions, behind the Teachers switch.</p><div class="row"><button type="button" class="tog sbteach" data-act="sbTeach" aria-pressed="${sbTeachOn()}">Teachers</button>${sbTeachOn()?goBtn("steps.teachers","Open the teacher notes","sm"):""}</div></div></section>`}
 
 /* ---------- step 1: the story, ten moments, one on screen ---------- */
+/* the scene drawn for each of the ten moments (65-beats.js) */
+const SB_SCENE={dinner:"1.1",bell:"1.3",sacked:"s.sacked",milwards:"s.milwards",gerald:"1.6",sybil:"2.3",eric:"3.1",speech:"3.3",hoax:"3.5",phone:"3.6"};
 function sbStory(b){const n=Math.min(SBSP.length,Math.max(1,parseInt(b,10)||1)),i=n-1,m=SBSP[i];if(!m)return empty("The story is not written yet");
   const st=sbStep("story"),next=SBSP[i+1],prev=SBSP[i-1];
-  const act=m.act==="end"?"The end":"Act "+m.act;
+  const act=m.acts?m.acts:m.act==="end"?"The end":"Act "+m.act;
   const opts=shuffleStable([(next||prev).t].concat(SBSP.filter(x=>x!==m&&x!==(next||prev)).map(x=>x.t).slice(i%3,i%3+2)),i);
   const ask=next?`Which moment comes next after ‘${esc(m.t)}’?`:`Which moment comes just before ‘${esc(m.t)}’?`;
   const dots=`<ol class="sbspine" aria-label="The ten moments">${SBSP.map((x,k)=>`<li${k&&x.act!==SBSP[k-1].act?` class="newact"`:""}><button type="button" data-go="steps.story.${k+1}" class="sbsp${k===i?" cur":""}" aria-current="${k===i}" aria-label="Moment ${k+1}: ${esc(x.t)}">${artOf("sbm",x.id)?`<span class="sb-ic" aria-hidden="true">${artOf("sbm",x.id)}</span>`:""}<span class="n">${k+1}</span><span class="t">${esc(x.t)}</span></button></li>`).join("")}</ol>`;
-  return sbHead(st)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
-   <article class="sbcard"><p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
-   <p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>
+  const pic=(ART.beat||{})[SB_SCENE[m.id]];
+  return sbHead(st,n>1)+`<section class="sbsec sbmoment" aria-labelledby="sb-m" data-act-n="${esc(m.act)}">${dots}
+   <article class="sbcard${pic?" sb-sc":""}">${pic?`<div class="sb-pic" aria-hidden="true">${pic}</div>`:""}<p class="sbmk">Moment ${n} of ${SBSP.length} · ${esc(act)}</p><h3 class="h3" id="sb-m">${esc(m.t)}</h3>
+   ${pic?"":`<p class="sbmounts" aria-hidden="true">${arr(m.people).map(sbMount).join("")}</p>`}
    <dl class="sbfour"><div><dt>What happens</dt><dd>${cover(rich(m.ev))}${sbSay(m.ev)}</dd></div><div><dt>How the people are</dt><dd>${cover(esc(m.who))}</dd></div><div><dt>Big ideas</dt><dd>${arr(m.idea).map(k=>`<button type="button" class="link sb-idealink" data-go="steps.ideas.${k}">${sbIdeaChip(k)}</button>`).join(" ")}</dd></div><div><dt>One phrase</dt><dd>${QUOTE(m.qid)&&QUOTE(m.qid).ex?`<button type="button" class="iq sbphrase" data-act="explode" data-q="${m.qid}" title="Look closer">“${esc(m.quote)}”</button>`:`<span class="iq">“${esc(m.quote)}”</span>`} <span class="note">${esc(whoName(QUOTE(m.qid).who))}</span>${SBQ.some(q=>q.qid===m.qid)?` ${goBtn("steps.quotes."+m.qid,"Explode it","sm")}`:""}</dd></div></dl>
    <div class="row sbmnav">${prev?goBtn("steps.story."+(n-1),"← "+prev.t,"sm"):""}${next?goBtn("steps.story."+(n+1),next.t+" →","sm pri"):""}</div></article>
    ${sbMC("story"+n,ask,opts,opts.indexOf(next?next.t:prev.t),next?`After ‘${esc(m.t)}’ comes ‘${esc(next.t)}’.`:`The play ends after ‘${esc(prev.t)}’.`)}</section>
@@ -113,7 +113,7 @@ function shuffleStable(a,seed){a=a.slice();for(let k=a.length-1;k>0;k--){const j
 const sbChangeLabel=p=>({yes:"Yes, they change.",no:"No, they do not change.",little:"A little."}[p.change]||"");
 function sbPeople(b){const st=sbStep("people"),cur=SBPE.find(p=>p.id===b);
   if(cur){const P=PERSON(cur.id),i=SBPE.indexOf(cur),prev=SBPE[i-1],next=SBPE[i+1];
-   return sbHead(st)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All seven people</button></p>
+   return sbHead(st,true)+`<section class="sbsec sbperson" aria-labelledby="sb-p" data-who="${esc(cur.id)}"><p class="row"><button type="button" class="btn sm" data-go="steps.people">← All seven people</button></p>
     <article class="sbcard"><div class="sbpt">${personArt(cur.id,"big")}<div><h3 class="h3" id="sb-p">${esc(P?P.name:whoName(cur.id))}</h3>${P&&P.arc?`<p><span class="chip arc arc-${pcls(P.arc)}">${esc(arcLabel[P.arc]||P.arc)}</span></p>`:""}</div></div>
     <dl class="sbfour"><div><dt>Who</dt><dd>${cover(esc(cur.who))}</dd></div><div><dt>What they want</dt><dd>${cover(esc(cur.wants))}</dd></div><div><dt>How they end</dt><dd>${cover(esc(cur.end))}</dd></div><div><dt>Do they change?</dt><dd><b>${esc(sbChangeLabel(cur))}</b> ${esc(cur.how)}</dd></div></dl>
     ${P&&P.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(P,true)}</p>`:""}
@@ -148,7 +148,7 @@ function sbIdeas(b){const st=sbStep("ideas"),cur=SBID.find(x=>x.id===b)||SBID[0]
 /* ---------- step 4: the quotations ---------- */
 function sbQCard(q){const Q=QUOTE(q.qid),d=sbQDone(q.qid);
   return `<li class="sbqc" data-who="${esc(Q.who)}" data-q="${q.qid}"><blockquote class="q-text"><p>${Q.sd?`<i>${esc(Q.text)}</i>`:`“${esc(Q.text)}”`}</p></blockquote><p class="q-meta"><span class="q-who">${esc(whoName(Q.who))}</span> <span class="q-where">${esc(actLabel(Q.act))}</span></p><p class="sbqsay">${cover(esc(q.say))}</p>
-   <p class="sbuse"><span class="lab">Use it for</span> ${q.use.map(u=>sbIdeaChip(u[0])).join(" ")}</p>
+   <p class="sbuse"><span class="lab">Use it for</span> ${[...new Set(q.use.map(u=>u[0]))].map(sbIdeaChip).join(" ")}</p>
    <div class="row"><button type="button" class="btn pri sm" data-go="steps.quotes.${q.qid}">Explode it</button>${sbSay(Q.text)}<span class="sbqd" aria-label="${d} of 3 ticks">${d===3?"Kept":d?d+" of 3":""}</span></div></li>`}
 function sbQuotes(b){const st=sbStep("quotes");if(b&&sbBy(b))return sbQuote(sbBy(b));
   const grp=t=>SBQ.filter(q=>q.tier===t);
@@ -205,7 +205,7 @@ const sbEF=(id,p)=>"notes.sbs."+sbEP(id,p);
 const sbESTAGES=[["read","Read it"],["pick","Pick three"],["write","Write"],["check","Check"]];
 function sbEssayChoose(){const st=sbStep("essay"),all=PQL.concat(PRL),cur=sbEQ();
   return sbHead(st)+`<section class="sbsec" aria-labelledby="sb-eq"><h3 class="ph3" id="sb-eq">Choose a question</h3><p class="note">Pick a past question or a practice question. Your choice is shared with the Write section.</p>
-   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${PRL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
+   <label class="qf-f" for="sb-qsel"><span class="lab">Question</span><select id="sb-qsel" data-ch="sbQ"><option value="">Choose one…</option>${PQL.length?`<optgroup label="Past papers">${PQL.map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}${PRL.length?`<optgroup label="Practice questions (not AQA)">${pqPractice(cur).map(p=>pqOpt(p,cur)).join("")}</optgroup>`:""}</select></label>
    ${cur?`<p class="row">${goBtn("steps.essay."+cur,"Start with this question","pri")}</p>`:""}</section>
   ${fold("Past questions by year",`<ul class="pastqs">${PQL.slice(0,6).map(p=>pqCard(p,goBtn("steps.essay."+p.id,"Start this one","sm pri"))).join("")}</ul><p class="note">${goBtn("pastq","See every past question","sm")}</p>`,{cls:"sbfold"})}
   ${sbWords(st)}${sbFoot(st)}`}

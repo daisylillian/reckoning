@@ -2,9 +2,8 @@
    evidence stamp: one ink, the red thread as the one accent, and gaslight gold only where there is light. The edge is
    hand-printed (a displacement filter, #st-e for emblems and #st-p for plates), with no speckle and no gradient.
    Symbols (S) are drawn in a 64 by 64 box and reused at any size, so the emblems, the plates and the poster motifs
-   are one family. This file replaces the traced screen-prints and overrides the drawn plates of 30-prints.js
-   (ART.cover, era, plate, emblem, page, game, door, motif, headpiece, colophon, ednaCard, poster); the drawing-room
-   banner (ART.stage) and the cast cameos (10-cast.js) stay where they are.
+   are one family. It gives ART.plate (idea.<id>, ctx.<id>), emblem, page, game, symbol and motif. The drawing-room
+   banner is in 30-prints.js, the covers and act plates in 46-plates.js, the cast cameos in 10-cast.js.
    Ink classes (coloured from the lighting's --lp-* tokens in src/styles/67-stamps.css):
    qk ink, qr red, qg gold, qp paper (a knock-out), qgl a soft gold glow; strokes qs ink, qsr red, qsp paper,
    qt the red thread (drawn in once by .an-th). Motion: .an-sw sways, .an-gl breathes; both stop under calm motion. */
@@ -44,6 +43,11 @@
   notebook:()=>R("qk",14,7,36,50,2.5)+R("qp",20,17,22,2.6)+R("qp",20,24,22,2.6)+R("qp",20,31,22,2.6)+R("qp",20,38,14,2.6)+R("qr",42,7,3.4,50),
   /* a theatre ticket, admit one */
   ticket:()=>G("rotate(-10 32 32)",P("qk","M6 18H58V27A5 5 0 0 0 58 37V46H6V37A5 5 0 0 0 6 27Z")+[20,24.5,29,33.5,38,42.5].map(y=>R("qp",18,y,1.6,2.4)).join("")+R("qp",24,25,26,3.4)+R("qp",24,32,18,3.4)+C("qr",12,32,3.2)),
+  /* the Evening Post, the packed case, the wage tin, the gramophone */
+  news:()=>P("qk","M7 13L51 7V53L7 59Z")+P("qp","M11 18L47 13V19L11 24Z")+P("qr","M11 28L27 26V42L11 44Z")+L("qsp","M31 26L47 24M31 31L47 29M31 36L47 34M31 41L47 39M11 49L47 44M11 53L47 48",1.8)+P("qk","M53 11H58V54L53 53Z"),
+  suitcase:()=>`<path class="qs" d="M23 21V14Q23 11 26 11H38Q41 11 41 14V21" stroke-width="4"/>`+R("qk",5,20,54,35,4)+R("qr",15,20,5,35)+R("qr",44,20,5,35)+R("qp",26,31,12,9,1)+R("qg",16,33,3,5)+R("qg",45,33,3,5),
+  tin:()=>R("qk",12,28,40,29,3)+R("qk",9,22,46,9,2)+R("qp",24,25,16,2.4,1)+R("qp",18,37,28,13,1)+L("qs","M23 42H41M23 46H35",1.6)+G("rotate(14 34 11)",E("qg",34,11,9.4,9.4))+L("qs","M34 6V16M30 8H38",1.4),
+  gramophone:()=>P("qr","M31 33Q26 22 12 21Q3 12 9 5Q28 2 40 14Q43 24 36 34Z")+P("qk","M12 21Q3 12 9 5Q15 10 12 21Z")+R("qk",30,31,6,11)+E("qk",36,43,22,4)+R("qk",13,46,46,12,2)+R("qp",18,50,36,2)+L("qs","M59 52H64V46",2.4),
   /* the scales */
   scales:()=>C("qk",32,9,3.6)+R("qk",30.4,11,3.2,40)+P("qk","M20 57H44L41 51H23Z")+G("rotate(-8 32 16)",R("qk",8,14.4,48,3.2,1.6)+L("qs","M11 17L5 37M11 17L17 37M53 17L47 37M53 17L59 37",1.4)+P("qr","M3 37H19A8 8 0 0 1 3 37Z")+P("qk","M45 37H61A8 8 0 0 1 45 37Z")),
   /* tragedy and comedy */
@@ -51,6 +55,8 @@
   /* the empty chair */
   chair:()=>P("qk","M17 5H47V10H44V33H40V10H24V33H20V10H17Z")+R("qk",29,11,6,22)+R("qk",13,32,38,6,1.5)+R("qk",15,38,4.4,22)+R("qk",44.6,38,4.4,22)+R("qk",19,48,26,2.6),
   /* the table lamp with its fringed shade */
+  /* a gas lamp on its bracket, turned up */
+  gasjet:()=>C("qgl an-gl",38,24,24)+R("qk",4,30,6,26,1.5)+P("qk","M10 45H34C37 45 38 43 38 40V38H42V41C42 46 39 49 34 49H10Z")+R("qk",30,35,20,4,1)+P("qp","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z")+L("qs","M31 35C24 27 24 17 31 11H49C56 17 56 27 49 35Z",2.2)+R("qk",32,6,16,5,1)+P("qr","M40 33C33 29 35 22 40 14C45 22 47 29 40 33Z")+P("qg","M40 32C37 30 38 26 40 23C42 26 43 30 40 32Z")+R("qr",10,51,7,3.4,1),
   lamp:()=>C("qgl an-gl",32,24,26)+P("qr","M19 9H45L55 32H9Z")+P("qk","M9 32H55V35.5H9Z")+[12,18,24,30,36,42,48].map(x=>R("qk",x,35,2.4,4)).join("")+R("qk",30.4,38,3.2,13)+P("qk","M19 58C19 53 25 50 32 50S45 53 45 58Z"),
   /* the house on the hill */
   house:()=>P("qk","M15 15H21V24L15 29ZM43 13H49V29L43 24Z")+P("qk","M7 31L32 11L57 31V58H7Z")+[[13,35],[28.5,35],[44,35],[13,46],[44,46]].map(([x,y])=>R("qg",x,y,7,7)).join("")+R("qg",28.5,46,7,12),
@@ -160,13 +166,13 @@
  /* ================= EMBLEMS: one symbol, one ink and the red, on no ground ================= */
  const emb=(b,cls)=>`<svg ${NS} class="st st-emb${cls?" "+cls:""}" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false"><g filter="url(#st-e)">${b}</g></svg>`;
  const EM={play:"stage",people:"bust",ideas:"spool",context:"ship",quotes:"lens",glossary:"books",games:"ticket",write:"nib",soon:"clock",planner:"calendar",
-  exam:"paper",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
+  exam:"paper",day:"hourglass",pastq:"envelope",decode:"key",models:"rosette",organiser:"file",book:"notebook",classroom:"board",teachers:"board",help:"book",edna:"tray",
   steps:"stairs",trace:"caseboard",chain:"chain",learn:"stage",practise:"ticket",examroom:"paper",notebook:"notebook",search:"lens",settings:"sliders",home:"door",review:"review",arcs:"chain"};
  ART.emblem={};for(const k in EM)ART.emblem[k]=emb(S[EM[k]](),"em-"+k);
  ART.page={};for(const k in EM)if(!/^(learn|practise|examroom|notebook|search|settings|home|teachers)$/.test(k))ART.page[k]=ART.emblem[k];
  ART.page.person=ART.emblem.people;ART.page.idea=ART.emblem.ideas;ART.page.act=ART.emblem.play;ART.page.pastq=ART.emblem.pastq;
- const GM={review:"review",who:"masks",gap:"nib",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
-  seat:"chair",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales"};
+ const GM={review:"review",who:"masks",gap:"nib",gas:"gasjet",tf:"scales",pink:"lamp",ransom:"ransom",board:"caseboard",order:"chain",ledger:"coins",interrogate:"trilby",
+  seat:"chair",freeze:"mask",rehearse:"spanner",resolve:"envelope",stairs:"stairs",prints:"print",blackout:"blackout",poster:"sun",cards:"envelope",direct:"stage",grade:"rosette",quiz:"bell",prompt:"book",pick:"file",link:"spool",scales:"scales",post:"news",pack:"suitcase",week:"tin",heard:"gramophone",before:"hourglass",photo:"photo",minute:"flame",road:"signpost",alibi:"paper",word:"ticket",terms:"book"};
  ART.game={};for(const k in GM)ART.game[k]=emb(S[GM[k]](),"em-"+GM[k]);
  ART.symbol={};for(const k in S)ART.symbol[k]=emb(S[k]());
  /* Step by step: a stamp for each of the five steps, one for each of the ten moments (the start page's picture is 48-stepline.js) */
@@ -189,15 +195,6 @@
   W:sq("cameo",{s:2.3,dc:"qgl",dr:72}),
   Y:sq("hourglass",{s:2.2,dc:"qgl",dr:70}),
   H:sq("mask",{s:2.4,dc:"qgl",dr:66})};
- /* each person in a symbol or two */
- const PERS={birling:sq("hat",{x:84,y:92,s:1.9,over:at(146,128,1.2,S.glass()),dc:"qgl",dr:70}),
-  sybil:sq("gavel",{s:2.1,dc:"qgl",dr:66}),
-  sheila:sq("ring",{s:2.3,dc:"qgl",dr:66,over:TH("M26 172Q60 150 100 160T176 150",2.4,1)}),
-  gerald:sq("coupe",{y:96,s:2.2,dc:"qgl",dr:66}),
-  eric:sq("tumbler",{x:84,s:1.9,over:at(150,140,.9,S.coins()),dc:"qgl",dr:66}),
-  inspector:sq("photo",{x:88,s:2,over:at(146,138,1.1,S.lens(),-10),dc:"qgl",dr:70}),
-  eva:plate(200,200,disc(100,92,58,"qgl")+at(100,98,2.2,S.chair())+`<path class="qs st-ghost" d="M100 34c9 0 14 7 14 15s-4 14-8 16c10 2 20 8 22 22H72c2-14 12-20 22-22-4-2-8-8-8-16s5-15 14-15z" style="stroke-width:1.8;stroke-dasharray:4 4"/>`),
-  edna:sq("tray",{s:2.3,dc:"qgl",dr:66})};
  /* the context tiles: one symbol, centred for the round crop */
  const CX={titanic:"ship",class:"hat",labour:"factory",vote:"ballot",welfare:"roof",charity:"coins",respect:"mask",unmarried:"ring",service:"tray",written:"nib",
   wars:"poppy",beveridge:"charter","women-war":"spanner",warning:"flame",ww1:"helmet",journey:"signpost",postscripts:"mic",commonwealth:"sun",bradford:"factory",
@@ -205,39 +202,10 @@
  const ctx=k=>plate(200,200,C("qgl",100,100,76)+at(100,100,2.1,S[CX[k]]()),{norule:true,cls:"st-ctx"});
 
  /* the tools, for the picture files that come after this one (47-moments.js) */
- ART.kit={NS,P,C,E,R,L,G,TH,S,at,star};
+ ART.kit={NS,P,C,E,R,L,G,TH,S,at,star,figure};
  ART.plate=ART.plate||{};
  for(const k in IDEA)ART.plate["idea."+k]=IDEA[k];
- for(const k in PERS)ART.plate["collage."+k]=PERS[k];
  for(const k in CX)ART.plate["ctx.c-"+k]=ctx(k);
- ART.plate.chain=sq("chain",{s:2.4,dc:"qgl",dr:66});
- ART.plate.trace=sq("caseboard",{s:2.3,dc:"qgl",dr:66});
- ART.plate.steps=sq("stairs",{s:2.2,dc:"qgl",dr:66});
-
- /* the acts: programme leaves, 200 by 280 */
- const leaf=(b)=>plate(200,280,b,{cls:"st-act"});
- ART.cover=ART.cover||{};
- ART.cover[1]=leaf(glow(100,112,78)+at(100,100,2.3,S.door())+at(100,214,1.15,S.bell())+TH("M100 232Q60 252 40 236",2.4,1));
- ART.cover[2]=leaf(glow(100,124,80)+at(96,120,2.4,S.photo())+at(140,196,1.3,S.lens(),-12));
- ART.cover[3]=leaf(glow(100,128,82)+at(100,128,2.6,S.flame()));
- ART.cover.end=leaf(glow(100,126,82)+at(100,124,2.6,S.phone())+TH("M48 230Q100 200 152 230",2.4,1));
- /* the eras on Context, 300 by 190 */
- const era=b=>plate(300,190,b,{cls:"st-era"});
- ART.era={1912:era(disc(222,62,26,"qg")+at(140,112,2.6,S.ship())),
-  1945:era(at(150,100,2.6,S.sun())+at(46,128,.9,S.house())+at(254,128,.9,S.house())),
-  priestley:era(glow(110,96,62)+at(110,98,2.1,S.mic())+at(212,108,1.5,S.nib(),18)),
-  form:era(glow(150,96,70)+at(150,96,2.4,S.stage())),
-  after:era(glow(150,98,70)+at(150,96,2.3,S.stilts()))};
-
- /* the title page's cover: the house on the hill, the light at the door, a visitor on the path */
- ART.cover.home=plate(300,420,
-  glow(150,190,120)+C("qg",236,78,22)+C("qp",246,72,19)+
-  P("qk","M14 286Q80 262 150 266T286 282V406H14Z")+
-  at(150,196,2.9,S.house())+
-  P("qg st-path","M141 280H159L214 406H86Z")+
-  figure(150,398,76)+
-  `<g data-egg="moon"><circle cx="236" cy="78" r="26" fill="transparent"/></g>`,{cls:"st-cover"});
-
  /* the 1945 poster motifs: inked by the poster's palette (the poster sets --lp-* on its own element) */
  const mot=(name,b)=>({name,svg:`<svg ${NS} class="st st-motif" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${b}</g></svg>`});
  ART.motif={
@@ -253,22 +221,11 @@
   ticket:mot("A night at the theatre",at(100,84,2.4,S.ticket()))
  };
 
- /* the catalogue's headpiece: a double rule and the red thread, the bell at its heart */
- ART.headpiece=`<svg ${NS} class="st headpiece" viewBox="0 0 600 64" aria-hidden="true" focusable="false"><g filter="url(#st-e)">`+R("qk",40,8,520,1.6)+R("qk",40,12,520,.7)+R("qk",40,52,520,.7)+R("qk",40,55,520,1.6)+
-  TH("M60 32C110 14 150 50 200 32S250 18 266 32M334 32C350 46 400 14 450 32S500 50 540 32",2,0)+C("qr",60,32,2.6)+C("qr",540,32,2.6)+at(300,31,.62,S.bell())+`</g></svg>`;
- /* the colophon: the house, small */
- ART.colophon=plate(240,96,P("qk","M10 90Q80 70 120 72T230 86V96H10Z")+at(120,52,1.3,S.house())+C("qg",196,26,8),{cls:"colo",ratio:"xMidYMid slice",norule:true});
- /* the three doors (title page) */
- const band=b=>plate(300,120,b,{cls:"band",ratio:"xMidYMid slice"});
- ART.door={learn:band(glow(150,60,52)+at(150,60,1.4,S.stage())),practise:band(at(96,60,1.2,S.ticket())+at(204,60,1.2,S.bell())+TH("M40 96Q150 70 260 96",2,1)),exam:band(at(110,60,1.25,S.paper())+at(196,60,1.25,S.clock()))};
- ART.ednaCard=emb(S.tray());
- /* the 1945 era plate already carries the sun: no separate poster */
- delete ART.poster;
-
  /* the filters: one stamped edge for small things, one for plates; injected once */
  try{if(!document.getElementById("st-defs")){const d=document.createElement("div");
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="st-e" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="st-pz" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="st-s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter><filter id="st-ss" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter><filter id="st-t" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();

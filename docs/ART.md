@@ -20,7 +20,7 @@ An evening in 1912, seen from 1945, and investigated. Every picture on the site 
 2. **Legibility first.** Text sits on plain paper. Folder tabs, stamps, bags, perforations and pins dress the edges only. Every text pair should meet WCAG AA in every lighting. No automated check does this yet (see Checks).
 3. **Sentence case.** No all-caps labels or eyebrows, anywhere, including stamps.
 
-## The print system (`src/art/30-prints.js`)
+## The print system (`src/art/30-prints.js`: the banner and the figures)
 A print is a paper ground, a printer's keyline, and the drawing on top. Every drawing is built with `print(w, h, body, opts)` and the building blocks in `ART.prints`.
 
 The drawings use two inks plus paper, and a red spot colour that runs through every plate. Each ink is a class, never a colour. `src/styles/66-plates.css` maps each class to a token, and each lighting sets its own tokens, so one drawing serves every lighting.
@@ -60,14 +60,13 @@ The shared defs (the halftone patterns, the glow, the beam and the sky gradients
 | Key | What it draws | Engine reads it with |
 |---|---|---|
 | `ART.cover` | `home` (the title page's poster cover), and `1`, `2`, `3`, `end` (the act plates) | `artOf("cover", k)` |
-| `ART.era` | `1912`, `1945`, `priestley`, `form`, `after` (the plates on Context) | `artOf("era", k)` |
-| `ART.plate` | `collage.<person>` (the person in their scene), `person.<person>` (their things), `idea.<R\|C\|W\|Y\|H>`, `ctx.<id>` (such as `c-titanic`), `trace`, `chain`, `steps` | `artOf("plate", key)` |
+| `ART.plate` | `idea.<R\|C\|W\|Y\|H>`, `ctx.<id>` (such as `c-titanic`), `trace`, `chain`, `steps` | `artOf("plate", key)` |
+| `ART.scene` | `<person>` and `<theme letter>`: the lit scenes, 420 by 250 (`46-scenes.js`). They use `ART.lit`, the tools of `46-plates.js`, and stand the figures of `30-prints.js` in them through `fig()` | `sceneArt(id)` |
+| `ART.town(lit, phone)` | Brumley at night on the title page, a window for each line (`52-town.js`) | `townHTML()` |
 | `ART.page` | route to emblem: the engraving beside a page title (`.head.has-art`) | `artOf("page", route)` |
 | `ART.emblem` | the round emblems for pages, the menu, the doors and the phone dock (`[data-emb]`) | `artOf("emblem", k)` |
 | `ART.game` | game key to the emblem on its ticket (`.gc-e`) | `artOf("game", k)` |
-| `ART.door` | `learn`, `practise`, `exam`: the three doors on the title page | `artOf("door", k)` |
 | `ART.glass` | the port glass for Where you are; it rises with `--lv` (0 to 1) | |
-| `ART.colophon` | the footer band | |
 | `ART.lamp`, `ART.ednaCard` | the table lamp, and Edna's card | |
 | `ART.motif` | the 1945 Labour and union motifs for Make a 1945 poster: `sun`, `door`, `roof`, `sticks`, `shuttle`, `homes`, `flag`, `ballot`, `crowd` | the poster game |
 | `ART.prints` | the building blocks: figures, props, `print()` | |
@@ -115,8 +114,8 @@ Clear reading swaps all of them for Atkinson Hyperlegible. Fallbacks are in the 
 | Masthead: velvet band, plain crest, bell, wordmark, italic subtitle, serif tabs, tools strip | `20-stage.css`, `#mast` in `markup/01-body.html` | Vintage theatre |
 | The phone dock: five buttons at 640 px and below (The play, People, Quotations, Practise, Menu) | `20-stage.css` (`.dock`), `[data-emb]` | Theatre bills |
 | The banner: the drawing room | `ART.stage`, `st-*` | Mid-century interiors |
-| Title page as a 1945 programme: poster cover, price roundel, running order, Your seat, cast, the line of the day as a ticket | `32-programme.css`, `ART.cover.home`, `ART.door` | Vintage programmes; New Yorker covers |
-| Plates for each act, era, person, idea and context card | `ART.cover`, `ART.era`, `ART.plate`, `66-plates.css` | Scrapbook and photo-collage; 1945 Labour posters |
+| Title page as a 1945 programme: poster cover, price roundel, running order, Your seat, cast, the line of the day as a ticket | `32-programme.css`, `ART.cover.home` | Vintage programmes; New Yorker covers |
+| Plates for each act, idea and context card | `ART.cover`, `ART.plate`, `66-plates.css` | Scrapbook and photo-collage; 1945 Labour posters |
 | An engraving beside every page title | `ART.page`, `.head.has-art` | Theatre engravings |
 | Game tickets, each with its emblem | `ART.game`, `.gc-e` | Ticket stubs |
 | The evidence board (chain of events) | `ART.loom`, `65-art.css` | Red thread; a corkboard with pinned photographs |
@@ -147,7 +146,8 @@ The engine marks what prints (`html[data-printing]`, `data-print`). The organise
 - Contrast: there is no automated contrast script in `tools/` yet. Check the text pairs by hand in each lighting before a set goes live.
 
 ## Adding art
-- Draw it in `src/art/30-prints.js` with `print()` and the building blocks. One motif per picture, flat shapes, no faces.
+- Small pictures are stamps: draw them in `src/art/45-stamps.js`, or in a file of their own named after the page (`57-lab.js`, `61-press.js`). One motif per picture, flat shapes, no faces. `30-prints.js` holds only the banner and the figures.
+- A thing for the dinner table in the banner goes in `TB` in `30-prints.js` (about 40 wide, standing on y 0), with its name in `ROOM_WHO` or `ROOM_VIEW` and a sentence in `ROOM_SAY` (`src/features/room.js`), and its selector in `zz-99a-room.css`.
 - Colour by class only (`xk`, `xr`, `xg` and so on). No hex colours in a drawing. A new ink or token goes in `66-plates.css` for every lighting.
 - A new cover, plate, emblem or game drawing goes into the contract, so the engine finds it with `artOf()`.
 - Eva is never drawn.
@@ -160,6 +160,7 @@ The house art since the refinement of 29 Oct 2026. Rules:
 - **Symbols, not scenes**, except the title page and the four act plates, which are lit scenes since 22 Dec 2026 (`src/art/46-plates.js`), in the same ink, red thread and gold light. `S` holds about fifty symbols drawn in a 64 by 64 box (bell, door, photograph, ring, lens, port glass, decanter, telephone, notebook, ticket, scales, masks, empty chair, lamp, house, chain, spool, nib, envelope, calendar, case file, stairs, fingerprint, coins, Labour sun, top hat, trilby, cameo, hourglass, mask on a stick, clock, stage, key, rosette, book, blackboard, tray, cut-out letters, blackout page, case board, ship, factory, ballot box, roof, poppy, charter, spanner, flame, helmet, signpost, microphone, house on stilts, bust). Every emblem, plate and motif is built from them, so the site is one family. `ART.symbol[k]` gives any one as an emblem.
 - **One ink and the red.** Classes: `qk` ink, `qr` red, `qg` gold (light only), `qp` paper knock-out, `qgl` a soft gold disc of light; strokes `qs`, `qsr`, `qsp`; `qt` the red thread, drawn in once (`an-th`). Inks are the lighting's `--lp-*` tokens. Emblems take the page's ink and card; plates stay paper under the black-out.
 - **A hand-printed edge.** Two displacement filters, injected once: `#st-e` for emblems and the cameo silhouettes, `#st-p` for plates and the banner. No speckle, no gradient, no halftone.
+- **The edge on scenes (26 Dec 2026).** Three more filters: `#st-s` for a whole scene (its outer border stays straight), `#st-ss` the same but gentler, `#st-t` for a figure with nothing behind it; `zz-99ye-edge.css` says which picture takes which. A new scene goes inside `<g class="pe">` if it is shown at many sizes, has a CSS border, or its `<svg>` has another filter or a filter animation. Anything that moves without stopping stays outside the filter and is cut by hand with slightly uneven points (the windows in `52-town.js`, the candle in `63-minute.js`). Charts, maps, clocks, coins and threads stay clean.
 - **Plates** (`plate(w, h, body)`): paper, a printer's double rule (outside the filter, so it stays crisp), then the symbols. Squares (200) for ideas, people and context tiles (drawn for the round crop, no rule); programme leaves (200 by 280) for the acts; 300 by 190 for the eras; 300 by 420 for the title-page cover.
 - **Mapping.** Emblems per route in `EM`, per game in `GM`, context tiles in `CX`. To add one: draw a symbol in `S` (64 box, centred on 32, 32), then map it.
 - **One line through a set.** The moments (23 Dec 2026) share a frame of 240 by 132 and the thread enters and leaves every one at the same height (`Y`), so they join up in a row. A new moment must do the same.

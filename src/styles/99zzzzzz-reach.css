@@ -5,7 +5,7 @@
 @media (max-width:1179px),(max-height:480px){
  .reach{position:fixed;left:0;right:0;top:0;z-index:45;display:flex;align-items:stretch;padding:env(safe-area-inset-top,0px) 6px 0;height:calc(46px + env(safe-area-inset-top,0px));background:var(--band);color:var(--band-ink);border-bottom:2px solid var(--band-acc);animation:rc-in .22s ease-out}
  .rc-menu{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:0 10px;text-align:left}
- .rc-m{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+ .rc-m{font-family:var(--f-mono);font-size:max(var(--fmin),.74rem);letter-spacing:.12em;text-transform:uppercase}
  .rc-now{font-family:var(--f-body);font-style:italic;font-size:1rem;opacity:.86;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .reach[data-nomenu] .rc-menu svg,.reach[data-nomenu] .rc-m{display:none}
  .rc-ib{flex:none;width:46px;display:grid;place-items:center}
@@ -22,7 +22,7 @@
  .reach{position:fixed;right:18px;bottom:18px;z-index:44}
  .rc-menu,.rc-ib:not(.rc-top){display:none}
  .reach .rc-top{display:grid;justify-items:center;gap:1px;min-width:52px;padding:8px 6px 6px;background:var(--card);color:var(--ink);border:1px solid var(--ink);font-family:var(--f-body)}
- .rc-t{font-size:.78rem}
+ .rc-t{font-size:max(var(--fmin),.78rem)}
  .reach .rc-top:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 html{scroll-padding-top:calc(var(--mast-v,46px) + 10px)}

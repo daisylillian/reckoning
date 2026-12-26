@@ -1,0 +1,38 @@
+/* ================= THE STRETCH QUESTION, TO ARGUE: src/features/ways.js =================
+   A red thread between the answers, with a knot that the pupil moves. --at is the stop, 0 to 4. */
+.tk{display:grid;gap:14px}
+.tk>*{margin:0}
+.tk-q{font:600 1.35rem/1.35 var(--f-head);color:var(--ink);max-width:46ch;text-wrap:pretty}
+.tk-line{max-width:760px}
+.tk-ends{display:flex;justify-content:space-between;gap:12px;font:600 1rem/1.25 var(--f-ui);color:var(--ink)}
+.tk-ends span{flex:1 1 0;text-align:center;text-wrap:balance}
+.tk-ends span:first-child{text-align:left}
+.tk-ends span:last-child{text-align:right}
+.tk-th{position:relative;height:44px;margin-top:2px}
+.tk-th svg{position:absolute;left:0;top:10px;width:100%;height:24px;overflow:visible}
+.tk-th path{fill:none;stroke:var(--red);stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.tk-th::before,.tk-th::after{content:"";position:absolute;top:15px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.tk-th::before{left:-2px}
+.tk-th::after{right:-2px}
+.tk-knot{position:absolute;z-index:1;top:8px;left:calc(14px + (100% - 28px)*var(--at)/4);width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);border:3px solid var(--card,#fff);outline:2px solid var(--red);box-sizing:border-box;transition:left .28s cubic-bezier(.3,1.3,.5,1)}
+.tk.unset .tk-knot{background:var(--card,#fff)}
+.tk-th input{position:absolute;z-index:2;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:grab}
+.tk-th input:active{cursor:grabbing}
+.tk-th:has(input:focus-visible) .tk-knot{outline-width:4px;outline-offset:2px}
+.tk-say{margin:0;font:italic 400 1.08rem/1.4 var(--f-body);color:var(--ink)}
+.tk-ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 30px}
+.tk-s{transition:opacity .25s ease}
+.tk-s.far{opacity:.74}
+.tk-s .lh{margin:0 0 4px}
+.tk-s ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tk-s li{margin:0;padding:0}
+.tk-w{display:block;margin-top:4px;font-size:.98rem;line-height:1.45;color:var(--muted)}
+.tk .ta{width:100%;max-width:860px;font-size:1.04rem;line-height:1.55}
+.tk-m{max-width:760px;padding:14px 18px;border:1.5px solid var(--ink)}
+.tk-m:focus{outline:none}
+.tk-m .lh{margin:0 0 6px}
+.tk-m p{margin:0 0 8px;font-size:1.06rem;line-height:1.6}
+.tk-m .note{margin:0;font-size:.95rem}
+.tk .row{align-items:center;gap:10px}
+html[data-calm] .tk-knot,html[data-calm] .tk-s{transition:none}
+@media (prefers-reduced-motion:reduce){.tk-knot,.tk-s{transition:none}}

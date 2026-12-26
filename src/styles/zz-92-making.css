@@ -1,0 +1,70 @@
+/* Games that make something, each on one screen: postcards, poster, blackout, pick the evidence, fingerprints */
+/* postcards: picture side and written side */
+.pc-wrap{max-width:560px}
+.pc-face{min-height:0;aspect-ratio:3/2;padding:0;gap:0;overflow:hidden;background:#fbf4e6;color:#29121a;box-shadow:0 0 0 1px var(--rule-2)}
+.pc-front{padding:0;box-shadow:0 0 0 1px var(--rule-2);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.pc-pic{display:block;margin:12px 12px 0;overflow:hidden;min-height:0;position:relative}
+.pc-pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-cap{padding:10px 18px 14px;text-align:center}
+.pc-q{max-width:none;font-family:var(--f-head);font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.3}
+.pc-by{font-family:var(--f-body);color:#654850;margin-top:3px}
+.pc-back{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background-image:none}
+.pc:not(.flip) .pc-back{display:none!important}
+.pc-msg{display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-right:1px solid #b99f8a}
+.pc-back .ta{flex:1;min-height:90px;background:none;border:0;border-bottom:1px solid #cbb7a2;color:#29121a;padding:4px 2px;resize:none}
+.pc-back .ta::placeholder{color:#7a5d62;opacity:1}
+.pc-sig{text-align:left;color:#654850}
+.pc-adr{position:relative;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--f-hand);font-style:italic;font-size:1.12rem}
+.pc-adr p{margin:0;border-bottom:1px solid #cbb7a2;padding:4px 0 2px}
+.pc-st{position:absolute;top:14px;right:14px;width:56px;height:68px;background:#a3192b;outline:3px dotted #fbf4e6;outline-offset:-1px;color:#fff;display:grid;place-items:center;--lp-ink:#fbe9dd;--lp-gold:#a3192b;--lp-paper:#a3192b;--lp-red:#fbe9dd}
+.pc-st svg{width:46px;height:46px}.pc-st b{font:600 .72rem/1 var(--f-body);margin-top:-6px}
+.pc-pm{position:absolute;top:22px;right:44px;width:112px;height:auto;fill:none;stroke:#29121a;stroke-width:1.6;opacity:.72;transform:rotate(-9deg)}
+.pc-pm text{fill:#29121a;stroke:none;font:600 7px var(--f-lab);text-anchor:middle}
+@media screen and (min-width:861px){
+ .pc-wrap{max-width:none;margin:14px 0 12px}
+ .pc{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1120px;margin:0 auto}
+ .pc .pc-front,.pc.flip .pc-front{display:grid}.pc .pc-back,.pc:not(.flip) .pc-back{display:grid!important}
+ .pc-front{transform:rotate(-.6deg)}.pc-back{transform:rotate(.5deg)}
+ .pc.flip .pc-q{background:#29121a;color:transparent;transition:none}
+ .pc-face{max-height:min(370px,52vh);width:100%}
+}
+@media (max-width:560px){.pc-face{aspect-ratio:auto;min-height:330px}.pc-back{grid-template-columns:minmax(0,1fr)}.pc-msg{border-right:0;border-bottom:1px solid #b99f8a}.pc-adr{min-height:112px}}
+.pc-from,.pc-tools{justify-content:center}.pc-from{margin:8px 0 0}
+.pc-rack{margin:22px 0 6px}.pc-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px}
+.pc-mini{flex:0 0 168px;padding:7px 7px 9px;background:#fbf4e6;color:#29121a;border:1px solid var(--rule-2);cursor:pointer;text-align:left;font:inherit}
+.pc-mini span{display:block;height:74px;overflow:hidden;position:relative}.pc-mini svg{position:absolute;inset:0;width:100%;height:100%}
+.pc-mini b{display:block;margin-top:6px;font-weight:400;font-size:.9rem;line-height:1.25}.pc-mini:hover b{color:#a3192b}
+@media print{.pc-face,.pc-front{aspect-ratio:auto;height:105mm}.pc .pc-back,.pc:not(.flip) .pc-back{display:grid!important}.pc .pc-front{display:grid!important}}
+/* the poster beside its controls */
+.pst-two{display:grid;gap:18px 34px}
+.pst-two>.panel{margin:0}
+@media (min-width:861px){.pst-two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.pst-out{position:sticky;top:56px;align-self:start}.pst{max-width:min(420px,calc((100vh - 150px)*.75))}.pst-mots{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.pst-mot span{height:62px}}
+.pst-out .row{justify-content:center;margin-top:10px}
+/* blackout: the page, and what is left of it */
+.bo-two{display:grid;gap:16px 30px}
+.bo-left{margin:0;background:#141014;color:#f3e8d6;padding:20px 24px;min-height:170px;display:flex;flex-direction:column}
+.bo-left .lab{margin:0;color:#c9b9a4}
+.bo-poem{flex:1;margin:12px 0;font-family:var(--f-head);font-size:1.2rem;line-height:1.4;display:grid;align-content:center}
+.bo-poem.few{font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.2}
+.bo-sig{margin:0;text-align:right;font-family:var(--f-hand);font-style:italic;color:#dcb45f}
+.bo-why{margin-top:14px}.bo-side .row{margin-top:12px}
+@media (min-width:861px){.bo-two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.bo-side{position:sticky;top:60px;align-self:start}.bo-line{margin:0 0 5px;line-height:1.75}.bo-page{padding:14px 18px}}
+/* pick the evidence: the question and your three lines on the left, eight to choose from on the right */
+.pk-two{display:grid;gap:14px 34px}
+.pk-tray{list-style:none;counter-reset:pk;margin:12px 0;padding:0;display:grid;gap:8px}
+.pk-tray li{counter-increment:pk;position:relative;min-height:46px;padding:8px 12px 8px 40px;border:1px dashed var(--rule-2);display:grid;align-content:center;line-height:1.3}
+.pk-tray li::before{content:counter(pk);position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:var(--f-head);font-size:1.4rem;color:var(--red)}
+.pk-tray li.has{border-style:solid;border-color:var(--ink);background:var(--card)}
+.pk-tray small{color:var(--muted);font-size:max(var(--fmin,0px),.84rem)}
+.pk-side .pk-count{display:none!important}
+.pk-side .qf-f{margin-top:16px}.pk-side select{max-width:100%;width:100%}
+@media (min-width:861px){.pk-two{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.pk-side{position:sticky;top:60px;align-self:start}.pk-lines{margin-top:0}}
+/* fingerprints: a police record card */
+.fp-card{background:#f4ead6;color:#1d1424;border:1px solid #1d1424;padding:14px 18px 18px;max-width:1080px}
+.fp-card header{display:flex;justify-content:space-between;gap:16px;border-bottom:3px double #1d1424;padding-bottom:8px;font-family:var(--f-head);font-size:1.1rem}
+.fp-card .fp-list{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin-top:14px;border:1px solid #1d1424}
+.fp-card .fp-list li{flex-direction:column;align-items:center;text-align:center;padding:10px 10px 12px;border-right:1px solid #1d1424;color:#1d1424;line-height:1.3;font-size:.95rem}
+.fp-card .fp-list li:last-child{border-right:0}
+.fp-card .fp-ic{width:74px;height:92px;display:block;color:#1d1424;border:1px dashed #a2917a;padding:6px}
+.fp-card .fp-list li.got .fp-ic{color:#7d1424;border-style:solid;border-color:transparent}.fp-card .fp-ic svg{stroke-width:1.5}
+@media (max-width:860px){.fp-card .fp-list{grid-template-columns:1fr 1fr}.fp-card .fp-list li{border-bottom:1px solid #1d1424}}
