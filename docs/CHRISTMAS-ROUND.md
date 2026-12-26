@@ -104,6 +104,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (74) The wireless reads a page aloud; day two and day ten walked through and put right; a second question after every hinge; long sentences at Must know split; newest tools checked by keyboard and in all four lightings.
 - [x] (75) Dress rehearsal (game and board); Trace by scene; the organiser with pictures; New Year resolutions.
 - [x] (76) The running order in Classroom; pictures beside questions in three games; the dust-sheet portrait.
+- [x] (77) Ask me about it; First to last with its scenes; game end pages; games in Search.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
