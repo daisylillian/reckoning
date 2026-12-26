@@ -105,6 +105,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (75) Dress rehearsal (game and board); Trace by scene; the organiser with pictures; New Year resolutions.
 - [x] (76) The running order in Classroom; pictures beside questions in three games; the dust-sheet portrait.
 - [x] (77) Ask me about it; First to last with its scenes; game end pages; games in Search.
+- [x] (78) The AO check rebuilt; the rewrite with its changes marked; scenes in the planner.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
