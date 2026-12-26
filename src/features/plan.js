@@ -22,10 +22,12 @@ const esNow=()=>PLAN_BOXES.some(b=>b[0]===V.esAt)?V.esAt:"stance";
 function esActs(qid){const got=[...new Set(["p1","p2","p3"].flatMap(k=>esIn(esText(qid,k)).map(q=>+q.act)))].sort();
   if(!got.length)return "";const miss=[1,2,3].filter(n=>!got.includes(n)&&frAllowed(n)),j=a=>a.length>1?"Acts "+a.join(" and "):"Act "+a[0];
   return miss.length?`Lines from ${j(got)}. Nothing from ${j(miss)} yet.`:"Lines from every act."}
+/* the scenes a paragraph draws on: up to two, from the lines in it. An empty frame waits for the first */
+const esPics=t=>{const ks=[...new Set(esIn(t).map(q=>gpOf(q.id)))].filter(k=>k&&ART.beat[k]).slice(0,2);return ks.length?ks.map(k=>`<i>${ART.beat[k]}</i>`).join(""):"<i></i>"};
 WRITE_VIEWS.plan=()=>{
   const qid=wqid(),p=PQ(qid),at=esNow(),n=PLAN_BOXES.findIndex(b=>b[0]===at),[k,h,ask,start,push]=PLAN_BOXES[n],para=/^p\d$/.test(k),text=esText(qid,k);
   const list=para?esLines(p):[],show=S.show<2&&!V.esAll?list.filter(q=>q.core).concat(list.filter(q=>!q.core)).slice(0,4).sort((a,b)=>QB.indexOf(a)-QB.indexOf(b)):list;
-  const row=([bk,bh],i)=>{const t=esText(qid,bk);return `<li class="es-i${t?" done":""}"><button type="button" class="es-b" data-act="esGo" data-k="${bk}"${bk===at?' aria-current="true"':""}><b>${esc(bh)}</b><span class="es-pre">${esc(t)}</span></button></li>`};
+  const row=([bk,bh],i)=>{const t=esText(qid,bk);return `<li class="es-i${t?" done":""}"><button type="button" class="es-b" data-act="esGo" data-k="${bk}"${bk===at?' aria-current="true"':""}>${/^p\d$/.test(bk)?`<span class="es-th" aria-hidden="true">${esPics(t)}</span>`:""}<b>${esc(bh)}</b><span class="es-pre">${esc(t)}</span></button></li>`};
   return `${labHead("Essay planner","Plan one answer in six short parts. Five minutes is enough in the exam.")}
   <section class="es" data-print="plan">${qBar("pl-q")}
    <div class="es-two"><div class="es-l"><ol class="es-list" aria-label="Your plan">${PLAN_BOXES.map(row).join("")}</ol><p class="es-acts" role="status">${esActs(qid)}</p></div>
@@ -49,4 +51,4 @@ ACT.esLine=b=>{const q=QUOTE(b.dataset.q),at=esPath(wqid(),esNow()),t=String(nb(
 ACT.planCopy=()=>{const q=wqid(),p=PQ(q);copyText((p?p.q+"\n\n":"")+PLAN_BOXES.map(([k,h])=>h+"\n"+esText(q,k)).join("\n\n"))};
 /* the plan on the left follows the writing on the right */
 document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".es-desk"))return;const b=$('.es-list [aria-current]');if(!b)return;
-  b.querySelector(".es-pre").textContent=t.value.trim();b.closest("li").classList.toggle("done",!!t.value.trim());const a=$(".es-acts"),s=esActs(wqid());if(a&&a.textContent!==s)a.textContent=s});
+  b.querySelector(".es-pre").textContent=t.value.trim();b.closest("li").classList.toggle("done",!!t.value.trim());const th=b.querySelector(".es-th"),pi=th&&esPics(t.value);if(th&&pi.length!==(th.dataset.n|0)){th.dataset.n=pi.length;th.innerHTML=pi}const a=$(".es-acts"),s=esActs(wqid());if(a&&a.textContent!==s)a.textContent=s});

@@ -18,8 +18,8 @@
 .gas-p .st{display:block;width:100%;height:auto;filter:brightness(.16) saturate(.3);transition:filter .7s ease}
 .gas-p::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(255,206,110,.42),transparent 70%);opacity:0;transition:opacity .7s ease;pointer-events:none}
 .gas-t{margin:7px 0 0;font:600 .98rem/1.3 var(--f-head);color:var(--ink);text-wrap:balance}
-.gas-no{font:400 .86rem/1.3 var(--f-ui);color:var(--ink-3,var(--ink-2))}.gas-ask{font:italic 400 .98rem/1.32 var(--f-body)}
-.gas-say{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:var(--ink-2)}
+.gas-no{font:400 .86rem/1.3 var(--f-ui);color:var(--ink-3,var(--muted))}.gas-ask{font:italic 400 .98rem/1.32 var(--f-body)}
+.gas-say{margin:4px 0 0;font-size:.92rem;line-height:1.42;color:var(--muted)}
 .gas-c.on .gas-p .st{filter:none}.gas-c.on .gas-p::after{opacity:1}.gas-c.on .gas-glass{fill:#ffe6a6}.gas-c.on .gas-fl{transform:none}
 .gas-c.late .gas-p .st{filter:brightness(.62) saturate(.6)}.gas-c.late .gas-p{border-style:dashed}.gas-c.late .gas-t{font-weight:500}
 .gas-l:not(:has(.gas-c:not(.on))) .gas-fl{animation:gas-up 1.1s ease-out both}

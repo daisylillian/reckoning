@@ -46,3 +46,16 @@ WRITE_VIEWS.check=()=>{
     <p class="note">An examiner gives marks for ideas and for how well they are explained. Having a word in every colour is not enough by itself.</p></div></div></section>${ok&&!ours?nowUse("check"):""}`};
 ACT.aoScan=()=>{V.aoScan=true;V.aoG="";rerender();const e=$(".aos-next");if(e&&innerWidth<900)e.scrollIntoView({block:"center"})};
 ACT.aoWho=b=>{V.aoG=b.dataset.v;rerender();const e=$(`.aos-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})};
+
+/* ---------- Draft, revise, compare: the rewrite in one piece, with what went in underlined and what came out struck through ---------- */
+function drDiff(a,b){const A=a.trim().split(/\s+/).slice(0,420),B=b.trim().split(/\s+/).slice(0,420),n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[],put=(k,w)=>{const l=out[out.length-1];if(l&&l[0]===k)l[1].push(w);else out.push([k,[w]])};let i=0,j=0;
+  while(i<n||j<m){if(i<n&&j<m&&A[i]===B[j]){put("same",A[i]);i++;j++}else if(i<n&&(j>=m||L[i+1][j]>=L[i][j+1]))put("out",A[i++]);else put("in",B[j++])}
+  return out.map(([k,w])=>[k,w.join(" ")])}
+function drCompare(a,b){const d=drDiff(a,b),x=aoScan(a),y=aoScan(b),low=l=>l.map(w=>w.toLowerCase()),fresh=k=>y[k].filter(w=>!low(x[k]).includes(w.toLowerCase())).slice(0,3),q=w=>`‘${esc(w.toLowerCase())}’`;
+  const got=[[y.quotes.filter(t=>!x.quotes.includes(t)).slice(0,2).map(t=>`“${esc(t)}”`),"evidence"],[fresh("terms").map(q),"how it is written"],[fresh("ctx").map(w=>`‘${esc(w)}’`),"1912 and 1945"],[fresh("hedge").concat(fresh("link")).map(q),"careful and linking words"]].filter(g=>g[0].length);
+  if(!d.some(p=>p[0]!=="same"))return `<p class="note" role="status">The two are the same. Change something first.</p>`;
+  return `<div class="dr-cmp" role="status"><p class="dr-t">${d.map(([k,t])=>k==="same"?esc(t):k==="in"?`<ins>${esc(t)}</ins>`:`<del>${esc(t)}</del>`).join(" ")}</p>
+   <div><p class="lab">New in the rewrite</p>${got.length?`<ul class="list">${got.map(([l,n])=>`<li><b>${upFirst(n)}:</b> ${l.join(", ")}</li>`).join("")}</ul>`:`<p>No new evidence, method or context. Did the move change the idea, or only the wording?</p>`}<p class="note">${x.words} words before, ${y.words} after. Longer is not always better.</p></div></div>`}
+ACT.drCmp=()=>{const q=wqid(),o=nb("drc."+q)||{};if(!String(o.v1||"").trim()||!String(o.v2||"").trim())return toast("Write both versions first.");V.drCmp=q;rerender();const e=$(".dr-cmp");if(e)e.scrollIntoView({block:"nearest"})};

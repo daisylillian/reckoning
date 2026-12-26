@@ -9,7 +9,7 @@
 .stk-l>li:nth-child(2) .stk-g{animation-delay:.07s}.stk-l>li:nth-child(3) .stk-g{animation-delay:.14s}
 .stk-g:hover{border-color:var(--ink)}.stk-l>li:first-child .stk-g{border:2px solid var(--ink)}
 .stk-e svg{display:block;width:40px;height:40px}.stk-g b{font:600 1.1rem/1.2 var(--f-head)}
-.stk-1{display:block;margin-top:2px;font:italic 400 .92rem/1.2 var(--f-body);color:var(--red)}.stk-w{display:block;margin-top:3px;font-size:.92rem;line-height:1.4;color:var(--ink-2)}
+.stk-1{display:block;margin-top:2px;font:italic 400 .92rem/1.2 var(--f-body);color:var(--red)}.stk-w{display:block;margin-top:3px;font-size:.92rem;line-height:1.4;color:var(--muted)}
 @keyframes stk-in{from{opacity:0;transform:translateY(8px)}}
 .stk-top.ghub{display:block;margin:0}.stk-top .ghub-l{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stk-top .ghub-l .gstub{height:100%}
 .ghub-two{display:grid;gap:18px;align-content:start}

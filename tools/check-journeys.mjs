@@ -1258,6 +1258,11 @@ const JOURNEYS = {
     r = await run("Birling says “community and all that nonsense”. The word “nonsense” suggests contempt. In 1945, after two wars, this may sound foolish. By the end of the play he has not changed."); ok(r.on.every(Boolean), "a full paragraph has something in every row");
     await page.click('[data-act="aoWho"][data-v="9"]'); ok(!(await page.$(".aos textarea")) && await page.$(".aos-t .aos-m"), "a model can be looked at the same way"); await page.click('[data-act="aoWho"][data-v=""]'); ok((await page.inputValue(".aos textarea")).startsWith("Birling says"), "and the pupil's own paragraph is still there"); clean(errors); await ctx.close();
   },
+  async "draft, revise, compare: the rewrite is marked, and the planner shows the scene of a line"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "write.drc"); const t = await page.$$(".drc textarea"); await t[0].fill("Birling is selfish. He does not care."); await t[1].fill("Birling is proud. In 1945 this may sound foolish. He does not care.");
+    await page.click('[data-act="drCmp"]'); const seen = k => page.$$eval(".dr-t " + k, l => l.map(x => x.textContent).join(" ")); ok((await seen("del")) === "selfish." && (await seen("ins")) === "proud. In 1945 this may sound foolish.", "what came out and what went in"); ok(/1912 and 1945: ‘1945’/.test(await page.textContent(".dr-cmp")), "and what is new");
+    await goto(page, "write.plan"); await page.click('.es-b[data-k="p1"]'); ok(!(await page.$(".es-th svg")), "the frame waits"); await page.click(".es-q"); ok((await page.$$('.es-b[data-k="p1"] .es-th svg')).length === 1, "a line brings its scene"); clean(errors); await ctx.close();
+  },
   async "New Year resolutions: whose card, then whether they will keep it"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
     for (let i = 0; i < C.RESOLVE.length; i++) {

@@ -26,7 +26,7 @@
 .tk-s .lh{margin:0 0 4px}
 .tk-s ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .tk-s li{margin:0;padding:0}
-.tk-w{display:block;margin-top:4px;font-size:.98rem;line-height:1.45;color:var(--ink-2)}
+.tk-w{display:block;margin-top:4px;font-size:.98rem;line-height:1.45;color:var(--muted)}
 .tk .ta{width:100%;max-width:860px;font-size:1.04rem;line-height:1.55}
 .tk-m{max-width:760px;padding:14px 18px;border:1.5px solid var(--ink)}
 .tk-m:focus{outline:none}

@@ -109,15 +109,15 @@ ACT.upGo=b=>{GS.upg.i+=+b.dataset.d;rerender()};
 WRITE_VIEWS.drc=()=>{
   const qid=wqid(),o=nb("drc."+qid)||{},mv=RVT.find(x=>x.k===o.move);
   const a=o.v1||"",b=o.v2||"";
-  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;const sc=aoScan(s);return `${wcount(s)} words · ${q} quotation${q===1?"":"s"} · ${sc.hedge.length} tentative word${sc.hedge.length===1?"":"s"} · ${sc.ctx.length} context word${sc.ctx.length===1?"":"s"}`};
+  const stat=s=>{const q=[...String(s).matchAll(/[“"«]([^”"»]{2,})[”"»]/g)].length;return `${wcount(s)} words · ${q} quotation${q===1?"":"s"}`};
   return `${labHead("Draft, revise, compare","Write one paragraph. Make it better with one move. Then compare the two, and say what changed.")}
   <section class="panel flat drc">${qBar("dr-q")}
    <div class="drc-two"><div class="drc-step"><h3 class="lh">1. Draft</h3><label class="lab" for="${fid("notes.drc."+qid+".v1")}">Your first go</label>${ta("notes.drc."+qid+".v1","One paragraph, in about ten minutes.",9,"Your draft")}${a?`<p class="note">${stat(a)}</p>`:""}</div>
    <div class="drc-step"><h3 class="lh">2. Revise with one move</h3><div class="row" role="group" aria-label="A move">${RVT.map(m=>`<button type="button" class="tog" data-act="drcMove" data-k="${m.k}" aria-pressed="${o.move===m.k}">${esc(m.h)}</button>`).join("")}</div>${mv?`<p class="note"><b>${esc(mv.h)}:</b> ${rich(mv.t)}</p>`:`<p class="note">Choose one move and do it properly.</p>`}
     <label class="lab" for="${fid("notes.drc."+qid+".v2")}">Your rewritten paragraph</label>${ta("notes.drc."+qid+".v2","Write it again with the move.",6,"Your rewritten paragraph")}${b?`<p class="note">${stat(b)}</p>`:""}</div></div>
-   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b?"":`<p class="note">Write both versions first. They stay side by side, so you can read across.</p>`}
+   <div class="drc-step"><h3 class="lh">3. Compare</h3>${a&&b&&V.drCmp===qid?drCompare(a,b):`<p class="note">Write both versions, then see what you changed.</p>`}<div class="row dr-go"><button type="button" class="btn${V.drCmp===qid&&a&&b?"":" pri"}" data-act="drCmp">${V.drCmp===qid&&a&&b?"Compare again":"Show what I changed"}</button></div>
     <label class="lab" for="${fid("notes.drc."+qid+".why")}">What changed, and is it better?</label>${ta("notes.drc."+qid+".why","One or two sentences.",3,"What changed")}
-    <div class="row">${goBtn("write.check","Scan the rewritten paragraph","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
+    <div class="row">${goBtn("write.check","AO check","sm")}</div></div></section>${a&&b&&String(o.why||"").trim()?nowUse("drc"):""}`};
 ACT.drcMove=b=>{nbSet("drc."+wqid()+".move",b.dataset.k);rerender()};
 
 /* ---------- 45-minute practice: plan, write, check against the clock (timed tasks) ---------- */
@@ -128,7 +128,7 @@ WRITE_VIEWS.timed=()=>{
   <p class="advice-label"><span class="badge lab-note">Advice, not an AQA rule</span> Five minutes to plan, thirty-five to write and five to check is one way to spend it.</p>
   <section class="panel flat timed">${qBar("tm-q")}<div class="tm-two"><div class="tm-r"><div id="tm-dial">${ART.lab?ART.lab.dial(timedUsed()):""}</div><p class="timed-stage" id="timed-stage" role="status" aria-live="polite">${timedStageText()}</p>${clockHTML("timed45",45,"")}</div>
    <div><label class="lab" for="${fid(path)}">Your essay</label>${ta(path,"Plan in the margin or on paper, then write.",15,"Your essay")}
-   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Scan a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></div></div></section>`};
+   <p class="note"><span id="timed-wc">${wcount(txt)}</span> words</p><div class="row">${goBtn("write.check","Check a paragraph","sm")}${goBtn("write.plan","Open the planner","sm")}</div></div></div></section>`};
 const timedUsed=()=>T&&T.id==="timed45"?(45*60-T.left)/60:0;
 function timedStageText(){if(!T||T.id!=="timed45")return "Plan first. Press Start when you are ready.";const used=45*60-T.left,m=used/60;
   return T.left<=0?"Time. Put your pen down.":m<5?"Plan (first five minutes).":m<40?"Write (until about forty minutes).":"Check: spelling, punctuation and one sentence you could sharpen."}
