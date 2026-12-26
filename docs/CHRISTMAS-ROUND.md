@@ -93,7 +93,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (65) Question decoder on the question’s own words; tone notes checked against the stage directions; script order checked.
 - [x] (66) Step by step and Test soon use the drawn scenes; the Planner’s example fortnight.
 - [ ] Next: another fresh look round; a keyboard and screen reader walk of the newest tools; the longest pages.
-- [ ] For the test link at the end (saving code): work saves 0.3 seconds after the last key, and nothing flushes it when the tab closes. A `pagehide` listener that calls `save()` when one is waiting would close the gap.
+- [ ] On the test link since 26 Dec 2026, waiting for Daisy’s yes (saving code): work is saved at once when a tab is closed or hidden, where today the last 0.3 seconds of typing can be lost. Not in `src/` yet, so that main stays the same as live. The change and its six tests are in the project files, `patches/reckoning-save-on-close.patch`: after a yes, `git apply` it, build, run `check:savedwork`, publish live. The trap it guards against: after an import the page must never write its old copy back (`svOff`).
 - [x] (67) Every board opened in Board mode at 1366 and 1920 and put right.
 - [x] (68) Games fit a laptop screen; Stretch starts on Harder; phone filters behind one button.
 - [x] (69) Longest phone pages cut down; model paragraphs for four more past questions.
