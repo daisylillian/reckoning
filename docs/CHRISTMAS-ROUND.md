@@ -102,6 +102,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (72) Stretch questions to argue on every act, person and theme; models open at the pupil’s level; a picture for each past question.
 - [x] (73) Which other line does the fact explain, on every context card; plain cast list; Who changes? redrawn; phone widths checked with plain system lettering too.
 - [x] (74) The wireless reads a page aloud; day two and day ten walked through and put right; a second question after every hinge; long sentences at Must know split; newest tools checked by keyboard and in all four lightings.
+- [x] (75) Dress rehearsal (game and board); Trace by scene; the organiser with pictures; New Year resolutions.
 
 **Code**
 - [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.

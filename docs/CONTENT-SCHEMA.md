@@ -236,6 +236,8 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `tableaux.js` also holds `SCENE_LINES {scene:[quote ids]}`: every line of the bank under one scene of its own act. Add a new line here as well as in `quotes.js`.
 - `ways.js`: `WAYS {page:{on,ev,m}}`, for the `stretch` question of each act, person and theme. `on` is the two or three answers; `ev` has, for each answer, a list of `[quote id, how the line supports it]`; `m` is one good answer of about sixty words, which uses the words of the play and answers the other side.
 - `ctxlines.js`: `CTX_LINES {context id:{q,no,why}}`. `q` is another line that the fact helps to explain, `no` two that it does not, and `why` what the fact adds to the line.
+- `rehearse.js`: `REHEARSE [{id, act, t, things[4 of [name, x, y, width, height, why it is right]], wrong, proof[3 bank ids, the first settles it], fix, why, whatif}]`; the wrong thing has an empty last field.
+- `resolve.js`: `RESOLVE [{id, who, t, clue, keep: yes|no|maybe, qid, why}]`. Invented cards, so no quotations in `t`. Eva has none.
 - `stuck.js`: `STUCK [{id,t,g:[[game,why]]}]`, the buttons at the top of Games. `t` is what a pupil might say; `g` is up to three games, best first.
 - `asks.js`: `ASKS`, one entry for each past question id: `plain` (the question in plain words, ours), and `who` and `idea`, copied exactly from the question, where the decoder could not find them itself. A new past question needs an entry.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
