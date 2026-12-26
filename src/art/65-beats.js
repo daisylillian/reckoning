@@ -6,7 +6,7 @@
  if(typeof ART==="undefined"||!ART.kit||!ART.figIn)return;
  const {NS,P,C,E,R,L,G,S,at}=ART.kit,F=ART.figIn;
  const stripes=[...Array(12)].map((_,i)=>L("qa1",`M${14+i*25} 0V104`,.8)).join(""),pans=[0,1,2,3,4].map(i=>`<rect class="stn-pan" x="${8+i*59}" y="109" width="48" height="13"/>`).join("");
- const sc=(light,back,front,o)=>`<svg ${NS} class="st bts ${light}" viewBox="0 0 300 190" aria-hidden="true" focusable="false">${R("stn-wall",0,0,300,128)}${stripes}${R("stn-dado",0,104,300,24)}${R("qk",0,103,300,1.6)}${pans}${R("stn-floor",0,128,300,62)}${R("qk",0,127,300,2)}${back}${front}</svg>`;
+ const sc=(light,back,front,o)=>`<svg ${NS} class="st bts ${light}" viewBox="0 0 300 190" aria-hidden="true" focusable="false"><g class="pe">${R("stn-wall",0,0,300,128)}${stripes}${R("stn-dado",0,104,300,24)}${R("qk",0,103,300,1.6)}${pans}${R("stn-floor",0,128,300,62)}${R("qk",0,127,300,2)}${back}${front}</g></svg>`;
  const lamp=(x,y)=>L("qs",`M${x} 0V${y-22}`,1.6)+P("qr",`M${x} ${y-24}L${x+30} ${y}H${x-30}Z`)+[...Array(8)].map((_,i)=>R("qk",x-29+i*8,y,1.2,4)).join("");
  const beam=(x,y,w)=>P("stn-glow",`M${x-26} ${y}H${x+26}L${x+w} 190H${x-w}Z`);
  /* the dinner table, seen from the front, with the cloth */

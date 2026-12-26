@@ -5552,6 +5552,19 @@ html[data-calm] :is(.am-g,.am-b){animation:none!important;transition:none!import
 .ns-go .nu-pic svg{display:block;width:100%;height:100%}
 .nu .ns-go:has(.nu-pic){padding-left:72px}
 
+/* THE PRINTED EDGE on every picture (Daisy, 26 Dec 2026): a scene drawn without its own filter takes one here, so all the pictures look printed
+   by the same hand. The filters are in src/art/45-stamps.js.
+   #st-s: a whole scene on its own ground, which keeps its outer border straight. #st-ss: the same, gentler. #st-t: a figure with nothing behind it.
+   On an outer <svg> they work in screen pixels, so the edge is the same at every size. On a <g class="pe"> inside one they work in the drawing's own
+   units, so a thumbnail gets a finer edge: use that for a scene shown at many sizes, one with a CSS border, or one whose svg has another filter.
+   Charts, maps, clocks, coins and threads stay clean, and so does anything that moves without stopping: a filter is worked out for every frame. */
+svg:is(.stn-room,.nb-art,.md-stage,.iv-pic,.tb){filter:url(#st-s)}
+svg:is(.asks,.md-stage.sm),.pe{filter:url(#st-ss)}
+.bt-pic .pe,.am-art .pe{filter:url(#st-s)}
+svg:is(.stn-svg,.sc-svg),.loom-svg .lm-sil,.og-pic svg.ic-idea{filter:url(#st-t)}
+.town-w,.town-p{position:relative}
+svg.tn-top{position:absolute;inset:0;height:100%}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -6329,6 +6342,7 @@ const ART={
   d.innerHTML=`<svg ${NS} id="st-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <filter id="st-e" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="st-p" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="st-pz" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="st-s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter><filter id="st-ss" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter><filter id="st-t" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;document.body.appendChild(d.firstChild)}}catch(e){}
 })();
 
@@ -6349,7 +6363,7 @@ const ART={
  const G=(t,b,c)=>`<g${t?` transform="${t}"`:""}${c?` class="${c}"`:""}>${b}</g>`;
  const TH=(d,w,i)=>`<path class="qt an-th" pathLength="1" style="stroke-width:${w||2.4};--i:${i||0}" d="${d}"/>`;
  let nth=0;
- const plate=(w,h,cls,back,ink,over)=>{const id=++nth;return `<svg ${NS} class="st st-plate st-lit ${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><defs><filter id="st-f-${id}" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect class="qp st-ground" width="${w}" height="${h}"/><g>${back}</g><g filter="url(#st-f-${id})">${ink}</g><g class="st-rule"><rect class="qs" x="7" y="7" width="${w-14}" height="${h-14}" style="stroke-width:1.6"/><rect class="qs" x="11" y="11" width="${w-22}" height="${h-22}" style="stroke-width:.6"/></g>${over||""}</svg>`};
+ const plate=(w,h,cls,back,ink,over)=>{const id=++nth;return `<svg ${NS} class="st st-plate st-lit ${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><defs><filter id="st-f-${id}" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="${w>500?2.8:1.5}" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect class="qp st-ground" width="${w}" height="${h}"/><g>${back}</g><g filter="url(#st-f-${id})">${ink}</g><g class="st-rule"><rect class="qs" x="7" y="7" width="${w-14}" height="${h-14}" style="stroke-width:1.6"/><rect class="qs" x="11" y="11" width="${w-22}" height="${h-22}" style="stroke-width:.6"/></g>${over||""}</svg>`};
  /* a window that comes on in its turn: panes barred in ink */
  const win=(x,y,w,h,i,bars)=>`<g class="lt" style="--i:${i}">${R("qg",x,y,w,h)}</g>`+(bars===0?"":R("qk",f(x+w/2-.6),y,1.2,h)+R("qk",x,f(y+h*.42),w,1.2));
  /* a bare winter tree: a trunk that forks, drawn from a seed so it is the same tree every time */
@@ -6770,14 +6784,17 @@ const ART={
 /* BRUMLEY AT NIGHT (Christmas round, 25 Dec 2026): the town under the Birlings' hill, on the title page. Every window is one
    line of the quotation bank; it comes on when a pupil has looked closer at that line, so the town fills with light as the
    play is learned. ART.town(lit, phone): lit is an array of true and false in bank order. Two layouts of the same buildings,
-   one long street for a laptop and three streets climbing the hill for a phone. Inks as the lit plates (46-plates.js). */
+   one long street for a laptop and three streets climbing the hill for a phone. Inks as the lit plates (46-plates.js).
+   Two drawings, one on the other: the buildings are printed with the rough edge (#st-p) and never move; the windows, the smoke and the
+   people stand on top, because a filter would be worked out again for every frame that moves. The windows are cut by hand instead (cut()). */
 (()=>{
  if(typeof ART==="undefined"||!ART.lit)return;
  const {P,R,C,L,G}=ART.lit;
  /* each building is drawn standing on y=0, and asks for its windows through w(x,y,width,height) */
  const mill=w=>P("tk","M0 0V-58H6V-122H16V-58H34V-104H43V-58H60L60-74L84-58V-74L108-58V-74L132-58V-74L156-58H180V0Z")
-  +R("tk",4,-125,14,5)+R("tk",32,-107,13,5)+G("",P("tm","M11-128C5-142 21-146 15-160S27-174 21-184C37-172 29-160 33-152S21-138 15-128Z"),"smk")
+  +R("tk",4,-125,14,5)+R("tk",32,-107,13,5)
   +[...Array(8)].map((_,i)=>w(8+i*21.5,-49,11,14)+w(8+i*21.5,-26,11,14)).join("");
+ const SMOKE=G("",P("tm","M11-128C5-142 21-146 15-160S27-174 21-184C37-172 29-160 33-152S21-138 15-128Z"),"smk");
  const row=n=>w=>[...Array(n)].map((_,i)=>{const x=i*40;return P("tk",`M${x} 0V-46L${x+20}-62L${x+40}-46V0Z`)+R("tk",x+29,-70,7,20)+w(x+8,-42,9,12)+w(x+23,-20,9,12)+R("td",x+8,-19,8,19)}).join("");
  const hall=w=>P("tk","M0 0V-66H30V-104L45-126L60-104V-66H90V0Z")+C("tp",45,-92,8.5)+L("tl","M45-92V-98M45-92L49-90",1.6)+R("tk",43.6,-140,2.8,18)+w(10,-54,10,16)+w(70,-54,10,16)+w(10,-28,10,16)+w(70,-28,10,16)+P("td","M36 0V-26Q45-36 54-26V0Z");
  const palace=w=>P("tk","M0 0V-62H20Q22-98 57-98T94-62H115V0Z")+R("tk",55,-112,4,16)+C("tr",57,-114,4)+R("tr",10,-22,95,7)+[...Array(6)].map((_,i)=>w(9+i*17,-52,11,18,1)).join("")+[22,48,74].map(x=>R("td",x,-13,17,13)).join("");
@@ -6785,9 +6802,13 @@ const ART={
  const house=w=>P("tk","M0 0V-50L26-88L52-50V-60H86L100-50V0Z")+R("tk",60,-84,9,28)+R("tk",80,-80,8,24)+P("tk","M-4-48L26-93L56-48L51-45L26-82L1-45Z")+w(12,-42,10,14)+w(30,-42,10,14)+w(62,-46,10,14)+w(80,-46,10,14)+w(10,-20,14,14)+w(66,-22,11,15)+P("tr","M42 0V-20H55V0Z");
  const lamp=(x,y)=>R("tk",x-1,y-34,2,34)+R("tk",x-4,y-36,8,2.4)+C("tg",x,y-40,3.4);
  ART.town=(lit,phone)=>{let k=0;
-  const w=(x,y,a,b,arch)=>{const i=k++;const on=lit[i];if(i>=lit.length)return "";const d=arch?P(on?"tg":"tu",`M${x} ${y+b}V${y+a/2}Q${x} ${y} ${x+a/2} ${y}T${x+a} ${y+a/2}V${y+b}Z`):R(on?"tg":"tu",x,y,a,b);
-   return `<g class="${on?"tw on":"tw"}" style="--i:${i%16}">${d}${on?R("tk",x+a/2-.6,y,1.2,b)+R("tk",x,y+b*.42,a,1.2):""}</g>`};
-  const at=(x,y,s,f)=>G(`translate(${x} ${y})${s!==1?` scale(${s})`:""}`,f(w));
+  let sd=7,top="",wins="";const j=()=>{sd=(sd*9301+49297)%233280;return +((sd/233280-.5)*1.15).toFixed(2)},n1=v=>+v.toFixed(2);
+  /* a window with an edge like the walls: points every four units or so, each a hair out of line */
+  const cut=(x,y,a,b,arch)=>{const pt=[],go=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/3.4));for(let i=0;i<n;i++)pt.push(n1(x1+(x2-x1)*i/n+j())+" "+n1(y1+(y2-y1)*i/n+j()))};
+   const r=arch?a/2:0;go(x,y+b,x,y+r);if(arch)for(let q=0;q<6;q++)pt.push(n1(x+r-r*Math.cos(q*Math.PI/6)+j()*.6)+" "+n1(y+r-r*Math.sin(q*Math.PI/6)+j()*.6));else go(x,y,x+a,y);go(x+a,y+r,x+a,y+b);go(x+a,y+b,x,y+b);return "M"+pt.join("L")+"Z"};
+  const w=(x,y,a,b,arch)=>{const i=k++;const on=lit[i];if(i>=lit.length)return "";const d=P(on?"tg":"tu",cut(x,y,a,b,arch));
+   wins+=`<g class="${on?"tw on":"tw"}" style="--i:${i%16}">${d}${on?R("tk",x+a/2-.6,y,1.2,b)+R("tk",x,y+b*.42,a,1.2):""}</g>`;return ""};
+  const at=(x,y,s,f)=>{const T=`translate(${x} ${y})${s!==1?` scale(${s})`:""}`;wins="";const b=f(w);top+=G(T,wins+(f===mill?SMOKE:""));return G(T,b)};
   const [W,H]=phone?[400,322]:[1200,232];
   let b="";
   if(phone){
@@ -6804,8 +6825,9 @@ const ART={
   }
   /* every window lit: the sun comes up behind the hill and the people of Brumley come out into the street */
   const all=lit.length&&lit.every(Boolean),crowd=ART.prints&&ART.prints.crowd,sun=all?`<g class="tn-sun">${phone?C("tg",206,112,30):C("tg",800,150,46)}</g>`:"";
-  if(all&&crowd)b+=(phone?[[110,9],[290,7]]:[[120,9],[388,11],[640,8],[900,9]]).map(([x,n],i)=>`<g class="tn-out" style="--i:${i}">${G(`translate(${x} ${phone?320:231}) scale(${phone?.8:.86})`,crowd(n,"tc"))}</g>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="town${all?" dawn":""}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><rect class="ts" width="${W}" height="${H}"/>${sun}${b}</svg>`};
+  if(all&&crowd)top+=(phone?[[110,9],[290,7]]:[[120,9],[388,11],[640,8],[900,9]]).map(([x,n],i)=>`<g class="tn-out" style="--i:${i}">${G(`translate(${x} ${phone?320:231}) scale(${phone?.8:.86})`,crowd(n,"tc"))}</g>`).join("");
+  const svg=(c,g)=>`<svg xmlns="http://www.w3.org/2000/svg" class="town${c}${all?" dawn":""}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${g}</svg>`;
+  return svg("",`<rect class="ts" width="${W}" height="${H}"/><g filter="url(#st-p)">${sun}${b}</g>`)+svg(" tn-top",top)};
 })();
 
 /* For the Christmas-round tools: the two listeners of Heard twice, and the coins and the tea tin of Eva's week.
@@ -6987,15 +7009,16 @@ const ART={
  if(typeof ART==="undefined"||!ART.kit)return;
  const {NS}=ART.kit;
  const p=(c,d)=>`<path class="${c}" d="${d}"/>`,r=(c,x,y,w,h,q)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${q?` rx="${q}"`:""}/>`,c=(k,x,y,q)=>`<circle class="${k}" cx="${x}" cy="${y}" r="${q}"/>`;
- const sc=(k,b)=>`<svg ${NS} class="sn-pic sn-${k}" viewBox="0 0 280 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${b}</svg>`;
+ /* u: what lies behind and keeps moving (the lamp's glow, the stars), outside the printed edge */
+ const sc=(k,b,u="")=>`<svg ${NS} class="sn-pic sn-${k}" viewBox="0 0 280 118" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${u}<g class="pe">${b}</g></svg>`;
  /* terraced roofs with a chimney on each ridge, joined to the roof below it */
  const roofs=(y,lit)=>{let d="",w="";for(let i=0;i<7;i++){const x=i*42-7;d+=`M${x} 118V${y+16}L${x+21} ${y}L${x+42} ${y+16}V118Z`+`M${x+27} ${y+7}V${y-9}H${x+34}V${y+12}Z`;w+=r(lit.includes(i)?"s-g":"s-w",x+9,y+25,8,11)+r(lit.includes(i+10)?"s-g":"s-w",x+25,y+25,8,11)}return p("s-k",d)+w};
  const tram=`<g class="sn-go">${p("s-k","M66 88H214V96H66Z")}${r("s-r",70,58,140,30)}${r("s-c",70,55,140,3.5)}${[80,101,122,143,164,185].map(x=>r("s-g",x,62,15,15,1)).join("")}${p("s-r","M74 34H206V50H74Z")}${r("s-c",74,33,132,2.6)}${r("s-k",74,50,132,5)}${[82,104,126,148,170,192].map(x=>r("s-k",x,24,2,10)).join("")}${r("s-k",74,23,132,2)}${p("s-l","M140 24L164 5")}${r("s-k",60,56,10,34)}${r("s-k",210,56,10,34)}${r("s-c",122,39,36,7)}${[92,188].map(x=>`<g class="sn-wh" style="transform-origin:${x}px 97px">${c("s-k",x,97,8.5)}${c("s-c",x,97,3)}${p("s-lc",`M${x-6} 97H${x+6}M${x} 91V103`)}</g>`).join("")}</g>`;
  ART.soon={
   bell:`<svg ${NS} class="st pl-bell" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ART.kit.S.bell()}</svg>`,
   ten:sc("ten",r("s-sky",0,0,280,118)+`<g class="sn-far">${roofs(56,[1,4,13])}</g>`+r("s-road",0,104,280,14)+p("s-l","M0 5H280")+p("s-lc","M0 106.5H280")+tram),
-  thirty:sc("thirty",r("s-sky",0,0,280,118)+c("s-glow sn-br",92,46,58)+p("s-r","M76 22H108L122 52H62Z")+p("s-k","M62 52H122V56H62ZM89 56H95V88H89ZM74 88H110V94H74Z")+r("s-k",0,94,280,24)+`<g transform="translate(180 78) rotate(-4)">${p("s-c","M-46 14L-40 -14Q-20 -20 0 -12Q20 -20 40 -14L46 14Q22 8 0 15Q-22 8 -46 14Z")}${p("s-lk","M0 -12V15M-34 -8Q-18 -12 -6 -7M-36 -1Q-19 -5 -6 0M-38 6Q-20 2 -6 7M6 -7Q18 -12 34 -8M6 0Q19 -5 36 -1")}<g class="sn-pen">${p("s-r","M8 6L38 -30L43 -26L13 10Z")}${p("s-k","M8 6L13 10L5 13Z")}</g></g>`),
-  night:sc("night",r("s-sky",0,0,280,118)+c("s-glow",196,34,34)+c("s-g",196,34,15)+c("s-sky",203,29,13.5)+[[40,22],[74,40],[112,16],[146,34],[238,18],[254,52]].map(([x,y],i)=>`<path class="s-g sn-st" style="--i:${i}" d="M${x} ${y-3.4}L${x+1} ${y-1}L${x+3.4} ${y}L${x+1} ${y+1}L${x} ${y+3.4}L${x-1} ${y+1}L${x-3.4} ${y}L${x-1} ${y-1}Z"/>`).join("")+roofs(74,[3])),
+  thirty:sc("thirty",p("s-r","M76 22H108L122 52H62Z")+p("s-k","M62 52H122V56H62ZM89 56H95V88H89ZM74 88H110V94H74Z")+r("s-k",0,94,280,24)+`<g transform="translate(180 78) rotate(-4)">${p("s-c","M-46 14L-40 -14Q-20 -20 0 -12Q20 -20 40 -14L46 14Q22 8 0 15Q-22 8 -46 14Z")}${p("s-lk","M0 -12V15M-34 -8Q-18 -12 -6 -7M-36 -1Q-19 -5 -6 0M-38 6Q-20 2 -6 7M6 -7Q18 -12 34 -8M6 0Q19 -5 36 -1")}<g class="sn-pen">${p("s-r","M8 6L38 -30L43 -26L13 10Z")}${p("s-k","M8 6L13 10L5 13Z")}</g></g>`,r("s-sky",0,0,280,118)+c("s-glow sn-br",92,46,58)),
+  night:sc("night",c("s-glow",196,34,34)+c("s-g",196,34,15)+c("s-sky",203,29,13.5)+roofs(74,[3]),r("s-sky",0,0,280,118)+[[40,22],[74,40],[112,16],[146,34],[238,18],[254,52]].map(([x,y],i)=>`<path class="s-g sn-st" style="--i:${i}" d="M${x} ${y-3.4}L${x+1} ${y-1}L${x+3.4} ${y}L${x+1} ${y+1}L${x} ${y+3.4}L${x-1} ${y+1}L${x-3.4} ${y}L${x-1} ${y-1}Z"/>`).join("")),
   morning:sc("morning",r("s-sky",0,0,280,118)+c("s-glow",140,84,66)+`<g class="sn-up">${c("s-g",140,76,24)}${Array.from({length:9},(_,i)=>`<path class="s-ray" d="M140 42V30" transform="rotate(${-80+i*20} 140 76)"/>`).join("")}</g>`+roofs(80,[0,5]))
  };
  /* the ring: one piece for each step, as long as its minutes; what is done is red, and the piece in hand fills with the timer */
@@ -7091,12 +7114,15 @@ const ART={
  const ink=s=>s.replace(/class="xk/g,'class="qk').replace(/class="xp/g,'class="qp').replace(/class="xr/g,'class="qr').replace(/class="xg/g,'class="qg').replace(/class="sp"/g,'class="f-sp"').replace(/class="sk1"/g,'class="f-sk"').replace(/class="sg/g,'class="f-sg').replace(/class="hk"/g,'class="qa"');
  const WHO={sheila:()=>A.lady({young:1}),sybil:()=>A.lady({train:1}),birling:()=>A.gent({w:1.22,bald:1}),gerald:()=>A.gent({}),eric:()=>A.youth(),inspector:()=>A.inspector({}),edna:()=>A.maid({tray:false})};
  const fig=(k,x,y,s,flip)=>G(`translate(${x} ${y}) scale(${flip?-s:s} ${s})`,ink((WHO[k]||WHO.inspector)()));
+ /* the candle burns down and its flame sways, so it stands outside the printed edge (a filter would be worked out again for every frame): cut by hand */
+ const WAX=`M311 ${T+4}L311.6 ${T-9} 310.5 ${T-22} 311.3 ${T-37} 310.7 ${T-51} 311.7 ${T-64} 310.6 ${T-79} 311 ${T-92}Q320 ${T-97} 329 ${T-92}L328.5 ${T-80} 329.5 ${T-66} 328.6 ${T-52} 329.4 ${T-38} 328.7 ${T-25} 329.6 ${T-11} 329 ${T+4}`;
  ART.minute=(who,by)=>plate(W,H,"st-scene st-min",
   P("qa","M12 12H628V288H12Z")+[...Array(20)].map((_,i)=>L("qa1",`M${32+i*31} 14V250`,.7)).join("")+`<g class="mi-glow"><circle class="qgl" cx="320" cy="132" r="118"/></g>`,
   R("qk",12,252,616,36)+R("qk",44,40,58,74)+R("qp",51,47,44,60)+P("qk","M73 58c8 0 10 9 6 14c9 3 10 13 10 26h-32c0-13 1-23 10-26c-4-5-2-14 6-14Z")+R("qk",538,40,58,74)+R("qp",545,47,44,60)+P("qk","M551 101V82L560 74L568 82L577 70L583 78V101Z")
   +fig(who,196,272,1.86,0)+fig(by||"inspector",446,272,1.86,1)
   +P("qp",`M232 ${T}H408L424 ${T+22}H216Z`)+P("qk",`M216 ${T+22}H424V${T+32}H216ZM232 ${T+32}H242V288H232ZM398 ${T+32}H408V288H398Z`)
-  +P("qk",`M296 ${T+10}Q320 ${T+18} 344 ${T+10}L338 ${T+2}H302Z`)+`<g class="mi-wax">${P("qp",`M311 ${T+4}V${T-92}Q320 ${T-97} 329 ${T-92}V${T+4}Z`)}${L("qs",`M311 ${T+4}V${T-92}Q320 ${T-97} 329 ${T-92}V${T+4}`,1.4)}${P("qk",`M326 ${T-91}V${T+3}H329V${T-92}Z`,' opacity=".35"')}</g>`
+  +P("qk",`M296 ${T+10}Q320 ${T+18} 344 ${T+10}L338 ${T+2}H302Z`),
+  `<g class="mi-wax">${P("qp",WAX+"Z")}${L("qs",WAX,1.4)}${P("qk",`M326 ${T-91}V${T+3}H329V${T-92}Z`,' opacity=".35"')}</g>`
   +`<g class="mi-top">${L("qs",`M320 ${T-94}V${T-104}`,2)}<g class="mi-flame">${P("qg",`M320 ${T-134}C332 ${T-118} 331 ${T-102} 320 ${T-101}C309 ${T-102} 308 ${T-118} 320 ${T-134}Z`)}${P("qr",`M320 ${T-116}C325 ${T-109} 325 ${T-102} 320 ${T-102}C315 ${T-102} 315 ${T-109} 320 ${T-116}Z`)}</g>${`<path class="mi-smoke" d="M320 ${T-104}C312 ${T-118} 330 ${T-126} 321 ${T-142}S330 ${T-160} 320 ${T-176}" fill="none"/>`}</g>`
   +`<rect class="mi-dark" x="12" y="12" width="616" height="276"/>`)
 })();
@@ -7143,7 +7169,7 @@ const ART={
  if(typeof ART==="undefined"||!ART.kit||!ART.figIn)return;
  const {NS,P,C,E,R,L,G,S,at}=ART.kit,F=ART.figIn;
  const stripes=[...Array(12)].map((_,i)=>L("qa1",`M${14+i*25} 0V104`,.8)).join(""),pans=[0,1,2,3,4].map(i=>`<rect class="stn-pan" x="${8+i*59}" y="109" width="48" height="13"/>`).join("");
- const sc=(light,back,front,o)=>`<svg ${NS} class="st bts ${light}" viewBox="0 0 300 190" aria-hidden="true" focusable="false">${R("stn-wall",0,0,300,128)}${stripes}${R("stn-dado",0,104,300,24)}${R("qk",0,103,300,1.6)}${pans}${R("stn-floor",0,128,300,62)}${R("qk",0,127,300,2)}${back}${front}</svg>`;
+ const sc=(light,back,front,o)=>`<svg ${NS} class="st bts ${light}" viewBox="0 0 300 190" aria-hidden="true" focusable="false"><g class="pe">${R("stn-wall",0,0,300,128)}${stripes}${R("stn-dado",0,104,300,24)}${R("qk",0,103,300,1.6)}${pans}${R("stn-floor",0,128,300,62)}${R("qk",0,127,300,2)}${back}${front}</g></svg>`;
  const lamp=(x,y)=>L("qs",`M${x} 0V${y-22}`,1.6)+P("qr",`M${x} ${y-24}L${x+30} ${y}H${x-30}Z`)+[...Array(8)].map((_,i)=>R("qk",x-29+i*8,y,1.2,4)).join("");
  const beam=(x,y,w)=>P("stn-glow",`M${x-26} ${y}H${x+26}L${x+w} 190H${x-w}Z`);
  /* the dinner table, seen from the front, with the cloth */
@@ -7286,10 +7312,10 @@ const ART={
  const reader=`${chair}${body}<circle class="am-p" cx="55" cy="37" r="17"/>${p("am-p","M38 34Q38 14 58 15Q74 16 73 32Q62 24 50 30Q46 44 40 46Z")}${p("am-p","M58 70L88 88L104 74L98 68L87 78L66 62Z")}<rect class="am-ph" x="96" y="52" width="13" height="23" rx="2.500" transform="rotate(16 102 63)"/>`;
  const speaker=`${chair}${body}<circle class="am-p" cx="55" cy="37" r="17"/>${p("am-p","M36 40Q32 12 58 14Q72 15 74 28Q60 22 52 30Q50 52 42 62Q34 54 36 40Z")}${p("am-p","M60 68L86 84L108 62L114 68L88 97L56 82Z")}`;
  ART.askme=(n,of)=>{const f=of?n/of:0,x=i=>212+(i+.5)*(136/Math.max(1,of)),y=i=>{const t=(i+.5)/Math.max(1,of);return 62+26*4*t*(1-t)};
-  return `<svg ${NS} class="am-art" viewBox="0 0 560 210" aria-hidden="true" focusable="false" style="--lit:${(.16+.62*f).toFixed(2)}"><rect class="am-w" width="560" height="176"/><rect class="am-f" y="176" width="560" height="34"/>
+  return `<svg ${NS} class="am-art" viewBox="0 0 560 210" aria-hidden="true" focusable="false" style="--lit:${(.16+.62*f).toFixed(2)}"><g class="pe"><rect class="am-w" width="560" height="176"/><rect class="am-f" y="176" width="560" height="34"/>
   ${p("am-g","M250 34H310L420 176H140Z")}<g transform="translate(40 14)">${reader}</g><g transform="translate(520 14) scale(-1 1)">${speaker}</g>
   ${p("am-l","M278 34H282V166H278ZM262 166H298V174H262Z")}${p("am-s","M258 10H302L316 38H244Z")}
-  ${p("am-t","M212 62Q280 114 348 62")}${Array.from({length:of},(_,i)=>`<circle class="am-b${i<n?" on":""}${i===n-1?" new":""}" cx="${x(i).toFixed(1)}" cy="${y(i).toFixed(1)}" r="${i<n?7:5}"/>`).join("")}</svg>`};
+  ${p("am-t","M212 62Q280 114 348 62")}${Array.from({length:of},(_,i)=>`<circle class="am-b${i<n?" on":""}${i===n-1?" new":""}" cx="${x(i).toFixed(1)}" cy="${y(i).toFixed(1)}" r="${i<n?7:5}"/>`).join("")}</g></svg>`};
 })();
 
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard

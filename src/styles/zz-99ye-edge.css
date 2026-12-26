@@ -1,0 +1,12 @@
+/* THE PRINTED EDGE on every picture (Daisy, 26 Dec 2026): a scene drawn without its own filter takes one here, so all the pictures look printed
+   by the same hand. The filters are in src/art/45-stamps.js.
+   #st-s: a whole scene on its own ground, which keeps its outer border straight. #st-ss: the same, gentler. #st-t: a figure with nothing behind it.
+   On an outer <svg> they work in screen pixels, so the edge is the same at every size. On a <g class="pe"> inside one they work in the drawing's own
+   units, so a thumbnail gets a finer edge: use that for a scene shown at many sizes, one with a CSS border, or one whose svg has another filter.
+   Charts, maps, clocks, coins and threads stay clean, and so does anything that moves without stopping: a filter is worked out for every frame. */
+svg:is(.stn-room,.nb-art,.md-stage,.iv-pic,.tb){filter:url(#st-s)}
+svg:is(.asks,.md-stage.sm),.pe{filter:url(#st-ss)}
+.bt-pic .pe,.am-art .pe{filter:url(#st-s)}
+svg:is(.stn-svg,.sc-svg),.loom-svg .lm-sil,.og-pic svg.ic-idea{filter:url(#st-t)}
+.town-w,.town-p{position:relative}
+svg.tn-top{position:absolute;inset:0;height:100%}
