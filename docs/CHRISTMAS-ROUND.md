@@ -106,9 +106,11 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (76) The running order in Classroom; pictures beside questions in three games; the dust-sheet portrait.
 - [x] (77) Ask me about it; First to last with its scenes; game end pages; games in Search.
 - [x] (78) The AO check rebuilt; the rewrite with its changes marked; scenes in the planner.
+- [x] (79) Where next? after every game; context, act, people and game notes read again for facts; replaced style declarations taken out.
 
 **Code**
-- [ ] Fold the fourteen late override stylesheets back into the files they override, a file at a time.
+- [x] (79) Declarations that a later identical selector replaced are out of all the style sheets (438, with 65 empty rules).
+- [ ] Fold the late override stylesheets back into the files they override, a file at a time (only worth it when a page is being changed anyway).
 - [x] Dead rules and unused art out (version 56).
 - [x] Journeys for the tools of set 3.
 - [x] Journeys for the tools of set 4.

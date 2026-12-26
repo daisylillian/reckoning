@@ -184,7 +184,7 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `support.js`: `QUIPS` (toast lines by moment: seal, keep, read, strike …), `NOWUSE` (a task offered after each game), `CNOTES` (content notes, shown only when the pupil turns them on).
 - `argue.js`: `WEIGH` (a claim, three `lines` of qids with one `against`, shown in a shuffled order, so `why` must not say “the third line”; why, a fairer claim), `CLINIC` (`bad`, `over`: the words in it that go too far, `fix`, `why`), `RIVALS` (a question, readings `a` and `b`, evidence lines tagged `a`, `b` or `both`).
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
-- `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
+- `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark: `ctx` dates, laws and conditions only, `method` real terms only, no words of ideas).
 - `playgames.js`: `GAPLINES` (`qid`, `word`, three `near` words that would fit, `why` Priestley’s does more), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices with `short`, `wait` (the stage before a choice) and options `k`, `label`, `see` (the stage after it), `effect`), `WHOAMI` (questions, characters, `ins` the joke result).
 - `classroom.js`: `HINGES` (one right answer and three mistakes pupils really make, with `no[]` saying what to do about each and `again {go,see,q,a}`, a place to go back to and a second question; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
@@ -239,6 +239,7 @@ const SBS_TEACH={intro, how:[…], steps:{story:"…"}, diag:[[symptom, quick ch
 - `rehearse.js`: `REHEARSE [{id, act, t, things[4 of [name, x, y, width, height, why it is right]], wrong, proof[3 bank ids, the first settles it], fix, why, whatif}]`; the wrong thing has an empty last field.
 - `resolve.js`: `RESOLVE [{id, who, t, clue, keep: yes|no|maybe, qid, why}]`. Invented cards, so no quotations in `t`. Eva has none.
 - `askme.js`: `ASKME {story[5], sets[{id, t, d}], cards[{id, set, act, q, qid?, hear[3 to 5], more {q, a}, go}]}`. Things to listen for are ideas, never exact words.
+- `nextup.js`: `NEXTUP {game:{n:[[title,line,route],[title,line,route]],plain?}}`, the two ways on after a game: easier first, then harder.
 - `stuck.js`: `STUCK [{id,t,g:[[game,why]]}]`, the buttons at the top of Games. `t` is what a pupil might say; `g` is up to three games, best first.
 - `asks.js`: `ASKS`, one entry for each past question id: `plain` (the question in plain words, ours), and `who` and `idea`, copied exactly from the question, where the decoder could not find them itself. A new past question needs an entry.
 - `week.js`: `WEEK`, in old pence. Prices are rounded from surveys of 1910 to 1914 (Pember Reeves's Lambeth budgets; the Board of Trade's retail prices), and the page says so.
