@@ -964,8 +964,6 @@ dialog#edlg h2,dialog#edlg .h2s{font-family:var(--f-hand);font-style:italic;font
 .arc-changes{background:var(--hl);color:var(--ink);border-color:var(--gilt)}
 .chip.arc-unchanged{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .arc-between{background:repeating-linear-gradient(-45deg,var(--card) 0 5px,var(--blush) 5px 10px);color:var(--ink)}
-.arcs{display:grid;gap:12px}@media (min-width:700px){.arcs{grid-template-columns:repeat(3,1fr)}}
-.arc-col{border-top:3px solid var(--red);padding-top:8px}
 .person-top{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
 .person-top>div{flex:1 1 240px}
 .prop{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;background:var(--hl);display:inline-block;padding:2px 10px;transform:rotate(calc(var(--tilt) * -1deg));border-radius:2px}
@@ -1391,7 +1389,7 @@ details.fold>summary::before{content:"";width:.45em;height:.45em;border-right:2p
 details.fold[open]>summary::before{transform:rotate(45deg)}
 .fold-body{padding:4px 0 6px}
 .badge.lab-note{font-family:var(--f-hand);font-style:italic;font-weight:400;font-size:max(var(--fmin),.85rem);background:var(--hl);color:var(--ink);border:0;border-radius:2px;transform:rotate(calc(var(--tilt) * -1.5deg))}
-.badge.pend{border-style:dashed;color:var(--red);border-color:var(--red)}
+.badge.pend{white-space:normal;max-width:100%;box-sizing:border-box;border-style:dashed;color:var(--red);border-color:var(--red)}
 /* person pages: nicknames, their path through the evening, foils */
 .nick{font-family:var(--f-hand);font-style:italic;color:var(--port)}
 .path,.path-row{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;list-style:none;padding:0;margin:6px 0}
@@ -1443,12 +1441,12 @@ details.fold[open]>summary::before{transform:rotate(45deg)}
 /* ---------- case folders: every panel carries a file tab, staggered like a drawer of files ---------- */
 /* (the folder tabs on panels were retired in the 2026 overhaul: panels are plain programme pages) */
 /* ---------- rubber stamps: sentence case, worn ink, a slight tilt ---------- */
-.badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:max(var(--fmin),.84rem);line-height:1.3;letter-spacing:.01em;
+.badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between,.arc-unseen),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:max(var(--fmin),.84rem);line-height:1.3;letter-spacing:.01em;
  background:transparent;color:var(--ink);border:1px solid var(--rule-2);border-radius:2px;padding:1px 8px;white-space:nowrap}
 .advice-label{display:block;font-family:var(--f-body);font-size:.95rem;line-height:1.55;color:var(--muted);background:none;padding:0;border-radius:0;transform:none;margin:0 0 12px}
 .advice-label .badge.lab-note{margin-right:8px}
 .chip.arc-changes{--stamp-c:var(--teal)}.chip.arc-unchanged{--stamp-c:var(--red)}.chip.arc-between{--stamp-c:var(--plum)}
-.album .pc-main .chip:is(.arc-changes,.arc-unchanged,.arc-between){background:transparent;margin-top:6px}
+.album .pc-main .chip:is(.arc-changes,.arc-unchanged,.arc-between,.arc-unseen){background:transparent;margin-top:6px}
 :root:is([data-theme="hard"],[data-theme="light"]) :is(.badge.lab-note,.chip.arc-changes,.chip.arc-unchanged,.chip.arc-between){transform:none}
 /* ---------- the cast as a line-up: a height chart behind each photograph, a booking board under it ---------- */
 .album .pc-main{position:relative;isolation:isolate}
@@ -1808,8 +1806,6 @@ html[data-calm] .loi{animation:none}
 .kn-set{font-style:italic;color:var(--muted)}
 .kn-rows{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .kn-row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:12px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
-.kn-row[data-who="birling"]{border-left-color:var(--w-birling)}.kn-row[data-who="sybil"]{border-left-color:var(--w-sybil)}.kn-row[data-who="sheila"]{border-left-color:var(--w-sheila)}
-.kn-row[data-who="gerald"]{border-left-color:var(--w-gerald)}.kn-row[data-who="eric"]{border-left-color:var(--w-eric)}.kn-row[data-who="inspector"]{border-left-color:var(--w-inspector)}
 .kn-row .mount{width:64px;height:auto}
 .kn-who{font-family:var(--f-head);font-weight:800;margin:0 0 4px}
 .kn-k{margin:4px 0;font-size:.95em}
@@ -5268,6 +5264,46 @@ html[data-calm] .tk-knot,html[data-calm] .tk-s{transition:none}
  .pq-focus.has-pic{grid-template-columns:84px minmax(0,1fr);column-gap:12px}
 }
 
+/* ================= WHICH OTHER LINE DOES THE FACT EXPLAIN? (context cards): CTX_LINES ================= */
+.cx-try{border-top:1px solid var(--rule-2);padding-top:12px}
+.cxn-o{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:7px}
+.cxn-o li{margin:0;padding:0}
+.cxn-b{display:grid;gap:1px;width:100%;min-height:44px;margin:0;padding:7px 12px;box-sizing:border-box;text-align:left;border:1.5px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);font:italic 400 1.04rem/1.35 var(--f-body)}
+.cxn-b q{quotes:"“" "”"}
+.cxn-b span{font:400 .88rem/1.3 var(--f-ui);color:var(--muted)}
+button.cxn-b{cursor:pointer}
+button.cxn-b:hover:not([disabled]){background:var(--ink);color:var(--card)}
+button.cxn-b:hover:not([disabled]) span{color:inherit}
+.cxn-b[disabled]{opacity:.6;cursor:default;border-style:dashed}
+.cxn-b.no q{text-decoration:line-through;text-decoration-thickness:1px}
+.cxn-b.ok{border-width:2.5px;border-color:var(--ok,#1c6b2c);opacity:1}
+.cxn-say{margin:9px 0 0;line-height:1.5;font-size:1.04rem}
+.cxn-say:empty{display:none}
+.cxn-say:focus{outline:none}
+/* Who knows what?: two to a row when there are four */
+@media (min-width:761px){.kn-rows:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the narrowest phones, and schools that block web lettering: a row of tabs wraps before it pushes the page wide */
+@media (max-width:640px){.cx-bar .cx-tabs,.oa-bar .oa-tabs{flex-wrap:wrap}}
+/* a person's page on a phone: the words run round the cameo and then take the full width */
+@media (max-width:560px){.person-top{display:flow-root}.person-top>.mount:first-child,.person-top>:first-child:not(div){float:left;width:96px;height:auto;margin:0 14px 8px 0}.person-top>*+*{clear:none}.person-top>:last-child:not(:nth-child(2)){clear:both}}
+
+/* ================= WHO CHANGES? (People): a row for each kind of answer, and the first word to the last for each person ================= */
+.chg{border-top:1px solid var(--rule-2);margin-top:14px}
+.chg-g{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 30px;padding:14px 0;border-bottom:1px solid var(--rule-2)}
+.chg-g .lh{margin:0 0 3px}
+.chg-g .note{margin:0}
+.chg-g ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.chg-g li{margin:0;padding:0}
+.chg-p{display:grid;grid-template-columns:46px auto;gap:12px;align-items:center;min-height:62px;min-width:212px;padding:6px 16px 6px 8px;text-align:left;background:var(--card);border:1px solid var(--ink);border-radius:3px;color:var(--ink);cursor:pointer}
+.chg-p:hover{background:var(--ink);color:var(--card)}
+.chg-p svg{display:block;width:46px;height:auto}
+.chg-p b{display:block;font:600 1.08rem/1.25 var(--f-head)}
+.chg-p small{display:block;font:italic 400 .98rem/1.35 var(--f-body)}
+.chg-p i{font-style:normal;color:var(--red)}
+.chg-p:hover i{color:inherit}
+@media (min-width:861px){.chg-g{grid-template-columns:minmax(0,270px) minmax(0,1fr);align-items:center}}
+@media (max-width:480px){.chg-g li,.chg-p{width:100%}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -7805,6 +7841,38 @@ const FIXES=[
 {wrong:"Birling is wrong about the Titanic, so he is wrong about everything.",right:"It makes us doubt him. You still have to show why his ideas about people are wrong."}
 ];
 
+/* CTX_LINES: for each context card, one more line that the fact helps to explain, for "Which other line does it explain?" on the card.
+   q: the line (never the one in the card's own `use`). why: what the fact adds to it. no: two lines it does not help with. */
+const CTX_LINES={
+"c-titanic":{q:"q13",no:["q34","q09"],why:"He gives this advice on the same evening, and he sounds just as sure of himself. An audience that knows what happened to the ship has a reason to doubt this too."},
+"c-class":{q:"q04",no:["q31","q55"],why:"Priestley tells the actors that she was born into a higher class than her husband. In 1912 everybody in the room would have known it, and it explains why she corrects his manners."},
+"c-labour":{q:"q24",no:["q36","q18"],why:"Strikes were spreading in these years. Birling is afraid that if one group of workers wins a little more, the rest will ask for it as well."},
+"c-vote":{q:"q05",no:["q11","q29"],why:"Marriage was one of the few choices about her future that a young woman like Sheila was expected to make. No wonder she is so excited about it."},
+"c-welfare":{q:"q13",no:["q02","q06"],why:"This is easy to say if your family has money. With so little help from the state, Eva had nobody of ‘her own’ to look after her when she lost her work."},
+"c-charity":{q:"q42",no:["q12","q07"],why:"She was trusted to decide who deserved help, and she thinks that she decided properly. The fact shows how a cruel choice could look respectable."},
+"c-respect":{q:"q61",no:["q23","q53"],why:"This call frightens the family because the story will now come out. There will be questions in public, and nobody is knighted after a scandal."},
+"c-unmarried":{q:"q50",no:["q11","q19"],why:"She needed help when she was expecting a child, with no work and nobody to turn to. By Act 3 the money can only make Birling feel better."},
+"c-service":{q:"q26",no:["q55","q33"],why:"Sheila is talking about girls in her father’s factory. It is just as true of the maid who has been serving the dinner, and nobody mentions her."},
+"c-written":{q:"q14",no:["q34","q46"],why:"In 1912 this is one man’s opinion. In 1945 people had just come through a war by depending on each other, so it sounds foolish as well as selfish."},
+"c-wars":{q:"q55",no:["q22","q06"],why:"The Inspector warns the family about something that the audience has already lived through. The words are a threat on the stage and a memory in the seats."},
+"c-beveridge":{q:"q39",no:["q46","q05"],why:"In 1945 the country had just chosen leaders who promised to look after people. The Inspector says that anyone with power should already have been doing it."},
+"c-women-war":{q:"q26",no:["q11","q10"],why:"Many women in the audience had worked in factories during the war. They did not need to be told that factory girls were people."},
+"c-warning":{q:"q56",no:["q15","q35"],why:"Sheila is frightened because the family is going back to the way it was. People in 1945 were afraid that the whole country would do the same."},
+"c-ww1":{q:"q55",no:["q41","q08"],why:"Priestley had seen all three of these for himself. That may be why the Inspector’s warning is so short and so physical."},
+"c-journey":{q:"q53",no:["q12","q36"],why:"On that journey Priestley met people whom others knew only as numbers. Here the Inspector insists that each of them has hopes and fears."},
+"c-postscripts":{q:"q51",no:["q03","q06"],why:"Short sentences and plain orders are easy to take in when you hear them once. It is how you speak to people through a radio."},
+"c-commonwealth":{q:"q54",no:["q09","q20"],why:"This is Priestley’s own belief in a few plain words: a country is one body, and every part of it matters to the rest."},
+"c-bradford":{q:"q03",no:["q55","q32"],why:"Priestley had worked in an office in a town like this. He may well have met men who looked and talked like Birling."},
+"c-morality":{q:"q44",no:["q02","q33"],why:"This is the moment when a character in a morality play would be sorry. Mrs Birling is offered the chance and turns it down."},
+"c-wellmade":{q:"q62",no:["q23","q46"],why:"A well-made play would end with everything explained. This one stops just as it is about to begin again."},
+"c-thriller":{q:"q21",no:["q05","q08"],why:"It is what the audience expects a detective to say. It also lets Priestley show us one kind of guilt at a time."},
+"c-time":{q:"q60",no:["q22","q41"],why:"Gerald thinks that the evening can be put back as it was. In a play about time that is exactly what happens, and it is a punishment."},
+"c-domestic":{q:"q38",no:["q08","q24"],why:"Sheila is the first to feel that he does not belong in this ordinary room. She does not know how he knows so much, and neither do we."},
+"c-three-times":{q:"q11",no:["q47","q40"],why:"Only the third kind of time makes this line funny. Birling is talking about next week, and the audience already knows how it ends."},
+"c-daldry":{q:"q01",no:["q12","q21"],why:"Priestley’s stage direction says that the room is rich and has no warmth. Daldry let the audience see it from the street, as the poor people outside did."},
+"c-1946":{q:"q60",no:["q07","q29"],why:"With the war over, a London audience might have been glad to believe this. The play warns them not to say it too soon."}
+};
+
 /* A stage direction beside each page's name: the page as it would be written in a script. Keyed by the page name, as PHRASES is.
    They are the guide's own words, always about the page and never about the play, so that nobody mistakes one for Priestley's. */
 const DIRECTIONS={
@@ -9283,7 +9351,7 @@ const PACK={
 };
 
 const PEOPLE=[
-{id:"inspector",name:"Inspector Goole",also:"The Inspector; the play’s conscience",nick:"The mouthpiece and the puzzle",
+{id:"inspector",name:"Inspector Goole",nick:"The visitor who asks the questions",
 tag:"He asks the questions that nobody in this house wants to answer.",
 role:"A police inspector, or so he says. He is looking into the death of a young woman, and he questions the family one at a time.",
 arc:"unchanged",path:["arrives","interrogates","warns"],
@@ -9303,7 +9371,7 @@ readings:[
 stretch:"Does it make the Inspector’s message easier or harder to dismiss that nobody can say who he is?",
 foil:{id:"birling",why:"Birling is loud, sure of himself and thinks mostly about himself. The Inspector is quiet, just as sure, and thinks about other people."}},
 
-{id:"birling",name:"Arthur Birling",also:"Mr Birling; the capitalist",nick:"The capitalist",
+{id:"birling",name:"Arthur Birling",also:"Mr Birling",nick:"A factory owner",
 tag:"A factory owner who is sure that he is right, and is usually wrong.",
 role:"A rich factory owner who used to be Lord Mayor and hopes to be knighted. He was Eva Smith’s first employer.",
 arc:"unchanged",path:["smug","rattled","relieved"],
@@ -9322,7 +9390,7 @@ readings:[
 stretch:"Birling is proud that he was Lord Mayor, but he says that he owes other people nothing. How would he explain that?",
 foil:{id:"inspector",why:"Birling asks what people cost. The Inspector asks what they suffer."}},
 
-{id:"sybil",name:"Sybil Birling",also:"Mrs Birling; the snob",nick:"The snob",
+{id:"sybil",name:"Sybil Birling",also:"Mrs Birling",nick:"Arthur Birling’s wife",
 tag:"She runs a charity, and she turned Eva away from it.",
 role:"Birling’s wife, who comes from a higher class than he does. She is an important member of the Brumley Women’s Charity Organisation.",
 arc:"unchanged",path:["certain","shaken","recovered"],
@@ -9342,7 +9410,7 @@ readings:[
 stretch:"Would Mrs Birling have helped Eva if Eva had been polite, poor and grateful? What does your answer show about her?",
 foil:{id:"sheila",why:"Mrs Birling cares about how things look. Sheila wants to know what is true."}},
 
-{id:"sheila",name:"Sheila Birling",also:"The daughter who learns",nick:"The daughter who learns",
+{id:"sheila",name:"Sheila Birling",nick:"The Birlings’ daughter",
 tag:"She is the first to be truly sorry, and she stays sorry.",
 role:"The Birlings’ daughter, who has just got engaged to Gerald. She once had Eva sacked from a shop called Milwards.",
 arc:"changes",path:["spoilt","ashamed","independent"],
@@ -9362,7 +9430,7 @@ readings:[
 stretch:"Is Sheila changed by guilt about Eva, or by shock about Gerald? How does your answer change the way you see her at the end?",
 foil:{id:"sybil",why:"They are mother and daughter, and they hear the same facts. Sheila changes and Mrs Birling refuses to."}},
 
-{id:"gerald",name:"Gerald Croft",also:"The man in between",nick:"The man in between",
+{id:"gerald",name:"Gerald Croft",nick:"Sheila’s fiancé",
 tag:"He was kind to Eva, and he used her too.",
 role:"Sheila’s fiancé, whose father owns a bigger firm than Birling’s. He helped Eva when she was called Daisy Renton, and then she became his mistress.",
 arc:"between",path:["charming","moved","escapes"],
@@ -9381,7 +9449,7 @@ readings:[
 stretch:"The kindest of the men, or the most dangerous? He is the one who finds the way out. Which does the evidence support?",
 foil:{id:"sheila",why:"They have the same evening, and react in opposite ways. Sheila stays with the guilt, and Gerald looks for a way to escape it."}},
 
-{id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
+{id:"eric",name:"Eric Birling",nick:"The Birlings’ son",
 tag:"He does Eva great harm, and he does not hide from it.",
 role:"The Birlings’ son, who drinks too much. He forced his way into Eva’s room, made her pregnant and stole money from his father’s firm to give her.",
 arc:"changes",path:["resentful","exposed","accusing"],
@@ -9400,10 +9468,10 @@ readings:[
 stretch:"Is Eric’s remorse about Eva, or about blaming his parents? Can it be both?",
 foil:{id:"gerald",why:"Both young men had a relationship with Eva. Gerald can make his part sound kind. Eric cannot, and he does not try to."}},
 
-{id:"eva",name:"Eva Smith",also:"Daisy Renton; the absent centre",nick:"The one who never arrives",
+{id:"eva",name:"Eva Smith",also:"Daisy Renton; Mrs Birling, when she asked the charity for help",nick:"The young woman who has died",
 tag:"The play is about her, and she is never on the stage.",
 role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards, was Gerald’s mistress for a time, and was refused help by Mrs Birling’s charity.",
-arc:"between",path:["strikes","survives","turned away"],
+arc:"unseen",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",
 plain:"Eva is the young woman who has died. She worked in Birling’s factory and then in a shop, and later used the name Daisy Renton. We never see her or hear her speak. Priestley uses her to stand for all the poor people whom nobody listens to.",
@@ -9419,7 +9487,7 @@ readings:[
 stretch:"If there were several girls, does Priestley’s point still stand?",
 foil:{id:"sheila",why:"They are about the same age, and one has power over the other. Sheila complains about her in a shop, and Eva loses her job."}},
 
-{id:"edna",name:"Edna",also:"The parlourmaid",nick:"The one who serves",
+{id:"edna",name:"Edna",nick:"The Birlings’ maid",
 tag:"She lets the Inspector in, and nobody asks her what she thinks.",
 role:"The Birlings’ maid, who clears the table, serves the port and answers the door.",
 arc:"unchanged",path:["serves","announces","watches"],
@@ -13249,7 +13317,7 @@ const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:"
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
 const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));const hold=id==='eva'&&/\bbig\b/.test(cls||"")&&typeof eggHas==="function"&&eggHas("hold");return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}"${hold?` data-hold="1500" tabindex="0" role="button" aria-label="${esc(name)}: an empty frame"`:""}>${s}</span>`};
-const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between"};
+const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between",unseen:"We never see her"};
 /* a generic renderer for text whose shape the content may vary (Teachers, How to use): strings, lists of strings, {h,items}, {key:[…]} */
 const HEADKEYS=["h","title","name","head","heading","label","q"];
 const niceKey=k=>{k=String(k).replace(/[_-]+/g," ");return k.charAt(0).toUpperCase()+k.slice(1)};
@@ -13676,7 +13744,7 @@ function timelineHTML(a,b){
    <div class="tl-main"><p class="tl-meta">${esc(actLabel(g.n))} · Moment ${i} of ${g.ms.length}</p>
     <div class="tl-th"><h3 id="tl-t">${esc(m.t)}</h3>${m.sym&&artOf("symbol",m.sym)?`<span class="tl-big" aria-hidden="true">${artOf("symbol",m.sym)}</span>`:""}</div>
     ${m.sum?`<p class="tl-lab">What happens</p><p class="tl-sum">${rich(m.sum)}</p>`:""}
-    ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:3})}`:""}
+    ${qs.length?`<p class="tl-lab">${qs.length>1?"Lines from this moment":"The line from this moment"}</p>${qcards(qs,{limit:2})}`:""}
     ${m.look?`<p class="tl-lab">Look closer</p><p class="tl-look">${rich(m.look)}</p>`:""}
     <p class="tl-go">${m.read?goBtn(m.read,TL_READ,"sm pri"):""}${goBtn("act."+g.n,"Open the "+actLabel(g.n)+" page","sm")}</p></div>
    <aside class="tl-side">${m.scene||m.pic?`<div class="tl-fig" aria-hidden="true">${m.scene||m.pic}</div>`:""}${x.turning?`<p class="tl-lab">Where ${esc(actLabel(g.n))} turns</p><p>${rich(x.turning)}</p>`:""}${x.reveals?`<p class="tl-lab" data-d="2">What we learn</p><p data-d="2">${rich(x.reveals)}</p>`:""}</aside>
@@ -13761,7 +13829,7 @@ VIEWS.play=(a,b)=>{
   ${panel("timeline","Timeline: Eva Smith, 1910 to 1912",TLN.length?`<p class="note">When it happened, what happened, and why it matters. Most of this happens offstage: the audience is told it, by people with reasons to shape the telling.</p><ol class="timeline">${TLN.map(t=>`<li class="tl-item"><p class="tl-when">${esc(t.when||"")}</p><p class="tl-what">${rich(t.what||"")}</p>${t.why?`<p class="tl-why"><b>Why it matters:</b> ${cover(rich(t.why))}</p>`:""}</li>`).join("")}</ol>`:"")}
   ${panel("stagecraft","Stagecraft: lighting, doorbell, telephone, curtains",stage.length?stage.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.stage)}</div>`).join(""):"",{})}
   ${panel("irony","Dramatic irony",irony.length?irony.map(x=>`<div class="stage-block"><h4 class="lh">${esc(actLabel(x.n))}</h4>${plist(x.irony)}</div>`).join(""):"",{d:2})}
-  ${nextStep([ACTL[0]&&["Start with "+actLabel(ACTL[0].n),"Onstage beats, stagecraft and the lines to know.",`data-go="act.${ACTL[0].n}"`],["Meet the people","Who they are, and who changes.",`data-go="people"`]])}`};
+  ${nextStep([ACTL[0]&&["Start with "+actLabel(ACTL[0].n),"What happens, how it is staged, and the lines to know.",`data-go="act.${ACTL[0].n}"`],["Meet the people","Who they are, and who changes.",`data-go="people"`]])}`};
 VIEWS.chain=()=>`${head("An Inspector Calls","Chain of events","Each person in the family played a part in Eva Smith’s story. Priestley does not tell it in the order it happened.")}<section class="panel flat">${loomArt()}${chainWrap()}</section>`;
 /* what happens, one moment at a time: the picture from the Timeline, a plain line or two, and from Useful the detail worth adding */
 const beatsHTML=x=>{const beats=arr(x.onstage),more=arr(x.detail),ms=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[x.n]||{}).moments);
@@ -13790,23 +13858,23 @@ VIEWS.act=a=>{
   ${nextStep([next?["Read "+actLabel(next.n),"The next act.",`data-go="act.${next.n}"`]:["Plan an essay","Pick a past question and take it one step at a time.",`data-go="steps"`],kq[0]?["Look closer at a line",`Take apart one of the lines to know.`,`data-act="explode" data-q="${kq[0]}"`]:null])}`;
   return body};
 /* ================= VIEWS: people and ideas ================= */
-const ARC_NOTE={changes:"The evening changes this person. Look for the moment it starts.",unchanged:"The same at the end as at the start, and Priestley wants us to notice.",between:"Changes, but not all the way. The question is how far."};
+const ARC_NOTE={changes:"The evening changes them. Look for the moment when it starts.",unchanged:"The same at the end as at the start. Why might Priestley want us to notice?",between:"They change, but not all the way. You decide how far.",unseen:"We know her only from what other people say about her."};
 const photoDone=()=>nb("photo")||{};
 const photoGot=()=>SUSPECTS.filter(id=>PERSON(id)&&photoDone()[id]).length;
 /* one word for each act: PEOPLE[].path */
 const pathHTML=(p,big)=>{const w=arr(p.path);return w.length?`<span class="path${big?" big":""}" role="img" aria-label="${esc("One word for each act: "+w.join(", then "))}">${w.map((x,i)=>`<span class="pw">${big?`<small>Act ${i+1}</small>`:""}${esc(x)}</span>`).join("")}</span>`:""};
 function personCard(p){
   const showBtn=eggHas("photo")&&V.photo&&SUSPECTS.includes(p.id)?`<button type="button" class="btn sm photo-show${photoDone()[p.id]?" done":""}" data-act="showPhoto" data-p="${p.id}">${art("photo")}<span>${photoDone()[p.id]?"Seen it":"Show the photograph"}</span></button>`:"";
-  return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b>${p.nick?`<span class="nick">${esc(p.nick)}</span>`:""}<span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button>${showBtn}</article>`}
+  return `<article class="card person-card" data-p="${p.id}" data-who="${p.id}"><button type="button" class="pc-main" data-go="person.${p.id}">${personArt(p.id)}<b>${esc(p.name)}</b><span class="tag">${rich(p.tag||"",{plain:true})}</span><span class="role">${rich(p.role||"",{plain:true})}</span>${pathHTML(p)}${p.arc?`<span class="chip arc arc-${pcls(p.arc)}">${esc(arcLabel[p.arc]||p.arc)}</span>`:""}</button>${showBtn}</article>`}
 const foilPairs=()=>PPL.map(p=>({p,f:foilOf(p)})).filter(x=>x.f);
 VIEWS.people=()=>{
   const photoBar=eggHas("photo")?`<div class="row photo-bar"><button type="button" class="btn sm" data-act="takePhoto" aria-pressed="${!!V.photo}">${art("photo")}<span>${V.photo?"Put the photograph away":"Take the Inspector’s photograph"}</span></button>${V.photo?`<span class="note">Show it to each of the family: ${photoGot()} of ${SUSPECTS.filter(id=>PERSON(id)).length}.</span>`:""}</div>`:"";
-  const groups=["changes","between","unchanged"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
+  const groups=["changes","between","unchanged","unseen"].map(k=>({k,list:PPL.filter(p=>p.arc===k)})).filter(g=>g.list.length);
   return `${head("An Inspector Calls","People","Everyone in the play, and how each of them changes or refuses to. Follow the evening in the picture, or open a person’s own page below.")}
   ${typeof stnPanel==="function"?stnPanel():""}
   ${panel("cast","The cast",PPL.length?`${photoBar}<div class="album"><div class="cards people">${PPL.map(personCard).join("")}</div></div>`:empty("No people written yet"))}
   ${REL.length&&typeof relationMap==="function"?panel("map","Who is tied to whom",peopleMapHTML()):""}
-  ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See the arcs chart and the map of who is tied to whom","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="arcs">${groups.map(g=>`<div class="arc-col arc-${g.k}"><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p><ul class="list">${g.list.map(p=>`<li><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button></li>`).join("")}</ul></div>`).join("")}</div>`:"")}
+  ${panel("arcs","Who changes?",groups.length?`<p class="row">${goBtn("arcs","See how far each of them changes","sm pri")}${goBtn("trace","Trace a person through the play","sm")}</p><div class="chg">${groups.map(g=>`<section class="chg-g"><div><h4 class="lh">${esc(arcLabel[g.k])}</h4><p class="note">${esc(ARC_NOTE[g.k])}</p></div><ul>${g.list.map(p=>`<li><button type="button" class="chg-p" data-go="person.${p.id}">${faceArt(p.id)}<span><b>${esc(p.name)}</b>${arr(p.path).length&&g.k!=="unseen"?`<small>${esc(p.path[0])} <i aria-label="to">→</i> ${esc(p.path[p.path.length-1])}</small>`:""}</span></button></li>`).join("")}</ul></section>`).join("")}</div>`:"")}
   ${panel("foils","Pairs that set each other off",foilPairs().length?`<ul class="list foils">${foilPairs().map(({p,f})=>`<li class="foil-item"><p><button type="button" class="link" data-go="person.${p.id}">${esc(p.name)}</button> and <button type="button" class="link" data-go="person.${f.id}">${esc(f.person.name)}</button></p>${f.why?`<p>${rich(f.why)}</p>`:""}</li>`).join("")}</ul><p class="note">A foil is a character who shows up another by contrast.</p>`:"",{d:2})}
   ${nextStep([["Play Who said it?","Match the line to the person.",`data-go="games.who"`],["See the chain of events","Who did what to Eva, and when.",`data-go="chain"`]])}`};
 /* the people map at the top of People: tap a figure to see only their ties, then open their page */
@@ -13814,7 +13882,7 @@ const peopleMapHTML=()=>{const sel=V.mapSel||"eva",rels=REL.filter(r=>r.a===sel|
   /* as on Hereafter and Tidings: one person chosen, and their ties listed beside the map */
   return `<div class="pmap"><div class="map-wrap">${relationMap(sel)}</div><div class="pmap-side" role="status"><p class="kick">Ties</p><p class="pmap-who">${personArt(sel,"pmap-mount")}<b class="pmap-name">${esc(whoName(sel))}</b></p><ul class="rel-list rl2">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><i class="rl-swatch" aria-hidden="true"></i><span><b>${esc(whoName(r.a===sel?r.b:r.a))}</b><small>${esc(r.label)}</small></span></li>`).join("")||`<li class="note">No ties drawn for ${esc(whoFirst(sel))} yet.</li>`}</ul><p class="row">${PERSON(sel)?goBtn("person."+sel,"Open "+whoFirst(sel)+"’s page","sm pri"):""}${goBtn("arcs","Arcs and the full key","sm")}</p></div></div>`};
 /* other names for a person, without repeating the nickname printed just above */
-const alsoOf=p=>String(p.also||"").split(";").map(x=>x.trim()).filter(x=>x&&x.toLowerCase()!==String(p.nick||"").toLowerCase()).join("; ");
+const alsoOf=p=>String(p.also||"").trim();
 VIEWS.person=a=>{
   const p=PERSON(a);if(!p)return `${head("People","Not found")}${empty("That person is not in the guide yet","Try the list of people.")}${goBtn("people","People")}`;
   const i=PPL.indexOf(p),prev=PPL[i-1],next=PPL[i+1],foil=foilOf(p);
@@ -13824,7 +13892,7 @@ VIEWS.person=a=>{
   const first=p.first&&QUOTE(p.first);
   const ringTok=p.id==="sheila"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="takeRing" aria-pressed="${!!V.ring}">${art("ring")}<span>${V.ring?"You are holding the ring":"Take off the ring"}</span></button>`:p.id==="gerald"&&eggHas("ring")?`<button type="button" class="btn sm ring-tok" data-act="giveRing"${V.ring?"":" disabled"}>${art("ring")}<span>${V.ring?"Hand the ring back":"Hold out your hand"}</span></button>`:"";
   return `${head(arcLabel[p.arc]||"Person",p.name,p.tag)}
-  <div class="person-top">${personArt(p.id,"big")}<div>${p.nick?`<p class="nick">${esc(p.nick)}</p>`:""}<p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${alsoOf(p)?`<p class="note">Also called: ${esc(alsoOf(p))}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div>${sceneArt(p.id)}</div>
+  <div class="person-top">${personArt(p.id,"big")}<div><p class="role">${rich(p.role||"")}</p>${p.path?`<p class="path-row"><span class="lab">One word for each act:</span> ${pathHTML(p,true)}</p>`:""}${alsoOf(p)?`<p class="note">Also called: ${esc(alsoOf(p))}</p>`:""}${p.arc&&ARC_NOTE[p.arc]?`<p class="note">${esc(ARC_NOTE[p.arc])}</p>`:""}${p.prop?`<p class="prop" data-egg="prop.${p.id}"><span class="lab">On stage with them:</span> ${rich(p.prop)}</p>`:""}${ringTok}</div>${sceneArt(p.id)}</div>
   <div class="row act-bar">${prev?goBtn("person."+prev.id,"← "+prev.name,"sm"):""}${next?goBtn("person."+next.id,next.name+" →","sm"):""}</div>
   ${dossierHTML(p,byAct)}
   ${hatPegHTML(p.id)}${panel("about","How Priestley first presents "+(p.id==="eva"||p.id==="sheila"||p.id==="sybil"||p.id==="edna"?"her":"him"),(first?qcard(first.id):"")+`<div${p.plain?` data-d="2"`:""}><h4 class="lh">What Priestley uses ${p.id==="inspector"?"the Inspector":esc(whoFirst(p.id))} for</h4>${spoilGate(para(p.summary),"This summary may give away what happens later.")}</div>`)}
@@ -13841,7 +13909,7 @@ VIEWS.ideas=()=>`${head("An Inspector Calls","Themes","Five themes run through t
   ${panel("five","The five themes",`<div class="cards ideas">${IDL.map(i=>`<button type="button" class="card idea-card th-${pcls(i.id)}" data-go="idea.${i.id}"><span class="idea-k">${esc(i.id)}</span>${artOf("idea",i.id)?`<span class="idea-sym" aria-hidden="true">${artOf("idea",i.id)}</span>`:""}${artOf("scene",i.id)?`<span class="idea-pl" aria-hidden="true">${artOf("scene",i.id)}</span>`:""}<b>${esc(i.name)}</b><span>${rich(i.line||"",{plain:true})}</span></button>`).join("")||empty("No ideas written yet")}</div>`)}
   ${panel("matrix","How the themes connect",IDL.length?`<p class="note">Most quotations carry more than one idea. Numbers show how many lines in the quotation bank carry each idea in each act.</p><div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col">Idea</th>${[1,2,3].map(n=>`<th scope="col">Act ${n}</th>`).join("")}</tr></thead><tbody>${IDL.map(i=>`<tr><th scope="row"><button type="button" class="link" data-go="idea.${i.id}">${esc(i.name)}</button></th>${[1,2,3].map(n=>`<td>${QB.filter(q=>String(q.act)===String(n)&&arr(q.themes).includes(i.id)).length||""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"",{d:2})}
   ${panel("debates","Debates the play leaves open",DBT.length?`<p class="note">Questions the play leaves open. Each one separates what the text supports from what it cannot settle, then gives a position you can argue. Open one at a time.</p>${DBT.map(debateHTML).join("")}`:"")}
-  ${nextStep([["Filter the quotations by idea","Every line, sorted by idea.",`data-go="quotes"`],["Past questions on these ideas","Pick one and plan it.",`data-go="pastq"`]])}`;
+  ${nextStep([["Quotations by theme","Every line, sorted by theme.",`data-go="quotes"`],["Past questions on these themes","Pick one and plan it.",`data-go="pastq"`]])}`;
 /* a line on its own, smaller than a quotation card: tap it to look closer */
 const lineBtn=id=>{const q=QUOTE(id);return `<button type="button" class="line-b" data-act="explode" data-q="${id}"><span>${q.sd?`<i>${esc(q.text)}</i>`:`“${esc(q.text)}”`}</span><small>${esc(q.sd?"Stage direction":whoName(q.who))}</small></button>`};
 /* a theme's thread through the play: whoever speaks at each stop, hung on one red thread (across on a laptop, down on a phone) */
@@ -13909,10 +13977,20 @@ const cxMark=id=>+nb("ctx."+id)||0;
 const cxTwo=c=>`<div class="cx-l"><p class="cx-sum">${rich(c.fact||"")}</p>${c.why?`<div class="cx-so"><p class="cx-lab">What it does in the play</p><p>${rich(c.why)}</p></div>`:""}${c.care?`<p class="cx-care" data-d="2"><b>Be careful.</b> ${rich(c.care)}</p>`:""}</div>`;
 const cxUse=c=>c.use?`<div class="cx-eg"><p class="cx-lab">Worked into a sentence</p><p>${rich(c.use)}</p></div>`:"";
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)}</h4>${cxTwo(c)}${cxUse(c)}</article>`;
+/* which other line does the fact help to explain? Three lines from CTX_LINES (content/ctxlines.js), one of them right; V.cxn remembers the tries for the visit */
+const CXN=typeof CTX_LINES!=="undefined"?CTX_LINES:{};
+function cxnHTML(id){const x=CXN[id];if(!x||![x.q].concat(arr(x.no)).every(QUOTE))return "";
+  const st=(V.cxn||{})[id]||[],ok=st.includes(x.q),ids=[x.q].concat(x.no).sort((a,b)=>(a+id<b+id?-1:1)*((id.length+id.charCodeAt(3))%2?1:-1));
+  return `<p class="cx-lab" id="cxn-l">Which other line does this fact help to explain?</p>
+   <ul class="cxn-o" aria-labelledby="cxn-l">${ids.map(q=>{const on=st.includes(q),good=ok&&q===x.q;return `<li>${good?`<p class="cxn-b ok"><q>${esc(QUOTE(q).text)}</q><span>${esc(whoName(QUOTE(q).who))}</span></p>`:`<button type="button" class="cxn-b${on?" no":""}" data-act="cxn" data-q="${q}"${on||ok?" disabled":""}><q>${esc(QUOTE(q).text)}</q><span>${esc(whoName(QUOTE(q).who))}</span></button>`}</li>`}).join("")}</ul>
+   <p class="cxn-say" role="status">${ok?rich(x.why):st.length?"Not that one. Would the line mean anything different to somebody who did not know the fact?":""}</p>`}
+ACT.cxn=b=>{const box=b.closest(".cxn"),id=box.dataset.c,st=(V.cxn=V.cxn||{})[id]||(V.cxn[id]=[]);st.push(b.dataset.q);const ok=b.dataset.q===CXN[id].q;tone(ok?660:240,0,.14,.05);
+  box.innerHTML=cxnHTML(id);const n=ok?$(".cxn-say",box):$(".cxn-b:not([disabled])",box);if(n){if(ok)n.tabIndex=-1;n.focus({preventScroll:true})}};
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),nx=cxList()[i+1],d=DYKS.find(x=>x&&x.ctx===c.id),it=d&&dykItem(d);
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))}</p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
-   <div class="cx-two">${cxTwo(c)}<div class="cx-r">${cxUse(c)}<label class="cx-lab" for="${fid("notes.ctxw."+c.id)}">Now one of your own, about a different line</label>${ta("notes.ctxw."+c.id,"Name a line. Say what it shows. Then let this fact explain why.",3,"Your sentence using "+c.title)}</div></div>
+   <div class="cx-two">${cxTwo(c)}<div class="cx-r">${cxUse(c)}</div></div>
+   <div class="cx-two cx-try"><div class="cxn" data-c="${esc(c.id)}">${cxnHTML(c.id)}</div><div class="cx-r"><label class="cx-lab" for="${fid("notes.ctxw."+c.id)}">Now write a sentence of your own</label>${ta("notes.ctxw."+c.id,"Name a line. Say what it shows. Then let this fact explain why.",4,"Your sentence using "+c.title)}</div></div>
    ${it?`<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`:""}
    <div class="cx-foot"><div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
    ${nx?`<button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button>`:""}</div>
@@ -15373,9 +15451,9 @@ function relationMap(sel){
 const REL_KINDS={family:"Family",romance:"Engaged",power:"Business and power",harm:"What each did to Eva",inquiry:"Questioned by the Inspector",service:"Below stairs"};
 VIEWS.arcs=()=>{
   const on=isObj(V.arcOn)?V.arcOn:(V.arcOn={sheila:true,eric:true,gerald:true,birling:true,sybil:true});
-  const sel=V.mapSel==null?"eva":V.mapSel,rels=REL.filter(r=>!sel||r.a===sel||r.b===sel);
+  const sel=V.mapSel==null?"eva":V.mapSel,rels=REL.filter(r=>!sel||r.a===sel||r.b===sel),sameKind=rels.length>1&&rels.every(r=>r.kind===rels[0].kind);
   const who=V.arcWho&&ARCS_L.find(a=>a.who===V.arcWho)?V.arcWho:(ARCS_L[0]&&ARCS_L[0].who),A=ARCS_L.find(a=>a.who===who);
-  return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and not measurements of it.")}
+  return `${head("An Inspector Calls","Arcs and the map","How each person changes, and who is tied to whom. Both are readings: they are ways of seeing the play, and other readings are possible.")}
   ${panel("arcs","How far do they accept responsibility?",ARCS_L.length?`<p class="advice-label"><span class="badge lab-note">One reading, not a measurement</span> Zero is refusing to see any part in what happened. Ten is owning all of it. You are meant to disagree with some of these numbers, and say why.</p>
    <div class="row arc-pick" role="group" aria-label="Who to show">${ARCS_L.map(a=>`<button type="button" class="tog" data-act="arcTog" data-who="${a.who}" aria-pressed="${!!on[a.who]}" data-who-c="${a.who}">${esc(a.label)}</button>`).join("")}</div>
    <div class="arc-two"><div class="arc-wrap">${arcChart(on)}<ol class="arc-key">${ARC_ST.map((s,i)=>`<li><b>${i+1}</b> ${esc(s)}</li>`).join("")}</ol></div>
@@ -15385,7 +15463,7 @@ VIEWS.arcs=()=>{
   ${panel("map","Who is tied to whom",REL.length?`<p class="advice-label"><span class="badge lab-note">A map of the play’s ties</span> Choose a person to see only their ties, or show everyone at once.</p>
    <div class="row" role="group" aria-label="Whose ties">${["birling","sybil","sheila","eric","gerald","eva","inspector","edna"].map(w=>`<button type="button" class="tog" data-act="mapPick" data-who="${w}" aria-pressed="${sel===w}">${esc(whoFirst(w))}</button>`).join("")}<button type="button" class="tog" data-act="mapPick" data-who="" aria-pressed="${!sel}">Everyone</button></div>
    <div class="${sel?"pmap":"pmap-all"}"><div class="map-wrap">${relationMap(sel)}</div>
-   <ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> <span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> ${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul></div>`:empty("No ties written yet"))}
+   <div>${sameKind?`<h4 class="lh">${esc(REL_KINDS[rels[0].kind]||rels[0].kind)}</h4>`:""}<ul class="rel-list">${rels.map(r=>`<li class="rel-item" data-kind="${esc(r.kind)}"><b>${esc(whoName(r.a))} and ${esc(whoName(r.b))}.</b> ${sameKind?"":`<span class="chip">${esc(REL_KINDS[r.kind]||r.kind)}</span> `}${esc(r.label)}. ${rich(r.note||"")}</li>`).join("")}</ul></div></div>`:empty("No ties written yet"))}
   ${nextStep([["Trace one person","Follow them line by line.",`data-go="trace"`],["Responsibility ledger","Share out the blame, then argue the other side.",`data-go="games.ledger"`]])}`};
 ACT.arcTog=b=>{const o=V.arcOn||(V.arcOn={});o[b.dataset.who]=!o[b.dataset.who];rerender()};
 ACT.arcWho=b=>{V.arcWho=b.dataset.who;rerender()};

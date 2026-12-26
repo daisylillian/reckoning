@@ -30,10 +30,20 @@ const cxMark=id=>+nb("ctx."+id)||0;
 const cxTwo=c=>`<div class="cx-l"><p class="cx-sum">${rich(c.fact||"")}</p>${c.why?`<div class="cx-so"><p class="cx-lab">What it does in the play</p><p>${rich(c.why)}</p></div>`:""}${c.care?`<p class="cx-care" data-d="2"><b>Be careful.</b> ${rich(c.care)}</p>`:""}</div>`;
 const cxUse=c=>c.use?`<div class="cx-eg"><p class="cx-lab">Worked into a sentence</p><p>${rich(c.use)}</p></div>`:"";
 const ctxCard=c=>`<article class="ctx-card" data-era="${esc(c.era)}">${plateArt("ctx."+c.id,"ctx-plate")}<h4 class="lh">${esc(c.title)}</h4>${cxTwo(c)}${cxUse(c)}</article>`;
+/* which other line does the fact help to explain? Three lines from CTX_LINES (content/ctxlines.js), one of them right; V.cxn remembers the tries for the visit */
+const CXN=typeof CTX_LINES!=="undefined"?CTX_LINES:{};
+function cxnHTML(id){const x=CXN[id];if(!x||![x.q].concat(arr(x.no)).every(QUOTE))return "";
+  const st=(V.cxn||{})[id]||[],ok=st.includes(x.q),ids=[x.q].concat(x.no).sort((a,b)=>(a+id<b+id?-1:1)*((id.length+id.charCodeAt(3))%2?1:-1));
+  return `<p class="cx-lab" id="cxn-l">Which other line does this fact help to explain?</p>
+   <ul class="cxn-o" aria-labelledby="cxn-l">${ids.map(q=>{const on=st.includes(q),good=ok&&q===x.q;return `<li>${good?`<p class="cxn-b ok"><q>${esc(QUOTE(q).text)}</q><span>${esc(whoName(QUOTE(q).who))}</span></p>`:`<button type="button" class="cxn-b${on?" no":""}" data-act="cxn" data-q="${q}"${on||ok?" disabled":""}><q>${esc(QUOTE(q).text)}</q><span>${esc(whoName(QUOTE(q).who))}</span></button>`}</li>`}).join("")}</ul>
+   <p class="cxn-say" role="status">${ok?rich(x.why):st.length?"Not that one. Would the line mean anything different to somebody who did not know the fact?":""}</p>`}
+ACT.cxn=b=>{const box=b.closest(".cxn"),id=box.dataset.c,st=(V.cxn=V.cxn||{})[id]||(V.cxn[id]=[]);st.push(b.dataset.q);const ok=b.dataset.q===CXN[id].q;tone(ok?660:240,0,.14,.05);
+  box.innerHTML=cxnHTML(id);const n=ok?$(".cxn-say",box):$(".cxn-b:not([disabled])",box);if(n){if(ok)n.tabIndex=-1;n.focus({preventScroll:true})}};
 const cxCard=(c,i,n)=>{const m=cxMark(c.id),nx=cxList()[i+1],d=DYKS.find(x=>x&&x.ctx===c.id),it=d&&dykItem(d);
   return `<article class="cx-card" aria-labelledby="cx-t-${esc(c.id)}">
    <div class="cx-top">${plateArt("ctx."+c.id,"cx-plate")}<div><p class="cx-kick">${esc(cxEraLab(c.era))}</p><h3 class="cx-title" id="cx-t-${esc(c.id)}">${esc(c.title)}</h3></div></div>
-   <div class="cx-two">${cxTwo(c)}<div class="cx-r">${cxUse(c)}<label class="cx-lab" for="${fid("notes.ctxw."+c.id)}">Now one of your own, about a different line</label>${ta("notes.ctxw."+c.id,"Name a line. Say what it shows. Then let this fact explain why.",3,"Your sentence using "+c.title)}</div></div>
+   <div class="cx-two">${cxTwo(c)}<div class="cx-r">${cxUse(c)}</div></div>
+   <div class="cx-two cx-try"><div class="cxn" data-c="${esc(c.id)}">${cxnHTML(c.id)}</div><div class="cx-r"><label class="cx-lab" for="${fid("notes.ctxw."+c.id)}">Now write a sentence of your own</label>${ta("notes.ctxw."+c.id,"Name a line. Say what it shows. Then let this fact explain why.",4,"Your sentence using "+c.title)}</div></div>
    ${it?`<div class="cx-dyk">${dykSym(it)}<div><p class="cx-lab">Did you know?</p><p>${it.title?`<b>${esc(it.title)}.</b> `:""}${rich(it.text)}</p></div></div>`:""}
    <div class="cx-foot"><div class="cx-use" role="group" aria-label="Could you use it in an essay?"><span class="cx-lab">Could you use it in an essay?</span>${[[1,"Not yet"],[2,"Shaky"],[3,"Got it"]].map(([v,l])=>`<button type="button" class="tog cx-m cx-m${v}" data-act="cxMark" data-k="${esc(c.id)}" data-v="${v}" aria-pressed="${m===v}">${l}</button>`).join("")}</div>
    ${nx?`<button type="button" class="cx-nb" data-act="cxOpen" data-k="${esc(nx.id)}"><span>Next</span>${esc(nx.title)}</button>`:""}</div>

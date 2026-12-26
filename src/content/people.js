@@ -1,5 +1,5 @@
 const PEOPLE=[
-{id:"inspector",name:"Inspector Goole",also:"The Inspector; the play’s conscience",nick:"The mouthpiece and the puzzle",
+{id:"inspector",name:"Inspector Goole",nick:"The visitor who asks the questions",
 tag:"He asks the questions that nobody in this house wants to answer.",
 role:"A police inspector, or so he says. He is looking into the death of a young woman, and he questions the family one at a time.",
 arc:"unchanged",path:["arrives","interrogates","warns"],
@@ -19,7 +19,7 @@ readings:[
 stretch:"Does it make the Inspector’s message easier or harder to dismiss that nobody can say who he is?",
 foil:{id:"birling",why:"Birling is loud, sure of himself and thinks mostly about himself. The Inspector is quiet, just as sure, and thinks about other people."}},
 
-{id:"birling",name:"Arthur Birling",also:"Mr Birling; the capitalist",nick:"The capitalist",
+{id:"birling",name:"Arthur Birling",also:"Mr Birling",nick:"A factory owner",
 tag:"A factory owner who is sure that he is right, and is usually wrong.",
 role:"A rich factory owner who used to be Lord Mayor and hopes to be knighted. He was Eva Smith’s first employer.",
 arc:"unchanged",path:["smug","rattled","relieved"],
@@ -38,7 +38,7 @@ readings:[
 stretch:"Birling is proud that he was Lord Mayor, but he says that he owes other people nothing. How would he explain that?",
 foil:{id:"inspector",why:"Birling asks what people cost. The Inspector asks what they suffer."}},
 
-{id:"sybil",name:"Sybil Birling",also:"Mrs Birling; the snob",nick:"The snob",
+{id:"sybil",name:"Sybil Birling",also:"Mrs Birling",nick:"Arthur Birling’s wife",
 tag:"She runs a charity, and she turned Eva away from it.",
 role:"Birling’s wife, who comes from a higher class than he does. She is an important member of the Brumley Women’s Charity Organisation.",
 arc:"unchanged",path:["certain","shaken","recovered"],
@@ -58,7 +58,7 @@ readings:[
 stretch:"Would Mrs Birling have helped Eva if Eva had been polite, poor and grateful? What does your answer show about her?",
 foil:{id:"sheila",why:"Mrs Birling cares about how things look. Sheila wants to know what is true."}},
 
-{id:"sheila",name:"Sheila Birling",also:"The daughter who learns",nick:"The daughter who learns",
+{id:"sheila",name:"Sheila Birling",nick:"The Birlings’ daughter",
 tag:"She is the first to be truly sorry, and she stays sorry.",
 role:"The Birlings’ daughter, who has just got engaged to Gerald. She once had Eva sacked from a shop called Milwards.",
 arc:"changes",path:["spoilt","ashamed","independent"],
@@ -78,7 +78,7 @@ readings:[
 stretch:"Is Sheila changed by guilt about Eva, or by shock about Gerald? How does your answer change the way you see her at the end?",
 foil:{id:"sybil",why:"They are mother and daughter, and they hear the same facts. Sheila changes and Mrs Birling refuses to."}},
 
-{id:"gerald",name:"Gerald Croft",also:"The man in between",nick:"The man in between",
+{id:"gerald",name:"Gerald Croft",nick:"Sheila’s fiancé",
 tag:"He was kind to Eva, and he used her too.",
 role:"Sheila’s fiancé, whose father owns a bigger firm than Birling’s. He helped Eva when she was called Daisy Renton, and then she became his mistress.",
 arc:"between",path:["charming","moved","escapes"],
@@ -97,7 +97,7 @@ readings:[
 stretch:"The kindest of the men, or the most dangerous? He is the one who finds the way out. Which does the evidence support?",
 foil:{id:"sheila",why:"They have the same evening, and react in opposite ways. Sheila stays with the guilt, and Gerald looks for a way to escape it."}},
 
-{id:"eric",name:"Eric Birling",also:"The son who breaks",nick:"The son who breaks",
+{id:"eric",name:"Eric Birling",nick:"The Birlings’ son",
 tag:"He does Eva great harm, and he does not hide from it.",
 role:"The Birlings’ son, who drinks too much. He forced his way into Eva’s room, made her pregnant and stole money from his father’s firm to give her.",
 arc:"changes",path:["resentful","exposed","accusing"],
@@ -116,10 +116,10 @@ readings:[
 stretch:"Is Eric’s remorse about Eva, or about blaming his parents? Can it be both?",
 foil:{id:"gerald",why:"Both young men had a relationship with Eva. Gerald can make his part sound kind. Eric cannot, and he does not try to."}},
 
-{id:"eva",name:"Eva Smith",also:"Daisy Renton; the absent centre",nick:"The one who never arrives",
+{id:"eva",name:"Eva Smith",also:"Daisy Renton; Mrs Birling, when she asked the charity for help",nick:"The young woman who has died",
 tag:"The play is about her, and she is never on the stage.",
 role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards, was Gerald’s mistress for a time, and was refused help by Mrs Birling’s charity.",
-arc:"between",path:["strikes","survives","turned away"],
+arc:"unseen",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",
 plain:"Eva is the young woman who has died. She worked in Birling’s factory and then in a shop, and later used the name Daisy Renton. We never see her or hear her speak. Priestley uses her to stand for all the poor people whom nobody listens to.",
@@ -135,7 +135,7 @@ readings:[
 stretch:"If there were several girls, does Priestley’s point still stand?",
 foil:{id:"sheila",why:"They are about the same age, and one has power over the other. Sheila complains about her in a shop, and Eva loses her job."}},
 
-{id:"edna",name:"Edna",also:"The parlourmaid",nick:"The one who serves",
+{id:"edna",name:"Edna",nick:"The Birlings’ maid",
 tag:"She lets the Inspector in, and nobody asks her what she thinks.",
 role:"The Birlings’ maid, who clears the table, serves the port and answers the door.",
 arc:"unchanged",path:["serves","announces","watches"],

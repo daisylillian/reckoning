@@ -463,7 +463,7 @@ const JOURNEYS = {
     ok(await page.$eval("#pn-frames", h => h.closest(".panel").querySelectorAll("details.fold").length) === C.FRAMES.length, "the exam room folds each sentence frame");
     ok(await count("#main .lens-item") === C.EXPLODE.length, "the five lenses show");
     await goto(page, "person.inspector");
-    ok(await count("#main .path .pw") === C.PEOPLE[0].path.length && (await page.textContent("#main")).includes(C.PEOPLE[0].nick), "a person shows their nick and their path");
+    ok(await count("#main .path .pw") === C.PEOPLE[0].path.length && (await page.textContent("#main")).includes(C.PEOPLE[0].tag), "a person shows their line and their path");
     await goto(page, "glossary.foil");
     ok(/foil/i.test(await page.textContent("#gl-w")), "a link to one word opens its card");
     await page.click('#main .gl-item[data-k="tone"]');
@@ -1205,6 +1205,12 @@ const JOURNEYS = {
     await goto(page, "book"); ok(await page.evaluate(() => /A harder question, argued/.test(document.querySelector("#main").textContent)), "and it is in My notebook");
     await goto(page, "models.2024-01"); ok(await page.$eval("#main .oa-t[aria-current]", b => +b.textContent.replace(/\D/g, "")) >= 8, "at Stretch the models open on grade 8 or 9");
     clean(errors); await ctx.close();
+  },
+  async "context: which other line does the fact explain"() {
+    const { ctx, page, errors } = await fresh(); const x = C.CTX_LINES["c-class"]; await goto(page, "context.c-class");
+    ok(await page.$$eval("#main button.cxn-b", l => l.length) === 3, "three lines to choose from"); await page.click(`#main .cxn-b[data-q="${x.no[0]}"]`);
+    ok(/Not that one/.test(await page.textContent("#main .cxn-say")) && await page.$$eval("#main button.cxn-b:not([disabled])", l => l.length) === 2, "a wrong one is crossed out and you choose again");
+    await page.click(`#main .cxn-b[data-q="${x.q}"]`); ok((await page.textContent("#main .cxn-say")).startsWith(x.why.slice(0, 20)), "the right one says why"); clean(errors); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);

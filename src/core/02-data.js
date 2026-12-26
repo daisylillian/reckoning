@@ -148,7 +148,7 @@ const panel=(id,title,body,o)=>body?`<section class="panel${o&&o.cls?" "+o.cls:"
 const empty=(t,b)=>`<div class="empty"><b>${esc(t)}</b>${b?esc(b):""}</div>`;
 const goBtn=(go,label,cls)=>`<button type="button" class="btn${cls?" "+cls:""}" data-go="${go}">${esc(label)}</button>`;
 const personArt=(id,cls)=>{const p=PERSON(id),name=p?p.name:whoName(id);const P=typeof ART!=="undefined"&&ART.person||{};const s=(P[id]||P._||"").replace(/\{\{i\}\}/g,esc((name||"?")[0])).replace(/\{\{name\}\}/g,esc(name));const hold=id==='eva'&&/\bbig\b/.test(cls||"")&&typeof eggHas==="function"&&eggHas("hold");return `<span class="mount mount-${pcls(id)}${cls?" "+cls:""}" data-egg="mount.${pcls(id)}"${hold?` data-hold="1500" tabindex="0" role="button" aria-label="${esc(name)}: an empty frame"`:""}>${s}</span>`};
-const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between"};
+const arcLabel={changes:"Changes",unchanged:"Does not change",between:"Somewhere between",unseen:"We never see her"};
 /* a generic renderer for text whose shape the content may vary (Teachers, How to use): strings, lists of strings, {h,items}, {key:[…]} */
 const HEADKEYS=["h","title","name","head","heading","label","q"];
 const niceKey=k=>{k=String(k).replace(/[_-]+/g," ");return k.charAt(0).toUpperCase()+k.slice(1)};

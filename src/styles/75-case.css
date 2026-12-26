@@ -8,12 +8,12 @@
 /* ---------- case folders: every panel carries a file tab, staggered like a drawer of files ---------- */
 /* (the folder tabs on panels were retired in the 2026 overhaul: panels are plain programme pages) */
 /* ---------- rubber stamps: sentence case, worn ink, a slight tilt ---------- */
-.badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:max(var(--fmin),.84rem);line-height:1.3;letter-spacing:.01em;
+.badge.lab-note,.chip:is(.arc-changes,.arc-unchanged,.arc-between,.arc-unseen),.stamp{display:inline-block;font-family:var(--f-type);font-weight:400;font-style:normal;font-size:max(var(--fmin),.84rem);line-height:1.3;letter-spacing:.01em;
  background:transparent;color:var(--ink);border:1px solid var(--rule-2);border-radius:2px;padding:1px 8px;white-space:nowrap}
 .advice-label{display:block;font-family:var(--f-body);font-size:.95rem;line-height:1.55;color:var(--muted);background:none;padding:0;border-radius:0;transform:none;margin:0 0 12px}
 .advice-label .badge.lab-note{margin-right:8px}
 .chip.arc-changes{--stamp-c:var(--teal)}.chip.arc-unchanged{--stamp-c:var(--red)}.chip.arc-between{--stamp-c:var(--plum)}
-.album .pc-main .chip:is(.arc-changes,.arc-unchanged,.arc-between){background:transparent;margin-top:6px}
+.album .pc-main .chip:is(.arc-changes,.arc-unchanged,.arc-between,.arc-unseen){background:transparent;margin-top:6px}
 :root:is([data-theme="hard"],[data-theme="light"]) :is(.badge.lab-note,.chip.arc-changes,.chip.arc-unchanged,.chip.arc-between){transform:none}
 /* ---------- the cast as a line-up: a height chart behind each photograph, a booking board under it ---------- */
 .album .pc-main{position:relative;isolation:isolate}
