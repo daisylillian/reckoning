@@ -85,7 +85,7 @@ arc:"between",path:["charming","moved","escapes"],
 prop:"The engagement ring, held out again in Act 3",
 first:"q06",
 plain:"Gerald is Sheila’s fiancé, and comes from a richer family than hers. He was kind to Eva at first, but he used her and then ended it when it suited him. When he thinks that he is safe, he wants to forget it all.",
-summary:"Gerald shows how privilege can look like charm. Priestley does not make him a plain villain: he rescued Daisy from Alderman Meggarty, gave her food, rooms and money, and is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
+summary:"Gerald shows how privilege can look like charm. Priestley does not make him a plain villain. He rescued Daisy from Alderman Meggarty and gave her food, rooms and money. He is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
 byAct:{
 1:"He is polite, charming and quick to agree with Birling. At the end of the act he hears the name Daisy Renton, and his face gives him away.",
 2:"He tells the story of his affair with Daisy Renton. He says that he meant to be kind. Sheila gives him back the ring, and he goes out for a walk.",
@@ -118,7 +118,7 @@ foil:{id:"gerald",why:"Both young men had a relationship with Eva. Gerald can ma
 
 {id:"eva",name:"Eva Smith",also:"Daisy Renton; Mrs Birling, when she asked the charity for help",nick:"The young woman who has died",
 tag:"The play is about her, and she is never on the stage.",
-role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards, was Gerald’s mistress for a time, and was refused help by Mrs Birling’s charity.",
+role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards. She was Gerald’s mistress for a time. Mrs Birling’s charity refused to help her.",
 arc:"unseen",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",

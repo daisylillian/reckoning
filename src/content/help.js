@@ -8,6 +8,8 @@ const HELP=[
 "Show, at the top of the page, has three settings. Must know is the core. Useful adds context and links. Stretch adds harder questions and rival readings. You can change it whenever you like."]},
 {id:"search",g:"Start here",title:"Find anything",body:[
 "Search finds any quotation, person, term or page. You can also press the / key. Press Enter to open the first result."]},
+{id:"aloud",g:"Start here",title:"Have a page read to you",body:[
+"Read this page to me, under the heading of most pages, reads the page aloud in your browser’s own voice and lights each word as it is said. You can pause it, change the pace, or tap a paragraph to hear that one. It leaves out anything you have covered."]},
 {id:"trail",g:"Start here",title:"Go back to where you were",body:[
 "Your trail, at the top of each page, lists the pages you have just opened. Tap one and you return to the same place on it. The ribbon on each page marks your place for next time."]},
 {id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[

@@ -18,7 +18,7 @@ advice:[
 {label:"Advice, not an AQA rule",text:"One way to split it: about 5 minutes to choose and plan, about 35 to write, about 5 to check. Another: 5, 37 and 3. Adapt it to how fast you write."},
 {label:"Advice, not an AQA rule",text:"Choose the question by the argument and evidence you can bring, not by one familiar quotation. Test both questions in a minute: can I say something clear, and support several different points?"},
 {label:"Advice, not an AQA rule",text:"Three body paragraphs, a conclusion and an alternative reading are useful options, not requirements. A chronological argument can work if it explains development."},
-{label:"Advice, not an AQA rule",text:"Quotations are not compulsory. If you cannot remember the words, describe the moment accurately and explain it; never invent a quotation or analyse a synonym as if Priestley chose it."}],
+{label:"Advice, not an AQA rule",text:"Quotations are not compulsory. If you cannot remember the words, describe the moment accurately and explain it. Never invent a quotation, and never analyse a word that Priestley did not use."}],
 check:[
 "Have I answered the question on the paper, every part of it, and not one I prepared earlier?",
 "Have I made an argument, and supported each point with a quotation or a precise reference to a moment?",

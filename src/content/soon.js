@@ -3,25 +3,25 @@ intro:"You do not need to read everything. Choose how long you have, and this pa
 /* four routes. Each step is [minutes, heading, what to do, what to show]: six, donow.N, five, lines, chain, words, who, plan.1, plan.2, draft, calm or sleep (soon-planner.js). */
 plans:[
 {id:"ten",title:"Ten minutes",tag:"On the way in",run:[
-[2,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[2,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [3,"Five quick questions","Say your answer first. Then tap to check it.","donow.5"],
 [3,"Five lines to keep","For each line, say what it does to the audience. Then tap.","five"],
 [2,"One question","Say what you think in one sentence. That is already the start of an essay.","plan.1"]]},
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",run:[
-[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [3,"Two orders","The top row is what happened to Eva. The bottom row is how Priestley tells it. Which two change places, and why?","chain"],
 [5,"Eight quick questions","Say your answer first. Then tap to check it.","donow.8"],
 [5,"Two lines, up close","Look closer at each one. Find the word that does the most work.","lines"],
 [5,"A plan","Your view, then three moments from different acts.","plan.3"],
 [9,"One paragraph","Write the paragraph you feel surest of. Finish with a second way of reading it.","draft"]]},
 {id:"night",title:"The night before",tag:"Keep it calm",run:[
-[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [5,"Three words each","Say one word for each person in each act. Then tap to see ours.","words"],
 [5,"Who, and when?","Read the line. Say who says it and in which act. Then tap.","who"],
 [10,"A plan","Your view, then three moments. If you have time, change the question and plan a second one.","plan.3"],
 [0,"That is enough","Sleep helps your memory to keep what you have just done. Put your pens in your bag and close this.","sleep"]]},
 {id:"morning",title:"The morning of",tag:"One warm-up",run:[
-[2,"The whole story","Say the six sentences once, quietly.","six"],
+[2,"The whole story","Say the six moments once, quietly.","six"],
 [3,"Five lines to keep","Read each one aloud. Which word would you write about?","five"],
 [1,"Before you go in","Three things to remember in the room.","calm"]]}
 ],
@@ -31,9 +31,9 @@ bigQ:"Will the Birlings learn that “We are members of one body”, or go back 
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
-"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Eric forced his way into her lodgings and she became pregnant, and Sybil’s charity refused to help her.",
+"One by one he shows that each of them played a part. Birling sacked her. Sheila got her dismissed from Milwards. Gerald knew her as Daisy Renton and kept her as his mistress. Eric forced his way into her lodgings, and she became pregnant. Sybil’s charity refused to help her.",
 "The Inspector warns that we are all responsible for each other, and leaves.",
-"The parents and Gerald decide he may have been a fraud and that nothing needs to change; Sheila and Eric say that what they did is what matters.",
+"The parents and Gerald decide he may have been a fraud and that nothing needs to change. Sheila and Eric say that what they did is what matters.",
 "Then the telephone rings: a girl has died, and a police inspector is on his way."],
 doNow:[
 {q:"Who is the Inspector, and what do we know for certain about him?",a:"Inspector Goole, who says he is a police inspector. We cannot be sure whether he is a police officer, a fraud, a ghost or a conscience, and the play never settles it."},

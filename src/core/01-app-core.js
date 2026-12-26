@@ -69,9 +69,11 @@ setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).
 const RECALL_BAN=`<p class="recall-ban"><b>Recall is on.</b> Key words are hidden and answers are covered: say it first, then tap to check. <button type="button" data-act="setRecall">Turn it off</button></p>`;
 function cover(html,label){return S.recall?`<span class="cover" role="button" tabindex="0" data-act="uncover" aria-label="${esc(label||"Tap to show the answer")}"><span class="cover-in">${html}</span></span>`:html}
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
-/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
+/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries}. An item is due from the start of a day,
+   so five o'clock on Monday is ready by breakfast on Tuesday. It moves up a box only when it was due: getting it right six times in one
+   evening is not the same as remembering it on six different days. */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};const early=ok&&r.n>0&&r.d>Date.now();r.n++;if(!early){if(ok)r.b=Math.min(r.b+1,4);else{r.b=0;r.w++}r.d=new Date().setHours(0,0,0,0)+[1,1,3,7,14][r.b]*DAY}U.rc[id]=r;saveSoon()}
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
 
 /* ---------- settings ---------- */
@@ -207,7 +209,7 @@ function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
-  if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
+  if(r.v==="act")return actLabel(r.a);
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}

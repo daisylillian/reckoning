@@ -112,8 +112,8 @@ stretch:"Does the ending prove the Inspector was supernatural? Does it matter if
 const CHAIN=[
 {n:1,when:"Late September 1910",who:"birling",what:"Birling sacks Eva Smith after she helps lead a strike for 25 shillings a week, up from 22s 6d.",revealed:1,revealOrder:1,qid:"q22"},
 {n:2,when:"Late January 1911",who:"sheila",what:"Sheila gets Eva dismissed from Milwards after a jealous complaint about a dress and a smile.",revealed:1,revealOrder:2,qid:"q26"},
-{n:3,when:"March to September 1911",who:"gerald",what:"As Daisy Renton she meets Gerald, who rescues her from Alderman Meggarty, houses her in Charlie Brunswick’s rooms and begins an affair; he ends it and leaves on business.",revealed:2,revealOrder:3,qid:"q34"},
-{n:4,when:"November 1911",who:"eric",what:"Eric, drunk, forces his way into Eva’s lodgings; she becomes pregnant, he steals from his father’s firm to support her, and she refuses the stolen money.",revealed:3,revealOrder:5,qid:"q45"},
+{n:3,when:"March to September 1911",who:"gerald",what:"She now calls herself Daisy Renton. Gerald rescues her from Alderman Meggarty, lets her live in Charlie Brunswick’s rooms and begins an affair. In September he ends it and leaves on business.",revealed:2,revealOrder:3,qid:"q34"},
+{n:4,when:"November 1911",who:"eric",what:"Eric is drunk, and forces his way into Eva’s lodgings. She becomes pregnant. He steals from his father’s firm to support her, but she refuses the stolen money.",revealed:3,revealOrder:5,qid:"q45"},
 {n:5,when:"Spring 1912, about two weeks before the dinner",who:"sybil",what:"Sybil’s committee refuses a pregnant applicant help, in part because she called herself Mrs Birling.",revealed:2,revealOrder:4,qid:"q41"}
 ];
 

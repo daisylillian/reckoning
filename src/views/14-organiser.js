@@ -7,7 +7,7 @@ function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
-   <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The play in six moments</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The five themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
@@ -19,7 +19,7 @@ function organiserSheets(){
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
-  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
+  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six moments");six.forEach((t,i)=>L.push((i+1)+". "+t));
   L.push("","The five themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
   L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who)+", "+actLabel(q.act)+")")});

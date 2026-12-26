@@ -186,7 +186,7 @@ Each is one plain `const` per name, listed in `tools/content.mjs` `NAMES`, with 
 - `arcs.js`: `ARC_STOPS` (five points), `ARCS` (per person, a 0 to 10 reading at each point), `RELATIONS` (who is tied to whom, and how).
 - `write.js`: `THESIS` (stems), `UPGRADES` (a weak sentence and a better one), `REVISE_TASKS`, `AOCHECK` (scan words, not a mark).
 - `playgames.js`: `GAPLINES` (`qid`, `word`, three `near` words that would fit, `why` Priestley’s does more), `PINKHARD`, `SEATING` (moments, facts from acts.js), `DIRECT` (choices with `short`, `wait` (the stage before a choice) and options `k`, `label`, `see` (the stage after it), `effect`), `WHOAMI` (questions, characters, `ins` the joke result).
-- `classroom.js`: `HINGES` (one right answer and three mistakes pupils really make, with `no[]` saying what to do about each; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
+- `classroom.js`: `HINGES` (one right answer and three mistakes pupils really make, with `no[]` saying what to do about each and `again {go,see,q,a}`, a place to go back to and a second question; options are shown shuffled, so a `why` must never name an option by letter or position), `CLS_DEBATES`.
 - Quotations: each `QUOTES` entry may carry `lens:{m,i,f,a,l}` (a model note per lens: Meaning, Imagery, Feeling, Writer’s aims, Link) and `ask:{m,i,f,a,l}` (the guiding question per lens). Until some exist the check only notes the gap; once one entry has them every entry with `ex` must.
 
 ## `evidence.js`: `PICKS`, `LINKS`

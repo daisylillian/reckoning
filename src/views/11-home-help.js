@@ -1,6 +1,6 @@
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
+const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows().find(x=>!/^games(\.review)?$/.test(x[0]));return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["Learn the play",[["play","play","Begin the play","What happens in each act, and how it is staged"],["people","people","Meet the people","Eight people, one evening, and who changes"],
@@ -26,13 +26,15 @@ ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&
 {const d=$("#dlg");if(d)d.addEventListener("close",()=>{const s=$("#main .town-sec");if(!s)return;const had=document.activeElement&&s.contains(document.activeElement);s.outerHTML=townHTML();const b=$("#main .town-t .btn");if(had&&b)b.focus({preventScroll:true})})}
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
+  let res=resumeTarget();
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["birling","gerald","sheila","sybil","edna","eric","inspector","eva"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the play","play","Three acts, and the chain of events behind them",!res],
+  const nextA=actsRead()?ACTL.find(x=>!U.studied["act."+x.n]):null,nextK=nextA?"act."+nextA.n:"play";   /* once an act is marked as read, the way in is the next one */
+  if(res&&!res.ribbon&&nextA&&/^act\./.test(res.key)&&U.studied[res.key])res=null;   /* finished with, so the next act is the place to go */
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,res&&res.key===nextK?null:nextA?["Go on with the play",nextK,esc(actLabel(nextA.n))+(frAllowed(nextA.n)&&nextA.title?": "+esc(nextA.title):""),!res]:[actsRead()?"Go back over the play":"Begin the play","play","Three acts, and the chain of events behind them",!res],
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;

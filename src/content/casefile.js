@@ -30,7 +30,7 @@ const KNOWS=[
   audience:"The audience have been given enough clues to work it out before Sybil does. Every word she says against the young man lands on Eric.",
   ask:"How does dramatic irony make Sybil’s «It’s his responsibility» condemn her as well as Eric?"},
  {id:"phone",act:3,title:"The telephone rings",qid:"q61",
-  set:"After deciding the Inspector was a hoax, the family hear that a girl has just died and «a police inspector is on his way here».",
+  set:"The family have decided that the Inspector was a hoax. Then they hear that a girl has just died and «a police inspector is on his way here».",
   rows:[
    {who:"birling",knows:"That the Chief Constable has never heard of an Inspector Goole.",not:"Who the man was, or what happens next."},
    {who:"gerald",knows:"That there is no Inspector Goole on the force, and the girls may not all have been the same girl.",not:"Who the man was."},

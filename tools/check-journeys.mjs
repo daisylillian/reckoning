@@ -529,7 +529,7 @@ const JOURNEYS = {
     await page.keyboard.press("Escape"); await page.click('#main [data-act="clsPick"][data-k="hinge"]'); await page.click('#main [data-act="clsBoardMode"]');
     await page.keyboard.press("PageDown"); ok(await page.locator("#board .cover.shown").count() === 1, "forward shows the answer"); await page.keyboard.press("ArrowLeft"); ok(await page.locator("#board .cover.shown").count() === 0, "back covers it again");
     const q = await page.textContent("#board .board-big"); for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight"); ok(await page.locator("#board .cover:not(.shown)").count() === 0 && /If many chose/.test(await page.textContent("#board")), "then what each wrong answer tells you"); await page.keyboard.press("ArrowRight"); ok(await page.textContent("#board .board-big") !== q, "forward again asks another question");
-    await page.keyboard.press("Escape"); await page.click('#main [data-act="clsPick"][data-k="debate"]'); await page.click('.db-p[data-i="0"]'); await page.click('.db-p[data-i="0"]'); await page.click('[data-act="dbNow"][data-v="1"]'); await page.click('.db-p[data-i="4"]');
+    await page.keyboard.press("Escape"); await page.click('#main [data-act="clsHinge"]'); ok(/Look again at/.test(await page.textContent("#main")) && await page.locator("#main .hinge-opt").count() === 0, "a hinge question has a second one for after it is taught again"); await page.click('#main [data-act="clsPick"][data-k="debate"]'); await page.click('.db-p[data-i="0"]'); await page.click('.db-p[data-i="0"]'); await page.click('[data-act="dbNow"][data-v="1"]'); await page.click('.db-p[data-i="4"]');
     ok(/was 2/.test(await page.textContent(".db-line")), "the second vote is set beside the first");
     await page.click('#main [data-act="clsPick"][data-k="bingo"]'); await page.click('[data-act="bgCall"]'); await page.click('[data-act="bgShow"]'); ok(await page.locator(".bg-w .now").count() > 0, "a called line always uses a word on the wall");
     clean(errors); await ctx.close();
@@ -1211,6 +1211,32 @@ const JOURNEYS = {
     ok(await page.$$eval("#main button.cxn-b", l => l.length) === 3, "three lines to choose from"); await page.click(`#main .cxn-b[data-q="${x.no[0]}"]`);
     ok(/Not that one/.test(await page.textContent("#main .cxn-say")) && await page.$$eval("#main button.cxn-b:not([disabled])", l => l.length) === 2, "a wrong one is crossed out and you choose again");
     await page.click(`#main .cxn-b[data-q="${x.q}"]`); ok((await page.textContent("#main .cxn-say")).startsWith(x.why.slice(0, 20)), "the right one says why"); clean(errors); await ctx.close();
+  },
+  async "the wireless reads a page aloud, skips what is hidden, and stops when you leave"() {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { speak(u) { window.__say = u; }, cancel() { window.__say = null; }, getVoices() { return []; } } }));
+    const { page, errors } = await fresh(1280, ctx); await goto(page, "act.2");
+    const said = () => page.evaluate(() => (window.__say ? window.__say.text : "").trim()), end = () => page.evaluate(() => window.__say.onend());
+    await page.click(".wl-go"); const first = await said(), h = await page.textContent("#main .h2"); ok(first === h.trim(), "it begins with the heading of the page");
+    const all = []; for (let i = 0; i < 400 && await said(); i++) { all.push(await said()); await end(); }
+    ok(all.length > 20 && await page.$eval("#wl", e => e.hidden), "it reads to the end, then the set goes away"); ok(!all.some(t => /Mark as read|Open all|Freeze frame/.test(t)), "it leaves the buttons out");
+    ok(all.some(t => /[“”]/.test(t)), "it reads the lines of the play");
+    await page.click(".wl-go"); await page.click('#wl [data-wl="next"]'); ok(/^Part 2 of/.test(await page.textContent("#wl .wl-t span")), "Next goes on a paragraph");
+    await page.evaluate(() => window.__say.onboundary({ name: "word", charIndex: 0 })); ok(await page.evaluate(() => CSS.highlights.has("wl-w") && CSS.highlights.has("wl-s")), "the word and the sentence are lit");
+    await page.click('#wl [data-wl="play"]'); ok(!(await said()) && /Go on/.test(await page.textContent("#wl")), "Pause stops the voice"); await page.click('#wl [data-wl="play"]');
+    const p = page.locator("#main li p:visible").nth(3); const t = (await p.textContent()).trim().slice(0, 12); await p.click({ position: { x: 4, y: 6 } }); ok((await said()).startsWith(t.slice(0, 8)), "tapping a paragraph goes on from there");
+    await goto(page, "people"); ok(!(await said()) && await page.$eval("#wl", e => e.hidden), "leaving the page stops it");
+    clean(errors); await ctx.close();
+  },
+  async "coming back: the next act is offered, and review goes by the day"() {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }), T0 = Date.parse("2027-01-11T17:00:00Z");
+    const page = await ctx.newPage(); await page.clock.setFixedTime(new Date(T0)); await page.route("**/fonts.g*.com/**", r => r.abort());
+    const open = async h => { await page.goto("about:blank"); await page.goto("file://" + FILE + (h || "")); await page.waitForTimeout(400); }, rc = () => page.evaluate(() => JSON.parse(localStorage.getItem("rk-u-rc") || "{}"));
+    await open("#act.1"); await page.click('#main [data-act="markStudied"]'); await goto(page, "games.review");
+    for (let i = 0; i < 2; i++) { await page.locator("#main .opt").first().click(); await page.waitForTimeout(200); const n = page.locator('#main [data-act="rdNext"]'); if (await n.count()) await n.first().click(); await page.waitForTimeout(200); }
+    await page.waitForTimeout(500); const a = Object.values(await rc()); ok(a.length === 2 && a.every(r => r.d > T0 && r.d <= T0 + 864e5 && r.b <= 1), "a question asked today is due tomorrow, whatever the time of day");
+    await page.clock.setFixedTime(new Date(T0 + 15 * 36e5)); await open(); const run = await page.textContent(".bk-run");
+    ok(/2 due today/.test(run), "by the next morning both are due"); ok(/Go on with the play/.test(run) && /Act 2/.test(run), "and the title page offers Act 2"); await ctx.close();
   },
   async "always in reach: Menu, Search and Top"() {
     const { ctx, page, errors } = await fresh(390);

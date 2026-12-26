@@ -56,6 +56,8 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
   h+=T.k==="advent"?'<span class="yr-end" aria-hidden="true">'+YR_ART.cracker+'</span>':'<button type="button" class="yr-end yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="A Christmas cracker. Pull it">'+YR_ART.cracker+'</button>'}
  else{const D=YD[T.k];if(!D||!QUOTE(D.qid))return;h='<button type="button" class="yr-hang yr-'+esc(D.charm)+'" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': something hanging from the masthead"><i class="yr-str" aria-hidden="true"></i>'+(YR_ART[D.charm]||"")+'</button>'}
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
+/* the trim hangs over the top of the page only: once you scroll, it is drawn up so that it never covers what you are reading */
+{let up=false;addEventListener("scroll",()=>{const n=scrollY>70;if(n!==up){up=n;R.toggleAttribute("data-trimup",n)}},{passive:true})}
 
 /* ---------- the card: Edna's calling card, with its own words ---------- */
 /* laid out as in Hereafter, Commonplace and Tidings (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left,

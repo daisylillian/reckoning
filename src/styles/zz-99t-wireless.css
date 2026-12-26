@@ -1,0 +1,57 @@
+/* ================= THE WIRELESS (src/features/wireless.js): a button at the head of a page, a set at its foot, and the words lit as they are read ================= */
+.wl-go{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:36px;margin:8px 0 0;padding:3px 12px 3px 9px;font:500 .95rem/1.2 var(--f-ui);color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.wl-go:hover,.wl-go[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.wl-ic{width:20px;height:20px;flex:none}
+.wl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:46;box-sizing:border-box;width:min(540px,calc(100vw - 20px));min-height:98px;display:flex;align-items:center;padding:10px 16px 10px 116px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px}
+.wl[hidden]{display:none!important}
+.wl-p{position:absolute;left:12px;bottom:-1.5px;width:92px;pointer-events:none}
+.wl-set{display:block;width:100%;height:auto;overflow:visible}
+.wl-wood{fill:#5b3226}
+.wl-edge{fill:none;stroke:#8a5238;stroke-width:1.5}
+.wl-cloth{fill:#d8c2a4}
+.wl-fret{fill:none;stroke:#3a1c14;stroke-width:3.2}
+.wl-dial{fill:#8d7a55;transition:fill .5s ease}
+.wl.on .wl-dial{fill:#ffd76a}
+.wl-tick{fill:none;stroke:#1d1018;stroke-width:1}
+.wl-needle{fill:none;stroke:#c8102e;stroke-width:2.2;transform:translateX(calc(var(--n,0)*54px));transition:transform .5s ease}
+.wl-knob{fill:#1d1018;stroke:#8a5238;stroke-width:1.2}
+.wl-mark{fill:none;stroke:#efe3cc;stroke-width:1.4;stroke-linecap:round}
+.wl-foot{fill:#3a1c14}
+.wl-in{flex:1;min-width:0}
+.wl-t{margin:0 0 7px;font:400 .95rem/1.35 var(--f-ui)}
+.wl-t b{white-space:nowrap;margin-right:10px;font:italic 600 1.14rem/1.2 var(--f-head);color:var(--red)}
+.wl-r{display:flex;flex-wrap:wrap;gap:6px}
+.wl-r button{white-space:nowrap;min-height:36px;margin:0;padding:4px 11px;font:500 .93rem/1.2 var(--f-ui);color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.wl-r button:hover{border-color:var(--ink)}
+.wl-r .wl-main{min-width:78px;background:var(--red);border-color:var(--red);color:var(--on-red,#fff)}
+.wl-r b{font-weight:500}
+.wl-r i{font-style:normal;font-size:.8em}
+::highlight(wl-s){background-color:color-mix(in oklab,#ffd76a,transparent 60%)}
+::highlight(wl-w){background-color:#ffd76a;color:#14101a}
+.wl-on{background:color-mix(in oklab,#ffd76a,transparent 66%)}
+body:has(.wl:not([hidden])) .toast{bottom:126px}
+body:has(.wl:not([hidden])) #main{padding-bottom:120px}
+html[data-calm] :is(.wl-needle,.wl-dial){transition:none}
+html[data-boardmode] :is(.wl,.wl-go),html[data-printing] :is(.wl,.wl-go),:root[data-present] .wl-go{display:none!important}
+@media (prefers-reduced-motion:reduce){.wl-needle,.wl-dial{transition:none}}
+@media print{.wl,.wl-go{display:none!important}}
+/* on a computer the button sits beside the page's name, so the page starts no lower */
+.kick>.wl-go{min-height:28px;margin:-6px 0 2px 16px;padding:1px 10px 1px 7px;font-size:.88rem;vertical-align:middle}
+.kick>.wl-go .wl-ic{width:17px;height:17px}
+@media (max-width:640px){
+ .wl{min-height:88px;padding:9px 9px 9px 78px}
+ .wl-p{left:6px;width:66px}
+ .wl-t{font-size:.88rem;margin-bottom:6px}
+ .wl-t span{white-space:nowrap}
+ .wl-r{flex-wrap:nowrap;gap:5px}
+ .wl-r button{min-width:40px;min-height:42px;padding:4px 8px;font-size:.88rem}
+ .wl-r .wl-main{min-width:62px}
+ .wl-r button>span{display:none}
+ .wl-r [data-wl="stop"]{margin-left:auto}
+}
+@media (max-width:374px){.wl{padding-left:9px;min-height:0}.wl-p{display:none}}
+/* the seasonal trim (src/features/year.js) is drawn up once the page has moved, so that it never hangs over the words */
+.yr{transition:opacity .25s ease,visibility 0s}
+:root[data-trimup] .yr{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+html[data-calm] .yr{transition:none}
+@media (prefers-reduced-motion:reduce){.yr{transition:none}}

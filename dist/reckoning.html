@@ -5304,6 +5304,64 @@ button.cxn-b:hover:not([disabled]) span{color:inherit}
 @media (min-width:861px){.chg-g{grid-template-columns:minmax(0,270px) minmax(0,1fr);align-items:center}}
 @media (max-width:480px){.chg-g li,.chg-p{width:100%}}
 
+/* ================= THE WIRELESS (src/features/wireless.js): a button at the head of a page, a set at its foot, and the words lit as they are read ================= */
+.wl-go{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:36px;margin:8px 0 0;padding:3px 12px 3px 9px;font:500 .95rem/1.2 var(--f-ui);color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.wl-go:hover,.wl-go[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.wl-ic{width:20px;height:20px;flex:none}
+.wl{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:46;box-sizing:border-box;width:min(540px,calc(100vw - 20px));min-height:98px;display:flex;align-items:center;padding:10px 16px 10px 116px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px}
+.wl[hidden]{display:none!important}
+.wl-p{position:absolute;left:12px;bottom:-1.5px;width:92px;pointer-events:none}
+.wl-set{display:block;width:100%;height:auto;overflow:visible}
+.wl-wood{fill:#5b3226}
+.wl-edge{fill:none;stroke:#8a5238;stroke-width:1.5}
+.wl-cloth{fill:#d8c2a4}
+.wl-fret{fill:none;stroke:#3a1c14;stroke-width:3.2}
+.wl-dial{fill:#8d7a55;transition:fill .5s ease}
+.wl.on .wl-dial{fill:#ffd76a}
+.wl-tick{fill:none;stroke:#1d1018;stroke-width:1}
+.wl-needle{fill:none;stroke:#c8102e;stroke-width:2.2;transform:translateX(calc(var(--n,0)*54px));transition:transform .5s ease}
+.wl-knob{fill:#1d1018;stroke:#8a5238;stroke-width:1.2}
+.wl-mark{fill:none;stroke:#efe3cc;stroke-width:1.4;stroke-linecap:round}
+.wl-foot{fill:#3a1c14}
+.wl-in{flex:1;min-width:0}
+.wl-t{margin:0 0 7px;font:400 .95rem/1.35 var(--f-ui)}
+.wl-t b{white-space:nowrap;margin-right:10px;font:italic 600 1.14rem/1.2 var(--f-head);color:var(--red)}
+.wl-r{display:flex;flex-wrap:wrap;gap:6px}
+.wl-r button{white-space:nowrap;min-height:36px;margin:0;padding:4px 11px;font:500 .93rem/1.2 var(--f-ui);color:var(--ink);background:transparent;border:1px solid var(--rule-2);border-radius:3px;cursor:pointer}
+.wl-r button:hover{border-color:var(--ink)}
+.wl-r .wl-main{min-width:78px;background:var(--red);border-color:var(--red);color:var(--on-red,#fff)}
+.wl-r b{font-weight:500}
+.wl-r i{font-style:normal;font-size:.8em}
+::highlight(wl-s){background-color:color-mix(in oklab,#ffd76a,transparent 60%)}
+::highlight(wl-w){background-color:#ffd76a;color:#14101a}
+.wl-on{background:color-mix(in oklab,#ffd76a,transparent 66%)}
+body:has(.wl:not([hidden])) .toast{bottom:126px}
+body:has(.wl:not([hidden])) #main{padding-bottom:120px}
+html[data-calm] :is(.wl-needle,.wl-dial){transition:none}
+html[data-boardmode] :is(.wl,.wl-go),html[data-printing] :is(.wl,.wl-go),:root[data-present] .wl-go{display:none!important}
+@media (prefers-reduced-motion:reduce){.wl-needle,.wl-dial{transition:none}}
+@media print{.wl,.wl-go{display:none!important}}
+/* on a computer the button sits beside the page's name, so the page starts no lower */
+.kick>.wl-go{min-height:28px;margin:-6px 0 2px 16px;padding:1px 10px 1px 7px;font-size:.88rem;vertical-align:middle}
+.kick>.wl-go .wl-ic{width:17px;height:17px}
+@media (max-width:640px){
+ .wl{min-height:88px;padding:9px 9px 9px 78px}
+ .wl-p{left:6px;width:66px}
+ .wl-t{font-size:.88rem;margin-bottom:6px}
+ .wl-t span{white-space:nowrap}
+ .wl-r{flex-wrap:nowrap;gap:5px}
+ .wl-r button{min-width:40px;min-height:42px;padding:4px 8px;font-size:.88rem}
+ .wl-r .wl-main{min-width:62px}
+ .wl-r button>span{display:none}
+ .wl-r [data-wl="stop"]{margin-left:auto}
+}
+@media (max-width:374px){.wl{padding-left:9px;min-height:0}.wl-p{display:none}}
+/* the seasonal trim (src/features/year.js) is drawn up once the page has moved, so that it never hangs over the words */
+.yr{transition:opacity .25s ease,visibility 0s}
+:root[data-trimup] .yr{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+html[data-calm] .yr{transition:none}
+@media (prefers-reduced-motion:reduce){.yr{transition:none}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -6979,6 +7037,21 @@ const ART={
   return who[1]?sc("hard",F(who[0],32,88,.74)+F(who[1],88,88,.72,1)):sc("hard",pool(60)+F(who[0],60,88,.78))};
 })();
 
+/* THE WIRELESS that reads a page aloud (src/features/wireless.js): a walnut set of about 1940, the kind on which Priestley's Sunday talks were
+   heard. The needle's place on the dial is how far through the page it has got (--n, 0 to 1), and the dial is lit while it is speaking. */
+(()=>{
+ if(typeof ART==="undefined")return;
+ const bars=[38,48,58,68,78].map(x=>`<path class="wl-fret" d="M${x} ${x===58?20:x===48||x===68?23:33}V70"/>`).join("");
+ const ticks=[...Array(9)].map((_,i)=>`<path class="wl-tick" d="M${31+i*6.75} 83V${i%2?86:88}"/>`).join("");
+ ART.wireless=`<svg viewBox="0 0 116 122" class="wl-set" aria-hidden="true" focusable="false">
+  <path class="wl-wood" d="M10 116V52C10 22 30 5 58 5S106 22 106 52V116Z"/><path class="wl-edge" d="M15 111V53C15 26 33 10 58 10S101 26 101 53V111Z"/>
+  <path class="wl-cloth" d="M26 73V52C26 30 40 17 58 17S90 30 90 52V73Z"/>${bars}<path class="wl-fret" d="M26 50H90"/>
+  <rect class="wl-dial" x="26" y="79" width="64" height="13" rx="2"/>${ticks}<path class="wl-needle" d="M31 80V91"/>
+  <circle class="wl-knob" cx="36" cy="102" r="5.4"/><circle class="wl-knob" cx="80" cy="102" r="5.4"/><path class="wl-mark" d="M36 98.4V101M80 98.4V101"/>
+  <path class="wl-foot" d="M6 114H110V120H6Z"/></svg>`;
+ ART.wave=`<svg viewBox="0 0 24 24" class="wl-ic" aria-hidden="true" focusable="false"><path d="M4 20V11C4 6 7.500 3 12 3S20 6 20 11V20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15H16M8 17.500H16" stroke="currentColor" stroke-width="1.600"/><path d="M9 11V8M12 11.500V6.500M15 11V8" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>`;
+})();
+
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
    material, slips pupils make (t) with a way to answer them (fix), two questions worth the time, a job on this site (go, gl), and a
    lighter and a further version. Facts of the play are plain; interpretation is worded as interpretation. */
@@ -7132,8 +7205,8 @@ stretch:"Does the ending prove the Inspector was supernatural? Does it matter if
 const CHAIN=[
 {n:1,when:"Late September 1910",who:"birling",what:"Birling sacks Eva Smith after she helps lead a strike for 25 shillings a week, up from 22s 6d.",revealed:1,revealOrder:1,qid:"q22"},
 {n:2,when:"Late January 1911",who:"sheila",what:"Sheila gets Eva dismissed from Milwards after a jealous complaint about a dress and a smile.",revealed:1,revealOrder:2,qid:"q26"},
-{n:3,when:"March to September 1911",who:"gerald",what:"As Daisy Renton she meets Gerald, who rescues her from Alderman Meggarty, houses her in Charlie Brunswick’s rooms and begins an affair; he ends it and leaves on business.",revealed:2,revealOrder:3,qid:"q34"},
-{n:4,when:"November 1911",who:"eric",what:"Eric, drunk, forces his way into Eva’s lodgings; she becomes pregnant, he steals from his father’s firm to support her, and she refuses the stolen money.",revealed:3,revealOrder:5,qid:"q45"},
+{n:3,when:"March to September 1911",who:"gerald",what:"She now calls herself Daisy Renton. Gerald rescues her from Alderman Meggarty, lets her live in Charlie Brunswick’s rooms and begins an affair. In September he ends it and leaves on business.",revealed:2,revealOrder:3,qid:"q34"},
+{n:4,when:"November 1911",who:"eric",what:"Eric is drunk, and forces his way into Eva’s lodgings. She becomes pregnant. He steals from his father’s firm to support her, but she refuses the stolen money.",revealed:3,revealOrder:5,qid:"q45"},
 {n:5,when:"Spring 1912, about two weeks before the dinner",who:"sybil",what:"Sybil’s committee refuses a pregnant applicant help, in part because she called herself Mrs Birling.",revealed:2,revealOrder:4,qid:"q41"}
 ];
 
@@ -7476,7 +7549,7 @@ const KNOWS=[
   audience:"The audience have been given enough clues to work it out before Sybil does. Every word she says against the young man lands on Eric.",
   ask:"How does dramatic irony make Sybil’s «It’s his responsibility» condemn her as well as Eric?"},
  {id:"phone",act:3,title:"The telephone rings",qid:"q61",
-  set:"After deciding the Inspector was a hoax, the family hear that a girl has just died and «a police inspector is on his way here».",
+  set:"The family have decided that the Inspector was a hoax. Then they hear that a girl has just died and «a police inspector is on his way here».",
   rows:[
    {who:"birling",knows:"That the Chief Constable has never heard of an Inspector Goole.",not:"Who the man was, or what happens next."},
    {who:"gerald",knows:"That there is no Inspector Goole on the force, and the girls may not all have been the same girl.",not:"Who the man was."},
@@ -7552,72 +7625,89 @@ const RESOURCES=[];
 
 /* Classroom boards. HINGES: a hinge question. Every wrong answer is a mistake that pupils really make, and `no` says what to do about each
    (in the order of opts, "" for the right one). CLS_DEBATES: statements for the debate line, with lines on both sides.
+   again: the page to go back to (go, see) and a second question on the same idea (q, a), for when too many got it wrong.
    who / act tag a board to a person or an act (the focus selector). Quotations in « » must be exact bank fragments. */
 const HINGES=[
 {id:"h1",who:"birling",act:"1",q:"Birling says that the Titanic is «unsinkable, absolutely unsinkable». How would an audience in 1945 react?",
  opts:["They respect him, because he knows about business and ships.","They know that it sank, so they doubt the rest of what he says.","They are as surprised as the family will be when it sinks.","They feel sorry for him, because nobody could have known."],right:1,
  why:"The audience knows more than he does. That gap is dramatic irony, and it makes them doubt everything he is sure of.",
- no:["This is how Birling sees himself. Ask what the audience knows that he does not.","","This mixes up two audiences. The family has not heard the news yet. The theatre audience has known for over thirty years.","That would be fair for one wrong guess. He is also wrong about war and about strikes, one after another."]},
+ no:["This is how Birling sees himself. Ask what the audience knows that he does not.","","This mixes up two audiences. The family has not heard the news yet. The theatre audience has known for over thirty years.","That would be fair for one wrong guess. He is also wrong about war and about strikes, one after another."],
+ again:{go:"act.1",see:"Birling’s speeches before the doorbell",q:"Birling is sure of other things as well. Write down one of them. Was he right?",a:"He says that there will be no war, and that trouble with the workers is nearly over. The audience knows that he was wrong about both."}},
 {id:"h9",who:"birling",act:"1",q:"Why does Mr Birling sack Eva Smith?",
  opts:["She was not a good worker.","She helped to lead a strike for higher pay.","A customer complained about her.","The factory could not afford to keep her."],right:1,
  why:"She was one of the leaders who asked for more money. He says that it was «my duty to keep labour costs down».",
- no:["Birling himself says that she was a good worker, and that she was going to be promoted.","","That is Sheila, at Milwards. Two different jobs have been run together.","He never says that he is short of money. He says that he would not pay more."]},
+ no:["Birling himself says that she was a good worker, and that she was going to be promoted.","","That is Sheila, at Milwards. Two different jobs have been run together.","He never says that he is short of money. He says that he would not pay more."],
+ again:{go:"chain",see:"the first two events in Eva’s story",q:"Who made Eva lose her next job, and how was the reason different?",a:"Sheila, at Milwards. She was jealous and she complained. Birling did it to keep wages down."}},
 {id:"h2",who:"sheila",act:"3",q:"Which sentence best describes how Sheila changes?",
  opts:["She is sorry in Act 1, and goes back to normal when the Inspector leaves.","She accepts her own part, and will not let her parents forget theirs.","She learns that her parents are the ones to blame for Eva.","She changes her mind once the Inspector turns out to be a fraud."],right:1,
  why:"She says «Between us we drove that girl to commit suicide.» The word ‘us’ keeps herself in it.",
- no:["That is what Gerald and her parents want to do. Look at «It frightens me the way you talk.»","","She does criticise them, but she never lets herself off.","She is the first to wonder whether he was a real policeman, and she says that it does not much matter."]},
+ no:["That is what Gerald and her parents want to do. Look at «It frightens me the way you talk.»","","She does criticise them, but she never lets herself off.","She is the first to wonder whether he was a real policeman, and she says that it does not much matter."],
+ again:{go:"act.3",see:"the moment when Gerald offers the ring again",q:"What does Sheila do when Gerald offers her the ring at the end?",a:"She does not take it. She says that it is too soon, and that she must think."}},
 {id:"h3",who:"inspector",act:"3",q:"«We are members of one body.» Who is the Inspector speaking to?",
  opts:["Mr Birling, because he was the first to harm Eva.","The family in the room, and the audience behind them.","The police, who will have to decide who is guilty.","Working people, to tell them to go on strike."],right:1,
  why:"He says ‘we’, which takes in everybody listening. It is the play’s argument, spoken aloud.",
- no:["The word is ‘we’. If he meant one man, he would say ‘you’.","","He arrests nobody and asks for no trial. He is talking about right and wrong, to people who may never see a court.","Priestley was on the side of working people, but this speech asks everyone to look after each other."]},
+ no:["The word is ‘we’. If he meant one man, he would say ‘you’.","","He arrests nobody and asks for no trial. He is talking about right and wrong, to people who may never see a court.","Priestley was on the side of working people, but this speech asks everyone to look after each other."],
+ again:{go:"act.3",see:"the Inspector’s last speech",q:"What does the Inspector say will happen if people do not learn this?",a:"They will be taught it in «fire and blood and anguish». The first audiences had lived through two world wars."}},
 {id:"h4",who:"sybil",act:"2",q:"In «Girls of that class –», which part tells us most about how Mrs Birling thinks?",
  opts:["‘Girls’, because Eva is a young woman.","‘that’, because it points at Eva from a distance, as one of a type.","‘class’, because class is a theme of the play.","The dash, because it shows that she is lost for words."],right:1,
  why:"With ‘that’ she keeps Eva at arm’s length. She has judged her before she knows anything about her.",
- no:["It does make her sound small. But say what the word does, as well as what it means.","","Naming a theme is a start. Now say what the word is doing in this sentence.","She has plenty to say. Sheila cuts in to stop her."]},
+ no:["It does make her sound small. But say what the word does, as well as what it means.","","Naming a theme is a start. Now say what the word is doing in this sentence.","She has plenty to say. Sheila cuts in to stop her."],
+ again:{go:"act.2",see:"Mrs Birling’s questions about Eva",q:"Look at «As if a girl of that sort would ever refuse money!» Which word does the same job here?",a:"‘that’, in ‘of that sort’. Once again she decides what Eva is like before she knows her."}},
 {id:"h5",who:"gerald",act:"2",q:"Which sentence about Gerald could you prove from the play?",
  opts:["He loved Daisy as much as she loved him.","He helped her when she was in trouble, and ended it when it suited him.","He did more to cause her death than anyone else.","He learns the same lesson as Sheila and Eric."],right:1,
  why:"Both halves are there. She was «intensely grateful», and he still ended it.",
- no:["He admits that he did not feel the same about her.","","You could argue it, but you could not prove it. Try it on the debate line.","In Act 3 he offers the ring again and says «Everything’s all right now, Sheila.»"]},
+ no:["He admits that he did not feel the same about her.","","You could argue it, but you could not prove it. Try it on the debate line.","In Act 3 he offers the ring again and says «Everything’s all right now, Sheila.»"],
+ again:{go:"act.2",see:"Gerald’s story",q:"Finish this so that you could prove it: Gerald helped Daisy, but …",a:"For example: but he hid it from Sheila; but he ended it before he went away on business."}},
 {id:"h6",who:"eric",act:"3",q:"«you’re not the kind of father a chap could go to when he’s in trouble». What could you use this line to show?",
  opts:["That Birling would have helped if Eric had asked him.","That the family looks respectable but cannot talk to each other.","That Eric takes none of the blame himself.","That Eric is the hero of the play."],right:1,
  why:"One line shows a failure in the whole house. Eric drinks and steals, and nobody at home has asked him why.",
- no:["The line says the opposite. Eric was sure that he would not.","","He is angry with his father, but he does not deny what he did to Eva.","Being honest does not make him a hero. He forced his way into her lodgings, and he stole."]},
+ no:["The line says the opposite. Eric was sure that he would not.","","He is angry with his father, but he does not deny what he did to Eva.","Being honest does not make him a hero. He forced his way into her lodgings, and he stole."],
+ again:{go:"act.3",see:"Eric and his father",q:"Name one thing that Eric had not been able to tell his father.",a:"Eva was expecting his child, or he had stolen money from the firm to help her."}},
 {id:"h7",who:"",act:"end",q:"At the end, the telephone rings and «a police inspector is on his way here». What does this do to the play?",
  opts:["It proves that Inspector Goole was a ghost.","It ends the family’s relief, and leaves us to decide what Goole was.","It shows that the family was tricked and has nothing to fear.","It solves the mystery, as the end of a detective story should."],right:1,
  why:"They have just agreed that nothing happened. Now it has happened, and they have learnt nothing from the warning.",
- no:["It is one reading, and the name Goole helps it. The play never proves it.","","That is what they believed a minute before. The call takes it away.","It opens the case again. Priestley starts like a detective story and refuses to end like one."]},
+ no:["It is one reading, and the name Goole helps it. The play never proves it.","","That is what they believed a minute before. The call takes it away.","It opens the case again. Priestley starts like a detective story and refuses to end like one."],
+ again:{go:"act.end",see:"what Sheila and Eric say after Goole has gone",q:"Who thinks that it does not matter whether Goole was a real policeman, and why?",a:"Sheila and Eric. What they did to Eva is the same either way."}},
 {id:"h8",who:"",act:"1",q:"Priestley wrote the play at the end of the Second World War and set it in 1912. Why?",
  opts:["Life was fairer in 1912, and he missed it.","The audience knows what is coming to these people, and can choose better.","By 1945 there was no poverty left to write about.","He wanted to hide the fact that he was writing about his own time."],right:1,
  why:"Two wars lie between the family and the audience. Birling’s confidence sounds foolish, and the Inspector’s warning sounds true.",
- no:["Think of Eva: no pay when she was out of work, and no vote. He is criticising 1912.","","There was plenty. In 1945 people were voting on what to do about it.","He wanted them to notice. The speech about «fire and blood and anguish» is meant for people who had lived through it."]},
+ no:["Think of Eva: no pay when she was out of work, and no vote. He is criticising 1912.","","There was plenty. In 1945 people were voting on what to do about it.","He wanted them to notice. The speech about «fire and blood and anguish» is meant for people who had lived through it."],
+ again:{go:"context",see:"the two dates",q:"Name one thing that the first audiences had lived through, and that the Birlings do not see coming.",a:"Two world wars, the General Strike or the unemployment of the 1930s. Each one makes Birling sound more foolish."}},
 {id:"h10",who:"",act:"1",q:"The lighting goes from «pink and intimate» to «brighter and harder». Which comment would help an essay most?",
  opts:["It is only a stage direction, so it is not evidence.","The room now looks like a place where things will be found out.","It makes the scene more interesting for the audience.","It shows that the Birlings can afford good lighting."],right:1,
  why:"It says what the change makes us expect. The method and its effect are in one sentence.",
- no:["Priestley wrote it, so it counts. In a play, stage directions are some of the best evidence there is.","","It is true of any scene in any play. Say what is different about this one.","They are rich, but this is about the change, and what it does to the mood."]},
+ no:["Priestley wrote it, so it counts. In a play, stage directions are some of the best evidence there is.","","It is true of any scene in any play. Say what is different about this one.","They are rich, but this is about the change, and what it does to the mood."],
+ again:{go:"act.1",see:"the moment when the Inspector comes in",q:"When does the light change, and why then?",a:"When the Inspector arrives. The comfortable evening is over, and people are about to be looked at closely."}},
 {id:"h11",who:"sybil",act:"2",q:"Which of these is the clearest example of dramatic irony?",
  opts:["The doorbell rings in the middle of Birling’s advice.","Mrs Birling blames the father of the child before she knows who he is.","The Inspector looks hard at people before he speaks.","Birling calls himself a hard-headed man of business."],right:1,
  why:"We work out that it is Eric before she does. Dramatic irony needs the audience to know more than a character.",
- no:["It is very good timing. But the audience does not know who is at the door either.","","It makes us uneasy. It is not a gap in what people know.","It tells us how he sees himself. It turns ironic when he goes on to be wrong about nearly everything."]},
+ no:["It is very good timing. But the audience does not know who is at the door either.","","It makes us uneasy. It is not a gap in what people know.","It tells us how he sees himself. It turns ironic when he goes on to be wrong about nearly everything."],
+ again:{go:"act.2",see:"the end of Act 2",q:"What gives Eric away to the audience before his mother understands?",a:"Sheila guesses, and begs her mother to stop. We have also seen him drinking, and he has gone out of the house."}},
 {id:"h12",who:"",act:"2",q:"Which sentence uses context best?",
  opts:["In 1912 women could not vote in general elections, and Eva is a woman.","In 1912 there was little help from the state, so when Sybil’s committee says no, Eva has almost nowhere left to go.","J. B. Priestley was born in Bradford in 1894 and fought in the First World War.","In those days all rich people were cruel to the poor."],right:1,
  why:"The fact explains something that happens in the play. Take the fact away and the point is weaker.",
- no:["The fact is right, but it is left on its own. What does it explain?","","It is true, and it belongs in a biography. Join it to a moment in the play.","It is too sweeping to be true. Sheila and Eric do not fit it."]},
+ no:["The fact is right, but it is left on its own. What does it explain?","","It is true, and it belongs in a biography. Join it to a moment in the play.","It is too sweeping to be true. Sheila and Eric do not fit it."],
+ again:{go:"context",see:"jobs and wages in 1912",q:"Which fact helps to explain why losing a job was so serious for Eva?",a:"In 1912 there was no unemployment pay for her to claim. No job soon meant no money for rent or food."}},
 {id:"h13",who:"",act:"3",q:"In what order does the audience hear what happened to Eva?",
  opts:["In the order that it happened.","Almost in order, but Mrs Birling’s part comes out before Eric’s.","Backwards, from her death to her first job.","In order of who was most to blame."],right:1,
  why:"Mrs Birling was the last to harm her, but we hear about it before Eric’s part. So she condemns the father first, and finds out afterwards.",
- no:["Nearly. Which two have changed places, and what does that let Priestley do?","","We begin with her death, but after that the story runs forwards.","The play never puts them in order of blame. That is left to us."]},
+ no:["Nearly. Which two have changed places, and what does that let Priestley do?","","We begin with her death, but after that the story runs forwards.","The play never puts them in order of blame. That is left to us."],
+ again:{go:"chain",see:"the two orders, side by side",q:"Whose part comes third in both orders?",a:"Gerald’s. Birling, Sheila and Gerald come in the order that it happened. Only the last two change places."}},
 {id:"h14",who:"eva",act:"1",q:"Eva Smith never comes on stage. What is the best thing to say about that?",
  opts:["It shows that she is not important in the play.","We only hear about her from people who harmed her, so we have to judge what they say.","It proves that she never existed.","It makes no difference, because she died before the play began."],right:1,
  why:"The people with power tell her story. Not letting her speak is part of what Priestley is showing us.",
- no:["Everything in the play is about her. Count how often she is spoken of.","","Gerald argues that there may have been several girls. The play never settles it.","He could have brought her back in a scene from the past. He chose not to."]},
+ no:["Everything in the play is about her. Count how often she is spoken of.","","Gerald argues that there may have been several girls. The play never settles it.","He could have brought her back in a scene from the past. He chose not to."],
+ again:{go:"person.eva",see:"what other people say about her",q:"Name something good that we learn about Eva from a person who harmed her.",a:"Birling says that she was a good worker. Eric says that she would not take stolen money."}},
 {id:"h15",who:"",act:"3",q:"Which is the strongest opening for an essay on responsibility?",
  opts:["In this essay I am going to write about responsibility in An Inspector Calls.","Priestley shows a family who think that responsibility stops at their own front door, and what that costs Eva.","Responsibility is a key theme in the play and many characters show it.","J. B. Priestley was a socialist, and the play was first staged in 1945."],right:1,
  why:"It answers the question and gives the essay something to prove.",
- no:["It tells the examiner what the question already says. Start with your answer.","","It is true, but it could begin anyone’s essay. What does Priestley say about it?","It is context without a point. Save it for the paragraph where it explains something."]},
+ no:["It tells the examiner what the question already says. Start with your answer.","","It is true, but it could begin anyone’s essay. What does Priestley say about it?","It is context without a point. Save it for the paragraph where it explains something."],
+ again:{go:"write.thesis",see:"building a first sentence",q:"Write one sentence that answers this: how does Priestley present Sheila?",a:"Check it for two things: a word for what Sheila is like, and what Priestley wants us to think about it. For example: Priestley presents Sheila as someone who can change, to show that her parents could have changed too."}},
 {id:"h16",who:"",act:"1",q:"‘Priestley uses a metaphor to make the reader want to read on.’ What is the main problem with this sentence?",
  opts:["Nothing. It names a method and an effect.","It could be about any line in any book.","It needs a longer quotation.","It should say ‘simile’."],right:1,
  why:"Name the words, say what they make us think here, and remember that a play has an audience.",
- no:["It names a method, but the effect is empty. What does this metaphor make us think?","","A longer quotation would not help. Two or three words, looked at closely, would.","We cannot tell, because the sentence never says what the words are."]}
+ no:["It names a method, but the effect is empty. What does this metaphor make us think?","","A longer quotation would not help. Two or three words, looked at closely, would.","We cannot tell, because the sentence never says what the words are."],
+ again:{go:"write.upgrade",see:"a weak sentence made stronger",q:"Mend this sentence: ‘The word “nonsense” is effective because it makes the audience interested.’",a:"For example: The word “nonsense” shows that Birling will not even think about caring for other people, just before the Inspector arrives to make him."}}
 ];
 const CLS_DEBATES=[
 {id:"d1",s:"Mr Birling is more to blame than anyone else in the family.",who:"birling",act:"1",
@@ -7655,17 +7745,17 @@ const CONTEXT=[
 fact:"The Titanic sailed on 10 April 1912 and sank on 15 April. More than 1,500 people died. The play is set that spring, a few days before the ship sails.",
 why:"Birling calls it “unsinkable, absolutely unsinkable”. The audience knows better, so the first thing it learns about him is that he can be certain and wrong.",
 care:"Many people in 1912 trusted the ship. Birling’s mistake is to be so sure, and to build a speech on it.",
-use:"Birling calls the ship “unsinkable, absolutely unsinkable”, and because the audience knows it sank within two weeks, it starts to doubt his other opinions too."},
+use:"Birling calls the ship “unsinkable, absolutely unsinkable”, but the audience knows that it sank within two weeks. So they start to doubt his other opinions too."},
 {id:"c-class",era:"1912",core:1,title:"Rich and poor",
-fact:"In 1912 the class you were born into decided most things: your school, your work, whom you married and how long you were likely to live. The Birlings are rich from business. Gerald’s parents are richer still, and have a title.",
+fact:"In 1912 the class you were born into decided most things. It decided your school, your work, whom you married and often how long you lived. The Birlings are rich from business. Gerald’s parents are richer still, and have a title.",
 why:"Eva’s choices are few and the Birlings’ are many. That is why one complaint from Sheila can cost Eva her job.",
 care:"The rich were not all alike. Sybil was born higher than her husband, and Birling is nervous about what Gerald’s parents think of the match.",
-use:"Mrs Birling’s phrase “Girls of that class” suggests that she judges Eva by birth, as many comfortable people did in 1912, before she knows anything about her."},
+use:"Mrs Birling’s phrase “Girls of that class” suggests that she judges Eva by birth before she knows anything about her. Many comfortable people did the same in 1912."},
 {id:"c-labour",era:"1912",core:1,title:"Workers and bosses",
 fact:"Factory owners set wages and could dismiss people easily. Workers did join unions and go on strike: the years just before the First World War saw some very large strikes.",
 why:"Eva asks for a little more money and loses her job for it. Birling thinks that he has done nothing unusual, and for 1910 he may be right. That is Priestley’s point.",
 care:"Do not write that workers had no rights or no unions. They had some, and an employer could still win, as Birling does.",
-use:"Birling calls it “my duty to keep labour costs down”, which would have sounded normal to many employers in 1912 and shows how easily unfairness could pass for good sense."},
+use:"Birling calls it “my duty to keep labour costs down”, which would have sounded normal to many employers in 1912. This shows how easily unfairness could pass for good sense."},
 {id:"c-vote",era:"1912",core:1,title:"No vote for women",
 fact:"No woman could vote for Parliament in 1912. Some women over 30 could from 1918, and all women over 21 from 1928. Many poorer men could not vote before 1918 either.",
 why:"Eva has no say in the laws that let her be sacked. Sheila has money, but she is expected to marry well and leave business to the men.",
@@ -8102,7 +8192,7 @@ advice:[
 {label:"Advice, not an AQA rule",text:"One way to split it: about 5 minutes to choose and plan, about 35 to write, about 5 to check. Another: 5, 37 and 3. Adapt it to how fast you write."},
 {label:"Advice, not an AQA rule",text:"Choose the question by the argument and evidence you can bring, not by one familiar quotation. Test both questions in a minute: can I say something clear, and support several different points?"},
 {label:"Advice, not an AQA rule",text:"Three body paragraphs, a conclusion and an alternative reading are useful options, not requirements. A chronological argument can work if it explains development."},
-{label:"Advice, not an AQA rule",text:"Quotations are not compulsory. If you cannot remember the words, describe the moment accurately and explain it; never invent a quotation or analyse a synonym as if Priestley chose it."}],
+{label:"Advice, not an AQA rule",text:"Quotations are not compulsory. If you cannot remember the words, describe the moment accurately and explain it. Never invent a quotation, and never analyse a word that Priestley did not use."}],
 check:[
 "Have I answered the question on the paper, every part of it, and not one I prepared earlier?",
 "Have I made an argument, and supported each point with a quotation or a precise reference to a moment?",
@@ -9027,6 +9117,8 @@ const HELP=[
 "Show, at the top of the page, has three settings. Must know is the core. Useful adds context and links. Stretch adds harder questions and rival readings. You can change it whenever you like."]},
 {id:"search",g:"Start here",title:"Find anything",body:[
 "Search finds any quotation, person, term or page. You can also press the / key. Press Enter to open the first result."]},
+{id:"aloud",g:"Start here",title:"Have a page read to you",body:[
+"Read this page to me, under the heading of most pages, reads the page aloud in your browser’s own voice and lights each word as it is said. You can pause it, change the pace, or tap a paragraph to hear that one. It leaves out anything you have covered."]},
 {id:"trail",g:"Start here",title:"Go back to where you were",body:[
 "Your trail, at the top of each page, lists the pages you have just opened. Tap one and you return to the same place on it. The ribbon on each page marks your place for next time."]},
 {id:"keep",g:"Start here",title:"Keep a line, and save your work",body:[
@@ -9437,7 +9529,7 @@ arc:"between",path:["charming","moved","escapes"],
 prop:"The engagement ring, held out again in Act 3",
 first:"q06",
 plain:"Gerald is Sheila’s fiancé, and comes from a richer family than hers. He was kind to Eva at first, but he used her and then ended it when it suited him. When he thinks that he is safe, he wants to forget it all.",
-summary:"Gerald shows how privilege can look like charm. Priestley does not make him a plain villain: he rescued Daisy from Alderman Meggarty, gave her food, rooms and money, and is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
+summary:"Gerald shows how privilege can look like charm. Priestley does not make him a plain villain. He rescued Daisy from Alderman Meggarty and gave her food, rooms and money. He is visibly moved when he learns of her death. But the arrangement depended on his power, and he ended it when it suited him. After the Inspector leaves, he is the one who finds the escape route, and he offers Sheila the ring back as if the evening had never happened. He complicates any neat split between the generations.",
 byAct:{
 1:"He is polite, charming and quick to agree with Birling. At the end of the act he hears the name Daisy Renton, and his face gives him away.",
 2:"He tells the story of his affair with Daisy Renton. He says that he meant to be kind. Sheila gives him back the ring, and he goes out for a walk.",
@@ -9470,7 +9562,7 @@ foil:{id:"gerald",why:"Both young men had a relationship with Eva. Gerald can ma
 
 {id:"eva",name:"Eva Smith",also:"Daisy Renton; Mrs Birling, when she asked the charity for help",nick:"The young woman who has died",
 tag:"The play is about her, and she is never on the stage.",
-role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards, was Gerald’s mistress for a time, and was refused help by Mrs Birling’s charity.",
+role:"A young working woman who has died. She lost her job at Birling’s factory and then at Milwards. She was Gerald’s mistress for a time. Mrs Birling’s charity refused to help her.",
 arc:"unseen",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",
@@ -12190,25 +12282,25 @@ intro:"You do not need to read everything. Choose how long you have, and this pa
 /* four routes. Each step is [minutes, heading, what to do, what to show]: six, donow.N, five, lines, chain, words, who, plan.1, plan.2, draft, calm or sleep (soon-planner.js). */
 plans:[
 {id:"ten",title:"Ten minutes",tag:"On the way in",run:[
-[2,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[2,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [3,"Five quick questions","Say your answer first. Then tap to check it.","donow.5"],
 [3,"Five lines to keep","For each line, say what it does to the audience. Then tap.","five"],
 [2,"One question","Say what you think in one sentence. That is already the start of an essay.","plan.1"]]},
 {id:"thirty",title:"Thirty minutes",tag:"A proper session",run:[
-[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [3,"Two orders","The top row is what happened to Eva. The bottom row is how Priestley tells it. Which two change places, and why?","chain"],
 [5,"Eight quick questions","Say your answer first. Then tap to check it.","donow.8"],
 [5,"Two lines, up close","Look closer at each one. Find the word that does the most work.","lines"],
 [5,"A plan","Your view, then three moments from different acts.","plan.3"],
 [9,"One paragraph","Write the paragraph you feel surest of. Finish with a second way of reading it.","draft"]]},
 {id:"night",title:"The night before",tag:"Keep it calm",run:[
-[3,"The whole story","Read the six sentences. Then look away and say as many as you can.","six"],
+[3,"The whole story","Read the six moments. Then look away and say as many as you can.","six"],
 [5,"Three words each","Say one word for each person in each act. Then tap to see ours.","words"],
 [5,"Who, and when?","Read the line. Say who says it and in which act. Then tap.","who"],
 [10,"A plan","Your view, then three moments. If you have time, change the question and plan a second one.","plan.3"],
 [0,"That is enough","Sleep helps your memory to keep what you have just done. Put your pens in your bag and close this.","sleep"]]},
 {id:"morning",title:"The morning of",tag:"One warm-up",run:[
-[2,"The whole story","Say the six sentences once, quietly.","six"],
+[2,"The whole story","Say the six moments once, quietly.","six"],
 [3,"Five lines to keep","Read each one aloud. Which word would you write about?","five"],
 [1,"Before you go in","Three things to remember in the room.","calm"]]}
 ],
@@ -12218,9 +12310,9 @@ bigQ:"Will the Birlings learn that “We are members of one body”, or go back 
 sixSentences:[
 "Spring 1912, Brumley: the Birlings are celebrating Sheila’s engagement to Gerald Croft, and Arthur Birling is full of confident speeches.",
 "The doorbell interrupts, and Inspector Goole says a young woman, Eva Smith, has died after swallowing disinfectant.",
-"One by one he shows that each of them played a part: Birling sacked her, Sheila got her dismissed from Milwards, Gerald kept her as his mistress under the name Daisy Renton, Eric forced his way into her lodgings and she became pregnant, and Sybil’s charity refused to help her.",
+"One by one he shows that each of them played a part. Birling sacked her. Sheila got her dismissed from Milwards. Gerald knew her as Daisy Renton and kept her as his mistress. Eric forced his way into her lodgings, and she became pregnant. Sybil’s charity refused to help her.",
 "The Inspector warns that we are all responsible for each other, and leaves.",
-"The parents and Gerald decide he may have been a fraud and that nothing needs to change; Sheila and Eric say that what they did is what matters.",
+"The parents and Gerald decide he may have been a fraud and that nothing needs to change. Sheila and Eric say that what they did is what matters.",
 "Then the telephone rings: a girl has died, and a police inspector is on his way."],
 doNow:[
 {q:"Who is the Inspector, and what do we know for certain about him?",a:"Inspector Goole, who says he is a police inspector. We cannot be sure whether he is a police officer, a fraud, a ghost or a conscience, and the play never settles it."},
@@ -12891,9 +12983,11 @@ setInterval(()=>{if(!T||!T.running)return;T.left--;$$(`[data-clock="${T.id}"]`).
 const RECALL_BAN=`<p class="recall-ban"><b>Recall is on.</b> Key words are hidden and answers are covered: say it first, then tap to check. <button type="button" data-act="setRecall">Turn it off</button></p>`;
 function cover(html,label){return S.recall?`<span class="cover" role="button" tabindex="0" data-act="uncover" aria-label="${esc(label||"Tap to show the answer")}"><span class="cover-in">${html}</span></span>`:html}
 function kw(w){return S.recall?`<b class="kw" role="button" tabindex="0" data-act="uncover" aria-label="Hidden key word: tap to show">${esc(w)}</b>`:`<b class="kw">${esc(w)}</b>`}
-/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries} */
+/* spaced review (used by the games): items carry their own id; U.rc[id]={b:box,d:due,w:wrong,n:tries}. An item is due from the start of a day,
+   so five o'clock on Monday is ready by breakfast on Tuesday. It moves up a box only when it was due: getting it right six times in one
+   evening is not the same as remembering it on six different days. */
 const ITEMS={};
-function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};r.n++;if(ok){r.b=Math.min(r.b+1,4)}else{r.b=0;r.w++}r.d=Date.now()+[0,1,3,7,14][r.b]*DAY;U.rc[id]=r;saveSoon()}
+function mark(id,ok){const r=U.rc[id]||{b:0,d:0,w:0,n:0};const early=ok&&r.n>0&&r.d>Date.now();r.n++;if(!early){if(ok)r.b=Math.min(r.b+1,4);else{r.b=0;r.w++}r.d=new Date().setHours(0,0,0,0)+[1,1,3,7,14][r.b]*DAY}U.rc[id]=r;saveSoon()}
 const dueItems=()=>Object.keys(U.rc).filter(id=>ITEMS[id]&&U.rc[id].d<=Date.now()).map(id=>ITEMS[id]);
 
 /* ---------- settings ---------- */
@@ -13029,7 +13123,7 @@ function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
 const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
-  if(r.v==="act"){const a=ACTN(r.a);return a?a.title||"Act "+r.a:"Act "+r.a}
+  if(r.v==="act")return actLabel(r.a);
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
   if(r.v==="idea"){const i=IDEA(r.a);return i?i.name:"Themes"}
   if(r.v==="steps"&&r.a){const s=(typeof SBS_STEPS!=="undefined"?SBS_STEPS:[]).find(x=>x.id===r.a);if(s)return "Step "+s.n+": "+s.t;if(r.a==="teachers")return "Teaching with Step by step"}
@@ -15248,6 +15342,8 @@ function yrTrim(){const old=document.getElementById("yr");if(old)old.remove();co
   h+=T.k==="advent"?'<span class="yr-end" aria-hidden="true">'+YR_ART.cracker+'</span>':'<button type="button" class="yr-end yr-tap" data-act="yrDay" data-k="'+T.k+'" aria-label="A Christmas cracker. Pull it">'+YR_ART.cracker+'</button>'}
  else{const D=YD[T.k];if(!D||!QUOTE(D.qid))return;h='<button type="button" class="yr-hang yr-'+esc(D.charm)+'" data-act="yrDay" data-k="'+T.k+'" aria-label="'+esc(D.name)+': something hanging from the masthead"><i class="yr-str" aria-hidden="true"></i>'+(YR_ART[D.charm]||"")+'</button>'}
  const d=document.createElement("div");d.id="yr";d.className="yr yr-"+T.k;d.innerHTML=h;host.appendChild(d)}
+/* the trim hangs over the top of the page only: once you scroll, it is drawn up so that it never covers what you are reading */
+{let up=false;addEventListener("scroll",()=>{const n=scrollY>70;if(n!==up){up=n;R.toggleAttribute("data-trimup",n)}},{passive:true})}
 
 /* ---------- the card: Edna's calling card, with its own words ---------- */
 /* laid out as in Hereafter, Commonplace and Tidings (Daisy, 9 Dec 2026): a framed card at the foot of the page on the left,
@@ -15795,7 +15891,7 @@ function organiserSheets(){
   const six=arr(SOONC&&SOONC.sixSentences),terms=termList().slice(0,10);
   const cx=CTX.filter(c=>c.era==="1912").slice(0,3).concat(CTX.filter(c=>c.era==="1945").slice(0,3));
   const s1=`<article class="org-sheet" data-sheet="1"><h3 class="lh">An Inspector Calls: the play</h3>
-   <section class="org-box"><h4 class="lh">The play in six sentences</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
+   <section class="org-box"><h4 class="lh">The play in six moments</h4>${six.length?`<ol class="six">${six.map(t=>`<li>${rich(t)}</li>`).join("")}</ol>`:`<p class="note">Not written yet.</p>`}</section>
    <section class="org-box"><h4 class="lh">The five themes</h4><ul class="list">${IDL.map(i=>`<li><b>${esc(i.name)}.</b> ${orgCv(rich(i.line||""))}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">The people</h4><ul class="list org-people">${PPL.map(p=>`<li><b>${esc(p.name)}.</b> ${orgCv(rich(p.tag||p.role||"",{plain:true}))}${arr(p.path).length?` <span class="note">${esc(arr(p.path).join(", "))}</span>`:""}</li>`).join("")}</ul></section>
    <section class="org-box"><h4 class="lh">Eva’s story, in the order it happened</h4><ol class="list">${chainSorted("happened").map(c=>`<li><b>${esc(c.when||"")}.</b> ${esc(whoName(c.who))}: ${rich(c.what||"",{plain:true})}</li>`).join("")}</ol></section></article>`;
@@ -15807,7 +15903,7 @@ function organiserSheets(){
   return s1+s2}
 function organiserText(){
   const six=arr(SOONC&&SOONC.sixSentences),L=[];
-  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six sentences");six.forEach((t,i)=>L.push((i+1)+". "+t));
+  L.push("AN INSPECTOR CALLS: KNOWLEDGE ORGANISER","","The play in six moments");six.forEach((t,i)=>L.push((i+1)+". "+t));
   L.push("","The five themes");IDL.forEach(i=>L.push("- "+i.name+": "+(i.line||"")));
   L.push("","The people");PPL.forEach(p=>L.push("- "+p.name+": "+(p.tag||p.role||"")));
   L.push("","Five lines to know");orgFive().forEach(id=>{const q=QUOTE(id);L.push("- “"+q.text+"” ("+whoName(q.who)+", "+actLabel(q.act)+")")});
@@ -17171,8 +17267,9 @@ function boardBody(k){
   if(k==="chain")return `<p class="note">Ask: what comes next, and why does Priestley hold it back?</p>${chainWrap()}`;
   if(k==="pastq"){const p=PQ(V.clsP)||PQL[0];if(!p)return empty("No past questions yet");V.clsP=p.id;
     return `<label class="qf-f" for="cls-p"><span class="lab">Question</span><select id="cls-p" data-ch="clsP">${(p.made?[p]:[]).concat(PQL).map(x=>`<option value="${esc(x.id)}"${x.id===p.id?" selected":""}>${esc((x.year||"")+(x.n?" Q"+x.n:"")+": "+x.q.slice(0,60))}</option>`).join("")}</select></label>${typeof QMAKE!=="undefined"?`<p class="row"><button type="button" class="btn sm" data-act="clsNew" data-k="pastq">Another past question</button><button type="button" class="btn sm" data-act="clsMake">Make a question</button></p>`:""}<blockquote class="pq-focus board-big">${p.made?`<p class="pq-meta">${pqBadge(p)}</p>`:""}<p class="pq-q">${rich(p.q)}</p></blockquote>${fold("Take the question apart",`<ol class="board-q">${DEC.map((d,i)=>`<li><p>${rich(decItem(d,i).h)}</p><p class="note">${rich(decItem(d,i).t)}</p></li>`).join("")}</ol>`)}`}
-  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];V.clsH=h.id;if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
-    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt"><span>${esc(h.opts[i])}</span></li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look round the room first, then tap for the answer, and again for what each wrong answer tells you.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p>${arr(h.no).length?`<p>${hold(`<span class="hinge-no">${ho.map((i,j)=>h.no[i]?`<span><b>If many chose ${"ABCD"[j]}:</b> ${rich(h.no[i])}</span>`:"").join("")}</span>`)}</p>`:""}<p class="row"><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
+  if(k==="hinge"){const pool=HNG.filter(tagFocus);const l=pool.length?pool:HNG;if(!l.length)return empty("No hinge questions yet");const h=l.find(x=>x.id===V.clsH)||l[0];V.clsH=h.id;
+    if(V.clsH2===h.id&&h.again){const g=h.again;return `<p class="board-big">${rich(g.q)}</p><p>${hold(rich(g.a))}</p><p class="note">Look again at ${esc(g.see)} first. Then everyone answers on a whiteboard, and you see who has changed their mind.</p><p class="row">${goBtn(g.go,"Open that page","btn")}<button type="button" class="btn" data-act="clsHinge">Back to the first question</button><button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}if(!V.clsHo||V.clsHo.k!==h.id)V.clsHo={k:h.id,o:shuffle(h.opts.map((_,i)=>i))};const ho=V.clsHo.o;
+    return `<p class="board-big">${rich(h.q)}</p><ol class="hinge-opts" type="A">${ho.map(i=>`<li class="hinge-opt"><span>${esc(h.opts[i])}</span></li>`).join("")}</ol><p class="note">Everyone answers at once, with a card, a finger or a mini whiteboard. Look round the room first, then tap for the answer, and again for what each wrong answer tells you.</p><p>${hold(`<b>${"ABCD"[ho.indexOf(h.right)]}.</b> ${rich(h.why)}`)}</p>${arr(h.no).length?`<p>${hold(`<span class="hinge-no">${ho.map((i,j)=>h.no[i]?`<span><b>If many chose ${"ABCD"[j]}:</b> ${rich(h.no[i])}</span>`:"").join("")}</span>`)}</p>`:""}<p class="row">${h.again?`<button type="button" class="btn" data-act="clsHinge">Teach it again, then ask this</button>`:""}<button type="button" class="btn" data-act="clsNew" data-k="hinge">Another question</button></p>`}
   if(k==="exit"){const q=QUOTE(V.clsX)&&inFocus(QUOTE(V.clsX))?QUOTE(V.clsX):shuffle(focusQ(true))[0];if(!q)return empty("No lines yet");V.clsX=q.id;
     return `${clsFocus().k==="all"?"":`<p class="board-big">${esc(focusName())}</p>`}<ol class="board-q"><li><p>One thing you now know that you did not know at the start.</p></li><li><p>Say what this line shows, in one sentence with a tentative verb (may, suggests):</p><figure class="bd-quote"><blockquote><p>${qtext(q)}</p></blockquote></figure></li><li><p>One question you still have.</p></li></ol><p class="row"><button type="button" class="btn" data-act="clsNew" data-k="exit">A different line</button>${clockHTML("cls-exit",3,"3 minutes")}</p>`}
   if(k==="model"){const ms=MOD.filter(m=>!isEssay(m)&&m.text);if(!ms.length)return empty("No models yet");const qids=[...new Set(ms.map(m=>m.qid))];const qid=qids.includes(V.clsM)?V.clsM:qids[0];
@@ -17207,7 +17304,8 @@ CH.clsFocusId=t=>{const [k,id]=t.value.split(".");V.clsF={k,id:id||""};V.clsDn=n
 CH.clsM=t=>{V.clsM=t.value;rerender()};ACT.clsMg=b=>{V.clsMg=b.dataset.v;rerender()};
 /* a practice question put together from parts (qmaker.js), for the board */
 ACT.clsMake=()=>{ACT.qmDeal();V.clsP=qmId(V.qm);rerender()};
-ACT.clsNew=b=>{const k=b.dataset.k;
+ACT.clsHinge=()=>{V.clsH2=V.clsH2===V.clsH?null:V.clsH;rerender()};
+ACT.clsNew=b=>{const k=b.dataset.k;V.clsH2=null;
   if(k==="donow")V.clsDn=clsDoNow();
   if(k==="quote"){const p=focusQ(true).filter(q=>q.id!==V.clsQ);if(p.length)V.clsQ=p[Math.floor(Math.random()*p.length)].id}
   if(k==="explode"){const p=focusQ(true).filter(q=>q.id!==V.clsE);if(p.length)V.clsE=p[Math.floor(Math.random()*p.length)].id}
@@ -17812,7 +17910,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#whp")){e.preven
 document.addEventListener("click",e=>{if($("#whp")&&!e.target.closest("#whp,.wh"))whClose()});
 /* ================= VIEWS: title page and How to use ================= */
 const dayIndex=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
-const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows()[0];return l?{key:l[0],title:l[1],ribbon:false}:null};
+const resumeTarget=()=>{const b=bookmark();if(b)return {key:b.key,title:b.title||b.key,ribbon:true};const l=trailRows().find(x=>!/^games(\.review)?$/.test(x[0]));return l?{key:l[0],title:l[1],ribbon:false}:null};
 /* the catalogue of ways in, as in the sister books: an emblem, a name and a line for each */
 const CATALOGUE=()=>{const due={due:typeof dueToday==="function"?dueToday():0},ng=typeof gameCards!=="undefined"?gameCards.length:0;
  return [["Learn the play",[["play","play","Begin the play","What happens in each act, and how it is staged"],["people","people","Meet the people","Eight people, one evening, and who changes"],
@@ -17838,13 +17936,15 @@ ACT.townNext=b=>{const seen=nb("seenEx")||{},q=townLines().find(q=>!seen[q.id]&&
 {const d=$("#dlg");if(d)d.addEventListener("close",()=>{const s=$("#main .town-sec");if(!s)return;const had=document.activeElement&&s.contains(document.activeElement);s.outerHTML=townHTML();const b=$("#main .town-t .btn");if(had&&b)b.focus({preventScroll:true})})}
 VIEWS.home=()=>{
   const pool=QB.filter(q=>q.ex&&!q.sd&&frAllowed(q.act));const lot=pool.length?pool[(dayIndex()+(V.lotN||0))%pool.length]:null;
-  const res=resumeTarget();
+  let res=resumeTarget();
   const n=U.eggs.filter(id=>EGGS.some(e=>e.id===id)).length;
   const P=typeof progressStats==="function"?progressStats():null;
   const due={due:typeof dueToday==="function"?dueToday():0};
   const CAST=["birling","gerald","sheila","sybil","edna","eric","inspector","eva"].map(PERSON).filter(Boolean);
   const cast=(CAST.length?CAST:PPL).map(p=>`<li><button type="button" class="pg-c" data-go="person.${p.id}">${personArt(p.id,"pg-mount")}<span class="pg-cn">${esc(p.name)}</span>${p.nick?`<span class="pg-cr">${esc(p.nick)}</span>`:""}</button></li>`).join("");
-  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,["Begin the play","play","Three acts, and the chain of events behind them",!res],
+  const nextA=actsRead()?ACTL.find(x=>!U.studied["act."+x.n]):null,nextK=nextA?"act."+nextA.n:"play";   /* once an act is marked as read, the way in is the next one */
+  if(res&&!res.ribbon&&nextA&&/^act\./.test(res.key)&&U.studied[res.key])res=null;   /* finished with, so the next act is the place to go */
+  const run=[res?["Continue",res.key,"Back to "+esc(res.title),true]:null,res&&res.key===nextK?null:nextA?["Go on with the play",nextK,esc(actLabel(nextA.n))+(frAllowed(nextA.n)&&nextA.title?": "+esc(nextA.title):""),!res]:[actsRead()?"Go back over the play":"Begin the play","play","Three acts, and the chain of events behind them",!res],
    due.due?["Review today","games.review",due.due+" due today, then something new"]:null,
    ["I have a test soon","soon","Ten minutes, thirty, or the night before"],["Step by step","steps","A calmer route: one job at a time"]].filter(Boolean);
   const nActs=ACTL.filter(x=>/^\d$/.test(String(x.n))).length||3;
@@ -17943,6 +18043,88 @@ IN.hpFilter=t=>{const q=t.value.trim().toLowerCase();let any=false;
   const no=$("#hdlg .hp-none");if(no)no.hidden=any};
 
 AFTER.home=()=>{setTimeout(()=>{V.progSeen=true},1600)};
+/* ================= THE WIRELESS =================
+   "Read this page to me": the browser's own voice reads any page, a sentence at a time, with the sentence tinted and the word lit as it is
+   said (CSS highlights, so nothing in the page changes). The list of what to read is made afresh from the page at every step, so opening a
+   section or answering a question while it reads is fine. It leaves out controls, pictures, closed sections and anything still covered.
+   Tap a paragraph while it is on and it goes on from there. The pace is S.rate, an old setting; nothing else is kept. */
+const WL={on:false,play:false,cur:null,s:0,turn:0,hand:0,key:""};
+const wlCan=()=>"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+const WL_SKIP="svg,nav,sup,.kick,.btn,textarea,input,select,label,script,style,[aria-hidden=true],[hidden],.sr,.chip,.badge,.otp,.pn-all,.pn-n,.q-actions,.seg,.wl-go,.act-bar,.ribbon,.sdir,.qf-count,.cover:not(.shown),.runfoot";
+const WL_PACE=[[.75,"Slow"],[.95,"Steady"],[1.15,"Quick"]];
+const wlPace=()=>Math.max(0,WL_PACE.findIndex(r=>r[0]===(+S.rate||.95)));
+/* is this piece of text on show, and meant to be read? A button is read when it is a line of the play, a card, or part of a sentence */
+function wlReads(t,root){
+  for(let e=t.parentElement;e&&e!==root;e=e.parentElement){
+    if(e.matches(WL_SKIP)||(S.recall&&e.matches(".kw:not(.shown)")))return false;
+    if(e.tagName==="BUTTON"&&!e.matches(".qchip,.pc-main,.opt")){const p=e.closest("p,li,dd,blockquote,figcaption,td,h3,h4");if(!p||p.matches(".row")||p.textContent.trim().length<e.textContent.trim().length+12)return false}
+    if(e.tagName==="DETAILS"&&!e.open){const s=e.querySelector(":scope>summary");if(!s||!s.contains(t))return false}}
+  const p=t.parentElement;return p.getClientRects().length>0&&getComputedStyle(p).visibility!=="hidden"}
+/* the page as paragraphs: {el, text, at:[[node, offset] for each letter of text]} */
+function wlGather(){
+  const root=$("#main .view");if(!root)return [];const out=[],inline=new Map();let g=null,n;
+  const block=x=>{let e=x.parentElement;for(;e&&e!==root;e=e.parentElement){if(!inline.has(e))inline.set(e,/^(inline|contents)/.test(getComputedStyle(e).display)&&!e.matches(".opt"));if(!inline.get(e))break}return e||root};
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(n=w.nextNode()){
+    if(!/\S/.test(n.data)){if(g&&g.text&&!/\s$/.test(g.text)){g.text+=" ";g.at.push([n,0])}continue}
+    if(!wlReads(n,root))continue;const b=block(n);if(!g||g.el!==b){g={el:b,text:"",at:[]};out.push(g)}
+    for(let i=0;i<n.data.length;i++){const sp=/\s/.test(n.data[i]);if(sp&&(!g.text||/\s$/.test(g.text)))continue;g.text+=sp?" ":n.data[i];g.at.push([n,i])}}
+  const L=out.filter(x=>/[\p{L}\d]/u.test(x.text)),h=L.findIndex(x=>x.el.matches(".h2"));return h>0?L.slice(h):L}
+/* sentences, with where each begins. A very long one is cut at a comma, because some voices stop after a quarter of a minute */
+function wlSentences(t){const out=[],re=/(?:[^.!?]|\.(?=\d))+(?:[.!?]+[”’)]*|$)\s*/g;let m;
+  while(m=re.exec(t)){let s=m[0],a=m.index;const last=out[out.length-1];if(last&&/\b(?:Mr|Mrs|Dr|St|J|B)\.\s*$/.test(last.t)){last.t+=s;continue}
+    while(s.length>240){const k=s.slice(0,240).search(/[;,:–][^;,:–]*$/);if(k<60)break;out.push({t:s.slice(0,k+1),a});s=s.slice(k+1);a+=k+1}
+    out.push({t:s,a})}
+  return out.filter(x=>/[\p{L}\d]/u.test(x.t))}
+const wlFind=L=>{const c=WL.cur;if(!c)return 0;for(const same of [x=>x.el===c.el&&x.text===c.text,x=>x.text===c.text,x=>x.el===c.el]){const i=L.findIndex(same);if(i>=0)return i}return Math.min(c.i,L.length-1)};
+/* light letters a to b of a paragraph; false where the browser has no highlights, and then the whole paragraph is tinted */
+function wlLight(name,g,a,b){try{if(!CSS.highlights)return false;if(!g){CSS.highlights.delete(name);return true}
+  const A=g.at[a],B=g.at[Math.min(b,g.at.length)-1];if(!A||!B||!A[0].isConnected)return true;
+  const r=document.createRange();r.setStart(A[0],Math.min(A[1],A[0].length));r.setEnd(B[0],Math.min(B[1]+1,B[0].length));CSS.highlights.set(name,new Highlight(r));return r}catch(e){return false}}
+const wlDark=()=>{wlLight("wl-s");wlLight("wl-w");$$(".wl-on").forEach(e=>e.classList.remove("wl-on"))};
+const wlQuiet=()=>{WL.turn++;try{speechSynthesis.cancel()}catch(e){}};
+const wlStill=()=>S.calm||matchMedia("(prefers-reduced-motion:reduce)").matches;
+function wlSay(){
+  wlQuiet();const L=wlGather();if(!L.length)return wlStop();
+  const i=wlFind(L),g=L[i],ss=wlSentences(g.text),turn=WL.turn;WL.cur={el:g.el,text:g.text,i};WL.s=Math.min(WL.s,ss.length-1);wlBar(i,L.length);
+  const s=ss[WL.s];wlDark();const r=wlLight("wl-s",g,s.a,s.a+s.t.trimEnd().length);if(!r)g.el.classList.add("wl-on");
+  if(Date.now()-WL.hand>3500){const q=(r&&r.getBoundingClientRect?r:g.el).getBoundingClientRect();if(q.top<110||q.bottom>innerHeight-150)scrollTo({top:scrollY+q.top-innerHeight*.3,behavior:wlStill()?"auto":"smooth"})}
+  if(!WL.play)return;
+  const u=new SpeechSynthesisUtterance(s.t.replace(/_{2,}/g,m=>"blank".padEnd(m.length)).replace(/[·›→←◆✓✗]/g,","));u.lang="en-GB";u.rate=+S.rate||.95;
+  u.onboundary=e=>{if(turn!==WL.turn||(e.name&&e.name!=="word"))return;const w=/^\S+/.exec(s.t.slice(e.charIndex));if(w)wlLight("wl-w",g,s.a+e.charIndex,s.a+e.charIndex+(e.charLength||w[0].length))};
+  u.onend=()=>{if(turn!==WL.turn)return;if(WL.s<ss.length-1){WL.s++;wlSay()}else wlStep(1)};
+  u.onerror=e=>{if(turn!==WL.turn||/cancel|interrupt/.test(e.error||""))return;WL.play=false;wlBar(i,L.length);toast("This browser could not read that aloud. Check that the sound is on, or try another browser.")};
+  WL.u=u;speechSynthesis.speak(u)}
+function wlStep(d){const L=wlGather(),i=wlFind(L)+d,g=L[Math.max(0,i)];if(i>=L.length)return wlStop(true);if(!g)return wlStop();WL.cur={el:g.el,text:g.text,i:Math.max(0,i)};WL.s=0;wlSay()}
+const wlStart=()=>{if(!wlCan())return;Object.assign(WL,{on:true,play:true,cur:null,s:0,hand:0,key:LASTKEY});wlSay()};
+function wlStop(end){const was=WL.on,bar=$("#wl"),go=$("#main .wl-go");wlQuiet();WL.on=WL.play=false;WL.cur=null;wlDark();
+  if(bar){const had=bar.contains(document.activeElement);bar.hidden=true;if(had&&go)go.focus({preventScroll:true})}
+  wlMark();if(end&&was)toast("That is the end of the page.")}
+const wlMark=()=>$$("#main .wl-go").forEach(b=>{b.setAttribute("aria-pressed",String(WL.on));$("span",b).textContent=WL.on?"Stop reading":"Read this page to me"});
+/* the set and its buttons, at the foot of the window */
+function wlBar(i,n){let e=$("#wl");
+  if(!e){e=document.createElement("div");e.id="wl";e.className="wl";e.setAttribute("role","group");e.setAttribute("aria-label","Reading this page aloud");
+    e.innerHTML=`<div class="wl-p">${ART.wireless||""}</div><div class="wl-in"><p class="wl-t"><b></b><span></span></p><div class="wl-r"><button type="button" class="wl-main" data-wl="play"></button><button type="button" data-wl="back" aria-label="Back a paragraph"><i aria-hidden="true">◀</i><span> Back</span></button><button type="button" data-wl="next" aria-label="Next paragraph"><span>Next </span><i aria-hidden="true">▶</i></button><button type="button" data-wl="rate"><span>Pace: </span><b></b></button><button type="button" data-wl="stop">Stop</button></div></div>`;
+    e.addEventListener("click",x=>{const b=x.target.closest("[data-wl]");if(!b)return;x.stopPropagation();const k=b.dataset.wl;WL.hand=0;
+      if(k==="stop")return wlStop();if(k==="next")return wlStep(1);if(k==="back"){if(WL.s>0){WL.s=0;return wlSay()}return wlStep(-1)}
+      if(k==="rate"){S.rate=WL_PACE[(wlPace()+1)%3][0];saveSoon()}else WL.play=!WL.play;
+      wlSay()});
+    document.body.append(e)}
+  e.hidden=false;e.classList.toggle("on",WL.play);e.style.setProperty("--n",n>1?(i/(n-1)).toFixed(3):0);
+  const put=(q,t)=>{const x=$(q,e);if(x.textContent!==t)x.textContent=t};
+  put(".wl-t b",WL.play?"On the air":"Paused");put(".wl-t span",`Part ${i+1} of ${n}. Tap a paragraph to hear it.`);put('[data-wl="play"]',WL.play?"Pause":"Go on");put('[data-wl="rate"] b',WL_PACE[wlPace()][1]);wlMark()}
+ACT.wlGo=()=>{WL.on?wlStop():wlStart()};
+{const _say=ACT.sbSay;ACT.sbSay=b=>{if(WL.on)wlStop();_say(b)};
+ /* a button at the head of every page of reading. Leaving the page stops it; the same page drawn again does not */
+ const _crumbs=crumbs;crumbs=function(r){_crumbs(r);if(WL.on&&WL.key!==r.key)wlStop();
+  if(!wlCan()||/^(home|games|classroom|help|write)$/.test(r.v))return;const h=$("#main .head");if(!h||$(".wl-go",h))return;
+  const b=document.createElement("button");b.type="button";b.className="wl-go";b.dataset.act="wlGo";b.setAttribute("aria-pressed",String(WL.on));b.innerHTML=(ART.wave||"")+`<span>${WL.on?"Stop reading":"Read this page to me"}</span>`;(matchMedia("(min-width:1101px)").matches&&$(".kick",h)||h).append(b)};
+ for(const k of ["wheel","touchmove"])addEventListener(k,()=>{WL.hand=Date.now()},{passive:true});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WL.on&&!$("dialog[open]"))wlStop()});
+ addEventListener("pagehide",()=>{if(WL.on)wlStop()});
+ document.addEventListener("click",e=>{const t=e.target;if(!WL.on||!(t instanceof Element)||!t.closest("#main")||t.closest("button,a,summary,input,textarea,select,label,[role=button],#main [data-act],#main [data-go]")||String(getSelection()))return;
+  const g=wlGather().find(x=>x.el===t||(x.el!==$("#main .view")&&x.el.contains(t))||(t.matches("li,p,blockquote,td,dd")&&t.contains(x.el)));if(!g)return;
+  Object.assign(WL,{cur:{el:g.el,text:g.text,i:0},s:0,hand:0,play:true});wlSay()})}
 /* ================= ALWAYS IN REACH (22 Dec 2026) =================
    Phones and tablets (wherever the tabs fold into the Menu): once the header has scrolled away, a slim strip holds the Menu (with the page's name), Search and Top.
    Menu goes up to the real menu; closing it again without choosing goes back to the same place on the page.
