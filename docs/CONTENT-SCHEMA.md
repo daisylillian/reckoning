@@ -137,7 +137,7 @@ const ORDER={note:"Caption for the both-orders grid.", happened:["birling",…],
   items:[{id:"birling", label:"Birling sacks Eva", clue:"…", when:"…", act:1, qid:"q22"}], why:"Why Priestley reveals it in this order."};
 const LEDGER=[{id:"birling", who:"Arthur Birling", did:"…", power:"…", prompts:["…"], rv:[{label,text},{label,text}], share:"The kind of harm."}];
 const INTERROGATE=[{qid:"q02", ask:"What the Inspector asks. It opens with the person’s name (Mr Birling, … / Inspector, …), which decides who sits in the chair.", model:"An honest answer in their voice (made up, and the page says so).", shows:"What the line shows, for an essay."}];
-const TRUEFALSE=[{s:"A claim.", a:false, why:"Why."}];
+const TRUEFALSE=[{s:"A claim.", a:false, why:"Why.", pic:"2.2"}];   // pic: a moment (act.number) or a context card id
 ```
 Without ORDER the chain game is made from CHAIN; without LEDGER the five the Inspector questions are used.
 

@@ -1236,6 +1236,12 @@ const JOURNEYS = {
     ok([...seen].join() === "stand,hinge,debate,minute,exit,quote", "the arrow goes through every board in order: " + [...seen].join()); ok(/6 of 6/.test(await page.textContent(".ro-bar")), "the bar says where the lesson is");
     await page.keyboard.press("Escape"); await page.waitForTimeout(500); await page.reload(); ok((await names()).length === 6, "the order is kept"); clean(errors); await ctx.close();
   },
+  async "games: a scene beside the question, and a portrait uncovered by the answers"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "games.gap"); ok(await page.$(".gp-pic svg") && await page.$(".gp-pic figcaption"), "Fill the gap shows the scene and names it");
+    await goto(page, "games.tf"); ok(await page.$$eval(".gp-pic svg", l => l.length) === 1 && !(await page.$(".gp-pic figcaption")), "True or false has its picture, and the caption waits"); await page.click(".choices .opt"); ok(await page.$(".gp-pic svg"), "and keeps it");
+    await goto(page, "games.quiz"); ok(await page.$(".qz-f .qz-s"), "the portrait starts under its sheet"); for (let i = 0; i < C.WHOAMI.questions.length; i++) await page.click(".qz .opt"); const bx = await page.$eval(".quiz-result", e => [".mount", ".big"].map(s => e.querySelector(s).getBoundingClientRect().left)); ok(bx[0] < bx[1], "the result has the portrait beside the name");
+    clean(errors); await ctx.close();
+  },
   async "New Year resolutions: whose card, then whether they will keep it"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
     for (let i = 0; i < C.RESOLVE.length; i++) {

@@ -4,7 +4,7 @@
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). */
 const GS=V.game;
 const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));return l.length?l:QB.filter(q=>!q.sd&&frAllowed(q.act)).map(q=>q.id)};
-const tfOf=t=>({s:pick(t,"s","statement","t","q")||"",a:(()=>{const v=pick(t,"a","answer","ok","truth");return v===true||v==="true"||v==="True"})(),why:pick(t,"why","note","e")||""});
+const tfOf=t=>({s:pick(t,"s","statement","t","q")||"",a:(()=>{const v=pick(t,"a","answer","ok","truth");return v===true||v==="true"||v==="True"})(),why:pick(t,"why","note","e")||"",pic:t.pic});
 function buildItems(){
   gamePool().forEach(id=>{ITEMS["who."+id]={id:"who."+id,type:"who",q:id}});
   TF_L.forEach((t,i)=>{ITEMS["tf."+i]={id:"tf."+i,type:"tf",i}});
@@ -111,9 +111,14 @@ VIEW_GAMES.interrogate=()=>{
    <nav class="iv-nav" aria-label="Questions">${list.map((y,i)=>`<button type="button" class="${done(y)?"has":""}" data-act="intAt" data-i="${i}"${i===st.i?' aria-current="true"':""} aria-label="Question ${i+1}, ${esc(whoName(intWho(y)))}${done(y)?", answered":""}">${i+1}</button>`).join("")}</nav></div></section>`};
 ACT.intShow=()=>{GS.int.show=!GS.int.show;rerender()};
 ACT.intAt=b=>{GS.int.i=+b.dataset.i;GS.int.show=false;rerender()};
+/* the scene beside a question: k is a moment ("2.2", as in ART.beat) or a context card. The caption waits when it would give the answer away */
+const gpOf=qid=>QSC?Object.keys(QSC).find(k=>QSC[k].includes(qid)):"";
+const gpCap=k=>{const [n,b]=k.split("."),m=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(x=>x.beat===b-1);return m?`${esc(actLabel(n))}. ${esc(m.t)}`:""};
+const gpHTML=(k,body,cap=true)=>{const svg=!k?"":/^c-/.test(k)?plateArt("ctx."+k,"gp-ctx"):typeof ART!=="undefined"&&ART.beat&&ART.beat[k]||"";
+  return svg?`<div class="gp"><figure class="gp-pic"><span aria-hidden="true">${svg}</span>${cap&&gpCap(k)?`<figcaption>${gpCap(k)}</figcaption>`:""}</figure><div class="gp-in">${body}</div></div>`:body};
 /* --- True or false: a false statement is struck out in red pencil. Harder: put it right in your own words before you see ours --- */
 function tfQ(i,st){const t=tfOf(TF_L[i]),done=st.log.length>st.i,fix=done&&st.hold;
-  return `<div class="tf-card${done?(t.a?" true":" false"):""}"><p class="tf-s"><span>${rich(t.s)}</span></p>${done&&!fix?`<p class="tf-why">${rich(t.why)}</p>`:""}</div>
+  return `${gpHTML(t.pic,`<div class="tf-card${done?(t.a?" true":" false"):""}"><p class="tf-s"><span>${rich(t.s)}</span></p>${done&&!fix?`<p class="tf-why">${rich(t.why)}</p>`:""}</div>`,done)}
   ${choices([["true","True"],["false","False"]],st.ans,String(t.a),"rdAns")}
   ${fix?`<div class="gfb rd-fb" role="status"><p><b>Yes, it is false.</b> Now put it right.</p><label class="sr" for="tf-fix">The true version</label><textarea class="inp" id="tf-fix" rows="2" data-in="rdType" placeholder="Write the true version in one sentence.">${esc(st.typed||"")}</textarea><div class="row"><button type="button" class="btn pri" data-act="tfShow">Compare with ours</button></div></div>`
    :done?rdFb(st,`It is ${t.a?"true":"false"}.${st.typed?` You wrote: <i>${esc(st.typed)}</i>`:""}`):""}`}

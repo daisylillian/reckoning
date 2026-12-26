@@ -5477,6 +5477,30 @@ html[data-boardmode] .ro-bar{display:flex;align-items:center;gap:10px;margin:0 1
 @media (max-width:860px){.ro-l li{flex-basis:29%}html[data-boardmode] .ro-bar small{display:none}html[data-boardmode] .ro-bar{margin-right:auto}}
 @media (max-width:640px){.ro-0 .link{min-height:30px}}
 
+/* ================= A PICTURE BESIDE THE QUESTION (gpHTML in src/features/games.js): Fill the gap, True or false, From the prompt corner ================= */
+.gp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px 28px;align-items:center;max-width:1080px;margin:0 auto 18px}
+.gp-pic{margin:0}.gp-pic svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.gp-pic .gp-ctx{display:block;margin:0 auto;max-width:200px;box-shadow:none}
+.gp-pic figcaption{margin:6px 0 0;font:italic 400 .98rem/1.3 var(--f-body);color:var(--red);text-align:center}
+.gp-in>:is(.gap-q,.tf-card,.pc-book){width:100%;max-width:none!important;margin:0!important}
+.gp .tf-card{min-height:11em}.gp .gap-q{border:0}
+.gp+.choices{max-width:1080px;margin-inline:auto}.gp+.choices .opt{text-align:center;font-size:1.08rem}.rd-tf .gp+.choices{max-width:520px}
+@media (max-width:760px){.gp{grid-template-columns:1fr;gap:12px}.gp-pic{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center}.gp-pic figcaption{margin:0;text-align:left}.gp .tf-card{min-height:0}
+ .rd-tf .gp-pic{display:block;width:210px;margin:0 auto}.rd-tf .gp-pic figcaption{margin-top:6px;text-align:center}.gp-pic .gp-ctx{max-width:130px}}
+/* the result of Which character are you?: portrait on one side, what it means on the other */
+.quiz-result{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 36px;max-width:900px;margin:0 auto;text-align:left;align-items:start}
+.quiz-result>*{grid-column:2;max-width:none}.quiz-result>.big{margin:0;font-size:2.4rem}
+.quiz-result>.mount{grid-column:1;grid-row:1/9;margin:0}
+@media (max-width:640px){.quiz-result{display:block;text-align:center}}
+.qz{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 40px;align-items:center;max-width:1040px;margin-inline:auto}
+.qz-in{min-width:0}.qz-in .row{margin:14px 0 0}.qz .qz-q{text-align:left;margin:6px 0 14px}
+.qz-f{position:relative;width:170px;height:212px;overflow:hidden;border-radius:50%}.qz-f .mount{display:block;width:100%;margin:0}.qz-f .mount svg{display:block;width:100%;height:auto}
+.qz-s{position:absolute;inset:-10px -12px;width:calc(100% + 24px);height:calc(100% + 26px);transform:translateY(calc(var(--up)*-1));animation:qz-up .7s ease-out both}
+.qz-s path{fill:#d9cfba}.qz-s .f{fill:none;stroke:#b3a688;stroke-width:3}
+@keyframes qz-up{from{transform:translateY(calc(var(--was)*-1))}}
+html[data-calm] .qz-s{animation:none}@media (prefers-reduced-motion:reduce){.qz-s{animation:none}}
+@media (max-width:640px){.qz{grid-template-columns:1fr;gap:10px}.qz-f{width:104px;height:130px;margin:0 auto}.qz .qz-q{text-align:center}}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -8978,30 +9002,30 @@ shows:"“Now” draws a line under the evening. Relief is not the same as being
 ];
 
 const TRUEFALSE=[
-{s:"Eva Smith appears on stage at some point in the play.",a:false,why:"She never appears. We only hear other people’s versions of her, and a letter and “a sort of diary” the Inspector mentions."},
-{s:"Sheila gets Eva dismissed from Birling’s factory.",a:false,why:"Birling sacks her from his works. Sheila has her dismissed from Milwards, the shop."},
-{s:"Eva’s strike was for a pay rise from 22s 6d to 25 shillings a week.",a:true,why:"These are the figures in the account of the strike."},
-{s:"The Inspector shows Gerald the photograph.",a:false,why:"Gerald is not shown it, and neither is Eric. Photographs are shown selectively, and the others cannot check whether any two are the same."},
-{s:"Sheila gives the ring back to Gerald in Act 2.",a:true,why:"She returns it after his confession, and in Act 3 refuses to take it back at once."},
-{s:"Sybil’s committee refused a woman who had called herself Mrs Birling.",a:true,why:"She treated the name as an affront and let dislike affect the decision."},
-{s:"Eva accepted Eric’s stolen money for as long as she needed it.",a:false,why:"When she learned the money was stolen, she refused further payments."},
-{s:"The doorbell rings in the middle of Birling’s speech about looking after yourself.",a:true,why:"The sound cue answers his creed with an action."},
-{s:"The Titanic sank in the same spring in which the play is set.",a:true,why:"It sailed on 10 April 1912 and sank on 15 April."},
-{s:"Women had the vote in the UK in 1912.",a:false,why:"Some women over 30 gained it in 1918, and equal terms with men came in 1928."},
-{s:"The NHS was already running when the play was first staged in London.",a:false,why:"The first London staging was in October 1946. The NHS began on 5 July 1948."},
-{s:"The play was first performed in London.",a:false,why:"It was first staged in the Soviet Union in 1945, then at the New Theatre, London, in October 1946."},
-{s:"Priestley was a member of the Labour Party.",a:false,why:"The Priestley Society says he was not. He was the first chairman of Common Wealth in 1942."},
-{s:"The hospital check proves no girl died.",a:false,why:"It denies a recent matching death. The final call reports a new one. Neither proves the Inspector’s nature."},
-{s:"The final telephone call proves the Inspector was a ghost.",a:false,why:"It reports a new death and a coming inquiry. The play leaves identity and cause open."},
-{s:"Gerald only exploits Daisy Renton.",a:false,why:"He protects and supports her, while also controlling the resources and ending the affair on his terms."},
-{s:"Sheila and Eric both harmed Eva, and their harms were the same kind.",a:false,why:"Sheila’s was a vindictive complaint; Eric’s was intimate and coercive. Their changes are not moral equivalents."},
-{s:"Birling is a former Lord Mayor and a magistrate.",a:true,why:"He is proud of civic office, which makes his refusal of civic obligation sharper."},
-{s:"Priestley wrote the play in 1912.",a:false,why:"It is set in 1912. Priestley dates the writing to 1944 to 1945."},
-{s:"Sybil is socially above Arthur by upbringing.",a:true,why:"The stage direction calls her “a rather cold woman and her husband’s social superior”."},
-{s:"The play ends with a second inspector arriving and questioning the family.",a:false,why:"The curtain falls on the news that an inspector is on his way. We do not see the questioning."},
-{s:"Edna announces the Inspector.",a:true,why:"Her “Please, sir, an inspector’s called” opens the reckoning."},
-{s:"Eva has no agency in the story.",a:false,why:"She strikes, changes her name, refuses stolen money and approaches a charity. Calling her only helpless ignores these."},
-{s:"The Inspector’s identity is explained by the end.",a:false,why:"The play never settles whether he is a police officer, impostor, supernatural visitor or conscience."}
+{s:"Eva Smith appears on stage at some point in the play.",pic:"1.4",a:false,why:"She never appears. We only hear other people’s versions of her, and a letter and “a sort of diary” the Inspector mentions."},
+{s:"Sheila gets Eva dismissed from Birling’s factory.",pic:"1.5",a:false,why:"Birling sacks her from his works. Sheila has her dismissed from Milwards, the shop."},
+{s:"Eva’s strike was for a pay rise from 22s 6d to 25 shillings a week.",pic:"1.5",a:true,why:"These are the figures in the account of the strike."},
+{s:"The Inspector shows Gerald the photograph.",pic:"1.4",a:false,why:"He does not show it to Gerald, or to Eric. He shows it to one person at a time, so nobody can be sure that they all saw the same photograph."},
+{s:"Sheila gives the ring back to Gerald in Act 2.",pic:"2.2",a:true,why:"She returns it after his confession. In Act 3 he offers it again, and she will not take it back yet."},
+{s:"Sybil’s committee refused a woman who had called herself Mrs Birling.",pic:"2.3",a:true,why:"She was offended by the name, and she let that affect her decision."},
+{s:"Eva accepted Eric’s stolen money for as long as she needed it.",pic:"3.1",a:false,why:"When she learned the money was stolen, she refused further payments."},
+{s:"The doorbell rings in the middle of Birling’s speech about looking after yourself.",pic:"1.3",a:true,why:"Birling has just said that a man should look after himself. The bell answers him."},
+{s:"The Titanic sank in the same spring in which the play is set.",pic:"c-titanic",a:true,why:"It sailed on 10 April 1912 and sank on 15 April."},
+{s:"Women had the vote in the UK in 1912.",pic:"c-vote",a:false,why:"Some women over 30 gained it in 1918, and equal terms with men came in 1928."},
+{s:"The NHS was already running when the play was first staged in London.",pic:"c-welfare",a:false,why:"The first London staging was in October 1946. The NHS began on 5 July 1948."},
+{s:"The play was first performed in London.",pic:"c-1946",a:false,why:"It was first staged in the Soviet Union in 1945, then at the New Theatre, London, in October 1946."},
+{s:"Priestley was a member of the Labour Party.",pic:"c-commonwealth",a:false,why:"The Priestley Society says that he was not. In 1942 he was the first chairman of a smaller party, Common Wealth."},
+{s:"The hospital check proves no girl died.",pic:"3.4",a:false,why:"It says that no girl has died there today. The final call then reports a death. Neither tells us who the Inspector was."},
+{s:"The final telephone call proves the Inspector was a ghost.",pic:"3.6",a:false,why:"It reports a new death, and says that an inspector is on his way. The play never says who the first one was."},
+{s:"Gerald only exploits Daisy Renton.",pic:"2.1",a:false,why:"He gives her food, money and somewhere to live. He also controls all three, and he is the one who ends it."},
+{s:"Sheila and Eric both harmed Eva, and their harms were the same kind.",pic:"3.1",a:false,why:"Sheila made a spiteful complaint, and Eva lost her job. Eric used force against her in her own lodgings. An essay should say how they differ."},
+{s:"Birling is a former Lord Mayor and a magistrate.",pic:"1.2",a:true,why:"He is proud of both. That makes it worse when he says that his workers are not his responsibility."},
+{s:"Priestley wrote the play in 1912.",pic:"c-written",a:false,why:"It is set in 1912. Priestley dates the writing to 1944 to 1945."},
+{s:"Sybil is socially above Arthur by upbringing.",pic:"1.1",a:true,why:"The stage direction calls her “a rather cold woman and her husband’s social superior”."},
+{s:"The play ends with a second inspector arriving and questioning the family.",pic:"3.6",a:false,why:"The curtain falls on the news that an inspector is on his way. We do not see the questioning."},
+{s:"Edna announces the Inspector.",pic:"1.3",a:true,why:"She says “Please, sir, an inspector’s called”, and shows him in."},
+{s:"Eva never makes a choice of her own in the story.",pic:"2.3",a:false,why:"She goes on strike, finds other work, refuses stolen money and asks for help. Calling her only helpless leaves all of this out."},
+{s:"The Inspector’s identity is explained by the end.",pic:"3.3",a:false,why:"The play never says whether he is a police officer, a fraud, a ghost or something else."}
 ];
 
 /* GAS: Turn up the gas (games.gas, src/features/gas.js). For each scene drawn in src/art/65-beats.js:
@@ -9713,7 +9737,7 @@ arc:"unseen",path:["strikes","survives","turned away"],
 prop:"The diary and the letter we never read, and the photograph we never see",
 first:"q20",
 plain:"Eva is the young woman who has died. She worked in Birling’s factory and then in a shop, and later used the name Daisy Renton. We never see her or hear her speak. Priestley uses her to stand for all the poor people whom nobody listens to.",
-summary:"Priestley uses Eva to stand for the powerless working class, especially women. She never appears onstage: we only hear other people’s versions of her, and her letter and “a sort of diary”. Priestley keeps her offstage on purpose, so that we ask who is telling her story and who has been left out of it. She has agency, striking for higher pay, changing her name, refusing Eric’s stolen money, approaching a charity, so she is not simply helpless. Smith is the commonest surname in England, so she could be anyone. One reading is that Eva sounds like Eve, the first woman.",
+summary:"Priestley uses Eva to stand for the powerless working class, especially women. She never appears onstage: we only hear other people’s versions of her, and her letter and “a sort of diary”. Priestley keeps her offstage on purpose, so that we ask who is telling her story and who has been left out of it. She makes choices of her own: she goes on strike for higher pay, changes her name, refuses Eric’s stolen money and asks a charity for help. She is not simply helpless. Smith is the commonest surname in England, so she could be anyone. One reading is that Eva sounds like Eve, the first woman.",
 byAct:{
 1:"We hear that she has died, and then how she lost two jobs. First Birling sacked her for striking, and then Sheila had her sacked from Milwards. We never see her photograph, only how Sheila looks when she sees it.",
 2:"She calls herself Daisy Renton and becomes Gerald’s mistress. Months later she is pregnant, and she asks the charity for help. She gives her name as Mrs Birling, and she is turned away.",
@@ -14979,7 +15003,7 @@ document.addEventListener("keydown",e=>{const k=rdKey();if(!k||e.ctrlKey||e.meta
    so saved work covers them. Right and wrong answers feed the review queue (U.rc). */
 const GS=V.game;
 const gamePool=()=>{const l=WHO_L.filter(id=>QUOTE(id)&&frAllowed(QUOTE(id).act));return l.length?l:QB.filter(q=>!q.sd&&frAllowed(q.act)).map(q=>q.id)};
-const tfOf=t=>({s:pick(t,"s","statement","t","q")||"",a:(()=>{const v=pick(t,"a","answer","ok","truth");return v===true||v==="true"||v==="True"})(),why:pick(t,"why","note","e")||""});
+const tfOf=t=>({s:pick(t,"s","statement","t","q")||"",a:(()=>{const v=pick(t,"a","answer","ok","truth");return v===true||v==="true"||v==="True"})(),why:pick(t,"why","note","e")||"",pic:t.pic});
 function buildItems(){
   gamePool().forEach(id=>{ITEMS["who."+id]={id:"who."+id,type:"who",q:id}});
   TF_L.forEach((t,i)=>{ITEMS["tf."+i]={id:"tf."+i,type:"tf",i}});
@@ -15086,9 +15110,14 @@ VIEW_GAMES.interrogate=()=>{
    <nav class="iv-nav" aria-label="Questions">${list.map((y,i)=>`<button type="button" class="${done(y)?"has":""}" data-act="intAt" data-i="${i}"${i===st.i?' aria-current="true"':""} aria-label="Question ${i+1}, ${esc(whoName(intWho(y)))}${done(y)?", answered":""}">${i+1}</button>`).join("")}</nav></div></section>`};
 ACT.intShow=()=>{GS.int.show=!GS.int.show;rerender()};
 ACT.intAt=b=>{GS.int.i=+b.dataset.i;GS.int.show=false;rerender()};
+/* the scene beside a question: k is a moment ("2.2", as in ART.beat) or a context card. The caption waits when it would give the answer away */
+const gpOf=qid=>QSC?Object.keys(QSC).find(k=>QSC[k].includes(qid)):"";
+const gpCap=k=>{const [n,b]=k.split("."),m=arr(((typeof MOMENTS!=="undefined"?MOMENTS:{})[n]||{}).moments).find(x=>x.beat===b-1);return m?`${esc(actLabel(n))}. ${esc(m.t)}`:""};
+const gpHTML=(k,body,cap=true)=>{const svg=!k?"":/^c-/.test(k)?plateArt("ctx."+k,"gp-ctx"):typeof ART!=="undefined"&&ART.beat&&ART.beat[k]||"";
+  return svg?`<div class="gp"><figure class="gp-pic"><span aria-hidden="true">${svg}</span>${cap&&gpCap(k)?`<figcaption>${gpCap(k)}</figcaption>`:""}</figure><div class="gp-in">${body}</div></div>`:body};
 /* --- True or false: a false statement is struck out in red pencil. Harder: put it right in your own words before you see ours --- */
 function tfQ(i,st){const t=tfOf(TF_L[i]),done=st.log.length>st.i,fix=done&&st.hold;
-  return `<div class="tf-card${done?(t.a?" true":" false"):""}"><p class="tf-s"><span>${rich(t.s)}</span></p>${done&&!fix?`<p class="tf-why">${rich(t.why)}</p>`:""}</div>
+  return `${gpHTML(t.pic,`<div class="tf-card${done?(t.a?" true":" false"):""}"><p class="tf-s"><span>${rich(t.s)}</span></p>${done&&!fix?`<p class="tf-why">${rich(t.why)}</p>`:""}</div>`,done)}
   ${choices([["true","True"],["false","False"]],st.ans,String(t.a),"rdAns")}
   ${fix?`<div class="gfb rd-fb" role="status"><p><b>Yes, it is false.</b> Now put it right.</p><label class="sr" for="tf-fix">The true version</label><textarea class="inp" id="tf-fix" rows="2" data-in="rdType" placeholder="Write the true version in one sentence.">${esc(st.typed||"")}</textarea><div class="row"><button type="button" class="btn pri" data-act="tfShow">Compare with ours</button></div></div>`
    :done?rdFb(st,`It is ${t.a?"true":"false"}.${st.typed?` You wrote: <i>${esc(st.typed)}</i>`:""}`):""}`}
@@ -15163,7 +15192,7 @@ const gapSame=(a,b)=>{const f=x=>String(x||"").toLowerCase().replace(/[^\p{L}]/g
 function gapQ(qid,st){
   const g=gapOf(qid),q=QUOTE(qid),w=gapWord(g),t=q.text,i=t.toLowerCase().indexOf(w.toLowerCase()),done=st.log.length>st.i,W=q.ex&&q.ex.w;
   const line=esc(t.slice(0,i))+(done?`<span class="gap-fill ${st.log[st.i]?"right":"wrong"}">${esc(w)}</span>`:`<span class="gap-blank" role="img" aria-label="a missing word"></span>`)+esc(t.slice(i+w.length));
-  return `<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>
+  return `${gpHTML(gpOf(qid),`<figure class="quote game-q gap-q"><blockquote class="q-text"><p>${q.sd?"<i>":"“"}${line}${q.sd?"</i>":"”"}</p></blockquote><figcaption class="q-meta"><span class="q-who">${q.sd&&q.who!=="sd"?"Stage direction about ":""}${esc(whoName(q.who))}</span><span class="q-where">${esc(actLabel(q.act))}</span></figcaption></figure>`)}
   ${st.hard?`<div class="row rd-type"><label class="sr" for="rd-type">The missing word</label><input class="inp" id="rd-type" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="The missing word" data-in="rdType" value="${esc(st.typed||"")}"${done?" disabled":""}><button type="button" class="btn pri" data-act="rdTyped"${done?" disabled":""}>Check</button></div>`:choices(gapOptions(g,st.opts),st.ans,w,"rdAns")}
   ${done?rdFb(st,`Priestley’s word is <b>${esc(w)}</b>. ${rich(g.why||"")}`,lensBtn(qid)+keepBtn(qid),W&&gapSame(W.word,w)?`<details class="hint gap-why"><summary>More about this word</summary><p>${rich(W.note)}</p></details>`:""):""}`}
 ACT.rdTyped=(b,e)=>{const k=rdKey(),st=GS[k];if(!st||st.ans!=null)return;if(!String(st.typed||"").trim()){toast("Type the missing word first");return}const w=rdRight(k,st.list[st.i],st);st.ans=gapSame(st.typed,w)?w:st.typed;rdFinish(st.ans===w,true)};
@@ -15284,7 +15313,10 @@ VIEW_GAMES.quiz=()=>{
     <p class="note">Runner-up: <b>${esc(whoName(run))}</b>. This is for fun: it is not a test, and nobody in the play is only one thing.</p>
     <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="quiz">Try again</button>${goBtn("person."+who,"Read about "+whoName(who))}${goBtn("games","All games")}</div></section>${nowUse("quiz")}`}
   const q=Q[st.i];
-  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":"").replace("</header>",`<div class="rd-top"><p class="count">Question ${st.i+1} of ${Q.length}</p>${rdThread(Q.length,Q.slice(0,st.i).map(()=>true),st.i,`${st.i} answered`)}</div></header>`).replace('class="head',st.i?'class="rd-h head':'class="head')}<section class="panel flat rd qz"><p class="qz-q">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">← Back</button></p>`:""}</section>`};
+  return `${gameHead("Which character are you?",st.i===0?WAI.intro||"":"").replace("</header>",`<div class="rd-top"><p class="count">Question ${st.i+1} of ${Q.length}</p>${rdThread(Q.length,Q.slice(0,st.i).map(()=>true),st.i,`${st.i} answered`)}</div></header>`).replace('class="head',st.i?'class="rd-h head':'class="head')}<section class="panel flat rd qz">${quizFrame(st)}<div class="qz-in"><p class="qz-q">${esc(q.q)}</p><div class="choices" role="group" aria-label="Answers">${q.a.map((o,i)=>`<button type="button" class="opt" data-act="quizAns" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>${st.i>0?`<p class="row"><button type="button" class="btn sm" data-act="quizBack">← Back</button></p>`:""}</div></section>`};
+/* a portrait under a dust sheet: whoever is ahead so far, uncovered a little more with each answer, from the collar up */
+function quizFrame(st){const sc=quizScores(st.ans.slice(0,st.i)),who=WAI.people.slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0))[0],n=WAI.questions.length;
+  return `<div class="qz-f" aria-hidden="true" style="--up:${Math.round(st.i/n*72)}%;--was:${Math.round(Math.max(0,st.i-1)/n*72)}%">${faceArt(who)}<svg class="qz-s" viewBox="0 0 160 200" preserveAspectRatio="none"><path d="M0 0H160V188Q146 200 133 189T106 190T80 189T53 190T27 189T0 188Z"/><path class="f" d="M28 0Q22 90 29 188M62 0Q70 100 58 189M101 0Q92 90 104 190M134 0Q141 100 131 189"/></svg></div>`}
 ACT.quizAns=b=>{const st=GS.quiz;st.ans[st.i]=+b.dataset.i;st.i++;if(st.i>=WAI.questions.length){bump("quiz");const sc=quizScores(st.ans);if((sc.ins||0)>=5)eggDo("quiz-ins")}rerender()};
 ACT.quizBack=()=>{const st=GS.quiz;if(st.i>0)st.i--;rerender()};
 
@@ -17305,8 +17337,8 @@ rdDef("prompt",{title:"From the prompt corner",each:"Line",say:()=>"The actor ha
   list:()=>{const p=pcPool();return p.length<4?[]:shuffle(p).slice(0,PC_N).map(id=>ITEMS["who."+id]?"who."+id:id)},right:()=>"1",use:"who",again:"Six more lines",
   q:(id,st)=>{const q=QUOTE((ITEMS[id]||{q:id}).q),m=st.shown?pcMatch(q.text,st.typed):null;let n=0;
    const hint=st.hard?pcHint(q.text).replace(/<b>(.*?)<\/b>/g,(x,l)=>n++%2?`<b class="off">_</b>`:x):pcHint(q.text),ws=q.text.split(/\s+/),given=Math.min(st.given||0,ws.length-1);
-   return `<div class="pc-book"><p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</span></p>
-    <p class="pc-hint" aria-label="The first letter of each word">${given?`<span class="pc-given">${esc(ws.slice(0,given).join(" "))}</span> `+hint.split("</span> ").slice(given).join("</span> "):hint}</p>${st.shown?`<p class="pc-full">${qtext(q)}</p>`:""}</div>
+   return `${gpHTML(gpOf(q.id),`<div class="pc-book"><p class="pc-cue"><span class="pc-who">${esc(whoName(q.who))}</span> <span class="pc-where">${esc(actLabel(q.act))}${q.moment?", "+esc(q.moment):""}</span></p>
+    <p class="pc-hint" aria-label="The first letter of each word">${given?`<span class="pc-given">${esc(ws.slice(0,given).join(" "))}</span> `+hint.split("</span> ").slice(given).join("</span> "):hint}</p>${st.shown?`<p class="pc-full">${qtext(q)}</p>`:""}</div>`)}
    ${st.shown?`<div class="gfb rd-fb" role="status"><p>${m?`Your try had <b>${m.got} of ${m.of}</b> words in the right order. `:""}Did you have it, word for word?</p><div class="row">${lensBtn(q.id)}<button type="button" class="btn" data-act="pcMark" data-k="0">Not yet</button><button type="button" class="btn pri" data-act="pcMark" data-k="1">I had it</button></div></div>`
     :`<div class="pc-say"><label class="sr" for="pc-try">Your try</label><textarea class="inp pc-try" id="pc-try" rows="2" data-in="rdType" placeholder="Type the line, if you like">${esc(st.typed||"")}</textarea><button type="button" class="btn pri" data-act="pcShow">Check the line</button></div>${given<ws.length-1?`<p class="row pc-more"><button type="button" class="btn sm quiet" data-act="pcGive">Give me ${given?"another":"a"} word</button></p>`:""}`}`},
   miss:id=>{const q=QUOTE((ITEMS[id]||{q:id}).q);return `${qchip(q.id)} ${esc(whoName(q.who))}`},
