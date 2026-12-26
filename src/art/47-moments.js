@@ -5,7 +5,7 @@
  if(typeof ART==="undefined"||!ART.kit)return;
  const {NS,P,C,E,R,L,G,TH,S,at}=ART.kit;
  const Y=110,mo=(body,th,o)=>`<svg ${NS} class="st st-mo" viewBox="0 0 240 132" aria-hidden="true" focusable="false"><g filter="url(#st-p)">${C("qgl an-gl",(o&&o.x)||120,(o&&o.y)||60,(o&&o.r)||52)}${body}${[].concat(th).map((d,i)=>TH(d,3,i)).join("")}</g></svg>`;
- const bust=(id,x,y,s,flip)=>{const m=String(ART.person&&ART.person[id]||"").match(/<g class="cut">([\s\S]*?)<\/g>/);return m?`<g class="qk" transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-60 -80)">${m[1].replace(/ class="[^"]*"/g,"")}</g>`:""};
+ const bust=(id,x,y,s,flip)=>{const m=String(ART.person&&ART.person[id]||"").match(/<g class="cut">([\s\S]*)<\/g><\/svg>/);return m?`<g class="qk" transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-60 -80)">${m[1].replace(/ class="[^"]*"/g,"")}</g>`:""};
  /* a luggage label: the name Eva used, struck out; and the one she took, with its flower */
  const label=(x,y,r,b)=>`<g transform="translate(${x} ${y}) rotate(${r})">${P("qk","M-30 -16L-22 -24H30V24H-22L-30 16Z")}${C("qp",-21,0,3.4)}${b}</g>`;
  const daisy=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,1,2,3,4,5,6,7].map(i=>E("qp",0,-8.4,3.3,6.4,`rotate(${i*45})`)).join("")}${C("qg",0,0,4.2)}</g>`;

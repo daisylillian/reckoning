@@ -1263,6 +1263,12 @@ const JOURNEYS = {
     await page.click('[data-act="drCmp"]'); const seen = k => page.$$eval(".dr-t " + k, l => l.map(x => x.textContent).join(" ")); ok((await seen("del")) === "selfish." && (await seen("ins")) === "proud. In 1945 this may sound foolish.", "what came out and what went in"); ok(/1912 and 1945: ‘1945’/.test(await page.textContent(".dr-cmp")), "and what is new");
     await goto(page, "write.plan"); await page.click('.es-b[data-k="p1"]'); ok(!(await page.$(".es-th svg")), "the frame waits"); await page.click(".es-q"); ok((await page.$$('.es-b[data-k="p1"] .es-th svg')).length === 1, "a line brings its scene"); clean(errors); await ctx.close();
   },
+  async "portraits: the photograph stays in the Inspector's hand all the way through"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "people");
+    const gaps = await page.evaluate(() => { const m = document.querySelector("#main .mount-inspector"); m.classList.add("play"); const [hand, card] = m.querySelectorAll(".cprop path"), a = m.getAnimations({ subtree: true }).find(x => x.animationName === "rk-photo"); a.pause();
+      return [0, .2, .4, .6, .8, 1].map(t => { a.currentTime = 2400 * t; const h = hand.getBoundingClientRect(), c = card.getBoundingClientRect(); return c.bottom >= h.top && c.top < h.top && c.left < h.right && c.right > h.left }) });
+    ok(gaps.length === 6 && gaps.every(Boolean), "the card touches the hand at every point"); clean(errors); await ctx.close();
+  },
   async "after a game: an easier place and a harder one, and every one of them opens"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.tf");
     ok((await page.$$eval(".nu-if", l => l.map(x => x.textContent).join("|"))) === "If that was hard|If that was easy", "two ways on");

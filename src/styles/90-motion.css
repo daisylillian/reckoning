@@ -118,16 +118,17 @@ figure.plate:hover{transform:translateY(-2px)}
 .mount:hover{transform:rotate(-2deg) translateY(-2px)}
 .mount .cprop{transform-box:fill-box;transform-origin:50% 100%}
 .mount .cut{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s ease}
-:is(.mount-inspector:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-inspector) .cprop{animation:rk-photo 2.2s ease-in-out both;transform-origin:30% 100%}
-@keyframes rk-photo{0%,100%{transform:none}35%,65%{transform:rotate(-16deg) translate(-1px,-3px) scale(1.12)}}
-:is(.mount-birling:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-birling) .cprop{animation:rk-swirl 1.8s ease-in-out both;transform-origin:50% 0}
-@keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewX(8deg)}50%{transform:skewX(-6deg)}75%{transform:skewX(3deg)}}
+:is(.mount-inspector:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-inspector) .cprop{animation:rk-photo 2.4s ease-in-out both}
+.mount-inspector .cprop{transform-box:view-box;transform-origin:88px 108px}
+@keyframes rk-photo{0%,100%{transform:none}32%,64%{transform:rotate(-11deg)}}
+:is(.mount-birling:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-birling) .cprop{animation:rk-swirl 1.8s ease-in-out both}
+@keyframes rk-swirl{0%,100%{transform:none}25%{transform:skewY(7deg)}50%{transform:skewY(-6deg)}75%{transform:skewY(3deg)}}
 :is(.mount-sheila:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sheila) .cprop,:is(.mount-gerald:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation:rk-glint 1.8s ease-in-out both;transform-origin:50% 50%}
 @keyframes rk-glint{0%,100%{filter:none;transform:none}50%{filter:brightness(1.5) drop-shadow(0 0 2px var(--fringe));transform:scale(1.15)}}
-:is(.mount-gerald:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation-name:rk-turn}
-@keyframes rk-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}
-:is(.mount-eric:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eric) .cprop{animation:rk-tip 2s ease-in-out both}
-@keyframes rk-tip{0%,100%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
+:is(.mount-gerald:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-gerald) .cprop{animation-name:rk-turn;transform-origin:24% 100%}
+@keyframes rk-turn{0%,50%,100%{transform:none}25%,75%{transform:scaleX(.35)}}
+:is(.mount-eric:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-eric) .cprop{animation:rk-tip 2s ease-in-out both;transform-origin:50% 0}
+@keyframes rk-tip{0%,100%{transform:none}30%{transform:skewY(11deg)}60%{transform:skewY(-7deg)}}
 :is(.mount-sybil:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-sybil) .cut{transform:rotate(-2.5deg)}
 :is(.mount-edna:is(:hover,:active,.play),:is(.quote,.person-card,.pg-c,.sbpc,.kn-row):is(:hover,:focus-within) .mount-edna) .cut{animation:rk-chink 1.2s ease-in-out both;transform-origin:50% 100%}
 @keyframes rk-chink{0%,100%{transform:none}25%,75%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(0) rotate(2deg)}}

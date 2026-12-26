@@ -19,6 +19,8 @@
 .sil .eva-q{stroke:var(--gilt)}
 .sil-empty ellipse{stroke:currentColor}
 :root[data-theme="hard"] .sil .acc,:root[data-theme="light"] .sil .acc{fill:var(--red)}
+/* in the black and white light the gilt is ink, so the photograph, the rings and the whisky take the gaslight: otherwise the face in the photograph cannot be seen */
+:root[data-theme="hard"] .sil .gold,:root[data-theme="light"] .sil .gold{fill:#d9a02b}
 .people{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .person-card{padding:0;overflow:visible}
 .pc-main{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:none;border:0;padding:16px 14px 12px;width:100%;color:inherit;border-radius:var(--radius)}

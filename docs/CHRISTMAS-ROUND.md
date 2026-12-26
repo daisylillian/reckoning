@@ -94,6 +94,7 @@ Shared with the sister sites: `/mnt/project-files/plans/christmas-round-shared-p
 - [x] (66) Step by step and Test soon use the drawn scenes; the Planner’s example fortnight.
 - [ ] Next: another fresh look round; a keyboard and screen reader walk of the newest tools; the longest pages.
 - [x] (80) Work is saved at once when a tab is closed or hidden. The trap it guards against: after an import the page must never write its old copy back (`svOff`).
+- [x] (81) The Inspector’s photograph no longer comes out of the hand; Eric’s whisky and Gerald’s ring too.
 - [x] (67) Every board opened in Board mode at 1366 and 1920 and put right.
 - [x] (68) Games fit a laptop screen; Stretch starts on Harder; phone filters behind one button.
 - [x] (69) Longest phone pages cut down; model paragraphs for four more past questions.
