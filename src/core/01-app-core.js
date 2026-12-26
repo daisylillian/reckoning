@@ -30,7 +30,14 @@ const SAVED_AS={};   /* what each key last held, so only changed keys are writte
 function save(){
   const w=(k,v)=>{const s=JSON.stringify(v);if(SAVED_AS[k]!==s){if(lsSet(k,s))SAVED_AS[k]=s}};
   w("rk-set",S);Object.keys(U_FIELDS).forEach(f=>w("rk-u-"+f,U[f]))}
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(save,300)}
+/* typing is saved 0.3 seconds after the last key, and at once if the page is closed or hidden first. svOff: work has just been brought in or undone,
+   and this page's old copy must never be written over it (swReload, src/features/savedwork.js) */
+let svT=0,svOff=false;
+function saveSoon(){if(svOff)return;clearTimeout(svT);svT=setTimeout(saveWaiting,300)}
+function saveStop(){clearTimeout(svT);svT=0}
+function saveWaiting(){if(!svT||svOff)return;saveStop();save()}
+addEventListener("pagehide",saveWaiting);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveWaiting()});
 function getPath(path){return path.split(".").reduce((o,k)=>o==null?o:o[k],U)}
 function setPath(path,val){const ks=path.split(".");let o=U;for(let i=0;i<ks.length-1;i++){if(!o[ks[i]]||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=val;saveSoon()}
 const fid=path=>"f-"+path.replace(/[^\w-]/g,"-");
