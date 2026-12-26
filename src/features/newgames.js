@@ -64,9 +64,9 @@ VIEW_GAMES.seat=()=>{
   if(!SET_L||!arr(SET_L.moments).length)return `${gameHead("Seating plan","")}${empty("No moments yet")}`;
   const ms=SET_L.moments.filter(m=>frAllowed(m.act)),st=gstate("seat",()=>({i:0,pick:{},checked:false,score:0}));
   if(!ms.length)return `${gameHead("Seating plan","")}${empty("Mark an act as read to open this game")}`;
-  if(st.i>=ms.length){return `${gameHead("Seating plan","")}<section class="panel flat gend"><p class="big">${st.score} of ${ms.length}</p><p>${rich(SET_L.note||"")}</p>
-   <label class="lab" for="${fid("notes.seat.note")}">Where would you seat them?</label>${ta("notes.seat.note","One sentence for a director.",3,"Where would you seat them")}
-   <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="seat">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("seat")}`}
+  if(st.i>=ms.length){return `${gameHead("Seating plan","")}<section class="panel flat rd-end gend side"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","seat")}</span><p class="big">${st.score} of ${ms.length}</p><p>${rich(SET_L.note||"")}</p>
+   <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="seat">Play again</button>${goBtn("games","All games")}</div></div>
+   <div class="rd-note"><label class="lh" for="${fid("notes.seat.note")}">Where would you seat them?</label><p>${esc(NWU.seat||"")}</p>${ta("notes.seat.note","One sentence for a director.",4,"Where would you seat them")}</div></section>`}
   const m=ms[st.i],on=st.pick;
   const right=m.present,ok=st.checked&&SEAT_WHO.every(w=>!!on[w]===right.includes(w));
   return `${gameHead("Seating plan",`Moment ${st.i+1} of ${ms.length}. Score ${st.score}. ${SET_L.intro||""}`)}<section class="panel flat">

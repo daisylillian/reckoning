@@ -55,7 +55,7 @@ const TMG=t=>{const forms=t.term.split(" ").filter(w=>w.length>3).map(w=>w.repla
 const tmBlank=(t,x)=>{const r=TMG(t);return r?String(x).replace(r,"____"):String(x)};
 const tmNorm=x=>String(x||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(an?|the)\b/g," ").replace(/\s+/g," ").trim();
 const tmPool=()=>glShown().filter(t=>t.def&&t.term);
-if(termList().length>7)rdDef("terms",{title:"Name the method",each:"Word",say:()=>"Read what it means and choose the word.",hard:"No words to choose from: type the word yourself.",use:"gap",
+if(termList().length>7)rdDef("terms",{title:"Name the method",each:"Word",say:()=>"Read what it means and choose the word.",hard:"No words to choose from: type the word yourself.",
   list:()=>shuffle(tmPool()).slice(0,8).map(t=>t.id),right:id=>id,
   q:(id,st)=>{const t=Object.assign({id},TERM(id)),done=st.log.length>st.i,q=t.eg&&QUOTE(t.eg)&&frAllowed(QUOTE(t.eg).act)?QUOTE(t.eg):null;
     if(!st.opts[id]){const p=tmPool().filter(x=>x.id!==id),same=shuffle(p.filter(x=>x.g===t.g));st.opts[id]=shuffle([t].concat(same.concat(shuffle(p)).slice(0,3))).map(x=>x.id)}

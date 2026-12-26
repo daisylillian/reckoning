@@ -5500,6 +5500,13 @@ html[data-boardmode] .ro-bar{display:flex;align-items:center;gap:10px;margin:0 1
 @keyframes qz-up{from{transform:translateY(calc(var(--was)*-1))}}
 html[data-calm] .qz-s{animation:none}@media (prefers-reduced-motion:reduce){.qz-s{animation:none}}
 @media (max-width:640px){.qz{grid-template-columns:1fr;gap:10px}.qz-f{width:104px;height:130px;margin:0 auto}.qz .qz-q{text-align:center}}
+@media (min-width:900px){.rd-end.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.rd-note{text-align:left}.rd-note .lh{display:block;margin:0 0 6px}
+/* First to last: the scene each line belongs to */
+.rl-road li{padding-left:108px;min-height:70px}.rl-road li::before{top:28px}.rl-road li.got:has(+li.got)::after{top:35px}
+.rl-pic{position:absolute;left:0;top:50%;width:92px;height:58px;margin-top:-29px;border:1.5px dashed var(--rule-2)}.rl-pic svg{display:block;width:100%;height:100%}
+.rl-road .got .rl-pic{border:1.5px solid var(--ink)}.rl-road .new .rl-pic svg{animation:rl-lit .5s ease-out both}@keyframes rl-lit{from{opacity:0}}
+html[data-calm] .rl-pic svg{animation:none!important}@media (prefers-reduced-motion:reduce){.rl-pic svg{animation:none!important}}
+.rl-ends{display:flex;gap:16px;margin:0 0 14px}.rl-ends span{flex:0 1 230px}.rl-ends svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}.rl-ends small{display:block;margin-top:4px;font:italic 400 .98rem/1.3 var(--f-body);color:var(--red)}
 
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
@@ -12848,6 +12855,7 @@ tf:"Take one of the false claims and write the true version as a sentence an exa
 order:"In one sentence, say why Priestley does not tell Eva’s story in the order it happened. Begin with the audience.",
 gap:"Choose one line from the game and write a sentence about the word that was missing. What does that one word do?",
 pink:"Choose one line and say, in a sentence, which kind of lighting it belongs to. One reading is enough, and use a word from the line.",
+terms:"Choose one of these methods. Write a sentence that names it, uses a line, and says what an audience may feel.",
 seat:"Write one sentence for a director: where would you put one person at the table, and what does that say about them?",
 direct:"Now for an essay: name one stage direction, and write a sentence on what it may make an audience feel.",
 grade:"Take one paragraph you misjudged. Write the single sentence that would lift it a grade.",
@@ -15240,9 +15248,9 @@ VIEW_GAMES.seat=()=>{
   if(!SET_L||!arr(SET_L.moments).length)return `${gameHead("Seating plan","")}${empty("No moments yet")}`;
   const ms=SET_L.moments.filter(m=>frAllowed(m.act)),st=gstate("seat",()=>({i:0,pick:{},checked:false,score:0}));
   if(!ms.length)return `${gameHead("Seating plan","")}${empty("Mark an act as read to open this game")}`;
-  if(st.i>=ms.length){return `${gameHead("Seating plan","")}<section class="panel flat gend"><p class="big">${st.score} of ${ms.length}</p><p>${rich(SET_L.note||"")}</p>
-   <label class="lab" for="${fid("notes.seat.note")}">Where would you seat them?</label>${ta("notes.seat.note","One sentence for a director.",3,"Where would you seat them")}
-   <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="seat">Play again</button>${goBtn("games","All games")}</div></section>${nowUse("seat")}`}
+  if(st.i>=ms.length){return `${gameHead("Seating plan","")}<section class="panel flat rd-end gend side"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","seat")}</span><p class="big">${st.score} of ${ms.length}</p><p>${rich(SET_L.note||"")}</p>
+   <div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="seat">Play again</button>${goBtn("games","All games")}</div></div>
+   <div class="rd-note"><label class="lh" for="${fid("notes.seat.note")}">Where would you seat them?</label><p>${esc(NWU.seat||"")}</p>${ta("notes.seat.note","One sentence for a director.",4,"Where would you seat them")}</div></section>`}
   const m=ms[st.i],on=st.pick;
   const right=m.present,ok=st.checked&&SEAT_WHO.every(w=>!!on[w]===right.includes(w));
   return `${gameHead("Seating plan",`Moment ${st.i+1} of ${ms.length}. Score ${st.score}. ${SET_L.intro||""}`)}<section class="panel flat">
@@ -16297,7 +16305,7 @@ const huntPool=()=>QB.filter(q=>q.ex&&q.ex.w&&q.ex.w.word&&q.text.toLowerCase().
 function huntView(){
   const pool=huntPool();if(pool.length<3)return `${head("Revise from cards","Word hunt","")}${empty("Not enough lines yet")}`;
   const st=gstate("hunt",()=>({list:shuffle(pool).slice(0,8).map(q=>q.id),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></section>${nowUse("gap")}`}
+  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat rd-end gend"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","gap")}</span><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></div></section>${nowUse("gap")}`}
   const q=QUOTE(st.list[st.i]),w=q.ex.w.word;
   const parts=q.text.split(/(\s+)/);
   return `${head("Revise from cards","Word hunt",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Tap the word you would zoom in on.`)}
@@ -16520,7 +16528,7 @@ const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QU
 function weighView(){
   const pool=weighPool(),H=l=>head("Quotes","Weigh the evidence",l);if(!pool.length)return H("")+empty("No claims yet");
   const st=gstate("weigh",()=>({i:0,ans:null,log:[]}));st.i=Math.min(st.i,pool.length);
-  if(st.i>=pool.length){const n=st.log.filter(Boolean).length;return `${H("")}<section class="panel flat gend"><p class="big">${n} of ${pool.length}</p>${rdThread(pool.length,st.log,pool.length)}<p>A fair claim is easier to prove than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Play again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`}
+  if(st.i>=pool.length){const n=st.log.filter(Boolean).length;return `${H("")}<section class="panel flat rd-end gend"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","scales")}</span><p class="big">${n} of ${pool.length}</p>${rdThread(pool.length,st.log,pool.length)}<p>A fair claim is easier to prove than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Play again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></div></section>${nowUse("weigh")}`}
   const w=pool[st.i],done=st.ans!=null;if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};
   const cut=done?st.ord.o.indexOf(w.against):-1,path="notes.weigh_text."+w.id;
   return `${H("The claim hangs from three lines. Two of them hold it up, and one argues against it. Cut that one.")}
@@ -17243,14 +17251,16 @@ ACT.miGot=b=>{const st=miS();st.got[b.dataset.k]=!st.got[b.dataset.k];b.setAttri
    Everything comes from the bank (which is in play order) and from PEOPLE.path, so there is no content file. */
 const RL_WHO=["sheila","birling","eric","gerald","sybil","inspector"];
 const rlLines=(w,n)=>{const l=QB.filter(q=>q.who===w||(q.sd&&q.who===w)),k=Math.min(n,l.length);return Array.from({length:k},(_,i)=>l[Math.round(i*(l.length-1)/Math.max(1,k-1))].id)};
+const rlPic=id=>typeof ART!=="undefined"&&ART.beat&&ART.beat[gpOf(id)]||"";
 const rlNew=w=>{const l=rlLines(w,S.show>=3?7:5);return GS.road={who:w,list:l,pool:shuffle(l),got:[],miss:0,say:""}};
 VIEW_GAMES.road=a=>{
   const st=GS.road||rlNew("sheila"),p=PERSON(st.who),done=st.got.length===st.list.length,acts=q=>S.show===1?`<small>${esc(actLabel(q.act))}</small>`:"";
   const first=miFirst(st.who);
   return `${gameHead("First to last","Tap one person’s lines in the order they come in the play. Then say what has changed.")}
   <section class="panel flat rl"><nav class="mi-who" aria-label="Whose lines">${RL_WHO.map(w=>`<button type="button" data-act="rlWho" data-k="${w}" aria-pressed="${w===st.who}">${personArt(w,"mi-face")}<span>${esc(miFirst(w))}</span></button>`).join("")}</nav>
-  <div class="rl-two"><ol class="rl-road" aria-label="In order so far">${st.list.map((_,i)=>{const id=st.got[i],q=id&&QUOTE(id);return `<li class="${q?"got":i===st.got.length?"next":""}${q&&i===st.got.length-1?" new":""}">${q?`<small>${esc(actLabel(q.act))}</small>${qchip(id)}`:`<span>${i===0&&!st.got.length?"The first line":i===st.got.length?"What comes next?":""}</span>`}</li>`}).join("")}</ol>
+  <div class="rl-two"><ol class="rl-road" aria-label="In order so far">${st.list.map((_,i)=>{const id=st.got[i],q=id&&QUOTE(id);return `<li class="${q?"got":i===st.got.length?"next":""}${q&&i===st.got.length-1?" new":""}"><i class="rl-pic" aria-hidden="true">${q?rlPic(id):""}</i>${q?`<small>${esc(actLabel(q.act))}</small>${qchip(id)}`:`<span>${i===0&&!st.got.length?"The first line":i===st.got.length?"What comes next?":""}</span>`}</li>`}).join("")}</ol>
   <div class="rl-side">${done?`<p class="rl-done"><b>${st.miss?`In order, with ${st.miss} line${st.miss===1?"":"s"} out of turn.`:"In order, first time."}</b></p>${arr(p&&p.path).length?`<p class="mi-h">One word for each act</p><p>${pathHTML(p,true)}</p>`:""}
+     <div class="rl-ends" aria-hidden="true">${[["Where we meet them",st.list[0]],["Where we leave them",st.list[st.list.length-1]]].map(([t,id])=>`<span>${rlPic(id)}<small>${t}</small></span>`).join("")}</div>
      <label class="mi-h" for="${fid("notes.road_text."+st.who)}">What is different between the first line and the last? If nothing is, why might Priestley want that?</label>${ta("notes.road_text."+st.who,first+" begins the play…",3,"What has changed")}
      <div class="row"><button type="button" class="btn pri" data-act="rlWho" data-k="${RL_WHO[(RL_WHO.indexOf(st.who)+1)%RL_WHO.length]}">Next: ${esc(miFirst(RL_WHO[(RL_WHO.indexOf(st.who)+1)%RL_WHO.length]))}</button><button type="button" class="btn" data-act="rlWho" data-k="${st.who}">Shuffle these again</button></div>`
     :`<ul class="rl-pool">${st.pool.filter(id=>!st.got.includes(id)).map(id=>{const q=QUOTE(id);return `<li><button type="button" class="rl-card" data-act="rlPick" data-q="${id}">${acts(q)}<span>${qtext(q)}</span></button></li>`}).join("")}</ul><p class="rl-say" role="status">${esc(st.say)}</p>`}</div></div></section>`};
@@ -18139,7 +18149,7 @@ const TMG=t=>{const forms=t.term.split(" ").filter(w=>w.length>3).map(w=>w.repla
 const tmBlank=(t,x)=>{const r=TMG(t);return r?String(x).replace(r,"____"):String(x)};
 const tmNorm=x=>String(x||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(an?|the)\b/g," ").replace(/\s+/g," ").trim();
 const tmPool=()=>glShown().filter(t=>t.def&&t.term);
-if(termList().length>7)rdDef("terms",{title:"Name the method",each:"Word",say:()=>"Read what it means and choose the word.",hard:"No words to choose from: type the word yourself.",use:"gap",
+if(termList().length>7)rdDef("terms",{title:"Name the method",each:"Word",say:()=>"Read what it means and choose the word.",hard:"No words to choose from: type the word yourself.",
   list:()=>shuffle(tmPool()).slice(0,8).map(t=>t.id),right:id=>id,
   q:(id,st)=>{const t=Object.assign({id},TERM(id)),done=st.log.length>st.i,q=t.eg&&QUOTE(t.eg)&&frAllowed(QUOTE(t.eg).act)?QUOTE(t.eg):null;
     if(!st.opts[id]){const p=tmPool().filter(x=>x.id!==id),same=shuffle(p.filter(x=>x.g===t.g));st.opts[id]=shuffle([t].concat(same.concat(shuffle(p)).slice(0,3))).map(x=>x.id)}

@@ -83,7 +83,7 @@ const huntPool=()=>QB.filter(q=>q.ex&&q.ex.w&&q.ex.w.word&&q.text.toLowerCase().
 function huntView(){
   const pool=huntPool();if(pool.length<3)return `${head("Revise from cards","Word hunt","")}${empty("Not enough lines yet")}`;
   const st=gstate("hunt",()=>({list:shuffle(pool).slice(0,8).map(q=>q.id),i:0,score:0,ans:null}));
-  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat gend"><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></section>${nowUse("gap")}`}
+  if(st.i>=st.list.length){const t=nb("play.hunt")||{};return `${head("Revise from cards","Word hunt","")}<section class="panel flat rd-end gend"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","gap")}</span><p class="big">${st.score} of ${st.list.length}</p><p>All-time: ${t.right||0} of ${t.n||0}. Often more than one word is worth zooming in on. The game picks the one the guide chose.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="hunt">Hunt again</button>${goBtn("games","Games")}</div></div></section>${nowUse("gap")}`}
   const q=QUOTE(st.list[st.i]),w=q.ex.w.word;
   const parts=q.text.split(/(\s+)/);
   return `${head("Revise from cards","Word hunt",`Line ${st.i+1} of ${st.list.length}. Score ${st.score}. Tap the word you would zoom in on.`)}

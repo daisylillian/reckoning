@@ -17,7 +17,7 @@ const weighPool=()=>WGH.filter(w=>arr(w.lines).every(id=>QUOTE(id)&&frAllowed(QU
 function weighView(){
   const pool=weighPool(),H=l=>head("Quotes","Weigh the evidence",l);if(!pool.length)return H("")+empty("No claims yet");
   const st=gstate("weigh",()=>({i:0,ans:null,log:[]}));st.i=Math.min(st.i,pool.length);
-  if(st.i>=pool.length){const n=st.log.filter(Boolean).length;return `${H("")}<section class="panel flat gend"><p class="big">${n} of ${pool.length}</p>${rdThread(pool.length,st.log,pool.length)}<p>A fair claim is easier to prove than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Play again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></section>${nowUse("weigh")}`}
+  if(st.i>=pool.length){const n=st.log.filter(Boolean).length;return `${H("")}<section class="panel flat rd-end gend"><div class="rd-res"><span class="rd-e" aria-hidden="true">${artOf("game","scales")}</span><p class="big">${n} of ${pool.length}</p>${rdThread(pool.length,st.log,pool.length)}<p>A fair claim is easier to prove than a loud one.</p><div class="row"><button type="button" class="btn pri" data-act="gameAgain" data-k="weigh">Play again</button>${goBtn("quotes.clinic","Interpretation clinic")}</div></div></section>${nowUse("weigh")}`}
   const w=pool[st.i],done=st.ans!=null;if(!st.ord||st.ord.k!==w.id)st.ord={k:w.id,o:shuffle(w.lines.map((_,i)=>i))};
   const cut=done?st.ord.o.indexOf(w.against):-1,path="notes.weigh_text."+w.id;
   return `${H("The claim hangs from three lines. Two of them hold it up, and one argues against it. Cut that one.")}
