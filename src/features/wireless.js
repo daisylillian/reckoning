@@ -72,7 +72,7 @@ ACT.wlGo=()=>{WL.on?wlStop():wlStart()};
 {const _say=ACT.sbSay;ACT.sbSay=b=>{if(WL.on)wlStop();_say(b)};
  /* a button at the head of every page of reading. Leaving the page stops it; the same page drawn again does not */
  const _crumbs=crumbs;crumbs=function(r){_crumbs(r);if(WL.on&&WL.key!==r.key)wlStop();
-  if(!wlCan()||/^(home|games|classroom|help|write)$/.test(r.v))return;const h=$("#main .head");if(!h||$(".wl-go",h))return;
+  if(!wlCan()||/^(home|games|classroom|help|write)$/.test(r.v)||(r.v==="askme"&&r.a))return;const h=$("#main .head");if(!h||$(".wl-go",h))return;
   const b=document.createElement("button");b.type="button";b.className="wl-go";b.dataset.act="wlGo";b.setAttribute("aria-pressed",String(WL.on));b.innerHTML=(ART.wave||"")+`<span>${WL.on?"Stop reading":"Read this page to me"}</span>`;(matchMedia("(min-width:1101px)").matches&&$(".kick",h)||h).append(b)};
  for(const k of ["wheel","touchmove"])addEventListener(k,()=>{WL.hand=Date.now()},{passive:true});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WL.on&&!$("dialog[open]"))wlStop()});

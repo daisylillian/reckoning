@@ -75,6 +75,7 @@ src/features/bigboard.js
 src/features/running.js
 src/features/words.js
 src/features/press.js
+src/features/askme.js
 src/features/lessons.js
 src/features/wordhelp.js
 src/views/11-home-help.js

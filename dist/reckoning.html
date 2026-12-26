@@ -5508,6 +5508,28 @@ html[data-calm] .qz-s{animation:none}@media (prefers-reduced-motion:reduce){.qz-
 html[data-calm] .rl-pic svg{animation:none!important}@media (prefers-reduced-motion:reduce){.rl-pic svg{animation:none!important}}
 .rl-ends{display:flex;gap:16px;margin:0 0 14px}.rl-ends span{flex:0 1 230px}.rl-ends svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}.rl-ends small{display:block;margin-top:4px;font:italic 400 .98rem/1.3 var(--f-body);color:var(--red)}
 
+/* ================= ASK ME ABOUT IT (src/features/askme.js) ================= */
+.am-two{display:grid;gap:18px 40px}@media (min-width:900px){.am-two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.am-art{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.am-w{fill:#4a2531}.am-f{fill:#33161f}.am-c{fill:#a51c30}.am-c2{fill:#8c1526}.am-k,.am-p,.am-l{fill:#160a10}.am-ph{fill:#fdf3d8}.am-s{fill:#f3b53a}.am-g{fill:#f7d98c;opacity:var(--lit);transition:opacity .5s}
+.am-t{fill:none;stroke:#e8566a;stroke-width:2.5}.am-b{fill:#4a2531;stroke:#e8566a;stroke-width:2}.am-b.on{fill:#f3b53a;stroke:#fdf3d8}
+.am-b.new{animation:am-pop .35s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes am-pop{from{transform:scale(.2)}}
+html[data-calm] :is(.am-g,.am-b){animation:none!important;transition:none!important}@media (prefers-reduced-motion:reduce){:is(.am-g,.am-b){animation:none!important;transition:none!important}}
+.am-how{margin-bottom:14px}
+.am-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 18px}
+.am-set{display:block;padding:14px 18px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);cursor:pointer}.am-set b{display:block;font:600 1.2rem/1.3 var(--f-head)}.am-set span{color:var(--ink-2)}
+.am-set.mix{background:var(--red);border-color:var(--red);color:#fff}.am-set.mix span{color:#fff}.am-set:hover{outline:2px solid var(--red);outline-offset:2px}
+.am-pic .note{margin:10px 0 0}
+.am-h{margin:0 0 6px;font:500 .98rem/1.3 var(--f-ui);color:var(--red)}
+.am-q{margin:0 0 10px;font-size:1.25rem;line-height:1.45}.am-ask{margin:0 0 20px;font:600 1.55rem/1.32 var(--f-head);outline:0}
+.am-hear{display:grid;gap:8px;margin:0 0 18px}.am-hear button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;padding:9px 14px;text-align:left;font:inherit;font-size:1.06rem;line-height:1.35;color:var(--ink);background:var(--card);border:1px solid var(--rule-2);cursor:pointer}
+.am-hear i{width:26px;height:26px;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 1rem/1 var(--f-ui)}.am-hear [aria-pressed="true"]{border-color:var(--ink)}.am-hear [aria-pressed="true"] i{background:#f3b53a;color:#24121a}
+.am-more{margin:0 0 18px;padding:12px 0 2px;border-top:1px solid var(--rule-2)}.am-ask2{margin:0 0 6px;font:600 1.2rem/1.35 var(--f-head)}
+.am-end{display:block;width:min(100%,420px)}.am-gaps{text-align:left}.am-gaps li{margin-bottom:10px}
+@media (max-width:640px){.am-ask{font-size:1.35rem}.am-pic{display:grid;grid-template-columns:1fr}}
+.ps-box:has(+.ps-am){margin-bottom:6px;padding-block:6px}.ps-am{margin-top:4px}.ps-am .ps-st{line-height:1.3;margin:2px 0 0}.ps-am>li{margin-bottom:5px;break-inside:avoid}.ps-am ul{list-style:none;margin:3px 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px}.ps-am ul li{display:flex;gap:6px;align-items:center;margin:0}.ps-am ul i{flex:none;width:11px;height:11px;border:1px solid currentColor}
+.am-two .fold+.note,.am-two details+.note{margin-top:14px}
+
 /* Any page on paper (25 Dec 2026): sections run on from page to page, small things stay whole, and nothing that is only for a screen is printed. */
 @media print{
  html{font-size:10.5pt!important}
@@ -6993,7 +7015,7 @@ const ART={
  };
 })();
 
-/* THINGS TO PRINT: a small picture of each sheet, so the list can be read at a glance. One page shape, eight arrangements. */
+/* THINGS TO PRINT: a small picture of each sheet, so the list can be read at a glance. One page shape, one arrangement for each. */
 (()=>{
  if(typeof ART==="undefined"||!ART.kit)return;
  const {NS}=ART.kit,ln=(x,y,w)=>`<path class="px-l" d="M${x} ${y}h${w}"/>`,bx=(x,y,w,h,c)=>`<rect class="px-b${c?" "+c:""}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,head=ln(9,10,20);
@@ -7007,6 +7029,7 @@ const ART={
   board:[[8,8],[28,8],[8,44],[28,44],[18,26]].map(([x,y],i)=>bx(x,y,10,13)).join("")+`<path class="px-r" d="M13 14L33 14L23 32L13 50L33 50"/>`,
   frames:[0,1,2].map(i=>[8,24].map((x,j)=>bx(x,7+i*18,14,9,(i+j)%2?"":"r")+ln(x,20+i*18,12)).join("")).join(""),
   stairs:`${[0,1,2,3,4].map(i=>bx(8+i*6,52-i*9,6,6+i*9,i<3?"r":"")).join("")}${ln(8,11,18)}`,
+  askme:`<path class="px-m" d="M8 9h30v13H22l-5 5v-5H8Z"/>`+ln(13,15.5,18)+[34,42,50,58].map((y,i)=>bx(9,y-3,5,5,i<2?"r":"")+ln(18,y,i%2?14:19)).join(""),
   post:`<path class="px-m" d="M8 11h30"/>`+ln(8,17,30)+ln(8,24,13)+ln(8,29,13)+ln(8,34,13)+bx(25,23,13,13,"r")+ln(8,43,30)+ln(8,49,30)+ln(8,55,18)
  };
  ART.press=k=>`<svg ${NS} class="px" viewBox="0 0 46 66" aria-hidden="true" focusable="false"><rect class="px-p" x="2" y="2" width="42" height="62"/>${IN[k]||""}</svg>`;
@@ -7227,6 +7250,22 @@ const ART={
   speech:w=>sc("speech",G("",crowd(150,130,1.22)),beam(150,-30,96)+F("inspector",150,180,1.52)+x(w,cuffs(192,96),"")+F("birling",26,180,.92)+F("sybil",62,180,.9)+F("eric",240,180,.92,1)+F("sheila",276,180,.9,1)),
   toast:w=>sc("pink",beam(186,46,120)+lamp(186,46),P("stn-wood","M46 118H108V176H46Z")+R("qk",42,114,70,5)+ph(78,98,.62)+F("birling",142,176,1.26)+glass(168,112)+F("gerald",192,176,1.28,1)+F("sybil",278,176,1.14,1)+x(w,F("sheila",240,178,1.12,1)+glass(219,104),F("sheila",20,176,1.12,1))),
   call:w=>sc("hard",F("sybil",30,152,.86)+F("sheila",74,152,.86)+F("eric",226,152,.88,1)+F("gerald",268,152,.9,1),P("stn-wood","M66 158H234V190H66Z")+R("qk",58,152,184,7)+x(w,at(150,117,1.15,S.bell())+L("qsr","M108 92Q97 112 108 134M192 92Q203 112 192 134",2.8),ph(150,112,1.4,1)))};
+})();
+
+/* ASK ME ABOUT IT: two armchairs and a standard lamp. The one on the left reads the question from a phone; the one on the right answers. Each thing
+   heard is a bead on the red thread between them, and the lamp comes up a little more. ART.askme(heard, of). */
+(()=>{
+ if(typeof ART==="undefined"||!ART.kit)return;
+ const {NS}=ART.kit,p=(c,d)=>`<path class="${c}" d="${d}"/>`;
+ const chair=p("am-c","M4 92Q-4 40 22 34Q46 30 50 62L54 104H112Q124 104 124 118V150H4Z")+p("am-c2","M54 104V88Q54 78 66 78H112Q126 78 126 92V150H112V104Z")+p("am-k","M12 150H20V162H12ZM108 150H116V162H108Z");
+ const body=p("am-p","M34 60Q50 50 66 60Q74 76 72 100H108Q120 100 121 112L125 156H138Q142 160 140 165H109L104 122H56Q38 122 36 104Z");
+ const reader=`${chair}${body}<circle class="am-p" cx="55" cy="37" r="17"/>${p("am-p","M38 34Q38 14 58 15Q74 16 73 32Q62 24 50 30Q46 44 40 46Z")}${p("am-p","M58 70L88 88L104 74L98 68L87 78L66 62Z")}<rect class="am-ph" x="96" y="52" width="13" height="23" rx="2.500" transform="rotate(16 102 63)"/>`;
+ const speaker=`${chair}${body}<circle class="am-p" cx="55" cy="37" r="17"/>${p("am-p","M36 40Q32 12 58 14Q72 15 74 28Q60 22 52 30Q50 52 42 62Q34 54 36 40Z")}${p("am-p","M60 68L86 84L108 62L114 68L88 97L56 82Z")}`;
+ ART.askme=(n,of)=>{const f=of?n/of:0,x=i=>212+(i+.5)*(136/Math.max(1,of)),y=i=>{const t=(i+.5)/Math.max(1,of);return 62+26*4*t*(1-t)};
+  return `<svg ${NS} class="am-art" viewBox="0 0 560 210" aria-hidden="true" focusable="false" style="--lit:${(.16+.62*f).toFixed(2)}"><rect class="am-w" width="560" height="176"/><rect class="am-f" y="176" width="560" height="34"/>
+  ${p("am-g","M250 34H310L420 176H140Z")}<g transform="translate(40 14)">${reader}</g><g transform="translate(520 14) scale(-1 1)">${speaker}</g>
+  ${p("am-l","M278 34H282V166H278ZM262 166H298V174H262Z")}${p("am-s","M258 10H302L316 38H244Z")}
+  ${p("am-t","M212 62Q280 114 348 62")}${Array.from({length:of},(_,i)=>`<circle class="am-b${i<n?" on":""}${i===n-1?" new":""}" cx="${x(i).toFixed(1)}" cy="${y(i).toFixed(1)}" r="${i<n?7:5}"/>`).join("")}</svg>`};
 })();
 
 /* ACT_NOTES: a page of notes for the teacher on each act, in Classroom. Each has an aim, what to read aloud, a care line for hard
@@ -7611,6 +7650,60 @@ ev:[{qid:"q61",side:"a",note:"The last call ends the family’s relief. The stor
 {qid:"q57",side:"b",note:"A young woman accepts a share of the blame in plain words."},
 {qid:"q62",side:"both",note:"They look guilty at last. It could be the end of something, or the start."}]}
 ];
+
+/* ASKME (#askme, "Ask me about it"): questions for somebody who has not read the play to read out. Engine: src/features/askme.js.
+   story: the play in five sentences for the person asking. sets: {id, t, d}. cards: {id, set, act (hidden until it has been read), q: read aloud,
+   qid: a line to read aloud first, hear: three to five short things to listen for, more {q, a}: one harder question, go: a page for a gap}.
+   Things to listen for are ideas, never exact words. Quotations in “ ” or « » must be in the bank. */
+const ASKME={
+story:["In 1912 a rich family, the Birlings, are celebrating their daughter’s engagement.",
+ "An Inspector arrives and says that a young woman, Eva Smith, has killed herself.",
+ "He questions the family one at a time, and each of them turns out to have treated her badly.",
+ "When he leaves, they find out that the local police have never heard of him. Some of them are relieved, and some are not.",
+ "Then the telephone rings: a girl has just died, and an inspector is on his way."],
+sets:[{id:"story",t:"The story",d:"What happens, in order"},{id:"people",t:"The people",d:"What they did, and who changes"},{id:"lines",t:"The lines",d:"Who says it, and why it matters"},{id:"ideas",t:"The ideas",d:"What Priestley wanted people to think"},{id:"exam",t:"The exam",d:"The question, and how to answer it"}],
+cards:[
+{id:"st1",set:"story",act:1,q:"What is the family doing when the play begins?",hear:["It is 1912","They have had a big dinner","Sheila and Gerald are engaged","Mr Birling makes speeches"],
+ more:{q:"Why might Priestley begin with a happy evening?",a:"So that we see how comfortable they are, before the Inspector shows us who has paid for it."},go:"act.1"},
+{id:"st2",set:"story",act:1,q:"Why does the Inspector come to the house?",hear:["A young woman has died","Her name was Eva Smith","She took her own life","He thinks the family had something to do with it"],
+ more:{q:"Does he question everybody together?",a:"No. He takes one person at a time, so nobody can hide behind the others."},go:"act.1"},
+{id:"st3",set:"story",act:3,q:"What did each person do to Eva? Start with the first.",hear:["Mr Birling sacked her","Sheila had her sacked from a shop","Gerald kept her, then ended it","Eric made her pregnant","Mrs Birling refused to help her"],
+ more:{q:"That is the order it happened in. We hear about Mrs Birling before Eric. What does that let Priestley do?",a:"She blames the father of the child before she knows that he is her own son. The audience works it out first."},go:"chain"},
+{id:"st4",set:"story",act:3,q:"What do they find out after the Inspector leaves?",hear:["There is no Inspector Goole in the local police","No girl has died at the infirmary that day","They may not all have seen the same photograph"],
+ more:{q:"Who is relieved, and who is not?",a:"Mr and Mrs Birling and Gerald are relieved. Sheila and Eric are not, because they still did what they did."},go:"act.3"},
+{id:"st5",set:"story",act:3,q:"How does the play end?",hear:["The telephone rings","A girl has just died","A police inspector is on his way","Nobody knows what to say"],
+ more:{q:"Why stop there, and not show what happens next?",a:"One reading: the audience has to decide what the family should do, and then think about themselves."},go:"act.end"},
+{id:"pe1",set:"people",act:1,q:"What sort of man is Mr Birling?",hear:["He owns a factory","He cares about money and his good name","He hopes for a knighthood","He is wrong about the Titanic and about war"],
+ more:{q:"Has he changed by the end?",a:"No. He worries about a scandal, and he is cheerful again as soon as he thinks it was a trick."},go:"person.birling"},
+{id:"pe2",set:"people",act:3,q:"How does Sheila change?",hear:["She is happy and rather spoilt at the start","She had a shop girl sacked","She admits it and is sorry","She stands up to her parents"],
+ more:{q:"Do you believe she has really changed?",a:"Many people say yes, because she will not laugh it off with the others. You could also say that one evening is too short to be sure."},go:"person.sheila"},
+{id:"pe3",set:"people",act:2,q:"Did Gerald help Daisy Renton, or did he use her?",hear:["He got her away from a man who was bothering her","He gave her money and somewhere to live","She became his mistress","He was the one who ended it"],
+ more:{q:"Which side would you argue?",a:"Either is fine with a reason. A strong answer says that he was kind and in control at the same time."},go:"person.gerald"},
+{id:"pe4",set:"people",act:2,q:"Why does Mrs Birling refuse to help Eva?",hear:["She has power over a charity","Eva had called herself Mrs Birling","She thought that Eva was lying","She said the father of the child should pay"],
+ more:{q:"What do we work out before she does?",a:"That the father is her own son, Eric."},go:"person.sybil"},
+{id:"pe5",set:"people",act:3,q:"What has Eric done, and how does he feel about it?",hear:["He drinks too much","He forced his way into Eva’s lodgings","She became pregnant","He stole money from his father’s firm","He is ashamed, and angry with his parents"],
+ more:{q:"Why had he not told his father?",a:"He says that Mr Birling is not the kind of father you could go to when you are in trouble."},go:"person.eric"},
+{id:"li1",set:"lines",act:1,qid:"q13",q:"Who says this, and what does it tell us about him?",hear:["Mr Birling","He says it just before the doorbell","He thinks we should only look after ourselves","The play shows that he is wrong"],
+ more:{q:"What do the words “has to” do?",a:"They make being selfish sound like a rule or a duty."},go:"person.birling"},
+{id:"li2",set:"lines",act:1,qid:"q26",q:"Who says this, and who is it aimed at?",hear:["Sheila","She is talking about workers in her father’s factory","She sees them as human beings","Her father sees them as a cost"],
+ more:{q:"Has she heard about her own part yet?",a:"No. She says it before she finds out, so she is judging other people and will soon have to judge herself."},go:"person.sheila"},
+{id:"li3",set:"lines",act:3,qid:"q54",q:"Who says this, when, and why?",hear:["The Inspector","In his last speech","Everybody is connected","It is the opposite of what Mr Birling said"],
+ more:{q:"Why does he say “we” and not “you”?",a:"It takes in the audience as well as the family, and himself too."},go:"person.inspector"},
+{id:"li4",set:"lines",act:3,qid:"q55",q:"What is this a warning about?",hear:["The Inspector says it as he leaves","It is what happens if people do not learn","An audience in 1945 would think of the two world wars"],
+ more:{q:"What else could it make people think of?",a:"One reading: hell, as in a sermon. Another reading: revolution."},go:"act.3"},
+{id:"id1",set:"ideas",act:3,q:"What does the play say about responsibility?",hear:["We should look after each other","Mr Birling does not agree","Sheila and Eric learn it","Their parents do not"],
+ more:{q:"Give me one moment that proves it.",a:"Any moment with a reason will do. For example, Mrs Birling runs a charity and turns Eva away."},go:"idea.R"},
+{id:"id2",set:"ideas",act:1,q:"Why did Priestley set it in 1912, when he wrote it at the end of the Second World War?",hear:["The audience knows what is going to happen","It makes Mr Birling look foolish","1912 was very unequal","He did not want Britain to go back to it"],
+ more:{q:"What did people in Britain vote for in 1945?",a:"A Labour government, which went on to start the National Health Service."},go:"context"},
+{id:"id3",set:"ideas",act:2,q:"What was life like for a woman such as Eva?",hear:["Low pay","She could be sacked at any time","No vote","Hardly any help if things went wrong"],
+ more:{q:"Do the rich women in the play help her?",a:"No. Sheila and Mrs Birling both have power because of money and class, and both use it against her."},go:"idea.W"},
+{id:"ex1",set:"exam",act:0,q:"What will you have to do in the exam for this play?",hear:["One essay","A choice of two questions","No copy of the play and no extract","30 marks, and 4 more for spelling, punctuation and grammar"],
+ more:{q:"How long will you spend on it?",a:"About 45 minutes is good advice, with a few of them for planning."},go:"exam"},
+{id:"ex2",set:"exam",act:0,q:"What goes into a good paragraph?",hear:["A point that answers the question","A quotation, or a moment from the play","What a word or a stage effect suggests","Why Priestley wanted it"],
+ more:{q:"Say one out loud, about anybody you like.",a:"Listen for all four. It does not have to be perfect."},go:"write"},
+{id:"ex3",set:"exam",act:0,q:"The question is: how does Priestley present selfishness? Say your first sentence.",hear:["It says Priestley","It uses the word selfishness, or one like it","It says what he wants us to think about it"],
+ more:{q:"Which three moments would you write about?",a:"Any three with a reason. Good ones come from different acts."},go:"write.thesis"}
+]};
 
 /* ASKS: what each past question is asking, in plain words (the Question decoder). who and idea are the words in the question that name the
    person and the idea, copied exactly, where the decoder could not find them for itself. The plain words are ours, never AQA's. */
@@ -9322,7 +9415,8 @@ const HELP=[
 "Remember it is quick recall: who said it, true or false, fill the gap. Detective work asks you to choose and weigh evidence. Make something includes a blackout poem, a postcard and a poster for 1945. There is a new Brumley Evening Post to correct every day.",
 "Whatever you miss comes round again, in the same game and in Review today. Turn on Harder when a game gets easy."]},
 {id:"test",g:"Revision and the exam",title:"I have a test soon",go:"soon",body:[
-"Choose ten minutes, thirty minutes, the night before or the morning of. The guide takes you through it one step at a time, with a clock if you want one. If you have more than a week, the Planner gives you a calendar."]},
+"Choose ten minutes, thirty minutes, the night before or the morning of. The guide takes you through it one step at a time, with a clock if you want one. If you have more than a week, the Planner gives you a calendar.",
+"Ask me about it is for two people. Give the screen to a parent, a carer or a friend. They ask, you answer, and they tap what they hear. They do not need to have read the play."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",go:"write",body:[
 "Write has a tool for every stage: choose the question, plan it, build a paragraph, improve a sentence, proofread it, mark it. In the Essay planner, Read my argument shows only your view and the first sentence of each paragraph, so that you can hear whether the argument holds together.",
 "The model answers were written for this guide. AQA has not marked them. Use them to see what changes from one grade to the next."]},
@@ -9337,7 +9431,7 @@ const HELP=[
 {id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",go:"edna",body:[
 "Edna, the maid, has a list of secrets hidden around the guide. Some are words to type. Some are things to tap or hold. Each tells you something true about a line in the play, and each has a hint if you are stuck."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. The running order lines up the boards for one lesson, so that a clicker goes through them. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has ten sheets, each with three amounts of help and an answers page."]},
+"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. The running order lines up the boards for one lesson, so that a clicker goes through them. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has eleven sheets. Most have three amounts of help and an answers page, and one is for families to use at home."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present makes the text of any page larger for a board. It is in the bar on a computer and in Settings on a phone."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
@@ -13365,7 +13459,7 @@ const TABS=[
  [["exam","Exam room","Marks, past questions, decoder and models"],["organiser","Organiser","One printable page to revise from"]],
  [["book","My notebook","Kept lines, notes, seals and your trail"],["classroom","Classroom","Boards for the front of the room"]]];
 const GROUP_NAMES=["Learn the play","Practise","The exam","Yours"];
-const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",day:"exam",planner:"soon"};
+const TABOF={act:"play",chain:"play",person:"people",arcs:"people",idea:"ideas",pastq:"exam",decode:"exam",models:"exam",day:"exam",planner:"soon",askme:"soon"};
 const ABOUT_LINKS=[["edna","Edna’s list","Secrets you have found, and riddles for the rest"],["help","How to use","Every tool, in a few lines"]];
 /* the tabs come in their groups (Learn the play, Practise, The exam, Yours), divided by a fine rule as in the sister books */
 const tabsHTML=menu=>TABS.map((g,i)=>{const b=g.map(([v,l,t])=>`<button type="button" class="ntab" data-tab="${v}" data-go="${v}"${menu?"":` title="${t}"`}>${l}${menu?`<small>${t}</small>`:""}</button>`).join("");return menu?b:`<span class="tgrp" role="group" aria-label="${GROUP_NAMES[i]}"><span class="tg-b">${b}</span></span>`}).join("");
@@ -13409,7 +13503,7 @@ function dispPanel(){
    VIEWS.name=(a,b)=>html draws #name.a.b. Add every new name to SECTION (and SUB). Clicks are data-act → ACT, navigation data-go,
    inputs data-in / data-ch, and data-store saves a textarea into U by dotted path. */
 const VIEWS={},AFTER={};
-const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",day:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
+const SECTION={home:"",play:"play",act:"play",chain:"play",people:"",person:"",arcs:"",ideas:"",idea:"",context:"",quotes:"quotes",trace:"",steps:"",write:"write",exam:"exam",pastq:"exam",decode:"exam",models:"exam",day:"exam",organiser:"organiser",glossary:"",soon:"soon",planner:"soon",askme:"soon",games:"games",book:"",classroom:"classroom",edna:"",help:""};
 const SUB_LABEL={soon:"Test soon",play:"The play",quotes:"Quotes",write:"Write",exam:"Exam room",games:"Games",organiser:"Organiser",classroom:"Classroom"};
 const SUBROUTES=["games","quotes","write","organiser"];
 const SUB={
@@ -13424,7 +13518,7 @@ const SUB={
 let LASTKEY="",ROUTE={v:"home",a:"",b:"",key:"home"};
 function parse(){let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#/,""))}catch(e){h=""}h=h||"home";const [v,a,b]=h.split(".");return {v:VIEWS[v]?v:"home",a:a||"",b:b||"",key:VIEWS[v]?h:"home"}}
 function go(h){if(h==="help"){openHelp();return}if((location.hash||"").replace(/^#/,"")===h)render(false);else location.hash=h}
-const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
+const PAGE_TITLES={home:"Title page",play:"The play",chain:"Chain of events",people:"People",arcs:"Arcs and the map",trace:"Trace",write:"Write",organiser:"Knowledge organiser",ideas:"Themes",context:"Context",quotes:"Quotes",steps:"Step by step",exam:"Exam room",pastq:"Past questions",decode:"Question decoder",models:"Model answers",day:"The day itself",glossary:"Glossary",soon:"Test soon",planner:"Revision planner",askme:"Ask me about it",games:"Games",book:"My notebook",classroom:"Classroom",edna:"Edna’s list",help:"How to use"};
 function routeTitle(r){
   if(r.v==="act")return actLabel(r.a);
   if(r.v==="person"){const p=PERSON(r.a);return p?p.name:"People"}
@@ -13870,7 +13964,7 @@ document.addEventListener("keydown",e=>{const d=$("#dlg");if(!d||!d.open||/input
 let INDEX=[];
 function buildIndex(){
   INDEX=[];
-  Object.keys(PAGE_TITLES).forEach(v=>{if(v!=="home")INDEX.push({k:"Page",t:PAGE_TITLES[v],s:"",go:v})});
+  Object.keys(PAGE_TITLES).forEach(v=>{if(v!=="home")INDEX.push({k:"Page",t:PAGE_TITLES[v],s:v==="askme"?"Questions for a parent, carer or friend to ask you":"",go:v})});
   INDEX.push({k:"Page",t:"Title page",s:"",go:"home"});
   ACTL.forEach(a=>INDEX.push({k:"Act",t:a.title||actLabel(a.n),s:arr(a.onstage).map(b=>typeof b==="string"?b:(pick(b,"t","text","beat","what")||"")).join(" ").slice(0,160),go:"act."+a.n,a:a.n}));
   PPL.forEach(p=>INDEX.push({k:"Person",t:p.name,s:[p.also,p.tag,p.role].filter(Boolean).join(" · "),go:"person."+p.id}));
@@ -13878,6 +13972,7 @@ function buildIndex(){
   CTX.forEach(c=>INDEX.push({k:"Context",t:c.title,s:c.fact||"",go:"context"}));
   QB.forEach(q=>INDEX.push({k:"Quotation",t:q.text,s:whoName(q.who)+", "+actLabel(q.act)+(q.moment?", "+q.moment:""),q:q.ex?q.id:"",go:q.ex?"":"quotes",a:q.act}));
   Object.keys(SUB).forEach(sec=>SUB[sec]().forEach(([go,l])=>{if(!INDEX.some(x=>x.go===go))INDEX.push({k:"Tool",t:l.replace(/ \(\d+\)$/,""),s:"",go})}));
+  gameCards.forEach(([k,t,d])=>{const go="games."+k,at=INDEX.find(x=>x.go===go);if(at)at.s=d;else INDEX.push({k:"Game",t,s:d,go})});
   LE_L.forEach((x,i)=>INDEX.push({k:"Lesson",t:x.t,s:"Lesson "+(i+1)+". "+x.aim,go:"classroom.lesson."+x.id+"-1"}));
   Object.keys(PS).forEach(k=>INDEX.push({k:"To print",t:PS[k].t,s:PS[k].d,go:"classroom.print."+k}));
   RVL.forEach(r=>INDEX.push({k:"Rival readings",t:r.q,s:"Two readings, and the lines for each",go:"ideas..rivals"}));
@@ -18164,7 +18259,7 @@ ACT.tmTyped=()=>{const st=GS.terms,id=st.list[st.i],a=tmNorm(st.typed),w=tmNorm(
   const ok=near(a.replace(/s$/,""),w.replace(/s$/,""))||w.split(" and ").includes(a);st.ans=ok?id:"no";rdFinish(ok,true)};
 if(RD.terms){gameCards.push(["terms","Name the method","Read what a word means, and choose the word.",()=>tmPool().length>7,()=>{const b=best("terms","best");return b?`Best: ${b}`:""}])}
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: ten A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.
@@ -18265,6 +18360,44 @@ ACT.psHelp=b=>{V.ps.h=+b.dataset.v;psKeep()};
 ACT.psNew=()=>{V.ps.v=(V.ps.v+1)%26;psKeep()};
 CH.psSet=t=>{V.ps[t.dataset.k]=t.value;psKeep();const e=document.getElementById(t.id);if(e)e.focus({preventScroll:true})};
 CH.psAns=t=>{V.ps.ans=t.checked;psKeep()};
+/* ================= ASK ME ABOUT IT =================
+   #askme[.<set>]: five questions for somebody who has not read the play (a parent, a carer, a friend) to read out. They tap each thing they hear, so
+   the marking is done for them, then one harder question opens. Nothing is stored. It also prints as a sheet to take home (PS.askme).
+   Content: ASKME (src/content/askme.js). It sits under Test soon. */
+const AM=typeof ASKME!=="undefined"?ASKME:{cards:[],sets:[],story:[]};
+const amOk=c=>(!c.act||frAllowed(c.act))&&(!c.qid||QUOTE(c.qid));
+const amPool=set=>arr(AM.cards).filter(c=>amOk(c)&&(set==="mix"||c.set===set));
+const amNew=set=>GS.askme={set,list:(set==="mix"?shuffle(amPool(set)):amPool(set)).slice(0,5).map(c=>c.id),i:0,heard:{},more:false};
+const amHead=()=>head("Test soon","Ask me about it","");
+const amLine=c=>c.qid?`<p class="am-q">${qtext(QUOTE(c.qid))}</p>`:"";
+VIEWS.askme=a=>{
+  const sets=AM.sets.filter(s=>amPool(s.id).length),st=GS.askme;
+  if(!a||!(a==="mix"||sets.some(s=>s.id===a)))return `${head("Test soon","Ask me about it","Give this screen to somebody else: a parent, a carer, a friend. They ask the questions, and they do not need to have read the play.")}
+   <div class="am-two"><div>${ART.askme?ART.askme(2,5):""}</div><section class="panel flat"><h3 class="lh">For the person asking</h3><ol class="sn-six am-how">${["Read each question aloud. Do not show the screen.","Listen, and tap each thing that you hear. The idea is enough. The words can be different.","Say what was missed, then ask the harder question."].map((t,i)=>`<li><i aria-hidden="true">${i+1}</i><p>${t}</p></li>`).join("")}</ol>
+    ${fold("Never read it? The play in five sentences",`<ol class="list">${AM.story.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`)}<p class="note">The play deals with suicide, and with how badly a young woman is treated. Leave out any question that is hard to talk about.</p></section></div>
+   <h3 class="lh">What shall we talk about?</h3><div class="am-sets"><button type="button" class="am-set mix" data-go="askme.mix"><b>A mixture</b><span>Five questions from anywhere</span></button>${sets.map(s=>`<button type="button" class="am-set" data-go="askme.${s.id}"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></button>`).join("")}</div>
+   <p class="row">${goBtn("classroom.print.askme","Print it as a sheet","sm")}</p>
+   ${nextStep([["Review today","The same facts, on your own.",`data-go="games.review"`],["Test soon","Ten minutes, thirty, or the night before.",`data-go="soon"`]])}`;
+  const s=st&&st.set===a?st:amNew(a),name=a==="mix"?"A mixture":sets.find(x=>x.id===a).t,all=s.list.map(id=>AM.cards.find(c=>c.id===id)),n=x=>arr(s.heard[x.id]).length;
+  if(s.i>=all.length){const got=all.reduce((t,c)=>t+n(c),0),of=all.reduce((t,c)=>t+c.hear.length,0),gaps=all.filter(c=>n(c)<c.hear.length);
+   return `${amHead()}<section class="panel flat rd-end gend${gaps.length?" side":""}"><div class="rd-res">${ART.askme?`<span class="am-end">${ART.askme(got,of)}</span>`:""}<p class="big">${got} of ${of}</p><p>${gaps.length?"That is how many things came up. Now give the screen back, and look at what was missed.":"Everything came up. Give the screen back, and ask what was hardest to put into words."}</p><div class="row"><button type="button" class="btn pri" data-act="amAgain" data-k="${a}">Ask again</button>${goBtn("askme","Something else")}</div></div>
+   ${gaps.length?`<div class="am-gaps"><h3 class="lh">What was missed</h3><ul class="list">${gaps.map(c=>`<li><b>${esc(c.q)}</b><br>${c.hear.filter((_,i)=>!s.heard[c.id]||!s.heard[c.id].includes(i)).map(esc).join(". ")}. <button type="button" class="link" data-go="${esc(c.go)}">Read about it</button></li>`).join("")}</ul></div>`:""}</section>`}
+  const c=all[s.i],h=s.heard[c.id]||[];
+  return `${amHead().replace("</header>",`<div class="rd-top"><p class="count">${esc(name)}. Question ${s.i+1} of ${all.length}</p></div></header>`).replace('class="head','class="rd-h head')}
+  <section class="panel flat am"><div class="am-two"><div class="am-pic">${ART.askme?ART.askme(h.length,c.hear.length):""}<p class="note">Answering? Look at the lamp and not at the list. It gets brighter with each thing you say.</p></div>
+  <div class="am-card"><p class="am-h">Read this aloud</p>${amLine(c)}<h3 class="am-ask" tabindex="-1">${rich(c.q,{plain:true})}</h3>
+   <p class="am-h" id="am-hear">Tap what you hear</p><div class="am-hear" role="group" aria-labelledby="am-hear">${c.hear.map((t,i)=>`<button type="button" data-act="amHear" data-i="${i}" aria-pressed="${h.includes(i)}"><i aria-hidden="true">${h.includes(i)?"✓":""}</i>${esc(t)}</button>`).join("")}</div>
+   ${s.more?`<div class="am-more"><p class="am-h">Then ask</p><p class="am-ask2">${rich(c.more.q,{plain:true})}</p><p class="note"><b>A good answer:</b> ${rich(c.more.a,{plain:true})}</p></div>`:""}
+   <div class="row">${s.i?`<button type="button" class="btn" data-act="amStep" data-v="-1">Back</button>`:""}${s.more?"":`<button type="button" class="btn" data-act="amMore">A harder question</button>`}<button type="button" class="btn pri" data-act="amStep" data-v="1">${s.i<all.length-1?"Next question":"Finish"}</button></div></div></div></section>`};
+ACT.amHear=b=>{const s=GS.askme,id=s.list[s.i],h=s.heard[id]||(s.heard[id]=[]),i=+b.dataset.i,at=h.indexOf(i);if(at>=0)h.splice(at,1);else{h.push(i);tone(440+h.length*70,0,.12,.04)}rerender();const e=$(`.am-hear [data-i="${i}"]`);if(e)e.focus({preventScroll:true})};
+ACT.amMore=()=>{GS.askme.more=true;rerender();const e=$('.am [data-act="amStep"][data-v="1"]');if(e)e.focus({preventScroll:true})};
+ACT.amStep=b=>{const s=GS.askme;s.i=Math.max(0,s.i+ +b.dataset.v);s.more=false;if(s.i>=s.list.length)bump("askme");rerender();const e=$("#main .am-ask")||$("#main .rd-end .btn.pri");if(e)e.focus({preventScroll:true})};
+ACT.amAgain=b=>{amNew(b.dataset.k);rerender()};
+{const _s=SUB.soon;SUB.soon=()=>_s().concat([["askme","Ask me about it"]])}
+/* the sheet: five questions on a page, one from each set, for a bag or a parents' evening */
+PS.askme={t:"Ask me about it",d:"To take home. Questions for somebody who has not read the play.",help:null,
+  make:o=>{const pick=["story","people","lines","ideas","exam"].flatMap(k=>{const l=o.r(arr(AM.cards).filter(c=>c.set===k&&(!c.act||upOk({act:c.act}))&&amOk(c)));return l.slice(0,1)});
+   return [`<p class="ps-inst">You do not need to have read the play. Read each question aloud, and tick what you hear. The idea is enough: the words can be different. The play deals with suicide and with how badly a young woman is treated, so leave out any question that is hard to talk about.</p><section class="ps-box"><h3>The play in five sentences</h3><p>${AM.story.map(esc).join(" ")}</p></section><ol class="ps-ol ps-am">${pick.map(c=>`<li><p class="ps-big">${c.qid?psQ(QUOTE(c.qid))+" ":""}${rich(c.q,{plain:true})}</p><ul>${c.hear.map(t=>`<li><i></i>${esc(t)}</li>`).join("")}</ul><p class="ps-st">Then ask: ${rich(c.more.q,{plain:true})} <span>(${rich(c.more.a,{plain:true})})</span></p></li>`).join("")}</ol>`]}};
 /* ================= A WHOLE LESSON =================
    #classroom.lesson[.<id>-<step>]: six lessons that read the play (LESSONS, src/content/lessons.js), each in six steps: start, before you
    read, read together, one line, write, before you go. It is laid out as Test soon is (styles zz-66-soon.css), with the same ring clock.
@@ -18532,7 +18665,7 @@ ACT.wlGo=()=>{WL.on?wlStop():wlStart()};
 {const _say=ACT.sbSay;ACT.sbSay=b=>{if(WL.on)wlStop();_say(b)};
  /* a button at the head of every page of reading. Leaving the page stops it; the same page drawn again does not */
  const _crumbs=crumbs;crumbs=function(r){_crumbs(r);if(WL.on&&WL.key!==r.key)wlStop();
-  if(!wlCan()||/^(home|games|classroom|help|write)$/.test(r.v))return;const h=$("#main .head");if(!h||$(".wl-go",h))return;
+  if(!wlCan()||/^(home|games|classroom|help|write)$/.test(r.v)||(r.v==="askme"&&r.a))return;const h=$("#main .head");if(!h||$(".wl-go",h))return;
   const b=document.createElement("button");b.type="button";b.className="wl-go";b.dataset.act="wlGo";b.setAttribute("aria-pressed",String(WL.on));b.innerHTML=(ART.wave||"")+`<span>${WL.on?"Stop reading":"Read this page to me"}</span>`;(matchMedia("(min-width:1101px)").matches&&$(".kick",h)||h).append(b)};
  for(const k of ["wheel","touchmove"])addEventListener(k,()=>{WL.hand=Date.now()},{passive:true});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WL.on&&!$("dialog[open]"))wlStop()});

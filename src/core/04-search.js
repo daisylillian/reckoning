@@ -2,7 +2,7 @@
 let INDEX=[];
 function buildIndex(){
   INDEX=[];
-  Object.keys(PAGE_TITLES).forEach(v=>{if(v!=="home")INDEX.push({k:"Page",t:PAGE_TITLES[v],s:"",go:v})});
+  Object.keys(PAGE_TITLES).forEach(v=>{if(v!=="home")INDEX.push({k:"Page",t:PAGE_TITLES[v],s:v==="askme"?"Questions for a parent, carer or friend to ask you":"",go:v})});
   INDEX.push({k:"Page",t:"Title page",s:"",go:"home"});
   ACTL.forEach(a=>INDEX.push({k:"Act",t:a.title||actLabel(a.n),s:arr(a.onstage).map(b=>typeof b==="string"?b:(pick(b,"t","text","beat","what")||"")).join(" ").slice(0,160),go:"act."+a.n,a:a.n}));
   PPL.forEach(p=>INDEX.push({k:"Person",t:p.name,s:[p.also,p.tag,p.role].filter(Boolean).join(" · "),go:"person."+p.id}));
@@ -10,6 +10,7 @@ function buildIndex(){
   CTX.forEach(c=>INDEX.push({k:"Context",t:c.title,s:c.fact||"",go:"context"}));
   QB.forEach(q=>INDEX.push({k:"Quotation",t:q.text,s:whoName(q.who)+", "+actLabel(q.act)+(q.moment?", "+q.moment:""),q:q.ex?q.id:"",go:q.ex?"":"quotes",a:q.act}));
   Object.keys(SUB).forEach(sec=>SUB[sec]().forEach(([go,l])=>{if(!INDEX.some(x=>x.go===go))INDEX.push({k:"Tool",t:l.replace(/ \(\d+\)$/,""),s:"",go})}));
+  gameCards.forEach(([k,t,d])=>{const go="games."+k,at=INDEX.find(x=>x.go===go);if(at)at.s=d;else INDEX.push({k:"Game",t,s:d,go})});
   LE_L.forEach((x,i)=>INDEX.push({k:"Lesson",t:x.t,s:"Lesson "+(i+1)+". "+x.aim,go:"classroom.lesson."+x.id+"-1"}));
   Object.keys(PS).forEach(k=>INDEX.push({k:"To print",t:PS[k].t,s:PS[k].d,go:"classroom.print."+k}));
   RVL.forEach(r=>INDEX.push({k:"Rival readings",t:r.q,s:"Two readings, and the lines for each",go:"ideas..rivals"}));

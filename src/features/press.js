@@ -1,5 +1,5 @@
 /* ================= THINGS TO PRINT =================
-   #classroom.print[.<sheet>]: ten A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
+   #classroom.print[.<sheet>]: A4 sheets made from what is already in the guide, each with three amounts of help, a choice of what it
    covers, another version whenever you want one (the version letter is printed on the sheet and on its answers) and an answers page.
    A sheet is PS[k]: {t: name, d: one line, n: how many pages of work, help: [three labels] or null, foc: may it follow a person, act or theme,
    make(o): [page HTML…], ans(o): answers HTML}. o = {h: 0 most help … 2 none, q: the lines, r: a shuffle that a version repeats, v: its letter}.

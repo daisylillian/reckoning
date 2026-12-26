@@ -36,7 +36,8 @@ const HELP=[
 "Remember it is quick recall: who said it, true or false, fill the gap. Detective work asks you to choose and weigh evidence. Make something includes a blackout poem, a postcard and a poster for 1945. There is a new Brumley Evening Post to correct every day.",
 "Whatever you miss comes round again, in the same game and in Review today. Turn on Harder when a game gets easy."]},
 {id:"test",g:"Revision and the exam",title:"I have a test soon",go:"soon",body:[
-"Choose ten minutes, thirty minutes, the night before or the morning of. The guide takes you through it one step at a time, with a clock if you want one. If you have more than a week, the Planner gives you a calendar."]},
+"Choose ten minutes, thirty minutes, the night before or the morning of. The guide takes you through it one step at a time, with a clock if you want one. If you have more than a week, the Planner gives you a calendar.",
+"Ask me about it is for two people. Give the screen to a parent, a carer or a friend. They ask, you answer, and they tap what they hear. They do not need to have read the play."]},
 {id:"write",g:"Revision and the exam",title:"Write the essay",go:"write",body:[
 "Write has a tool for every stage: choose the question, plan it, build a paragraph, improve a sentence, proofread it, mark it. In the Essay planner, Read my argument shows only your view and the first sentence of each paragraph, so that you can hear whether the argument holds together.",
 "The model answers were written for this guide. AQA has not marked them. Use them to see what changes from one grade to the next."]},
@@ -51,7 +52,7 @@ const HELP=[
 {id:"edna",g:"Finding your way, and comfort",title:"Edna’s list",go:"edna",body:[
 "Edna, the maid, has a list of secrets hidden around the guide. Some are words to type. Some are things to tap or hold. Each tells you something true about a line in the play, and each has a hint if you are stuck."]},
 {id:"classroom",g:"Teaching with it",title:"Classroom",go:"classroom",body:[
-"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. The running order lines up the boards for one lesson, so that a clicker goes through them. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has ten sheets, each with three amounts of help and an answers page."]},
+"Classroom puts one board on the screen at a time, large enough for the back row. Board mode hides everything else. The running order lines up the boards for one lesson, so that a clicker goes through them. Class word gives a whole class the same ten questions from three words on the board. A whole lesson takes a class through the play in six lessons, one step at a time. Things to print has eleven sheets. Most have three amounts of help and an answers page, and one is for families to use at home."]},
 {id:"present",g:"Teaching with it",title:"Present",body:[
 "Present makes the text of any page larger for a board. It is in the bar on a computer and in Settings on a phone."]},
 {id:"teachers",g:"Teaching with it",title:"Teacher notes",go:"steps.teachers",body:[
