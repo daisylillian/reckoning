@@ -10,7 +10,7 @@ const ARCS=[
  {v:9,why:"Her «No, not yet. It’s too soon. I must think.» keeps the change open: she has not forgotten."}]},
 {who:"eric",label:"Eric",pts:[
  {v:1,why:"He is «not quite at ease, half shy, half assertive». He argues with his father, but not about himself."},
- {v:1,why:"He has said nothing about his own part, and he is keeping it back."},
+ {v:1,why:"He is uneasy, and he asks to go to bed. He says nothing about his own part."},
  {v:2,why:"He walks in distressed at the end of the act, and his part is about to be told."},
  {v:8,why:"He gives his own account and says «the girl’s dead and we all helped to kill her – and that’s what matters»."},
  {v:8,why:"He stands with Sheila against the family’s relief."}]},

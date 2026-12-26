@@ -72,6 +72,7 @@ src/features/freeze.js
 src/features/rehearse.js
 src/features/gas.js
 src/features/bigboard.js
+src/features/running.js
 src/features/words.js
 src/features/press.js
 src/features/lessons.js

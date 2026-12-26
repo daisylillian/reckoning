@@ -1226,6 +1226,16 @@ const JOURNEYS = {
     await page.fill("#main .rh textarea", "It would make the audience wait for the bell."); await page.waitForTimeout(500); await page.reload(); await goto(page, "book"); ok(/wait for the bell/.test(await page.textContent("#main")), "the answer is in My notebook");
     clean(errors); await ctx.close();
   },
+  async "Classroom: a running order is built, changed, run from the keyboard and still there tomorrow"() {
+    const { ctx, page, errors } = await fresh(); await goto(page, "classroom"); const names = () => page.$$eval(".ro-l b", l => l.map(x => x.textContent));
+    await page.click('[data-act="roReady"][data-i="2"]'); ok((await names()).join() === "Hinge question,Where everyone stands,Debate line,Sixty seconds,Exit ticket", "a ready-made order fills in");
+    await page.click('[data-act="roMove"][data-v="1"]'); ok((await names())[1] === "Hinge question", "a board moves later"); await page.click('[data-act="roOut"]'); ok((await names()).length === 4, "a board comes out");
+    await page.click('[data-act="roBack"], [data-act="undo"], .toast button'); ok((await names()).length === 5, "and goes back");
+    await page.click('.cl-b[data-k="quote"]'); await page.click('.ro [data-act="roAdd"]'); ok((await names())[5] === "A line", "another is added at the end");
+    await page.click('[data-act="roRun"]'); const seen = new Set(); for (let i = 0; i < 60 && seen.size < 6; i++) { seen.add(await page.getAttribute("#board", "data-board")); await page.keyboard.press("ArrowRight"); }
+    ok([...seen].join() === "stand,hinge,debate,minute,exit,quote", "the arrow goes through every board in order: " + [...seen].join()); ok(/6 of 6/.test(await page.textContent(".ro-bar")), "the bar says where the lesson is");
+    await page.keyboard.press("Escape"); await page.waitForTimeout(500); await page.reload(); ok((await names()).length === 6, "the order is kept"); clean(errors); await ctx.close();
+  },
   async "New Year resolutions: whose card, then whether they will keep it"() {
     const { ctx, page, errors } = await fresh(); await goto(page, "games.resolve");
     for (let i = 0; i < C.RESOLVE.length; i++) {

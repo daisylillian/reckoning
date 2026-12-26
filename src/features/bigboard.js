@@ -1,7 +1,8 @@
 /* ================= BOARD MODE, AND TWO BOARDS REBUILT =================
    Board mode fills the screen with the board. bdFit() finds the largest size at which everything on it still fits, so a short question is read
    from the back of the room and a long one does not need a scroll. It runs again whenever what is on the board changes.
-   The right arrow (or a clicker's forward button) shows the next covered answer, then moves on; the left arrow covers the last one again. */
+   The right arrow (or a clicker's forward button) shows the next covered answer, then moves on; the left arrow covers the last one again.
+   With a running order (features/running.js) it goes through the steps a board has, then moves to the next board instead of asking for another. */
 const BD_MIN=1,BD_MAX=2.7;
 const bdOn=()=>R.dataset.boardmode!==undefined;
 let bdKey="";
@@ -20,13 +21,13 @@ ACT.clsFull=b=>{if(!bdOn())ACT.clsBoardMode(b);try{const p=R.requestFullscreen&&
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&bdOn()){delete R.dataset.boardmode;bdFit()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setTimeout(bdFit)});
 const bdOrder=()=>{const k=CLS_GROUPS.flatMap(g=>g[1]).filter(x=>BOARDS.some(b=>b[0]===x));return k.concat(BOARDS.map(b=>b[0]).filter(x=>!k.includes(x)))};
-ACT.bdStep=b=>{const l=bdOrder(),i=l.indexOf(V.cls),n=(i+ +b.dataset.v+l.length)%l.length;V.cls=l[n];rerender();const e=$(`.bd-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})};
+ACT.bdStep=b=>{if(roAt()>=0){roStep(+b.dataset.v);const e=$(`.bd-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true});return}const l=bdOrder(),i=l.indexOf(V.cls),n=(i+ +b.dataset.v+l.length)%l.length;V.cls=l[n];rerender();const e=$(`.bd-bar [data-v="${b.dataset.v}"]`);if(e)e.focus({preventScroll:true})};
 document.addEventListener("keydown",e=>{if(!bdOn()||e.altKey||e.ctrlKey||e.metaKey||e.target.closest&&e.target.closest("input,select,textarea,dialog"))return;
   const fwd=e.key==="ArrowRight"||e.key==="PageDown",back=e.key==="ArrowLeft"||e.key==="PageUp";if(!fwd&&!back)return;const b=$("#board");if(!b)return;e.preventDefault();e.stopPropagation();
   const shut=$$("#board .cover:not(.shown)"),open=$$("#board .cover.shown");
-  if(back){if(open.length)open[open.length-1].classList.remove("shown");return}
+  if(back){if(open.length)open[open.length-1].classList.remove("shown");else if(roAt()>0)roStep(-1);return}
   if(shut.length){shut[0].classList.add("shown");return}
-  const go_=$("#board .btn.pri:not([disabled])")||$('#board [data-act="clsNew"]');if(go_)go_.click()},true);
+  const go_=$("#board .btn.pri:not([disabled])")||$('#board [data-act="clsNew"]');if(roAt()>=0&&(!go_||!go_.matches(".pri")||/another/i.test(go_.textContent)))return roStep(1);if(go_)go_.click()},true);
 
 /* ---------- the debate line: tap a place for each person who stands there; vote again after the argument ---------- */
 const DB_AT=["Strongly agree","Agree","Not sure","Disagree","Strongly disagree"];
